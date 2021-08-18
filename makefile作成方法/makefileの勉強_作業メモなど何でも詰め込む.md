@@ -2,7 +2,7 @@
 
 [個人メモ(総合的な優先度の高いメモ)](#memo99999)  
 
-## 今現在の自動コンパイル方法
+## 現在の自動コンパイル方法
 
 * makefile  
 何十年も昔から存在する`makefile`による自動化を勉強する。  
@@ -12,9 +12,86 @@
 ## 参考URL
 参考にするか分からないが、とりあえず`makefile`で検索を掛けたら出てきたため、いったん保存の意味で以下に残しておく。  
 
+[江添亮のC++入門(2018-02-27)](https://ezoeryou.github.io/cpp-intro/)の[Make: ビルドシステム](https://ezoeryou.github.io/cpp-intro/#make-ビルドシステム)  
 [東京大学情報基盤センタースーパーコンピューティング部門](https://www.cc.u-tokyo.ac.jp)の[makefile 入門](https://www.cc.u-tokyo.ac.jp/public/VOL6/No5/make-nyuumon.pdf)  
 
 ## 参考書籍(1冊目)。
+書籍：江添亮のC++入門  
+ISBN：978-4048930710  
+ASIN：B07YXNM1Z3  
+著者：江添 亮  
+発行：2019/9/20 発売日  
+出版社：KADOKAWA  
+関連先URL：<https://www.kadokawa.co.jp/product/301908000774/>  
+形式：B5変形判(単行本)  
+
+<!-- 目次部分(リンクになるところ) -->
+## 目次
+
+2. 章 [C++の実行](#cplusplusEzoeIntroductionEbook10002)  
+   1. [Make: ビルドシステム](#cplusplusEzoeIntroductionEbook12001)  
+   1. [コンパイルと実行のまとめ](#cplusplusEzoeIntroductionEbook12002)  
+   1. [依存関係を解決するビルドシステム](#cplusplusEzoeIntroductionEbook12003)  
+   1. [依存関係を記述するルール](#cplusplusEzoeIntroductionEbook12004)  
+   1. [コメント](#cplusplusEzoeIntroductionEbook12005)  
+   1. [変数](#cplusplusEzoeIntroductionEbook12006)  
+   1. [自動変数](#cplusplusEzoeIntroductionEbook12007)  
+   1. [$@ ターゲット](#cplusplusEzoeIntroductionEbook12008)  
+   1. [$< 最初の事前要件](#cplusplusEzoeIntroductionEbook12009)  
+   1. [$^ すべての事前要件](#cplusplusEzoeIntroductionEbook12010)  
+   1. [自動変数の組み合わせ](#cplusplusEzoeIntroductionEbook12011)  
+   1. [PHONYターゲット](#cplusplusEzoeIntroductionEbook12012)  
+
+<details><summary>不要な目次部分</summary>
+
+1. 章 [C++の概要](#cplusplusEzoeIntroductionEbook10001)  
+1. 上記。  
+1. 章 [C++ヒッチハイクガイド](#cplusplusEzoeIntroductionEbook10003)  
+1. 章 [デバッグ：コンパイルエラーメッセージの読み方](#cplusplusEzoeIntroductionEbook10004)  
+1. 章 [条件分岐の果てのレストラン](#cplusplusEzoeIntroductionEbook10005)  
+1. 章 [デバッグ：コンパイル警告メッセージ](#cplusplusEzoeIntroductionEbook10006)  
+1. 章 [最近体重が気になるあなたのための標準入力](#cplusplusEzoeIntroductionEbook10007)  
+1. 章 [ループ](#cplusplusEzoeIntroductionEbook10008)  
+1. 章 [メモリーを無限に確保する](#cplusplusEzoeIntroductionEbook10009)  
+1. 章 [デバッグ：printfデバッグ](#cplusplusEzoeIntroductionEbook10010)  
+1. 章 [整数](#cplusplusEzoeIntroductionEbook10011)  
+1. 章 [浮動小数点数](#cplusplusEzoeIntroductionEbook10012)  
+1. 章 [名前](#cplusplusEzoeIntroductionEbook10013)  
+1. 章 [イテレーターの基礎](#cplusplusEzoeIntroductionEbook10014)  
+1. 章 [lvalueリファレンスとconst](#cplusplusEzoeIntroductionEbook10015)  
+1. 章 [アルゴリズム](#cplusplusEzoeIntroductionEbook10016)  
+1. 章 [ラムダ式](#cplusplusEzoeIntroductionEbook10017)  
+1. 章 [クラスの基本](#cplusplusEzoeIntroductionEbook10018)  
+1. 章 [より自然に振る舞うクラス](#cplusplusEzoeIntroductionEbook10019)  
+1. 章 [std::array](#cplusplusEzoeIntroductionEbook10020)  
+1. 章 [プログラマーの三大美徳](#cplusplusEzoeIntroductionEbook10021)  
+1. 章 [配列](#cplusplusEzoeIntroductionEbook10022)  
+1. 章 [テンプレート](#cplusplusEzoeIntroductionEbook10023)  
+1. 章 [arrayをさらに実装](#cplusplusEzoeIntroductionEbook10024)  
+1. 章 [arrayのイテレーター](#cplusplusEzoeIntroductionEbook10025)  
+1. 章 [傲慢なエラー処理：例外](#cplusplusEzoeIntroductionEbook10026)  
+1. 章 [ポインター](#cplusplusEzoeIntroductionEbook10027)  
+1. 章 [イテレーター詳細](#cplusplusEzoeIntroductionEbook10028)  
+1. 章 [動的メモリー確保](#cplusplusEzoeIntroductionEbook10029)  
+1. 章 [vectorの実装：基礎](#cplusplusEzoeIntroductionEbook10030)  
+1. 章 [vectorの実装：メモリー確保](#cplusplusEzoeIntroductionEbook10031)  
+1. 章 [コピー](#cplusplusEzoeIntroductionEbook10032)  
+1. 章 [ムーブ](#cplusplusEzoeIntroductionEbook10033)  
+1. 章 [rvalueリファレンス](#cplusplusEzoeIntroductionEbook10034)  
+1. 章 [ムーブの実装](#cplusplusEzoeIntroductionEbook10035)  
+1. 章 [スマートポインター](#cplusplusEzoeIntroductionEbook10036)  
+1. 章 [自作の数値クラスで演算をムーブに対応する方法](#cplusplusEzoeIntroductionEbook10037)  
+1. 章 [文字列](#cplusplusEzoeIntroductionEbook10038)  
+1. 章 [乱数](#cplusplusEzoeIntroductionEbook10039)  
+1. 章 [Cプリプロセッサー](#cplusplusEzoeIntroductionEbook10040)  
+1. 章 [分割コンパイル](#cplusplusEzoeIntroductionEbook10041)  
+1. 章 [デバッガー](#cplusplusEzoeIntroductionEbook10042)  
+
+</details>
+
+1. [個人メモ](#memo1999)  
+
+## 参考書籍(2冊目)。
 書籍：make 改訂版 (A nutshell handbook)  
 ISBN：978-4900900608  
 ASIN：なし。  
@@ -167,7 +244,7 @@ make 改訂版復刊にむけて
 索引
 
 
-## 2冊目以降
+## 3冊目以降
 書籍：  
 ISBN：  
 ASIN：  
@@ -179,7 +256,7 @@ ASIN：
 形式：単行本  
 
 ### 目次
-1. [個人メモ](#memo2999)  
+1. [個人メモ](#memo3999)  
 
 ---
 <!-- リンク先(目次部分のリンクの飛び先) -->
@@ -188,9 +265,67 @@ ASIN：
 <a id="memo99999"></a>
 ### 個人メモ(総合的な優先度の高いメモ)
 
+---
+## 書籍：**江添亮のC++入門**  
+
+<a id=""></a>
+### C++の実行
+
+<a id="cplusplusEzoeIntroductionEbook12001"></a>
+#### Make: ビルドシステム
+
+
+<a id="cplusplusEzoeIntroductionEbook12002"></a>
+#### コンパイルと実行のまとめ
+
+
+<a id="cplusplusEzoeIntroductionEbook12003"></a>
+#### 依存関係を解決するビルドシステム
+
+
+<a id="cplusplusEzoeIntroductionEbook12004"></a>
+#### 依存関係を記述するルール
+
+
+<a id="cplusplusEzoeIntroductionEbook12005"></a>
+#### コメント
+
+
+<a id="cplusplusEzoeIntroductionEbook12006"></a>
+#### 変数
+
+
+<a id="cplusplusEzoeIntroductionEbook12007"></a>
+#### 自動変数
+
+
+<a id="cplusplusEzoeIntroductionEbook12008"></a>
+#### $@ ターゲット
+
+
+<a id="cplusplusEzoeIntroductionEbook12009"></a>
+#### $< 最初の事前要件
+
+
+<a id="cplusplusEzoeIntroductionEbook12010"></a>
+#### $^ すべての事前要件
+
+
+<a id="cplusplusEzoeIntroductionEbook12011"></a>
+#### 自動変数の組み合わせ
+
+
+<a id="cplusplusEzoeIntroductionEbook12012"></a>
+#### PHONYターゲット
+
+
+<a id="memo1999"></a>
+### 個人メモ
+
 
 ---
 ## 書籍：**make 改訂版** (A nutshell handbook)  
+
 
 
 
