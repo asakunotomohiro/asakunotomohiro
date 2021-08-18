@@ -10,9 +10,9 @@
 
 
 ## 参考URL
-参考にするか分からないが、とりあえず`makefile`で検索を掛けたら出てきたため、いったん保存の意味で以下に残しておく。  
-
 [江添亮のC++入門(2018-02-27)](https://ezoeryou.github.io/cpp-intro/)の[Make: ビルドシステム](https://ezoeryou.github.io/cpp-intro/#make-ビルドシステム)  
+
+* 参考にするか分からないが、とりあえず`makefile`で検索を掛けたら出てきたため、いったん保存の意味で以下に残しておく。  
 [東京大学情報基盤センタースーパーコンピューティング部門](https://www.cc.u-tokyo.ac.jp)の[makefile 入門](https://www.cc.u-tokyo.ac.jp/public/VOL6/No5/make-nyuumon.pdf)  
 
 ## 参考書籍(1冊目)。
@@ -110,138 +110,138 @@ ASIN：なし。
 
 <!-- 目次部分(リンクになるところ) -->
 ### 目次
-make 改訂版復刊にむけて
-序文
+* [make 改訂版復刊にむけて](#makefileOreilly19970701)  
+* [序文](#makefileOreilly29970701)  
 
-1章　簡単なメイクファイルを書く
-　　　1.1　メイクファイル
-　　　1.2　依存関係のチェック
-      1.3　構築作業の最小化
-      1.4　makeの実行
-      1.5　メイクファイルの文法の基礎
+1. 章　[簡単なメイクファイルを書く](#makefileOreilly10001)  
+   1.1　[メイクファイル](#makefileOreilly11001)  
+   1.2　[依存関係のチェック](#makefileOreilly11002)  
+   1.3　[構築作業の最小化](#makefileOreilly11003)  
+   1.4　[makeの実行](#makefileOreilly11004)  
+   1.5　[メイクファイルの文法の基礎](#makefileOreilly11005)  
 
-2章　マクロ
-      2.1　文法
-      2.2　あらかじめ定義されているマクロ
-      2.3　コマンドラインでのマクロ定義
-      2.4　シェル変数
-      2.5　マクロ参照の優先順位
-      2.6　マクロ文字列の置換
-      2.7　ターゲットやコンポーネントを表わす内部マクロ
+1. 章　[マクロ](#makefileOreilly10002)  
+   2.1　[文法](#makefileOreilly21001)  
+   2.2　[あらかじめ定義されているマクロ](#makefileOreilly21002)  
+   2.3　[コマンドラインでのマクロ定義](#makefileOreilly21003)  
+   2.4　[シェル変数](#makefileOreilly21004)  
+   2.5　[マクロ参照の優先順位](#makefileOreilly21005)  
+   2.6　[マクロ文字列の置換](#makefileOreilly21006)  
+   2.7　[ターゲットやコンポーネントを表わす内部マクロ](#makefileOreilly21007)  
 
-3章　サフィックスルール
-      3.1　What is サフィックスルール？
-        3.1.1　コマンドへのオプション
-        3.1.2　サフィックスルール用の内部マクロ
-      3.2　サフィックスルールでサポートされるコマンド　
-        3.2.1　 Fortran とPascal
-        3.2.2   SCCS と RCS
-          3.2.2.1　チルダ (~)規則
-          3.2.2.2　サポートされるソースファイルの種類
-          3.2.2.3　RCS用の改良
-        3.2.3　ライブラリ　（アーカイブ）
-        3.2.4　カッコで囲む
-        3.2.5　ライブラリを使った例
-        3.2.6　ライブラリの保守
-        3.2.7　ダブルコロン
-        3.2.8　lex と yacc
-        3.2.9　サフィックスのないファイル
-      3.3　デフォルトルールを調べる
-        3.3.1　画面に表示する
-        3.3.2　何が出力されるか
-          3.3.2.1　マクロ定義
-          3.3.2.2　ターゲット
-          3.3.2.3　サフィックスルール
-      3.4　.SUFFIXESと優先順位
-      3.5　独自のサフィックスルールを作る
-        3.5.1　特殊なプロジェクト用のメイクファイル
-          3.5.1.1　状況設定
-          3.5.1.2　メイクファイル
-          3.5.1.3　新しいサフィックス
-          3.5.1.4　サフィックスルール
-          3.5.1.5　プロジェクト固有の部分
-          3.5.1.6　直接プリントするための変更
-       3.5.2　ルールを無効にする
-       3.5.3　デフォルトルールとの衝突
+1. 章　[サフィックスルール](#makefileOreilly10003)  
+   3.1　[What is サフィックスルール？](#makefileOreilly31001)  
+   　3.1.1　[コマンドへのオプション](#makefileOreilly32001)  
+   　3.1.2　[サフィックスルール用の内部マクロ](#makefileOreilly32002)  
+   3.2　[サフィックスルールでサポートされるコマンド](#makefileOreilly31002)  
+   　3.2.1　[FortranとPascal](#makefileOreilly32003)  
+   　3.2.2　[SCCSとRCS](#makefileOreilly32004)  
+     　3.2.2.1　[チルダ(~)規則](#makefileOreilly33001)  
+     　3.2.2.2　[サポートされるソースファイルの種類](#makefileOreilly33002)  
+     　3.2.2.3　[RCS用の改良](#makefileOreilly33003)  
+   　3.2.3　[ライブラリ　（アーカイブ）](#makefileOreilly32005)  
+   　3.2.4　[カッコで囲む](#makefileOreilly32006)  
+   　3.2.5　[ライブラリを使った例](#makefileOreilly32007)  
+   　3.2.6　[ライブラリの保守](#makefileOreilly32008)  
+   　3.2.7　[ダブルコロン](#makefileOreilly32009)  
+   　3.2.8　[lexとyacc](#makefileOreilly32010)  
+   　3.2.9　[サフィックスのないファイル](#makefileOreilly32011)  
+   3.3　[デフォルトルールを調べる](#makefileOreilly31003)  
+   　3.3.1　[画面に表示する](#makefileOreilly32012)  
+   　3.3.2　[何が出力されるか](#makefileOreilly32013)  
+     　3.3.2.1　[マクロ定義](#makefileOreilly33004)  
+     　3.3.2.2　[ターゲット](#makefileOreilly33005)  
+     　3.3.2.3　[サフィックスルール](#makefileOreilly33006)  
+   3.4　[.SUFFIXESと優先順位](#makefileOreilly31004)  
+   3.5　[独自のサフィックスルールを作る](#makefileOreilly31005)  
+   　3.5.1　[特殊なプロジェクト用のメイクファイル](#makefileOreilly32014)  
+     　3.5.1.1　[状況設定](#makefileOreilly33007)  
+     　3.5.1.2　[メイクファイル](#makefileOreilly33008)  
+     　3.5.1.3　[新しいサフィックス](#makefileOreilly33009)  
+     　3.5.1.4　[サフィックスルール](#makefileOreilly33010)  
+     　3.5.1.5　[プロジェクト固有の部分](#makefileOreilly33011)  
+     　3.5.1.6　[直接プリントするための変更](#makefileOreilly33012)  
+   　3.5.2　[ルールを無効にする](#makefileOreilly32015)  
+   　3.5.3　[デフォルトルールとの衝突](#makefileOreilly32016)  
 
-4章　コマンド
-       4.1　ファイル名パターンマッチング
-       4.2　改行の影響
-       4.3　エラーと終了コード
-       4.4　どのシェルを使うか？
-       4.5　パス名と保護
+1. 章　[コマンド](#makefileOreilly10004)  
+   4.1　[ファイル名パターンマッチング](#makefileOreilly41001)  
+   4.2　[改行の影響](#makefileOreilly41002)  
+   4.3　[エラーと終了コード](#makefileOreilly41003)  
+   4.4　[どのシェルを使うか？](#makefileOreilly41004)  
+   4.5　[パス名と保護](#makefileOreilly41005)  
 
-5章　プロジェクト管理
-       5.1　ダミーターゲット
-       5.2　ディレクトリにまたがったmakeの再帰呼び出し
-       5.3　再帰makeを使う上絵での秘訣
-       5.4　複数のディレクトリえを活用するためのテクニック
-         5.4.1　内部マクロのディレクトリ部
-         5.4.2　ビューパス（VPATHマクロ）
-       5.5　コンパイラオプションと#ifdef命令
-         5.5.1　強制的な再構築
-         5.5.2　ファイル名によるバージョン管理
-         5.5.3　ディレクトリによるバージョン管理
-         5.5.4　サフィックスルールによるバージョン管理
-       5.6　ヘッダファイル
-       5.7　共有定義 (include 命令)
-       5.8　分散ファイルとNFS の問題
+1. 章　[プロジェクト管理](#makefileOreilly10005)  
+   5.1　[ダミーターゲット](#makefileOreilly51001)  
+   5.2　[ディレクトリにまたがったmakeの再帰呼び出し](#makefileOreilly51002)  
+   5.3　[再帰makeを使う上絵での秘訣](#makefileOreilly51003)  
+   5.4　[複数のディレクトリえを活用するためのテクニック](#makefileOreilly51004)  
+   　5.4.1　[内部マクロのディレクトリ部](#makefileOreilly52001)  
+   　5.4.2　[ビューパス（VPATHマクロ）](#makefileOreilly52002)  
+   5.5　[コンパイラオプションと#ifdef命令](#makefileOreilly51005)  
+   　5.5.1　[強制的な再構築](#makefileOreilly52003)  
+   　5.5.2　[ファイル名によるバージョン管理](#makefileOreilly52004)  
+   　5.5.3　[ディレクトリによるバージョン管理](#makefileOreilly52005)  
+   　5.5.4　[サフィックスルールによるバージョン管理](#makefileOreilly52006)  
+   5.6　[ヘッダファイル](#makefileOreilly51006)  
+   5.7　[共有定義 (include 命令)](#makefileOreilly51007)  
+   5.8　[分散ファイルとNFS の問題](#makefileOreilly51008)  
 
-６章　コマンドラインオプションと特殊なターゲット
-       6.1　メイクファイルの名前
-       6.2　状況表示とデバック
-       6.3　エラーの発生とファイルの消去
-       6.4　MAKEFLAGSマクロ
-       6.5　デフォルトの設定に影響を与えるその他の機能
+1. 章　[コマンドラインオプションと特殊なターゲット](#makefileOreilly10006)  
+   6.1　[メイクファイルの名前](#makefileOreilly61001)  
+   6.2　[状況表示とデバック](#makefileOreilly61002)  
+   6.3　[エラーの発生とファイルの消去](#makefileOreilly61003)  
+   6.4　[MAKEFLAGSマクロ](#makefileOreilly61004)  
+   6.5　[デフォルトの設定に影響を与えるその他の機能](#makefileOreilly61005)  
 
-７章　トラブルシューティング
-       7.1　構築作業のデバック（-d オプション）
-       7.2　Syntax Error（文法エラー）
-       7.3　Don't Know How to Make （構築方法が規定されていない）
-       7.4　Target Up to Date （ターゲットは最新である）
-       7.5　Command Not Found or Cannot Load （コマンドが実行されない）
-       7.6　複数行コマンドの文法エラー
-       7.7　矛盾のある依存関係行、重複しているコマンド行
-       7.8　認識されないマクロ
-       7.9　デフォルトルールが無視される場合
+1. 章　[トラブルシューティング](#makefileOreilly10007)  
+   7.1　[構築作業のデバック（`-d`オプション）](#makefileOreilly71001)  
+   7.2　[Syntax Error（文法エラー）](#makefileOreilly71002)  
+   7.3　[Don't Know How to Make（構築方法が規定されていない）](#makefileOreilly71003)  
+   7.4　[Target Up to Date（ターゲットは最新である）](#makefileOreilly71004)  
+   7.5　[Command Not Found or Cannot Load（コマンドが実行されない）](#makefileOreilly71005)  
+   7.6　[複数行コマンドの文法エラー](#makefileOreilly71006)  
+   7.7　[矛盾のある依存関係行、重複しているコマンド行](#makefileOreilly71007)  
+   7.8　[認識されないマクロ](#makefileOreilly71008)  
+   7.9　[デフォルトルールが無視される場合](#makefileOreilly71009)  
 
-付録A　クイックリファレンス
-       A.1　コマンドライン
-       A.2　メイクファイルの文法
-         A.2.1　依存関係行
-         A.2.2　サフィックスルール
-         A.2.3　コマンド行
-         A.2.4　マクロ定義
-         A.2.5　インクルード命令
-       A.3　マクロ
-         A.3.1　内部マクロ
-         A.3.2　マクロ修飾子
-         A.3.3　マクロ文字列置換
-         A.3.4　特別な意味を持つマクロ
-       A.4　特殊なターゲット
+* 付録A　[クイックリファレンス](#makefileOreilly9707011)  
+  A.1　[コマンドライン](#makefileOreilly19971001)  
+  A.2　[メイクファイルの文法](#makefileOreilly19971002)  
+  　A.2.1　[依存関係行](#makefileOreilly19971101)  
+  　A.2.2　[サフィックスルール](#makefileOreilly19971102)  
+  　A.2.3　[コマンド行](#makefileOreilly19971103)  
+  　A.2.4　[マクロ定義](#makefileOreilly19971104)  
+  　A.2.5　[インクルード命令](#makefileOreilly19971105)  
+  A.3　[マクロ](#makefileOreilly19971003)  
+  　A.3.1　[内部マクロ](#makefileOreilly19971106)  
+  　A.3.2　[マクロ修飾子](#makefileOreilly19971107)  
+  　A.3.3　[マクロ文字列置換](#makefileOreilly19971108)  
+  　A.3.4　[特別な意味を持つマクロ](#makefileOreilly19971109)  
+  A.4　[特殊なターゲット](#makefileOreilly19971004)  
 
-付録B　make 拡張
-       B.1　mk と nmake
-       B.2　GNU make
-       B.3　imake
-       B.4　makedepend
-       B.5　shape
-       B.6　並列分散実行機能
+* 付録B　[make 拡張](#makefileOreilly9707012)  
+  B.1　[mkとnmake](#makefileOreilly19972001)  
+  B.2　[GNU make](#makefileOreilly19972002)  
+  B.3　[imake](#makefileOreilly19972003)  
+  B.4　[makedepend](#makefileOreilly19972004)  
+  B.5　[shape](#makefileOreilly19972005)  
+  B.6　[並列分散実行機能](#makefileOreilly19972006)  
 
-付録C　機能の違い
-       C.1　背景
-       C.2　相違点の一覧
-       C.3　機能のテスト
-         C.3.1　マクロ文字列置換
-         C.3.2　ファイル名、ディレクトリ名の切り出し
-         C.3.3　ライブラリのためのカッコを使った指定
-         C.3.4　単一サフィックスルールと .sh ルール
-         C.3.5　デフォルトのシェル
-         C.3.6　MAkEマクロとMAKEFLAGSマクロ
-         C.3.7　include 命令
-         C.3.8　VPATH
+* 付録C　[機能の違い](#makefileOreilly9707013)  
+  C.1　[背景](#makefileOreilly19973001)  
+  C.2　[相違点の一覧](#makefileOreilly19973002)  
+  C.3　[機能のテスト](#makefileOreilly19973003)  
+  　C.3.1　[マクロ文字列置換](#makefileOreilly19973101)  
+  　C.3.2　[ファイル名、ディレクトリ名の切り出し](#makefileOreilly19973102)  
+  　C.3.3　[ライブラリのためのカッコを使った指定](#makefileOreilly19973103)  
+  　C.3.4　[単一サフィックスルールと`.sh`ルール](#makefileOreilly19973104)  
+  　C.3.5　[デフォルトのシェル](#makefileOreilly19973105)  
+  　C.3.6　[MAkEマクロとMAKEFLAGSマクロ](#makefileOreilly19973106)  
+  　C.3.7　[include命令](#makefileOreilly19973107)  
+  　C.3.8　[VPATH](#makefileOreilly19973108)  
 
-索引
+* [索引](#makefileOreilly39970701)  
 
 
 ## 3冊目以降
@@ -263,12 +263,14 @@ ASIN：
 ## ーーー　上位、後ろの章になり、下側に若い章が来る。  
 
 <a id="memo99999"></a>
-### 個人メモ(総合的な優先度の高いメモ)
+## 個人メモ(総合的な優先度の高いメモ)
+
+
 
 ---
 ## 書籍：**江添亮のC++入門**  
 
-<a id=""></a>
+<a id="cplusplusEzoeIntroductionEbook10002"></a>
 ### C++の実行
 
 <a id="cplusplusEzoeIntroductionEbook12001"></a>
@@ -327,6 +329,42 @@ ASIN：
 ## 書籍：**make 改訂版** (A nutshell handbook)  
 
 
+<a id="makefileOreilly10007"></a>
+### トラブルシューティング
+
+
+<a id="makefileOreilly10006"></a>
+### コマンドラインオプションと特殊なターゲット
+
+
+<a id="makefileOreilly10005"></a>
+### プロジェクト管理
+
+
+<a id="makefileOreilly10004"></a>
+### コマンド
+
+
+<a id="makefileOreilly10003"></a>
+### サフィックスルール
+
+
+<a id="makefileOreilly10002"></a>
+### マクロ
+
+
+<a id="makefileOreilly10001"></a>
+### 簡単なメイクファイルを書く
+
+
+<a id="makefileOreilly29970701"></a>
+### 序文
+
+<a id="makefileOreilly19970701"></a>
+### make 改訂版復刊にむけて
+
+<a id="memo2999"></a>
+### 個人メモ
 
 
 ーーー 最終行 ーーー
