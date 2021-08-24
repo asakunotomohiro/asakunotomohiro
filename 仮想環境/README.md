@@ -7,8 +7,23 @@
 
 * docker  
 仮想環境構築として有名になった環境の一つ。  
+* vmware Fusion  
+Mac上でWindowsを動かせることで有名な老舗仮想環境ツール。  
+* VirtualBox  
+昔から無償利用可能な仮想環境ツール。  
 
-### dockerとは。
+
+### [docker](https://www.docker.com)とは。
+
+### vmwareとは。
+昔の[VMware Fusion](https://www.vmware.com/jp/products/fusion.html)は、有料だったが、気づけば無料になっている。  
+しかし、まだ無料版に移行していない・・・。  
+
+### [VirtualBox](https://www.oracle.com/jp/virtualization/virtualbox/)とは。
+昔から無償利用可能だった。  
+今もそうなのだろうが、最近はどの仮想環境ツールも使っていない。  
+今更利用再開するつもりはない。  
+ということで、dockerだけが頼りだ。  
 
 
 ## 仮想環境運用
