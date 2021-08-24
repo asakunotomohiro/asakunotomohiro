@@ -100,6 +100,59 @@ ASIN：
 <a id="dockerCloudInfrastructure100003"></a>
 ### 5分でWebサーバーを起動する
 
+#### Dockerコンテナ起動
+書式：
+`docker コマンド 操作 オプション`  
+
+起動コマンド例）
+`docker run -dit --name my-apache-app -p 8080:80 -v "$PWD":/usr/local/apache2/htdocs/ httpd:2.4`  
+
+プロセス確認コマンド：
+`docker ps`  
+
+停止コマンド例）
+`docker stop my-apache-app`  
+様式：
+`docker stop [コンテナID]`  
+※コンテナIDには、上記プロセスコマンドで確認したプロセスID(コンテナID)を当てはめることもできる。  
+停止した後は、もう一度プロセス確認を行い、本当にプロセスが止まっているかを確かめる必要がある。  
+
+コンテナ再開例）
+`docker start my-apache-app`  
+
+ログの確認例）
+`docker logs my-apache-app`  
+
+コンテナ破棄(削除)例）
+`docker stop my-apache-app`  
+`docker rm my-apache-app`  
+`docker ps -a`  
+流れとして、
+1. コンテナを止める。
+1. コンテナを消す。
+1. コンテナ存在確認(オプション`-a`を付けることで停止コンテナも確認できる)。
+をすることで、物理的に消すことができる。  
+
+#### イメージ破棄
+コンテナの削除ではなく、コンテナに入っているイメージを消す。  
+
+下記でコンテナを起動したが、このときの末尾に付けている`httpd:2.4`は、**httpd**というイメージの**2.4**と言うバージョンでコンテナを起動していると言うこと。  
+`docker run -dit --name my-apache-app -p 8080:80 -v "$PWD":/usr/local/apache2/htdocs/ httpd:2.4`  
+この末尾を`rm`コマンドの引数に渡す。  
+
+個々のイメージ確認コマンド：
+`docker image ls`  
+
+イメージの削除コマンド：
+`docker image rm`  
+上記起動時に使う例をイメージ削除例に使う。  
+`docker image rm httpd:2.4`  
+
+また、起動時の末尾に`httpd:2.4`を付けたが、`httpd`だけの場合、削除も`httpd`になる。  
+`docker run -dit --name my-apache-app -p 8080:80 -v "$PWD":/usr/local/apache2/htdocs/ httpd`  
+`docker image rm httpd`  
+
+
 
 <a id="dockerCloudInfrastructure100002"></a>
 ### Dockerを利用できるサーバーを作る
