@@ -23,6 +23,12 @@ ASIN：B089VZXX63
 関連先URL：<https://shop.nikkeibp.co.jp/front/commodity/0000/279230/>  
 形式：単行本  
 
+以下、私の環境。
+```terminal
+$ docker --version
+Docker version 20.10.8, build 3967b7d
+$
+```
 
 <!-- 目次部分(リンクになるところ) -->
 <a id="nikkeibpDocker9784296106424contents"></a>
@@ -97,6 +103,9 @@ ASIN：
 
 <a id="dockerCloudInfrastructure100002"></a>
 ### Dockerを利用できるサーバーを作る
+AWS([アマゾン ウェブ サービス](https://aws.amazon.com/jp/what-is-aws/?nc1=f_cc))を利用する必要があるようだ。  
+[金かかる](https://aws.amazon.com/jp/free/?all-free-tier.sort-by=item.additionalFields.SortRank&all-free-tier.sort-order=asc&awsf.Free%20Tier%20Types=*all&awsf.Free%20Tier%20Categories=*all)よね・・・。  
+怖くて利用できないよ。  
 
 
 <a id="dockerCloudInfrastructure100001"></a>
