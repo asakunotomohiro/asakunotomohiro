@@ -9,6 +9,7 @@
 公式ページ：
 [docker](https://www.docker.com)  
 [ドッカーイメージ](https://hub.docker.com)  
+※[フ](https://twitter.com/search?q=%23フリーガイ)[リ](https://www.youtube.com/watch?v=OB3JeOMlB2s)[ー](https://eiga.com/movie/91247/)[ガ](https://www.20thcenturystudios.jp/movie/Freeguy.html)[イ](https://twitter.com/20thcenturyjp/status/1422391780671205397)が活躍できる場所を作るために、[アカウント](https://hub.docker.com/u/asakunotomohiro)を作成した。  
 
 
 ---
