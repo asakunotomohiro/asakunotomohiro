@@ -9,6 +9,15 @@
 * 参考にするか分からないが、とりあえず`makefile`で検索を掛けたら出てきたため、いったん保存の意味で以下に残しておく。  
 [東京大学情報基盤センタースーパーコンピューティング部門](https://www.cc.u-tokyo.ac.jp)の[makefile 入門](https://www.cc.u-tokyo.ac.jp/public/VOL6/No5/make-nyuumon.pdf)  
 
+2013/07/09での青物横丁案件では、リーダが50代だったのに、全く自分の仕事をしない癖して、私に残業をさせたがる人だったな。  
+しかも、残業作業を割り振らずに残業だけをさせようとするため、何もせずに過ごさなければならないという・・・さすがに帰った。  
+無理だった。  
+2013/10/17は、海浜幕張現場になったため、2時間以上かけて通勤する羽目になった(その翌週からはずっとそこが作業場所になるし・・・)。  
+何より、その日は、環境構築が成されていないのに行く羽目になったため、ほぼほぼ作業することがなく1日を過ごした記憶がある(ストレスで下痢ピーだったよ)。  
+翌週からの作業は、帰宅時間が日付変わるというくそみそな状況だった。  
+最終的には、現場のリーダから作業を割り振られなくなり、メンバ全員が定時上がりする結果になるという未来になるとは、そのとき誰が予想しただろうか。  
+なぜか、進捗はほぼ進んでおらず、リーダだけは残業しているのだが、仕事しているわけではないため、やっぱり進捗は進まないという・・・。  
+
 ---
 <a id="cplusplusEzoeIntroduction20191222book"></a>
 ## 参考書籍(1冊目)。
@@ -282,6 +291,73 @@ ASIN：
 <a id="cplusplusEzoeIntroductionEbook12001"></a>
 #### Make: ビルドシステム
 
+##### 依存関係を記述するルール
+GNU Makeでは、Makefileファイルにルールがある。  
+
+* 3つのルール  
+  * ターゲット(target)  
+    例）生成されるファイル名。  
+  * 事前要件(prerequisites)  
+    例）ターゲットを生成するために必要なファイル名。  
+  * レシピ(recipes)  
+    例）ターゲットを生成するために必要な動作。  
+
+```makefile
+ターゲット:事前要件
+[TAB文字]レシピ
+```
+
+ルール運用例用の状況
+```terminal
+$ ll
+total 8
+-rw-r--r--  1 asakunotomohiro  staff   0  9  4 15:31 hoge
+$ ll
+total 8
+-rw-r--r--  1 asakunotomohiro  staff   0  9  4 15:31 hoge
+$ cat hoge	←☆ターゲットを生成するための基になるファイル名が、この事前要件のファイルになる。
+$ cat hoge > boo	←☆事前要件のファイルからターゲットのファイルを生成するための動作として、レシピとなる。
+$ ll
+total 8
+-rw-r--r--  1 asakunotomohiro  staff   0  9  4 15:31 boo	←☆booを生成するため、このファイル名がターゲットとなる。
+-rw-r--r--  1 asakunotomohiro  staff   0  9  4 15:31 hoge
+$
+```
+
+以下、実際の作業
+```terminal
+$ ll	←☆現在の状況(booファイルなし)。
+total 24
+-rw-r--r--  1 asakunotomohiro  staff  25  9  4 15:40 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  27  9  4 15:40 hoge
+$ cat Makefile	←☆booを生成するためのmakeファイルの中身。
+boo:hoge
+	cat hoge > boo
+$ cat hoge	←☆生成元のhogeファイルの中身。
+echo "我はhogeなり。"
+$ make	←☆メイク実施。
+cat hoge > boo
+$ ll	←☆実行後の状況(booファイル生成済み)。
+total 32
+-rw-r--r--  1 asakunotomohiro  staff  27  9  4 15:42 boo	←☆これが今回のメイクコマンドで生成されたファイル。
+-rw-r--r--  1 asakunotomohiro  staff  25  9  4 15:40 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  27  9  4 15:40 hoge
+$ cat boo	←☆生成ファイルの中身。
+echo "我はhogeなり。"
+$
+```
+
+上記の実行後に、再度メイクコマンド実施。
+```terminal
+$ ll
+total 32
+-rw-r--r--  1 asakunotomohiro  staff  27  9  4 15:42 boo
+-rw-r--r--  1 asakunotomohiro  staff  25  9  4 15:40 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  27  9  4 15:40 hoge
+$ make	←☆booは最新だと言われ、メイクコマンドは流された。
+make: `boo' is up to date.
+$
+```
 
 <a id="cplusplusEzoeIntroductionEbook12002"></a>
 #### コンパイルと実行のまとめ
@@ -335,6 +411,136 @@ ASIN：
 <a name="makefileOreilly9784900900608"></a>
 ## 書籍：**make 改訂版** (A nutshell handbook)  
 
+<a id="makefileOreilly9707011"></a>
+### 付録A　クイックリファレンス
+
+<a id="makefileOreilly19971001"></a>
+#### コマンドライン
+様式：
+`make [-f メイクファイル] [オプション] [ターゲット] [マクロ定義]`  
+
+* マクロ定義  
+  `マクロ名 = 文字列`  
+
+* オプション  
+  * `-b`  
+    古いmake用に書かれたメイクファイルを受け付けるようにする。  
+  * `-d`
+    デバッグモードで実行する。  
+    make内部のフラグやファイルの最終更新時刻などの詳細な情報を表示する。  
+  * `-e`  
+    メイクファイル内で行われたマクロ定義を環境変数で置き換える。  
+  * [`-f`](#makefileOreillyOptionf)  
+    これに続く引数をメイクファイルとして扱う。  
+    ハイフン記号の場合は、標準入力として扱う。  
+    連続利用が可能で、複数の`-f`の後にファイル名を続けた場合、それらのファイルは連結して扱う。  
+  * `-i`  
+    エラーを無視する。  
+    メイクファイルに`.IGNORE:`を記述しても同じ効果がある。  
+  * `-k`  
+    エラー発生により、現在構築中のターゲットに関する作業を中止する。  
+    他のターゲットの構築は継続する。  
+  * [`-n`](#makefileOreillyOptionn)  
+    コマンド実行せずに、表示だけを行う(`@`から始まる行も表示する)。  
+  * `-p`  
+    マクロ定義・有効なサフィックス・サフィックスルール・メイクファイルエントリを表示する。  
+  * `-q`  
+    ターゲットが最新であれば`0`・それ以外は`0`以外のリターン値を返す。  
+  * `-r`  
+    デフォルトルールを使わない。  
+  * [`-s`](#makefileOreillyOptions)  
+    実行コマンドを表示しない。  
+    メイクファイルに`.SILENT:`を記述しても同じ効果がある。  
+  * `-t`  
+    構築コマンドを実行せずに、ターゲットファイルの更新時刻を最新に変更する。  
+
+
+<a name="makefileOreillyOptionf"></a>
+#### メイクファイル指定実行(オプション`make -f`)
+
+本来の名前とは違う名前で実行する。
+```terminal
+$ make -f makeTest_echo	←☆オプション付きにより、Makefile以外のファイル名でメイクコマンド実施が可能になった。
+echo "Makefileの作成勉強"
+Makefileの作成勉強
+$
+```
+
+<a name="makefileOreillyOptionn"></a>
+#### メイク実行コマンド表示オプション`make -n`)
+コマンド先頭に`@`を付けた場合、コマンド実行を抑止できる。  
+今回のオプションにより、そのコマンド実行を表示するようになる。  
+
+`@`なし実行。
+```terminal
+$ cat Makefile
+output:
+	echo "Makefileの作成勉強"
+$ make
+echo "Makefileの作成勉強"
+Makefileの作成勉強
+$
+```
+
+`@`あり実行。
+```terminal
+$ cat Makefile
+output:
+	@echo "Makefileの作成勉強"
+$ make
+Makefileの作成勉強
+$
+```
+
+オプションあり実行。
+```terminal
+$ cat Makefile
+output:
+	@echo "Makefileの作成勉強"
+$ make -n
+echo "Makefileの作成勉強"
+$
+```
+予想と違う結果になった・・・。  
+
+<a name="makefileOreillyOptions"></a>
+#### メイク実行コマンド抑止オプション`make -s`)
+
+オプションなしとオプションありの実行結果。
+```terminal
+$ cat makeTest_echo
+output:
+	echo "Makefileの作成勉強"
+$
+$ make -f makeTest_echo	←☆echoコマンドが表示されている。
+echo "Makefileの作成勉強"
+Makefileの作成勉強
+$ make -s -f makeTest_echo	←☆オプションを付けることで、echoコマンドが抑止されている。
+Makefileの作成勉強
+$
+```
+
+以下、メイクファイル内に抑止コマンド記述。
+```terminal
+$ cat makeTest_echo
+output:
+	echo "Makefileの作成勉強"
+
+.SILENT:	←☆これが抑止コマンド(特殊ターゲット)。
+$ make -f makeTest_echo
+Makefileの作成勉強
+$
+```
+
+
+<a id="makefileOreilly19971002"></a>
+#### メイクファイルの文法
+
+<a id="makefileOreilly19971003"></a>
+#### マクロ
+
+<a id="makefileOreilly19971004"></a>
+#### 特殊なターゲット
 
 <a id="makefileOreilly10007"></a>
 ### トラブルシューティング
@@ -359,6 +565,163 @@ ASIN：
 <a id="makefileOreilly10002"></a>
 ### マクロ
 
+<a id="makefileOreilly21001"></a>
+#### 文法
+等号を含む行はマクロ定義の行になる。  
+`CC=/usr/fred/bin/cc`  
+
+以下のように、文字列を引用符(`'`・`"`)で囲む必要は無い。  
+誤：`23 = "This is The (23)rd run"`  
+正：`23 = This is The (23)rd run`  
+※囲むこともできるが、囲った場合その引用符も文字列の一部と見なされる。  
+
+コメントは、`#`記号以降になる。  
+※`#`以前は定義内容になる。  
+
+1行が長い場合、短く区切り、行末に`\`記号を置くことで、次行に続くことを意味することができる。  
+
+空白文字(` `・`	`)は実行時に取り除かれる。  
+※等号の前にタブ記号は置けない。  
+※しかし、等号の前にタブ記号を置いても無視される(結局どっち？)。  
+
+<a id="makefileOreilly21002"></a>
+#### あらかじめ定義されているマクロ
+予約語のことだろう。  
+
+* 定義済みマクロ  
+  * `${CC}`  
+    Cコンパイラとして定義されている。  
+  * `${LD}`  
+    リンカとして定義されている。  
+
+```terminal
+$ cat Makefile
+output:
+	echo "Makefileの作成勉強"
+	echo ${CC}
+	echo ${LD}
+
+.SILENT:
+$ make
+Makefileの作成勉強
+cc
+ld
+$
+```
+
+
+<a id="makefileOreilly21003"></a>
+#### コマンドラインでのマクロ定義
+メイクファイル実行時に、マクロ定義を付与しておくことができる。  
+
+```terminal
+$ cat Makefile
+output:
+	echo ${MAKETEST}
+
+.SILENT:
+$ make "MAKETEST=本日は晴天なり本日は晴天なり"
+本日は晴天なり本日は晴天なり
+$
+```
+
+
+<a id="makefileOreilly21004"></a>
+#### シェル変数
+上記[コマンドライン]でのマクロ定義ではなく、シェル上で事前にマクロ定義しておくこともできる(`Bourne`・`Korn`シェルに限定されている？)。  
+
+```terminal
+$ cat Makefile
+output:
+	echo ${SHELLTESTMAKE}
+
+.SILENT:
+$ SHELLTESTMAKE=事前にシェルにてマクロ定義をしておく。
+$ make	←☆上記の事前定義を有効化していないため、空表示される。
+
+$ export SHELLTESTMAKE	←☆上記事前定義を有効化する。
+$ make -f makeTest_echo
+事前にシェルにてマクロ定義をしておく。
+$
+```
+
+<a id="makefileOreilly21005"></a>
+#### マクロ参照の優先順位
+優先順位が高い順に並べている。 　
+
+1. make実行用コマンドライン上で、makeコマンド名よりも後で定義されたマクロ。  
+1. メイクファイル内で定義されたマクロ。  
+1. 環境変数。  
+   これにはmakeを実行するコマンドライン上で、makeコマンド名よりも前に定義されたものも含む(`Bourne`・`Korn`シェル限定)。  
+1. makeによってあらかじめ内部定義された(デフォルトの)マクロ。  
+
+make実行時のオプション`-e`にて、優先順位を変更することができる。
+1. makeによってあらかじめ内部定義された(デフォルトの)マクロ(本来優先順位最下位)。  
+1. メイクファイル内で定義されたマクロ(本来優先順位2位)。  
+1. 環境変数(本来優先順位3位)。  
+1. make実行用コマンドライン上で、makeコマンド名よりも後で定義されたマクロ(本来優先順位1位)。  
+
+違うような気がする・・・検証が必要だな。 　
+
+<a id="makefileOreilly21006"></a>
+#### マクロ文字列の置換
+※全てのmakeコマンドで実行できるわけではない。  
+
+事前定義：
+`SRCS = defs.c redraw.c calc.c`  
+
+今回の置換をメイクファイルに記述する。  
+`ls ${SRCS:.c=.o}`  
+
+事前ファイル状況確認
+```terminal
+$ ll
+total 56
+-rw-r--r--  1 asakunotomohiro  staff    7  9  4 17:02 test.o
+-rw-r--r--  1 asakunotomohiro  staff    7  9  4 17:02 test.c
+-rw-r--r--  1 asakunotomohiro  staff   25  9  4 15:40 Makefile
+$
+```
+
+置換無し実行
+```terminal
+$ cat Makefile
+SRCS = test.c
+
+output:
+	ls *.c
+#	ls ${SRCS:.c=.o}
+
+.SILENT:
+$ make
+test.c
+$
+```
+※SRCSは、ターゲットなどから外で定義させておく必要があるようだ。  
+
+置換あり実行
+```terminal
+$ cat Makefile
+SRCS = test.c
+
+output:
+	ls *.c
+	ls ${SRCS:.c=.o}
+
+.SILENT:
+$ make
+test.c
+test.o
+$
+```
+※`ls ${SRCS:.c=.o}`を`ls ${*.c:.c=.o}`にした場合、全てのファイル名が拡張子など関係なく表示された。
+事前にマクロ定義しておくのは不便だ。  
+
+置換されない状況が発生するため、事前に動作確認などは必須になる(当然のことだが)。  
+
+<a id="makefileOreilly21007"></a>
+#### ターゲットやコンポーネントを表わす内部マクロ
+[付録A](#makefileOreilly9707011)の[内部マクロ](#makefileOreilly19971106)にてまとめられている。  
 
 <a id="makefileOreilly10001"></a>
 ### 簡単なメイクファイルを書く

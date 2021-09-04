@@ -1,0 +1,8 @@
+output:
+	echo "Makefileの作成勉強"
+	echo ${CC}
+	echo ${LD}
+	echo ${MAKETEST}
+	echo ${SHELLTESTMAKE}
+
+.SILENT:
