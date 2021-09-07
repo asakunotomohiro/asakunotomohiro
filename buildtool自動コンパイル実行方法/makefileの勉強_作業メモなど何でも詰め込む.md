@@ -561,6 +561,93 @@ $
 <a id="makefileOreilly10003"></a>
 ### サフィックスルール
 
+以下、例ではあるが、実際に環境を用意できなかった。
+```Makefile
+OBJS = test.o
+LIB = /usr/prj/lib/crtn.a
+
+program : ${OBJS} ${LIB}
+	${CC} -o $@ ${OBJS} ${LIB}
+
+.SILENT:
+```
+
+`program`：これは、**test.o**が最新であるかを確認し、最新であれば、実行しない。  
+実行する場合、**test.o**を生成できそうなファイルをカレントディレクトリから探し出す。  
+探し出すルールとして、サフィックスルールを用いる。  
+今回で言えば、**test.o**よりも新しい**test.c**が見つかった場合、サフィックスルールとしてCコンパイラを使おうとする。  
+
+```terminal
+$ ll
+total 72
+-rw-r--r--  1 asakunotomohiro  staff   105  9  7 16:43 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   992  9  7 16:43 test.o
+-rw-r--r--  1 asakunotomohiro  staff   116  9  7 16:35 test.c
+-rw-r--r--  1 asakunotomohiro  staff    86  9  7 16:33 asakuno.c
+$ make -f makeTest_cc
+$ ll
+total 96
+-rwxr-xr-x  1 asakunotomohiro  staff  8464  9  7 16:44 program*
+-rw-r--r--  1 asakunotomohiro  staff   105  9  7 16:43 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   992  9  7 16:43 test.o
+-rw-r--r--  1 asakunotomohiro  staff   116  9  7 16:35 test.c
+-rw-r--r--  1 asakunotomohiro  staff    86  9  7 16:33 asakuno.c
+$ ./program
+hello World. asakuno
+$
+```
+
+以下、別のコンパイル方法？
+```terminal
+$ ll
+total 64
+-rw-r--r--@ 1 asakunotomohiro  staff  105  9  7 16:43 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  116  9  7 16:35 test.c
+-rw-r--r--  1 asakunotomohiro  staff   86  9  7 16:33 asakuno.c
+$ make -f makeTest_cc test.o
+$ ll
+total 72
+-rw-r--r--  1 asakunotomohiro  staff  992  9  7 16:47 test.o
+-rw-r--r--@ 1 asakunotomohiro  staff  105  9  7 16:43 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  116  9  7 16:35 test.c
+-rw-r--r--  1 asakunotomohiro  staff   86  9  7 16:33 asakuno.c
+$
+```
+プログラムファイル(`program`)が作られると思ったが、違うようだ。  
+
+
+<a id="makefileOreilly31001"></a>
+#### What is サフィックスルール？
+以下、サフィックスルールを正確に記述した内容。
+```Makefile
+.SUFFIXES : .o .c .s
+
+.c.o :
+	$(CC) $(CFLAGS) -c $<
+
+.s.o :
+	$(AS) $(ASFLAGS) -o $@ $<
+```
+
+```Makefile
+OBJS = test.o
+#LIB = /usr/prj/lib/crtn.a
+	# ファイルが無いためエラーになる。
+
+program : ${OBJS} ${LIB}
+	${CC} -o $@ ${OBJS} ${LIB}
+
+.SILENT:
+```
+* 解説？  
+  1. `${OBJS}`と`${LIB}`を順番にターゲット扱いする。  
+     正確に言うならば、`${OBJS}`のコンポーネントである**test.o**をターゲットにする。  
+     `${LIB}`も同じで、**/usr/prj/lib/crtn.a**のコンポーネントをターゲットにする(私が構築できずにコメントアウトしているが)。  
+     また、依存関係の階層構造を下向きに調べるが、実際の構築作業は上向きに行う。  
+  1. このルールは何？  
+     なぜ書籍では、**iodat.o**ばかりに話を進める？他のは？  
+  1. makeは、*.oを作るために、サフィックスルールに従ってコマンド実行する？  
+  1. programが古ければ、新たに作り出すためのccコマンドがmakeによって実行される。  
 
 <a id="makefileOreilly10002"></a>
 ### マクロ
@@ -668,10 +755,10 @@ make実行時のオプション`-e`にて、優先順位を変更することが
 ※全てのmakeコマンドで実行できるわけではない。  
 
 事前定義：
-`SRCS = defs.c redraw.c calc.c`  
+例）`SRCS = defs.c redraw.c calc.c`  
 
 今回の置換をメイクファイルに記述する。  
-`ls ${SRCS:.c=.o}`  
+例）`ls ${SRCS:.c=.o}`  
 
 事前ファイル状況確認
 ```terminal

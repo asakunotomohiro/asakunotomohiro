@@ -1,0 +1,8 @@
+OBJS = test.o
+#LIB = /usr/prj/lib/crtn.a
+	# ファイルが無いためエラーになる。
+
+program : ${OBJS} ${LIB}
+	${CC} -o $@ ${OBJS} ${LIB}
+
+.SILENT:
