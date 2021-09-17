@@ -47,14 +47,21 @@ Mac上でWindowsを動かせることで有名な老舗仮想環境ツール。
 
 <a id="virtualityPerlcontents"></a>
 ### [Perl](https://www.perl.org)
+現時点で2種類ある。  
+
+* 仮想環境管理ツール
+  * [plenv](#virtualityPerlplenv)
+  * [perlbrew](#virtualityPerlperlbrew)
 
 
 <a name="virtualityPerlplenv"></a>
 #### Perlのplenv
+シェルで管理するため、[perlbrew](#virtualityPerlperlbrew)より処理速度は速いようだ。  
 
 
 <a name="virtualityPerlperlbrew"></a>
 #### Perlのperlbrew
+上記[plenv](#virtualityPerlplenv)に比べて処理が遅い。  
 
 
 <a id="virtualityEnvironmentcontents"></a>
