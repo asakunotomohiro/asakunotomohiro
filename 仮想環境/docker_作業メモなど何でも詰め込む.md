@@ -204,6 +204,92 @@ $
 
 一応ブラウザで<http://localhost/>を打ち込むことで、チュートリアルなるものが開いた。  
 
+#### Hello World取得及び起動。
+よく分からないが、チュートリアル通りに取得した。
+```terminal
+$ docker run hello-world
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+b8dfde127a29: Pull complete 
+Digest: sha256:61bd3cb6014296e214ff4c6407a5a7e7092dfa8eefdbbec539e133e97f63e09f
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+
+$ docker ps --all
+CONTAINER ID   IMAGE                    COMMAND                  CREATED          STATUS                      PORTS                               NAMES
+af896539e832   hello-world              "/hello"                 15 seconds ago   Exited (0) 14 seconds ago                                       competent_tereshkova
+fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"   25 minutes ago   Up 25 minutes               0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
+$
+```
+取り合えず、**hello-world**のプロセスが立ち上がっているのは確認できた。  
+
+コンテナの確認？
+```terminal
+$ docker container ls
+CONTAINER ID   IMAGE                    COMMAND                  CREATED          STATUS          PORTS                               NAMES
+fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"   27 minutes ago   Up 27 minutes   0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
+$
+```
+これは結局何？  
+
+#### Hello World終了・・・できず。
+なぜか終了できない。
+```terminal
+$ docker ps --all
+CONTAINER ID   IMAGE                    COMMAND                  CREATED          STATUS                     PORTS                               NAMES
+af896539e832   hello-world              "/hello"                 4 minutes ago    Exited (0) 4 minutes ago                                       competent_tereshkova
+fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"   30 minutes ago   Up 30 minutes              0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
+$ docker stop af896539e832
+af896539e832
+$ echo $?
+0
+$ docker ps --all
+CONTAINER ID   IMAGE                    COMMAND                  CREATED          STATUS                     PORTS                               NAMES
+af896539e832   hello-world              "/hello"                 5 minutes ago    Exited (0) 4 minutes ago                                       competent_tereshkova
+fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"   30 minutes ago   Up 30 minutes              0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
+$
+```
+プロセスが終了しないのは何故？  
+
+#### Hello World削除
+削除は成功したが、終了させるたびに削除するのでは、効率が悪いというか何というか・・・起動するたびに取得する必要がでてくるわけで、使い物にならないぞ、ドッカー。
+```terminal
+$ docker ps --all
+CONTAINER ID   IMAGE                    COMMAND                  CREATED          STATUS                     PORTS                               NAMES
+af896539e832   hello-world              "/hello"                 6 minutes ago    Exited (0) 6 minutes ago                                       competent_tereshkova
+fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"   32 minutes ago   Up 32 minutes              0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
+$ docker rm af896539e832
+af896539e832
+$ docker ps --all	←☆ハローワールドが消えている。
+CONTAINER ID   IMAGE                    COMMAND                  CREATED          STATUS          PORTS                               NAMES
+fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"   32 minutes ago   Up 32 minutes   0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
+$
+```
+
+#### 公式の解説
+[導入ガイドのPDF](http://docker.jp/PDF/docker-getting-started-guide-for-mac.pdf)  
+
+
 <a id="dockerCloudInfrastructure100001"></a>
 ### コンテナの仕組みと利点
 
