@@ -17,6 +17,7 @@ Mac上でWindowsを動かせることで有名な老舗仮想環境ツール。
     注意：**pyenv**非推奨。  
   * [Perl](#virtualityPerlcontents)の[plenv](https://perldoc.jp/docs/articles/github.com/tokuhirom/plenv/blob/master/README.md)・[perlbrew](https://perldoc.jp/docs/modules/App-perlbrew-0.10/bin/perlbrew.pod)  
     どちらかのみ使える(片方はアンインストール)。  
+  * [Ruby](#virtualityRubycontents)の[rbenv](https://www.ruby-lang.org/ja/downloads/)・[RVM](#virtualityRubyrvm)  
 
 
 <a id="virtualityDockercontents"></a>
@@ -62,6 +63,25 @@ Mac上でWindowsを動かせることで有名な老舗仮想環境ツール。
 <a name="virtualityPerlperlbrew"></a>
 #### Perlのperlbrew
 上記[plenv](#virtualityPerlplenv)に比べて処理が遅い。  
+
+
+<a id="virtualityRubycontents"></a>
+### [Ruby](https://www.ruby-lang.org/ja/)
+現時点で2種類ある。  
+
+* 仮想環境管理ツール(Mac用)  
+  * [rbenv](#virtualityRubyrbenv)  
+  * [RVM](#virtualityRubyrvm)  
+
+
+<a name="virtualityRubyrbenv"></a>
+#### Rubyのrbenv
+[rbenv](https://github.com/rbenv/rbenv)
+
+
+<a name="virtualityRubyrvm"></a>
+#### RubyのRVM
+[Ruby Version Manager (RVM)](http://rvm.io)  
 
 
 <a id="virtualityEnvironmentcontents"></a>
