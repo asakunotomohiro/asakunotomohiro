@@ -10,6 +10,8 @@
 
 再開の目処は立っていない。  
 と言うか、めぼしい大容量ソフトウェアを削除したため、大きなコトは何も出来ない・・・悲しい。  
+⇒作業再開2021/09/20
+端末再起動により、空き容量が700GB以上に増えた。むしろ、戻った。  
 
 
 ---
@@ -169,6 +171,38 @@ AWS([アマゾン ウェブ サービス](https://aws.amazon.com/jp/what-is-aws/
 [金かかる](https://aws.amazon.com/jp/free/?all-free-tier.sort-by=item.additionalFields.SortRank&all-free-tier.sort-order=asc&awsf.Free%20Tier%20Types=*all&awsf.Free%20Tier%20Categories=*all)よね・・・。  
 怖くて利用できないよ。  
 
+再度インストールしたときに、ソフトウェア画面に`docker run -d -p 80:80 docker/getting-started`のコマンドが表示されたため、実行した。
+```terminal
+$ docker run -d -p 80:80 docker/getting-started
+Unable to find image 'docker/getting-started:latest' locally
+latest: Pulling from docker/getting-started
+540db60ca938: Pull complete 
+0ae30075c5da: Pull complete 
+9da81141e74e: Pull complete 
+b2e41dd2ded0: Pull complete 
+7f40e809fb2d: Pull complete 
+758848c48411: Pull complete 
+23ded5c3e3fe: Pull complete 
+38a847d4d941: Pull complete 
+Digest: sha256:10555bb0c50e13fc4dd965ddb5f00e948ffa53c13ff15dcdc85b7ab65e1f240b
+Status: Downloaded newer image for docker/getting-started:latest
+fd6eccf949f1200940e4bd39f6bc959ece69f0cb3d907616923ef7a60a733e6c
+$ echo $?
+0
+$ docker --version
+Docker version 20.10.8, build 3967b7d
+$ docker-compose --version
+docker-compose version 1.29.2, build 5becea4c
+$ docker-machine --version	←☆なぜにない？
+-bash: docker-machine: command not found
+$ docker ps --all	←☆コンテナ起動確認。
+CONTAINER ID   IMAGE                    COMMAND                  CREATED         STATUS         PORTS                               NAMES
+fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"   7 minutes ago   Up 7 minutes   0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
+$
+```
+これでコンテナが立ち上がったとのことだが、どういう意味？  
+
+一応ブラウザで<http://localhost/>を打ち込むことで、チュートリアルなるものが開いた。  
 
 <a id="dockerCloudInfrastructure100001"></a>
 ### コンテナの仕組みと利点
