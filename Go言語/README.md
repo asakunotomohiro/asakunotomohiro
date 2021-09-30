@@ -4,7 +4,9 @@
 
 <a name="algorithmHowToUseTheBranch"></a>
 ## ブランチの利用方法
-アルゴリズムの勉強用に、まずは、構造化プログラミングの勉強を行う。  
+ここのブランチは、書籍のアルゴリズムを勉強するのに使う。  
+また、具体的なアルゴリズムの種類は、下記書籍の目次チャプターに限定する。  
+※チャプターごとにブランチを分けていく。  
 
 
 <a name="algorithmHowToStudy"></a>
@@ -14,6 +16,10 @@
 [とほほのGo言語入門](https://www.tohoho-web.com/ex/golang.html)  
 [Go言語の記述の迷いどころについて](https://zenn.dev/nobonobo/articles/19c84c231aff46)  
 
+英語版で、[Learning Go](https://www.oreilly.com/library/view/learning-go/9781492077206/)が2021/03/02(?)に出版されている。  
+英語版を買う勇気が無い・・・日本語版が欲しい。数年後だろうな・・・。  
+それにしても[オライリージャパン](https://www.oreilly.co.jp/index.shtml)は、電子版をPDFなど自社販売にこだわっているが、英語版はKindle版など選択肢あるんだな。  
+
 
 <a name="algorithmDevelopmentEnvironment"></a>
 ## 開発環境
@@ -22,50 +28,41 @@
 そうならないように、Vimエディタの環境も整備していこうと思う。  
 
 保存時に[インポート](https://pkg.go.dev/golang.org/x/tools/cmd/goimports)の変更が行われるはずなのに、動かなくなった。  
-```terminal
-$ go get golang.org/x/tools/cmd/goimports
-go: downloading golang.org/x/tools v0.1.7
-go: downloading golang.org/x/sys v0.0.0-20210809222454-d867a43fc93e
-go get: installing executables with 'go get' in module mode is deprecated.
-    Use 'go install pkg@version' instead.
-    For more information, see https://golang.org/doc/go-get-install-deprecation
-    or run 'go help get' or 'go help install'.
-$ echo $?
-0
-$
-```
-成功しているように見えて失敗している？  
-[go get](https://golang.org/doc/go1.16#go-command)は、非推奨？  
+[フォーマット](https://pkg.go.dev/cmd/gofmt)も動かない。  
 
+<a name="algorithmCheckTheStatusOfTheActualWorkingEnvironment"></a>
+<details><summary>実際に作業する環境の状況確認</summary>
+
+* 勉強環境。  
+  * 勉強環境のコンパイルバージョン：go1.17  
 ```terminal
-$ go install golang.org/x/tools/cmd/goimports
-go install: version is required when current directory is not in a module
-    Try 'go install golang.org/x/tools/cmd/goimports@latest' to install the latest version
-$ go install golang.org/x/tools/cmd/goimports@latest	←☆インストール実施。
-$ echo $?
-0
+$ go version
+go version go1.17.1 darwin/amd64
 $
 ```
 
-以下、インストールしているのは確認できている。
-```terminal
-$ ll $HOME/.local/share/vim-lsp-settings/servers
-total 0
-drwxr-xr-x   3 asakunotomohiro  staff   96  9 30 01:48 gopls/
-drwxr-xr-x   4 asakunotomohiro  staff  128  9 17 13:16 pylsp-all/
-drwxr-xr-x   3 asakunotomohiro  staff   96  9 16 02:27 efm-langserver/
-drwxr-xr-x   8 asakunotomohiro  staff  256  9 16 02:24 clangd/
-drwxr-xr-x   9 asakunotomohiro  staff  288  7 25 17:49 omnisharp-lsp/
-drwxr-xr-x   4 asakunotomohiro  staff  128  2  3  2021 pyls-all/
-drwxr-xr-x  13 asakunotomohiro  staff  416  9  7  2020 eclipse-jdt-ls/
-$
-```
+  * プログラムファイルの拡張子：`*.go`  
+    <https://play.golang.org>  
+  * 実行方式：コンパイラ方式  
+  * 標準の文字コード(プログラムファイル)：UTF-8？  
+  * 文字コードの扱い：UTF-8  
+    runeは、Unicode(符号化文字集合)を扱う。  
+  * 文字区切り(行末記号)：波括弧`{}`の位置・要は改行(セミコロンなど行末に付けるものはない)  
+    セミコロン`;`を付けても動く。  
+  * インデント：タブ文字・波括弧`{}`の位置  
+    `gofmt -w`を使うこと(フォーマットが掛けられて保存される)。  
 
-だめだ。  
-全く解決できない。  
+  * 標準の出力関数：
+    `fmt.Print`(出力後の改行なし)
+    `fmt.Println`(出力後の改行あり)
+  * 標準のフォーマット関数：
+    `fmt.Printf`(書式付き出力)  
+  * 単数行コメント方法：`//`  
+  * 複数行コメント方法：`/* 〜 */`  
+  * デバッガ機能(デバッグ技法)：  
+　　例）`gdb`・`perldebug`・`pdb`など。  
 
-私がviエディタを使い出して10年とは言えない年月を費やしているのに、未だに使いこなせない。  
-私には時期尚早なエディタなのだろう・・・素直にIDEに手を出そうかな・・・情けない。  
+</details>
 
 
 <a name="algorithmTextbookLearnedinPythonBook"></a>
@@ -74,17 +71,19 @@ $
 > エンジニアの基礎体力を身につける  
 
 <a name="basicKnowledgeFiveTypesOfStudyRange"></a>
+<details><summary>基礎知識5種類の項目</summary>
+
 ※プログラミングに使う基礎知識を統一する(簡単に済ませられる量に絞り込む)。  
 * 基礎知識5種類  
-  * [x] [変数](#variable変数)2021/08/07  
-  * [x] [配列](#arrangement配列)2021/09/28  
-  * [x] [条件分岐](#Conditional条件分岐)2021/09/29  
-  * [x] [繰り返し](#repetition繰り返し)2021/09/29  
-  * [x] [関数](#function関数)2021/09/29  
+  * [x] [変数](#variable変数)  
+  * [x] [配列](#arrangement配列)  
+  * [x] [条件分岐](#Conditional条件分岐)  
+  * [x] [繰り返し](#repetition繰り返し)  
+  * [x] [関数](#function関数)  
+
+</details>
 
 <a name="algorithmTextbookLearnedinPythonContents"></a>
-<details><summary>アルゴリズムの勉強項目</summary>
-
 * [アルゴリズム勉強目次](#algorithmTextbookLearnedinPython)  
   * [x] [Chapter 1 プログラミングの基礎知識](#basicKnowledgeFiveTypesOfStudyRange)  
   * [ ] [Chapter 2 プログラミングの力を養う](#algorithmTextbookLearnedinPythonChapter2)  
@@ -98,7 +97,6 @@ $
   * Appendix 2 テキストエディタと統合開発環境
   * Appendix 3 Pythonの記述ルール
 
-</details>
 
 <a name="breakingAwayFromBasicKnowledge"></a>
 <details><summary>応用知識の項目</summary>
@@ -108,7 +106,7 @@ $
 基礎知識5種類の勉強は、アルゴリズムの勉強用に特化していたが、この部分は、通常開発ができる範囲に手を広げる。  
 
 * 基礎知識5種類の範囲を広げる  
-  * [ ] [変数](#practicaluseVariable変数)  
+  * [x] [変数](#practicaluseVariable変数)  
   * [ ] [配列](#practicaluseArrangement配列)  
   * [ ] [条件分岐](#practicaluseConditional条件分岐)  
   * [ ] [繰り返し](#practicaluseRepetition繰り返し)  
@@ -150,22 +148,20 @@ $
   * [x] 手順2-2. `helloWorld.[言語用の拡張子]`のファイルを作り、おなじみ"Hello World."プログラムを作る。  
   * [x] 手順2-3. main関数不要であれば、"**実行済み**"ディレクトリを削除すること。  
   * [x] 手順2-4. コミットする。  
-  * [ ] 手順3. 各ディレクトリで、5種類の"絶対的に勉強する一覧"を箇条書きごとに勉強する。  
+  * [x] 手順3. 各ディレクトリで、5種類の"絶対的に勉強する一覧"を箇条書きごとに勉強する。  
     * 以下、5種類の内訳。  
       ※そのとき、(できる限り)プログラムファイルに[モードライン](../エディタ活用メモ/Vimエディタ_作業メモなど何でも詰め込む.md)を記載する。  
-      `/* vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=go noexpandtab: */`  
       ※チェックリストは上記にある。  
       変数  
       配列  
       条件分岐  
       繰り返し  
       関数  
-  * [ ] 手順3-1. 箇条書きごとにコミット実施する。  
-  * [ ] 手順4. 1つのプログラミング言語で、手順3の勉強1種類を終えた時に、次のプログラミング言語に移る。  
-         (細かく分けることでやる気が維持される・・・はず)  
-  * [ ] 手順4-1. 今回のプログラミング言語に戻ってきたことにより、次の箇条書きに移り、勉強を継続(再開)する。  
-  * [ ] 手順5. 上記、5種類の基礎知識を終わるまで繰り返す。  
-  * [ ] 手順6. 5種類の基礎知識終了にて、"study2programming"ブランチにマージする。  
+  * [x] 手順3-1. 箇条書きごとにコミット実施する。  
+  * [x] 手順4. 1つのプログラミング言語で、手順3の勉強1種類を終えた時に、次のプログラミング言語に移る。  
+  * [x] 手順4-1. 今回のプログラミング言語に戻ってきたことにより、次の箇条書きに移り、勉強を継続(再開)する。  
+  * [x] 手順5. 上記、5種類の基礎知識を終わるまで繰り返す。  
+  * [x] 手順6. 5種類の基礎知識終了にて、"study2programming"ブランチにマージする。  
 
 </details>
 
@@ -178,14 +174,15 @@ $
 
 * 以下、手順。  
   * [x] 手順1. 勉強用のブランチに移動する(上記[目次](#algorithmTextbookLearnedinPythonContents)の1チャプター分専用ブランチとする)。  
-  * [ ] 手順2. ルートディレクトリのひな形ディレクトリ配下の必要なディレクトリをコピーする。  
+  * [x] 手順2. ルートディレクトリのひな形ディレクトリ配下の必要なディレクトリをコピーする。  
     **Pythonで学ぶアルゴリズムの教科書 一生モノの知識と技術を身につける** ディレクトリ配下の必要なチャプター用ディレクトリ。  
-  * [ ] 手順3. 当ファイル(`README.md`)の書き換えを行う。  
-    [ ] アルゴリズムの勉強用に変更する。  
-    [ ] アルゴリズムの勉強用項目を出すが、基礎知識5種類の勉強項目は隠す(`details`・`summary`)。  
-  * [ ] 編集後、コミットする。  
+  * [x] 手順3. 当ファイル(`README.md`)の書き換えを行う。  
+    [x] アルゴリズムの勉強用に変更する。  
+    [x] アルゴリズムの勉強用項目を出すが、基礎知識5種類の勉強項目は隠す(`details`・`summary`)。  
+  * [x] 編集後、コミットする。  
   * [ ] 手順4. 各ディレクトリで、チャプタごとに勉強を進める。  
     ※そのとき、(できる限り)プログラムファイルに[モードライン](https://vim-jp.org/vim-users-jp/2009/06/02/Hack-20.html)を記載する。  
+      `/* vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=go noexpandtab: */`  
     ※チェックリストは上記にある。  
     Chapter 2 プログラミングの力を養う  
     Chapter 3 データ構造を学ぶ  
@@ -199,72 +196,6 @@ $
 
 </details>
 
-
-<a name="algorithmCheckTheStatusOfTheActualWorkingEnvironment"></a>
-## 実際に作業する環境の状況確認
-
-* 勉強環境。  
-  * 勉強環境のコンパイルバージョン：go1.17  
-```terminal
-$ go version
-go version go1.17.1 darwin/amd64
-$
-```
-
-  * プログラムファイルの拡張子：`*.go`  
-    <https://play.golang.org>  
-  * 実行方式：コンパイラ方式  
-  * 標準の文字コード(プログラムファイル)：UTF-8？  
-  * 文字コードの扱い：UTF-8  
-    runeは、Unicode(符号化文字集合)を扱う。  
-  * 文字区切り(行末記号)：波括弧`{}`の位置・要は改行(セミコロンなど行末に付けるものはない)  
-    セミコロン`;`を付けても動く。  
-  * インデント：タブ文字・波括弧`{}`の位置  
-    `gofmt`を使うこと。  
-```terminal
-$ cat test.go
-package main
-
-func main(){
-	fmt.Println("hello world.")
-	}
-$ gofmt test.go
-package main
-
-func main() {
-	fmt.Println("hello world.")
-}
-$
-```
-フォーマットが掛けられた。  
-
-  * 標準の出力関数：  
-    `fmt.Print`(出力後の改行なし)
-    `fmt.Println`(出力後の改行あり)
-  * 標準のフォーマット関数：`fmt.Printf`(書式付き出力)  
-  * 単数行コメント方法：`//`  
-  * 複数行コメント方法：`/* 〜 */`  
-  * デバッガ機能(デバッグ技法)：  
-　　例）`gdb`・`perldebug`・`pdb`など。  
-
-<details><summary>Go環境のアップグレード実施</summary>
-
-```terminal
-$ brew upgrade go
-Updating Homebrew...
-==> Auto-updated Homebrew!
-Updated 1 tap (homebrew/core).
-==> Updated Formulae
-Updated 1 formula.
-
-Warning: go 1.17.1 already installed
-$ echo $?
-0
-$
-```
-すでに最新版が導入済みとのこと。  
-
-</details>
 
 <a name="algorithmHelloWorld"></a>
 ### ハローワールドプログラム
@@ -332,73 +263,8 @@ $
 そのため、1つ1つを最小限に絞り込み、1つを10分前後の勉強時間に収まるように気をつけること。  
 ※現時点で守れていないため、何とかして短い時間に抑え、アルゴリズムの勉強を本格的に勉強できるように考慮すること。  
 
+
 <a name="variable変数"></a>
-* [変数](#variable変数sub)  
-  * 変数の宣言方法  
-    数値の代入  
-    文字列の代入  
-    代入したそれらの出力  
-  * 代入した値の変更方法  
-    変数を用いた計算  
-    * 計算用演算子の説明  
-    * データ型の説明  
-      数値-整数型  
-      数値-小数型  
-      文字列  
-      論理値  
-    * データ型の変換(キャスト)  
-  * ※スコープは"関数"で説明する。  
-
-<a name="arrangement配列"></a>
-* [配列(リスト)](#arrangement配列sub)  
-  * 宣言方法  
-    要素  
-    要素数  
-    添え字(インデックス)  
-  * 要素追加方法  
-  * 2次元配列  
-  * ※取り出しは"for"で説明する。  
-
-<a name="Conditional条件分岐"></a>
-* [条件分岐](#Conditional条件分岐sub)  
-  * if文  
-    条件式  
-    * if文からの派生  
-      if〜elif〜else  
-    * 演算子  
-      論理演算子  
-      比較演算子  
-
-<a name="repetition繰り返し"></a>
-* [繰り返し](#repetition繰り返しsub)  
-  * for文  
-    条件式  
-    多重(入れ子)利用  
-    break  
-    continue  
-    拡張for文  
-    　例）range  
-    配列からの取り出し。  
-  * while文  
-    条件式  
-    無限ループ  
-
-<a name="function関数"></a>
-* [関数](#function関数sub)  
-  書式  
-  引数  
-  戻り値  
-  * 組み合わせ  
-    引数無し-戻り値無し  
-    引数あり-戻り値無し  
-    引数無し-戻り値あり  
-    引数あり-戻り値あり  
-  * 変数の有効範囲(スコープ)  
-    グローバル変数  
-    ローカル変数  
-
-
-<a name="variable変数sub"></a>
 <details><summary>実際の変数の勉強</summary>
 
 ### 変数
@@ -505,63 +371,6 @@ func main() {
 |string||要素は`byte`型|
 |bool||`true`・`false`の2種類のみ|
 
-<details><summary>今回のアルゴリズムの勉強に関係ないのが多数</summary>
-
-* 整数型  
-
-|  型  | 説明 | 範囲 |
-|------|------|------|
-|uint8|符号なし8ビット整数|0〜255|
-|uint16|符号なし16ビット整数|0〜65535|
-|uint32|符号なし32ビット整数|0〜4294967295|
-|uint64|符号なし64ビット整数|0〜18446744073709551615|
-|int8|符号あり8ビット整数|-128〜127|
-|int16|符号あり16ビット整数|-32768〜32767|
-|int32|符号あり32ビット整数|-2147483648〜2147483647|
-|int64|符号あり64ビット整数|-9223372036854775808〜9223372036854775807|
-|uint|32ビットまたは64ビットの符号なし整数(システム依存)|
-|int|32ビットまたは64ビットの符号あり整数(システム依存)|
-|uintptr|ポインタ値をそのまま保存するのに十分な大きさの符号なし整数|
-|byte|バイトを表現する符号なし8ビット整数|0〜255|
-|rune|Unicodeを表現する符号あり32ビット整数|-2147483648〜2147483647|
-
-`long`型がなくて驚く。  
-
-* 浮動小数点型(実数型)  
-
-|  型  | 説明 | 範囲 |
-|------|------|------|
-|float32|32ビット浮動小数点数|IEEE-754|
-|float64|64ビット浮動小数点数|IEEE-754|
-
-* 文字列型
-0文字以上の文字からなる文字列の値を指す。  
-型は`string`。  
-要素は、`byte`型の配列扱いするため、`b = "hoge"`の場合、`b[0]==h``b[3]==e`になる。  
-要素数は、`len()`関数で調べることができる。  
-多バイトの場合は、1文字3バイトのようだ。  
-
-* 真偽型  
-
-|  型  | 説明 | 範囲 |
-|------|------|------|
-|true|比較した結果が等しければ`true`になる。|
-|false|比較した結果が等しくなければ`false`になる。|
-
-```go:
-func main() {
-	hoge := "hoge"
-
-	fmt.Println(hoge == "hoge")		// true
-	fmt.Println(hoge == "ho ge")	// false
-}
-```
-
-Go言語での真偽値は、この2種類しか存在しない。  
-※他のプログラミング言語では、`1`とか`0`で代替する。もしくは、補える場合がある。  
-
-</details>
-
 
 <a name="subVariable5"></a>
 #### 変数値を使った計算方法
@@ -612,19 +421,13 @@ func main() {
 
 * [ ] 定数  
 * [ ] データ型  
-  * [ ] 整数(`long`など)  
+  * 整数(`long`など)  
     **long**型はない。  
-  * [ ] 浮動小数点型(`double`など)  
+  * 浮動小数点型(`double`など)  
     **double**型もない。  
   * [x] 型推論  
     Goでは型推論利用が一般的なようだ。  
-  * [x] 複素数型  
-
-|  型  | 説明 | 範囲 |
-|------|------|------|
-|complex64|float32の実数部と虚数部を持つ複素数|
-|complex128|float128の実数部と虚数部を持つ複素数|
-
+  * [x] [複素数型](#practicaluseVariableDatatypeComplexnumber)  
   * [ ] 配列型  
   * [ ] スライス型  
   * [ ] 構造体型  
@@ -660,7 +463,7 @@ func main() {
 </details>
 
 
-<a name="arrangement配列sub"></a>
+<a name="arrangement配列"></a>
 <details><summary>実際の配列の勉強</summary>
 
 ### 配列
@@ -725,6 +528,7 @@ func main() {
 }
 ```
 ※末尾の`;`はなくても動く。  
+
 
 <a name="subArrangement3"></a>
 #### 二次元配列の宣言方法
@@ -819,7 +623,7 @@ fmt.Println(slicearray[0][0])	// HOGE
 </details>
 
 
-<a name="Conditional条件分岐sub"></a>
+<a name="Conditional条件分岐"></a>
 <details><summary>実際の条件分岐の勉強</summary>
 
 ### 条件分岐
@@ -932,7 +736,7 @@ func main() {
 </details>
 
 
-<a name="repetition繰り返しsub"></a>
+<a name="repetition繰り返し"></a>
 <details><summary>実際の繰り返しの勉強</summary>
 
 ### 繰り返し
@@ -947,13 +751,12 @@ func main() {
     * [x] continue  
   * [x] [真偽条件での繰り返し](#subRepetition6)  
     [x] [基本構造例：while( 条件式 )](#subRepetition6)  
-    Goにwhileは存在しない。  
+    Goにwhileは存在しない(`for`で代用)。  
     [x] [無限ループ](#subRepetition7)  
 
 
 <a name="subRepetition1"></a>
 #### 繰り返し
-様式：
 
 
 <a name="subRepetition2"></a>
@@ -1174,7 +977,7 @@ func main() {
 </details>
 
 
-<a name="function関数sub"></a>
+<a name="function関数"></a>
 <details><summary>実際の関数の勉強</summary>
 
 ### 関数
@@ -1318,7 +1121,6 @@ int型に収まらない桁数だと思うのに、普通に表示されるの�
   * [ ] 可変長引数  
   * [ ] 再帰関数  
   * [ ] 高階関数  
-    変数の応用部分で説明する？  
 * オブジェクト指向  
   * [ ] クラスの定義  
   * [ ] フィールド  
@@ -1346,13 +1148,13 @@ int型に収まらない桁数だと思うのに、普通に表示されるの�
   基礎的なプログラミングの力を養っていく。  
   例えば、配列利用の関数定義・繰り返し・再帰関数・条件分岐など。  
   以下、各項目(目次)。  
-  [平均値を求める。](#findTheAverageValueChapter2)  
-  [1からnまで足し合わせる。](#addFrom1tonChapter2)  
-  [九九の式を出力する。](#outputTheMultiplicationTableChapter2)  
-  [素数を求める。](#findAPrimeNumberChapter2)  
-  [nの階乗を求める。](#findTheFactorialOfNChapter2)  
-  [エラトステネスの篩](#eratosthenesSieveChapter2)  
-  [n進法を理解する。](#understandnAryNotationChapter2)  
+  [ ] [平均値を求める。](#findTheAverageValueChapter2)  
+  [ ] [1からnまで足し合わせる。](#addFrom1tonChapter2)  
+  [ ] [九九の式を出力する。](#outputTheMultiplicationTableChapter2)  
+  [ ] [素数を求める。](#findAPrimeNumberChapter2)  
+  [ ] [nの階乗を求める。](#findTheFactorialOfNChapter2)  
+  [ ] [エラトステネスの篩](#eratosthenesSieveChapter2)  
+  [ ] [n進法を理解する。](#understandnAryNotationChapter2)  
 <a name="algorithmTextbookLearnedinPythonChapter3"></a>
 * [Chapter3 データ構造を学ぶ](#learnDataStructuresOverviewChapter3)  
   今までに勉強した配列を発展させる。  
@@ -1433,26 +1235,34 @@ int型に収まらない桁数だと思うのに、普通に表示されるの�
   * [エラトステネスの篩](#eratosthenesSieveChapter2)  
   * [n進法を理解する。](#understandnAryNotationChapter2)  
 
+
 <a name="findTheAverageValueChapter2"></a>
 #### 平均値を求める。
+
 
 <a name="addFrom1tonChapter2"></a>
 #### 1からnまで足し合わせる。
 
+
 <a name="outputTheMultiplicationTableChapter2"></a>
 #### 九九の式を出力する。
+
 
 <a name="findAPrimeNumberChapter2"></a>
 #### 素数を求める。
 
+
 <a name="findTheFactorialOfNChapter2"></a>
 #### nの階乗を求める。
+
 
 <a name="eratosthenesSieveChapter2"></a>
 #### エラトステネスの篩
 
+
 <a name="understandnAryNotationChapter2"></a>
 #### n進法を理解する。
+
 
 <a name="learnDataStructuresOverviewChapter3"></a>
 ### データ構造を学ぶ
@@ -1635,9 +1445,97 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 基礎知識5種類だけでは不足する知識を補う。  
 
 * 応用部分  
-  * 何を勉強したか記載する。  
+  <a name="practicaluseVariable変数"></a>
+  * [変数の応用利用](#practicaluseVariableContents)
   * 並行処理(ゴルーチン)  
 
+
+<a name="practicaluseVariableContents"></a>
+### 変数の応用利用
+
+* 説明一覧  
+  * [データ型](#practicaluseVariableDatatype)
+
+
+
+<a name="practicaluseVariableDatatype"></a>
+#### データ型
+
+* データ型一覧  
+  * [整数型](#practicaluseVariableDatatypeInteger)
+  * [浮動小数点型](#practicaluseVariableDatatypeFloatingpointnumber)
+  * [文字列型](#practicaluseVariableDatatypeString)
+  * [真偽型](#practicaluseVariableDatatypeFalsevalu)
+  * [複素数型](#practicaluseVariableDatatypeComplexnumber)
+
+<a name="practicaluseVariableDatatypeInteger"></a>
+##### 整数型
+
+|  型  | 説明 | 範囲 |
+|------|------|------|
+|uint8|符号なし8ビット整数|0〜255|
+|uint16|符号なし16ビット整数|0〜65535|
+|uint32|符号なし32ビット整数|0〜4294967295|
+|uint64|符号なし64ビット整数|0〜18446744073709551615|
+|int8|符号あり8ビット整数|-128〜127|
+|int16|符号あり16ビット整数|-32768〜32767|
+|int32|符号あり32ビット整数|-2147483648〜2147483647|
+|int64|符号あり64ビット整数|-9223372036854775808〜9223372036854775807|
+|uint|32ビットまたは64ビットの符号なし整数(システム依存)|
+|int|32ビットまたは64ビットの符号あり整数(システム依存)|
+|uintptr|ポインタ値をそのまま保存するのに十分な大きさの符号なし整数|
+|byte|バイトを表現する符号なし8ビット整数|0〜255|
+|rune|Unicodeを表現する符号あり32ビット整数|-2147483648〜2147483647|
+
+`long`型がなくて驚く。  
+
+
+<a name="practicaluseVariableDatatypeFloatingpointnumber"></a>
+##### 浮動小数点型(実数型)
+
+|  型  | 説明 | 範囲 |
+|------|------|------|
+|float32|32ビット浮動小数点数|IEEE-754|
+|float64|64ビット浮動小数点数|IEEE-754|
+
+
+<a name="practicaluseVariableDatatypeString"></a>
+##### 文字列型
+0文字以上の文字からなる文字列の値を指す。  
+型は`string`。  
+要素は、`byte`型の配列扱いするため、`b = "hoge"`の場合、`b[0]==h``b[3]==e`になる。  
+要素数は、`len()`関数で調べることができる。  
+多バイトの場合は、1文字3バイトのようだ。  
+
+
+<a name="practicaluseVariableDatatypeFalsevalu"></a>
+##### 真偽型
+
+|  型  | 説明 | 範囲 |
+|------|------|------|
+|true|比較した結果が等しければ`true`になる。|
+|false|比較した結果が等しくなければ`false`になる。|
+
+```go:
+func main() {
+	hoge := "hoge"
+
+	fmt.Println(hoge == "hoge")		// true
+	fmt.Println(hoge == "ho ge")	// false
+}
+```
+
+Go言語での真偽値は、この2種類しか存在しない。  
+※他のプログラミング言語では、`1`とか`0`で代替する。もしくは、補える場合がある。  
+
+
+<a name="practicaluseVariableDatatypeComplexnumber"></a>
+##### 複素数型
+
+|  型  | 説明 | 範囲 |
+|------|------|------|
+|complex64|float32の実数部と虚数部を持つ複素数|
+|complex128|float128の実数部と虚数部を持つ複素数|
 
 <a name="gitflow"></a>
 ## ※Gitのマージルール
