@@ -111,6 +111,61 @@ ASIN：
 <a id="dockerCloudInfrastructure100003"></a>
 ### 5分でWebサーバーを起動する
 
+コマンド一覧
+
+以下、コンテナ(`docker container コマンド`)操作コマンド
+|コマンド|概要|
+|--------|----|
+|`start`|コンテナ起動|
+|`stop`|コンテナ停止|
+|`create`|イメージからコンテナ作成実施。|
+|`run`|イメージのダウンロードからのコンテナ作成及びコンテナ起動実施。|
+|`rm`|コンテナ削除|
+|`exec`|コンテナ内でプログラム実行|
+|`ls`|作成コンテナの一覧表示|
+|`cp`|コンテナとホスト端末間でファイルコピー|
+|`commit`|コンテナをイメージに変換実施。|
+
+
+以下、イメージ(`docker image コマンド`)操作のコマンド
+|コマンド|概要|
+|--------|----|
+|`pull`|[**Docker Hub**](https://hub.docker.com)からイメージのダウンロード|
+|`rm`|イメージの削除|
+|`ls`|ダウンロードしたイメージ一覧の表示|
+|`build`|イメージ作成|
+
+
+以下、ボリューム(コンテナからマウントするストレージ：`docker volume コマンド`)操作のコマンド
+|コマンド|概要|
+|--------|----|
+|`create`|ボリューム作成|
+|`inspect`|ボリューム情報表示|
+|`ls`|作成したボリューム一覧の表示|
+|`prune`|未マウントボリューム削除|
+|`rm`|ボリューム削除|
+
+
+以下、ネットワーク(`docker network コマンド`)操作のコマンド
+|コマンド|概要|
+|--------|----|
+|`connect`|コンテナをネットワークに接続実施。|
+|`disconnect`|コンテナをネットワークから切断実施。|
+|`create`|ネットワーク作成|
+|`inspect`|ネットワーク情報の表示|
+|`ls`|作成済みのネットワーク一覧表示|
+|`prune`|コンテナ未接続のネットワーク削除|
+|`rm`|ネットワーク削除|
+
+以下、その他コマンド。
+|コマンド|概要|
+|--------|----|
+|`login`|Dockerレジストリログイン|
+|`logout`|Dockerレジストリログアウト|
+|`search`|Dockerレジストリ検索|
+|`version`|Docker関連モジュール群のバージョン情報表示|
+
+
 #### Dockerコンテナ起動
 書式：
 `docker コマンド 操作 オプション`  
@@ -171,19 +226,22 @@ AWS([アマゾン ウェブ サービス](https://aws.amazon.com/jp/what-is-aws/
 [金かかる](https://aws.amazon.com/jp/free/?all-free-tier.sort-by=item.additionalFields.SortRank&all-free-tier.sort-order=asc&awsf.Free%20Tier%20Types=*all&awsf.Free%20Tier%20Categories=*all)よね・・・。  
 怖くて利用できないよ。  
 
+
+<details><summary>ハローワールド試運転</summary>
+
 再度インストールしたときに、ソフトウェア画面に`docker run -d -p 80:80 docker/getting-started`のコマンドが表示されたため、実行した。
 ```terminal
 $ docker run -d -p 80:80 docker/getting-started
 Unable to find image 'docker/getting-started:latest' locally
 latest: Pulling from docker/getting-started
-540db60ca938: Pull complete 
-0ae30075c5da: Pull complete 
-9da81141e74e: Pull complete 
-b2e41dd2ded0: Pull complete 
-7f40e809fb2d: Pull complete 
-758848c48411: Pull complete 
-23ded5c3e3fe: Pull complete 
-38a847d4d941: Pull complete 
+540db60ca938: Pull complete
+0ae30075c5da: Pull complete
+9da81141e74e: Pull complete
+b2e41dd2ded0: Pull complete
+7f40e809fb2d: Pull complete
+758848c48411: Pull complete
+23ded5c3e3fe: Pull complete
+38a847d4d941: Pull complete
 Digest: sha256:10555bb0c50e13fc4dd965ddb5f00e948ffa53c13ff15dcdc85b7ab65e1f240b
 Status: Downloaded newer image for docker/getting-started:latest
 fd6eccf949f1200940e4bd39f6bc959ece69f0cb3d907616923ef7a60a733e6c
@@ -259,7 +317,7 @@ $ docker ps --all
 CONTAINER ID   IMAGE                    COMMAND                  CREATED          STATUS                     PORTS                               NAMES
 af896539e832   hello-world              "/hello"                 4 minutes ago    Exited (0) 4 minutes ago                                       competent_tereshkova
 fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"   30 minutes ago   Up 30 minutes              0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
-$ docker stop af896539e832
+$ docker stop af896539e832	←☆停止。
 af896539e832
 $ echo $?
 0
@@ -285,6 +343,8 @@ CONTAINER ID   IMAGE                    COMMAND                  CREATED        
 fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"   32 minutes ago   Up 32 minutes   0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
 $
 ```
+
+</details>
 
 #### 公式の解説
 [導入ガイドのPDF](http://docker.jp/PDF/docker-getting-started-guide-for-mac.pdf)  
