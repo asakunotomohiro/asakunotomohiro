@@ -46,13 +46,21 @@ $
 ## [目次](#nikkeibpDocker9784296106424)
 1. [コンテナの仕組みと利点](#dockerCloudInfrastructure100001)  
 1. [Dockerを利用できるサーバーを作る](#dockerCloudInfrastructure100002)  
+   概要：AWS-EC2インスタンスでのDockerEngine環境構築  
 1. [5分でWebサーバーを起動する](#dockerCloudInfrastructure100003)  
+   概要：ckerコンテナの基本操作  
 1. [Dockerの基本操作](#dockerCloudInfrastructure100004)  
+   概要：Dockerコンテナの基本操作  
 1. [コンテナ内のファイルと永続化](#dockerCloudInfrastructure100005)  
+   概要：Dockerコンテナにおけるデータの扱い方について。  
 1. [コンテナのネットワーク](#dockerCloudInfrastructure100006)  
+   概要：ネットワークの基礎について。  
 1. [複数コンテナをまとめて起動するDocker Compose](#dockerCloudInfrastructure100007)  
+   概要：WordPressサーバ作成及びそのサーバとDBサーバとの通信方法について。
 1. [イメージを自作する](#dockerCloudInfrastructure100008)  
+   概要：Dockerイメージの作成方法について。  
 1. [Kubernetesを用いたコンテナ運用](#dockerCloudInfrastructure100009)  
+   概要：オーケストレーションツールであるKubernetesを用いた運用基礎の説明。  
 1. [個人メモ](#memo1999)  
 
 ---
@@ -310,6 +318,7 @@ $
 ```
 これは結局何？  
 
+
 #### Hello World終了・・・できず。
 なぜか終了できない。
 ```terminal
@@ -329,6 +338,7 @@ $
 ```
 プロセスが終了しないのは何故？  
 
+
 #### Hello World削除
 削除は成功したが、終了させるたびに削除するのでは、効率が悪いというか何というか・・・起動するたびに取得する必要がでてくるわけで、使い物にならないぞ、ドッカー。
 ```terminal
@@ -346,12 +356,41 @@ $
 
 </details>
 
+
 #### 公式の解説
 [導入ガイドのPDF](http://docker.jp/PDF/docker-getting-started-guide-for-mac.pdf)  
 
 
 <a id="dockerCloudInfrastructure100001"></a>
 ### コンテナの仕組みと利点
+コンテナ単位で仮想環境を作成する。  
+コンテナに入っているのがコンテナになる元ネタになる。  
+その元ネタというのがイメージと呼ばれる基本コマンドやライブラリ構成になる。  
+
+例えば、イメージには、アプリケーション・フレームワーク・ライブラリなどをひとかたまりにした環境がある。  
+その環境をコンテナに格納することで、仮想環境ができあがる。  
+ってこと？  
+
+このイメージは、Docker社が運営している[**Docker Hub**](https://docs.docker.jp/docker-hub/overview.html)から取得できる。  
+また、このイメージを管理しているサーバを[**Docker レジストリ**](https://github.com/distribution/distribution)と言う。  
+
+* 環境構築までの流れ  
+  ※Docker Engine上でコンテナが動く。  
+  1. Dockerレジストリ(Docker Hub)からイメージ取得  
+  1. 取得したイメージからDockerコンテナを作成する。  
+  1. ※ここ以降、手を加える前提になる(アプリケーション入りとなしがあり、手を加える前提ならばなしから始める)。  
+  1. 作成したコンテナに手を加える。  
+  1. 手を加えたコンテナからイメージを作成する。  
+     ※イメージ作成には、**Dockerfile**を修正するのであり、コンテナ(?)に直接手を加えるのではない。  
+  1. 手を入れた後のイメージを配布などする。  
+
+※基本的に、DockerはLinux上で動く(**Docker Engine**導入済み)。  
+Linuxが存在しないOSでは動かせないが、**Docker Desktop**の導入により、動かすことが出来るようになる。  
+その理由は、その内部にLinuxカーネルが含まれているため。  
+そのため、Linuxアプリケーションを動かすための仕組みであり、LinuxOS以外でしか動かないソフトウェアは当然動かせない。  
+また、古いWindowsの場合は、**Docker Toolbox**のみサポートしている(Hyper-Vが必要なため、Docker Desktopが動かない)。  
+この問題は、時間が解決するようだ(Windows側が対応する)。  
+
 
 <a id="memo1999"></a>
 ### 個人メモ
