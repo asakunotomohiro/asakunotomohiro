@@ -3,17 +3,6 @@
 [個人メモ(総合的な優先度の高いメモ)](#memo99999)  
 
 
-作業断念。  
-利用端末の空き容量が30GBから数分で20GBにまで減ったため、対象のソフトウェアを削除した。  
-そうしたら空き容量がさらに20GBを切るようになった・・・何でだよ。  
-と言うことで、いったん作業中断。  
-
-再開の目処は立っていない。  
-と言うか、めぼしい大容量ソフトウェアを削除したため、大きなコトは何も出来ない・・・悲しい。  
-⇒作業再開2021/09/20
-端末再起動により、空き容量が700GB以上に増えた。むしろ、戻った。  
-
-
 ---
 ## 参考URL
 公式ページ：
@@ -133,6 +122,13 @@ ASIN：
 |`ls`|作成コンテナの一覧表示|
 |`cp`|コンテナとホスト端末間でファイルコピー|
 |`commit`|コンテナをイメージに変換実施。|
+Dockerコンテナ起動コマンド：
+`docker コマンド 操作 オプション`  
+例）
+`docker container run -dit --name my-apacheapp -p 8080:80 -v "$PWD":/usr/local/apache2/htdocs/ httpd:2.4`  
+※**--name**は、コンテナに名前を付けられるが、重複できない。  
+また、`run`コマンドによるイメージ取得は、1回目のみ**Docker Hub**から取得する(2回目以降はダウンロード済みのイメージを取得する？)。  
+※第2引数の*container**は省略できる(`docker run -dit 〜`)。  
 
 
 以下、イメージ(`docker image コマンド`)操作のコマンド
@@ -180,9 +176,56 @@ ASIN：
 
 起動コマンド例）
 `docker run -dit --name my-apache-app -p 8080:80 -v "$PWD":/usr/local/apache2/htdocs/ httpd:2.4`  
+**run**と言うのは、`docker image pull`・`docker container create`・`docker container start`の3種類コマンドをまとめたコマンドのこと。  
 
 プロセス確認コマンド：
 `docker ps`  
+
+<details><summary>コンテナ取得及び起動</summary>
+
+イメージを取得後に、コンテナとして作成し、それを起動するという認識で合っているのだろうか。  
+要は、イメージが大本であり、取得しているため、変更することが出来ず、変更する場合は、新たなイメージを作成することになり、イメージを起動することは出来ないと言う感じなのかな。  
+イメージを使う場合、コンテナという実体化に変換する必要があるのだろう。  
+要は、普通に使う分にはイメージに手が入ることはなく、コンテナをいじくることで、他に影響を及ばさないようにしているってことだな。  
+そして、イメージは不変と言うことで、そのイメージを元にコンテナを複数作成できるとも言えるわけか。  
+
+1回本を読んだだけでは理解できないな。  
+**イメージ**って・・・もう少し言葉があっただろうに・・・なぜに、想像することが実体として使うことになり、しかも、イメージをそのまま実体化させることが出来ずにイメージとして使うことになるという・・・混乱するよ。  
+しかも、私の持っている本ではAWSを使うため、**index.html**をAWS上で作るようで、どうやってローカル上で作って配置すれば良いのか分からない。  
+困った。  
+
+```terminal
+$ docker ps --all	←☆何もコンテナがない確認。
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker run -dit --name my-apacheapp -p 8080:80 -v "$PWD":/usr/local/apache2/htdocs/ httpd:2.4	←☆コンテナ取得・起動。
+Unable to find image 'httpd:2.4' locally
+2.4: Pulling from library/httpd
+07aded7c29c6: Pull complete
+05bb40c8f148: Pull complete
+0827b74117da: Pull complete
+6fdb4ffeaccd: Pull complete
+91182adb0e79: Pull complete
+Digest: sha256:b73a8591d3f1f170568b501ce645dc900f8f1c4c697fbc2420cae3502ab5e02c
+Status: Downloaded newer image for httpd:2.4
+8c672719db67afe50f8bb0b581dffbd7b825dc823448bd187eda2b990cf5f8a6
+$ docker ps	←☆コンテナ起動完了(**STATUS**が**Up**になっている)。
+CONTAINER ID   IMAGE       COMMAND              CREATED              STATUS              PORTS                  NAMES
+8c672719db67   httpd:2.4   "httpd-foreground"   About a minute ago   Up About a minute   0.0.0.0:8080->80/tcp   my-apacheapp
+$ docker ps --all
+CONTAINER ID   IMAGE       COMMAND              CREATED              STATUS              PORTS                  NAMES
+8c672719db67   httpd:2.4   "httpd-foreground"   About a minute ago   Up About a minute   0.0.0.0:8080->80/tcp   my-apacheapp
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND              CREATED              STATUS              PORTS                  NAMES
+8c672719db67   httpd:2.4   "httpd-foreground"   About a minute ago   Up About a minute   0.0.0.0:8080->80/tcp   my-apacheapp
+$ docker container ls --all
+CONTAINER ID   IMAGE       COMMAND              CREATED              STATUS              PORTS                  NAMES
+8c672719db67   httpd:2.4   "httpd-foreground"   About a minute ago   Up About a minute   0.0.0.0:8080->80/tcp   my-apacheapp
+$
+```
+ステータス確認は上記どのコマンドでも問題ない。  
+
+</details>
+
 
 停止コマンド例）
 `docker stop my-apache-app`  
@@ -276,8 +319,8 @@ $
 $ docker run hello-world
 Unable to find image 'hello-world:latest' locally
 latest: Pulling from library/hello-world
-b8dfde127a29: Pull complete 
-Digest: sha256:61bd3cb6014296e214ff4c6407a5a7e7092dfa8eefdbbec539e133e97f63e09f
+2db29710123e: Pull complete
+Digest: sha256:9ade9cc2e26189a19c2e8854b9c8f1e14829b51c55a630ee675a5a9540ef6ccf
 Status: Downloaded newer image for hello-world:latest
 
 Hello from Docker!
@@ -301,42 +344,42 @@ Share images, automate workflows, and more with a free Docker ID:
 For more examples and ideas, visit:
  https://docs.docker.com/get-started/
 
+$ docker container ls --all
+CONTAINER ID   IMAGE         COMMAND    CREATED              STATUS                          PORTS     NAMES
+96ec0971940e   hello-world   "/hello"   About a minute ago   Exited (0) About a minute ago             practical_wescoff
 $ docker ps --all
-CONTAINER ID   IMAGE                    COMMAND                  CREATED          STATUS                      PORTS                               NAMES
-af896539e832   hello-world              "/hello"                 15 seconds ago   Exited (0) 14 seconds ago                                       competent_tereshkova
-fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"   25 minutes ago   Up 25 minutes               0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
+CONTAINER ID   IMAGE         COMMAND    CREATED          STATUS                      PORTS     NAMES
+96ec0971940e   hello-world   "/hello"   29 seconds ago   Exited (0) 28 seconds ago             practical_wescoff
 $
 ```
 取り合えず、**hello-world**のプロセスが立ち上がっているのは確認できた。  
 
-コンテナの確認？
+コンテナの確認。
 ```terminal
-$ docker container ls
-CONTAINER ID   IMAGE                    COMMAND                  CREATED          STATUS          PORTS                               NAMES
-fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"   27 minutes ago   Up 27 minutes   0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
+$ docker container ls --all	←☆コンテナの起動確認。
+CONTAINER ID   IMAGE         COMMAND    CREATED         STATUS                     PORTS     NAMES
+96ec0971940e   hello-world   "/hello"   2 minutes ago   Exited (0) 2 minutes ago             practical_wescoff
+$ docker ps --all	←☆プロセス確認だが、コンテナの起動確認と同じ。
+CONTAINER ID   IMAGE         COMMAND    CREATED         STATUS                     PORTS     NAMES
+96ec0971940e   hello-world   "/hello"   2 minutes ago   Exited (0) 2 minutes ago             practical_wescoff
 $
 ```
-これは結局何？  
+コンテナの起動確認。  
 
 
-#### Hello World終了・・・できず。
+#### Hello World終了。
 なぜか終了できない。
 ```terminal
+$ docker container stop practical_wescoff	←☆停止。
+practical_wescoff
 $ docker ps --all
-CONTAINER ID   IMAGE                    COMMAND                  CREATED          STATUS                     PORTS                               NAMES
-af896539e832   hello-world              "/hello"                 4 minutes ago    Exited (0) 4 minutes ago                                       competent_tereshkova
-fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"   30 minutes ago   Up 30 minutes              0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
-$ docker stop af896539e832	←☆停止。
-af896539e832
-$ echo $?
-0
-$ docker ps --all
-CONTAINER ID   IMAGE                    COMMAND                  CREATED          STATUS                     PORTS                               NAMES
-af896539e832   hello-world              "/hello"                 5 minutes ago    Exited (0) 4 minutes ago                                       competent_tereshkova
-fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"   30 minutes ago   Up 30 minutes              0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
+CONTAINER ID   IMAGE         COMMAND    CREATED         STATUS                     PORTS     NAMES
+96ec0971940e   hello-world   "/hello"   4 minutes ago   Exited (0) 4 minutes ago             practical_wescoff
+$ docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
 $
 ```
-プロセスが終了しないのは何故？  
+終了したのだが、**--all**オプションを付けた場合、判断できない。  
 
 
 #### Hello World削除
@@ -353,6 +396,8 @@ CONTAINER ID   IMAGE                    COMMAND                  CREATED        
 fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"   32 minutes ago   Up 32 minutes   0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
 $
 ```
+もしかして、常駐するものではないからそもそも起動していないとか？  
+だからステータスがエグジットになっていた？  
 
 </details>
 
@@ -378,6 +423,7 @@ $
   ※Docker Engine上でコンテナが動く。  
   1. Dockerレジストリ(Docker Hub)からイメージ取得  
   1. 取得したイメージからDockerコンテナを作成する。  
+     運用しているときにコンテナを消すことはあるかもしれないが、それでイメージが消えることはない。  
   1. ※ここ以降、手を加える前提になる(アプリケーション入りとなしがあり、手を加える前提ならばなしから始める)。  
   1. 作成したコンテナに手を加える。  
   1. 手を加えたコンテナからイメージを作成する。  
