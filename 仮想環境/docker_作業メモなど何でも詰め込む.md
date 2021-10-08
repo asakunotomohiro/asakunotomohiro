@@ -310,10 +310,22 @@ $
 
 停止コマンド例）
 `docker stop my-apache-app`  
-様式：
-`docker stop [コンテナID]`  
 ※コンテナIDには、上記プロセスコマンドで確認したプロセスID(コンテナID)を当てはめることもできる。  
 停止した後は、もう一度プロセス確認を行い、本当にプロセスが止まっているかを確かめる必要がある。  
+
+```terminaal
+$ docker container ls --all	←☆ステータス確認(**Up**)。
+CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS        PORTS                  NAMES
+8c672719db67   httpd:2.4   "httpd-foreground"   23 hours ago   Up 23 hours   0.0.0.0:8080->80/tcp   my-apacheapp
+$ docker stop my-apacheapp	←☆停止。
+my-apacheapp
+$ docker container ls --all	←☆ステータス確認(**Exited**)。
+CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS                     PORTS     NAMES
+8c672719db67   httpd:2.4   "httpd-foreground"   23 hours ago   Exited (0) 4 seconds ago             my-apacheapp
+$
+```
+
+</details>
 
 コンテナ再開例）
 `docker start my-apache-app`  
