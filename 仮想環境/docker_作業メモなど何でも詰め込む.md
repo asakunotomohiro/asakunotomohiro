@@ -329,6 +329,37 @@ $
 
 コンテナ再開例）
 `docker start my-apache-app`  
+<details><summary>コンテナの再開(起動)</summary>
+
+```terminal
+$ docker container ls --all	←☆プロセス確認(Exited：停止している)。
+CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS                      PORTS     NAMES
+8c672719db67   httpd:2.4   "httpd-foreground"   23 hours ago   Exited (0) 36 minutes ago             my-apacheapp
+$ docker container start my-apacheapp	←☆コンテナ起動実施。
+my-apacheapp
+$ docker container ls --all	←☆プロセス確認(Up：動いている)。
+CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS         PORTS                  NAMES
+8c672719db67   httpd:2.4   "httpd-foreground"   23 hours ago   Up 3 seconds   0.0.0.0:8080->80/tcp   my-apacheapp
+$
+```
+
+ちなみに、<http://localhost:8080>でブラウザ確認したときに、
+```html
+Index of /
+
+.DS_Store
+.git/
+Godotè¨€èªž/
+README.md
+Rustè¨€èªž/
+vimScriptè¨€èªž/
+ã²ãªå½¢/
+ä»®æƒ³ç’°å¢ƒ/
+```
+が表示された。  
+やばいよね・・・。  
+
+</details>
 
 ログの確認例）
 `docker logs my-apache-app`  
