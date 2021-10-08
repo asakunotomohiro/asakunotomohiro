@@ -170,6 +170,7 @@ Dockerコンテナ起動コマンド：
 |`version`|Docker関連モジュール群のバージョン情報表示|
 
 
+<a name="dockerCloudInfrastructure100003containerrun"></a>
 #### Dockerコンテナ起動
 書式：
 `docker コマンド 操作 オプション`  
@@ -226,6 +227,7 @@ $
 
 </details>
 
+<a name="dockerCloudInfrastructure100003containerexec"></a>
 自作ファイルの配置
 置き場所確認コマンド例）
 `docker exec -it コンテナ名 /bin/bash`  
@@ -303,6 +305,7 @@ $
 コンテナへの配置完了後、<http://localhost:8080>をブラウザで開くことにより、ファイル内容が表示される。  
 
 
+<a name="dockerCloudInfrastructure100003containerstop"></a>
 停止コマンド様式：
 `docker stop [コンテナID]`  
 
@@ -327,6 +330,7 @@ $
 
 </details>
 
+<a name="dockerCloudInfrastructure100003containerstart"></a>
 コンテナ再開例）
 `docker start my-apache-app`  
 <details><summary>コンテナの再開(起動)</summary>
@@ -361,6 +365,7 @@ vimScriptè¨€èªž/
 
 </details>
 
+<a name="dockerCloudInfrastructure100003containerlogs"></a>
 ログの確認例）
 `docker logs my-apache-app`  
 <details><summary>実行ログの表示</summary>
@@ -415,6 +420,7 @@ $
 
 </details>
 
+<a name="dockerCloudInfrastructure100003containerrm"></a>
 コンテナ破棄(削除)例）
 `docker stop my-apache-app`  
 `docker rm my-apache-app`  
@@ -425,6 +431,8 @@ $
 1. コンテナ存在確認(オプション`-a`を付けることで停止コンテナも確認できる)。
 をすることで、物理的に消すことができる。  
 <details><summary>コンテナの削除(破棄)</summary>
+
+今回はコンテナの削除を行う([イメージ削除](#dockerCloudInfrastructure100003imagerm)ではない)。  
 
 ```terminal
 $ docker container ls --all	←☆起動している。
@@ -450,10 +458,11 @@ $
 
 </details>
 
+<a name="dockerCloudInfrastructure100003imagerm"></a>
 #### イメージ破棄
 コンテナの削除ではなく、コンテナに入っているイメージを消す。  
 
-下記でコンテナを起動したが、このときの末尾に付けている`httpd:2.4`は、**httpd**というイメージの**2.4**と言うバージョンでコンテナを起動していると言うこと。  
+[上記](#dockerCloudInfrastructure100003containerrun)でコンテナを起動したが、このときの末尾に付けている`httpd:2.4`は、**httpd**というイメージの**2.4**と言うバージョンでコンテナを起動していると言うこと。  
 `docker run -dit --name my-apache-app -p 8080:80 -v "$PWD":/usr/local/apache2/htdocs/ httpd:2.4`  
 この末尾を`rm`コマンドの引数に渡す。  
 
@@ -464,6 +473,49 @@ $
 `docker image rm`  
 上記起動時に使う例をイメージ削除例に使う。  
 `docker image rm httpd:2.4`  
+
+<details><summary>イメージの削除(破棄)</summary>
+
+今回は[コンテナ](#dockerCloudInfrastructure100003containerrm)ではなくイメージなので気をつけること。  
+
+```terminal
+$ docker container ls --all	←☆コンテナが動いている。
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS          PORTS     NAMES
+9ab3f91b380a   httpd:2.4   "httpd-foreground"   13 seconds ago   Up 12 seconds   80/tcp    charming_mendeleev
+$ docker image ls	←☆取得したイメージの確認。
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+httpd        latest    be1298ceb0ad   20 hours ago   138MB
+httpd        2.4       bc9d3c5a7455   2 days ago     138MB	←☆これを削除予定(Tagに数字があるのはバージョンを示している)。
+$ docker image rm httpd:2.4	←☆イメージの削除(TAG部分に"latest"の記載をしていれば、`rm httpd`のみで消える)。
+Error response from daemon: conflict: unable to remove repository reference "httpd:2.4" (must force) - container 9ab3f91b380a is using its referenced image bc9d3c5a7455
+$ docker container stop charming_mendeleev	←☆イメージ削除失敗により、稼働コンテナを停止する。
+charming_mendeleev
+$ docker container ls --all
+CONTAINER ID   IMAGE       COMMAND              CREATED         STATUS                     PORTS     NAMES
+9ab3f91b380a   httpd:2.4   "httpd-foreground"   2 minutes ago   Exited (0) 5 seconds ago             charming_mendeleev
+$ docker image rm httpd:2.4	←☆改めてイメージを削除する(それでもエラーになる)。
+Error response from daemon: conflict: unable to remove repository reference "httpd:2.4" (must force) - container 9ab3f91b380a is using its referenced image bc9d3c5a7455
+$ docker container rm charming_mendeleev	←☆動いていないコンテナだったが、削除する。
+charming_mendeleev
+$ docker container ls --all	←☆コンテナはローカル上にない。
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker image ls	←☆改めてイメージ確認。
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+httpd        latest    be1298ceb0ad   20 hours ago   138MB
+httpd        2.4       bc9d3c5a7455   2 days ago     138MB
+$ docker image rm httpd:2.4	←☆再度イメージの削除実施。
+Untagged: httpd:2.4
+Untagged: httpd@sha256:b73a8591d3f1f170568b501ce645dc900f8f1c4c697fbc2420cae3502ab5e02c
+Deleted: sha256:bc9d3c5a7455df2d13d9093f31aaeda04adf4726b2f8a462f4669e9b67330c79
+Deleted: sha256:27ce2d39825feffcf3315487df9c45ef1e6e6f8f9c7734de9735ceca500fb0e7
+Deleted: sha256:205cf7fc9d6e372526f5c1af849678eebeb423a9cf201d092b481b36f677622b
+$ docker image ls	←☆目的のイメージが消えていることを確認。
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+httpd        latest    be1298ceb0ad   20 hours ago   138MB
+$
+```
+
+</details>
 
 また、起動時の末尾に`httpd:2.4`を付けたが、`httpd`だけの場合、削除も`httpd`になる。  
 `docker run -dit --name my-apache-app -p 8080:80 -v "$PWD":/usr/local/apache2/htdocs/ httpd`  
