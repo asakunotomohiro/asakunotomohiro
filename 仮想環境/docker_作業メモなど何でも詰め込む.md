@@ -226,6 +226,87 @@ $
 
 </details>
 
+自作ファイルの配置
+置き場所確認コマンド例）
+`docker exec -it コンテナ名 /bin/bash`  
+これでコンテナにログインできるようだ。  
+**bash**を変更できるという予想をしているのだが、あっているか？  
+
+アパッチに限定されることではあるが、
+コンテナへの配置コマンド例）
+`docker container cp 配置したいファイル名 コンテナ名:/usr/local/apache2/htdocs`  
+
+<details><summary>コンテナへのファイル配置</summary>
+
+```terminal
+$ docker ps
+CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS        PORTS                  NAMES
+8c672719db67   httpd:2.4   "httpd-foreground"   22 hours ago   Up 22 hours   0.0.0.0:8080->80/tcp   my-apacheapp
+$ vi index.html	←☆配置ファイルの作成。
+$ ls -1 /usr/local/	←☆ローカル上には配置した居場所がない。
+ActivePerl-5.26
+Caskroom
+Cellar
+Frameworks
+Homebrew
+bin
+etc
+go
+include
+lib
+opt
+sbin
+share
+var
+$ docker exec -it my-apacheapp /bin/bash	←☆配置場所の確認。
+root@8c672719db67:/usr/local/apache2# pwd
+/usr/local/apache2
+root@8c672719db67:/usr/local/apache2# ls
+bin  build  cgi-bin  conf  error  htdocs  icons  include  logs  modules
+root@8c672719db67:/usr/local/apache2# cd htdocs/
+root@8c672719db67:/usr/local/apache2/htdocs# pwd
+/usr/local/apache2/htdocs
+root@8c672719db67:/usr/local/apache2/htdocs# ls -1
+'Godot'$'\350\250\200\350\252\236'
+README.md
+'Rust'$'\350\250\200\350\252\236'
+index.html
+'vimScript'$'\350\250\200\350\252\236'
+''$'\343\201\262\343\201\252\345\275\242'
+''$'\344\273\256\346\203\263\347\222\260\345\242\203'
+root@8c672719db67:/usr/local/apache2/htdocs# exit
+exit
+$ docker container cp index.html my-apacheapp:/usr/local/apache2/htdocs	←☆配置実行。
+$ docker exec -it my-apacheapp /bin/bash	←☆コピーされている。
+root@8c672719db67:/usr/local/apache2# cd htdocs/
+root@8c672719db67:/usr/local/apache2/htdocs# ls -1
+'Godot'$'\350\250\200\350\252\236'
+README.md
+'Rust'$'\350\250\200\350\252\236'
+index.html	←☆これ。
+'vimScript'$'\350\250\200\350\252\236'
+''$'\343\201\262\343\201\252\345\275\242'
+''$'\344\273\256\346\203\263\347\222\260\345\242\203'
+root@8c672719db67:/usr/local/apache2/htdocs# cat index.html
+<html>
+<body>
+<div>Hello Container</div>
+</body>
+</html>
+root@8c672719db67:/usr/local/apache2/htdocs# exit
+exit
+$
+```
+
+</details>
+
+コンテナへの配置完了後、<http://localhost:8080>をブラウザで開くことにより、ファイル内容が表示される。  
+
+
+停止コマンド様式：
+`docker stop [コンテナID]`  
+
+<details><summary>コンテナの停止</summary>
 
 停止コマンド例）
 `docker stop my-apache-app`  
