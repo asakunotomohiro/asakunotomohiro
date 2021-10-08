@@ -424,6 +424,31 @@ $
 1. コンテナを消す。
 1. コンテナ存在確認(オプション`-a`を付けることで停止コンテナも確認できる)。
 をすることで、物理的に消すことができる。  
+<details><summary>コンテナの削除(破棄)</summary>
+
+```terminal
+$ docker container ls --all	←☆起動している。
+CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS         PORTS                  NAMES
+8c672719db67   httpd:2.4   "httpd-foreground"   24 hours ago   Up 8 seconds   0.0.0.0:8080->80/tcp   my-apacheapp
+$ docker container rm my-apacheapp	←☆起動している状態で削除するが、エラーになる。
+Error response from daemon: You cannot remove a running container 8c672719db67afe50f8bb0b581dffbd7b825dc823448bd187eda2b990cf5f8a6. Stop the container before attempting removal or force remove
+$ docker container ls --all	←☆起動中・・・。
+CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS          PORTS                  NAMES
+8c672719db67   httpd:2.4   "httpd-foreground"   24 hours ago   Up 23 seconds   0.0.0.0:8080->80/tcp   my-apacheapp
+$ docker container stop my-apacheapp	←☆コンテナ稼働停止。
+my-apacheapp
+$ docker container ls --all	←☆停止を確認する。
+CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS                     PORTS     NAMES
+8c672719db67   httpd:2.4   "httpd-foreground"   24 hours ago   Exited (0) 5 seconds ago             my-apacheapp
+$ docker container rm my-apacheapp	←☆削除実施(成功)。
+my-apacheapp
+$ docker container ls --all	←☆コンテナがなくなっている。
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$
+```
+コンテナが無くなった場合もイメージは消えていないため、いつでもいくらでも作成できる(設定などはイチからになるが・・・)。  
+
+</details>
 
 #### イメージ破棄
 コンテナの削除ではなく、コンテナに入っているイメージを消す。  
