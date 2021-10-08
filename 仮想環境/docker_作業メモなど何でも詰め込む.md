@@ -363,6 +363,57 @@ vimScriptè¨€èªž/
 
 ログの確認例）
 `docker logs my-apache-app`  
+<details><summary>実行ログの表示</summary>
+
+今回の場合、アパッチのアクセスログが表示される。  
+そんなものらしい(httpdイメージの構成上の問題のようだ)。  
+
+```terminal
+$ docker container ls --all
+CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS          PORTS                  NAMES
+8c672719db67   httpd:2.4   "httpd-foreground"   24 hours ago   Up 17 minutes   0.0.0.0:8080->80/tcp   my-apacheapp
+$ docker container logs my-apacheapp	←☆ログの確認。
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.2. Set the 'ServerName' directive globally to suppress this message
+[Thu Oct 07 14:51:11.463370 2021] [mpm_event:notice] [pid 1:tid 140057066185856] AH00489: Apache/2.4.50 (Unix) configured -- resuming normal operations
+[Thu Oct 07 14:51:11.463873 2021] [core:notice] [pid 1:tid 140057066185856] AH00094: Command line: 'httpd -D FOREGROUND'
+172.17.0.1 - - [08/Oct/2021:13:15:36 +0000] "GET / HTTP/1.1" 200 57
+[Fri Oct 08 13:43:43.418007 2021] [mpm_event:notice] [pid 1:tid 140057066185856] AH00492: caught SIGWINCH, shutting down gracefully
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.2. Set the 'ServerName' directive globally to suppress this message
+[Fri Oct 08 14:20:57.954158 2021] [mpm_event:notice] [pid 1:tid 140338510853248] AH00489: Apache/2.4.50 (Unix) configured -- resuming normal operations
+[Fri Oct 08 14:20:57.955698 2021] [core:notice] [pid 1:tid 140338510853248] AH00094: Command line: 'httpd -D FOREGROUND'
+172.17.0.1 - - [08/Oct/2021:14:21:08 +0000] "GET / HTTP/1.1" 200 617
+172.17.0.1 - - [08/Oct/2021:14:21:20 +0000] "GET / HTTP/1.1" 200 617
+$
+```
+このログは見せて良い物なのか!?  
+
+ちなみに、コンテナの起動有無は関係ない。  
+```terminal
+$ docker container stop my-apacheapp
+my-apacheapp
+$ docker container ls --all
+CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS                     PORTS     NAMES
+8c672719db67   httpd:2.4   "httpd-foreground"   24 hours ago   Exited (0) 3 seconds ago             my-apacheapp
+$ docker container logs my-apacheapp
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.2. Set the 'ServerName' directive globally to suppress this message
+[Thu Oct 07 14:51:11.463370 2021] [mpm_event:notice] [pid 1:tid 140057066185856] AH00489: Apache/2.4.50 (Unix) configured -- resuming normal operations
+[Thu Oct 07 14:51:11.463873 2021] [core:notice] [pid 1:tid 140057066185856] AH00094: Command line: 'httpd -D FOREGROUND'
+172.17.0.1 - - [08/Oct/2021:13:15:36 +0000] "GET / HTTP/1.1" 200 57
+[Fri Oct 08 13:43:43.418007 2021] [mpm_event:notice] [pid 1:tid 140057066185856] AH00492: caught SIGWINCH, shutting down gracefully
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.2. Set the 'ServerName' directive globally to suppress this message
+[Fri Oct 08 14:20:57.954158 2021] [mpm_event:notice] [pid 1:tid 140338510853248] AH00489: Apache/2.4.50 (Unix) configured -- resuming normal operations
+[Fri Oct 08 14:20:57.955698 2021] [core:notice] [pid 1:tid 140338510853248] AH00094: Command line: 'httpd -D FOREGROUND'
+172.17.0.1 - - [08/Oct/2021:14:21:08 +0000] "GET / HTTP/1.1" 200 617
+172.17.0.1 - - [08/Oct/2021:14:21:20 +0000] "GET / HTTP/1.1" 200 617
+[Fri Oct 08 14:43:41.621243 2021] [mpm_event:notice] [pid 1:tid 140338510853248] AH00492: caught SIGWINCH, shutting down gracefully
+$
+```
+
+</details>
 
 コンテナ破棄(削除)例）
 `docker stop my-apache-app`  
