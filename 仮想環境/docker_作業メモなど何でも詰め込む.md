@@ -450,7 +450,124 @@ $
 なぜか、終了した・・・なぜ？  
 ※もし成功した場合もバックグラウンドにできないため、結局は終了してしまう(httpdコンテナの場合)。  
 
+<a name="dockerCloudInfrastructure100004containermaintenance"></a>
+#### コンテナのメンテナンス
+コンテナ内での作業を行うには、シェル操作を前提にした接続をする。  
 
+イメージから新規作成と同時にシェルに入る(シェルが動いているかどうかとは別問題)。
+```terminal
+$ docker container ls --all
+CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS                   PORTS     NAMES
+d6c4785fa6b6   httpd:2.4   "httpd-foreground"   10 hours ago   Exited (0) 4 hours ago             my-apache-app
+$ docker container run --name my-apache-app -it httpd:2.4 /bin/bash	←☆イメージから新規作成する解釈をされたようで、エラーになった。
+docker: Error response from daemon: Conflict. The container name "/my-apache-app" is already in use by container "d6c4785fa6b6ed3798e3ce1710146fdde430c120e91b9987cb6f708284f8fd57". You have to remove (or rename) that container to be able to reuse that name.
+See 'docker run --help'.
+$ docker container run -it httpd:2.4 /bin/bash	←☆新規作成及びシェルコマンドの実行。
+root@089a74840cb7:/usr/local/apache2# date
+Sat Oct  9 12:47:43 UTC 2021
+root@089a74840cb7:/usr/local/apache2# pwd
+/usr/local/apache2
+root@089a74840cb7:/usr/local/apache2# ls
+bin  build  cgi-bin  conf  error  htdocs  icons  include  logs  modules
+root@089a74840cb7:/usr/local/apache2# whoami
+root
+root@089a74840cb7:/usr/local/apache2# exit
+exit
+$ docker container ls --all
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS                      PORTS     NAMES
+089a74840cb7   httpd:2.4   "/bin/bash"          50 seconds ago   Exited (0) 23 seconds ago             amazing_meitner
+d6c4785fa6b6   httpd:2.4   "httpd-foreground"   10 hours ago     Exited (0) 4 hours ago                my-apache-app
+$
+```
+
+既存のコンテナ名でのシェルコマンド実行ははじかれた。
+```terminal
+$ docker container ls --all
+CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS                   PORTS     NAMES
+d6c4785fa6b6   httpd:2.4   "httpd-foreground"   10 hours ago   Exited (0) 4 hours ago             my-apache-app
+$ docker container run my-apache-app -it httpd:2.4 /bin/bash
+Unable to find image 'my-apache-app:latest' locally
+docker: Error response from daemon: pull access denied for my-apache-app, repository does not exist or may require 'docker login': denied: requested access to the resource is denied.
+See 'docker run --help'.
+$
+```
+エラーの内容も可笑しいな。  
+my-apache-appと言う名前のイメージがあるかのようになっている。  
+書籍では、"停止中のコンテナでシェルを実行する"とあるが、コンテナが存在しない状態を停止中というようだな・・・。  
+
+以下、存在するコンテナ稼働中へのシェルコマンド実行(わかりやすく例えるならば、シェルへのログイン)。
+```terminal
+$ docker container ls --all
+CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS                   PORTS     NAMES
+d6c4785fa6b6   httpd:2.4   "httpd-foreground"   10 hours ago   Exited (0) 4 hours ago             my-apache-app
+$ docker exec -it my-apache-app /bin/bash	←☆コンテナが停止しているためシェルコマンド実行拒否された(この状態では絶対不可？)。
+Error response from daemon: Container d6c4785fa6b6ed3798e3ce1710146fdde430c120e91b9987cb6f708284f8fd57 is not running
+$ docker container start my-apache-app	←☆コンテナを動かす。
+my-apache-app
+$ docker container ls --all
+CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS         PORTS                  NAMES
+d6c4785fa6b6   httpd:2.4   "httpd-foreground"   10 hours ago   Up 5 seconds   0.0.0.0:8080->80/tcp   my-apache-app
+$ docker exec -it my-apache-app /bin/bash	←☆シェルコマンド実行成功。
+root@d6c4785fa6b6:/usr/local/apache2# pwd
+/usr/local/apache2
+root@d6c4785fa6b6:/usr/local/apache2# ls
+bin  build  cgi-bin  conf  error  htdocs  icons  include  logs	modules
+root@d6c4785fa6b6:/usr/local/apache2# exit
+exit
+$ docker container ls --all	←☆シェルを抜けた場合もコンテナはバックグラウンドで稼働継続している。
+CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS          PORTS                  NAMES
+d6c4785fa6b6   httpd:2.4   "httpd-foreground"   10 hours ago   Up 32 seconds   0.0.0.0:8080->80/tcp   my-apache-app
+$
+```
+
+以下、稼働中のコンテナを強制削除。
+```terminal
+$ docker container ls --all	←☆コンテナが動いている。
+CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS         PORTS                  NAMES
+d6c4785fa6b6   httpd:2.4   "httpd-foreground"   10 hours ago   Up 7 minutes   0.0.0.0:8080->80/tcp   my-apache-app
+$ docker container rm my-apache-app	←☆通常削除するが、エラーになる。
+Error response from daemon: You cannot remove a running container d6c4785fa6b6ed3798e3ce1710146fdde430c120e91b9987cb6f708284f8fd57. Stop the container before attempting removal or force remove
+$ docker container rm -f my-apache-app	←☆強制削除実施。
+my-apache-app
+$ docker container ls --all	←☆コンテナ消滅。
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$
+```
+
+以下、コンテナ作成及びシェルコマンド実行。
+```terminal
+$ docker container ls --all	←☆コンテナがない。
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker image ls --all
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+httpd        2.4       be1298ceb0ad   42 hours ago   138MB
+httpd        latest    be1298ceb0ad   42 hours ago   138MB
+$ docker container run --name my-apache-app -it httpd:2.4 /bin/bash	←☆コンテナ作成及びシェルコマンド実行。
+root@c4f45db074a1:/usr/local/apache2# pwd
+/usr/local/apache2
+root@c4f45db074a1:/usr/local/apache2# ls
+bin  build  cgi-bin  conf  error  htdocs  icons  include  logs	modules
+root@c4f45db074a1:/usr/local/apache2# date
+Sat Oct  9 13:12:48 UTC 2021
+root@c4f45db074a1:/usr/local/apache2# exit	←☆シェルを抜ける。
+exit
+$ docker container ls --all	←☆コンテナ停止。
+CONTAINER ID   IMAGE       COMMAND       CREATED          STATUS                     PORTS     NAMES
+c4f45db074a1   httpd:2.4   "/bin/bash"   18 seconds ago   Exited (0) 5 seconds ago             my-apache-app
+$
+```
+
+以下、コンテナ作成及びバックグラウンド実行かつシェルコマンド実行。
+```terminal
+$ docker container ls --all
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker container run --name my-apache-app -dit httpd:2.4 /bin/bash	←☆コンテナ作成をバックグラウンド実行と組み合わせた場合、シェルコマンド実行ができず、はじき出された。
+bf0d07a963df878dcaa4b4c8cfeb52e8d77886cbe845f23503d03a0a60217863
+$ docker container ls --all
+CONTAINER ID   IMAGE       COMMAND       CREATED         STATUS         PORTS     NAMES
+bf0d07a963df   httpd:2.4   "/bin/bash"   4 seconds ago   Up 3 seconds   80/tcp    my-apache-app
+$
+```
 
 <a id="dockerCloudInfrastructure100003"></a>
 ### 5分でWebサーバーを起動する
