@@ -456,6 +456,42 @@ $
 
 イメージから新規作成と同時にシェルに入る(シェルが動いているかどうかとは別問題)。
 ```terminal
+$ docker container ls --all	←☆コンテナがない。
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker image ls --all
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+httpd        2.4       be1298ceb0ad   42 hours ago   138MB
+httpd        latest    be1298ceb0ad   42 hours ago   138MB
+$ docker container run --name my-apache-app -it httpd:2.4 /bin/bash	←☆コンテナ作成及びシェルコマンド実行。
+root@c4f45db074a1:/usr/local/apache2# pwd
+/usr/local/apache2
+root@c4f45db074a1:/usr/local/apache2# ls
+bin  build  cgi-bin  conf  error  htdocs  icons  include  logs	modules
+root@c4f45db074a1:/usr/local/apache2# date
+Sat Oct  9 13:12:48 UTC 2021
+root@c4f45db074a1:/usr/local/apache2# exit	←☆シェルを抜ける。
+exit
+$ docker container ls --all	←☆コンテナ停止。
+CONTAINER ID   IMAGE       COMMAND       CREATED          STATUS                     PORTS     NAMES
+c4f45db074a1   httpd:2.4   "/bin/bash"   18 seconds ago   Exited (0) 5 seconds ago             my-apache-app
+$
+```
+
+以下、コンテナ作成及びバックグラウンド実行かつシェルコマンド実行。
+```terminal
+$ docker container ls --all
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker container run --name my-apache-app -dit httpd:2.4 /bin/bash	←☆コンテナ作成をバックグラウンド実行と組み合わせた場合、シェルコマンド実行ができず、はじき出された。
+bf0d07a963df878dcaa4b4c8cfeb52e8d77886cbe845f23503d03a0a60217863
+$ docker container ls --all
+CONTAINER ID   IMAGE       COMMAND       CREATED         STATUS         PORTS     NAMES
+bf0d07a963df   httpd:2.4   "/bin/bash"   4 seconds ago   Up 3 seconds   80/tcp    my-apache-app
+$
+```
+
+<details><summary>おまけ：runによる新規コンテナ作成及びシェルコマンド実行</summary>
+
+```terminal
 $ docker container ls --all
 CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS                   PORTS     NAMES
 d6c4785fa6b6   httpd:2.4   "httpd-foreground"   10 hours ago   Exited (0) 4 hours ago             my-apache-app
@@ -494,6 +530,8 @@ $
 エラーの内容も可笑しいな。  
 my-apache-appと言う名前のイメージがあるかのようになっている。  
 書籍では、"停止中のコンテナでシェルを実行する"とあるが、コンテナが存在しない状態を停止中というようだな・・・。  
+
+</details>
 
 以下、存在するコンテナ稼働中へのシェルコマンド実行(わかりやすく例えるならば、シェルへのログイン)。
 ```terminal
@@ -534,40 +572,108 @@ CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
 $
 ```
 
-以下、コンテナ作成及びシェルコマンド実行。
+<a name="dockerCloudInfrastructure100004containeronenightonlywoman"></a>
+#### 1回限り動かすコンテナの使い方
+例えば、リリース用にコンパイルを行う場合に使い捨て用のコンテナを用意するというもの。  
+今回[Go言語](https://golang.org)を例に、[イメージ](https://hub.docker.com/_/golang)取得及びそのコンテナを用いる。  
+
+説明書
+> $ docker run --rm -v "$PWD":/usr/src/myapp -w /usr/src/myapp golang:1.17 go build -v  
+> $ docker run --rm -v "$PWD":/usr/src/myapp -w /usr/src/myapp golang:1.17 make  
+> $ docker run --rm -v "$PWD":/usr/src/myapp -w /usr/src/myapp -e GOOS=windows -e GOARCH=386 golang:1.17 go build -v  
+
+他にも作成方法がある。  
+とりあえず、以下1つ目のを実行する。  
 ```terminal
-$ docker container ls --all	←☆コンテナがない。
-CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
 $ docker image ls --all
 REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
 httpd        2.4       be1298ceb0ad   42 hours ago   138MB
 httpd        latest    be1298ceb0ad   42 hours ago   138MB
-$ docker container run --name my-apache-app -it httpd:2.4 /bin/bash	←☆コンテナ作成及びシェルコマンド実行。
-root@c4f45db074a1:/usr/local/apache2# pwd
-/usr/local/apache2
-root@c4f45db074a1:/usr/local/apache2# ls
-bin  build  cgi-bin  conf  error  htdocs  icons  include  logs	modules
-root@c4f45db074a1:/usr/local/apache2# date
-Sat Oct  9 13:12:48 UTC 2021
-root@c4f45db074a1:/usr/local/apache2# exit	←☆シェルを抜ける。
-exit
-$ docker container ls --all	←☆コンテナ停止。
-CONTAINER ID   IMAGE       COMMAND       CREATED          STATUS                     PORTS     NAMES
-c4f45db074a1   httpd:2.4   "/bin/bash"   18 seconds ago   Exited (0) 5 seconds ago             my-apache-app
+$ docker container ls --all
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker run --rm -v "$PWD":/usr/src/myapp -w /usr/src/myapp golang:1.17 go build -v
+Unable to find image 'golang:1.17' locally
+1.17: Pulling from library/golang
+df5590a8898b: Pull complete
+705bb4cb554e: Pull complete
+519df5fceacd: Pull complete
+ccc287cbeddc: Pull complete
+488a7bb840e0: Pull complete
+220955445d29: Pull complete
+529cb2bb9db3: Pull complete
+Digest: sha256:45d45a39258425b0386643efc863b3b3c1481173d64ec6151b18d48b565df9a0
+Status: Downloaded newer image for golang:1.17
+go: cannot find main module, but found .git/config in /usr/src/myapp
+    to create a module there, run:
+    go mod init
+$ docker container ls --all
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker image ls --all
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+golang       1.17      8e64853afe20   37 hours ago   941MB
+httpd        2.4       be1298ceb0ad   42 hours ago   138MB
+httpd        latest    be1298ceb0ad   42 hours ago   138MB
+$ docker run --rm -v "$PWD":/usr/src/myapp -w /usr/src/myapp golang:1.13 go build -v
+Unable to find image 'golang:1.13' locally
+1.13: Pulling from library/golang
+d6ff36c9ec48: Pull complete
+c958d65b3090: Pull complete
+edaf0a6b092f: Pull complete
+80931cf68816: Pull complete
+813643441356: Pull complete
+799f41bb59c9: Pull complete
+16b5038bccc8: Pull complete
+Digest: sha256:8ebb6d5a48deef738381b56b1d4cd33d99a5d608e0d03c5fe8dfa3f68d41a1f8
+Status: Downloaded newer image for golang:1.13
+can't load package: package .: no Go files in /usr/src/myapp
+$
+```
+ダウンロードが途中で止まることが何度もあるため、そのつど中断させて、再度コマンドを打っている。  
+何なの!?  
+しかも、コンパイルに失敗するという・・・。
+どういうこと!?  
+
+* オプション  
+  * **golang:1.17**
+    Go言語コンパイラのバージョン1.17コンテナを作成する。
+  * `--rm`
+    実行完了後にコンテナを消す。
+  * `-v "$PWD":/usr/src/myapp`
+    ディレクトリのマウント設定。
+  * `go build -v`
+    **-v**は、Dockerではなく、**go build**のオプション(詳細情報表示)。
+  * `-w /usr/src/myapp`
+    今回で言う"go build"を実行する作業ディレクトリの指定。
+
+以下、存在するコンテナ一括削除。
+```terminal
+$ docker container ls --all	←☆コンテナ2種類ある。
+CONTAINER ID   IMAGE         COMMAND         CREATED              STATUS                          PORTS     NAMES
+dc6675aed3d7   golang:1.17   "go build -v"   5 seconds ago        Exited (1) 3 seconds ago                  great_jones
+3251e1af0d2a   golang:1.13   "go build -v"   About a minute ago   Exited (1) About a minute ago             affectionate_maxwell
+$ docker image prune	←☆間違えてイメージを消してしまったが、コンテナがあるため、消せなかった。
+WARNING! This will remove all dangling images.
+Are you sure you want to continue? [y/N] y
+Total reclaimed space: 0B
+$ docker container prune	←☆コンテナの一括削除実施。
+WARNING! This will remove all stopped containers.
+Are you sure you want to continue? [y/N] y
+Deleted Containers:
+dc6675aed3d7081ba8a39b58b1f449721662228308b3664c59bf6a17e12466f9
+3251e1af0d2ab59662c3911923648670ebfaac7d697df44f74201952297ca7c2
+
+Total reclaimed space: 0B
+$ docker container ls --all	←☆消えている。
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker image ls --all	←☆イメージは残ったまま。
+REPOSITORY   TAG       IMAGE ID       CREATED         SIZE
+golang       1.17      8e64853afe20   38 hours ago    941MB
+httpd        2.4       be1298ceb0ad   43 hours ago    138MB
+httpd        latest    be1298ceb0ad   43 hours ago    138MB
+golang       1.13      d6f3656320fe   14 months ago   803MB
 $
 ```
 
-以下、コンテナ作成及びバックグラウンド実行かつシェルコマンド実行。
-```terminal
-$ docker container ls --all
-CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
-$ docker container run --name my-apache-app -dit httpd:2.4 /bin/bash	←☆コンテナ作成をバックグラウンド実行と組み合わせた場合、シェルコマンド実行ができず、はじき出された。
-bf0d07a963df878dcaa4b4c8cfeb52e8d77886cbe845f23503d03a0a60217863
-$ docker container ls --all
-CONTAINER ID   IMAGE       COMMAND       CREATED         STATUS         PORTS     NAMES
-bf0d07a963df   httpd:2.4   "/bin/bash"   4 seconds ago   Up 3 seconds   80/tcp    my-apache-app
-$
-```
 
 <a id="dockerCloudInfrastructure100003"></a>
 ### 5分でWebサーバーを起動する
