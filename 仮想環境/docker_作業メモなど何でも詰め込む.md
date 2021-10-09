@@ -104,6 +104,218 @@ ASIN：
 <a id="dockerCloudInfrastructure100004"></a>
 ### Dockerの基本操作
 
+<a name="dockerCloudInfrastructure100004commaandlinereference"></a>
+`docker コマンド 操作 オプション`  
+第1引数のコマンド部分に使う解説を以下の表に示す([公式サイト](https://docs.docker.com/engine/reference/commandline/docker/)からのコピペ)。  
+|コマンド|概要|
+|--------|----|
+|`attach`|Attach local standard input, output, and error streams to a running container|
+|`build`|Build an image from a Dockerfile|
+|`builder`|Manage builds|
+|`checkpoint`|Manage checkpoints|
+|`commit`|Create a new image from a container’s changes|
+|`config`|Manage Docker configs|
+|`container`|Manage containers|
+|`context`|Manage contexts|
+|`cp`|Copy files/folders between a container and the local filesystem|
+|`create`|Create a new container|
+|`diff`|Inspect changes to files or directories on a container’s filesystem|
+|`events`|Get real time events from the server|
+|`exec`|Run a command in a running container|
+|`export`|Export a container’s filesystem as a tar archive|
+|`history`|Show the history of an image|
+|`image`|Manage images|
+|`images`|List images|
+|`import`|Import the contents from a tarball to create a filesystem image|
+|`info`|Display system-wide information|
+|`inspect`|Return low-level information on Docker objects|
+|`kill`|Kill one or more running containers|
+|`load`|Load an image from a tar archive or STDIN|
+|`login`|Log in to a Docker registry|
+|`logout`|Log out from a Docker registry|
+|`logs`|Fetch the logs of a container|
+|`manifest`|Manage Docker image manifests and manifest lists|
+|`network`|Manage networks|
+|`node`|Manage Swarm nodes|
+|`pause`|Pause all processes within one or more containers|
+|`plugin`|Manage plugins|
+|`port`|List port mappings or a specific mapping for the container|
+|`ps`|List containers|
+|`pull`|Pull an image or a repository from a registry|
+|`push`|Push an image or a repository to a registry|
+|`rename`|Rename a container|
+|`restart`|Restart one or more containers|
+|`rm`|Remove one or more containers|
+|`rmi`|Remove one or more images|
+|`run`|Run a command in a new container|
+|`save`|Save one or more images to a tar archive (streamed to STDOUT by default)|
+|`search`|Search the Docker Hub for images|
+|`secret`|Manage Docker secrets|
+|`service`|Manage services|
+|`stack`|Manage Docker stacks|
+|`start`|Start one or more stopped containers|
+|`stats`|Display a live stream of container(s) resource usage statistics|
+|`stop`|Stop one or more running containers|
+|`swarm`|Manage Swarm|
+|`system`|Manage Docker|
+|`tag`|Create a tag TARGET\_IMAGE that refers to SOURCE\_IMAGE|
+|`top`|Display the running processes of a container|
+|`trust`|Manage trust on Docker images|
+|`unpause`|Unpause all processes within one or more containers|
+|`update`|Update configuration of one or more containers|
+|`version`|Show the Docker version information|
+|`volume`|Manage volumes|
+|`wait`|Block until one or more containers stop, then print their exit codes|
+
+Dockerイメージ取得コマンド様式：
+`docker pull イメージ名またはイメージID`  
+Dockerコンテナ作成コマンド様式：
+`docker create オプション Dockerイメージ名またはイメージID 実行したいコマンド`  
+
+<a name="dockerCloudInfrastructure100004commaandlinereference"></a>
+`docker コマンド 操作 オプション`  
+第3引数のオプション部分に使う解説を以下の表に示す([公式サイト](https://docs.docker.com/engine/reference/commandline/create/)からのコピペ)。  
+|オプション|デフォルト|概要|
+|----------|----------|----|
+|`--add-host`||Add a custom host-to-IP mapping (host:ip)|
+|`--attach , -a`||Attach to STDIN, STDOUT or STDERR|
+|`--blkio-weight`||Block IO (relative weight), between 10 and 1000, or 0 to disable (default 0)|
+|`--blkio-weight-device`||Block IO weight (relative device weight)|
+|`--cap-add`||Add Linux capabilities|
+|`--cap-drop`||Drop Linux capabilities|
+|`--cgroup-parent`||Optional parent cgroup for the container|
+|`--cgroupns`||API 1.41+<br>Cgroup namespace to use (host|private) 'host': Run the container in the Docker host's cgroup namespace 'private': Run the container in its own private cgroup namespace '': Use the cgroup namespace as configured by the default-cgroupns-mode option on the daemon (default)|
+|`--cidfile`||Write the container ID to the file|
+|`--cpu-count`||CPU count (Windows only)|
+|`--cpu-percent`||CPU percent (Windows only)|
+|`--cpu-period`||Limit CPU CFS (Completely Fair Scheduler) period|
+|`--cpu-quota`||Limit CPU CFS (Completely Fair Scheduler) quota|
+|`--cpu-rt-period`||API 1.25+<br>Limit CPU real-time period in microseconds|
+|`--cpu-rt-runtime`||API 1.25+<br>Limit CPU real-time runtime in microseconds|
+|`--cpu-shares , -c`||CPU shares (relative weight)|
+|`--cpus`||API 1.25+<br>Number of CPUs|
+|`--cpuset-cpus`||CPUs in which to allow execution (0-3, 0,1)|
+|`--cpuset-mems`||MEMs in which to allow execution (0-3, 0,1)|
+|`--device`||Add a host device to the container|
+|`--device-cgroup-rule`||Add a rule to the cgroup allowed devices list|
+|`--device-read-bps`||Limit read rate (bytes per second) from a device|
+|`--device-read-iops`||Limit read rate (IO per second) from a device|
+|`--device-write-bps`||Limit write rate (bytes per second) to a device|
+|`--device-write-iops`||Limit write rate (IO per second) to a device|
+|`--disable-content-trust`|true|Skip image verification|
+|`--dns`||Set custom DNS servers|
+|`--dns-opt`||Set DNS options|
+|`--dns-option`||Set DNS options|
+|`--dns-search`||Set custom DNS search domains|
+|`--domainname`||Container NIS domain name|
+|`--entrypoint`||Overwrite the default ENTRYPOINT of the image|
+|`--env , -e`||Set environment variables|
+|`--env-file`||Read in a file of environment variables|
+|`--expose`||Expose a port or a range of ports|
+|`--gpus`||API 1.40+<br>GPU devices to add to the container ('all' to pass all GPUs)|
+|`--group-add`||Add additional groups to join|
+|`--health-cmd`||Command to run to check health|
+|`--health-interval`||Time between running the check (ms|s|m|h) (default 0s)|
+|`--health-retries`||Consecutive failures needed to report unhealthy|
+|`--health-start-period`||API 1.29+<br>Start period for the container to initialize before starting health-retries countdown (ms|s|m|h) (default 0s)|
+|`--health-timeout`||Maximum time to allow one check to run (ms|s|m|h) (default 0s)|
+|`--help`||Print usage|
+|`--hostname , -h`||Container host name|
+|`--init`||API 1.25+<br>Run an init inside the container that forwards signals and reaps processes|
+|`--interactive , -i`||Keep STDIN open even if not attached|
+|`--io-maxbandwidth`||Maximum IO bandwidth limit for the system drive (Windows only)|
+|`--io-maxiops`||Maximum IOps limit for the system drive (Windows only)|
+|`--ip`||IPv4 address (e.g., 172.30.100.104)|
+|`--ip6`||IPv6 address (e.g., 2001:db8::33)|
+|`--ipc`||IPC mode to use|
+|`--isolation`||Container isolation technology|
+|`--kernel-memory`||Kernel memory limit|
+|`--label , -l`||Set meta data on a container|
+|`--label-file`||Read in a line delimited file of labels|
+|`--link`||Add link to another container|
+|`--link-local-ip`||Container IPv4/IPv6 link-local addresses|
+|`--log-driver`||Logging driver for the container|
+|`--log-opt`||Log driver options|
+|`--mac-address`||Container MAC address (e.g., 92:d0:c6:0a:29:33)|
+|`--memory , -m`||Memory limit|
+|`--memory-reservation`||Memory soft limit|
+|`--memory-swap`||Swap limit equal to memory plus swap: '-1' to enable unlimited swap|
+|`--memory-swappiness`|-1|Tune container memory swappiness (0 to 100)|
+|`--mount`||Attach a filesystem mount to the container|
+|`--name`||Assign a name to the container|
+|`--net`||Connect a container to a network|
+|`--net-alias`||Add network-scoped alias for the container|
+|`--network`||Connect a container to a network|
+|`--network-alias`||Add network-scoped alias for the container|
+|`--no-healthcheck`||Disable any container-specified HEALTHCHECK|
+|`--oom-kill-disable`||Disable OOM Killer|
+|`--oom-score-adj`||Tune host's OOM preferences (-1000 to 1000)|
+|`--pid`||PID namespace to use|
+|`--pids-limit`||Tune container pids limit (set -1 for unlimited)|
+|`--platform`||API 1.32+<br>Set platform if server is multi-platform capable|
+|`--privileged`||Give extended privileges to this container|
+|`--publish , -p`||Publish a container's port(s) to the host|
+|`--publish-all , -P`||Publish all exposed ports to random ports|
+|`--pull`|missing|Pull image before creating ("always"|"missing"|"never")|
+|`--read-only`||Mount the container's root filesystem as read only|
+|`--restart`|no|Restart policy to apply when a container exits|
+|`--rm`||Automatically remove the container when it exits|
+|`--runtime`||Runtime to use for this container|
+|`--security-opt`||Security Options|
+|`--shm-size`||Size of /dev/shm|
+|`--stop-signal`|SIGTERM|Signal to stop a container|
+|`--stop-timeout`||API 1.25+<br>Timeout (in seconds) to stop a container|
+|`--storage-opt`||Storage driver options for the container|
+|`--sysctl`||Sysctl options|
+|`--tmpfs`||Mount a tmpfs directory|
+|`--tty , -t`||Allocate a pseudo-TTY|
+|`--ulimit`||Ulimit options|
+|`--user , -u`||Username or UID (format: \<name|uid\>[:\<group|gid\>])|
+|`--userns`||User namespace to use|
+|`--uts`||UTS namespace to use|
+|`--volume , -v`||Bind mount a volume|
+|`--volume-driver`||Optional volume driver for the container|
+|`--volumes-from`||Mount volumes from the specified container(s)|
+|`--workdir , -w`||Working directory inside the container|
+
+[起動例のなかの作成コマンド](#dockerCloudInfrastructure100003containerrun)：
+`docker create --name my-apache-app -p 8080:80 -v "$PWD":/usr/local/apache2/htdocs/ httpd:2.4`  
+* オプション  
+  * `--name`  
+    * 様式：
+      `--name コンテナ名`  
+    コンテナ名を付けることで、任意の名前のコンテナ名が作成される。  
+    ※付けない場合、ランダムな名前が割り振られる。  
+  * `-p`  
+    * 様式：
+      `-p ホストのポート番号:コンテナのポート番号`  
+      ※付けない場合、通信できない。  
+    ポート番号のマッピング。  
+  * `-v`  
+    * 様式：
+      `-v ホストのディレクトリ:コンテナのディレクトリ`  
+    コンテナの特定ディレクトリに、ホストのディレクトリをマウントする設定。  
+
+<a name="dockerCloudInfrastructure100004containerstartandstop"></a>
+#### Dockerコンテナの開始と停止
+コンテナの作成コマンド：
+`docker create オプション Dockerイメージ名またはイメージID 実行したいコマンド`  
+コンテナを作成するだけでは動いていないため、動かす必要がある。  
+
+コンテナ稼働開始コマンド：
+`docker start Dockerコンテナ名またはコンテナID`  
+これだけの場合、バックグラウンドで動かしていないため、コマンド実行後、コンテナ稼働が終了する。  
+コンテナの作成内容により、無条件でバックグラウンド稼働継続可能になる。  
+
+コンテナ稼働終了コマンド：
+`docker stop Dockerコンテナ名またはコンテナID`  
+※`stop`により、コンテナ内で動いているコマンドが終了し、コンテナも終了する。  
+`stop`コマンドが効かない場合、`docker kill`コマンドにより停止する。  
+
+過去説明でもあった`pull`・`create`・`start`の3種類とひとまとめにしたのが`run`コマンドになる。  
+通常は、この**run**コマンドを使う。  
+
+
 
 <a id="dockerCloudInfrastructure100003"></a>
 ### 5分でWebサーバーを起動する
@@ -174,6 +386,7 @@ Dockerコンテナ起動コマンド：
 #### Dockerコンテナ起動
 書式：
 `docker コマンド 操作 オプション`  
+コマンドの詳細は、[4章](#dockerCloudInfrastructure100004commaandlinereference)で説明。  
 
 起動コマンド例）
 `docker run -dit --name my-apache-app -p 8080:80 -v "$PWD":/usr/local/apache2/htdocs/ httpd:2.4`  
@@ -183,6 +396,183 @@ Dockerコンテナ起動コマンド：
 `docker ps`  
 
 <details><summary>コンテナ取得及び起動</summary>
+
+<details><summary>runコマンドの分解(pull・create・start)</summary>
+
+`docker run -dit --name my-apache-app -p 8080:80 -v "$PWD":/usr/local/apache2/htdocs/ httpd:2.4`  
+を分解する。  
+
+```terminal
+$ docker container ls --all	←☆コンテナには何もない。
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker image ls --all	←☆目的のバージョンのhttpdはない。
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+httpd        latest    be1298ceb0ad   31 hours ago   138MB
+$ docker pull httpd:2.4	←☆プルにて取得。
+2.4: Pulling from library/httpd
+Digest: sha256:73d23836348e4cb69d4312abcbd7d951532c935c62d8780ebd25434138794a57
+Status: Downloaded newer image for httpd:2.4
+docker.io/library/httpd:2.4
+$ docker container ls --all
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker image ls --all	←☆イメージが取得されている。
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+httpd        2.4       be1298ceb0ad   31 hours ago   138MB	←☆これ。
+httpd        latest    be1298ceb0ad   31 hours ago   138MB
+$ docker create --name my-apache-app -p 8080:80 -v "$PWD":/usr/local/apache2/htdocs/ httpd:2.4	←☆イメージからコンテナを作成する。
+d6c4785fa6b6ed3798e3ce1710146fdde430c120e91b9987cb6f708284f8fd57
+$ docker container ls --all	←☆コンテナ作成確認。
+CONTAINER ID   IMAGE       COMMAND              CREATED         STATUS    PORTS     NAMES
+d6c4785fa6b6   httpd:2.4   "httpd-foreground"   6 seconds ago   Created             my-apache-app
+$ docker image ls --all
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+httpd        2.4       be1298ceb0ad   31 hours ago   138MB
+httpd        latest    be1298ceb0ad   31 hours ago   138MB
+$ docker start my-apache-app	←☆コンテナを走らせる。
+my-apache-app
+$ docker container ls --all	←☆コンテナの起動が確認できた。
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS         PORTS                  NAMES
+d6c4785fa6b6   httpd:2.4   "httpd-foreground"   30 seconds ago   Up 6 seconds   0.0.0.0:8080->80/tcp   my-apache-app
+$ docker image ls --all
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+httpd        2.4       be1298ceb0ad   31 hours ago   138MB
+httpd        latest    be1298ceb0ad   31 hours ago   138MB
+$
+```
+
+<details><summary>イメージの詳細情報</summary>
+
+保存先は都度変わるようだ。  
+
+```terminal
+$ docker image inspect httpd:2.4
+[
+    {
+        "Id": "sha256:be1298ceb0ada15f3e792ca82f1c22564497f2a90747104d821edef0f4c5ec04",
+        "RepoTags": [
+            "httpd:2.4",
+            "httpd:latest"
+        ],
+        "RepoDigests": [
+            "httpd@sha256:73d23836348e4cb69d4312abcbd7d951532c935c62d8780ebd25434138794a57"
+        ],
+        "Parent": "",
+        "Comment": "",
+        "Created": "2021-10-07T19:28:01.4677068Z",
+        "Container": "65059bcea5dc6bb07c80db5350962f7ffa0e169b884178c1fe9d3f6163a35982",
+        "ContainerConfig": {
+            "Hostname": "65059bcea5dc",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "80/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "HTTPD_PREFIX=/usr/local/apache2",
+                "HTTPD_VERSION=2.4.51",
+                "HTTPD_SHA256=20e01d81fecf077690a4439e3969a9b22a09a8d43c525356e863407741b838f4",
+                "HTTPD_PATCHES="
+            ],
+            "Cmd": [
+                "/bin/sh",
+                "-c",
+                "#(nop) ",
+                "CMD [\"httpd-foreground\"]"
+            ],
+            "Image": "sha256:dcf77383a288e9185f1239e4fca77088562f64a973e2c5cdf300194c386b22bd",
+            "Volumes": null,
+            "WorkingDir": "/usr/local/apache2",
+            "Entrypoint": null,
+            "OnBuild": null,
+            "Labels": {},
+            "StopSignal": "SIGWINCH"
+        },
+        "DockerVersion": "20.10.7",
+        "Author": "",
+        "Config": {
+            "Hostname": "",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "80/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "HTTPD_PREFIX=/usr/local/apache2",
+                "HTTPD_VERSION=2.4.51",
+                "HTTPD_SHA256=20e01d81fecf077690a4439e3969a9b22a09a8d43c525356e863407741b838f4",
+                "HTTPD_PATCHES="
+            ],
+            "Cmd": [
+                "httpd-foreground"
+            ],
+            "Image": "sha256:dcf77383a288e9185f1239e4fca77088562f64a973e2c5cdf300194c386b22bd",
+            "Volumes": null,
+            "WorkingDir": "/usr/local/apache2",
+            "Entrypoint": null,
+            "OnBuild": null,
+            "Labels": null,
+            "StopSignal": "SIGWINCH"
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 137976250,
+        "VirtualSize": 137976250,
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/e04a916d32ebcc1ce0d144f95d56c2154a7ecd1ff01017b009702d9855e774ff/diff:/var/lib/docker/overlay2/53c33a0cc3e660ce0b94fe0855719fe99628d20e29d969d69c4ffdfa8d5fac82/diff:/var/lib/docker/overlay2/1f71a9c177917cb707a11bb5e1d4e5689c90b730cddadc614b023cab1fa12bd4/diff:/var/lib/docker/overlay2/8974b259b6c004b5ffd5f6e7aaea7f2cd4a1a608a5b54cebad1b558bb8d43f4e/diff",
+                "MergedDir": "/var/lib/docker/overlay2/a0e058774883b9c4006fe65e1cc5ae5caa24019855e098b89034ec5947f026a4/merged",
+                "UpperDir": "/var/lib/docker/overlay2/a0e058774883b9c4006fe65e1cc5ae5caa24019855e098b89034ec5947f026a4/diff",
+                "WorkDir": "/var/lib/docker/overlay2/a0e058774883b9c4006fe65e1cc5ae5caa24019855e098b89034ec5947f026a4/work"
+            },
+            "Name": "overlay2"
+        },
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:476baebdfbf7a68c50e979971fcd47d799d1b194bcf1f03c1c979e9262bcd364",
+                "sha256:f78c692f3e8a56b7c25ed2f812d99807c74a0e0bbe70e167d265676def264e3a",
+                "sha256:5a4dfe5de0fd98040778ff8feaeef07fc875a3de432e734610a1d030b11a1d89",
+                "sha256:7324f7395c47bde307fcfd851add992f92373ec355238d203192e84cf78eb2dc",
+                "sha256:06ddac1e4749bee37bc20cae9e911ef07130fb58bf97946e0f6a20e577ce0ba4"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "0001-01-01T00:00:00Z"
+        }
+    }
+]
+$
+```
+
+以下、**Docker Engine**をインストールした場合にキャッシュされるPath。
+```terminal
+$ ll /var/lib/
+total 0
+drwx------  2 _postfix  wheel  64  8 18  2018 postfix/
+$
+```
+今回の環境構築で私が利用したのは[Docker Desktop](#dockerCloudInfrastructure100001)なので、ここにキャッシュはない。  
+ならば、どこにある？  
+
+</details>
+
+</details>
+
+[イメージ](https://hub.docker.com/_/httpd)の取得は、**Docker Hub**などのレジストリから取得する。  
 
 イメージを取得後に、コンテナとして作成し、それを起動するという認識で合っているのだろうか。  
 要は、イメージが大本であり、取得しているため、変更することが出来ず、変更する場合は、新たなイメージを作成することになり、イメージを起動することは出来ないと言う感じなのかな。  
@@ -346,22 +736,6 @@ CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS         PO
 8c672719db67   httpd:2.4   "httpd-foreground"   23 hours ago   Up 3 seconds   0.0.0.0:8080->80/tcp   my-apacheapp
 $
 ```
-
-ちなみに、<http://localhost:8080>でブラウザ確認したときに、
-```html
-Index of /
-
-.DS_Store
-.git/
-Godotè¨€èªž/
-README.md
-Rustè¨€èªž/
-vimScriptè¨€èªž/
-ã²ãªå½¢/
-ä»®æƒ³ç’°å¢ƒ/
-```
-が表示された。  
-やばいよね・・・。  
 
 </details>
 
