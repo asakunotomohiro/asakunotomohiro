@@ -296,6 +296,7 @@ Dockerコンテナ作成コマンド様式：
       `-v ホストのディレクトリ:コンテナのディレクトリ`  
     コンテナの特定ディレクトリに、ホストのディレクトリをマウントする設定。  
 
+
 <a name="dockerCloudInfrastructure100004containerstartandstop"></a>
 #### Dockerコンテナの開始と停止
 コンテナの作成コマンド：
@@ -314,6 +315,140 @@ Dockerコンテナ作成コマンド様式：
 
 過去説明でもあった`pull`・`create`・`start`の3種類とひとまとめにしたのが`run`コマンドになる。  
 通常は、この**run**コマンドを使う。  
+
+
+<a name="dockerCloudInfrastructure100004containerdetachandattach"></a>
+#### デタッチとアタッチ
+バックグラウンド稼働オプション：
+`-dit`  
+
+* オプション  
+  オプションを付けることでメモリ消費が発生するようだ。  
+  * `-d`(デタッチモード)  
+    バックグラウンド実行オプション  
+  * `-i`(インタラクティブモード)  
+    コンテナを実行端末から操作するオプション  
+  * `-t`(疑似端末割り当て)  
+    コンテナを実行端末から操作するオプション  
+
+以下、コンテナ状況確認
+```terminal
+$ docker image ls --all
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+httpd        2.4       be1298ceb0ad   37 hours ago   138MB
+httpd        latest    be1298ceb0ad   37 hours ago   138MB
+$ docker container ls --all
+CONTAINER ID   IMAGE       COMMAND              CREATED       STATUS       PORTS                  NAMES
+d6c4785fa6b6   httpd:2.4   "httpd-foreground"   5 hours ago   Up 5 hours   0.0.0.0:8080->80/tcp   my-apache-app
+$
+```
+コンテナ状況の3項目目(COMMAND)では、フォアグラウンドになっている。  
+これは、バックグラウンドオプションを付けない限り、前面で動くことを意味する。  
+前面で動いているため、端末操作がそのままコンテナに流れる(接続されていると言うこと)。  
+接続されていることをアタッチ(attach)と言う。  
+このアタッチ状態で**Ctrl+P**押下かつ**Ctrl+Q**押下により、デタッチに切り替えられる。  
+デタッチからアタッチへの切り替えは、`docker attach`コマンドを入力する(切り替わらないぞ？)。  
+
+<details><summary>オプションなしの起動</summary>
+
+バックグラウンドオプションなしでの実行でバックグラウンド稼働はどういうこと？
+```terminal
+$ docker container ls --all	←☆終了済み。
+CONTAINER ID   IMAGE       COMMAND              CREATED       STATUS                     PORTS     NAMES
+d6c4785fa6b6   httpd:2.4   "httpd-foreground"   6 hours ago   Exited (0) 8 seconds ago             my-apache-app
+$ docker start my-apache-app	←☆起動するが、オプションなし。
+my-apache-app
+$ docker container ls --all	←☆なぜかバックグラウンドで動いている。
+CONTAINER ID   IMAGE       COMMAND              CREATED       STATUS         PORTS                  NAMES
+d6c4785fa6b6   httpd:2.4   "httpd-foreground"   6 hours ago   Up 3 seconds   0.0.0.0:8080->80/tcp   my-apache-app
+$
+```
+
+アタッチへのオプションはないのね。
+```terminal
+$ docker attach -ti my-apache-app
+unknown shorthand flag: 't' in -ti
+See 'docker attach --help'.
+$
+```
+
+</details>
+
+<details><summary>フォアグラウンド起動</summary>
+
+`docker run my-apache-app`ではフォアグラウンド起動になった。  
+終了は、\<C-c\>で終了する(コンテナ稼働も終了する)。  
+また、オプション`-it`を付けていないため、\<C-p\>\<C-q\>キー押下は受け付けてくれない。  
+```terminal
+$ docker container ls --all
+CONTAINER ID   IMAGE       COMMAND              CREATED       STATUS                     PORTS     NAMES
+d6c4785fa6b6   httpd:2.4   "httpd-foreground"   6 hours ago   Exited (0) 7 seconds ago             my-apache-app
+$ docker image ls --all
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+httpd        2.4       be1298ceb0ad   37 hours ago   138MB
+httpd        latest    be1298ceb0ad   37 hours ago   138MB
+$ docker run my-apache-app
+Unable to find image 'my-apache-app:latest' locally
+docker: Error response from daemon: Get "https://registry-1.docker.io/v2/": Service Unavailable.
+See 'docker run --help'.
+$ docker run httpd:2.4AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.2. Set the 'ServerName' directive globally to suppress this message
+[Sat Oct 09 08:50:35.717589 2021] [mpm_event:notice] [pid 1:tid 139860207834240] AH00489: Apache/2.4.51 (Unix) configured -- resuming normal operations
+[Sat Oct 09 08:50:35.717997 2021] [core:notice] [pid 1:tid 139860207834240] AH00094: Command line: 'httpd -D FOREGROUND'
+
+
+^C[Sat Oct 09 08:50:41.066617 2021] [mpm_event:notice] [pid 1:tid 139860207834240] AH00491: caught SIGTERM, shutting down
+$ docker image ls --all
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+httpd        2.4       be1298ceb0ad   37 hours ago   138MB
+httpd        latest    be1298ceb0ad   37 hours ago   138MB
+$ docker container ls --all
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS                          PORTS     NAMES
+a2ded19cdd3c   httpd:2.4   "httpd-foreground"   20 seconds ago   Exited (0) 13 seconds ago                 admiring_kepler
+d6c4785fa6b6   httpd:2.4   "httpd-foreground"   6 hours ago      Exited (0) About a minute ago             my-apache-app
+$
+```
+
+</details>
+
+以下、フォアグラウンド起動からのバックグラウンド稼働に切り替えた。
+```terminal
+$ docker image ls --all
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+httpd        2.4       be1298ceb0ad   37 hours ago   138MB
+httpd        latest    be1298ceb0ad   37 hours ago   138MB
+$ docker container ls --all
+CONTAINER ID   IMAGE       COMMAND              CREATED       STATUS                     PORTS     NAMES
+d6c4785fa6b6   httpd:2.4   "httpd-foreground"   6 hours ago   Exited (0) 4 minutes ago             my-apache-app
+$ docker run -it httpd:2.4	←☆オプション付きでのフォアグラウンド起動。
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.2. Set the 'ServerName' directive globally to suppress this message
+[Sat Oct 09 08:54:38.697183 2021] [mpm_event:notice] [pid 1:tid 139689451230336] AH00489: Apache/2.4.51 (Unix) configured -- resuming normal operations
+[Sat Oct 09 08:54:38.700007 2021] [core:notice] [pid 1:tid 139689451230336] AH00094: Command line: 'httpd -D FOREGROUND'
+$ docker container ls --all	←☆<C-p><C-q>により、zen_ritchieコンテナがバックグラウンド起動した。
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS                     PORTS     NAMES
+49c19d845846   httpd:2.4   "httpd-foreground"   15 seconds ago   Up 13 seconds              80/tcp    zen_ritchie
+d6c4785fa6b6   httpd:2.4   "httpd-foreground"   6 hours ago      Exited (0) 5 minutes ago             my-apache-app
+$
+```
+
+バックグラウンド稼働中のコンテナをフォアグラウンドに切り替える(アタッチ作業)。
+```terminal
+$ docker container ls --all
+CONTAINER ID   IMAGE       COMMAND              CREATED         STATUS                      PORTS     NAMES
+49c19d845846   httpd:2.4   "httpd-foreground"   9 minutes ago   Up 9 minutes                80/tcp    zen_ritchie
+d6c4785fa6b6   httpd:2.4   "httpd-foreground"   6 hours ago     Exited (0) 14 minutes ago             my-apache-app
+$ docker attach zen_ritchie	←☆アタッチ実施。
+[Sat Oct 09 09:04:57.183591 2021] [mpm_event:notice] [pid 1:tid 139689451230336] AH00492: caught SIGWINCH, shutting down gracefully
+$ docker container ls --all
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS                      PORTS     NAMES
+49c19d845846   httpd:2.4   "httpd-foreground"   10 minutes ago   Exited (0) 18 seconds ago             zen_ritchie
+d6c4785fa6b6   httpd:2.4   "httpd-foreground"   6 hours ago      Exited (0) 15 minutes ago             my-apache-app
+$
+```
+失敗した。  
+なぜか、終了した・・・なぜ？  
+※もし成功した場合もバックグラウンドにできないため、結局は終了してしまう(httpdコンテナの場合)。  
 
 
 
