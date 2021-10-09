@@ -674,6 +674,52 @@ golang       1.13      d6f3656320fe   14 months ago   803MB
 $
 ```
 
+コンパイルできない理由は、そもそもコンパイル対象がないからだった。
+```terminal
+$ docker container ls --all
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker image ls --all
+REPOSITORY   TAG       IMAGE ID       CREATED         SIZE
+golang       1.17      8e64853afe20   38 hours ago    941MB
+httpd        2.4       be1298ceb0ad   43 hours ago    138MB
+httpd        latest    be1298ceb0ad   43 hours ago    138MB
+golang       1.13      d6f3656320fe   14 months ago   803MB
+$ vi hello.go
+$ cat hello.go
+package main
+import "fmt"
+func main() {
+    fmt.Printf("Hello World.")
+    }
+$ gofmt -w hello.go
+$ cat hello.go
+package main
+
+import "fmt"
+
+func main() {
+	fmt.Printf("Hello World.")
+}
+$ docker run --rm -v "$PWD":/usr/src/myapp -w /usr/src/myapp golang:1.17 go build -v	←☆設定ファイルがないからコンパイルに失敗する？
+go: cannot find main module, but found .git/config in /usr/src/myapp
+    to create a module there, run:
+    go mod init
+$ ll	←☆なぜかプログラムが作られない。
+total 24
+-rw-r--r--  1 asakunotomohiro  staff    72 10  9 23:37 hello.go
+$ go run hello.go
+Hello World.$
+$ docker run --rm -v "$PWD":/usr/src/myapp -w /usr/src/myapp golang:1.13 go build -v
+_/usr/src/myapp
+$ ll
+total 3984
+-rwxr-xr-x  1 asakunotomohiro  staff  2025601 10  9 23:43 myapp*
+-rw-r--r--  1 asakunotomohiro  staff       72 10  9 23:37 hello.go
+$ ./myapp	←☆コンパイラのバージョンを落とすことでコンパイルできたが、実行できない。
+-bash: ./myapp: cannot execute binary file
+$
+```
+
 
 <a id="dockerCloudInfrastructure100003"></a>
 ### 5分でWebサーバーを起動する
