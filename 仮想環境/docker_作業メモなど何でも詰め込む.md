@@ -75,6 +75,36 @@ ASIN：
 ## 個人メモ(総合的な優先度の高いメモ)
 
 
+### Windows用の環境構築
+WSL2(Windows Subsystem for Linux 2)をWindows10に導入することで、Dockerを使いやすくする。  
+それ以前は、処理が遅い環境を使うことを強いられていたようだ。  
+
+* 必要要件  
+  * CPUの仮想支援機能の有効化  
+    BIOSをいじる必要があるようだ。  
+  * [WSL2](https://docs.microsoft.com/ja-jp/windows/wsl/install)のインストール  
+    * Windowsの機能画面での2種類を変更する。  
+      [x] Linux用Windowsサブシステム  
+      [x] 仮想マシンプラットフォーム  
+    * PowerShellによる標準利用をWSL2に変更する。  
+      `wsl --install`  
+      ※デフォルトのディストリビューション：**Ubuntu**  
+
+他の要件は、当然**Docker Desktop**のインストール。  
+
+現在のPowerShellバージョン。
+```powershell
+> wsl --list -v
+  NAME      STATE           VERSION
+* Legacy    Stopped         1
+  Ubuntu    Stopped         1
+>
+```
+やばくね？  
+※上記のチェック項目にチェックを入れたらだめな奴・・・Windowsに環境構築する気が無いのでどうでもいいけど。  
+バージョンを2に変更する場合`wsl --set-default-version 2`にて切り替える。  
+バージョン確認時の2行目に表示された**Ubuntu**を使う場合、`wsl --set-version Ubuntu 2`とするようだ。  
+
 
 ---
 <a id="nikkeibpDocker9784296106424"></a>
@@ -178,13 +208,13 @@ Dockerコンテナ作成コマンド様式：
 |オプション|デフォルト|概要|
 |----------|----------|----|
 |`--add-host`||Add a custom host-to-IP mapping (host:ip)|
-|`--attach , -a`||Attach to STDIN, STDOUT or STDERR|
+|`--attach`, `-a`||Attach to STDIN, STDOUT or STDERR|
 |`--blkio-weight`||Block IO (relative weight), between 10 and 1000, or 0 to disable (default 0)|
 |`--blkio-weight-device`||Block IO weight (relative device weight)|
 |`--cap-add`||Add Linux capabilities|
 |`--cap-drop`||Drop Linux capabilities|
 |`--cgroup-parent`||Optional parent cgroup for the container|
-|`--cgroupns`||API 1.41+<br>Cgroup namespace to use (host|private) 'host': Run the container in the Docker host's cgroup namespace 'private': Run the container in its own private cgroup namespace '': Use the cgroup namespace as configured by the default-cgroupns-mode option on the daemon (default)|
+|`--cgroupns`||API 1.41+<br>Cgroup namespace to use (host\|private) 'host': Run the container in the Docker host's cgroup namespace 'private': Run the container in its own private cgroup namespace '': Use the cgroup namespace as configured by the default-cgroupns-mode option on the daemon (default)|
 |`--cidfile`||Write the container ID to the file|
 |`--cpu-count`||CPU count (Windows only)|
 |`--cpu-percent`||CPU percent (Windows only)|
@@ -215,10 +245,10 @@ Dockerコンテナ作成コマンド様式：
 |`--gpus`||API 1.40+<br>GPU devices to add to the container ('all' to pass all GPUs)|
 |`--group-add`||Add additional groups to join|
 |`--health-cmd`||Command to run to check health|
-|`--health-interval`||Time between running the check (ms|s|m|h) (default 0s)|
+|`--health-interval`||Time between running the check (ms\|s\|m\|h) (default 0s)|
 |`--health-retries`||Consecutive failures needed to report unhealthy|
-|`--health-start-period`||API 1.29+<br>Start period for the container to initialize before starting health-retries countdown (ms|s|m|h) (default 0s)|
-|`--health-timeout`||Maximum time to allow one check to run (ms|s|m|h) (default 0s)|
+|`--health-start-period`||API 1.29+<br>Start period for the container to initialize before starting health-retries countdown (ms\|s\|m\|h) (default 0s)|
+|`--health-timeout`||Maximum time to allow one check to run (ms\|s\|m\|h) (default 0s)|
 |`--help`||Print usage|
 |`--hostname , -h`||Container host name|
 |`--init`||API 1.25+<br>Run an init inside the container that forwards signals and reaps processes|
@@ -256,7 +286,7 @@ Dockerコンテナ作成コマンド様式：
 |`--privileged`||Give extended privileges to this container|
 |`--publish , -p`||Publish a container's port(s) to the host|
 |`--publish-all , -P`||Publish all exposed ports to random ports|
-|`--pull`|missing|Pull image before creating ("always"|"missing"|"never")|
+|`--pull`|missing|Pull image before creating ("always"\|"missing"\|"never")|
 |`--read-only`||Mount the container's root filesystem as read only|
 |`--restart`|no|Restart policy to apply when a container exits|
 |`--rm`||Automatically remove the container when it exits|
@@ -270,7 +300,7 @@ Dockerコンテナ作成コマンド様式：
 |`--tmpfs`||Mount a tmpfs directory|
 |`--tty , -t`||Allocate a pseudo-TTY|
 |`--ulimit`||Ulimit options|
-|`--user , -u`||Username or UID (format: \<name|uid\>[:\<group|gid\>])|
+|`--user , -u`||Username or UID (format: \<name\|uid\>[:\<group\|gid\>])|
 |`--userns`||User namespace to use|
 |`--uts`||UTS namespace to use|
 |`--volume , -v`||Bind mount a volume|
