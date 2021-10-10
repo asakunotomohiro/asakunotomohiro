@@ -13,7 +13,7 @@ Mac上でWindowsを動かせることで有名な老舗仮想環境ツール。
 昔から無償利用可能な仮想環境ツール。  
 
 * プログラミング環境  
-  * [Python](#virtualityPythoncontents)の[venv](https://docs.python.org/ja/3/library/venv.html)  
+  * [Python](#virtualityPythoncontents)の[venv](#virtualityPythonvenv)  
     注意：**pyenv**非推奨。  
   * [Perl](#virtualityPerlcontents)の[plenv](https://perldoc.jp/docs/articles/github.com/tokuhirom/plenv/blob/master/README.md)・[perlbrew](https://perldoc.jp/docs/modules/App-perlbrew-0.10/bin/perlbrew.pod)  
     どちらかのみ使える(片方はアンインストール)。  
@@ -40,10 +40,29 @@ Mac上でWindowsを動かせることで有名な老舗仮想環境ツール。
 
 <a id="virtualityPythoncontents"></a>
 ### [Python](https://www.python.jp)
+**pyvenv**が非推奨になったが、[**pyenv**](https://www.python.org/dev/peps/pep-0527/)とは違うと言うことなのだろう。  
+* 違いの予想。  
+  * pyvenv  
+    大本のバージョンを換えずに、仮想環境で異なるバージョンを管理するのだろう(それゆえにパッケージには影響しないのかな)。  
+  * pyenv  
+    大本のバージョンごと換えるため、その都度パッケージなどもそれに合わせた管理が必要になるのだろうか。  
+
+pyenvは継続して使っていい？  
+Python3.9.4の[Help](https://docs.python.org/ja/3.9/search.html?q=pyenv&check_keywords=yes&area=default)には、一切話題を出しておらず、何も分からないと言う・・・要は、Pythonの与り知らぬところで使われる技術と言うことになり、それは、使いたければ勝手に使えと言うことか!?  
+> 検索した文字列はどの文書にも見つかりませんでした。すべての単語が正確に記述されているか、あるいは、十分なカテゴリーが選択されているか確認してください。  
+
+[pyvenv](https://docs.python.org/ja/3.9/search.html?q=pyvenv)は、9ページ検索に掛かった。  
 
 
 <a name="virtualityPythonvenv"></a>
-#### Pythonのvenv
+#### Pythonの[venv](https://docs.python.org/ja/3/library/venv.html)
+以下、使用例。  
+> python3 -m venv /path/to/new/virtual/environment  
+> このコマンドを実行すると、ターゲットディレクトリ(および必要なだけの親ディレクトリ)が作成され、その中に**pyvenv.cfg**ファイルが置かれます。  
+> そのファイルの**home**キーはこのコマンドを呼び出したPythonのインストール場所を指します(よく使われるターゲットディレクトリの名前は **.venv**です)。  
+> このコマンドはまた、Pythonバイナリのコピーまたはシンボリックリンク(のプラットフォームあるいは仮想環境作成時に使われた引数に対して適切な方)を含む**bin**(Windowsでは**Scripts**)サブディレクトリを作成します。  
+> さらに、**lib/pythonX.Y/site-packages**(Windowsでは**Lib\site-packages**)サブディレクトリも(最初は空の状態で)作成します。  
+> 指定したディレクトリが存在している場合は、それが再利用されます。  
 
 
 <a id="virtualityPerlcontents"></a>
