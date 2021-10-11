@@ -130,6 +130,201 @@ WSL2(Windows Subsystem for Linux 2)をWindows10に導入することで、Docker
 <a id="dockerCloudInfrastructure100005"></a>
 ### コンテナ内のファイルと永続化
 
+以下、2つのコンテナ間での通信準備
+```terminal
+$ docker run -dit --name web01 -p 8080:80 httpd:2.4	←☆1つ目の起動。
+0896bb67a76531443df7a3ed8686321025aa1206d363ae1a4b38d712b2e13872
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS          PORTS                  NAMES
+0896bb67a765   httpd:2.4   "httpd-foreground"   54 seconds ago   Up 54 seconds   0.0.0.0:8080->80/tcp   web01
+$ docker run -dit --name web02 -p 8081:80 httpd:2.4	←☆2つ目の起動。
+8f58dc66d0efa610397e00f18b5d8f0a78e584da9d6b3183498b53bd78a6545e
+$ docker container ls	←☆2つのコンテナ起動を確認(どちらもUpになっている)。
+CONTAINER ID   IMAGE       COMMAND              CREATED              STATUS              PORTS                  NAMES
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"   6 seconds ago        Up 4 seconds        0.0.0.0:8081->80/tcp   web02
+0896bb67a765   httpd:2.4   "httpd-foreground"   About a minute ago   Up About a minute   0.0.0.0:8080->80/tcp   web01
+$
+```
+ブラウザ確認用URL1つ目：<http://localhost:8080>  
+ブラウザ確認用URL2つ目：<http://localhost:8081>  
+
+
+DockerホストとDockerコンテナ間でのファイルコピー様式：  
+ホスト⇒コンテナの向きにファイルをコピー：
+`docer cp オプション コピー元のPath名 コンテナ名またはコンテナID:コピー先のPath名`  
+
+コンテナ⇒ホストの向きにファイルをコピー：
+`docer cp オプション コンテナ名またはコンテナID:コピー元のPath名 コピー先のPath名`  
+
+|オプション|説明|
+|----------|----|
+|`-a`・`--archive`|ユーザIDとグループIDを保ったままコピーする|
+|`-L`・`--follow-link`|コピー元のシンボリックリンクをたどる|
+※システムファイルのコピーはできないため、標準入出力経由などの回避が必要。  
+
+<a id="dockerCloudInfrastructure100005containerindependencefile"></a>
+#### ホストとコンテナ間のファイルコピー
+
+以下、ファイルのコピー作業など。
+```terminal
+$ vi index.html	←☆ローカル(ホスト)上
+$ docker cp /tmp/index.html web01:/usr/local/aaaaa/htdocs/	←☆コンテナに存在しないディレクトリにコピーしたが、エラーになった。
+no such directory
+$ docker cp /tmp/index.html web01:/usr/local/apache2/htdocs/	←☆改めてコンテナにファイルコピー実施。
+$ docker exec -it web01 /bin/bash	←☆コンテナに入る。
+root@0896bb67a765:/usr/local/apache2# cd htdocs/
+root@0896bb67a765:/usr/local/apache2/htdocs# ls -al
+total 16
+drwxr-xr-x 1 root     root     4096 Oct 11 14:06 .
+drwxr-xr-x 1 www-data www-data 4096 Oct  7 19:27 ..
+-rw-r--r-- 1      501 root       53 Oct 11 14:05 index.html	←☆コピー先にコピーされているのが確認できた。
+root@0896bb67a765:/usr/local/apache2/htdocs# cat index.html
+<html>
+<body>
+<div>It's web01!</dev>
+</body>
+</html>
+root@0896bb67a765:/usr/local/apache2/htdocs# exit	←☆コンテナを抜ける。
+exit
+$ docker container ls -a	←☆コンテナを抜けてもバックグラウンドで動いている。
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS          PORTS                  NAMES
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"   17 minutes ago   Up 17 minutes   0.0.0.0:8081->80/tcp   web02
+0896bb67a765   httpd:2.4   "httpd-foreground"   18 minutes ago   Up 18 minutes   0.0.0.0:8080->80/tcp   web01
+$
+```
+
+以下、Web02にも同様にホスト側のファイルをコンテナ側に送る。
+```terminal
+$ vi index.html
+$ cat index.html
+<html>
+<body>
+<div>It's web02!</dev>
+</body>
+</html>
+$ docker cp index.html web02:/usr/local/apache2/htdocs/
+$ docker exec -it web02 /bin/bash
+root@8f58dc66d0ef:/usr/local/apache2# cd htdocs/
+root@8f58dc66d0ef:/usr/local/apache2/htdocs# ls -al
+total 16
+drwxr-xr-x 1 root     root     4096 Oct 11 14:12 .
+drwxr-xr-x 1 www-data www-data 4096 Oct  7 19:27 ..
+-rw-r--r-- 1      501 root       53 Oct 11 14:11 index.html
+root@8f58dc66d0ef:/usr/local/apache2/htdocs# cat index.html	←☆ファイルが送られているのが分かる。
+<html>
+<body>
+<div>It's web02!</dev>
+</body>
+</html>
+root@8f58dc66d0ef:/usr/local/apache2/htdocs# exit
+exit
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS          PORTS                  NAMES
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"   22 minutes ago   Up 22 minutes   0.0.0.0:8081->80/tcp   web02
+0896bb67a765   httpd:2.4   "httpd-foreground"   23 minutes ago   Up 23 minutes   0.0.0.0:8080->80/tcp   web01
+$
+```
+
+以下、Web01のコンテナを再起動する。
+```terminal
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS          PORTS                  NAMES
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"   22 minutes ago   Up 22 minutes   0.0.0.0:8081->80/tcp   web02
+0896bb67a765   httpd:2.4   "httpd-foreground"   23 minutes ago   Up 23 minutes   0.0.0.0:8080->80/tcp   web01
+$ docker restart web01	←☆再起動。
+web01
+$ docker container ls	←☆起動時間が変化している。
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS          PORTS                  NAMES
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"   25 minutes ago   Up 25 minutes   0.0.0.0:8081->80/tcp   web02
+0896bb67a765   httpd:2.4   "httpd-foreground"   26 minutes ago   Up 12 seconds   0.0.0.0:8080->80/tcp   web01
+$ docker exec -it web01 /bin/bash	←☆ファイルはある。
+root@0896bb67a765:/usr/local/apache2# cd htdocs/
+root@0896bb67a765:/usr/local/apache2/htdocs# ls -al
+total 16
+drwxr-xr-x 1 root     root     4096 Oct 11 14:06 .
+drwxr-xr-x 1 www-data www-data 4096 Oct  7 19:27 ..
+-rw-r--r-- 1      501 root       53 Oct 11 14:05 index.html
+root@0896bb67a765:/usr/local/apache2/htdocs# cat index.html
+<html>
+<body>
+<div>It's web01!</dev>
+</body>
+</html>
+root@0896bb67a765:/usr/local/apache2/htdocs# exit
+exit
+$
+```
+
+以下、Web01のコンテナを停止後に起動する。
+```terminal
+$ docker container stop web01
+web01
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS          PORTS                  NAMES
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"   28 minutes ago   Up 28 minutes   0.0.0.0:8081->80/tcp   web02
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS                      PORTS                  NAMES
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"   28 minutes ago   Up 28 minutes               0.0.0.0:8081->80/tcp   web02
+0896bb67a765   httpd:2.4   "httpd-foreground"   29 minutes ago   Exited (0) 10 seconds ago                          web01
+$ docker container start web01
+web01
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS          PORTS                  NAMES
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"   28 minutes ago   Up 28 minutes   0.0.0.0:8081->80/tcp   web02
+0896bb67a765   httpd:2.4   "httpd-foreground"   29 minutes ago   Up 4 seconds    0.0.0.0:8080->80/tcp   web01
+$ docker exec -it web01 /bin/bash
+root@0896bb67a765:/usr/local/apache2# cd htdocs/
+root@0896bb67a765:/usr/local/apache2/htdocs# ls -al
+total 16
+drwxr-xr-x 1 root     root     4096 Oct 11 14:06 .
+drwxr-xr-x 1 www-data www-data 4096 Oct  7 19:27 ..
+-rw-r--r-- 1      501 root       53 Oct 11 14:05 index.html
+root@0896bb67a765:/usr/local/apache2/htdocs# exit
+exit
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS          PORTS                  NAMES
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"   29 minutes ago   Up 29 minutes   0.0.0.0:8081->80/tcp   web02
+0896bb67a765   httpd:2.4   "httpd-foreground"   30 minutes ago   Up 36 seconds   0.0.0.0:8080->80/tcp   web01
+
+$
+```
+特に問題なくファイル確認できる。  
+書籍の説明では「コンテナを起動し直すとファイルが失われる」とある。  
+誤解を生むよね。  
+
+以下、コンテナを削除後、再度作成し、確認する(常識的に考えてあるわけないのだが)。
+```terminal
+$ docker container rm web01
+Error response from daemon: You cannot remove a running container 0896bb67a76531443df7a3ed8686321025aa1206d363ae1a4b38d712b2e13872. Stop the container before attempting removal or force remove
+$ docker container stop web01
+web01
+$ docker container rm web01
+web01
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS          PORTS                  NAMES
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"   30 minutes ago   Up 30 minutes   0.0.0.0:8081->80/tcp   web02
+$ docker run -dit --name web01 -p 8080:80 httpd:2.4
+22a163673667b5809e8373c0bf71e1d2ab66828d36a74c906aae4f0aade18e97
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS          PORTS                  NAMES
+22a163673667   httpd:2.4   "httpd-foreground"   6 seconds ago    Up 5 seconds    0.0.0.0:8080->80/tcp   web01
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"   31 minutes ago   Up 31 minutes   0.0.0.0:8081->80/tcp   web02
+$ docker exec -it web01 /bin/bash
+root@22a163673667:/usr/local/apache2# cd htdocs/
+root@22a163673667:/usr/local/apache2/htdocs# ls -al
+total 16
+drwxr-xr-x 2 root     root     4096 Oct  7 19:27 .
+drwxr-xr-x 1 www-data www-data 4096 Oct  7 19:27 ..
+-rw-r--r-- 1      504 staff      45 Jun 11  2007 index.html
+root@22a163673667:/usr/local/apache2/htdocs# cat index.html
+<html><body><h1>It works!</h1></body></html>
+root@22a163673667:/usr/local/apache2/htdocs# exit
+exit
+$
+```
+ファイル名が同じであるのかと思ったが、中身が異なる(驚くほど心臓に悪い)。
+そもそもファイル作成日付が2007年って・・・(なぜに既存と名前を同じにしたのか)。  
+
 
 <a id="dockerCloudInfrastructure100004"></a>
 ### Dockerの基本操作
