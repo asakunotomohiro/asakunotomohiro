@@ -193,6 +193,8 @@ CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS         
 $
 ```
 
+<details><summary>ファイルスコープ確認作業</summary>
+
 以下、Web02にも同様にホスト側のファイルをコンテナ側に送る。
 ```terminal
 $ vi index.html
@@ -292,10 +294,10 @@ $
 書籍の説明では「コンテナを起動し直すとファイルが失われる」とある。  
 誤解を生むよね。  
 
+</details>
+
 以下、コンテナを削除後、再度作成し、確認する(常識的に考えてあるわけないのだが)。
 ```terminal
-$ docker container rm web01
-Error response from daemon: You cannot remove a running container 0896bb67a76531443df7a3ed8686321025aa1206d363ae1a4b38d712b2e13872. Stop the container before attempting removal or force remove
 $ docker container stop web01
 web01
 $ docker container rm web01
@@ -324,6 +326,163 @@ $
 ```
 ファイル名が同じであるのかと思ったが、中身が異なる(驚くほど心臓に悪い)。
 そもそもファイル作成日付が2007年って・・・(なぜに既存と名前を同じにしたのか)。  
+
+
+<a id="dockerCloudInfrastructure100005dataseparation"></a>
+#### データを独立させる(コンテナとファイルを切り離す)
+[Dockerコンテナ起動](#dockerCloudInfrastructure100003containerrun)のオプションに**-v**を付けて起動したが、このオプションこそがコンテナからデータを切り離す手順だった。  
+
+以下、コンテナ側の手順
+```terminal
+$ pwd
+/tmp/container
+$ vi index.html
+$ cat index.html	←☆ローカル(ホスト)側でファイル作成。
+<html>
+<body>
+<div>mount test</div>
+</body>
+</html>
+$ ll index.html
+-rw-r--r--  1 asakunotomohiro  wheel  52 10 11 23:44 index.html
+$ cd ../
+$ docker run -dit --name web01 -v /tmp/container/:/usr/local/apache2/htdocs -p 8080:80 httpd:2.4	←☆新たにコンテナを作成する(オプションv付き)。
+b004c97980b856c126ac5db5947d56751343c517af04c953114414bb4d2cf3bc
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS          PORTS                  NAMES
+b004c97980b8   httpd:2.4   "httpd-foreground"   8 seconds ago    Up 7 seconds    0.0.0.0:8080->80/tcp   web01
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"   55 minutes ago   Up 55 minutes   0.0.0.0:8081->80/tcp   web02
+$
+```
+ホスト側のディレクトリをコンテナ側に紐付けているのだろう。  
+ブラウザ<http://localhost:8080>にて、`mount test`の文字列表示を確認した。  
+
+以下、上記のコンテナを削除後に作り直す(常識を考えれば、ローカルPathを指定しているのだからあるのは当たり前だよね)。
+```terminal
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND              CREATED             STATUS             PORTS                  NAMES
+b004c97980b8   httpd:2.4   "httpd-foreground"   4 minutes ago       Up 4 minutes       0.0.0.0:8080->80/tcp   web01
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"   About an hour ago   Up About an hour   0.0.0.0:8081->80/tcp   web02
+$ docker container rm -f web01	←☆コンテナ削除。
+web01
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND              CREATED             STATUS             PORTS                  NAMES
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"   About an hour ago   Up About an hour   0.0.0.0:8081->80/tcp   web02
+$ docker run -dit --name web01 -v /tmp/container/:/usr/local/apache2/htdocs -p 8080:80 httpd:2.4	←☆同じ名前のコンテナを新規作成。
+57d246d5189b8e2b3944b01b9f725532028f2681390846e8df871789982e57fc
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND              CREATED             STATUS             PORTS                  NAMES
+57d246d5189b   httpd:2.4   "httpd-foreground"   3 seconds ago       Up 2 seconds       0.0.0.0:8080->80/tcp   web01
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"   About an hour ago   Up About an hour   0.0.0.0:8081->80/tcp   web02
+$ docker exec -it web01 /bin/bash
+root@57d246d5189b:/usr/local/apache2# cd htdocs/
+root@57d246d5189b:/usr/local/apache2/htdocs# ls -al
+total 12
+drwxr-xr-x 3 root     root       96 Oct 11 14:44 .
+drwxr-xr-x 1 www-data www-data 4096 Oct  7 19:27 ..
+-rw-r--r-- 1 root     root       52 Oct 11 14:44 index.html	←☆コンテナ側から目的のファイル確認。
+root@57d246d5189b:/usr/local/apache2/htdocs# cat index.html
+<html>
+<body>
+<div>mount test</div>
+</body>
+</html>
+root@57d246d5189b:/usr/local/apache2/htdocs# vi index.html
+bash: vi: command not found
+root@57d246d5189b:/usr/local/apache2/htdocs# echo "test" >> index.html	←☆そのファイルに追記。
+root@57d246d5189b:/usr/local/apache2/htdocs# cat index.html
+<html>
+<body>
+<div>mount test</div>
+</body>
+</html>
+test
+root@57d246d5189b:/usr/local/apache2/htdocs# exit
+exit
+$ cat /tmp/container/index.html	←☆コンテナ側で追記した内容をホスト側で確認する。
+<html>
+<body>
+<div>mount test</div>
+</body>
+</html>
+test
+$ ll /tmp/container/index.html
+-rw-r--r--  1 asakunotomohiro  wheel  57 10 11 23:52 /tmp/container/index.html
+$
+```
+逆に言えば、AWSなどの一般公開サーバで、うまい具合にPath指定しなければ虚弱性を生むことになるということかな。  
+また、イメージの作成者がイメージを変更した場合も最新版として現在のコンテナを破棄し、最新のイメージを取得し、コンテナを作り直した場合もファイルはホスト側にあるため、問題なく最新版を保てると言うことになる。  
+しかし、最新版にするには、必ずその手順が必要になると言うこと。  
+アップデートコマンドはないようだ。  
+
+何より、上記のコンテナでファイルを書き換えるときに**vi**エディタを立ち上げようとしたが、インストールされていなかった。  
+それもあり、1コンテナ1ソフトウェアというのは貫かれていると言うことであり、余計なソフトウェアはホスト側で対応しろと言うことでもあるのだろう。  
+
+**設定ファイルの受け渡し**  
+httpdイメージなどの設定はデフォルトファイルとしてコンテナに格納されている。  
+その設定ファイルを事前に作成しておく場合は、`docker create`⇒`docker cp`⇒`docker start`と言う手順を踏むか、もしくは、`docker cp`・`docker exec`などの対応をする。  
+```terminal
+$ docker exec -it web01 /bin/bash
+root@57d246d5189b:/usr/local/apache2# cd conf/
+root@57d246d5189b:/usr/local/apache2/conf# ls -al	←☆デフォルトのファイル群。
+total 120
+drwxr-xr-x 4 root     root      4096 Oct  7 19:27 .
+drwxr-xr-x 1 www-data www-data  4096 Oct  7 19:27 ..
+drwxr-xr-x 2 root     root      4096 Oct  7 19:27 extra
+-rw-r--r-- 1 root     root     20823 Oct  7 19:27 httpd.conf
+-rw-r--r-- 1 root     root     13064 Oct  7 19:27 magic
+-rw-r--r-- 1 root     root     60847 Oct  7 19:27 mime.types
+drwxr-xr-x 3 root     root      4096 Oct  7 19:27 original
+root@57d246d5189b:/usr/local/apache2/conf# exit
+exit
+$
+$ pwd	←☆コンテナを作り直すためにホスト側の現在地確認。
+/tmp/container/conf
+$ cd ..
+$ ls -R
+conf        index.html
+
+./conf:
+httpd.conf
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND              CREATED             STATUS             PORTS                  NAMES
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"   About an hour ago   Up About an hour   0.0.0.0:8081->80/tcp   web02
+$ docker run -dit --name web01 -v /tmp/container/:/usr/local/apache2/htdocs -p 8080:80 httpd:2.4	←☆作り直す。
+397157b5bbaf4531f9b8b8747c425185abf721e394619ba1104c8752f32fc2f2
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND              CREATED         STATUS         PORTS                  NAMES
+397157b5bbaf   httpd:2.4   "httpd-foreground"   3 seconds ago   Up 2 seconds   0.0.0.0:8080->80/tcp   web01
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"   2 hours ago     Up 2 hours     0.0.0.0:8081->80/tcp   web02
+$ docker exec -it web01 /bin/bash
+root@397157b5bbaf:/usr/local/apache2# cd htdocs/conf/
+root@397157b5bbaf:/usr/local/apache2/htdocs/conf# ls -al
+total 4
+drwxr-xr-x 3 root root  96 Oct 11 15:19 .
+drwxr-xr-x 4 root root 128 Oct 11 15:18 ..
+-rw-r--r-- 1 root root  48 Oct 11 15:19 httpd.conf	←☆今回私が作成した設定ファイル。
+root@397157b5bbaf:/usr/local/apache2/htdocs/conf# cd ..
+root@397157b5bbaf:/usr/local/apache2/htdocs# ls -la
+total 12
+drwxr-xr-x 4 root     root      128 Oct 11 15:18 .
+drwxr-xr-x 1 www-data www-data 4096 Oct  7 19:27 ..
+drwxr-xr-x 3 root     root       96 Oct 11 15:19 conf
+-rw-r--r-- 1 root     root       57 Oct 11 14:52 index.html
+root@397157b5bbaf:/usr/local/apache2/htdocs# cat index.html
+<html>
+<body>
+<div>mount test</div>
+</body>
+</html>
+test
+root@397157b5bbaf:/usr/local/apache2/htdocs# cat conf/httpd.conf
+Docker Host配置の"httpd.conf"ファイル。
+root@397157b5bbaf:/usr/local/apache2/htdocs# exit
+exit
+$ cat conf/httpd.conf	←☆今回私が作成した設定ファイル。
+Docker Host配置の"httpd.conf"ファイル。
+$
+```
+設定ファイルの配置場所さえ分かっていれば、何とかなりそうな感じだな・・・そのPath調査がめんどくさいのだろうが・・・(一度判明すれば、気にすることはないだろうけど)。  
 
 
 <a id="dockerCloudInfrastructure100004"></a>
