@@ -485,6 +485,300 @@ $
 設定ファイルの配置場所さえ分かっていれば、何とかなりそうな感じだな・・・そのPath調査がめんどくさいのだろうが・・・(一度判明すれば、気にすることはないだろうけど)。  
 
 
+<a id="dockerCloudInfrastructure100005bindVolumemount"></a>
+#### バインドマウントとボリュームマウント
+ボリュームとは、2種類あるが、一般的にはボリュームマウントを指すことが多いようだ。  
+また、ボリュームマウントは、ディレクトリ構造を意識することなく汎用的に使い回せる(ユーザが無意識で使える構造になる)。  
+
+* 用語
+  * バインドマウント  
+    ホスト側のディレクトリをコンテナ側で使うこと。  
+    設定ファイルや運用ファイルなどの配置に使う(コンテナ破棄でもファイルを残す場合に使う)。  
+  * ボリュームマウント  
+    **Docker Engine**が管理(確保)しているディレクトリのこと。  
+    ディレクトリ構造を意識せずに使えるのが利点(ホスト側から編集したくない場合に使う)。  
+    ※ボリュームプラグインにより、AWSのS3ストレージ・NFSなどを用いることもできる。  
+
+
+<a id="dockerCloudInfrastructure100005"></a>
+##### [MySQLコンテナ](https://hub.docker.com/_/mysql)使用例
+他の会社から[Oracle](https://hub.docker.com/_/mysql-enterprise-server)・[ubuntu](https://hub.docker.com/r/ubuntu/mysql)・[Google](https://hub.docker.com/r/google/mysql)・[IBM](https://hub.docker.com/r/ibmcom/mysql-s390x)など出ている。
+[MySQL](https://www.mysql.com/jp/)のバージョン7と8では認証方法が異なるそうだ。  
+現在取得できるバージョンが5と8の2種類しかない・・・どういうこと!?  
+とりあえず、英語だらけで何を説明しているのか全く分からないと言うことは分かった。  
+
+**Environment Variables**にヒントがある？  
+ヒントと言うより、答えか。  
+
+* 説明書きに記載済みのもの。  
+  * マウントすべきディレクトリ  
+    `/var/lib/mysql`  
+  * rootユーザ名  
+    オプション：MYSQL_USER  
+  * rootパスワード  
+    必須：MYSQL_ROOT_PASSWORD  
+    オプション：MYSQL_PASSWORD  
+  * 規定のデータベース名  
+    MYSQL_DATABASE  
+
+設定例）
+`docker run --name some-mysql -e MYSQL_ROOT_PASSWORD=my-secret-pw -d mysql:tag --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci`  
+
+ボリュームの作成
+```terminal
+$ docker volume create mysqlvolumeTest
+mysqlvolumeTest
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     mysqlvolumeTest
+$
+```
+
+コンテナ起動(イメージ取得・起動)
+```terminal
+$ docker image ls -a
+REPOSITORY   TAG       IMAGE ID       CREATED         SIZE
+golang       1.17      8e64853afe20   5 days ago      941MB
+httpd        2.4       be1298ceb0ad   5 days ago      138MB
+httpd        latest    be1298ceb0ad   5 days ago      138MB
+golang       1.13      d6f3656320fe   14 months ago   803MB
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS        PORTS                  NAMES
+397157b5bbaf   httpd:2.4   "httpd-foreground"   47 hours ago   Up 47 hours   0.0.0.0:8080->80/tcp   web01
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"   2 days ago     Up 2 days     0.0.0.0:8081->80/tcp   web02
+$ docker run --name testMysql -dit -v mysqlvolumeTest:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=testPass mysql:5.7
+Unable to find image 'mysql:5.7' locally
+5.7: Pulling from library/mysql
+b380bbd43752: Pull complete	←☆いつもはここでダウンロードが止まる。
+f23cbf2ecc5d: Pull complete
+30cfc6c29c0a: Pull complete
+b38609286cbe: Pull complete
+8211d9e66cd6: Pull complete
+2313f9eeca4a: Pull complete
+7eb487d00da0: Pull complete
+bb9cc5c700e7: Pull complete
+88676eb32344: Downloading [================================================>  ]  105.7MB/108.6MB	←☆途中で止まる。
+8fea0b38a348: Download complete
+3dc585bfc693: Download complete
+$ docker run --name testMysql -dit -v mysqlvolumeTest:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=testPass mysql:5.7
+Unable to find image 'mysql:5.7' locally
+5.7: Pulling from library/mysql
+b380bbd43752: Pull complete
+f23cbf2ecc5d: Pull complete
+30cfc6c29c0a: Pull complete
+b38609286cbe: Pull complete
+8211d9e66cd6: Pull complete
+2313f9eeca4a: Pull complete
+7eb487d00da0: Pull complete
+bb9cc5c700e7: Pull complete
+88676eb32344: Pull complete
+8fea0b38a348: Pull complete
+3dc585bfc693: Pull complete
+Digest: sha256:b8814059bbd9c80b78fe4b2b0b70cd70fe3772b3c5d8ee1edfa46791db3224f9
+Status: Downloaded newer image for mysql:5.7
+e4e05c3d352ab7117a9646dde87973af247c510c2d35471f6447c2903e9b9927
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                  NAMES
+e4e05c3d352a   mysql:5.7   "docker-entrypoint.s…"   3 minutes ago   Up 3 minutes   3306/tcp, 33060/tcp    testMysql	←☆コンテナ起動確認
+397157b5bbaf   httpd:2.4   "httpd-foreground"       47 hours ago    Up 47 hours    0.0.0.0:8080->80/tcp   web01
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago      Up 2 days      0.0.0.0:8081->80/tcp   web02
+$ docker image ls -a
+REPOSITORY   TAG       IMAGE ID       CREATED         SIZE
+mysql        5.7       8a8a506ccfdc   22 hours ago    448MB	←☆イメージ取得。
+golang       1.17      8e64853afe20   5 days ago      941MB
+httpd        2.4       be1298ceb0ad   5 days ago      138MB
+httpd        latest    be1298ceb0ad   5 days ago      138MB
+golang       1.13      d6f3656320fe   14 months ago   803MB
+$ docker ps
+CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                  NAMES
+e4e05c3d352a   mysql:5.7   "docker-entrypoint.s…"   4 minutes ago   Up 4 minutes   3306/tcp, 33060/tcp    testMysql	←☆これ。
+397157b5bbaf   httpd:2.4   "httpd-foreground"       47 hours ago    Up 47 hours    0.0.0.0:8080->80/tcp   web01
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago      Up 2 days      0.0.0.0:8081->80/tcp   web02
+$
+```
+
+以下、コンテナに侵入。
+```terminal
+$ docker exec -it testMysql /bin/bash
+root@e4e05c3d352a:/# mysql -p
+Enter password:	←☆上記run時に設定した"testPass"を入力する。
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 2
+Server version: 5.7.35 MySQL Community Server (GPL)
+
+Copyright (c) 2000, 2021, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> CREATE DATABASE hogeMySql;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use hogeMySql;	←☆データベース作成。
+Database changed
+mysql> create table hogeTable ( id Int not null AUTO_INCREMENT, name varchar(50), primary key(id));	←☆テーブル作成。
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> insert into hogeTable (name) values ('hogeUser01');	←☆レコード1件目追加。
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into hogeTable (name) values ('hogeUser02');	←☆レコード2件目追加。
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from hogeTable;	←☆追加したデータベースの追加テーブルから追加したレコード2件を表示する。
++----+------------+
+| id | name       |
++----+------------+
+|  1 | hogeUser01 |
+|  2 | hogeUser02 |
++----+------------+
+2 rows in set (0.00 sec)
+
+mysql> \q	←☆MySQLを抜ける。
+Bye
+root@e4e05c3d352a:/# exit
+exit
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                  NAMES
+e4e05c3d352a   mysql:5.7   "docker-entrypoint.s…"   14 minutes ago   Up 14 minutes   3306/tcp, 33060/tcp    testMysql
+397157b5bbaf   httpd:2.4   "httpd-foreground"       47 hours ago     Up 47 hours     0.0.0.0:8080->80/tcp   web01
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago       Up 2 days       0.0.0.0:8081->80/tcp   web02
+$
+```
+
+以下、コンテナ削除。
+```terminal
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                  NAMES
+e4e05c3d352a   mysql:5.7   "docker-entrypoint.s…"   22 minutes ago   Up 22 minutes   3306/tcp, 33060/tcp    testMysql
+397157b5bbaf   httpd:2.4   "httpd-foreground"       47 hours ago     Up 47 hours     0.0.0.0:8080->80/tcp   web01
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago       Up 2 days       0.0.0.0:8081->80/tcp   web02
+$ docker stop testMysql
+testMysql
+$ docker container rm testMysql
+testMysql
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS        PORTS                  NAMES
+397157b5bbaf   httpd:2.4   "httpd-foreground"   47 hours ago   Up 47 hours   0.0.0.0:8080->80/tcp   web01
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"   2 days ago     Up 2 days     0.0.0.0:8081->80/tcp   web02
+$
+```
+
+以下、データベース用ディレクトリのマウントせずにコンテナ作成(起動)
+```terminal
+$ docker run --name testMysql -dit -e MYSQL_ROOT_PASSWORD=testPass mysql:5.7	←☆ボリュームをマウントしない。
+69c0e124efeb8b5f206bef880513c5dd0084bbc21cd0b371eca2bee209908626
+$ docker exec -it testMysql /bin/bash
+root@69c0e124efeb:/# mysql -p
+Enter password: testPass
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 2
+Server version: 5.7.35 MySQL Community Server (GPL)
+
+Copyright (c) 2000, 2021, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use hogeMySql;	←☆上記で作成したデータベースが存在しない。
+ERROR 1049 (42000): Unknown database 'hogeMySql'
+mysql> \q
+Bye
+root@69c0e124efeb:/# exit
+exit
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND                  CREATED              STATUS              PORTS                  NAMES
+69c0e124efeb   mysql:5.7   "docker-entrypoint.s…"   About a minute ago   Up About a minute   3306/tcp, 33060/tcp    testMysql
+397157b5bbaf   httpd:2.4   "httpd-foreground"       47 hours ago         Up 47 hours         0.0.0.0:8080->80/tcp   web01
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago           Up 2 days           0.0.0.0:8081->80/tcp   web02
+$
+```
+
+以下、データベースボリュームをマウント実施。
+```terminal
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                  NAMES
+69c0e124efeb   mysql:5.7   "docker-entrypoint.s…"   7 minutes ago   Up 7 minutes   3306/tcp, 33060/tcp    testMysql
+397157b5bbaf   httpd:2.4   "httpd-foreground"       2 days ago      Up 2 days      0.0.0.0:8080->80/tcp   web01
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago      Up 2 days      0.0.0.0:8081->80/tcp   web02
+$ docker run --name mysqlHoge2 -dit -v mysqlvolumeTest:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=hogepass mysql:5.7	←☆作成時は、上記とは異なり、コンテナ名の変更及びパスワードの変更。
+d3575c49c17aad359f9db7dd294e106ae1bc76e3f772182bdafa8e520dfd1612
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                  NAMES
+d3575c49c17a   mysql:5.7   "docker-entrypoint.s…"   11 seconds ago   Up 10 seconds   3306/tcp, 33060/tcp    mysqlHoge2	←☆今回の作成コンテナ。
+69c0e124efeb   mysql:5.7   "docker-entrypoint.s…"   8 minutes ago    Up 8 minutes    3306/tcp, 33060/tcp    testMysql
+397157b5bbaf   httpd:2.4   "httpd-foreground"       2 days ago       Up 2 days       0.0.0.0:8080->80/tcp   web01
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago       Up 2 days       0.0.0.0:8081->80/tcp   web02
+$ docker exec -it mysqlHoge2 /bin/bash	←☆コンテナに入る。
+root@d3575c49c17a:/# mysql -p
+Enter password: hogepass	←☆今回新たに付けたパスワードではログインできなかった。
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+root@d3575c49c17a:/# mysql -p
+Enter password: testPass	←☆既存のパスワードでログインできた。
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 3
+Server version: 5.7.35 MySQL Community Server (GPL)
+
+Copyright (c) 2000, 2021, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use hogeMySql;	←☆データベースに接続。
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+mysql> select * from hogeTable;	←☆上記で投入したレコードの取得。
++----+------------+
+| id | name       |
++----+------------+
+|  1 | hogeUser01 |
+|  2 | hogeUser02 |
++----+------------+
+2 rows in set (0.00 sec)
+
+mysql> \q
+Bye
+root@d3575c49c17a:/# exit
+exit
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND                  CREATED              STATUS              PORTS                  NAMES
+d3575c49c17a   mysql:5.7   "docker-entrypoint.s…"   About a minute ago   Up About a minute   3306/tcp, 33060/tcp    mysqlHoge2
+69c0e124efeb   mysql:5.7   "docker-entrypoint.s…"   9 minutes ago        Up 9 minutes        3306/tcp, 33060/tcp    testMysql
+397157b5bbaf   httpd:2.4   "httpd-foreground"       2 days ago           Up 2 days           0.0.0.0:8080->80/tcp   web01
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago           Up 2 days           0.0.0.0:8081->80/tcp   web02
+$
+```
+
+以下、後始末(コンテナの削除)
+```terminal
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND                  CREATED              STATUS              PORTS                  NAMES
+d3575c49c17a   mysql:5.7   "docker-entrypoint.s…"   About a minute ago   Up About a minute   3306/tcp, 33060/tcp    mysqlHoge2
+69c0e124efeb   mysql:5.7   "docker-entrypoint.s…"   9 minutes ago        Up 9 minutes        3306/tcp, 33060/tcp    testMysql
+397157b5bbaf   httpd:2.4   "httpd-foreground"       2 days ago           Up 2 days           0.0.0.0:8080->80/tcp   web01
+8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago           Up 2 days           0.0.0.0:8081->80/tcp   web02
+$ docker container rm -f mysqlHoge2 testMysql web01 web02
+mysqlHoge2
+testMysql
+web01
+web02
+$ docker container ls
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$
+```
+
+
 <a id="dockerCloudInfrastructure100004"></a>
 ### Dockerの基本操作
 
@@ -679,6 +973,7 @@ Dockerコンテナ作成コマンド様式：
     * 様式：
       `-v ホストのディレクトリ:コンテナのディレクトリ`  
     コンテナの特定ディレクトリに、ホストのディレクトリをマウントする設定。  
+    ※ボリュームをマウントする場合、`-v`ではなく、`--mount`オプション利用を推奨する。  
 
 
 <a name="dockerCloudInfrastructure100004containerstartandstop"></a>
@@ -1148,6 +1443,29 @@ Dockerコンテナ起動コマンド：
 |`ls`|作成したボリューム一覧の表示|
 |`prune`|未マウントボリューム削除|
 |`rm`|ボリューム削除|
+コマンド例）
+`docker create オプション`  
+※本来ならば`docker volume create オプション`になる。  
+例）
+`docker volume create --name testHoge`  
+**testHoge**がボリューム名になる。  
+
+<a name="dockerCloudInfrastructure100003volumeoptionmount"></a>
+mountオプション様式：
+`--mount type=マウント種類.src=マウント元.dst=マウント先`  
+
+ボリューム作成後の[利用](https://matsuand.github.io/docs.docker.jp.onthefly/storage/bind-mounts/)(取り込み)例）
+バインドマウント：`--mount type=bind,src=/home/ubuntu/web01data,dst=/usr/local/apache2/htdocs`  
+上記と等価：`-v /home/ubuntu/web01data:/usr/local/apache2/htdocs:/usr/local/apache2/htdocs`  
+
+ボリュームマウント：`-v mysqlvolume:/var/lib/mysql`  
+上記と等価：`--mount type=volume,src=mysqlvolume,dst=/var/lib/mysql`  
+
+揮発性マウント様式：
+`--tmpfs マウント先`  
+例）
+`--mount type=tmpfs,dst=マウント先`  
+※コンテナ破棄により、マウント内容も破棄される(むしろ、端末再起動で消えるように思うが・・・)。  
 
 
 以下、ネットワーク(`docker network コマンド`)操作のコマンド
