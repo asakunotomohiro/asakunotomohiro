@@ -162,7 +162,7 @@ DockerホストとDockerコンテナ間でのファイルコピー様式：
 |`-L`・`--follow-link`|コピー元のシンボリックリンクをたどる|
 ※システムファイルのコピーはできないため、標準入出力経由などの回避が必要。  
 
-<a id="dockerCloudInfrastructure100005containerindependencefile"></a>
+<a name="dockerCloudInfrastructure100005containerindependencefile"></a>
 #### ホストとコンテナ間のファイルコピー
 
 以下、ファイルのコピー作業など。
@@ -328,7 +328,7 @@ $
 そもそもファイル作成日付が2007年って・・・(なぜに既存と名前を同じにしたのか)。  
 
 
-<a id="dockerCloudInfrastructure100005dataseparation"></a>
+<a name="dockerCloudInfrastructure100005dataseparation"></a>
 #### データを独立させる(コンテナとファイルを切り離す)
 [Dockerコンテナ起動](#dockerCloudInfrastructure100003containerrun)のオプションに**-v**を付けて起動したが、このオプションこそがコンテナからデータを切り離す手順だった。  
 
@@ -500,7 +500,7 @@ $
     ※ボリュームプラグインにより、AWSのS3ストレージ・NFSなどを用いることもできる。  
 
 
-<a id="dockerCloudInfrastructure100005"></a>
+<a name="dockerCloudInfrastructure100005mysqlcontainer"></a>
 ##### [MySQLコンテナ](https://hub.docker.com/_/mysql)使用例
 他の会社から[Oracle](https://hub.docker.com/_/mysql-enterprise-server)・[ubuntu](https://hub.docker.com/r/ubuntu/mysql)・[Google](https://hub.docker.com/r/google/mysql)・[IBM](https://hub.docker.com/r/ibmcom/mysql-s390x)など出ている。
 [MySQL](https://www.mysql.com/jp/)のバージョン7と8では認証方法が異なるそうだ。  
@@ -546,20 +546,6 @@ $ docker container ls -a
 CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS        PORTS                  NAMES
 397157b5bbaf   httpd:2.4   "httpd-foreground"   47 hours ago   Up 47 hours   0.0.0.0:8080->80/tcp   web01
 8f58dc66d0ef   httpd:2.4   "httpd-foreground"   2 days ago     Up 2 days     0.0.0.0:8081->80/tcp   web02
-$ docker run --name testMysql -dit -v mysqlvolumeTest:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=testPass mysql:5.7
-Unable to find image 'mysql:5.7' locally
-5.7: Pulling from library/mysql
-b380bbd43752: Pull complete	←☆いつもはここでダウンロードが止まる。
-f23cbf2ecc5d: Pull complete
-30cfc6c29c0a: Pull complete
-b38609286cbe: Pull complete
-8211d9e66cd6: Pull complete
-2313f9eeca4a: Pull complete
-7eb487d00da0: Pull complete
-bb9cc5c700e7: Pull complete
-88676eb32344: Downloading [================================================>  ]  105.7MB/108.6MB	←☆途中で止まる。
-8fea0b38a348: Download complete
-3dc585bfc693: Download complete
 $ docker run --name testMysql -dit -v mysqlvolumeTest:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=testPass mysql:5.7
 Unable to find image 'mysql:5.7' locally
 5.7: Pulling from library/mysql
@@ -760,20 +746,350 @@ d3575c49c17a   mysql:5.7   "docker-entrypoint.s…"   About a minute ago   Up Ab
 $
 ```
 
-以下、後始末(コンテナの削除)
+
+<a name="dockerCloudInfrastructure100005backup"></a>
+#### データのバックアップ
+バインドマウントの場合は、Dockerホスト側にファイルがあるため、勝手に保存すれば良い。  
+ボリュームマウントの場合は、適当なコンテナに割り当て、そのコンテナからバックアップを取る。  
+
+以下、ボリュームの詳細情報
 ```terminal
 $ docker container ls
-CONTAINER ID   IMAGE       COMMAND                  CREATED              STATUS              PORTS                  NAMES
-d3575c49c17a   mysql:5.7   "docker-entrypoint.s…"   About a minute ago   Up About a minute   3306/tcp, 33060/tcp    mysqlHoge2
-69c0e124efeb   mysql:5.7   "docker-entrypoint.s…"   9 minutes ago        Up 9 minutes        3306/tcp, 33060/tcp    testMysql
-397157b5bbaf   httpd:2.4   "httpd-foreground"       2 days ago           Up 2 days           0.0.0.0:8080->80/tcp   web01
-8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago           Up 2 days           0.0.0.0:8081->80/tcp   web02
-$ docker container rm -f mysqlHoge2 testMysql web01 web02
-mysqlHoge2
-testMysql
-web01
-web02
-$ docker container ls
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+Display detailed information on one or more volumes
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     24fcc42b3027d28c2478a00adf5dc9996eedf0729f9f1df570cd01e400c239dc
+local     mysqlvolumeTest
+$ docker volume inspect mysqlvolumeTest	←☆ボリュームの詳細情報。
+[
+    {
+        "CreatedAt": "2021-10-13T14:51:47Z",
+        "Driver": "local",
+        "Labels": {},
+        "Mountpoint": "/var/lib/docker/volumes/mysqlvolumeTest/_data",
+        "Name": "mysqlvolumeTest",
+        "Options": {},
+        "Scope": "local"
+    }
+]
+$
+```
+
+* バックアップ手順  
+  1. Linuxシステムありのコンテナを用意する。  
+  1. そのコンテナの`/tmp`などにバックアップ対象のコンテナをマウントする。  
+  1. そして、**tar**でバックアップを作成する。  
+     `tar czf backup.tar.gz /tmp`  
+  1. そのバックアップファイルをDockerホストで取り出す。  
+     `backup.tar.gz`  
+
+以下、実際のバックアップ作業
+```terminal
+$ docker container ls --all
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ ll backup.tar.gz
+ls: backup.tar.gz: No such file or directory
+$ docker run --rm -v mysqlvolumeTest:/src -v "$PWD":/dest busybox tar czvf /dest/backup.tar.gz -C /src .	←☆実行したディレクトリに作成される(実行後はコンテナが削除される)。
+Unable to find image 'busybox:latest' locally
+latest: Pulling from library/busybox
+24fb2886d6f6: Pull complete
+Digest: sha256:f7ca5a32c10d51aeda3b4d01c61c6061f497893d7f6628b92f822f7117182a57
+Status: Downloaded newer image for busybox:latest
+./
+./ib_logfile1
+./ca.pem
+./ib_buffer_pool
+./performance_schema/
+./performance_schema/global_status.frm
+./performance_schema/events_waits_summary_global_by_event_name.frm
+./performance_schema/events_waits_summary_by_account_by_event_name.frm
+./performance_schema/session_variables.frm
+./performance_schema/status_by_thread.frm
+./performance_schema/events_waits_history.frm
+./performance_schema/objects_summary_global_by_type.frm
+./performance_schema/file_instances.frm
+./performance_schema/events_transactions_summary_by_user_by_event_name.frm
+./performance_schema/setup_timers.frm
+./performance_schema/table_handles.frm
+./performance_schema/replication_connection_configuration.frm
+./performance_schema/events_transactions_current.frm
+./performance_schema/events_stages_summary_by_host_by_event_name.frm
+./performance_schema/events_waits_summary_by_host_by_event_name.frm
+./performance_schema/memory_summary_by_host_by_event_name.frm
+./performance_schema/events_stages_summary_by_user_by_event_name.frm
+./performance_schema/accounts.frm
+./performance_schema/session_account_connect_attrs.frm
+./performance_schema/events_stages_summary_by_thread_by_event_name.frm
+./performance_schema/rwlock_instances.frm
+./performance_schema/threads.frm
+./performance_schema/hosts.frm
+./performance_schema/events_stages_summary_global_by_event_name.frm
+./performance_schema/metadata_locks.frm
+./performance_schema/users.frm
+./performance_schema/file_summary_by_event_name.frm
+./performance_schema/replication_applier_status.frm
+./performance_schema/events_statements_summary_by_host_by_event_name.frm
+./performance_schema/replication_group_member_stats.frm
+./performance_schema/replication_group_members.frm
+./performance_schema/events_transactions_history.frm
+./performance_schema/memory_summary_by_user_by_event_name.frm
+./performance_schema/events_transactions_summary_by_account_by_event_name.frm
+./performance_schema/setup_objects.frm
+./performance_schema/events_statements_current.frm
+./performance_schema/user_variables_by_thread.frm
+./performance_schema/session_status.frm
+./performance_schema/file_summary_by_instance.frm
+./performance_schema/replication_connection_status.frm
+./performance_schema/memory_summary_by_thread_by_event_name.frm
+./performance_schema/events_transactions_summary_by_host_by_event_name.frm
+./performance_schema/events_waits_summary_by_user_by_event_name.frm
+./performance_schema/host_cache.frm
+./performance_schema/cond_instances.frm
+./performance_schema/events_statements_summary_by_digest.frm
+./performance_schema/events_statements_history.frm
+./performance_schema/global_variables.frm
+./performance_schema/setup_consumers.frm
+./performance_schema/status_by_account.frm
+./performance_schema/mutex_instances.frm
+./performance_schema/replication_applier_status_by_coordinator.frm
+./performance_schema/setup_actors.frm
+./performance_schema/table_io_waits_summary_by_index_usage.frm
+./performance_schema/events_waits_summary_by_thread_by_event_name.frm
+./performance_schema/events_waits_summary_by_instance.frm
+./performance_schema/table_io_waits_summary_by_table.frm
+./performance_schema/events_transactions_history_long.frm
+./performance_schema/setup_instruments.frm
+./performance_schema/replication_applier_configuration.frm
+./performance_schema/events_statements_summary_global_by_event_name.frm
+./performance_schema/db.opt
+./performance_schema/events_waits_history_long.frm
+./performance_schema/events_transactions_summary_global_by_event_name.frm
+./performance_schema/socket_instances.frm
+./performance_schema/events_waits_current.frm
+./performance_schema/status_by_host.frm
+./performance_schema/variables_by_thread.frm
+./performance_schema/table_lock_waits_summary_by_table.frm
+./performance_schema/session_connect_attrs.frm
+./performance_schema/socket_summary_by_instance.frm
+./performance_schema/events_transactions_summary_by_thread_by_event_name.frm
+./performance_schema/prepared_statements_instances.frm
+./performance_schema/events_stages_history_long.frm
+./performance_schema/performance_timers.frm
+./performance_schema/memory_summary_global_by_event_name.frm
+./performance_schema/events_statements_summary_by_user_by_event_name.frm
+./performance_schema/memory_summary_by_account_by_event_name.frm
+./performance_schema/socket_summary_by_event_name.frm
+./performance_schema/status_by_user.frm
+./performance_schema/events_stages_current.frm
+./performance_schema/events_statements_summary_by_account_by_event_name.frm
+./performance_schema/events_stages_history.frm
+./performance_schema/events_statements_history_long.frm
+./performance_schema/events_statements_summary_by_program.frm
+./performance_schema/replication_applier_status_by_worker.frm
+./performance_schema/events_stages_summary_by_account_by_event_name.frm
+./performance_schema/events_statements_summary_by_thread_by_event_name.frm
+./server-cert.pem
+./hogeMySql/
+./hogeMySql/hogeTable.frm
+./hogeMySql/hogeTable.ibd
+./hogeMySql/db.opt
+./client-key.pem
+./client-cert.pem
+./ibtmp1
+./mysql/
+./mysql/time_zone_transition_type.ibd
+./mysql/procs_priv.MYD
+./mysql/db.MYI
+./mysql/general_log.frm
+./mysql/time_zone_transition_type.frm
+./mysql/gtid_executed.frm
+./mysql/innodb_index_stats.ibd
+./mysql/server_cost.ibd
+./mysql/slave_master_info.ibd
+./mysql/server_cost.frm
+./mysql/time_zone.frm
+./mysql/ndb_binlog_index.MYI
+./mysql/help_topic.frm
+./mysql/proxies_priv.frm
+./mysql/plugin.ibd
+./mysql/user.MYI
+./mysql/event.frm
+./mysql/help_relation.ibd
+./mysql/slave_worker_info.ibd
+./mysql/user.MYD
+./mysql/help_category.ibd
+./mysql/engine_cost.ibd
+./mysql/slave_master_info.frm
+./mysql/ndb_binlog_index.frm
+./mysql/time_zone_leap_second.ibd
+./mysql/time_zone.ibd
+./mysql/columns_priv.frm
+./mysql/time_zone_transition.frm
+./mysql/slave_worker_info.frm
+./mysql/help_keyword.ibd
+./mysql/time_zone_name.frm
+./mysql/help_topic.ibd
+./mysql/general_log.CSM
+./mysql/engine_cost.frm
+./mysql/general_log.CSV
+./mysql/tables_priv.frm
+./mysql/time_zone_name.ibd
+./mysql/db.frm
+./mysql/db.MYD
+./mysql/time_zone_leap_second.frm
+./mysql/proc.frm
+./mysql/proc.MYD
+./mysql/help_keyword.frm
+./mysql/slow_log.frm
+./mysql/user.frm
+./mysql/innodb_table_stats.frm
+./mysql/tables_priv.MYD
+./mysql/plugin.frm
+./mysql/help_category.frm
+./mysql/func.frm
+./mysql/columns_priv.MYD
+./mysql/db.opt
+./mysql/slow_log.CSV
+./mysql/slow_log.CSM
+./mysql/time_zone_transition.ibd
+./mysql/innodb_table_stats.ibd
+./mysql/help_relation.frm
+./mysql/procs_priv.MYI
+./mysql/func.MYD
+./mysql/proxies_priv.MYI
+./mysql/ndb_binlog_index.MYD
+./mysql/slave_relay_log_info.frm
+./mysql/procs_priv.frm
+./mysql/event.MYI
+./mysql/innodb_index_stats.frm
+./mysql/proc.MYI
+./mysql/servers.frm
+./mysql/tables_priv.MYI
+./mysql/proxies_priv.MYD
+./mysql/servers.ibd
+./mysql/func.MYI
+./mysql/columns_priv.MYI
+./mysql/event.MYD
+./mysql/slave_relay_log_info.ibd
+./mysql/gtid_executed.ibd
+./ibdata1
+./private_key.pem
+./ib_logfile0
+./auto.cnf
+./sys/
+./sys/x@0024host_summary_by_file_io.frm
+./sys/x@0024user_summary_by_statement_type.frm
+./sys/x@0024memory_by_thread_by_current_bytes.frm
+./sys/io_by_thread_by_latency.frm
+./sys/host_summary_by_file_io.frm
+./sys/x@0024innodb_buffer_stats_by_table.frm
+./sys/session.frm
+./sys/x@0024statement_analysis.frm
+./sys/x@0024memory_by_user_by_current_bytes.frm
+./sys/x@0024memory_global_total.frm
+./sys/ps_check_lost_instrumentation.frm
+./sys/sys_config.TRG
+./sys/statements_with_temp_tables.frm
+./sys/user_summary.frm
+./sys/metrics.frm
+./sys/x@0024host_summary_by_statement_latency.frm
+./sys/user_summary_by_file_io.frm
+./sys/io_global_by_wait_by_latency.frm
+./sys/x@0024io_global_by_wait_by_latency.frm
+./sys/x@0024host_summary.frm
+./sys/host_summary_by_statement_latency.frm
+./sys/x@0024innodb_lock_waits.frm
+./sys/host_summary_by_stages.frm
+./sys/statements_with_sorting.frm
+./sys/x@0024processlist.frm
+./sys/x@0024host_summary_by_file_io_type.frm
+./sys/sys_config_update_set_user.TRN
+./sys/x@0024host_summary_by_stages.frm
+./sys/version.frm
+./sys/schema_table_lock_waits.frm
+./sys/x@0024user_summary_by_stages.frm
+./sys/host_summary_by_statement_type.frm
+./sys/x@0024user_summary_by_file_io_type.frm
+./sys/x@0024memory_by_host_by_current_bytes.frm
+./sys/memory_by_thread_by_current_bytes.frm
+./sys/x@0024statements_with_runtimes_in_95th_percentile.frm
+./sys/statements_with_errors_or_warnings.frm
+./sys/innodb_buffer_stats_by_schema.frm
+./sys/innodb_lock_waits.frm
+./sys/x@0024wait_classes_global_by_latency.frm
+./sys/sys_config_insert_set_user.TRN
+./sys/wait_classes_global_by_latency.frm
+./sys/schema_tables_with_full_table_scans.frm
+./sys/x@0024latest_file_io.frm
+./sys/x@0024user_summary.frm
+./sys/x@0024user_summary_by_statement_latency.frm
+./sys/x@0024io_global_by_wait_by_bytes.frm
+./sys/waits_by_host_by_latency.frm
+./sys/schema_table_statistics.frm
+./sys/statements_with_runtimes_in_95th_percentile.frm
+./sys/schema_table_statistics_with_buffer.frm
+./sys/statement_analysis.frm
+./sys/x@0024schema_table_statistics.frm
+./sys/waits_global_by_latency.frm
+./sys/x@0024io_global_by_file_by_bytes.frm
+./sys/x@0024io_global_by_file_by_latency.frm
+./sys/sys_config.frm
+./sys/x@0024ps_digest_95th_percentile_by_avg_us.frm
+./sys/x@0024schema_table_lock_waits.frm
+./sys/latest_file_io.frm
+./sys/schema_auto_increment_columns.frm
+./sys/x@0024ps_schema_table_statistics_io.frm
+./sys/x@0024schema_table_statistics_with_buffer.frm
+./sys/schema_index_statistics.frm
+./sys/memory_by_user_by_current_bytes.frm
+./sys/x@0024waits_by_user_by_latency.frm
+./sys/io_global_by_wait_by_bytes.frm
+./sys/host_summary.frm
+./sys/memory_global_total.frm
+./sys/waits_by_user_by_latency.frm
+./sys/x@0024waits_global_by_latency.frm
+./sys/x@0024statements_with_errors_or_warnings.frm
+./sys/x@0024statements_with_full_table_scans.frm
+./sys/x@0024io_by_thread_by_latency.frm
+./sys/schema_redundant_indexes.frm
+./sys/user_summary_by_stages.frm
+./sys/db.opt
+./sys/user_summary_by_file_io_type.frm
+./sys/session_ssl_status.frm
+./sys/x@0024waits_by_host_by_latency.frm
+./sys/wait_classes_global_by_avg_latency.frm
+./sys/x@0024schema_flattened_keys.frm
+./sys/memory_global_by_current_bytes.frm
+./sys/x@0024schema_index_statistics.frm
+./sys/user_summary_by_statement_latency.frm
+./sys/memory_by_host_by_current_bytes.frm
+./sys/innodb_buffer_stats_by_table.frm
+./sys/x@0024statements_with_temp_tables.frm
+./sys/x@0024wait_classes_global_by_avg_latency.frm
+./sys/processlist.frm
+./sys/user_summary_by_statement_type.frm
+./sys/x@0024host_summary_by_statement_type.frm
+./sys/x@0024session.frm
+./sys/x@0024schema_tables_with_full_table_scans.frm
+./sys/io_global_by_file_by_latency.frm
+./sys/x@0024ps_digest_avg_latency_distribution.frm
+./sys/io_global_by_file_by_bytes.frm
+./sys/schema_object_overview.frm
+./sys/x@0024memory_global_by_current_bytes.frm
+./sys/sys_config.ibd
+./sys/x@0024statements_with_sorting.frm
+./sys/x@0024innodb_buffer_stats_by_schema.frm
+./sys/statements_with_full_table_scans.frm
+./sys/x@0024user_summary_by_file_io.frm
+./sys/schema_unused_indexes.frm
+./sys/host_summary_by_file_io_type.frm
+./ca-key.pem
+./server-key.pem
+./public_key.pem
+$ ll backup.tar.gz
+-rw-r--r--  1 asakunotomohiro  staff  7267832 10 14 23:03 backup.tar.gz
+$ docker container ls --all
 CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
 $
 ```
