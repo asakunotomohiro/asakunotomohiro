@@ -686,6 +686,7 @@ CONTAINER ID   IMAGE       COMMAND                  CREATED              STATUS 
 $
 ```
 
+<a name="dockerCloudInfrastructure100005databaseread"></a>
 以下、データベースボリュームをマウント実施。
 ```terminal
 $ docker container ls
@@ -776,6 +777,7 @@ $ docker volume inspect mysqlvolumeTest	←☆ボリュームの詳細情報。
 $
 ```
 
+<a name="dockerCloudInfrastructure100005backupprocedure"></a>
 * バックアップ手順  
   1. Linuxシステムありのコンテナを用意する。  
   1. そのコンテナの`/tmp`などにバックアップ対象のコンテナをマウントする。  
@@ -816,6 +818,7 @@ CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
 $
 ```
 
+<a name="dockerCloudInfrastructure100005backupfile"></a>
 以下、バックアップファイルの確認
 ```terminal
 $ ll backup.tar.gz
@@ -837,6 +840,7 @@ $
 ```
 ※これを確認するのはめんどくさいため、省略する。  
 
+<a name="dockerCloudInfrastructure100005backupexplanation"></a>
 * バックアップコマンドの詳細。  
   `docker run --rm -v mysqlvolumeTest:/src -v "$PWD":/dest busybox tar czvf /dest/backup.tar.gz -C /src .`  
   * `busybox`  
@@ -852,6 +856,111 @@ $
     バックアップ先は、Dockerホスト側( **$PWD**)になる。  
 
 
+<a name="dockerCloudInfrastructure100005backuprestore"></a>
+##### データのバックアップから復旧する。
+上記でバックアップした[ファイル](#dockerCloudInfrastructure100005backupfile)から復旧するため、既にあるデータを削除するところから始める。  
+
+以下、ボリュームの一括削除作業実施。
+```terminal
+$ docker volume ls
+DRIVER    VOLUME NAME	←☆2種類のボリューム(1つ目の作成記憶無し)
+local     24fcc42b3027d28c2478a00adf5dc9996eedf0729f9f1df570cd01e400c239dc
+local     mysqlvolumeTest
+$ docker volume prune	←☆一括削除実施。
+WARNING! This will remove all local volumes not used by at least one container.
+Are you sure you want to continue? [y/N] y
+Deleted Volumes:
+24fcc42b3027d28c2478a00adf5dc9996eedf0729f9f1df570cd01e400c239dc
+mysqlvolumeTest
+
+Total reclaimed space: 439.2MB
+$ docker volume ls	←☆ボリュームが1つもない。
+DRIVER    VOLUME NAME
+$
+```
+
+以下、ボリュームの作成。
+```terminal
+$ docker volume ls
+DRIVER    VOLUME NAME
+$ docker volume create myVolumeMysql	←☆ボリュームの作成実施。
+myVolumeMysql
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     myVolumeMysql
+$
+```
+
+<a name="dockerCloudInfrastructure100005backuprestorationprocedure"></a>
+* リストア(復旧)手順  
+  1. ボリュームマウント作成。  
+  1. 復旧先のボリュームと **/dest**をボリュームマウントとして紐付け。  
+     ※このディレクトリにバックアップファイルを展開する。  
+  1. Dockerホスト側のカレントディレクトリを **/src**にバインドマウント実施。  
+     ※カレントディレクトリにあるバックアップファイルからボリュームマウント先に展開する。  
+  1. ボリュームマウントに展開されているのを確認する。  
+     ※上記[ボリューム作成](#dockerCloudInfrastructure100005databaseread)にて確認する。  
+
+以下、復旧作業実施。
+```terminal
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     myVolumeMysql
+$ docker run --rm -v myVolumeMysql:/dest -v "$PWD":/src busybox tar xzf /src/backup.tar.gz -C /dest	←☆復旧コマンド実施。
+$
+```
+
+<a name="dockerCloudInfrastructure100005backupcontainerrestoration"></a>
+以下、コンテナ作成にて、復旧確認作業実施。
+```terminal
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     myVolumeMysql
+$ docker container ls -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker run --name mySqlrestore -dit -v myVolumeMysql:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=restore mysql:5.7	←☆コンテナ作成(復旧)
+4778ecfc900b10926016e4bcb5572ad87eae8c11a57ef906cfabf19da7612609
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                 NAMES
+4778ecfc900b   mysql:5.7   "docker-entrypoint.s…"   4 seconds ago   Up 3 seconds   3306/tcp, 33060/tcp   mySqlrestore
+$ docker exec -it mySqlrestore /bin/bash	←☆コンテナに入る。
+root@4778ecfc900b:/# mysql -p
+Enter password: restore
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+root@4778ecfc900b:/# mysql -p	←☆当時設定したパスワードを入力する。
+Enter password: testPass
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 3
+Server version: 5.7.35 MySQL Community Server (GPL)
+
+Copyright (c) 2000, 2021, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use hogeMySql;	←☆データベースに接続。
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+mysql> select * from hogeTable;	←☆当時作成したレコードを読み込む。
++----+------------+
+| id | name       |
++----+------------+
+|  1 | hogeUser01 |
+|  2 | hogeUser02 |
++----+------------+
+2 rows in set (0.00 sec)
+
+mysql> \q
+Bye
+root@4778ecfc900b:/# exit
+exit
+$
+```
 
 
 <a id="dockerCloudInfrastructure100004"></a>
