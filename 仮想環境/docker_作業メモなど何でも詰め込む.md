@@ -786,6 +786,8 @@ $
   1. そのバックアップファイルをDockerホストで取り出す。  
      `backup.tar.gz`  
 
+
+以下、旧来のバックアップ方法。
 <a name="dockerCloudInfrastructure100005backupwork"></a>
 以下、実際のバックアップ作業
 ```terminal
@@ -854,6 +856,36 @@ $
   * `tar czvf /dest/backup.tar.gz -C /src .`  
     **/src**のディレクトリ全ファイルが **/dest/backup.tar.gz** としてバックアップされる。  
     バックアップ先は、Dockerホスト側( **$PWD**)になる。  
+
+
+<a name="dockerCloudInfrastructure100005backupoptionvolumesfrom"></a>
+##### データのバックアップ(新しいやり方)
+**volumes-from**オプションを用いたバックアップ方法。
+従来：
+`docker run --name コンテナ名 -dit -v ボリュームマウント名:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=pass mysql:5.7`  
+
+新方式：
+`--volumes-from コンテナ名`  
+このやり方により、ボリューム名を意識せずにバックアップを取ることができる。  
+
+以下、実施。
+```terminal
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     myVolumeMysql
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                 NAMES
+955c5c04fad6   mysql:5.7   "docker-entrypoint.s…"   11 minutes ago   Up 11 minutes   3306/tcp, 33060/tcp   restoreMysql
+$ docker container stop restoreMysql	←☆バックアップのため、コンテナを停止する。
+restoreMysql
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS                     PORTS     NAMES
+955c5c04fad6   mysql:5.7   "docker-entrypoint.s…"   11 minutes ago   Exited (0) 2 seconds ago             restoreMysql
+$ docker run --rm --volumes-from restoreMysql -v "$PWD":/dest busybox tar czf /dest/backup2.tar.gz -C /var/lib/mysql .	←☆バックアップ実施。
+$ ll backup2.tar.gz
+-rw-r--r--  1 asakunotomohiro  wheel  7255156 10 15 00:33 backup2.tar.gz
+$
+```
 
 
 <a name="dockerCloudInfrastructure100005backuprestore"></a>
