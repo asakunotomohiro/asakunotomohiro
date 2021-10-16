@@ -136,8 +136,10 @@ Dockerホスト側で複数のコンテナを起動できるが、それらは�
 * 3種類のネットワーク環境  
   * [bridge](#dockerCloudInfrastructure100006bridgenetwork)  
     規定のネットワーク。  
-  * host  
-  * none  
+  * [host](#dockerCloudInfrastructure100006networkhostnone)  
+    Dockerホスト側のIPアドレスと共有する。  
+  * [none](#dockerCloudInfrastructure100006networkhostnone)  
+    完全に隔離された環境になる。  
 
 
 <a name="dockerCloudInfrastructure100006bridgenetwork"></a>
@@ -648,32 +650,34 @@ $
 $ docker network inspect --format='{{range $p, $conf := .Containers}} {{$conf.Name}} -> {{$conf.IPv4Address}}{{"\n"}} {{end}}' bridge
  bridgeContainer002 -> 172.17.0.3/16
  bridgeContainer001 -> 172.17.0.2/16
- 
+
 $
 ```
 
 Docker EngineをインストールしたLinuxホスト側のIPアドレスは、**docker0**と言うネットワークインタフェイスが用意されるようだが、Macにはなかった。  
 では、MacでのDockerホスト用IPアドレスは何？  
 
+<details><summary>MacでのDockerホスト側のIPアドレス不明</summary>
+
 以下、Dockerホスト側のIPアドレス(bridge0でいい？)。
 ```terminal
 $ ifconfig bridge0
 bridge0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500
-	options=63<RXCSUM,TXCSUM,TSO4,TSO6>
-	ether f2:00:a4:f1:f2:01 
-	Configuration:
-		id 0:0:0:0:0:0 priority 0 hellotime 0 fwddelay 0
-		maxage 0 holdcnt 0 proto stp maxaddr 100 timeout 1200
-		root id 0:0:0:0:0:0 priority 0 ifcost 0 port 0
-		ipfilter disabled flags 0x2
-	member: en1 flags=3<LEARNING,DISCOVER>
-	        ifmaxaddr 0 port 12 priority 0 path cost 0
-	member: en2 flags=3<LEARNING,DISCOVER>
-	        ifmaxaddr 0 port 13 priority 0 path cost 0
-	Address cache:
-	nd6 options=201<PERFORMNUD,DAD>
-	media: <unknown type>
-	status: inactive
+    options=63<RXCSUM,TXCSUM,TSO4,TSO6>
+    ether f2:00:a4:f1:f2:01 
+    Configuration:
+        id 0:0:0:0:0:0 priority 0 hellotime 0 fwddelay 0
+        maxage 0 holdcnt 0 proto stp maxaddr 100 timeout 1200
+        root id 0:0:0:0:0:0 priority 0 ifcost 0 port 0
+        ipfilter disabled flags 0x2
+    member: en1 flags=3<LEARNING,DISCOVER>
+            ifmaxaddr 0 port 12 priority 0 path cost 0
+    member: en2 flags=3<LEARNING,DISCOVER>
+            ifmaxaddr 0 port 13 priority 0 path cost 0
+    Address cache:
+    nd6 options=201<PERFORMNUD,DAD>
+    media: <unknown type>
+    status: inactive
 $
 $ ifconfig | grep docker
 $
@@ -699,11 +703,11 @@ $ cat /etc/hosts
 # End of section
 $ ifconfig | head -11
 lo0: flags=8049<UP,LOOPBACK,RUNNING,MULTICAST> mtu 16384
-	options=1203<RXCSUM,TXCSUM,TXSTATUS,SW_TIMESTAMP>
-	inet 127.0.0.1 netmask 0xff000000	←☆これ？
-	inet6 ::1 prefixlen 128
-	inet6 fe80::1%lo0 prefixlen 64 scopeid 0x1
-	nd6 options=201<PERFORMNUD,DAD>
+    options=1203<RXCSUM,TXCSUM,TXSTATUS,SW_TIMESTAMP>
+    inet 127.0.0.1 netmask 0xff000000	←☆これ？
+    inet6 ::1 prefixlen 128
+    inet6 fe80::1%lo0 prefixlen 64 scopeid 0x1
+    nd6 options=201<PERFORMNUD,DAD>
 gif0: flags=8010<POINTOPOINT,MULTICAST> mtu 1280
 stf0: flags=0<> mtu 1280
 XHC20: flags=0<> mtu 0
@@ -719,6 +723,8 @@ $ iptables --list -t nat -n
 -bash: iptables: command not found
 $
 ```
+
+</details>
 
 <a name="dockerCloudInfrastructure100006hostbridgenetwork"></a>
 以降、Dockerホスト同士の通信  
@@ -1369,302 +1375,17 @@ $
 ```terminal
 $ docker run --rm -it --net myHogenet ubuntu /bin/bash
 root@996ceccda85b:/# apt update
-Get:1 http://security.ubuntu.com/ubuntu focal-security InRelease [114 kB]
-Get:2 http://security.ubuntu.com/ubuntu focal-security/multiverse amd64 Packages [30.1 kB]
-Get:3 http://archive.ubuntu.com/ubuntu focal InRelease [265 kB]
-Get:4 http://security.ubuntu.com/ubuntu focal-security/main amd64 Packages [1137 kB]
-Get:5 http://archive.ubuntu.com/ubuntu focal-updates InRelease [114 kB]
-Get:6 http://archive.ubuntu.com/ubuntu focal-backports InRelease [101 kB]
-Get:7 http://archive.ubuntu.com/ubuntu focal/restricted amd64 Packages [33.4 kB]
-Get:8 http://archive.ubuntu.com/ubuntu focal/main amd64 Packages [1275 kB]
-Get:9 http://security.ubuntu.com/ubuntu focal-security/restricted amd64 Packages [583 kB]
-Get:10 http://security.ubuntu.com/ubuntu focal-security/universe amd64 Packages [796 kB]
-Get:11 http://archive.ubuntu.com/ubuntu focal/universe amd64 Packages [11.3 MB]
-Get:12 http://archive.ubuntu.com/ubuntu focal/multiverse amd64 Packages [177 kB]
-Get:13 http://archive.ubuntu.com/ubuntu focal-updates/restricted amd64 Packages [637 kB]
-Get:14 http://archive.ubuntu.com/ubuntu focal-updates/universe amd64 Packages [1084 kB]
-Get:15 http://archive.ubuntu.com/ubuntu focal-updates/multiverse amd64 Packages [33.4 kB]
-Get:16 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 Packages [1586 kB]
-Get:17 http://archive.ubuntu.com/ubuntu focal-backports/main amd64 Packages [2668 B]
-Get:18 http://archive.ubuntu.com/ubuntu focal-backports/universe amd64 Packages [6310 B]
-Fetched 19.3 MB in 7s (2604 kB/s)
-Reading package lists... Done
-Building dependency tree
-Reading state information... Done
-All packages are up to date.
+　　　・
+　　　・ 省略
+　　　・
 root@996ceccda85b:/# apt -y upgrade
-Reading package lists... Done
-Building dependency tree
-Reading state information... Done
-Calculating upgrade... Done
-0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+　　　・
+　　　・ 省略
+　　　・
 root@996ceccda85b:/# apt install -y iproute2 iputils-ping curl
-Reading package lists... Done
-Building dependency tree
-Reading state information... Done
-The following additional packages will be installed:
-  ca-certificates krb5-locales libasn1-8-heimdal libatm1 libbrotli1 libbsd0 libcap2 libcap2-bin libcurl4 libelf1
-  libgssapi-krb5-2 libgssapi3-heimdal libhcrypto4-heimdal libheimbase1-heimdal libheimntlm0-heimdal libhx509-5-heimdal
-  libk5crypto3 libkeyutils1 libkrb5-26-heimdal libkrb5-3 libkrb5support0 libldap-2.4-2 libldap-common libmnl0 libnghttp2-14
-  libpam-cap libpsl5 libroken18-heimdal librtmp1 libsasl2-2 libsasl2-modules libsasl2-modules-db libsqlite3-0 libssh-4
-  libssl1.1 libwind0-heimdal libxtables12 openssl publicsuffix
-Suggested packages:
-  iproute2-doc krb5-doc krb5-user libsasl2-modules-gssapi-mit | libsasl2-modules-gssapi-heimdal libsasl2-modules-ldap
-  libsasl2-modules-otp libsasl2-modules-sql
-The following NEW packages will be installed:
-  ca-certificates curl iproute2 iputils-ping krb5-locales libasn1-8-heimdal libatm1 libbrotli1 libbsd0 libcap2 libcap2-bin
-  libcurl4 libelf1 libgssapi-krb5-2 libgssapi3-heimdal libhcrypto4-heimdal libheimbase1-heimdal libheimntlm0-heimdal
-  libhx509-5-heimdal libk5crypto3 libkeyutils1 libkrb5-26-heimdal libkrb5-3 libkrb5support0 libldap-2.4-2 libldap-common
-  libmnl0 libnghttp2-14 libpam-cap libpsl5 libroken18-heimdal librtmp1 libsasl2-2 libsasl2-modules libsasl2-modules-db
-  libsqlite3-0 libssh-4 libssl1.1 libwind0-heimdal libxtables12 openssl publicsuffix
-0 upgraded, 42 newly installed, 0 to remove and 0 not upgraded.
-Need to get 6546 kB of archives.
-After this operation, 20.5 MB of additional disk space will be used.
-Get:1 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libssl1.1 amd64 1.1.1f-1ubuntu2.8 [1320 kB]
-Get:2 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 openssl amd64 1.1.1f-1ubuntu2.8 [620 kB]
-Get:3 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 ca-certificates all 20210119~20.04.2 [145 kB]
-Get:4 http://archive.ubuntu.com/ubuntu focal/main amd64 libbsd0 amd64 0.10.0-1 [45.4 kB]
-Get:5 http://archive.ubuntu.com/ubuntu focal/main amd64 libcap2 amd64 1:2.32-1 [15.9 kB]
-Get:6 http://archive.ubuntu.com/ubuntu focal/main amd64 libelf1 amd64 0.176-1.1build1 [44.0 kB]
-Get:7 http://archive.ubuntu.com/ubuntu focal/main amd64 libmnl0 amd64 1.0.4-2 [12.3 kB]
-Get:8 http://archive.ubuntu.com/ubuntu focal/main amd64 libxtables12 amd64 1.8.4-3ubuntu2 [28.4 kB]
-Get:9 http://archive.ubuntu.com/ubuntu focal/main amd64 libcap2-bin amd64 1:2.32-1 [26.2 kB]
-Get:10 http://archive.ubuntu.com/ubuntu focal/main amd64 iproute2 amd64 5.5.0-1ubuntu1 [858 kB]
-Get:11 http://archive.ubuntu.com/ubuntu focal/main amd64 iputils-ping amd64 3:20190709-3 [40.1 kB]
-Get:12 http://archive.ubuntu.com/ubuntu focal/main amd64 libatm1 amd64 1:2.5.1-4 [21.8 kB]
-Get:13 http://archive.ubuntu.com/ubuntu focal/main amd64 libpam-cap amd64 1:2.32-1 [8352 B]
-Get:14 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libsqlite3-0 amd64 3.31.1-4ubuntu0.2 [549 kB]
-Get:15 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 krb5-locales all 1.17-6ubuntu4.1 [11.4 kB]
-Get:16 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libkrb5support0 amd64 1.17-6ubuntu4.1 [30.9 kB]
-Get:17 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libk5crypto3 amd64 1.17-6ubuntu4.1 [79.9 kB]
-Get:18 http://archive.ubuntu.com/ubuntu focal/main amd64 libkeyutils1 amd64 1.6-6ubuntu1 [10.2 kB]
-Get:19 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libkrb5-3 amd64 1.17-6ubuntu4.1 [330 kB]
-Get:20 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libgssapi-krb5-2 amd64 1.17-6ubuntu4.1 [121 kB]
-Get:21 http://archive.ubuntu.com/ubuntu focal/main amd64 libpsl5 amd64 0.21.0-1ubuntu1 [51.5 kB]
-Get:22 http://archive.ubuntu.com/ubuntu focal/main amd64 publicsuffix all 20200303.0012-1 [111 kB]
-Get:23 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libbrotli1 amd64 1.0.7-6ubuntu0.1 [267 kB]
-Get:24 http://archive.ubuntu.com/ubuntu focal/main amd64 libroken18-heimdal amd64 7.7.0+dfsg-1ubuntu1 [41.8 kB]
-Get:25 http://archive.ubuntu.com/ubuntu focal/main amd64 libasn1-8-heimdal amd64 7.7.0+dfsg-1ubuntu1 [181 kB]
-Get:26 http://archive.ubuntu.com/ubuntu focal/main amd64 libheimbase1-heimdal amd64 7.7.0+dfsg-1ubuntu1 [29.7 kB]
-Get:27 http://archive.ubuntu.com/ubuntu focal/main amd64 libhcrypto4-heimdal amd64 7.7.0+dfsg-1ubuntu1 [87.9 kB]
-Get:28 http://archive.ubuntu.com/ubuntu focal/main amd64 libwind0-heimdal amd64 7.7.0+dfsg-1ubuntu1 [48.0 kB]
-Get:29 http://archive.ubuntu.com/ubuntu focal/main amd64 libhx509-5-heimdal amd64 7.7.0+dfsg-1ubuntu1 [107 kB]
-Get:30 http://archive.ubuntu.com/ubuntu focal/main amd64 libkrb5-26-heimdal amd64 7.7.0+dfsg-1ubuntu1 [208 kB]
-Get:31 http://archive.ubuntu.com/ubuntu focal/main amd64 libheimntlm0-heimdal amd64 7.7.0+dfsg-1ubuntu1 [15.1 kB]
-Get:32 http://archive.ubuntu.com/ubuntu focal/main amd64 libgssapi3-heimdal amd64 7.7.0+dfsg-1ubuntu1 [96.1 kB]
-Get:33 http://archive.ubuntu.com/ubuntu focal/main amd64 libsasl2-modules-db amd64 2.1.27+dfsg-2 [14.9 kB]
-Get:34 http://archive.ubuntu.com/ubuntu focal/main amd64 libsasl2-2 amd64 2.1.27+dfsg-2 [49.3 kB]
-Get:35 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libldap-common all 2.4.49+dfsg-2ubuntu1.8 [16.6 kB]
-Get:36 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libldap-2.4-2 amd64 2.4.49+dfsg-2ubuntu1.8 [155 kB]
-Get:37 http://archive.ubuntu.com/ubuntu focal/main amd64 libnghttp2-14 amd64 1.40.0-1build1 [78.7 kB]
-Get:38 http://archive.ubuntu.com/ubuntu focal/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2build1 [54.9 kB]
-Get:39 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libssh-4 amd64 0.9.3-2ubuntu2.2 [170 kB]
-Get:40 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libcurl4 amd64 7.68.0-1ubuntu2.7 [234 kB]
-Get:41 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 curl amd64 7.68.0-1ubuntu2.7 [161 kB]
-Get:42 http://archive.ubuntu.com/ubuntu focal/main amd64 libsasl2-modules amd64 2.1.27+dfsg-2 [49.1 kB]
-Fetched 6546 kB in 11s (620 kB/s)
-debconf: delaying package configuration, since apt-utils is not installed
-Selecting previously unselected package libssl1.1:amd64.
-(Reading database ... 4127 files and directories currently installed.)
-Preparing to unpack .../00-libssl1.1_1.1.1f-1ubuntu2.8_amd64.deb ...
-Unpacking libssl1.1:amd64 (1.1.1f-1ubuntu2.8) ...
-Selecting previously unselected package openssl.
-Preparing to unpack .../01-openssl_1.1.1f-1ubuntu2.8_amd64.deb ...
-Unpacking openssl (1.1.1f-1ubuntu2.8) ...
-Selecting previously unselected package ca-certificates.
-Preparing to unpack .../02-ca-certificates_20210119~20.04.2_all.deb ...
-Unpacking ca-certificates (20210119~20.04.2) ...
-Selecting previously unselected package libbsd0:amd64.
-Preparing to unpack .../03-libbsd0_0.10.0-1_amd64.deb ...
-Unpacking libbsd0:amd64 (0.10.0-1) ...
-Selecting previously unselected package libcap2:amd64.
-Preparing to unpack .../04-libcap2_1%3a2.32-1_amd64.deb ...
-Unpacking libcap2:amd64 (1:2.32-1) ...
-Selecting previously unselected package libelf1:amd64.
-Preparing to unpack .../05-libelf1_0.176-1.1build1_amd64.deb ...
-Unpacking libelf1:amd64 (0.176-1.1build1) ...
-Selecting previously unselected package libmnl0:amd64.
-Preparing to unpack .../06-libmnl0_1.0.4-2_amd64.deb ...
-Unpacking libmnl0:amd64 (1.0.4-2) ...
-Selecting previously unselected package libxtables12:amd64.
-Preparing to unpack .../07-libxtables12_1.8.4-3ubuntu2_amd64.deb ...
-Unpacking libxtables12:amd64 (1.8.4-3ubuntu2) ...
-Selecting previously unselected package libcap2-bin.
-Preparing to unpack .../08-libcap2-bin_1%3a2.32-1_amd64.deb ...
-Unpacking libcap2-bin (1:2.32-1) ...
-Selecting previously unselected package iproute2.
-Preparing to unpack .../09-iproute2_5.5.0-1ubuntu1_amd64.deb ...
-Unpacking iproute2 (5.5.0-1ubuntu1) ...
-Selecting previously unselected package iputils-ping.
-Preparing to unpack .../10-iputils-ping_3%3a20190709-3_amd64.deb ...
-Unpacking iputils-ping (3:20190709-3) ...
-Selecting previously unselected package libatm1:amd64.
-Preparing to unpack .../11-libatm1_1%3a2.5.1-4_amd64.deb ...
-Unpacking libatm1:amd64 (1:2.5.1-4) ...
-Selecting previously unselected package libpam-cap:amd64.
-Preparing to unpack .../12-libpam-cap_1%3a2.32-1_amd64.deb ...
-Unpacking libpam-cap:amd64 (1:2.32-1) ...
-Selecting previously unselected package libsqlite3-0:amd64.
-Preparing to unpack .../13-libsqlite3-0_3.31.1-4ubuntu0.2_amd64.deb ...
-Unpacking libsqlite3-0:amd64 (3.31.1-4ubuntu0.2) ...
-Selecting previously unselected package krb5-locales.
-Preparing to unpack .../14-krb5-locales_1.17-6ubuntu4.1_all.deb ...
-Unpacking krb5-locales (1.17-6ubuntu4.1) ...
-Selecting previously unselected package libkrb5support0:amd64.
-Preparing to unpack .../15-libkrb5support0_1.17-6ubuntu4.1_amd64.deb ...
-Unpacking libkrb5support0:amd64 (1.17-6ubuntu4.1) ...
-Selecting previously unselected package libk5crypto3:amd64.
-Preparing to unpack .../16-libk5crypto3_1.17-6ubuntu4.1_amd64.deb ...
-Unpacking libk5crypto3:amd64 (1.17-6ubuntu4.1) ...
-Selecting previously unselected package libkeyutils1:amd64.
-Preparing to unpack .../17-libkeyutils1_1.6-6ubuntu1_amd64.deb ...
-Unpacking libkeyutils1:amd64 (1.6-6ubuntu1) ...
-Selecting previously unselected package libkrb5-3:amd64.
-Preparing to unpack .../18-libkrb5-3_1.17-6ubuntu4.1_amd64.deb ...
-Unpacking libkrb5-3:amd64 (1.17-6ubuntu4.1) ...
-Selecting previously unselected package libgssapi-krb5-2:amd64.
-Preparing to unpack .../19-libgssapi-krb5-2_1.17-6ubuntu4.1_amd64.deb ...
-Unpacking libgssapi-krb5-2:amd64 (1.17-6ubuntu4.1) ...
-Selecting previously unselected package libpsl5:amd64.
-Preparing to unpack .../20-libpsl5_0.21.0-1ubuntu1_amd64.deb ...
-Unpacking libpsl5:amd64 (0.21.0-1ubuntu1) ...
-Selecting previously unselected package publicsuffix.
-Preparing to unpack .../21-publicsuffix_20200303.0012-1_all.deb ...
-Unpacking publicsuffix (20200303.0012-1) ...
-Selecting previously unselected package libbrotli1:amd64.
-Preparing to unpack .../22-libbrotli1_1.0.7-6ubuntu0.1_amd64.deb ...
-Unpacking libbrotli1:amd64 (1.0.7-6ubuntu0.1) ...
-Selecting previously unselected package libroken18-heimdal:amd64.
-Preparing to unpack .../23-libroken18-heimdal_7.7.0+dfsg-1ubuntu1_amd64.deb ...
-Unpacking libroken18-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Selecting previously unselected package libasn1-8-heimdal:amd64.
-Preparing to unpack .../24-libasn1-8-heimdal_7.7.0+dfsg-1ubuntu1_amd64.deb ...
-Unpacking libasn1-8-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Selecting previously unselected package libheimbase1-heimdal:amd64.
-Preparing to unpack .../25-libheimbase1-heimdal_7.7.0+dfsg-1ubuntu1_amd64.deb ...
-Unpacking libheimbase1-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Selecting previously unselected package libhcrypto4-heimdal:amd64.
-Preparing to unpack .../26-libhcrypto4-heimdal_7.7.0+dfsg-1ubuntu1_amd64.deb ...
-Unpacking libhcrypto4-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Selecting previously unselected package libwind0-heimdal:amd64.
-Preparing to unpack .../27-libwind0-heimdal_7.7.0+dfsg-1ubuntu1_amd64.deb ...
-Unpacking libwind0-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Selecting previously unselected package libhx509-5-heimdal:amd64.
-Preparing to unpack .../28-libhx509-5-heimdal_7.7.0+dfsg-1ubuntu1_amd64.deb ...
-Unpacking libhx509-5-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Selecting previously unselected package libkrb5-26-heimdal:amd64.
-Preparing to unpack .../29-libkrb5-26-heimdal_7.7.0+dfsg-1ubuntu1_amd64.deb ...
-Unpacking libkrb5-26-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Selecting previously unselected package libheimntlm0-heimdal:amd64.
-Preparing to unpack .../30-libheimntlm0-heimdal_7.7.0+dfsg-1ubuntu1_amd64.deb ...
-Unpacking libheimntlm0-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Selecting previously unselected package libgssapi3-heimdal:amd64.
-Preparing to unpack .../31-libgssapi3-heimdal_7.7.0+dfsg-1ubuntu1_amd64.deb ...
-Unpacking libgssapi3-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Selecting previously unselected package libsasl2-modules-db:amd64.
-Preparing to unpack .../32-libsasl2-modules-db_2.1.27+dfsg-2_amd64.deb ...
-Unpacking libsasl2-modules-db:amd64 (2.1.27+dfsg-2) ...
-Selecting previously unselected package libsasl2-2:amd64.
-Preparing to unpack .../33-libsasl2-2_2.1.27+dfsg-2_amd64.deb ...
-Unpacking libsasl2-2:amd64 (2.1.27+dfsg-2) ...
-Selecting previously unselected package libldap-common.
-Preparing to unpack .../34-libldap-common_2.4.49+dfsg-2ubuntu1.8_all.deb ...
-Unpacking libldap-common (2.4.49+dfsg-2ubuntu1.8) ...
-Selecting previously unselected package libldap-2.4-2:amd64.
-Preparing to unpack .../35-libldap-2.4-2_2.4.49+dfsg-2ubuntu1.8_amd64.deb ...
-Unpacking libldap-2.4-2:amd64 (2.4.49+dfsg-2ubuntu1.8) ...
-Selecting previously unselected package libnghttp2-14:amd64.
-Preparing to unpack .../36-libnghttp2-14_1.40.0-1build1_amd64.deb ...
-Unpacking libnghttp2-14:amd64 (1.40.0-1build1) ...
-Selecting previously unselected package librtmp1:amd64.
-Preparing to unpack .../37-librtmp1_2.4+20151223.gitfa8646d.1-2build1_amd64.deb ...
-Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build1) ...
-Selecting previously unselected package libssh-4:amd64.
-Preparing to unpack .../38-libssh-4_0.9.3-2ubuntu2.2_amd64.deb ...
-Unpacking libssh-4:amd64 (0.9.3-2ubuntu2.2) ...
-Selecting previously unselected package libcurl4:amd64.
-Preparing to unpack .../39-libcurl4_7.68.0-1ubuntu2.7_amd64.deb ...
-Unpacking libcurl4:amd64 (7.68.0-1ubuntu2.7) ...
-Selecting previously unselected package curl.
-Preparing to unpack .../40-curl_7.68.0-1ubuntu2.7_amd64.deb ...
-Unpacking curl (7.68.0-1ubuntu2.7) ...
-Selecting previously unselected package libsasl2-modules:amd64.
-Preparing to unpack .../41-libsasl2-modules_2.1.27+dfsg-2_amd64.deb ...
-Unpacking libsasl2-modules:amd64 (2.1.27+dfsg-2) ...
-Setting up libkeyutils1:amd64 (1.6-6ubuntu1) ...
-Setting up libpsl5:amd64 (0.21.0-1ubuntu1) ...
-Setting up libssl1.1:amd64 (1.1.1f-1ubuntu2.8) ...
-debconf: unable to initialize frontend: Dialog
-debconf: (No usable dialog-like program is installed, so the dialog based frontend cannot be used. at /usr/share/perl5/Debconf/FrontEnd/Dialog.pm line 76.)
-debconf: falling back to frontend: Readline
-debconf: unable to initialize frontend: Readline
-debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.30.0 /usr/local/share/perl/5.30.0 /usr/lib/x86_64-linux-gnu/perl5/5.30 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl/5.30 /usr/share/perl/5.30 /usr/local/lib/site_perl /usr/lib/x86_64-linux-gnu/perl-base) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
-debconf: falling back to frontend: Teletype
-Setting up libbrotli1:amd64 (1.0.7-6ubuntu0.1) ...
-Setting up libsqlite3-0:amd64 (3.31.1-4ubuntu0.2) ...
-Setting up libsasl2-modules:amd64 (2.1.27+dfsg-2) ...
-Setting up libnghttp2-14:amd64 (1.40.0-1build1) ...
-Setting up krb5-locales (1.17-6ubuntu4.1) ...
-Setting up libatm1:amd64 (1:2.5.1-4) ...
-Setting up libldap-common (2.4.49+dfsg-2ubuntu1.8) ...
-Setting up libcap2:amd64 (1:2.32-1) ...
-Setting up libkrb5support0:amd64 (1.17-6ubuntu4.1) ...
-Setting up libsasl2-modules-db:amd64 (2.1.27+dfsg-2) ...
-Setting up libcap2-bin (1:2.32-1) ...
-Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build1) ...
-Setting up libmnl0:amd64 (1.0.4-2) ...
-Setting up libk5crypto3:amd64 (1.17-6ubuntu4.1) ...
-Setting up libxtables12:amd64 (1.8.4-3ubuntu2) ...
-Setting up libsasl2-2:amd64 (2.1.27+dfsg-2) ...
-Setting up libroken18-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Setting up libkrb5-3:amd64 (1.17-6ubuntu4.1) ...
-Setting up openssl (1.1.1f-1ubuntu2.8) ...
-Setting up libbsd0:amd64 (0.10.0-1) ...
-Setting up libelf1:amd64 (0.176-1.1build1) ...
-Setting up libpam-cap:amd64 (1:2.32-1) ...
-debconf: unable to initialize frontend: Dialog
-debconf: (No usable dialog-like program is installed, so the dialog based frontend cannot be used. at /usr/share/perl5/Debconf/FrontEnd/Dialog.pm line 76.)
-debconf: falling back to frontend: Readline
-debconf: unable to initialize frontend: Readline
-debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.30.0 /usr/local/share/perl/5.30.0 /usr/lib/x86_64-linux-gnu/perl5/5.30 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl/5.30 /usr/share/perl/5.30 /usr/local/lib/site_perl /usr/lib/x86_64-linux-gnu/perl-base) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
-debconf: falling back to frontend: Teletype
-Setting up iputils-ping (3:20190709-3) ...
-Setting up publicsuffix (20200303.0012-1) ...
-Setting up libheimbase1-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Setting up iproute2 (5.5.0-1ubuntu1) ...
-debconf: unable to initialize frontend: Dialog
-debconf: (No usable dialog-like program is installed, so the dialog based frontend cannot be used. at /usr/share/perl5/Debconf/FrontEnd/Dialog.pm line 76.)
-debconf: falling back to frontend: Readline
-debconf: unable to initialize frontend: Readline
-debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.30.0 /usr/local/share/perl/5.30.0 /usr/lib/x86_64-linux-gnu/perl5/5.30 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl/5.30 /usr/share/perl/5.30 /usr/local/lib/site_perl /usr/lib/x86_64-linux-gnu/perl-base) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
-debconf: falling back to frontend: Teletype
-Setting up libasn1-8-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Setting up libhcrypto4-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Setting up ca-certificates (20210119~20.04.2) ...
-debconf: unable to initialize frontend: Dialog
-debconf: (No usable dialog-like program is installed, so the dialog based frontend cannot be used. at /usr/share/perl5/Debconf/FrontEnd/Dialog.pm line 76.)
-debconf: falling back to frontend: Readline
-debconf: unable to initialize frontend: Readline
-debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.30.0 /usr/local/share/perl/5.30.0 /usr/lib/x86_64-linux-gnu/perl5/5.30 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl/5.30 /usr/share/perl/5.30 /usr/local/lib/site_perl /usr/lib/x86_64-linux-gnu/perl-base) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
-debconf: falling back to frontend: Teletype
-Updating certificates in /etc/ssl/certs...
-128 added, 0 removed; done.
-Setting up libwind0-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Setting up libgssapi-krb5-2:amd64 (1.17-6ubuntu4.1) ...
-Setting up libssh-4:amd64 (0.9.3-2ubuntu2.2) ...
-Setting up libhx509-5-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Setting up libkrb5-26-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Setting up libheimntlm0-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Setting up libgssapi3-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Setting up libldap-2.4-2:amd64 (2.4.49+dfsg-2ubuntu1.8) ...
-Setting up libcurl4:amd64 (7.68.0-1ubuntu2.7) ...
-Setting up curl (7.68.0-1ubuntu2.7) ...
-Processing triggers for libc-bin (2.31-0ubuntu9.2) ...
-Processing triggers for ca-certificates (20210119~20.04.2) ...
-Updating certificates in /etc/ssl/certs...
-0 added, 0 removed; done.
-Running hooks in /etc/ca-certificates/update.d...
-done.
+　　　・
+　　　・ 省略
+　　　・
 root@996ceccda85b:/#
 root@996ceccda85b:/# ping -c 4 bridgeContainer001	←☆コンテナ名で通信できた。
 PING bridgeContainer001 (172.18.0.2) 56(84) bytes of data.
@@ -1772,6 +1493,66 @@ ab52e2cc92d6   host      host      local
 $ docker container ls
 CONTAINER ID   IMAGE       COMMAND              CREATED       STATUS       PORTS                  NAMES
 86241e4526c7   httpd:2.4   "httpd-foreground"   8 hours ago   Up 8 hours   0.0.0.0:8080->80/tcp   bridgeContainer001
+$
+```
+
+
+<a name="dockerCloudInfrastructure100006networkhostnone"></a>
+#### hostネットワークとnoneネットワーク
+
+* hostネットワーク  
+よく分からないが、活用例はほぼなく、利用する価値がほぼないようだ。  
+
+```terminal
+$ docker run -dit --name networkhost --net host httpd:2.4	←☆ホストネットワークに繋いでコンテナ作成実施。
+f84fc450ea7ca6d7a19fbcb741896eb5e19f9bf26271d1187c40471cf9417443
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND              CREATED         STATUS         PORTS                  NAMES
+f84fc450ea7c   httpd:2.4   "httpd-foreground"   6 seconds ago   Up 5 seconds                          networkhost
+86241e4526c7   httpd:2.4   "httpd-foreground"   8 hours ago     Up 8 hours     0.0.0.0:8080->80/tcp   bridgeContainer001
+$ docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+ab02a40dbd9a   bridge    bridge    local
+ab52e2cc92d6   host      host      local	←☆既存のホストネットワーク(?)を使っている？
+9216c43cc357   none      null      local
+$ docker run -dit --name networkContainer2 -p 8999:80 httpd:2.4	←☆普通に80番ポートが使えるが？
+120914d558ecc80b59e35883877e39b1596dc5354ca7090d22c985428920508f
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND              CREATED              STATUS              PORTS                  NAMES
+120914d558ec   httpd:2.4   "httpd-foreground"   10 seconds ago       Up 9 seconds        0.0.0.0:8999->80/tcp   networkContainer2
+f84fc450ea7c   httpd:2.4   "httpd-foreground"   About a minute ago   Up About a minute                          networkhost
+86241e4526c7   httpd:2.4   "httpd-foreground"   8 hours ago          Up 8 hours          0.0.0.0:8080->80/tcp   bridgeContainer001
+$ docker run -dit --name networkContainer3 -p 8080:80 httpd:2.4	←☆全て同一のポート番号である必要があるのか。
+d90618626e876f863d12956df184a531e86ad6a3d671762e6630b99e541ba1db
+docker: Error response from daemon: driver failed programming external connectivity on endpoint networkContainer3 (b87212870a730e74a2e95e748330d43199a61e52c5f16614896cd9cf5622c693): Bind for 0.0.0.0:8080 failed: port is already allocated.
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND              CREATED              STATUS              PORTS                  NAMES
+120914d558ec   httpd:2.4   "httpd-foreground"   About a minute ago   Up About a minute   0.0.0.0:8999->80/tcp   networkContainer2
+f84fc450ea7c   httpd:2.4   "httpd-foreground"   2 minutes ago        Up 2 minutes                               networkhost
+86241e4526c7   httpd:2.4   "httpd-foreground"   8 hours ago          Up 8 hours          0.0.0.0:8080->80/tcp   bridgeContainer001
+$
+```
+
+* noneネットワーク  
+普通にコンテナを作成し、ネットワーク切断させた場合も同じようになるとのこと。  
+
+以下、None状態でコンテナ作成作業実施。
+```terminal
+$ docker run -dit --name networkNone -p 8080:80 httpd:2.4	←☆ポート番号指定での作成ではエラーになり、起動しない。
+4e69c58573fc372ee23f961901a2a740a2f715a48f190d797cd43ea5095a720a
+docker: Error response from daemon: driver failed programming external connectivity on endpoint networkNone (96bd3dd84d1835e97d8f983c1f70804de3a1c34658be183dd4f5a39f8d3a3917): Bind for 0.0.0.0:8080 failed: port is already allocated.
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND              CREATED         STATUS       PORTS                  NAMES
+4e69c58573fc   httpd:2.4   "httpd-foreground"   9 seconds ago   Created                             networkNone	←☆作成しただけになっている。
+86241e4526c7   httpd:2.4   "httpd-foreground"   8 hours ago     Up 8 hours   0.0.0.0:8080->80/tcp   bridgeContainer001
+$ docker container rm networkNone	←☆いったん削除。
+networkNone
+$ docker run -dit --name networkNone httpd:2.4	←☆ポート番号指定せずに作成起動。
+21c01041186650d09ee9d685b41b6750c777c4d23ab6daa9bb6b6d97d899d5a6
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND              CREATED         STATUS         PORTS                  NAMES
+21c010411866   httpd:2.4   "httpd-foreground"   5 seconds ago   Up 4 seconds   80/tcp                 networkNone	←☆動いている。
+86241e4526c7   httpd:2.4   "httpd-foreground"   8 hours ago     Up 8 hours     0.0.0.0:8080->80/tcp   bridgeContainer001
 $
 ```
 
