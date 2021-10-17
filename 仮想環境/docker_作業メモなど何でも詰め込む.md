@@ -75,6 +75,359 @@ ASIN：
 ## 個人メモ(総合的な優先度の高いメモ)
 
 
+<a name="memo99999maxconcurrentdownloads"></a>
+### Pullなどのイメージ取得が途中で止まるのを解消したい。
+
+以下、失敗。
+```terminal
+$ pwd
+/Applications/Docker.app/Contents/Resources
+$ ll
+total 15216
+-rw-r--r--   1 asakunotomohiro  admin    30125 10 14 22:24 NPSWindow.nib
+-rw-r--r--   1 asakunotomohiro  admin  1891248 10 14 22:24 Assets.car
+drwxr-xr-x   5 asakunotomohiro  admin      160  9 29 15:29 cli-plugins/
+drwxr-xr-x   8 asakunotomohiro  admin      256  9 29 15:29 etc/
+drwxr-xr-x   4 asakunotomohiro  admin      128  9 29 15:29 lib/
+-rw-r--r--@  1 asakunotomohiro  admin     2237  9 29 15:29 linux-daemon-options.json	←☆これ。
+drwxr-xr-x   7 asakunotomohiro  admin      224  9 29 15:29 linuxkit/
+drwxr-xr-x   3 asakunotomohiro  admin       96  9 29 15:29 snyk/
+-rw-r--r--   1 asakunotomohiro  admin   239807  9 29 15:29 AppIcon.icns
+drwxr-xr-x   5 asakunotomohiro  admin      160  9 29 15:29 Base.lproj/
+-rw-r--r--   1 asakunotomohiro  admin    35895  9 29 15:29 LICENSE.rtf
+-rw-r--r--   1 asakunotomohiro  admin    15037  9 29 15:29 Login2FAWindow.nib
+-rw-r--r--   1 asakunotomohiro  admin    13343  9 29 15:29 LoginWindow.nib
+-rw-r--r--   1 asakunotomohiro  admin  5260326  9 29 15:29 OSS-LICENSES
+-rw-r--r--   1 asakunotomohiro  admin     8403  9 29 15:29 WizardMessageGeneric.nib
+-rw-r--r--   1 asakunotomohiro  admin     2160  9 29 15:29 WizardWindow.nib
+drwxr-xr-x  13 asakunotomohiro  admin      416  9 29 15:29 bin/
+$ cat linux-daemon-options.json | grep max-concurrent-downloads
+    "max-concurrent-downloads": 3,
+$ vi linux-daemon-options.json
+$ cat linux-daemon-options.json | grep max-concurrent-downloads
+    "max-concurrent-downloads": 1,
+$
+```
+失敗した。
+設定が反映されない。  
+
+Mac用DockerDesktop上からの設定
+以下、変更前。
+```text
+{
+  "features": {
+    "buildkit": true
+  },
+  "experimental": false,
+  "builder": {
+    "gc": {
+      "enabled": true,
+      "defaultKeepStorage": "20GB"
+    }
+  }
+}
+```
+
+以下、変更後。
+```text
+{
+  "features": {
+    "buildkit": true
+  },
+  "max-concurrent-downloads": 1,	←☆この行を追加した。
+  "experimental": false,
+  "builder": {
+    "gc": {
+      "enabled": true,
+      "defaultKeepStorage": "20GB"
+    }
+  }
+}
+```
+その結果、同時ダウンロード数は1になって、反映されているのを確認したが、相変わらずダウンロードが途中で止まるため、他のことが原因で、今回のことは意味の無いことだった。  
+ぬぅ。  
+逆に`"max-concurrent-downloads": 50,`にした・・・だめだった。  
+
+唯一の解決方法は、ウィルス対策ソフトを無効化したら成功したと言うこと・・・この数時間を返して欲しい。  
+[python](https://hub.docker.com/_/python)
+[golang](https://hub.docker.com/_/golang)
+[perl](https://hub.docker.com/_/perl)
+[openjdk](https://hub.docker.com/_/openjdk)
+[rust](https://hub.docker.com/_/rust)
+[ruby](https://hub.docker.com/_/ruby)
+[postgres](https://hub.docker.com/_/postgres)
+[mysql](https://hub.docker.com/_/mysql)
+[busybox](https://hub.docker.com/_/busybox)
+[ubuntu](https://hub.docker.com/_/ubuntu)
+[centos](https://hub.docker.com/_/centos)
+[debian](https://hub.docker.com/_/debian)
+[mongo](https://hub.docker.com/_/mongo)
+~~[opensuse](https://hub.docker.com/_/opensuse)~~
+[tomcat](https://hub.docker.com/_/tomcat)
+[httpd](https://hub.docker.com/_/httpd)
+[gcc](https://hub.docker.com/_/gcc)
+
+```terminal
+$ docker pull wordpress	←☆ワードプレス。
+Using default tag: latest
+latest: Pulling from library/wordpress
+7d63c13d9b9b: Pull complete
+24b15dfd3cfa: Pull complete
+64625c2e355f: Pull complete
+275a8dd8f358: Pull complete
+eb1c8ccc797a: Pull complete
+0aaf98f0c33a: Pull complete
+e6e7c544c3e3: Pull complete
+6049112f6ab8: Pull complete
+cb4370ac6241: Pull complete
+94b9953d7180: Pull complete
+82cadcac0b61: Pull complete
+bbffe31ba123: Pull complete
+79a925de8e81: Pull complete
+ca5ebfc3add0: Pull complete
+e2e96c952e5e: Pull complete
+1ba5d4264b43: Pull complete
+984a9b538f60: Pull complete
+a6c1c45892e9: Pull complete
+f68efc5b47ce: Pull complete
+d8d859969c01: Pull complete
+65ca59e39a7e: Pull complete
+Digest: sha256:a80cbb45d7ced22564434104439b721bf41c20e54c05db5308a8c78ee34d5a66
+Status: Downloaded newer image for wordpress:latest
+docker.io/library/wordpress:latest
+$ docker pull python	←☆パイソン
+Using default tag: latest
+latest: Pulling from library/python
+bb7d5a84853b: Pull complete
+f02b617c6a8c: Pull complete
+d32e17419b7e: Pull complete
+c9d2d81226a4: Pull complete
+3c24ae8b6604: Pull complete
+8a4322d1621d: Pull complete
+2412fd0e5000: Pull complete
+0c700e8025db: Pull complete
+6e1cb03c0153: Pull complete
+Digest: sha256:d0075399d5663b0d8619d0260dddccee7b2ee8e6c66be441ba088607d3cc7e05
+Status: Downloaded newer image for python:latest
+docker.io/library/python:latest
+$ docker pull golang	←☆ゴー
+Using default tag: latest
+latest: Pulling from library/golang
+bb7d5a84853b: Already exists
+f02b617c6a8c: Already exists
+d32e17419b7e: Already exists
+c9d2d81226a4: Already exists
+7bd370e02e50: Pull complete
+d51542c3a854: Pull complete
+a7be4545b9d7: Pull complete
+Digest: sha256:124966f5d54a41317ee81ccfe5f849d4f0deef4ed3c5c32c20be855c51c15027
+Status: Downloaded newer image for golang:latest
+docker.io/library/golang:latest
+$ docker pull perl	←☆パール
+Using default tag: latest
+latest: Pulling from library/perl
+07471e81507f: Pull complete
+c6cef1aa2170: Pull complete
+13a51f13be8e: Pull complete
+def39d67a1a7: Pull complete
+a8367252e08e: Pull complete
+2e88f25c42fc: Pull complete
+d0d8acbb95eb: Pull complete
+Digest: sha256:5a36534ad4ee3229500ee17639db2b546f3dbf48dfdbd56b553447b63fb3a33b
+Status: Downloaded newer image for perl:latest
+docker.io/library/perl:latest
+$ docker pull openjdk	←☆オープンジャバ
+Using default tag: latest
+latest: Pulling from library/openjdk
+58c4eaffce77: Pull complete
+e6a22c806ee8: Pull complete
+4a88e5590ad1: Pull complete
+Digest: sha256:26ba405e50bea674fcab934c209e001c28e3da22a8678eabc73544655ff26734
+Status: Downloaded newer image for openjdk:latest
+docker.io/library/openjdk:latest
+$ docker pull rust	←☆ラスト
+Using default tag: latest
+latest: Pulling from library/rust
+bb7d5a84853b: Already exists
+f02b617c6a8c: Already exists
+d32e17419b7e: Already exists
+c9d2d81226a4: Already exists
+3c24ae8b6604: Already exists
+f64e18715287: Pull complete
+Digest: sha256:ad035009b0e1633dc85e7bdd5dc0a761f7f1bd93730b0c4027c5c9cec33ee693
+Status: Downloaded newer image for rust:latest
+docker.io/library/rust:latest
+$ docker pull ruby	←☆ルビー
+Using default tag: latest
+latest: Pulling from library/ruby
+bb7d5a84853b: Already exists
+f02b617c6a8c: Already exists
+d32e17419b7e: Already exists
+c9d2d81226a4: Already exists
+3c24ae8b6604: Already exists
+0746d5733312: Pull complete
+2cfcc1a5f148: Pull complete
+192717d51e95: Pull complete
+Digest: sha256:179ae4287b6bb0b9f03d09cd1f10c2aba7e34c60183c838b2ea00bcdd85c43d7
+Status: Downloaded newer image for ruby:latest
+docker.io/library/ruby:latest
+$ docker pull postgres	←☆ポスグレス
+Using default tag: latest
+latest: Pulling from library/postgres
+7d63c13d9b9b: Already exists
+cad0f9d5f5fe: Pull complete
+ff74a7a559cb: Pull complete
+c43dfd845683: Pull complete
+e554331369f5: Pull complete
+d25d54a3ac3a: Pull complete
+bbc6df00588c: Pull complete
+d4deb2e86480: Pull complete
+cb59c7cc00aa: Pull complete
+80c65de48730: Pull complete
+1525521889be: Pull complete
+38df9e245e81: Pull complete
+380030b85e81: Pull complete
+Digest: sha256:eb83331cc518946d8ee1b52e6d9e97d0cdef6195b7bf25323004f2968e91a825
+Status: Downloaded newer image for postgres:latest
+docker.io/library/postgres:latest
+$ docker pull mysql	←☆マイエスキューエル
+Using default tag: latest
+latest: Pulling from library/mysql
+b380bbd43752: Pull complete
+f23cbf2ecc5d: Pull complete
+30cfc6c29c0a: Pull complete
+b38609286cbe: Pull complete
+8211d9e66cd6: Pull complete
+2313f9eeca4a: Pull complete
+7eb487d00da0: Pull complete
+a5d2b117a938: Pull complete
+1f6cb474cd1c: Pull complete
+896b3fd2ab07: Pull complete
+532e67ebb376: Pull complete
+233c7958b33f: Pull complete
+Digest: sha256:5d52dc010398db422949f079c76e98f6b62230e5b59c0bf7582409d2c85abacb
+Status: Downloaded newer image for mysql:latest
+docker.io/library/mysql:latest
+$ docker pull busybox	←☆ビジーボックス
+Using default tag: latest
+latest: Pulling from library/busybox
+24fb2886d6f6: Pull complete
+Digest: sha256:f7ca5a32c10d51aeda3b4d01c61c6061f497893d7f6628b92f822f7117182a57
+Status: Downloaded newer image for busybox:latest
+docker.io/library/busybox:latest
+$ docker pull ubuntu	←☆ウブンチュ
+Using default tag: latest
+latest: Pulling from library/ubuntu
+7b1a6ab2e44d: Pull complete
+Digest: sha256:626ffe58f6e7566e00254b638eb7e0f3b11d4da9675088f4781a50ae288f3322
+Status: Downloaded newer image for ubuntu:latest
+docker.io/library/ubuntu:latest
+$ docker pull centos	←☆セントオ
+Using default tag: latest
+latest: Pulling from library/centos
+a1d0c7532777: Pull complete
+Digest: sha256:a27fd8080b517143cbbbab9dfb7c8571c40d67d534bbdee55bd6c473f432b177
+Status: Downloaded newer image for centos:latest
+docker.io/library/centos:latest
+$ docker pull debian	←☆デビアン
+Using default tag: latest
+latest: Pulling from library/debian
+bb7d5a84853b: Already exists
+Digest: sha256:4d6ab716de467aad58e91b1b720f0badd7478847ec7a18f66027d0f8a329a43c
+Status: Downloaded newer image for debian:latest
+docker.io/library/debian:latest
+$ docker pull mongo	←☆マンゴ
+Using default tag: latest
+latest: Pulling from library/mongo
+7b1a6ab2e44d: Already exists
+90eb44ebc60b: Pull complete
+5085b59f2efb: Pull complete
+c7499923d022: Pull complete
+019496b6c44a: Pull complete
+c0df4f407f69: Pull complete
+351daa315b6c: Pull complete
+557b07ecd9d7: Pull complete
+a2dff157a5e3: Pull complete
+07d83e88231b: Pull complete
+Digest: sha256:07212fb304ea36b8c5a9e5694527f16deeb0b99f87fc60162dc15ab260bf8a2a
+Status: Downloaded newer image for mongo:latest
+docker.io/library/mongo:latest
+$ docker pull opensuse	←☆オープンスース
+Using default tag: latest
+Error response from daemon: manifest for opensuse:latest not found: manifest unknown: manifest unknown
+$ docker pull tomcat	←☆トムキャット
+Using default tag: latest
+latest: Pulling from library/tomcat
+bb7d5a84853b: Already exists
+f02b617c6a8c: Already exists
+d32e17419b7e: Already exists
+c9d2d81226a4: Already exists
+fab4960f9cd2: Pull complete
+da1c1e7baf6d: Pull complete
+79b231561270: Pull complete
+7d337880d8b4: Pull complete
+2df65a31be06: Pull complete
+10cbf519de23: Pull complete
+Digest: sha256:7c30d3c92b191ec2b84f64be99326f9c83a4a4e079c899ee4d0a9a41abca8406
+Status: Downloaded newer image for tomcat:latest
+docker.io/library/tomcat:latest
+$ docker pull httpd	←☆エイチティティピーデ
+Using default tag: latest
+latest: Pulling from library/httpd
+b380bbd43752: Already exists
+d0c6942edac3: Pull complete
+d027638c026c: Pull complete
+17082a2122d5: Pull complete
+0b7d42e498cc: Pull complete
+Digest: sha256:f03a63735d3653045a3b1f5490367415e9534d8abfe0b21252454dc85ca09800
+Status: Downloaded newer image for httpd:latest
+docker.io/library/httpd:latest
+$ docker pull gcc	←☆ジーシーシー
+Using default tag: latest
+latest: Pulling from library/gcc
+bb7d5a84853b: Already exists
+f02b617c6a8c: Already exists
+d32e17419b7e: Already exists
+c9d2d81226a4: Already exists
+3c24ae8b6604: Already exists
+27d9ffa07330: Pull complete
+3f4a0482d464: Pull complete
+36d8a24726e6: Pull complete
+859b1e8aa414: Pull complete
+Digest: sha256:1709f76ec05f8c5399569d93de6754451423d092c2044422df6f405936cee207
+Status: Downloaded newer image for gcc:latest
+docker.io/library/gcc:latest
+$
+$ docker image ls
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+mongo        latest    fefd78e9381a   35 hours ago   699MB
+ubuntu       latest    ba6acccedd29   38 hours ago   72.8MB
+openjdk      latest    744cf265878b   3 days ago     471MB
+tomcat       latest    4ce9babdd885   4 days ago     680MB
+ruby         latest    090e42145ec2   4 days ago     881MB
+python       latest    c05c608cfa20   4 days ago     915MB
+perl         latest    54c85145592c   4 days ago     860MB
+golang       latest    9f8b89ee4475   4 days ago     941MB
+gcc          latest    5ea684dc9701   4 days ago     1.23GB
+wordpress    latest    078a5bda8e50   4 days ago     618MB
+mysql        latest    9da615fced53   4 days ago     514MB
+rust         latest    85a8e7ff6b81   4 days ago     1.25GB
+httpd        latest    d54056386fbb   4 days ago     138MB
+postgres     latest    d191afba1bb1   5 days ago     374MB
+debian       latest    f776cfb21b5e   5 days ago     124MB
+centos       latest    5d0da3dc9764   4 weeks ago    231MB
+busybox      latest    16ea53ea7c65   4 weeks ago    1.24MB
+$ docker container ls
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$
+```
+
+残念なのは、~~C言語・C++言語~~・C#言語・sphinxなどがないことだった。  
+C言語はそもそも検索できない(よく考えたらgccがあった)。  
+最低でも2文字以上で検索する必要があるため、**clang**の単語が正しいかも分からず、見つけられないだけなのかもしれないし・・・。  
+困る。  
+opensuseは、そもそも何も用意されていないという・・・版権の問題か!?  
+
 ### Windows用の環境構築
 WSL2(Windows Subsystem for Linux 2)をWindows10に導入することで、Dockerを使いやすくする。  
 それ以前は、処理が遅い環境を使うことを強いられていたようだ。  
@@ -121,6 +474,210 @@ WSL2(Windows Subsystem for Linux 2)をWindows10に導入することで、Docker
 
 <a id="dockerCloudInfrastructure100007"></a>
 ### 複数コンテナをまとめて起動するDocker Compose
+複数コンテナを組み合わせたシステムの構成し、それを一度に起動・停止できる仕組みが「Docker Compose」になる。  
+
+WordPressイメージとMySQLイメージが別になっているため、それを組み合わせなければWordPressとして体を成さないとのこと。  
+MySQLのコンテナは、破棄されても[データが残る](#dockerCloudInfrastructure100005backup)ようにボリュームマウント(もしくはバインドマウント)して永続化する必要がある。  
+※ただし、今回のWordPressでのアップロード画像の永続化は考慮対象外。  
+
+* 今回行う手順  
+  * [Dockerネットワークの作成](#dockerCloudInfrastructure100007networkcreate)  
+  * [ボリュームマウント作成](#dockerCloudInfrastructure100007volumecreate)  
+  * [MySQLコンテナの作成](#dockerCloudInfrastructure100007mysqlcontainercreate)  
+  * [WordPressコンテナの作成](#dockerCloudInfrastructure100007wordpresscreate)  
+
+<a name="dockerCloudInfrastructure100007networkcreate"></a>
+以下、ネットワークの作成
+```terminal
+$ docker network ls
+NETWORK ID     NAME               DRIVER    SCOPE
+ab02a40dbd9a   bridge             bridge    local
+ab52e2cc92d6   host               host      local
+9216c43cc357   none               null      local
+$ docker network create wordpressnetwork	←☆ネットワーク作成。
+2d95bab1fd88b3ea6d13803eb4a0e81f701a8d52a8282dc27c4be2d7d2fb497e
+$ docker network ls
+NETWORK ID     NAME               DRIVER    SCOPE
+ab02a40dbd9a   bridge             bridge    local
+ab52e2cc92d6   host               host      local
+9216c43cc357   none               null      local
+2d95bab1fd88   wordpressnetwork   bridge    local
+$
+```
+
+<a name="dockerCloudInfrastructure100007volumecreate"></a>
+以下、ボリュームマウントの作成
+```terminal
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     myVolumeMysql
+$ docker volume create wordpressvolume	←☆ボリュームマウント作成。
+wordpressvolume
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     myVolumeMysql
+local     wordpressvolume
+$
+```
+
+<a name="dockerCloudInfrastructure100007mysqlcontainercreate"></a>
+MySQLコンテナの作成
+コンテナ名：wordpressdatabase
+
+|環境変数名|意味|今回の設定値|
+|----------|----|------------|
+|MYSQL_ROOT_PASSWORD|管理者パスワード|pass|
+|MYSQL_DATABASE|起動時に作成するデータベース名|wordpressdatabase|
+|MYSQL_USER|データベース接続者名|wpuser|
+|MYSQL_PASSWORD|接続者名に紐付くパスワード|wpass|
+
+以下、その作業。
+```terminal
+$ docker image ls
+REPOSITORY   TAG       IMAGE ID       CREATED         SIZE
+ubuntu       latest    ba6acccedd29   32 hours ago    72.8MB
+mysql        5.7       8a8a506ccfdc   4 days ago      448MB	←☆これを使う。
+golang       1.17      8e64853afe20   9 days ago      941MB
+httpd        2.4       be1298ceb0ad   9 days ago      138MB
+httpd        latest    be1298ceb0ad   9 days ago      138MB
+busybox      latest    16ea53ea7c65   4 weeks ago     1.24MB
+golang       1.13      d6f3656320fe   14 months ago   803MB
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS        PORTS                  NAMES
+21c010411866   httpd:2.4   "httpd-foreground"   18 hours ago   Up 18 hours   80/tcp                 networkNone
+86241e4526c7   httpd:2.4   "httpd-foreground"   26 hours ago   Up 26 hours   0.0.0.0:8080->80/tcp   bridgeContainer001
+$ docker run --name wordpressdatabase -dit --mount type=volume,src=wordpressvolume,dst=/var/lib/mysql -e MYSQL_ROOT_PASSWORD=pass -e MYSQL_DATABASE=wordpressdatabase -e MYSQL_USER=wpuser -e MYSQL_PASSWORD=wpass --net wordpressnetwork mysql:5.7	←☆コンテナ作成。
+556b004b76d0815fddc8cef35eaa59fd7559ef243d5e7c643599f409303b0d90
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                  NAMES
+556b004b76d0   mysql:5.7   "docker-entrypoint.s…"   6 seconds ago   Up 4 seconds   3306/tcp, 33060/tcp    wordpressdatabase	←☆作成成功。
+21c010411866   httpd:2.4   "httpd-foreground"       18 hours ago    Up 18 hours    80/tcp                 networkNone
+86241e4526c7   httpd:2.4   "httpd-foreground"       26 hours ago    Up 26 hours    0.0.0.0:8080->80/tcp   bridgeContainer001
+$
+```
+
+<a name="dockerCloudInfrastructure100007wordpresscreate"></a>
+WordPressコンテナの作成
+[イメージ](https://hub.docker.com/_/wordpress)の説明確認後に利用する必要がある。  
+
+|環境変数名|意味|今回の設定値|
+|----------|----|------------|
+|WORDPRESS_DB_HOST|接続データベースのホスト名|wordpressdatabase|	←☆これは、MySQLコンテナ名を指定する。
+|WORDPRESS_DB_NAME|接続データベース名|wordpresscontainer|
+|WORDPRESS_DB_USER|データベース接続者名|u|
+|WORDPRESS_DB_PASSWORD|接続者名に紐付くパスワード|p|
+※書籍のコンテナ名間違っているよね(解説部分)。  
+正字：wordpress_db  
+誤字：wordpress-db  
+どちらが正しいのか分からないが、最初の設定を正にするよね・・・きっと。  
+
+以下、その作業。
+```terminal
+$ docker pull wordpress
+Using default tag: latest
+latest: Pulling from library/wordpress
+7d63c13d9b9b: Pull complete
+24b15dfd3cfa: Pull complete
+64625c2e355f: Pull complete
+275a8dd8f358: Pull complete
+eb1c8ccc797a: Pull complete
+0aaf98f0c33a: Pull complete
+e6e7c544c3e3: Pull complete
+6049112f6ab8: Pull complete
+cb4370ac6241: Pull complete
+94b9953d7180: Pull complete
+82cadcac0b61: Pull complete
+bbffe31ba123: Pull complete
+79a925de8e81: Pull complete
+ca5ebfc3add0: Pull complete
+e2e96c952e5e: Pull complete
+1ba5d4264b43: Pull complete
+984a9b538f60: Pull complete
+a6c1c45892e9: Pull complete
+f68efc5b47ce: Pull complete
+d8d859969c01: Pull complete
+65ca59e39a7e: Pull complete
+Digest: sha256:a80cbb45d7ced22564434104439b721bf41c20e54c05db5308a8c78ee34d5a66
+Status: Downloaded newer image for wordpress:latest
+docker.io/library/wordpress:latest
+$
+```
+私がワードプレスイメージを取得する6時間前にイメージの更新が行われていた・・・どうでもいいことだけど。  
+そして、数時間ダウンロードに苦戦していて気づいたが、20分前にも更新が行われている。  
+そんなに頻繁に更新して何がしたいのだろうか。  
+
+以下、起動一連をまとめてある。
+```terminal
+$ docker network create wordpressnetwork
+2bc85085d5507688e3b1a032df0150ae619303a74d1deebf136c733a42927955
+$ docker volume create wordpressvolume
+wordpressvolume
+$ docker run --name wordpressdatabase -dit --mount type=volume,src=wordpressvolume,dst=/var/lib/mysql -e MYSQL_ROOT_PASSWORD=pass -e MYSQL_DATABASE=wordpressdatabase -e MYSQL_USER=wpuser -e MYSQL_PASSWORD=wpass --net wordpressnetwork mysql:5.7
+Unable to find image 'mysql:5.7' locally
+5.7: Pulling from library/mysql
+b380bbd43752: Already exists
+f23cbf2ecc5d: Already exists
+30cfc6c29c0a: Already exists
+b38609286cbe: Already exists
+8211d9e66cd6: Already exists
+2313f9eeca4a: Already exists
+7eb487d00da0: Already exists
+bb9cc5c700e7: Pull complete
+88676eb32344: Pull complete
+8fea0b38a348: Pull complete
+3dc585bfc693: Pull complete
+Digest: sha256:b8814059bbd9c80b78fe4b2b0b70cd70fe3772b3c5d8ee1edfa46791db3224f9
+Status: Downloaded newer image for mysql:5.7
+afde5d3f4c5d6a69504bab338c23a2792654c9ca109fa57d762ef5d8ddebda8c
+$ docker run --name wordpresscontainer -dit -p 8080:80 -e WORDPRESS_DB_HOST=wordpressdatabase -e WORDPRESS_DB_NAME=wordpresscontainer -e WORDPRESS_DB_USER=u -e WORDPRESS_DB_PASSWORD=p --net wordpressnetwork wordpress	←☆起動実施。
+285ba28ae057cda01d4ea8d9233590db4cb157d65da4faf0a9509a45d77776d5
+$ docker container ps
+CONTAINER ID   IMAGE       COMMAND                  CREATED              STATUS              PORTS                  NAMES
+285ba28ae057   wordpress   "docker-entrypoint.s…"   15 seconds ago       Up 14 seconds       0.0.0.0:8080->80/tcp   wordpresscontainer	←☆起動できた。
+afde5d3f4c5d   mysql:5.7   "docker-entrypoint.s…"   About a minute ago   Up About a minute   3306/tcp, 33060/tcp    wordpressdatabase
+$ docker image ls
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+mongo        latest    fefd78e9381a   35 hours ago   699MB
+ubuntu       latest    ba6acccedd29   38 hours ago   72.8MB
+openjdk      latest    744cf265878b   3 days ago     471MB
+tomcat       latest    4ce9babdd885   4 days ago     680MB
+ruby         latest    090e42145ec2   4 days ago     881MB
+python       latest    c05c608cfa20   4 days ago     915MB
+perl         latest    54c85145592c   4 days ago     860MB
+golang       latest    9f8b89ee4475   4 days ago     941MB
+gcc          latest    5ea684dc9701   4 days ago     1.23GB
+wordpress    latest    078a5bda8e50   4 days ago     618MB
+mysql        5.7       8a8a506ccfdc   4 days ago     448MB	←☆このTagを使うため、新しく取得した。
+mysql        latest    9da615fced53   4 days ago     514MB
+rust         latest    85a8e7ff6b81   4 days ago     1.25GB
+httpd        latest    d54056386fbb   4 days ago     138MB
+postgres     latest    d191afba1bb1   5 days ago     374MB
+debian       latest    f776cfb21b5e   5 days ago     124MB
+centos       latest    5d0da3dc9764   4 weeks ago    231MB
+busybox      latest    16ea53ea7c65   4 weeks ago    1.24MB
+$
+```
+蒸気起動が確認できたことで、ブラウザ確認を行う。  
+URL：<http://localhost:8080>  
+表示して出てきた文言：Error establishing a database connection  
+何でだよ。  
+
+以下、ログ表示。
+```terminal
+$ docker logs wordpresscontainer
+WordPress not found in /var/www/html - copying now...
+Complete! WordPress has been successfully copied to /var/www/html
+No 'wp-config.php' found in /var/www/html, but 'WORDPRESS_...' variables supplied; copying 'wp-config-docker.php' (WORDPRESS_DB_HOST WORDPRESS_DB_NAME WORDPRESS_DB_PASSWORD WORDPRESS_DB_USER)
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.3. Set the 'ServerName' directive globally to suppress this message
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.3. Set the 'ServerName' directive globally to suppress this message
+[Sun Oct 17 14:15:46.528974 2021] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.51 (Debian) PHP/7.4.24 configured -- resuming normal operations
+[Sun Oct 17 14:15:46.529242 2021] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+172.18.0.1 - - [17/Oct/2021:14:18:39 +0000] "GET / HTTP/1.1" 500 2834 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.2 Safari/605.1.15"
+172.18.0.1 - - [17/Oct/2021:14:18:39 +0000] "GET /favicon.ico HTTP/1.1" 500 2834 "http://localhost:8080/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.2 Safari/605.1.15"
+$
+```
+何が原因なのか全く分からない。  
+とりあえず、環境変数に問題がありそうだ。  
 
 
 <a id="dockerCloudInfrastructure100006"></a>
