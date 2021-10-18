@@ -149,23 +149,24 @@ Mac用DockerDesktop上からの設定
 逆に`"max-concurrent-downloads": 50,`にした・・・だめだった。  
 
 唯一の解決方法は、ウィルス対策ソフトを無効化したら成功したと言うこと・・・この数時間を返して欲しい。  
-[python](https://hub.docker.com/_/python)
-[golang](https://hub.docker.com/_/golang)
-[perl](https://hub.docker.com/_/perl)
-[openjdk](https://hub.docker.com/_/openjdk)
-[rust](https://hub.docker.com/_/rust)
-[ruby](https://hub.docker.com/_/ruby)
-[postgres](https://hub.docker.com/_/postgres)
-[mysql](https://hub.docker.com/_/mysql)
 [busybox](https://hub.docker.com/_/busybox)
-[ubuntu](https://hub.docker.com/_/ubuntu)
 [centos](https://hub.docker.com/_/centos)
 [debian](https://hub.docker.com/_/debian)
-[mongo](https://hub.docker.com/_/mongo)
-~~[opensuse](https://hub.docker.com/_/opensuse)~~
-[tomcat](https://hub.docker.com/_/tomcat)
-[httpd](https://hub.docker.com/_/httpd)
 [gcc](https://hub.docker.com/_/gcc)
+[golang](https://hub.docker.com/_/golang)
+[httpd](https://hub.docker.com/_/httpd)
+[mariadb](https://hub.docker.com/_/mariadb)
+[mongo](https://hub.docker.com/_/mongo)
+[mysql](https://hub.docker.com/_/mysql)
+[openjdk](https://hub.docker.com/_/openjdk)
+[perl](https://hub.docker.com/_/perl)
+[postgres](https://hub.docker.com/_/postgres)
+[python](https://hub.docker.com/_/python)
+[ruby](https://hub.docker.com/_/ruby)
+[rust](https://hub.docker.com/_/rust)
+[tomcat](https://hub.docker.com/_/tomcat)
+[ubuntu](https://hub.docker.com/_/ubuntu)
+~~[opensuse](https://hub.docker.com/_/opensuse)~~
 
 ```terminal
 $ docker pull wordpress	←☆ワードプレス。
@@ -397,26 +398,44 @@ c9d2d81226a4: Already exists
 Digest: sha256:1709f76ec05f8c5399569d93de6754451423d092c2044422df6f405936cee207
 Status: Downloaded newer image for gcc:latest
 docker.io/library/gcc:latest
+$ docker pull mariadb	←☆マリアデービー
+Using default tag: latest
+latest: Pulling from library/mariadb
+7b1a6ab2e44d: Already exists
+034655750c88: Pull complete
+f0b757a2a0f0: Pull complete
+5c37daf8b6b5: Pull complete
+b4cd9409b0f6: Pull complete
+dbcda06785eb: Pull complete
+a34cd90f184c: Pull complete
+fd6cef4ce489: Pull complete
+3cb89a1550ea: Pull complete
+df9f153bd930: Pull complete
+Digest: sha256:c014ba1efc5dbd711d0520c7762d57807f35549de3414eb31e942a420c8a2ed2
+Status: Downloaded newer image for mariadb:latest
+docker.io/library/mariadb:latest
 $
 $ docker image ls
 REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
-mongo        latest    fefd78e9381a   35 hours ago   699MB
-ubuntu       latest    ba6acccedd29   38 hours ago   72.8MB
-openjdk      latest    744cf265878b   3 days ago     471MB
-tomcat       latest    4ce9babdd885   4 days ago     680MB
-ruby         latest    090e42145ec2   4 days ago     881MB
-python       latest    c05c608cfa20   4 days ago     915MB
-perl         latest    54c85145592c   4 days ago     860MB
-golang       latest    9f8b89ee4475   4 days ago     941MB
-gcc          latest    5ea684dc9701   4 days ago     1.23GB
-wordpress    latest    078a5bda8e50   4 days ago     618MB
-mysql        latest    9da615fced53   4 days ago     514MB
-rust         latest    85a8e7ff6b81   4 days ago     1.25GB
-httpd        latest    d54056386fbb   4 days ago     138MB
-postgres     latest    d191afba1bb1   5 days ago     374MB
-debian       latest    f776cfb21b5e   5 days ago     124MB
-centos       latest    5d0da3dc9764   4 weeks ago    231MB
-busybox      latest    16ea53ea7c65   4 weeks ago    1.24MB
+mariadb      latest    12e05d5da3c5   2 days ago    409MB
+mongo        latest    fefd78e9381a   2 days ago    699MB
+ubuntu       latest    ba6acccedd29   2 days ago    72.8MB
+openjdk      latest    744cf265878b   4 days ago    471MB
+tomcat       latest    4ce9babdd885   4 days ago    680MB
+ruby         latest    090e42145ec2   5 days ago    881MB
+python       latest    c05c608cfa20   5 days ago    915MB
+perl         latest    54c85145592c   5 days ago    860MB
+golang       latest    9f8b89ee4475   5 days ago    941MB
+gcc          latest    5ea684dc9701   5 days ago    1.23GB
+wordpress    latest    078a5bda8e50   5 days ago    618MB
+mysql        5.7       8a8a506ccfdc   5 days ago    448MB
+mysql        latest    9da615fced53   5 days ago    514MB
+rust         latest    85a8e7ff6b81   5 days ago    1.25GB
+httpd        latest    d54056386fbb   5 days ago    138MB
+postgres     latest    d191afba1bb1   6 days ago    374MB
+debian       latest    f776cfb21b5e   6 days ago    124MB
+centos       latest    5d0da3dc9764   4 weeks ago   231MB
+busybox      latest    16ea53ea7c65   4 weeks ago   1.24MB
 $ docker container ls
 CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
 $
@@ -526,10 +545,10 @@ MySQLコンテナの作成
 
 |環境変数名|意味|今回の設定値|
 |----------|----|------------|
-|MYSQL_ROOT_PASSWORD|管理者パスワード|pass|
-|MYSQL_DATABASE|起動時に作成するデータベース名|wordpressdatabase|
-|MYSQL_USER|データベース接続者名|wpuser|
-|MYSQL_PASSWORD|接続者名に紐付くパスワード|wpass|
+|MYSQL\_ROOT\_PASSWORD|管理者パスワード|pass|
+|MYSQL\_DATABASE|起動時に作成するデータベース名|wordpressdatabase|
+|MYSQL\_USER|データベース接続者名|wpuser|
+|MYSQL\_PASSWORD|接続者名に紐付くパスワード|wpass|
 
 以下、その作業。
 ```terminal
@@ -557,19 +576,24 @@ $
 ```
 
 <a name="dockerCloudInfrastructure100007wordpresscreate"></a>
-WordPressコンテナの作成
+WordPressコンテナの作成(コンテナ名：**wordpress-app**)  
 [イメージ](https://hub.docker.com/_/wordpress)の説明確認後に利用する必要がある。  
 
 |環境変数名|意味|今回の設定値|
 |----------|----|------------|
-|WORDPRESS_DB_HOST|接続データベースのホスト名|wordpressdatabase|	←☆これは、MySQLコンテナ名を指定する。
-|WORDPRESS_DB_NAME|接続データベース名|wordpresscontainer|
-|WORDPRESS_DB_USER|データベース接続者名|u|
-|WORDPRESS_DB_PASSWORD|接続者名に紐付くパスワード|p|
-※書籍のコンテナ名間違っているよね(解説部分)。  
-正字：wordpress_db  
+|WORDPRESS\_DB\_HOST|接続データベースのホスト名|wordpressdatabase|	←☆これは、MySQLコンテナ名を指定する。
+|WORDPRESS\_DB\_NAME|接続データベース名|databaseWordpress|
+|WORDPRESS\_DB\_USER|データベース接続者名|[MySqlのユーザ名](#dockerCloudInfrastructure100007mysqlcontainercreate)|
+|WORDPRESS\_DB\_PASSWORD|接続者名に紐付くパスワード|[MySqlのパスワード](#dockerCloudInfrastructure100007mysqlcontainercreate)|
+※書籍のMySQLコンテナ名間違っているよね(解説部分)。  
+正字：wordpress\_db  
 誤字：wordpress-db  
-どちらが正しいのか分からないが、最初の設定を正にするよね・・・きっと。  
+どちらが正しいのか分からないが、~~最初の設定を正にするよね・・・きっと。~~
+後者を使うのが正しい。  
+
+ここでのワードプレスコンテナ作成時のDBホストに、MySQLコンテナ名を割り当てる必要がある。  
+その名前が後者で使っている。  
+※要は、ワードプレスコンテナ作成時のDBホスト名は、MySQLコンテナ作成時の名前・ユーザ名・パスワードを一致させる必要があると言うこと。  
 
 以下、その作業。
 ```terminal
@@ -657,7 +681,7 @@ centos       latest    5d0da3dc9764   4 weeks ago    231MB
 busybox      latest    16ea53ea7c65   4 weeks ago    1.24MB
 $
 ```
-蒸気起動が確認できたことで、ブラウザ確認を行う。  
+上記起動が確認できたことで、ブラウザ確認を行う。  
 URL：<http://localhost:8080>  
 表示して出てきた文言：Error establishing a database connection  
 何でだよ。  
@@ -702,39 +726,96 @@ NETWORK ID     NAME      DRIVER    SCOPE
 e42e539a73e9   none      null      local
 $ docker volume ls
 DRIVER    VOLUME NAME
+local     74b917e780ff66d0ad95e087e9dcbab459c2af783b464b1a246ce81cd8c1e0eb
 local     5432fb39b6730465c842b12020b9054cbc81e6dfb44c67f7b19d0f665df9535a
 $
-$ docker network create wordpressnet
-cd07968b6fd4d4d89695ef888abe035b37120c81864639101ae95ff857f667f7
-$ docker network ls
-NETWORK ID     NAME           DRIVER    SCOPE
-0ca790e35c7f   bridge         bridge    local
-5d44e57d05ed   host           host      local
-e42e539a73e9   none           null      local
-cd07968b6fd4   wordpressnet   bridge    local
-$ docker volume create wordpress_db_volume
-wordpress_db_volume
-$ docker volume ls
-DRIVER    VOLUME NAME
-local     5432fb39b6730465c842b12020b9054cbc81e6dfb44c67f7b19d0f665df9535a
-local     wordpress_db_volume	←☆これ。
-$ docker run --name wordpress-db -dit -v wordpress_db_volume:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=myrootpassword -e MYSQL_DATABASE=wordpressdb -e MYSQL_USER=wordpressuser -e MYSQL_PASSWORD=wordpresspass --net wordpressnet mysql:5.7	←☆書籍と同じ通りにした。
-63ebec3ce57854a4a27691e30e53cf6944a27766b0a6c3b762e692aeb31c5044
-$ docker container ls
-CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                 NAMES
-63ebec3ce578   mysql:5.7   "docker-entrypoint.s…"   11 seconds ago   Up 10 seconds   3306/tcp, 33060/tcp   wordpress-db
-$ docker run --name wordpress-app -dit -p 8080:80 -e WORDPRESS_DB_HOST=wordpress-db -e WORDPRESS_DB_NAME=wordpressdb -e WORDPRESS_DB_USER=wordpressuser -e WORDPRESS_DB_PASSWORD=wordpresspass --net wordpressnet wordpress	←☆書籍と同じ通りにした。
-2251fe88be7f7025fc18cf9fbde4747afb340550972a89c47cf099564332701f
-$ docker container ls
-CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                  NAMES
-2251fe88be7f   wordpress   "docker-entrypoint.s…"   6 seconds ago   Up 5 seconds   0.0.0.0:8080->80/tcp   wordpress-app
-63ebec3ce578   mysql:5.7   "docker-entrypoint.s…"   3 minutes ago   Up 3 minutes   3306/tcp, 33060/tcp    wordpress-db
+$ docker network create wordpressnetwork	←☆ネットワーク作成。
+54deb36a765ccb1165350331a17001a5534a44e15f1546db4f810a8d63d5ddb3
+$ docker volume create wordpressvolume	←☆ボリュームマウント作成。
+wordpressvolume
+$ docker run --name wordpressdatabase -dit -v wordpressvolume:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=pass -e MYSQL_DATABASE=databaseWordpress -e MYSQL_USER=wpuser -e MYSQL_PASSWORD=wpass --net wordpressnetwork mysql:5.7	←☆MySQLコンテナ作成。
+fbf1de3e681a6a6b64fa85ad93beaf565d9caa387066ede43f3d16a92f481d1c
+$ docker run --name wordpress-app -dit -p 8080:80 -e WORDPRESS_DB_HOST=wordpressdatabase -e WORDPRESS_DB_NAME=databaseWordpress -e WORDPRESS_DB_USER=wpuser -e WORDPRESS_DB_PASSWORD=wpass --net wordpressnetwork wordpress	←☆ワードプレスコンテナ作成。
+cae41491b2682eb544f619fa5a78266a8868608ca9341d1b0568bddeb40ba9fe
+$ docker container ls	←☆2つのコンテナ作成。
+CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                  NAMES
+cae41491b268   wordpress   "docker-entrypoint.s…"   3 minutes ago    Up 3 minutes    0.0.0.0:8080->80/tcp   wordpress-app
+fbf1de3e681a   mysql:5.7   "docker-entrypoint.s…"   14 minutes ago   Up 14 minutes   3306/tcp, 33060/tcp    wordpressdatabase
 $
 ```
-そもそも、Docker Desktopを再起動したときに、取得したイメージが全て削除されたのは痛かった。  
-何でやねん。  
-書籍通りにしたら成功した。  
+成功した。  
 <http://localhost:8080/wp-admin/install.php>  
+
+失敗理由：まさか、MySQLコンテナ作成時のユーザ名・パスワードまで一致させる必要があるとは思わなかった。  
+それらしいことは、書籍に記載してあったけどね・・・。  
+
+そして、肝心のワードプレスが起動したもののユーザ登録できず・・・凹む。  
+なぜか、
+> パスワードが一致しません。もう一度お試しください。  
+
+そもそもパスワード入力欄は1つしかないのですが・・・どういうこと!?  
+⇒Safariの場合であって、Google Chromeでは問題なくユーザ作成でき、管理者でログインできた。  
+結構感動する達成感だった。  
+
+以下、後始末(上記作成物を全て削除)
+```terminal
+$ docker network ls
+NETWORK ID     NAME               DRIVER    SCOPE
+0ca790e35c7f   bridge             bridge    local
+5d44e57d05ed   host               host      local
+e42e539a73e9   none               null      local
+54deb36a765c   wordpressnetwork   bridge    local	←☆これ消す対象。
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                  NAMES
+cae41491b268   wordpress   "docker-entrypoint.s…"   36 minutes ago   Up 36 minutes   0.0.0.0:8080->80/tcp   wordpress-app	←☆これ消す対象。
+fbf1de3e681a   mysql:5.7   "docker-entrypoint.s…"   47 minutes ago   Up 47 minutes   3306/tcp, 33060/tcp    wordpressdatabase	←☆これ消す対象。
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     06a5cb0e4578a1ac21f84522daffac62d8d36926b63532a33ed10b0824374925
+local     35a44c09662f32a350c8adb1ef8122637a2335e9fec49baa9fb5fbbd6c806e02
+local     74b917e780ff66d0ad95e087e9dcbab459c2af783b464b1a246ce81cd8c1e0eb
+local     5432fb39b6730465c842b12020b9054cbc81e6dfb44c67f7b19d0f665df9535a
+local     wordpressvolume	←☆これ消す対象。
+$ docker container stop wordpressdatabase wordpress-app	←☆コンテナ停止。
+wordpressdatabase
+wordpress-app
+$ docker volume prune	←☆ボリュームマウントすべて削除。
+WARNING! This will remove all local volumes not used by at least one container.
+Are you sure you want to continue? [y/N] y
+Deleted Volumes:
+06a5cb0e4578a1ac21f84522daffac62d8d36926b63532a33ed10b0824374925
+74b917e780ff66d0ad95e087e9dcbab459c2af783b464b1a246ce81cd8c1e0eb
+5432fb39b6730465c842b12020b9054cbc81e6dfb44c67f7b19d0f665df9535a
+
+Total reclaimed space: 158.6MB
+$ docker network rm wordpressnetwork	←☆ネットワーク削除。
+wordpressnetwork
+$ docker container prune	←☆コンテナすべて削除。
+WARNING! This will remove all stopped containers.
+Are you sure you want to continue? [y/N] y
+Deleted Containers:
+cae41491b2682eb544f619fa5a78266a8868608ca9341d1b0568bddeb40ba9fe
+fbf1de3e681a6a6b64fa85ad93beaf565d9caa387066ede43f3d16a92f481d1c
+
+Total reclaimed space: 0B
+$ docker container ls -a	←☆コンテナ削除確認。
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     35a44c09662f32a350c8adb1ef8122637a2335e9fec49baa9fb5fbbd6c806e02
+local     wordpressvolume	←☆なぜ消えていない？
+$ docker volume rm wordpressvolume	←☆ボリュームマウント削除。
+wordpressvolume
+$ docker volume ls	←☆消えている。
+DRIVER    VOLUME NAME
+local     35a44c09662f32a350c8adb1ef8122637a2335e9fec49baa9fb5fbbd6c806e02
+$ docker network ls	←☆ネットワーク削除確認。
+NETWORK ID     NAME      DRIVER    SCOPE
+0ca790e35c7f   bridge    bridge    local
+5d44e57d05ed   host      host      local
+e42e539a73e9   none      null      local
+$
+```
 
 
 <a id="dockerCloudInfrastructure100006"></a>
