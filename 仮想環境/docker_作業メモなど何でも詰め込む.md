@@ -595,7 +595,8 @@ WordPressコンテナの作成(コンテナ名：**wordpress-app**)
 その名前が後者で使っている。  
 ※要は、ワードプレスコンテナ作成時のDBホスト名は、MySQLコンテナ作成時の名前・ユーザ名・パスワードを一致させる必要があると言うこと。  
 
-以下、その作業。
+<details><summary>展開内容は失敗作業。</summary>
+
 ```terminal
 $ docker pull wordpress
 Using default tag: latest
@@ -626,9 +627,7 @@ Status: Downloaded newer image for wordpress:latest
 docker.io/library/wordpress:latest
 $
 ```
-私がワードプレスイメージを取得する6時間前にイメージの更新が行われていた・・・どうでもいいことだけど。  
-そして、数時間ダウンロードに苦戦していて気づいたが、20分前にも更新が行われている。  
-そんなに頻繁に更新して何がしたいのだろうか。  
+頻繁に更新されるイメージのひとつだろう。  
 
 以下、起動一連をまとめてある。
 ```terminal
@@ -700,10 +699,13 @@ AH00558: apache2: Could not reliably determine the server's fully qualified doma
 172.18.0.1 - - [17/Oct/2021:14:18:39 +0000] "GET /favicon.ico HTTP/1.1" 500 2834 "http://localhost:8080/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.2 Safari/605.1.15"
 $
 ```
-何が原因なのか全く分からない。  
+~~何が原因なのか全く分からない。~~  
 とりあえず、環境変数に問題がありそうだ。  
+MySQLコンテナ作成時のユーザ名・パスワードをワードプレスコンテナ作成時に使用する。  
 
-以下、再度再作成。
+</details>
+
+以下、その作業(細かい作業省略)。
 ```terminal
 $ docker container ls -a
 CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                  NAMES
@@ -744,20 +746,24 @@ fbf1de3e681a   mysql:5.7   "docker-entrypoint.s…"   14 minutes ago   Up 14 min
 $
 ```
 成功した。  
+
+ブラウザ確認(URL)：
+<http://localhost:8080>  
+成功画面：
 <http://localhost:8080/wp-admin/install.php>  
 
 失敗理由：まさか、MySQLコンテナ作成時のユーザ名・パスワードまで一致させる必要があるとは思わなかった。  
 それらしいことは、書籍に記載してあったけどね・・・。  
 
-そして、肝心のワードプレスが起動したもののユーザ登録できず・・・凹む。  
-なぜか、
+Safariブラウザの場合以下のエラーになった。  
 > パスワードが一致しません。もう一度お試しください。  
 
-そもそもパスワード入力欄は1つしかないのですが・・・どういうこと!?  
-⇒Safariの場合であって、Google Chromeでは問題なくユーザ作成でき、管理者でログインできた。  
-結構感動する達成感だった。  
+Google Chromeでは成功した。  
 
-以下、後始末(上記作成物を全て削除)
+
+
+<details><summary>後始末(上記作成物を全て削除)作業</summary>
+
 ```terminal
 $ docker network ls
 NETWORK ID     NAME               DRIVER    SCOPE
@@ -816,6 +822,28 @@ NETWORK ID     NAME      DRIVER    SCOPE
 e42e539a73e9   none      null      local
 $
 ```
+
+</details>
+
+
+<a name="dockerCloudInfrastructure100007dockercompose"></a>
+#### Docker Compose
+定義ファイルを事前に用意し、起動コンテナ時にコマンド実行させることができる。  
+それが「**Composeファイル**」と呼ばれる。  
+
+* 特徴  
+  * `docker run`の引数指定  
+  * `docker exec`のコマンド実行  
+
+これらが[**docker-compose.yml**](https://docs.docker.jp/compose/compose-file.html)の設定ファイルにまとめることができる。  
+
+* 具体的には  
+  * 長い引数からの解法。  
+  * 複数コンテナの連動。  
+  * まとめて停止・破棄。  
+  * コンテナ起動時の初期化・ファイルコピー。  
+
+使うためには、別途インストール作業が必要になる。  
 
 
 <a id="dockerCloudInfrastructure100006"></a>
