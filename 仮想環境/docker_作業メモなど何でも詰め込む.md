@@ -679,6 +679,63 @@ $
 何が原因なのか全く分からない。  
 とりあえず、環境変数に問題がありそうだ。  
 
+以下、再度再作成。
+```terminal
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                  NAMES
+285ba28ae057   wordpress   "docker-entrypoint.s…"   10 minutes ago   Up 10 minutes   0.0.0.0:8080->80/tcp   wordpresscontainer
+afde5d3f4c5d   mysql:5.7   "docker-entrypoint.s…"   11 minutes ago   Up 10 minutes   3306/tcp, 33060/tcp    wordpressdatabase
+$ docker container rm -f wordpressdatabase wordpresscontainer
+wordpressdatabase
+wordpresscontainer
+$
+$ docker network rm wordpressnetwork
+wordpressnetwork
+$ docker volume rm wordpressvolume
+wordpressvolume
+$ docker container ls
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+0ca790e35c7f   bridge    bridge    local
+5d44e57d05ed   host      host      local
+e42e539a73e9   none      null      local
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     5432fb39b6730465c842b12020b9054cbc81e6dfb44c67f7b19d0f665df9535a
+$
+$ docker network create wordpressnet
+cd07968b6fd4d4d89695ef888abe035b37120c81864639101ae95ff857f667f7
+$ docker network ls
+NETWORK ID     NAME           DRIVER    SCOPE
+0ca790e35c7f   bridge         bridge    local
+5d44e57d05ed   host           host      local
+e42e539a73e9   none           null      local
+cd07968b6fd4   wordpressnet   bridge    local
+$ docker volume create wordpress_db_volume
+wordpress_db_volume
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     5432fb39b6730465c842b12020b9054cbc81e6dfb44c67f7b19d0f665df9535a
+local     wordpress_db_volume	←☆これ。
+$ docker run --name wordpress-db -dit -v wordpress_db_volume:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=myrootpassword -e MYSQL_DATABASE=wordpressdb -e MYSQL_USER=wordpressuser -e MYSQL_PASSWORD=wordpresspass --net wordpressnet mysql:5.7	←☆書籍と同じ通りにした。
+63ebec3ce57854a4a27691e30e53cf6944a27766b0a6c3b762e692aeb31c5044
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                 NAMES
+63ebec3ce578   mysql:5.7   "docker-entrypoint.s…"   11 seconds ago   Up 10 seconds   3306/tcp, 33060/tcp   wordpress-db
+$ docker run --name wordpress-app -dit -p 8080:80 -e WORDPRESS_DB_HOST=wordpress-db -e WORDPRESS_DB_NAME=wordpressdb -e WORDPRESS_DB_USER=wordpressuser -e WORDPRESS_DB_PASSWORD=wordpresspass --net wordpressnet wordpress	←☆書籍と同じ通りにした。
+2251fe88be7f7025fc18cf9fbde4747afb340550972a89c47cf099564332701f
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                  NAMES
+2251fe88be7f   wordpress   "docker-entrypoint.s…"   6 seconds ago   Up 5 seconds   0.0.0.0:8080->80/tcp   wordpress-app
+63ebec3ce578   mysql:5.7   "docker-entrypoint.s…"   3 minutes ago   Up 3 minutes   3306/tcp, 33060/tcp    wordpress-db
+$
+```
+そもそも、Docker Desktopを再起動したときに、取得したイメージが全て削除されたのは痛かった。  
+何でやねん。  
+書籍通りにしたら成功した。  
+<http://localhost:8080/wp-admin/install.php>  
+
 
 <a id="dockerCloudInfrastructure100006"></a>
 ### コンテナのネットワーク
