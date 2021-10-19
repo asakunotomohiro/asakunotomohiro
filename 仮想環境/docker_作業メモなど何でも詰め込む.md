@@ -1251,6 +1251,81 @@ $
 ネットワーク作成は明示せず、ドッカーコンポーズ任せにした方がいいようだな(勝手に作って勝手に紐付けてくれるようだ)。  
 
 
+<a name="dockerCloudInfrastructure100007dockercomposecontainer"></a>
+関連コンテナがある場合に限らず、1つを指定して操作できる。  
+その場合は、個別コマンドではなく、`docker-compose 〜`になる。  
+
+```terminal
+$ ll
+total 16
+-rw-r--r--  1 asakunotomohiro  staff  693 10 19 23:48 docker-compose2.yml	←☆これを使う。
+-rw-r--r--  1 asakunotomohiro  staff  917 10 19 22:59 docker-compose.yml
+$ docker-compose -f docker-compose2.yml up -d	←☆ファイル名指定のバックグラウンド起動。
+[+] Running 3/3
+ ⠿ Network dockercomposetest_default                Created                                                                 0.1s
+ ⠿ Container dockercomposetest-wordpressdatabase-1  Started                                                                 0.9s
+ ⠿ Container dockercomposetest-wordpress-app-1      Started                                                                 1.9s
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                  NAMES
+7f3c1a188766   wordpress   "docker-entrypoint.s…"   15 seconds ago   Up 13 seconds   0.0.0.0:8080->80/tcp   dockercomposetest-wordpress-app-1
+79e9e977851a   mysql:5.7   "docker-entrypoint.s…"   15 seconds ago   Up 14 seconds   3306/tcp, 33060/tcp    dockercomposetest-wordpressdatabase-1
+$ docker network ls
+NETWORK ID     NAME                        DRIVER    SCOPE
+0ca790e35c7f   bridge                      bridge    local
+ec0e407c39d1   dockercomposetest_default   bridge    local	←☆これ。
+5d44e57d05ed   host                        host      local
+e42e539a73e9   none                        null      local
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     2cbd58fde5f1d6be3169af340d6fa80c3ff26adb04c1f7432010ebb8109eecc6
+local     6eaf897756f1403f0c52d741a9975f9473e43af83361c57c8b508fcaeee988c6
+local     35a44c09662f32a350c8adb1ef8122637a2335e9fec49baa9fb5fbbd6c806e02
+local     465d0cd1c2c04df9c311ed54b2cd50d2544418023618a30db098d5b4583043c6
+local     a6d1c838dfdcb61a881cfeeffe6730c43f95dc25dd4dc1de89d37b549c57040a
+local     dockercomposetest_wordpressvolume	←☆これ。
+$
+```
+無事に起動した(ブラウザ確認も出来た)。  
+しかし、ボリュームマウントまで成功したか確認していない。  
+
+以下、上記起動のコンテナに個別操作実施。
+```terminal
+$ docker-compose exec wordpress-app /bin/bash	←☆コンテナを個別指定して入る。
+root@7f3c1a188766:/var/www/html# ls /var/www/html
+index.php    wp-activate.php     wp-comments-post.php  wp-config.php  wp-includes    wp-login.php     wp-signup.php
+license.txt  wp-admin        wp-config-docker.php  wp-content     wp-links-opml.php  wp-mail.php      wp-trackback.php
+readme.html  wp-blog-header.php  wp-config-sample.php  wp-cron.php    wp-load.php    wp-settings.php  xmlrpc.php
+root@7f3c1a188766:/var/www/html# exit
+exit
+$ docker-compose stop wordpressdatabase	←☆コンテナを個別指定して停止する。
+[+] Running 1/1
+ ⠿ Container dockercomposetest-wordpressdatabase-1  Stopped                                                                 1.3s
+$ docker-compose ps
+NAME                                    COMMAND                  SERVICE             STATUS              PORTS
+dockercomposetest-wordpress-app-1       "docker-entrypoint.s…"   wordpress-app       running             0.0.0.0:8080->80/tcp
+dockercomposetest-wordpressdatabase-1   "docker-entrypoint.s…"   wordpressdatabase   exited (0)	←☆止まっている。
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS                      PORTS                  NAMES
+7f3c1a188766   wordpress   "docker-entrypoint.s…"   5 minutes ago   Up 5 minutes                0.0.0.0:8080->80/tcp   dockercomposetest-wordpress-app-1
+79e9e977851a   mysql:5.7   "docker-entrypoint.s…"   5 minutes ago   Exited (0) 18 seconds ago                          dockercomposetest-wordpressdatabase-1	←☆止まっている。
+$
+$ docker-compose start wordpressdatabase	←☆個別に再開。
+[+] Running 1/1
+ ⠿ Container dockercomposetest-wordpressdatabase-1  Started                                                                 0.6s
+$ docker container ls -a	←☆2種類とも稼働している。
+CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                  NAMES
+7f3c1a188766   wordpress   "docker-entrypoint.s…"   6 minutes ago   Up 6 minutes   0.0.0.0:8080->80/tcp   dockercomposetest-wordpress-app-1
+79e9e977851a   mysql:5.7   "docker-entrypoint.s…"   6 minutes ago   Up 4 seconds   3306/tcp, 33060/tcp    dockercomposetest-wordpressdatabase-1
+$ docker-compose ps
+NAME                                    COMMAND                  SERVICE             STATUS              PORTS
+dockercomposetest-wordpress-app-1       "docker-entrypoint.s…"   wordpress-app       running             0.0.0.0:8080->80/tcp
+dockercomposetest-wordpressdatabase-1   "docker-entrypoint.s…"   wordpressdatabase   running             33060/tcp
+$
+```
+上記で1つを止めたときに、ブラウザ確認したとき、**Error establishing a database connection**のエラーが表示された。  
+※個別で名指しする場合、**\*.yml**ファイルに記述したコンテナ名などを指定する必要がある。  
+
+
 <a id="dockerCloudInfrastructure100006"></a>
 ### コンテナのネットワーク
 Dockerホスト側で複数のコンテナを起動できるが、それらは独立しており、通信できない。  
