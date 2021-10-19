@@ -846,6 +846,248 @@ $
 使うためには、別途インストール作業が必要になる。  
 
 
+<a name="dockerCloudInfrastructure100007install"></a>
+#### Docker Composeの環境構築
+Python
+```terminal
+$ pip --version
+pip 21.2.4 from /usr/local/lib/python3.9/site-packages/pip (python 3.9)
+$ pip3 --version	←☆pipとpip3はどう違う？
+pip 21.2.4 from /usr/local/lib/python3.9/site-packages/pip (python 3.9)
+$ python3 --version
+Python 3.9.7
+$
+```
+すでに導入済み。  
+
+肝心の**Docker-Compose**だが、インストール方法を間違えたように思う。
+```terminal
+$ pip3 install docker-compose
+DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+Looking in indexes: https://pypi.python.org/simple/
+Collecting docker-compose
+  Downloading docker_compose-1.29.2-py2.py3-none-any.whl (114 kB)
+     |████████████████████████████████| 114 kB 3.2 MB/s
+Collecting distro<2,>=1.5.0
+  Downloading distro-1.6.0-py2.py3-none-any.whl (19 kB)
+Collecting jsonschema<4,>=2.5.1
+  Using cached jsonschema-3.2.0-py2.py3-none-any.whl (56 kB)
+Collecting python-dotenv<1,>=0.13.0
+  Downloading python_dotenv-0.19.1-py2.py3-none-any.whl (17 kB)
+Collecting requests<3,>=2.20.0
+  Downloading requests-2.26.0-py2.py3-none-any.whl (62 kB)
+     |████████████████████████████████| 62 kB 1.5 MB/s
+Collecting docopt<1,>=0.6.1
+  Downloading docopt-0.6.2.tar.gz (25 kB)
+Collecting PyYAML<6,>=3.10
+  Downloading PyYAML-5.4.1-cp39-cp39-macosx_10_9_x86_64.whl (259 kB)
+     |████████████████████████████████| 259 kB 18.8 MB/s
+Collecting websocket-client<1,>=0.32.0
+  Downloading websocket_client-0.59.0-py2.py3-none-any.whl (67 kB)
+     |████████████████████████████████| 67 kB 9.0 MB/s
+Collecting docker[ssh]>=5
+  Downloading docker-5.0.3-py2.py3-none-any.whl (146 kB)
+     |████████████████████████████████| 146 kB 10.2 MB/s
+Collecting dockerpty<1,>=0.4.1
+  Downloading dockerpty-0.4.1.tar.gz (13 kB)
+Collecting texttable<2,>=0.9.0
+  Downloading texttable-1.6.4-py2.py3-none-any.whl (10 kB)
+Collecting paramiko>=2.4.2
+  Downloading paramiko-2.8.0-py2.py3-none-any.whl (206 kB)
+     |████████████████████████████████| 206 kB 4.9 MB/s
+Collecting six>=1.3.0
+  Downloading six-1.16.0-py2.py3-none-any.whl (11 kB)
+Collecting attrs>=17.4.0
+  Downloading attrs-21.2.0-py2.py3-none-any.whl (53 kB)
+     |████████████████████████████████| 53 kB 3.3 MB/s
+Collecting pyrsistent>=0.14.0
+  Downloading pyrsistent-0.18.0-cp39-cp39-macosx_10_9_x86_64.whl (68 kB)
+     |████████████████████████████████| 68 kB 7.2 MB/s
+Requirement already satisfied: setuptools in /usr/local/lib/python3.9/site-packages (from jsonschema<4,>=2.5.1->docker-compose) (57.4.0)
+Collecting cryptography>=2.5
+  Downloading cryptography-35.0.0-cp36-abi3-macosx_10_10_x86_64.whl (2.5 MB)
+     |████████████████████████████████| 2.5 MB 12.7 MB/s
+Collecting bcrypt>=3.1.3
+  Downloading bcrypt-3.2.0-cp36-abi3-macosx_10_9_x86_64.whl (31 kB)
+Collecting pynacl>=1.0.1
+  Downloading PyNaCl-1.4.0-cp35-abi3-macosx_10_10_x86_64.whl (380 kB)
+     |████████████████████████████████| 380 kB 10.1 MB/s
+Collecting cffi>=1.1
+  Downloading cffi-1.15.0-cp39-cp39-macosx_10_9_x86_64.whl (178 kB)
+     |████████████████████████████████| 178 kB 12.0 MB/s
+Collecting pycparser
+  Downloading pycparser-2.20-py2.py3-none-any.whl (112 kB)
+     |████████████████████████████████| 112 kB 12.5 MB/s
+Collecting idna<4,>=2.5
+  Downloading idna-3.3-py3-none-any.whl (61 kB)
+     |████████████████████████████████| 61 kB 8.6 MB/s
+Collecting charset-normalizer~=2.0.0
+  Downloading charset_normalizer-2.0.7-py3-none-any.whl (38 kB)
+Collecting certifi>=2017.4.17
+  Downloading certifi-2021.10.8-py2.py3-none-any.whl (149 kB)
+     |████████████████████████████████| 149 kB 13.3 MB/s
+Collecting urllib3<1.27,>=1.21.1
+  Downloading urllib3-1.26.7-py2.py3-none-any.whl (138 kB)
+     |████████████████████████████████| 138 kB 17.7 MB/s
+Building wheels for collected packages: dockerpty, docopt
+  Building wheel for dockerpty (setup.py) ... done
+  Created wheel for dockerpty: filename=dockerpty-0.4.1-py3-none-any.whl size=16614 sha256=49f377ea3d1e4b2aeece5012ec4e2545334bc1178ab78af130be3ed1e12a6b57
+  Stored in directory: /Users/asakunotomohiro/Library/Caches/pip/wheels/54/c7/ff/ead8e8870db7e414df11981d8fb6d0d09b51f467c34791bde4
+  Building wheel for docopt (setup.py) ... done
+  Created wheel for docopt: filename=docopt-0.6.2-py2.py3-none-any.whl size=13724 sha256=430859d8e5c41c6edc8e962cacd54cd281bebb7144e1b438e822dcb789338be8
+  Stored in directory: /Users/asakunotomohiro/Library/Caches/pip/wheels/70/4a/46/1309fc853b8d395e60bafaf1b6df7845bdd82c95fd59dd8d2b
+Successfully built dockerpty docopt
+Installing collected packages: pycparser, urllib3, six, idna, charset-normalizer, cffi, certifi, websocket-client, requests, pynacl, cryptography, bcrypt, pyrsistent, paramiko, docker, attrs, texttable, PyYAML, python-dotenv, jsonschema, docopt, dockerpty, distro, docker-compose
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+Successfully installed PyYAML-5.4.1 attrs-21.2.0 bcrypt-3.2.0 certifi-2021.10.8 cffi-1.15.0 charset-normalizer-2.0.7 cryptography-35.0.0 distro-1.6.0 docker-5.0.3 docker-compose-1.29.2 dockerpty-0.4.1 docopt-0.6.2 idna-3.3 jsonschema-3.2.0 paramiko-2.8.0 pycparser-2.20 pynacl-1.4.0 pyrsistent-0.18.0 python-dotenv-0.19.1 requests-2.26.0 six-1.16.0 texttable-1.6.4 urllib3-1.26.7 websocket-client-0.59.0
+WARNING: You are using pip version 21.2.4; however, version 21.3 is available.
+You should consider upgrading via the '/usr/local/opt/python@3.9/bin/python3.9 -m pip install --upgrade pip' command.
+$ echo $?
+0
+$
+```
+
+brewを仕えとのことなので、今回のインストールは削除する。
+```terminal
+$ pip3 uninstall docker-compose
+Found existing installation: docker-compose 1.29.2
+Uninstalling docker-compose-1.29.2:
+  Would remove:
+    /usr/local/bin/docker-compose
+    /usr/local/lib/python3.9/site-packages/compose/*
+    /usr/local/lib/python3.9/site-packages/docker_compose-1.29.2.dist-info/*
+Proceed (Y/n)? y
+  Successfully uninstalled docker-compose-1.29.2
+$ docker-compose --version
+-bash: docker-compose: command not found
+$
+```
+
+改めて、以下、brewにて、Docker-Composeをインストール実施。
+```terminal
+$ brew install docker-compose
+Updating Homebrew...
+==> Auto-updated Homebrew!
+Updated Homebrew from 4e6919b73 to ff2985c6a.
+Updated 5 taps (osx-cross/avr, homebrew/core, homebrew/cask, homebrew/cask-fonts and homebrew/services).
+==> New Formulae
+aws-sso-util      cmake-docs        fheroes2          lilypond          mmtabbarview      qwt-qt5           tfk8s
+ca-certificates   colima            g2o               liqoctl           postgresql@13     rbw               tfupdate
+cassandra@3       cpufetch          k2tf              llvm@12           python-tk@3.10    terraform-rover   toml11
+clickhouse-odbc   feroxbuster       libnghttp2        ly                python@3.10       texlive
+==> Updated Formulae
+Updated 1072 formulae.
+==> Renamed Formulae
+selenium-server-standalone -> selenium-server
+==> Deleted Formulae
+pandoc-citeproc
+==> New Casks
+ankama                    coarchi                   google-chat-electron      pdfify                    ricochet-refresh
+bespoke                   djl-bench                 immersed                  pensela                   sdm
+biglybt                   fig                       informant                 playcover                 semeru-jdk-open
+cirrus                    google-assistant          lycheeslicer              plistedplus               uvtools
+==> Updated Casks
+Updated 719 casks.
+==> Deleted Casks
+font-neodunggeunmo              qqbrowser                       spek                            tidepool-uploader
+font-neodunggeunmo-code         qtvlm                           squadanimatorgaa                transtype
+google-backup-and-sync          quickkeyextension               squadanimatorrugby              uc-one
+google-photos-backup-and-sync   rpvoip                          squadanimatorsoccer             vivi
+hbuilder                        sigilium-email-signatures       stashcat                        wavtap
+nosqlclient                     sigviewer                       strange-flesh                   wercker-cli
+phocus                          skreenics                       tbe                             windocd
+pluralsight                     smallpdf                        teamwire                        xlink-kai
+
+
+==> Homebrew was updated to version 3.2.17
+The changelog can be found at:
+  https://github.com/Homebrew/brew/releases/tag/3.2.17
+==> Downloading https://ghcr.io/v2/homebrew/core/docker-compose/manifests/2.0.1
+######################################################################## 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/docker-compose/blobs/sha256:0c4315002e6aa8883201184b52828bb3627e7e2a9fba4e6e1871
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:0c4315002e6aa8883201184b52828bb3627e7e2a9fba
+######################################################################## 100.0%
+==> Pouring docker-compose--2.0.1.mojave.bottle.tar.gz
+==> Caveats
+Compose is now a Docker plugin. For Docker to find this plugin, symlink it:
+  mkdir -p ~/.docker/cli-plugins
+  ln -sfn /usr/local/opt/docker-compose/bin/docker-compose ~/.docker/cli-plugins/docker-compose
+==> Summary
+🍺  /usr/local/Cellar/docker-compose/2.0.1: 6 files, 25.9MB
+==> `brew cleanup` has not been run in the last 30 days, running now...
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/automake--1.16.4... (967.1KB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/clang-format--12.0.1... (877.9KB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/git--2.33.0... (15.0MB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/git-gui--2.33.0... (479.8KB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/go--1.17.1... (165.0MB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/hidapi--0.10.1... (54.3KB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/pcre2--10.37_1... (2.0MB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/pyenv--2.0.7... (639.2KB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/rbenv--1.1.2... (19KB)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/avrdude... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/pyenv... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/wget... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/git-gui... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/xorgproto... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/libidn2... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/go... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/ncurses... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/qmk... (21 files, 228.6KB)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/pango... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/libyaml... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/libogg... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/perl... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/harfbuzz... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/glib... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/webp... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/ruby-build... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/gobject-introspection... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/dfu-util... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/lua... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/openjdk... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/make... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/m4... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/pcre2... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/openssl@1.1... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/sdl2... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/python@3.8... (3 files, 184.8KB)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/ruby... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/rbenv... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/automake... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/git... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/python@3.9... (2 files, 2.5KB)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/berkeley-db... (64B)
+Pruned 0 symbolic links and 2 directories from /usr/local
+$ docker-compose --version	←☆バージョン確認。
+Docker Compose version 2.0.1
+$
+```
+
+
 <a id="dockerCloudInfrastructure100006"></a>
 ### コンテナのネットワーク
 Dockerホスト側で複数のコンテナを起動できるが、それらは独立しており、通信できない。  
