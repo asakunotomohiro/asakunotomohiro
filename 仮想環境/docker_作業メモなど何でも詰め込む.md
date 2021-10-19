@@ -860,6 +860,8 @@ $
 ```
 すでに導入済み。  
 
+<details><summary>インストール失敗</summary>
+
 肝心の**Docker-Compose**だが、インストール方法を間違えたように思う。
 ```terminal
 $ pip3 install docker-compose
@@ -987,7 +989,9 @@ $ docker-compose --version
 $
 ```
 
-改めて、以下、brewにて、Docker-Composeをインストール実施。
+</details>
+
+以下、brewにて、Docker-Composeをインストール実施。
 ```terminal
 $ brew install docker-compose
 Updating Homebrew...
@@ -1086,6 +1090,101 @@ $ docker-compose --version	←☆バージョン確認。
 Docker Compose version 2.0.1
 $
 ```
+
+
+<a name="dockerCloudInfrastructure100007dockercompose"></a>
+#### Docker Composeの操作
+様式：
+`docker-compose オプション コマンド 引数`  
+
+* コマンド  
+  * up  
+    起動。  
+  * down  
+    停止・破棄。  
+  * ps  
+  * config  
+  * port  
+  * logs  
+  * start  
+  * stop  
+  * kill  
+  * exec  
+  * run  
+  * create  
+  * restart  
+  * pause  
+  * unpause  
+  * rm  
+  * build  
+  * pull  
+  * scale  
+  * events  
+  * help  
+
+<a name="dockerCloudInfrastructure100007dockercomposecommandupoption"></a>
+コマンド：
+**up オプション**  
+
+* オプション  
+  * `-d`  
+  * `--no-color`  
+  * `--no-deps`  
+  * `--force-recreate`  
+  * `--no-create`  
+  * `--no-build`  
+  * `--build`  
+  * `--abort-on-container-exit`  
+  * `-t`・`--timeout 秒`  
+  * `--remove-orphans`  
+
+以下、実際の作業。
+```terminal
+$ pwd
+/Users/asakunotomohiro/study勉強用Githubリポジトリ/仮想環境/dockercomposeTest
+$ ll
+total 8
+-rw-r--r--  1 asakunotomohiro  staff  918 10 19 22:41 docker-compose.yml
+$ docker container ls -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+0ca790e35c7f   bridge    bridge    local
+5d44e57d05ed   host      host      local
+e42e539a73e9   none      null      local
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     35a44c09662f32a350c8adb1ef8122637a2335e9fec49baa9fb5fbbd6c806e02
+$
+$ docker-compose up -d	←☆バックグラウンドで実行。
+[+] Running 4/4
+ ⠿ Network dockercomposetest_wordpressnetwork       Created                                                                 0.1s
+ ⠿ Volume "dockercomposetest_wordpressvolume"       Created                                                                 0.0s
+ ⠿ Container dockercomposetest-wordpressdatabase-1  Started                                                                 0.9s
+ ⠿ Container dockercomposetest-wordpress-app-1      Started                                                                 2.0s
+$ docker container ls -a	←☆コンテナ2種類の作成確認。
+CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS         PORTS                  NAMES
+370dd4e52529   wordpress   "docker-entrypoint.s…"   10 seconds ago   Up 8 seconds   0.0.0.0:8080->80/tcp   dockercomposetest-wordpress-app-1
+2a8cc2f01f05   mysql:5.7   "docker-entrypoint.s…"   11 seconds ago   Up 9 seconds   3306/tcp, 33060/tcp    dockercomposetest-wordpressdatabase-1
+$ docker network ls
+NETWORK ID     NAME                                 DRIVER    SCOPE
+0ca790e35c7f   bridge                               bridge    local
+1479bb817f44   dockercomposetest_wordpressnetwork   bridge    local	←☆名前可笑しくないか!?
+5d44e57d05ed   host                                 host      local
+e42e539a73e9   none                                 null      local
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     2cbd58fde5f1d6be3169af340d6fa80c3ff26adb04c1f7432010ebb8109eecc6
+local     35a44c09662f32a350c8adb1ef8122637a2335e9fec49baa9fb5fbbd6c806e02
+local     dockercomposetest_wordpressvolume	←☆名前可笑しくないか!?
+$ docker-compose ps
+NAME                                    COMMAND                  SERVICE             STATUS              PORTS
+dockercomposetest-wordpress-app-1       "docker-entrypoint.s…"   wordpress-app       running             0.0.0.0:8080->80/tcp
+dockercomposetest-wordpressdatabase-1   "docker-entrypoint.s…"   wordpressdatabase   running             33060/tcp
+$
+```
+過去作成に比べて名前が異なっているが、普通にブラウザで起動確認できた。  
+<http://localhost:8080/wp-admin/install.php>
 
 
 <a id="dockerCloudInfrastructure100006"></a>
