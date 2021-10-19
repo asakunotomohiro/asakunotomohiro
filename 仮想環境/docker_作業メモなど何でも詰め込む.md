@@ -843,7 +843,7 @@ $
   * まとめて停止・破棄。  
   * コンテナ起動時の初期化・ファイルコピー。  
 
-使うためには、別途インストール作業が必要になる。  
+使うためには、別途[インストール](https://docs.docker.jp/compose/install.html)作業が必要になる。  
 
 
 <a name="dockerCloudInfrastructure100007install"></a>
@@ -1185,6 +1185,70 @@ $
 ```
 過去作成に比べて名前が異なっているが、普通にブラウザで起動確認できた。  
 <http://localhost:8080/wp-admin/install.php>
+
+
+<a name="dockerCloudInfrastructure100007dockercomposecommanddownoption"></a>
+コマンド：
+**down オプション**  
+
+* オプション  
+  * `--rmi 種類`  
+  * `-v`・`--volumes`  
+  * `--remove-orphans`  
+
+以下、実際の作業。
+```terminal
+$ docker-compose ps
+NAME                                    COMMAND                  SERVICE             STATUS              PORTS
+dockercomposetest-wordpress-app-1       "docker-entrypoint.s…"   wordpress-app       running             0.0.0.0:8080->80/tcp
+dockercomposetest-wordpressdatabase-1   "docker-entrypoint.s…"   wordpressdatabase   running             33060/tcp
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     2cbd58fde5f1d6be3169af340d6fa80c3ff26adb04c1f7432010ebb8109eecc6
+local     35a44c09662f32a350c8adb1ef8122637a2335e9fec49baa9fb5fbbd6c806e02
+local     dockercomposetest_wordpressvolume
+$ docker network ls
+NETWORK ID     NAME                                 DRIVER    SCOPE
+0ca790e35c7f   bridge                               bridge    local
+1479bb817f44   dockercomposetest_wordpressnetwork   bridge    local
+5d44e57d05ed   host                                 host      local
+e42e539a73e9   none                                 null      local
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                  NAMES
+370dd4e52529   wordpress   "docker-entrypoint.s…"   16 minutes ago   Up 16 minutes   0.0.0.0:8080->80/tcp   dockercomposetest-wordpress-app-1
+2a8cc2f01f05   mysql:5.7   "docker-entrypoint.s…"   17 minutes ago   Up 16 minutes   3306/tcp, 33060/tcp    dockercomposetest-wordpressdatabase-1
+$
+$ docker-compose down	←☆ドッカーコンポーズの終了。
+[+] Running 3/3
+ ⠿ Container dockercomposetest-wordpress-app-1      Removed                                                                 1.3s
+ ⠿ Container dockercomposetest-wordpressdatabase-1  Removed                                                                 1.9s
+ ⠿ Network dockercomposetest_wordpressnetwork       Removed                                                                 0.1s
+$
+$ docker-compose ps	←☆消えている。
+NAME                COMMAND             SERVICE             STATUS              PORTS
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     2cbd58fde5f1d6be3169af340d6fa80c3ff26adb04c1f7432010ebb8109eecc6
+local     35a44c09662f32a350c8adb1ef8122637a2335e9fec49baa9fb5fbbd6c806e02
+local     dockercomposetest_wordpressvolume	←☆永続化のために消えない。
+$ docker network ls	←☆ネットワーク削除される。
+NETWORK ID     NAME      DRIVER    SCOPE
+0ca790e35c7f   bridge    bridge    local
+5d44e57d05ed   host      host      local
+e42e539a73e9   none      null      local
+$ docker container ls -a	←☆コンテナ削除される。
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$
+```
+このボリュームは次回使い回されるため、永続化に成功したと言えるそうだ。  
+
+注意事項として、**\*.yml**ファイルの実行時点でファイル内容を基準に処理が行われる。  
+そのため、up後にファイルを変更し、downした場合、破棄されずに残る可能性があるとのこと。  
+そのファイルの書き方は・・・[ドッカーファイル](https://docs.docker.jp/engine/reference/builder.html)のこととして記述する？  
+専用の[記述説明ページ](https://docs.docker.jp/compose/compose-file.html)があることはあるようだ・・・。  
+
+※おまけ  
+ネットワーク作成は明示せず、ドッカーコンポーズ任せにした方がいいようだな(勝手に作って勝手に紐付けてくれるようだ)。  
 
 
 <a id="dockerCloudInfrastructure100006"></a>
