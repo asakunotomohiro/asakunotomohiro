@@ -491,7 +491,7 @@ WSL2(Windows Subsystem for Linux 2)をWindows10に導入することで、Docker
 ### イメージを自作する
 
 * 2種類の方法がある。  
-  * コンテナから作る。  
+  * [コンテナから作る。](#dockerCloudInfrastructure100008containercreate2image)  
     1. イメージ取得。  
     1. コンテナ起動。  
        このコンテナに手を入れる。  
@@ -499,7 +499,7 @@ WSL2(Windows Subsystem for Linux 2)をWindows10に導入することで、Docker
        1. `docker cp`  
        1. `docker commit`  
           このコマンドでイメージ化を行う。  
-  * Dockerfileから作る。  
+  * [Dockerfileから作る。](#dockerCloudInfrastructure100008imagecreate4dockerfile)  
     1. dockerfileの作成。  
        以降は、dockerfileが動く流れ。  
        1. イメージ取得。  
@@ -649,36 +649,9 @@ CONTAINER ID   IMAGE       COMMAND              CREATED         STATUS         P
 222b6857610e   httpd:2.4   "httpd-foreground"   4 minutes ago   Up 4 minutes   0.0.0.0:8080->80/tcp   imagecreate
 $ docker commit imagecreate mycustome:1.0	←☆タグ付きでイメージ作成実行。
 sha256:92e2af6deec276169b163d78a0f75a8af06258d674e0e58fd1ac2abca84ec7b1
-$ docker image ls
+$ docker image ls | grep custome
 REPOSITORY   TAG       IMAGE ID       CREATED         SIZE
 mycustome    1.0       92e2af6deec2   4 seconds ago   138MB	←☆作成したイメージ。
-openjdk      latest    655a64be4fd7   39 hours ago    471MB
-clearlinux   latest    29a4eb483fbc   2 days ago      209MB
-archlinux    latest    889c603fe707   2 days ago      384MB
-mariadb      latest    12e05d5da3c5   5 days ago      409MB
-mongo        latest    fefd78e9381a   5 days ago      699MB
-ubuntu       latest    ba6acccedd29   5 days ago      72.8MB
-php          latest    5fd676aeba6e   6 days ago      476MB
-openjdk      <none>    744cf265878b   7 days ago      471MB
-tomcat       latest    4ce9babdd885   7 days ago      680MB
-ruby         latest    090e42145ec2   8 days ago      881MB
-python       latest    c05c608cfa20   8 days ago      915MB
-perl         latest    54c85145592c   8 days ago      860MB
-golang       latest    9f8b89ee4475   8 days ago      941MB
-gcc          latest    5ea684dc9701   8 days ago      1.23GB
-wordpress    latest    078a5bda8e50   8 days ago      618MB
-mysql        5.7       8a8a506ccfdc   8 days ago      448MB
-mysql        latest    9da615fced53   8 days ago      514MB
-rust         latest    85a8e7ff6b81   8 days ago      1.25GB
-httpd        2.4       d54056386fbb   8 days ago      138MB
-httpd        latest    d54056386fbb   8 days ago      138MB
-postgres     latest    d191afba1bb1   9 days ago      374MB
-debian       latest    f776cfb21b5e   9 days ago      124MB
-fedora       latest    0e58495b280f   2 weeks ago     178MB
-centos       latest    5d0da3dc9764   5 weeks ago     231MB
-busybox      latest    16ea53ea7c65   5 weeks ago     1.24MB
-bash         latest    8856ae160078   7 weeks ago     12.9MB
-alpine       latest    14119a10abf4   7 weeks ago     5.6MB
 $
 ```
 
@@ -718,10 +691,6 @@ CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS         
 222b6857610e   httpd:2.4   "httpd-foreground"   11 minutes ago   Up 11 minutes   0.0.0.0:8080->80/tcp   imagecreate
 $ docker run -dit --name hoge -p 8081:80 mycustome:1.0
 fc5d0d899ca27b858887b050aae8a7e5361e317f41f9914315e022a69c89f1dd
-$ docker container ls -a
-CONTAINER ID   IMAGE           COMMAND              CREATED          STATUS          PORTS                  NAMES
-fc5d0d899ca2   mycustome:1.0   "httpd-foreground"   4 seconds ago    Up 2 seconds    0.0.0.0:8081->80/tcp   hoge
-222b6857610e   httpd:2.4       "httpd-foreground"   12 minutes ago   Up 12 minutes   0.0.0.0:8080->80/tcp   imagecreate
 $ docker container stop imagecreate
 imagecreate
 $ docker container ls -a
@@ -729,10 +698,6 @@ CONTAINER ID   IMAGE           COMMAND              CREATED          STATUS     
 fc5d0d899ca2   mycustome:1.0   "httpd-foreground"   28 seconds ago   Up 27 seconds              0.0.0.0:8081->80/tcp   hoge
 222b6857610e   httpd:2.4       "httpd-foreground"   12 minutes ago   Exited (0) 2 seconds ago                          imagecreate
 $
-$ docker container ls -a
-CONTAINER ID   IMAGE           COMMAND              CREATED          STATUS                     PORTS                  NAMES
-fc5d0d899ca2   mycustome:1.0   "httpd-foreground"   2 minutes ago    Up 2 minutes               0.0.0.0:8081->80/tcp   hoge
-222b6857610e   httpd:2.4       "httpd-foreground"   14 minutes ago   Exited (0) 2 minutes ago                          imagecreate
 $ docker exec -it hoge /bin/bash
 root@fc5d0d899ca2:/usr/local/apache2# cat /usr/local/apache2/htdocs/index.html
 <html>
@@ -745,6 +710,157 @@ exit
 $
 ```
 <http://localhost:8081>にて、起動確認できた。  
+
+簡単に作成できたが、これは、一般公開しても誰も使ってくれない方法。  
+
+
+<a name="dockerCloudInfrastructure100008imagecreate4dockerfile"></a>
+#### Dockerfileからイメージ作成
+作成方法が明確なDockerfileを用いたイメージであれば、一般公開した場合、使ってくれる可能性が万が一にも出てくる。  
+
+* イメージ作成  
+  * [簡単な作成方法](#dockerCloudInfrastructure100008imagecreate4dockerfileabridgededition)  
+    1. イメージに含めたいファイルを用意する。  
+    1. **Dockerfile**を用意する。  
+    1. 上記2種類のファイルを1つのディレクトリに配置する。  
+       このディレクトリに入るファイルを全てイメージに埋め込む。  
+       **.dockerignore**ファイルに除外ファイルを記載できる。  
+    1. そのディレクトリで`docker build`する。  
+  * 複雑な作成方法  
+
+
+<a name="dockerCloudInfrastructure100008imagecreate4dockerfileabridgededition"></a>
+#### Dockerfileからお手軽イメージ作成
+
+以下、準備。
+```terminal
+$ pwd
+/Users/asakunotomohiro/study勉強用Githubリポジトリ/仮想環境/dockerfile_Abridgededition
+$ ll
+total 16
+-rw-r--r--  1 asakunotomohiro  staff  54 10 21 22:50 Dockerfile
+-rw-r--r--  1 asakunotomohiro  staff  57 10 21 22:18 index.html
+$ cat Dockerfile	←☆ファイル名の大小文字は大事。
+FROM httpd
+COPY index.html /usr/local/apache2/htdocs/
+$ cat index.html
+<html>
+<body>
+<div>Docker Contents</div>
+</body>
+</html>
+$
+```
+
+以下、イメージ作成実施。
+```terminal
+$ docker build -t myTest20211021:9.9 .	←☆すべて小文字である必要がある。
+invalid argument "myTest20211021:9.9" for "-t, --tag" flag: invalid reference format: repository name must be lowercase
+See 'docker build --help'.
+$ ll
+total 16
+-rw-r--r--  1 asakunotomohiro  staff  54 10 21 22:50 Dockerfile
+-rw-r--r--  1 asakunotomohiro  staff  57 10 21 22:18 index.html
+$ docker build -t mytest20211021:9.9 .	←☆イメージ作成実施。
+[+] Building 0.5s (7/7) FINISHED
+ => [internal] load build definition from Dockerfile                                                                        0.2s
+ => => transferring dockerfile: 96B                                                                                         0.0s
+ => [internal] load .dockerignore                                                                                           0.0s
+ => => transferring context: 2B                                                                                             0.0s
+ => [internal] load metadata for docker.io/library/httpd:latest                                                             0.0s
+ => [1/2] FROM docker.io/library/httpd                                                                                      0.1s
+ => [internal] load build context                                                                                           0.1s
+ => => transferring context: 94B                                                                                            0.0s
+ => [2/2] COPY index.html /usr/local/apache2/htdocs/                                                                        0.0s
+ => exporting to image                                                                                                      0.1s
+ => => exporting layers                                                                                                     0.0s
+ => => writing image sha256:389361eadd161d6031357fe33b40edc020d651514a430d7158cf8158f706dfdf                                0.0s
+ => => naming to docker.io/library/mytest20211021:9.9                                                                       0.0s
+
+Use 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them
+$ docker image ls
+REPOSITORY       TAG       IMAGE ID       CREATED          SIZE
+mytest20211021   9.9       389361eadd16   14 seconds ago   138MB	←☆作成できた。
+mycustome        1.0       92e2af6deec2   38 minutes ago   138MB
+openjdk          latest    655a64be4fd7   39 hours ago     471MB
+clearlinux       latest    29a4eb483fbc   2 days ago       209MB
+archlinux        latest    889c603fe707   2 days ago       384MB
+mariadb          latest    12e05d5da3c5   5 days ago       409MB
+mongo            latest    fefd78e9381a   5 days ago       699MB
+ubuntu           latest    ba6acccedd29   5 days ago       72.8MB
+php              latest    5fd676aeba6e   6 days ago       476MB
+openjdk          <none>    744cf265878b   7 days ago       471MB
+tomcat           latest    4ce9babdd885   8 days ago       680MB
+ruby             latest    090e42145ec2   8 days ago       881MB
+python           latest    c05c608cfa20   8 days ago       915MB
+perl             latest    54c85145592c   8 days ago       860MB
+golang           latest    9f8b89ee4475   8 days ago       941MB
+gcc              latest    5ea684dc9701   8 days ago       1.23GB
+wordpress        latest    078a5bda8e50   8 days ago       618MB
+mysql            5.7       8a8a506ccfdc   8 days ago       448MB
+mysql            latest    9da615fced53   8 days ago       514MB
+rust             latest    85a8e7ff6b81   8 days ago       1.25GB
+httpd            2.4       d54056386fbb   8 days ago       138MB
+httpd            latest    d54056386fbb   8 days ago       138MB
+postgres         latest    d191afba1bb1   9 days ago       374MB
+debian           latest    f776cfb21b5e   9 days ago       124MB
+fedora           latest    0e58495b280f   2 weeks ago      178MB
+centos           latest    5d0da3dc9764   5 weeks ago      231MB
+busybox          latest    16ea53ea7c65   5 weeks ago      1.24MB
+bash             latest    8856ae160078   7 weeks ago      12.9MB
+alpine           latest    14119a10abf4   7 weeks ago      5.6MB
+$
+```
+
+以下、履歴確認。
+```terminal
+$ docker image ls | grep 20211021
+mytest20211021   9.9       389361eadd16   3 minutes ago    138MB
+$ docker history mytest20211021
+Error response from daemon: No such image: mytest20211021:latest
+$ docker history mytest20211021:9.9
+IMAGE          CREATED         CREATED BY                                      SIZE      COMMENT
+389361eadd16   4 minutes ago   COPY index.html /usr/local/apache2/htdocs/ #…   57B       buildkit.dockerfile.v0
+<missing>      8 days ago      /bin/sh -c #(nop)  CMD ["httpd-foreground"]     0B
+<missing>      8 days ago      /bin/sh -c #(nop)  EXPOSE 80                    0B
+<missing>      8 days ago      /bin/sh -c #(nop) COPY file:c432ff61c4993ecd…   138B	←☆index.htmlをコピーしているとのこと。
+<missing>      8 days ago      /bin/sh -c #(nop)  STOPSIGNAL SIGWINCH          0B
+<missing>      8 days ago      /bin/sh -c set -eux;   savedAptMark="$(apt-m…   61.3MB
+<missing>      8 days ago      /bin/sh -c #(nop)  ENV HTTPD_PATCHES=           0B
+<missing>      8 days ago      /bin/sh -c #(nop)  ENV HTTPD_SHA256=20e01d81…   0B
+<missing>      8 days ago      /bin/sh -c #(nop)  ENV HTTPD_VERSION=2.4.51     0B
+<missing>      8 days ago      /bin/sh -c set -eux;  apt-get update;  apt-g…   7.38MB
+<missing>      8 days ago      /bin/sh -c #(nop) WORKDIR /usr/local/apache2    0B
+<missing>      8 days ago      /bin/sh -c mkdir -p "$HTTPD_PREFIX"  && chow…   0B
+<missing>      8 days ago      /bin/sh -c #(nop)  ENV PATH=/usr/local/apach…   0B
+<missing>      8 days ago      /bin/sh -c #(nop)  ENV HTTPD_PREFIX=/usr/loc…   0B
+<missing>      9 days ago      /bin/sh -c #(nop)  CMD ["bash"]                 0B
+<missing>      9 days ago      /bin/sh -c #(nop) ADD file:910392427fdf089bc…   69.3MB
+$
+```
+この履歴が残ることで、使いたい人は安心できる。  
+
+以下、上記で作成したイメージを使う。
+```terminal
+$ docker image ls | grep 20211021
+mytest20211021   9.9       389361eadd16   13 minutes ago   138MB
+$ docker container ls -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker run -dit --name hoge20211021 -p 8080:80 mytest20211021
+Unable to find image 'mytest20211021:latest' locally
+docker: Error response from daemon: pull access denied for mytest20211021, repository does not exist or may require 'docker login': denied: requested access to the resource is denied.
+See 'docker run --help'.
+$ docker run -dit --name hoge20211021:9.9 -p 8080:80 mytest20211021
+Unable to find image 'mytest20211021:latest' locally
+docker: Error response from daemon: pull access denied for mytest20211021, repository does not exist or may require 'docker login': denied: requested access to the resource is denied.
+See 'docker run --help'.
+$ docker run -dit --name hoge20211021 -p 8080:80 mytest20211021:9.9	←☆作成及び起動実施。
+f33272a2b078aba698c7fa9fa561621172b8e5b688776e7f583f6a7466355a56
+$ docker container ls -a	←☆ブラウザにて、起動確認完了。
+CONTAINER ID   IMAGE                COMMAND              CREATED         STATUS         PORTS                  NAMES
+f33272a2b078   mytest20211021:9.9   "httpd-foreground"   7 seconds ago   Up 5 seconds   0.0.0.0:8080->80/tcp   hoge20211021
+$
+```
 
 
 <a id="dockerCloudInfrastructure100007"></a>
