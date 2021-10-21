@@ -726,7 +726,7 @@ $
        このディレクトリに入るファイルを全てイメージに埋め込む。  
        **.dockerignore**ファイルに除外ファイルを記載できる。  
     1. そのディレクトリで`docker build`する。  
-  * 複雑な作成方法  
+  * [複雑な作成方法](#)  
 
 
 <a name="dockerCloudInfrastructure100008imagecreate4dockerfileabridgededition"></a>
@@ -754,7 +754,7 @@ $
 
 以下、イメージ作成実施。
 ```terminal
-$ docker build -t myTest20211021:9.9 .	←☆すべて小文字である必要がある。
+$ docker build -t myTest20211021:9.9 .	←☆全て小文字でイメージ名を付ける。
 invalid argument "myTest20211021:9.9" for "-t, --tag" flag: invalid reference format: repository name must be lowercase
 See 'docker build --help'.
 $ ll
@@ -778,37 +778,9 @@ $ docker build -t mytest20211021:9.9 .	←☆イメージ作成実施。
  => => naming to docker.io/library/mytest20211021:9.9                                                                       0.0s
 
 Use 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them
-$ docker image ls
+$ docker image ls | grep 20211021
 REPOSITORY       TAG       IMAGE ID       CREATED          SIZE
 mytest20211021   9.9       389361eadd16   14 seconds ago   138MB	←☆作成できた。
-mycustome        1.0       92e2af6deec2   38 minutes ago   138MB
-openjdk          latest    655a64be4fd7   39 hours ago     471MB
-clearlinux       latest    29a4eb483fbc   2 days ago       209MB
-archlinux        latest    889c603fe707   2 days ago       384MB
-mariadb          latest    12e05d5da3c5   5 days ago       409MB
-mongo            latest    fefd78e9381a   5 days ago       699MB
-ubuntu           latest    ba6acccedd29   5 days ago       72.8MB
-php              latest    5fd676aeba6e   6 days ago       476MB
-openjdk          <none>    744cf265878b   7 days ago       471MB
-tomcat           latest    4ce9babdd885   8 days ago       680MB
-ruby             latest    090e42145ec2   8 days ago       881MB
-python           latest    c05c608cfa20   8 days ago       915MB
-perl             latest    54c85145592c   8 days ago       860MB
-golang           latest    9f8b89ee4475   8 days ago       941MB
-gcc              latest    5ea684dc9701   8 days ago       1.23GB
-wordpress        latest    078a5bda8e50   8 days ago       618MB
-mysql            5.7       8a8a506ccfdc   8 days ago       448MB
-mysql            latest    9da615fced53   8 days ago       514MB
-rust             latest    85a8e7ff6b81   8 days ago       1.25GB
-httpd            2.4       d54056386fbb   8 days ago       138MB
-httpd            latest    d54056386fbb   8 days ago       138MB
-postgres         latest    d191afba1bb1   9 days ago       374MB
-debian           latest    f776cfb21b5e   9 days ago       124MB
-fedora           latest    0e58495b280f   2 weeks ago      178MB
-centos           latest    5d0da3dc9764   5 weeks ago      231MB
-busybox          latest    16ea53ea7c65   5 weeks ago      1.24MB
-bash             latest    8856ae160078   7 weeks ago      12.9MB
-alpine           latest    14119a10abf4   7 weeks ago      5.6MB
 $
 ```
 
@@ -816,8 +788,6 @@ $
 ```terminal
 $ docker image ls | grep 20211021
 mytest20211021   9.9       389361eadd16   3 minutes ago    138MB
-$ docker history mytest20211021
-Error response from daemon: No such image: mytest20211021:latest
 $ docker history mytest20211021:9.9
 IMAGE          CREATED         CREATED BY                                      SIZE      COMMENT
 389361eadd16   4 minutes ago   COPY index.html /usr/local/apache2/htdocs/ #…   57B       buildkit.dockerfile.v0
@@ -846,11 +816,7 @@ $ docker image ls | grep 20211021
 mytest20211021   9.9       389361eadd16   13 minutes ago   138MB
 $ docker container ls -a
 CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
-$ docker run -dit --name hoge20211021 -p 8080:80 mytest20211021
-Unable to find image 'mytest20211021:latest' locally
-docker: Error response from daemon: pull access denied for mytest20211021, repository does not exist or may require 'docker login': denied: requested access to the resource is denied.
-See 'docker run --help'.
-$ docker run -dit --name hoge20211021:9.9 -p 8080:80 mytest20211021
+$ docker run -dit --name hoge20211021 -p 8080:80 mytest20211021	←☆タグを付け忘れる。
 Unable to find image 'mytest20211021:latest' locally
 docker: Error response from daemon: pull access denied for mytest20211021, repository does not exist or may require 'docker login': denied: requested access to the resource is denied.
 See 'docker run --help'.
@@ -861,6 +827,54 @@ CONTAINER ID   IMAGE                COMMAND              CREATED         STATUS 
 f33272a2b078   mytest20211021:9.9   "httpd-foreground"   7 seconds ago   Up 5 seconds   0.0.0.0:8080->80/tcp   hoge20211021
 $
 ```
+<http://localhost:8080>
+
+
+<a name="dockerCloudInfrastructure100008dockerfileformat"></a>
+#### Dockerfileの書式
+公式解説：[Dockerfile リファレンス](https://docs.docker.jp/engine/reference/builder.html)
+
+```terminal
+$ ll
+total 16
+-rw-r--r--  1 asakunotomohiro  staff  54 10 21 22:50 Dockerfile
+-rw-r--r--  1 asakunotomohiro  staff  57 10 21 22:18 index.html
+$ cat Dockerfile
+FROM httpd	←☆基準にするイメージ。
+COPY index.html /usr/local/apache2/htdocs/	←☆処理部分。
+$
+```
+処理部分は、
+`命令 引数`
+となる。  
+
+* フォーマット  
+  * 1行に1処理記述する。  
+    * コメント：`#`  
+    * 行またぎ：`\`(末尾に付ける)  
+    * 環境変数：`${環境変数名}`  
+  * 1行目から順に処理が行われる。  
+
+以下、命令一覧。
+|命令|説明|
+|----|----|
+|FROM|ベースイメージ|	←☆これは1行目に記述する。
+|ADD|イメージにファイル・フォルダを追加する(どこにあるかに関わらず指定可能・圧縮ファイルは展開される)。|
+|COPY|イメージにファイル・フォルダを追加する(同ディレクトリ内のみ有効・圧縮ファイルはそのままコピーされる)。|
+|RUN|イメージをビルドするときに使う。|
+|CMD|コンテナ起動時の既定実行コマンド|
+|ENTRYPOINT|イメージ実行時に強要する。|
+|ONBUILD|ビルド完了後に行う命令|
+|EXPOSE|通信用ポートを利用者に伝える。|
+|VOLUME|永続データ保存場所を利用者に伝える。|
+|ENV|環境変数を定義する。|
+|WORKDIR|RUN・CMD・ENTRYPOINT・ADD・COPY時の作業ディレクトリ指定|
+|SHELL|ビルド時のシェル指定|
+|LABEL|名前・バージョン番号・制作者情報などを設定する。|
+|USER|RUN・CMD・ENTRYPOINTで指定するコマンドを実行するユーザ・グループを指定する。|
+|ARG|`docker build`時の指定引数宣言|
+|STOPSIGNAL|`docker stop`時の送信シグナル指定|
+|HEALTHCHECK|コンテナの死活確認するヘルスチェック方法のカスタマイズ|
 
 
 <a id="dockerCloudInfrastructure100007"></a>
