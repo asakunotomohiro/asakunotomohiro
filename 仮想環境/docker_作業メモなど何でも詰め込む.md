@@ -613,6 +613,140 @@ $
     そのため、終了したくないならば、その仕組みを付けておく必要がある。  
 
 
+<a name="dockerCloudInfrastructure100008containercreate2image"></a>
+#### コンテナからイメージ作成
+コンテナにファイルをコピーする方法は[コンテナ内のファイルと永続化](#dockerCloudInfrastructure100005)で説明済み。  
+そのため、ここでは簡易的に説明する。  
+
+以下、コンテナ作成後にファイルをコピーする。
+```terminal
+$ docker run -dit --name imagecreate -p 8080:80 httpd:2.4	←☆コンテナ作成。
+222b6857610e6921bc65182e9ff800020bbc662c681fc5ff64e66fd4772ce0c0
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND              CREATED         STATUS         PORTS                  NAMES
+222b6857610e   httpd:2.4   "httpd-foreground"   6 seconds ago   Up 4 seconds   0.0.0.0:8080->80/tcp   imagecreate
+$ cd /tmp
+$ vi index.html
+$ cat index.html
+<html>
+<body>
+<div>Docker Contents</div>
+</body>
+</html>
+$ docker cp /tmp/index.html imagecreate:/usr/local/apache2/htdocs	←☆コンテナにローカルで作成したファイルをコピーする。
+$
+```
+<http://localhost:8080>にて、**Docker Contents**がブラウザに表示される。  
+
+このコンテナからイメージを作成する。  
+作成コマンド：
+`docker commit`  
+
+以下、イメージ作成実。
+```terminal
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND              CREATED         STATUS         PORTS                  NAMES
+222b6857610e   httpd:2.4   "httpd-foreground"   4 minutes ago   Up 4 minutes   0.0.0.0:8080->80/tcp   imagecreate
+$ docker commit imagecreate mycustome:1.0	←☆タグ付きでイメージ作成実行。
+sha256:92e2af6deec276169b163d78a0f75a8af06258d674e0e58fd1ac2abca84ec7b1
+$ docker image ls
+REPOSITORY   TAG       IMAGE ID       CREATED         SIZE
+mycustome    1.0       92e2af6deec2   4 seconds ago   138MB	←☆作成したイメージ。
+openjdk      latest    655a64be4fd7   39 hours ago    471MB
+clearlinux   latest    29a4eb483fbc   2 days ago      209MB
+archlinux    latest    889c603fe707   2 days ago      384MB
+mariadb      latest    12e05d5da3c5   5 days ago      409MB
+mongo        latest    fefd78e9381a   5 days ago      699MB
+ubuntu       latest    ba6acccedd29   5 days ago      72.8MB
+php          latest    5fd676aeba6e   6 days ago      476MB
+openjdk      <none>    744cf265878b   7 days ago      471MB
+tomcat       latest    4ce9babdd885   7 days ago      680MB
+ruby         latest    090e42145ec2   8 days ago      881MB
+python       latest    c05c608cfa20   8 days ago      915MB
+perl         latest    54c85145592c   8 days ago      860MB
+golang       latest    9f8b89ee4475   8 days ago      941MB
+gcc          latest    5ea684dc9701   8 days ago      1.23GB
+wordpress    latest    078a5bda8e50   8 days ago      618MB
+mysql        5.7       8a8a506ccfdc   8 days ago      448MB
+mysql        latest    9da615fced53   8 days ago      514MB
+rust         latest    85a8e7ff6b81   8 days ago      1.25GB
+httpd        2.4       d54056386fbb   8 days ago      138MB
+httpd        latest    d54056386fbb   8 days ago      138MB
+postgres     latest    d191afba1bb1   9 days ago      374MB
+debian       latest    f776cfb21b5e   9 days ago      124MB
+fedora       latest    0e58495b280f   2 weeks ago     178MB
+centos       latest    5d0da3dc9764   5 weeks ago     231MB
+busybox      latest    16ea53ea7c65   5 weeks ago     1.24MB
+bash         latest    8856ae160078   7 weeks ago     12.9MB
+alpine       latest    14119a10abf4   7 weeks ago     5.6MB
+$
+```
+
+以下、イメージの履歴確認。
+```terminal
+$ docker image ls | grep custome
+mycustome    1.0       92e2af6deec2   2 minutes ago   138MB
+$ docker image history mycustome
+Error response from daemon: No such image: mycustome:latest
+$ docker image history mycustome:1.0	←☆タグ付きで作成したのであれば、今後の利用もタグ付き必須。
+IMAGE          CREATED         CREATED BY                                      SIZE      COMMENT
+92e2af6deec2   3 minutes ago   httpd-foreground                                59B
+d54056386fbb   8 days ago      /bin/sh -c #(nop)  CMD ["httpd-foreground"]     0B
+<missing>      8 days ago      /bin/sh -c #(nop)  EXPOSE 80                    0B
+<missing>      8 days ago      /bin/sh -c #(nop) COPY file:c432ff61c4993ecd…   138B
+<missing>      8 days ago      /bin/sh -c #(nop)  STOPSIGNAL SIGWINCH          0B
+<missing>      8 days ago      /bin/sh -c set -eux;   savedAptMark="$(apt-m…   61.3MB
+<missing>      8 days ago      /bin/sh -c #(nop)  ENV HTTPD_PATCHES=           0B
+<missing>      8 days ago      /bin/sh -c #(nop)  ENV HTTPD_SHA256=20e01d81…   0B
+<missing>      8 days ago      /bin/sh -c #(nop)  ENV HTTPD_VERSION=2.4.51     0B
+<missing>      8 days ago      /bin/sh -c set -eux;  apt-get update;  apt-g…   7.38MB
+<missing>      8 days ago      /bin/sh -c #(nop) WORKDIR /usr/local/apache2    0B
+<missing>      8 days ago      /bin/sh -c mkdir -p "$HTTPD_PREFIX"  && chow…   0B
+<missing>      8 days ago      /bin/sh -c #(nop)  ENV PATH=/usr/local/apach…   0B
+<missing>      8 days ago      /bin/sh -c #(nop)  ENV HTTPD_PREFIX=/usr/loc…   0B
+<missing>      9 days ago      /bin/sh -c #(nop)  CMD ["bash"]                 0B
+<missing>      9 days ago      /bin/sh -c #(nop) ADD file:910392427fdf089bc…   69.3MB
+$
+```
+
+以下、今回作成のイメージからコンテナを作成する。
+```terminal
+$ docker image ls | grep custome
+mycustome    1.0       92e2af6deec2   5 minutes ago   138MB
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS          PORTS                  NAMES
+222b6857610e   httpd:2.4   "httpd-foreground"   11 minutes ago   Up 11 minutes   0.0.0.0:8080->80/tcp   imagecreate
+$ docker run -dit --name hoge -p 8081:80 mycustome:1.0
+fc5d0d899ca27b858887b050aae8a7e5361e317f41f9914315e022a69c89f1dd
+$ docker container ls -a
+CONTAINER ID   IMAGE           COMMAND              CREATED          STATUS          PORTS                  NAMES
+fc5d0d899ca2   mycustome:1.0   "httpd-foreground"   4 seconds ago    Up 2 seconds    0.0.0.0:8081->80/tcp   hoge
+222b6857610e   httpd:2.4       "httpd-foreground"   12 minutes ago   Up 12 minutes   0.0.0.0:8080->80/tcp   imagecreate
+$ docker container stop imagecreate
+imagecreate
+$ docker container ls -a
+CONTAINER ID   IMAGE           COMMAND              CREATED          STATUS                     PORTS                  NAMES
+fc5d0d899ca2   mycustome:1.0   "httpd-foreground"   28 seconds ago   Up 27 seconds              0.0.0.0:8081->80/tcp   hoge
+222b6857610e   httpd:2.4       "httpd-foreground"   12 minutes ago   Exited (0) 2 seconds ago                          imagecreate
+$
+$ docker container ls -a
+CONTAINER ID   IMAGE           COMMAND              CREATED          STATUS                     PORTS                  NAMES
+fc5d0d899ca2   mycustome:1.0   "httpd-foreground"   2 minutes ago    Up 2 minutes               0.0.0.0:8081->80/tcp   hoge
+222b6857610e   httpd:2.4       "httpd-foreground"   14 minutes ago   Exited (0) 2 minutes ago                          imagecreate
+$ docker exec -it hoge /bin/bash
+root@fc5d0d899ca2:/usr/local/apache2# cat /usr/local/apache2/htdocs/index.html
+<html>
+<body>
+<div>Docker Contents</div>
+</body>
+</html>
+root@fc5d0d899ca2:/usr/local/apache2# exit
+exit
+$
+```
+<http://localhost:8081>にて、起動確認できた。  
+
+
 <a id="dockerCloudInfrastructure100007"></a>
 ### 複数コンテナをまとめて起動するDocker Compose
 複数コンテナを組み合わせたシステムの構成し、それを一度に起動・停止できる仕組みが「Docker Compose」になる。  
