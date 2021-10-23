@@ -726,7 +726,14 @@ $
        このディレクトリに入るファイルを全てイメージに埋め込む。  
        **.dockerignore**ファイルに除外ファイルを記載できる。  
     1. そのディレクトリで`docker build`する。  
-  * [複雑な作成方法](#)  
+  * [複雑な作成方法](#dockerCloudInfrastructure100008imagecreate4dockerfilecomplication)  
+    1. イメージに含めたいファイル(**index.php**)を用意する。  
+    1. **Dockerfile**を用意する。  
+       1. debianイメージの用意。  
+       1. Apacheインストール。  
+       1. PHPインストール。  
+       1. index.phpの配置。
+       1. Apacheのフォアグラウンド起動設定。  
 
 
 <a name="dockerCloudInfrastructure100008imagecreate4dockerfileabridgededition"></a>
@@ -855,6 +862,7 @@ $
     * 環境変数：`${環境変数名}`  
   * 1行目から順に処理が行われる。  
 
+<a name="dockerCloudInfrastructure100008commandtable"></a>
 以下、命令一覧。
 |命令|説明|
 |----|----|
@@ -863,7 +871,7 @@ $
 |COPY|イメージにファイル・フォルダを追加する(同ディレクトリ内のみ有効・圧縮ファイルはそのままコピーされる)。|
 |RUN|イメージをビルドするときに使う。|
 |CMD|コンテナ起動時の既定実行コマンド|
-|ENTRYPOINT|イメージ実行時に強要する。|
+|ENTRYPOINT|イメージ実行時に強要実行する。|
 |ONBUILD|ビルド完了後に行う命令|
 |EXPOSE|通信用ポートを利用者に伝える。|
 |VOLUME|永続データ保存場所を利用者に伝える。|
@@ -875,6 +883,293 @@ $
 |ARG|`docker build`時の指定引数宣言|
 |STOPSIGNAL|`docker stop`時の送信シグナル指定|
 |HEALTHCHECK|コンテナの死活確認するヘルスチェック方法のカスタマイズ|
+
+<a name="dockerCloudInfrastructure100008brackets"></a>
+`[]`で囲む。  
+使用例）
+`COPY ["コピー元ファイル", "コピー 元 ファイル", ・・・, "コピー先ディレクトリ"]`  
+のようにすることで、複数ファイルをコピー先ディレクトリにコピーできる。  
+また、ファイル名に空白文字が含まれる場合にも対応している。  
+そして、`ADD`でもコピーできるが、`COPY`の利用を[推奨](https://docs.docker.jp/engine/userguide/eng-image/dockerfile_best-practice.html#add-copy)している。  
+
+<a name="dockerCloudInfrastructure100008commandrun"></a>
+* コマンド実行  
+  以下、2系統ある。  
+  * `RUN`  
+    イメージ作成(`docker build`)時に使う。  
+    ※1行に1コマンドの場合、それが[レイヤ](#dockerCloudInfrastructure100008layer)として履歴に1行づつ記録される(複数行を1行にまとめる場合`RUN コマンド1 && コマンド2 && ・・・`とする)。  
+    シェル(経由)様式：`RUN 実行コマンド 引数 ・・・`  
+    exec様式(直接実行)：`RUN ["コマンド", "引数", ・・・]`  
+  * `CMD`・`ENTRYPOINT`  
+    コンテナ実行時に実行される。  
+    ※シェル形式・exec形式どちらも利用可能。  
+
+<a name="dockerCloudInfrastructure100008expose"></a>
+* 公開するポート番号  
+  様式：`EXPOSE ポート番号, ポート番号, ・・・`  
+  この設定後にコンテナ作成時のオプションで`-p`を付けるがポート番号なしの場合、設定したポート番号が使われる。  
+  ※このオプションを付けなければポート番号は付かない。  
+
+<a name="dockerCloudInfrastructure100008volume"></a>
+* ボリューム指定  
+  様式：`VOLUME ["Path名", "Path名", ・・・]`  
+  ※このオプションを付けなければ永続化されない。  
+
+<a name="dockerCloudInfrastructure100008imagecreate4dockerfilecomplication"></a>
+#### Dockerfileから複雑なイメージ作成
+
+以下、準備。
+```terminal
+$ vi index.php
+$ cat index.php
+<html>
+<body>
+Your IP <?php echo $_SERVER['REMOTE_ADDR'] ?>
+</body>
+</html>
+$ vi Dockerfile
+$ cat Dockerfile
+FROM debian	# デビアンイメージを使う。	←☆コマンド直後にコメントを付けたら動かないようだ。
+EXPOSE 80	# ポート80番を使って通信する。
+RUN apt update \	# aptパッケージのアップデート
+		# 以下、ApacheとPHPをインストール。
+	&& apt install -y apache2 php libapache2-mod-php \
+		# 以下、パッケージの削除。
+	&& apt clean \
+		# 以下、パッケージの削除(中間ファイルの削除)。
+	&& rm -rf /var/lib/apt/lists/* \
+		# 以下、自前で用意する*.phpファイルを優先するため、既存ファイルを削除する。
+	&& rm /var/www/html/index.html
+COPY index.php /var/www/html/	# 用意したPHPファイルを配置する。
+CMD /usr/sbin/apachect1 -DFOREGROUND	# フォアグラウンド実行指示。
+$
+```
+
+以下、イメージ作成実施(失敗)。
+```terminal
+$ docker build . -t debian_php_apache_image
+[+] Building 0.2s (2/2) FINISHED
+ => [internal] load build definition from Dockerfile                                                                        0.0s
+ => => transferring dockerfile: 772B                                                                                        0.0s
+ => [internal] load .dockerignore                                                                                           0.0s
+ => => transferring context: 2B                                                                                             0.0s
+failed to solve with frontend dockerfile.v0: failed to create LLB definition: dockerfile parse error line 1: FROM requires either one or three arguments
+$
+```
+
+以下、やり直し。
+```terminal
+$ vi Dockerfile
+$ cat Dockerfile
+	# デビアンイメージを使う。
+FROM debian
+	# ポート80番を使って通信する。
+EXPOSE 80
+	# 以下、5つのコマンドを1行にまとめて実行する。
+RUN \
+		# aptパッケージのアップデート
+	apt update \
+		# 以下、ApacheとPHPをインストール。
+	&& apt install -y apache2 php libapache2-mod-php \
+		# 以下、パッケージの削除。
+	&& apt clean \
+		# 以下、パッケージの削除(中間ファイルの削除)。
+	&& rm -rf /var/lib/apt/lists/* \
+		# 以下、自前で用意する*.phpファイルを優先するため、既存ファイルを削除する。
+	&& rm /var/www/html/index.html
+	# 用意したPHPファイルを配置する。
+COPY index.php /var/www/html/
+	# フォアグラウンド実行指示。
+CMD /usr/sbin/apachect1 -DFOREGROUND
+$ docker build . -t debian_php_apache_image
+[+] Building 47.1s (8/8) FINISHED
+ => [internal] load build definition from Dockerfile                                                                        0.0s
+ => => transferring dockerfile: 780B                                                                                        0.0s
+ => [internal] load .dockerignore                                                                                           0.0s
+ => => transferring context: 2B                                                                                             0.0s
+ => [internal] load metadata for docker.io/library/debian:latest                                                            0.0s
+ => [internal] load build context                                                                                           0.0s
+ => => transferring context: 30B                                                                                            0.0s
+ => CACHED [1/3] FROM docker.io/library/debian                                                                              0.0s
+ => [2/3] RUN  apt update  && apt install -y apache2 php libapache2-mod-php  && apt clean  && rm -rf /var/lib/apt/lists/*  44.9s
+ => [3/3] COPY index.php /var/www/html/                                                                                     0.1s
+ => exporting to image                                                                                                      1.9s
+ => => exporting layers                                                                                                     1.9s
+ => => writing image sha256:99a2639e478939f8a6604725647ff7aa09a99c0dce0e71eaa69a25c8a75301a8                                0.0s
+ => => naming to docker.io/library/debian_php_apache_image                                                                  0.0s
+Use 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them
+$
+```
+
+以下、イメージ作成後の確認。
+```terminal
+$ docker image ls
+REPOSITORY                TAG       IMAGE ID       CREATED          SIZE
+debian_php_apache_image   latest    99a2639e4789   15 minutes ago   254MB
+mytest20211021            9.9       389361eadd16   25 hours ago     138MB
+mycustome                 1.0       92e2af6deec2   25 hours ago     138MB
+openjdk                   latest    655a64be4fd7   2 days ago       471MB
+clearlinux                latest    29a4eb483fbc   3 days ago       209MB
+archlinux                 latest    889c603fe707   3 days ago       384MB
+mariadb                   latest    12e05d5da3c5   6 days ago       409MB
+mongo                     latest    fefd78e9381a   6 days ago       699MB
+ubuntu                    latest    ba6acccedd29   6 days ago       72.8MB
+php                       latest    5fd676aeba6e   7 days ago       476MB
+openjdk                   <none>    744cf265878b   8 days ago       471MB
+tomcat                    latest    4ce9babdd885   9 days ago       680MB
+ruby                      latest    090e42145ec2   9 days ago       881MB
+python                    latest    c05c608cfa20   9 days ago       915MB
+perl                      latest    54c85145592c   9 days ago       860MB
+golang                    latest    9f8b89ee4475   9 days ago       941MB
+gcc                       latest    5ea684dc9701   9 days ago       1.23GB
+wordpress                 latest    078a5bda8e50   9 days ago       618MB
+mysql                     5.7       8a8a506ccfdc   9 days ago       448MB
+mysql                     latest    9da615fced53   9 days ago       514MB
+rust                      latest    85a8e7ff6b81   9 days ago       1.25GB
+httpd                     2.4       d54056386fbb   9 days ago       138MB
+httpd                     latest    d54056386fbb   9 days ago       138MB
+postgres                  latest    d191afba1bb1   10 days ago      374MB
+debian                    latest    f776cfb21b5e   10 days ago      124MB
+fedora                    latest    0e58495b280f   2 weeks ago      178MB
+centos                    latest    5d0da3dc9764   5 weeks ago      231MB
+busybox                   latest    16ea53ea7c65   5 weeks ago      1.24MB
+bash                      latest    8856ae160078   7 weeks ago      12.9MB
+alpine                    latest    14119a10abf4   7 weeks ago      5.6MB
+$ docker history debian_php_apache_image
+IMAGE          CREATED          CREATED BY                                      SIZE      COMMENT
+99a2639e4789   16 minutes ago   CMD ["/bin/sh" "-c" "/usr/sbin/apachect1 -DF…   0B        buildkit.dockerfile.v0
+<missing>      16 minutes ago   COPY index.php /var/www/html/ # buildkit        76B       buildkit.dockerfile.v0
+<missing>      16 minutes ago   RUN /bin/sh -c apt update  && apt install -y…   130MB     buildkit.dockerfile.v0
+<missing>      16 minutes ago   EXPOSE map[80/tcp:{}]                           0B        buildkit.dockerfile.v0
+<missing>      10 days ago      /bin/sh -c #(nop)  CMD ["bash"]                 0B
+<missing>      10 days ago      /bin/sh -c #(nop) ADD file:aea313ae50ce6474a…   124MB
+$
+```
+フォアグラウンド起動していないように思うのだが・・・コンテナ実行時に動くものだったな。  
+実際は動いていないけど・・・何故だろう。  
+
+以下、今回作成したイメージを使ってコンテナを作る。
+```terminal
+$ docker run -dit --name test20211022 -p debian_php_apache_image	←☆ポート番号指定しない場合、規定値を使うのでは？
+"docker run" requires at least 1 argument.
+See 'docker run --help'.
+
+Usage:  docker run [OPTIONS] IMAGE [COMMAND] [ARG...]
+
+Run a command in a new container
+$ docker run -dit --name test20211022 -p 8080:80 debian_php_apache_image
+a8a1c87ae0b554247c2ec8c6a2b8173c9f9ed9d27b8812ad52391cd71047eb08
+$ docker container ls -a
+CONTAINER ID   IMAGE                     COMMAND                  CREATED         STATUS                       PORTS     NAMES
+a8a1c87ae0b5   debian_php_apache_image   "/bin/sh -c '/usr/sb…"   4 seconds ago   Exited (127) 3 seconds ago             test20211022
+$
+```
+起動に失敗した。  
+常駐するはずが、終了している。  
+
+```terminal
+$ docker container start test20211022
+test20211022
+$ docker container ls -a
+CONTAINER ID   IMAGE                     COMMAND                  CREATED         STATUS                       PORTS     NAMES
+a8a1c87ae0b5   debian_php_apache_image   "/bin/sh -c '/usr/sb…"   4 minutes ago   Exited (127) 3 seconds ago             test20211022
+$
+```
+悲しい。  
+
+以下、`RUN`を分割したがだめだった。
+```terminal
+$ cat Dockerfile
+# 以下、デビアンイメージを使う。
+FROM debian
+
+# 以下、ポート80番を使って通信する。
+EXPOSE 80
+
+	# 以下、5つのコマンドを1行にまとめて実行する。
+		# aptパッケージのアップデート
+		# ApacheとPHPをインストール。
+		# パッケージの削除。
+		# パッケージの削除(中間ファイルの削除)。
+		# 自前で用意する*.phpファイルを優先するため、既存ファイルを削除する。
+RUN apt update
+RUN apt install -y apache2 php libapache2-mod-php
+RUN apt clean
+RUN rm -rf /var/lib/apt/lists/*
+RUN rm /var/www/html/index.html
+
+	# 用意したPHPファイルを配置する。
+COPY index.php /var/www/html/
+
+	# フォアグラウンド実行指示。
+CMD /usr/sbin/apachect1 -DFOREGROUND
+$ docker build . -t debian_php_apache_image3
+[+] Building 89.1s (12/12) FINISHED
+ => [internal] load build definition from Dockerfile                                                                        0.1s
+ => => transferring dockerfile: 824B                                                                                        0.0s
+ => [internal] load .dockerignore                                                                                           0.0s
+ => => transferring context: 2B                                                                                             0.0s
+ => [internal] load metadata for docker.io/library/debian:latest                                                            0.0s
+ => CACHED [1/7] FROM docker.io/library/debian                                                                              0.0s
+ => [internal] load build context                                                                                           0.0s
+ => => transferring context: 30B                                                                                            0.0s
+ => [2/7] RUN apt update                                                                                                    4.2s
+ => [3/7] RUN apt install -y apache2 php libapache2-mod-php                                                                78.4s
+ => [4/7] RUN apt clean                                                                                                     0.5s
+ => [5/7] RUN rm -rf /var/lib/apt/lists/*                                                                                   0.5s
+ => [6/7] RUN rm /var/www/html/index.html                                                                                   0.6s
+ => [7/7] COPY index.php /var/www/html/                                                                                     0.1s
+ => exporting to image                                                                                                      4.4s
+ => => exporting layers                                                                                                     4.4s
+ => => writing image sha256:92af1556bda98446a9ae8e856ccde8cab984130cbde9f5356de240d286ea533f                                0.0s
+ => => naming to docker.io/library/debian_php_apache_image3                                                                 0.0s
+
+Use 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them
+$ docker run -dit --name test20211022 -p 8080:80 debian_php_apache_image3
+1bfd4a19bcd6bc84db409653b4fce21a8c1245efbd310166c7b17b5d7de8779c
+$ docker container ls -a
+CONTAINER ID   IMAGE                      COMMAND                  CREATED          STATUS                        PORTS     NAMES
+1bfd4a19bcd6   debian_php_apache_image3   "/bin/sh -c '/usr/sb…"   12 seconds ago   Exited (127) 11 seconds ago             test20211022
+$
+$ cat Dockerfile
+FROM debian
+EXPOSE 80
+RUN apt update
+RUN apt install -y apache2 php libapache2-mod-php
+RUN apt clean
+RUN rm -rf /var/lib/apt/lists/*
+RUN rm /var/www/html/index.html
+COPY index.php /var/www/html/
+CMD /usr/sbin/apachect1 -DFOREGROUND
+$ docker build . -t debian_php_apache_image4
+[+] Building 0.2s (12/12) FINISHED
+ => [internal] load build definition from Dockerfile                                                                        0.0s
+ => => transferring dockerfile: 276B                                                                                        0.0s
+ => [internal] load .dockerignore                                                                                           0.0s
+ => => transferring context: 2B                                                                                             0.0s
+ => [internal] load metadata for docker.io/library/debian:latest                                                            0.0s
+ => [1/7] FROM docker.io/library/debian                                                                                     0.0s
+ => [internal] load build context                                                                                           0.0s
+ => => transferring context: 30B                                                                                            0.0s
+ => CACHED [2/7] RUN apt update                                                                                             0.0s
+ => CACHED [3/7] RUN apt install -y apache2 php libapache2-mod-php                                                          0.0s
+ => CACHED [4/7] RUN apt clean                                                                                              0.0s
+ => CACHED [5/7] RUN rm -rf /var/lib/apt/lists/*                                                                            0.0s
+ => CACHED [6/7] RUN rm /var/www/html/index.html                                                                            0.0s
+ => CACHED [7/7] COPY index.php /var/www/html/                                                                              0.0s
+ => exporting to image                                                                                                      0.0s
+ => => exporting layers                                                                                                     0.0s
+ => => writing image sha256:92af1556bda98446a9ae8e856ccde8cab984130cbde9f5356de240d286ea533f                                0.0s
+ => => naming to docker.io/library/debian_php_apache_image4                                                                 0.0s
+
+Use 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them
+$ docker run -dit --name test20211022 -p 8080:80 debian_php_apache_image4
+9a9f646a5ee2b2cbb6de5497eaa8bfd0a690c8eb3879b4b56cf838c5a0c5c07d
+$ docker container ls -a
+CONTAINER ID   IMAGE                      COMMAND                  CREATED         STATUS                       PORTS     NAMES
+9a9f646a5ee2   debian_php_apache_image4   "/bin/sh -c '/usr/sb…"   7 seconds ago   Exited (127) 6 seconds ago             test20211022
+$
+```
 
 
 <a id="dockerCloudInfrastructure100007"></a>
