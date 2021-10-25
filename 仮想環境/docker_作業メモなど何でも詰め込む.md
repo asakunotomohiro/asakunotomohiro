@@ -1256,529 +1256,272 @@ $ tarview exported.tar	←☆中身の確認。
 -rwxr-xr-x  0 0      0           0 10 24 23:59 .dockerenv
 drwxr-xr-x  0 0      0           0  8 27 20:05 bin/
 lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/arch -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/ash -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/base64 -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/bbconfig -> /bin/busybox
--rwxr-xr-x  0 0      0      829000  6 30 01:21 bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/cat -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/chgrp -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/chmod -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/chown -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/cp -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/date -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/dd -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/df -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/dmesg -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/dnsdomainname -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/dumpkmap -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/echo -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/ed -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/egrep -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/false -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/fatattr -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/fdflush -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/fgrep -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/fsync -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/getopt -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/grep -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/gunzip -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/gzip -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/hostname -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/ionice -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/iostat -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/ipcalc -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/kbd_mode -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/kill -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/link -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/linux32 -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/linux64 -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/ln -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/login -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/ls -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/lzop -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/makemime -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/mkdir -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/mknod -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/mktemp -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/more -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/mount -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/mountpoint -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/mpstat -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/mv -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/netstat -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/nice -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/pidof -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/ping -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/ping6 -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/pipe_progress -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/printenv -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/ps -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/pwd -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/reformime -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/rev -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/rm -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/rmdir -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/run-parts -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/sed -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/setpriv -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/setserial -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/sh -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/sleep -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/stat -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/stty -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/su -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/sync -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/tar -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/touch -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/true -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/umount -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/uname -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/usleep -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/watch -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 bin/zcat -> /bin/busybox
-drwxr-xr-x  0 0      0           0 10 24 23:59 dev/
--rwxr-xr-x  0 0      0           0 10 24 23:59 dev/console
-drwxr-xr-x  0 0      0           0 10 24 23:59 dev/pts/
-drwxr-xr-x  0 0      0           0 10 24 23:59 dev/shm/
-drwxr-xr-x  0 0      0           0 10 24 23:59 etc/
--rw-r--r--  0 0      0           7  8 27 20:05 etc/alpine-release
-drwxr-xr-x  0 0      0           0 10 23 12:20 etc/apk/
--rw-r--r--  0 0      0           7  8 27 20:05 etc/apk/arch
-drwxr-xr-x  0 0      0           0 10 23 12:20 etc/apk/keys/
--rw-r--r--  0 0      0         451 10 19 02:55 etc/apk/keys/alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub
--rw-r--r--  0 0      0         451 10 19 02:55 etc/apk/keys/alpine-devel@lists.alpinelinux.org-5243ef4b.rsa.pub
--rw-r--r--  0 0      0         451 10 19 02:55 etc/apk/keys/alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub
--rw-r--r--  0 0      0         800 10 19 02:55 etc/apk/keys/alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub
--rw-r--r--  0 0      0         800 10 19 02:55 etc/apk/keys/alpine-devel@lists.alpinelinux.org-61666e3f.rsa.pub
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/apk/protected_paths.d/
--rw-r--r--  0 0      0         103  8 27 20:05 etc/apk/repositories
--rw-r--r--  0 0      0          59 10 23 12:20 etc/apk/world
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/conf.d/
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/crontabs/
--rw-------  0 0      0         283  7 10 21:36 etc/crontabs/root
--rw-r--r--  0 0      0          89  7 10 21:36 etc/fstab
--rw-r--r--  0 0      0         697  7 10 21:36 etc/group
--rwxr-xr-x  0 0      0           0 10 24 23:59 etc/hostname
--rwxr-xr-x  0 0      0           0 10 24 23:59 etc/hosts
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/init.d/
--rw-r--r--  0 0      0         570  7 10 21:36 etc/inittab
--rw-r--r--  0 0      0          54  8 27 20:05 etc/issue
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/logrotate.d/
--rw-r--r--  0 0      0         140  6 30 01:21 etc/logrotate.d/acpid
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/modprobe.d/
--rw-r--r--  0 0      0        1545  7 10 21:36 etc/modprobe.d/aliases.conf
--rw-r--r--  0 0      0        1998  7 10 21:36 etc/modprobe.d/blacklist.conf
--rw-r--r--  0 0      0         122  7 10 21:36 etc/modprobe.d/i386.conf
--rw-r--r--  0 0      0          91  7 10 21:36 etc/modprobe.d/kms.conf
--rw-r--r--  0 0      0          15  7 10 21:36 etc/modules
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/modules-load.d/
--rw-r--r--  0 0      0         283  7 10 21:36 etc/motd
-lrwxrwxrwx  0 0      0           0 10 24 23:59 etc/mtab -> /proc/mounts
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/network/
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/network/if-down.d/
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/network/if-post-down.d/
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/network/if-post-up.d/
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/network/if-pre-down.d/
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/network/if-pre-up.d/
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/network/if-up.d/
--rwxrwxr-x  0 0      0         265  6 30 01:21 etc/network/if-up.d/dad
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/opt/
--rw-r--r--  0 0      0         164  8 27 20:05 etc/os-release
--rw-r--r--  0 0      0        1172  7 10 21:36 etc/passwd
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/periodic/
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/periodic/15min/
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/periodic/daily/
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/periodic/hourly/
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/periodic/monthly/
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/periodic/weekly/
--rw-r--r--  0 0      0         877  7 10 21:36 etc/profile
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/profile.d/
--rw-r--r--  0 0      0         249  7 10 21:36 etc/profile.d/README
--rw-r--r--  0 0      0         295  7 10 21:36 etc/profile.d/color_prompt.sh.disabled
--rw-r--r--  0 0      0          61  7 10 21:36 etc/profile.d/locale.sh
--rw-r--r--  0 0      0        2932  7 10 21:36 etc/protocols
--rwxr-xr-x  0 0      0           0 10 24 23:59 etc/resolv.conf
--rw-r--r--  0 0      0          98  6 30 01:21 etc/securetty
--rw-r--r--  0 0      0       12966  7 10 21:36 etc/services
--rw-r-----  0 0      42        422  8 27 20:05 etc/shadow
--rw-r--r--  0 0      0          38  7 10 21:36 etc/shells
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/ssl/
-lrwxrwxrwx  0 0      0           0  8 27 20:05 etc/ssl/cert.pem -> certs/ca-certificates.crt
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/ssl/certs/
--rw-r--r--  0 0      0      214057 10 25  2020 etc/ssl/certs/ca-certificates.crt
--rw-r--r--  0 0      0         412  8 25 00:52 etc/ssl/ct_log_list.cnf
--rw-r--r--  0 0      0         412  8 25 00:52 etc/ssl/ct_log_list.cnf.dist
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/ssl/misc/
--rwxr-xr-x  0 0      0        7598  8 25 00:52 etc/ssl/misc/CA.pl
-lrwxrwxrwx  0 0      0           0  8 27 20:05 etc/ssl/misc/tsget -> tsget.pl
--rwxr-xr-x  0 0      0        6579  8 25 00:52 etc/ssl/misc/tsget.pl
--rw-r--r--  0 0      0       10909  8 25 00:52 etc/ssl/openssl.cnf
--rw-r--r--  0 0      0       10909  8 25 00:52 etc/ssl/openssl.cnf.dist
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/ssl/private/
--rw-r--r--  0 0      0          53  7 10 21:36 etc/sysctl.conf
-drwxr-xr-x  0 0      0           0  8 27 20:05 etc/sysctl.d/
--rw-r--r--  0 0      0        5306  6 30 01:21 etc/udhcpd.conf
-drwxr-xr-x  0 0      0           0  8 27 20:05 home/
-drwxr-xr-x  0 0      0           0  8 27 20:05 lib/
-drwxr-xr-x  0 0      0           0  8 27 20:05 lib/apk/
-drwxr-xr-x  0 0      0           0 10 23 12:20 lib/apk/db/
--rw-r--r--  0 0      0       14047 10 23 12:20 lib/apk/db/installed
--rw-------  0 0      0           0  8 27 20:05 lib/apk/db/lock
--rw-r--r--  0 0      0       11264 10 23 12:20 lib/apk/db/scripts.tar
--rw-r--r--  0 0      0          76 10 23 12:20 lib/apk/db/triggers
-drwxr-xr-x  0 0      0           0  8 27 20:05 lib/firmware/
--rwxr-xr-x  0 0      0      604744  5  9 23:35 lib/ld-musl-x86_64.so.1
--rwxr-xr-x  0 0      0      183936  8  4 03:40 lib/libapk.so.3.12.0
-lrwxrwxrwx  0 0      0           0  8 27 20:05 lib/libc.musl-x86_64.so.1 -> ld-musl-x86_64.so.1
--rwxr-xr-x  0 0      0     2605752  8 25 00:52 lib/libcrypto.so.1.1
--rwxr-xr-x  0 0      0      523752  8 25 00:52 lib/libssl.so.1.1
-lrwxrwxrwx  0 0      0           0  8 27 20:05 lib/libz.so.1 -> libz.so.1.2.11
--rwxr-xr-x  0 0      0      100168  8 26  2019 lib/libz.so.1.2.11
-drwxr-xr-x  0 0      0           0  8 27 20:05 lib/mdev/
-drwxr-xr-x  0 0      0           0  8 27 20:05 lib/modules-load.d/
-drwxr-xr-x  0 0      0           0  8 27 20:05 lib/sysctl.d/
--rw-r--r--  0 0      0        1278  7 10 21:36 lib/sysctl.d/00-alpine.conf
-drwxr-xr-x  0 0      0           0  8 27 20:05 media/
-drwxr-xr-x  0 0      0           0  8 27 20:05 media/cdrom/
-drwxr-xr-x  0 0      0           0  8 27 20:05 media/floppy/
-drwxr-xr-x  0 0      0           0  8 27 20:05 media/usb/
-drwxr-xr-x  0 0      0           0  8 27 20:05 mnt/
-drwxr-xr-x  0 0      0           0  8 27 20:05 opt/
-dr-xr-xr-x  0 0      0           0  8 27 20:05 proc/
-drwx------  0 0      0           0 10 23 12:19 root/
--rw-------  0 0      0         160 10 23 12:23 root/.ash_history
-drwxr-xr-x  0 0      0           0  8 27 20:05 run/
-drwxr-xr-x  0 0      0           0  8 27 20:05 sbin/
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/acpid -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/adjtimex -> /bin/busybox
--rwxr-xr-x  0 0      0       69712  8  4 03:40 sbin/apk
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/arp -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/blkid -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/blockdev -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/depmod -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/fbsplash -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/fdisk -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/findfs -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/fsck -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/fstrim -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/getty -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/halt -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/hwclock -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/ifconfig -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/ifdown -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/ifenslave -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/ifup -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/init -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/inotifyd -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/insmod -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/ip -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/ipaddr -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/iplink -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/ipneigh -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/iproute -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/iprule -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/iptunnel -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/klogd -> /bin/busybox
--rwxr-xr-x  0 0      0         393  5  9 23:35 sbin/ldconfig
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/loadkmap -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/logread -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/losetup -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/lsmod -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/mdev -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/mkdosfs -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/mkfs.vfat -> /bin/busybox
--rwxr-xr-x  0 0      0       13984  7 10 21:36 sbin/mkmntdirs
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/mkswap -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/modinfo -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/modprobe -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/nameif -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/nologin -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/pivot_root -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/poweroff -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/raidautorun -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/reboot -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/rmmod -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/route -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/setconsole -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/slattach -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/swapoff -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/swapon -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/switch_root -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/sysctl -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/syslogd -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/tunctl -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/udhcpc -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/vconfig -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 sbin/watchdog -> /bin/busybox
-drwxr-xr-x  0 0      0           0  8 27 20:05 srv/
-drwxr-xr-x  0 0      0           0  8 27 20:05 sys/
-drwxrwxrwt  0 0      0           0  8 27 20:05 tmp/
-drwxr-xr-x  0 0      0           0  8 27 20:05 usr/
-drwxr-xr-x  0 0      0           0  8 27 20:05 usr/bin/
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/[ -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/[[ -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/awk -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/basename -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/bc -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/beep -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/blkdiscard -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/bunzip2 -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/bzcat -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/bzip2 -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/cal -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/chvt -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/cksum -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/clear -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/cmp -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/comm -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/cpio -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/crontab -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/cryptpw -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/cut -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/dc -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/deallocvt -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/diff -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/dirname -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/dos2unix -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/du -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/eject -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/env -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/expand -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/expr -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/factor -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/fallocate -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/find -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/flock -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/fold -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/free -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/fuser -> /bin/busybox
--rwxr-xr-x  0 0      0       36504  5  9 23:35 usr/bin/getconf
--rwxr-xr-x  0 0      0       53408  5  9 23:35 usr/bin/getent
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/groups -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/hd -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/head -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/hexdump -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/hostid -> /bin/busybox
--rwxr-xr-x  0 0      0       25240  5  9 23:35 usr/bin/iconv
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/id -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/install -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/ipcrm -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/ipcs -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/killall -> /bin/busybox
--rwxr-xr-x  0 0      0          52  5  9 23:35 usr/bin/ldd
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/less -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/logger -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/lsof -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/lsusb -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/lzcat -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/lzma -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/lzopcat -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/md5sum -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/mesg -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/microcom -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/mkfifo -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/mkpasswd -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/nc -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/nl -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/nmeter -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/nohup -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/nproc -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/nsenter -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/nslookup -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/od -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/openvt -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/passwd -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/paste -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/pgrep -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/pkill -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/pmap -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/printf -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/pscan -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/pstree -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/pwdx -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/readlink -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/realpath -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/renice -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/reset -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/resize -> /bin/busybox
--rwxr-xr-x  0 0      0       79648  6 11 17:11 usr/bin/scanelf
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/seq -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/setkeycodes -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/setsid -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/sha1sum -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/sha256sum -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/sha3sum -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/sha512sum -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/showkey -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/shred -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/shuf -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/sort -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/split -> /bin/busybox
--rwxr-xr-x  0 0      0       13984  6 30 01:21 usr/bin/ssl_client
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/strings -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/sum -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/tac -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/tail -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/tee -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/test -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/time -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/timeout -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/top -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/tr -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/traceroute -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/traceroute6 -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/truncate -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/tty -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/ttysize -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/udhcpc6 -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/unexpand -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/uniq -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/unix2dos -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/unlink -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/unlzma -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/unlzop -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/unshare -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/unxz -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/unzip -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/uptime -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/uudecode -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/uuencode -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/vi -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/vlock -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/volname -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/wc -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/wget -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/which -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/whoami -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/whois -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/xargs -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/xxd -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/xzcat -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/bin/yes -> /bin/busybox
-drwxr-xr-x  0 0      0           0  8 27 20:05 usr/lib/
-drwxr-xr-x  0 0      0           0  8 27 20:05 usr/lib/engines-1.1/
--rwxr-xr-x  0 0      0       22792  8 25 00:52 usr/lib/engines-1.1/afalg.so
--rwxr-xr-x  0 0      0       13880  8 25 00:52 usr/lib/engines-1.1/capi.so
--rwxr-xr-x  0 0      0       26536  8 25 00:52 usr/lib/engines-1.1/padlock.so
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/lib/libcrypto.so.1.1 -> ../../lib/libcrypto.so.1.1
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/lib/libssl.so.1.1 -> ../../lib/libssl.so.1.1
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/lib/libtls.so.2 -> libtls.so.2.0.3
--rwxr-xr-x  0 0      0       71416  8  5 20:05 usr/lib/libtls.so.2.0.3
-drwxr-xr-x  0 0      0           0  8 27 20:05 usr/lib/modules-load.d/
-drwxr-xr-x  0 0      0           0  8 27 20:05 usr/local/
-drwxr-xr-x  0 0      0           0  8 27 20:05 usr/local/bin/
-drwxr-xr-x  0 0      0           0  8 27 20:05 usr/local/lib/
-drwxr-xr-x  0 0      0           0  8 27 20:05 usr/local/share/
-drwxr-xr-x  0 0      0           0  8 27 20:05 usr/sbin/
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/add-shell -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/addgroup -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/adduser -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/arping -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/brctl -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/chpasswd -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/chroot -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/crond -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/delgroup -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/deluser -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/ether-wake -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/fbset -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/killall5 -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/loadfont -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/nanddump -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/nandwrite -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/nbd-client -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/ntpd -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/partprobe -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/rdate -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/rdev -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/readahead -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/remove-shell -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/rfkill -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/sendmail -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/setfont -> /bin/busybox
-lrwxrwxrwx  0 0      0           0  8 27 20:05 usr/sbin/setlogcons -> /bin/busybox
-drwxr-xr-x  0 0      0           0  8 27 20:05 usr/share/
-drwxr-xr-x  0 0      0           0  8 27 20:05 usr/share/apk/
-drwxr-xr-x  0 0      0           0 10 23 12:20 usr/share/apk/keys/
-drwxr-xr-x  0 0      0           0 10 23 12:20 usr/share/apk/keys/aarch64/
-lrwxrwxrwx  0 0      0           0 10 23 12:20 usr/share/apk/keys/aarch64/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub -> ../alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub
-lrwxrwxrwx  0 0      0           0 10 23 12:20 usr/share/apk/keys/aarch64/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub -> ../alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub
--rw-r--r--  0 0      0         451 10 19 02:55 usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub
--rw-r--r--  0 0      0         451 10 19 02:55 usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-5243ef4b.rsa.pub
--rw-r--r--  0 0      0         451 10 19 02:55 usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub
--rw-r--r--  0 0      0         451 10 19 02:55 usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub
--rw-r--r--  0 0      0         451 10 19 02:55 usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub
--rw-r--r--  0 0      0         451 10 19 02:55 usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-58cbb476.rsa.pub
--rw-r--r--  0 0      0         451 10 19 02:55 usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-58e4f17d.rsa.pub
--rw-r--r--  0 0      0         451 10 19 02:55 usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-5e69ca50.rsa.pub
--rw-r--r--  0 0      0         451 10 19 02:55 usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-60ac2099.rsa.pub
--rw-r--r--  0 0      0         800 10 19 02:55 usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub
--rw-r--r--  0 0      0         800 10 19 02:55 usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-61666e3f.rsa.pub
--rw-r--r--  0 0      0         800 10 19 02:55 usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616a9724.rsa.pub
--rw-r--r--  0 0      0         800 10 19 02:55 usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616abc23.rsa.pub
--rw-r--r--  0 0      0         800 10 19 02:55 usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616ac3bc.rsa.pub
--rw-r--r--  0 0      0         800 10 19 02:55 usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616adfeb.rsa.pub
--rw-r--r--  0 0      0         800 10 19 02:55 usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub
--rw-r--r--  0 0      0         800 10 19 02:55 usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616db30d.rsa.pub
-drwxr-xr-x  0 0      0           0 10 23 12:20 usr/share/apk/keys/armhf/
-lrwxrwxrwx  0 0      0           0 10 23 12:20 usr/share/apk/keys/armhf/alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub -> ../alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub
-lrwxrwxrwx  0 0      0           0 10 23 12:20 usr/share/apk/keys/armhf/alpine-devel@lists.alpinelinux.org-616a9724.rsa.pub -> ../alpine-devel@lists.alpinelinux.org-616a9724.rsa.pub
-drwxr-xr-x  0 0      0           0 10 23 12:20 usr/share/apk/keys/armv7/
-lrwxrwxrwx  0 0      0           0 10 23 12:20 usr/share/apk/keys/armv7/alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub -> ../alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub
-lrwxrwxrwx  0 0      0           0 10 23 12:20 usr/share/apk/keys/armv7/alpine-devel@lists.alpinelinux.org-616adfeb.rsa.pub -> ../alpine-devel@lists.alpinelinux.org-616adfeb.rsa.pub
-drwxr-xr-x  0 0      0           0 10 23 12:20 usr/share/apk/keys/mips64/
-lrwxrwxrwx  0 0      0           0 10 23 12:20 usr/share/apk/keys/mips64/alpine-devel@lists.alpinelinux.org-5e69ca50.rsa.pub -> ../alpine-devel@lists.alpinelinux.org-5e69ca50.rsa.pub
-drwxr-xr-x  0 0      0           0 10 23 12:20 usr/share/apk/keys/ppc64le/
-lrwxrwxrwx  0 0      0           0 10 23 12:20 usr/share/apk/keys/ppc64le/alpine-devel@lists.alpinelinux.org-58cbb476.rsa.pub -> ../alpine-devel@lists.alpinelinux.org-58cbb476.rsa.pub
-lrwxrwxrwx  0 0      0           0 10 23 12:20 usr/share/apk/keys/ppc64le/alpine-devel@lists.alpinelinux.org-616abc23.rsa.pub -> ../alpine-devel@lists.alpinelinux.org-616abc23.rsa.pub
-drwxr-xr-x  0 0      0           0 10 23 12:20 usr/share/apk/keys/riscv64/
-lrwxrwxrwx  0 0      0           0 10 23 12:20 usr/share/apk/keys/riscv64/alpine-devel@lists.alpinelinux.org-60ac2099.rsa.pub -> ../alpine-devel@lists.alpinelinux.org-60ac2099.rsa.pub
-lrwxrwxrwx  0 0      0           0 10 23 12:20 usr/share/apk/keys/riscv64/alpine-devel@lists.alpinelinux.org-616db30d.rsa.pub -> ../alpine-devel@lists.alpinelinux.org-616db30d.rsa.pub
-drwxr-xr-x  0 0      0           0 10 23 12:20 usr/share/apk/keys/s390x/
-lrwxrwxrwx  0 0      0           0 10 23 12:20 usr/share/apk/keys/s390x/alpine-devel@lists.alpinelinux.org-58e4f17d.rsa.pub -> ../alpine-devel@lists.alpinelinux.org-58e4f17d.rsa.pub
-lrwxrwxrwx  0 0      0           0 10 23 12:20 usr/share/apk/keys/s390x/alpine-devel@lists.alpinelinux.org-616ac3bc.rsa.pub -> ../alpine-devel@lists.alpinelinux.org-616ac3bc.rsa.pub
-drwxr-xr-x  0 0      0           0 10 23 12:20 usr/share/apk/keys/x86/
-lrwxrwxrwx  0 0      0           0 10 23 12:20 usr/share/apk/keys/x86/alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub -> ../alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub
-lrwxrwxrwx  0 0      0           0 10 23 12:20 usr/share/apk/keys/x86/alpine-devel@lists.alpinelinux.org-5243ef4b.rsa.pub -> ../alpine-devel@lists.alpinelinux.org-5243ef4b.rsa.pub
-lrwxrwxrwx  0 0      0           0 10 23 12:20 usr/share/apk/keys/x86/alpine-devel@lists.alpinelinux.org-61666e3f.rsa.pub -> ../alpine-devel@lists.alpinelinux.org-61666e3f.rsa.pub
-drwxr-xr-x  0 0      0           0 10 23 12:20 usr/share/apk/keys/x86_64/
-lrwxrwxrwx  0 0      0           0 10 23 12:20 usr/share/apk/keys/x86_64/alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub -> ../alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub
-lrwxrwxrwx  0 0      0           0 10 23 12:20 usr/share/apk/keys/x86_64/alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub -> ../alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub
-lrwxrwxrwx  0 0      0           0 10 23 12:20 usr/share/apk/keys/x86_64/alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub -> ../alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub
-drwxr-xr-x  0 0      0           0  8 27 20:05 usr/share/man/
-drwxr-xr-x  0 0      0           0  8 27 20:05 usr/share/misc/
-drwxr-xr-x  0 0      0           0  8 27 20:05 usr/share/udhcpc/
--rwxr-xr-x  0 0      0        3685  6 30 01:21 usr/share/udhcpc/default.script
-drwxr-xr-x  0 0      0           0  8 27 20:05 var/
-drwxr-xr-x  0 0      0           0  8 27 20:05 var/cache/
-drwxr-xr-x  0 0      0           0 10 23 12:20 var/cache/apk/
--rw-r--r--  0 0      0      636942 10 23 12:20 var/cache/apk/APKINDEX.406b1341.tar.gz
--rw-r--r--  0 0      0     1512654 10 23 12:20 var/cache/apk/APKINDEX.a251b1f2.tar.gz
-drwxr-xr-x  0 0      0           0  8 27 20:05 var/cache/misc/
-dr-xr-xr-x  0 0      0           0  8 27 20:05 var/empty/
-drwxr-xr-x  0 0      0           0  8 27 20:05 var/lib/
-drwxr-xr-x  0 0      0           0  8 27 20:05 var/lib/apk/
-drwxr-xr-x  0 0      0           0  8 27 20:05 var/lib/misc/
-drwxr-xr-x  0 0      0           0  8 27 20:05 var/lib/udhcpd/
-drwxr-xr-x  0 0      0           0  8 27 20:05 var/local/
-drwxr-xr-x  0 0      0           0  8 27 20:05 var/lock/
-drwxr-xr-x  0 0      0           0  8 27 20:05 var/lock/subsys/
-drwxr-xr-x  0 0      0           0  8 27 20:05 var/log/
-drwxr-xr-x  0 0      0           0  8 27 20:05 var/mail/
-drwxr-xr-x  0 0      0           0  8 27 20:05 var/opt/
-lrwxrwxrwx  0 0      0           0  8 27 20:05 var/run -> /run
-drwxr-xr-x  0 0      0           0  8 27 20:05 var/spool/
-drwxr-xr-x  0 0      0           0  8 27 20:05 var/spool/cron/
-lrwxrwxrwx  0 0      0           0  8 27 20:05 var/spool/cron/crontabs -> /etc/crontabs
-lrwxrwxrwx  0 0      0           0  8 27 20:05 var/spool/mail -> /var/mail
+　　　・
+　　　・
+　　　・
 drwxrwxrwt  0 0      0           0  8 27 20:05 var/tmp/
 $ alias | grep tar
 alias tarview='tar tvf '
 $
 ```
-無茶苦茶長い。  
 これを元にインポートすれば復元できるようだが、`docker run`できないとのことで、使われない技術だそうだ。  
 ファイルを取り出すときに使うそうで、コンテナやイメージとして使いたいためでは無いのだろう。  
+
+
+<a name="dockerCloudInfrastructure100008dockerhubregister"></a>
+#### Docker Hubへの登録
+いったん省略(登録作業部分)。  
+
+<a name="dockerCloudInfrastructure100008dockerhubtopush"></a>
+#### Docker HubへのPush
+とりあえず作業記録として登録(Push)してみた。  
+
+以下、その作業。
+```terminal
+$ docker image ls
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+mycustome    latest    894638b0e4d0   23 hours ago   7.78MB	←☆これをPushしたい。
+openjdk                   latest    655a64be4fd7   5 days ago     471MB
+clearlinux                latest    29a4eb483fbc   6 days ago     209MB
+archlinux                 latest    889c603fe707   6 days ago     384MB
+mariadb                   latest    12e05d5da3c5   9 days ago     409MB
+mongo                     latest    fefd78e9381a   9 days ago     699MB
+ubuntu                    latest    ba6acccedd29   9 days ago     72.8MB
+php                       latest    5fd676aeba6e   10 days ago    476MB
+openjdk                   <none>    744cf265878b   11 days ago    471MB
+tomcat                    latest    4ce9babdd885   12 days ago    680MB
+ruby                      latest    090e42145ec2   12 days ago    881MB
+python                    latest    c05c608cfa20   12 days ago    915MB
+perl                      latest    54c85145592c   12 days ago    860MB
+golang                    latest    9f8b89ee4475   12 days ago    941MB
+gcc                       latest    5ea684dc9701   12 days ago    1.23GB
+wordpress                 latest    078a5bda8e50   12 days ago    618MB
+mysql                     5.7       8a8a506ccfdc   12 days ago    448MB
+mysql                     latest    9da615fced53   12 days ago    514MB
+rust                      latest    85a8e7ff6b81   12 days ago    1.25GB
+httpd                     2.4       d54056386fbb   12 days ago    138MB
+httpd                     latest    d54056386fbb   12 days ago    138MB
+postgres                  latest    d191afba1bb1   13 days ago    374MB
+debian                    latest    f776cfb21b5e   13 days ago    124MB
+fedora                    latest    0e58495b280f   3 weeks ago    178MB
+centos                    latest    5d0da3dc9764   5 weeks ago    231MB
+busybox                   latest    16ea53ea7c65   5 weeks ago    1.24MB
+bash                      latest    8856ae160078   8 weeks ago    12.9MB
+alpine                    latest    14119a10abf4   8 weeks ago    5.6MB
+$ docker tag mycustome asakunotomohiro/example	←☆アカウント名に紐付けるための名前変更。
+$ docker image ls
+REPOSITORY                TAG       IMAGE ID       CREATED        SIZE
+asakunotomohiro/example   latest    894638b0e4d0   23 hours ago   7.78MB	←☆名前変更後。
+mycustome                 latest    894638b0e4d0   23 hours ago   7.78MB	←☆変更前のがそのまま残っているのは、コンテナが起動中だから？それとも残るのが普通？
+openjdk                   latest    655a64be4fd7   5 days ago     471MB
+clearlinux                latest    29a4eb483fbc   6 days ago     209MB
+archlinux                 latest    889c603fe707   6 days ago     384MB
+mariadb                   latest    12e05d5da3c5   9 days ago     409MB
+mongo                     latest    fefd78e9381a   9 days ago     699MB
+ubuntu                    latest    ba6acccedd29   9 days ago     72.8MB
+php                       latest    5fd676aeba6e   10 days ago    476MB
+openjdk                   <none>    744cf265878b   11 days ago    471MB
+tomcat                    latest    4ce9babdd885   12 days ago    680MB
+ruby                      latest    090e42145ec2   12 days ago    881MB
+python                    latest    c05c608cfa20   12 days ago    915MB
+perl                      latest    54c85145592c   12 days ago    860MB
+golang                    latest    9f8b89ee4475   12 days ago    941MB
+gcc                       latest    5ea684dc9701   12 days ago    1.23GB
+wordpress                 latest    078a5bda8e50   12 days ago    618MB
+mysql                     5.7       8a8a506ccfdc   12 days ago    448MB
+mysql                     latest    9da615fced53   12 days ago    514MB
+rust                      latest    85a8e7ff6b81   12 days ago    1.25GB
+httpd                     2.4       d54056386fbb   12 days ago    138MB
+httpd                     latest    d54056386fbb   12 days ago    138MB
+postgres                  latest    d191afba1bb1   13 days ago    374MB
+debian                    latest    f776cfb21b5e   13 days ago    124MB
+fedora                    latest    0e58495b280f   3 weeks ago    178MB
+centos                    latest    5d0da3dc9764   5 weeks ago    231MB
+busybox                   latest    16ea53ea7c65   5 weeks ago    1.24MB
+bash                      latest    8856ae160078   8 weeks ago    12.9MB
+alpine                    latest    14119a10abf4   8 weeks ago    5.6MB
+$ cat ~/.docker/config.json	←☆アカウント情報が載っかるファイル。
+{
+  "credsStore" : "desktop",
+  "auths" : {
+
+  }
+}
+$ docker login	←☆ログイン実施。
+Login with your Docker ID to push and pull images from Docker Hub. If you don't have a Docker ID, head over to https://hub.docker.com to create one.
+Username: asakunotomohiro
+Password: Password
+Login Succeeded
+$ cat ~/.docker/config.json	←☆アカウント情報が載っかった。
+{
+    "auths": {
+        "https://index.docker.io/v1/": {}
+    },
+    "credsStore": "desktop"
+}$ docker push asakunoomohiro/example	←☆DockerHubにプッシュ実施。
+Using default tag: latest
+The push refers to repository [docker.io/asakunotomohiro/example]
+87b17f8d6205: Pushed
+e2eb06d8af82: Mounted from library/bash
+latest: digest: sha256:0d84f63e6184faae76a62e489507beac2f0a9a3b1dd195847b7eee4ecd39a054 size: 739
+$
+```
+以上で、[Docker Hub](https://hub.docker.com/u/asakunotomohiro)への登録が完了した。  
+<https://hub.docker.com/r/asakunotomohiro/example>で閲覧できる。  
+`docker pull asakunotomohiro/example`で取得できる。  
+
+以下、実際にプル実施。
+```terminal
+$ docker image ls
+REPOSITORY                TAG       IMAGE ID       CREATED        SIZE
+asakunotomohiro/example   latest    894638b0e4d0   24 hours ago   7.78MB	←☆既存のイメージを削除する。
+mycustome                 latest    894638b0e4d0   24 hours ago   7.78MB
+openjdk                   latest    655a64be4fd7   5 days ago     471MB
+clearlinux                latest    29a4eb483fbc   6 days ago     209MB
+archlinux                 latest    889c603fe707   6 days ago     384MB
+mariadb                   latest    12e05d5da3c5   9 days ago     409MB
+mongo                     latest    fefd78e9381a   9 days ago     699MB
+ubuntu                    latest    ba6acccedd29   9 days ago     72.8MB
+php                       latest    5fd676aeba6e   10 days ago    476MB
+openjdk                   <none>    744cf265878b   11 days ago    471MB
+tomcat                    latest    4ce9babdd885   12 days ago    680MB
+ruby                      latest    090e42145ec2   12 days ago    881MB
+python                    latest    c05c608cfa20   12 days ago    915MB
+perl                      latest    54c85145592c   12 days ago    860MB
+golang                    latest    9f8b89ee4475   12 days ago    941MB
+gcc                       latest    5ea684dc9701   12 days ago    1.23GB
+wordpress                 latest    078a5bda8e50   12 days ago    618MB
+mysql                     5.7       8a8a506ccfdc   12 days ago    448MB
+mysql                     latest    9da615fced53   12 days ago    514MB
+rust                      latest    85a8e7ff6b81   12 days ago    1.25GB
+httpd                     2.4       d54056386fbb   12 days ago    138MB
+httpd                     latest    d54056386fbb   12 days ago    138MB
+postgres                  latest    d191afba1bb1   13 days ago    374MB
+debian                    latest    f776cfb21b5e   13 days ago    124MB
+fedora                    latest    0e58495b280f   3 weeks ago    178MB
+centos                    latest    5d0da3dc9764   5 weeks ago    231MB
+busybox                   latest    16ea53ea7c65   5 weeks ago    1.24MB
+bash                      latest    8856ae160078   8 weeks ago    12.9MB
+alpine                    latest    14119a10abf4   8 weeks ago    5.6MB
+$ docker image rm asakunotomohiro/example mycustome	←☆削除実施。
+Untagged: asakunotomohiro/example:latest
+Untagged: asakunotomohiro/example@sha256:0d84f63e6184faae76a62e489507beac2f0a9a3b1dd195847b7eee4ecd39a054
+Error response from daemon: conflict: unable to remove repository reference "mycustome" (must force) - container 5ae79a7823ec is using its referenced image 894638b0e4d0
+$ docker image ls
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+mycustome    latest    894638b0e4d0   24 hours ago   7.78MB	←☆コンテナが動いているため、消せないようだ。
+openjdk      latest    655a64be4fd7   5 days ago     471MB
+clearlinux   latest    29a4eb483fbc   6 days ago     209MB
+archlinux    latest    889c603fe707   6 days ago     384MB
+mariadb      latest    12e05d5da3c5   9 days ago     409MB
+mongo        latest    fefd78e9381a   9 days ago     699MB
+ubuntu       latest    ba6acccedd29   9 days ago     72.8MB
+php          latest    5fd676aeba6e   10 days ago    476MB
+openjdk      <none>    744cf265878b   11 days ago    471MB
+tomcat       latest    4ce9babdd885   12 days ago    680MB
+ruby         latest    090e42145ec2   12 days ago    881MB
+python       latest    c05c608cfa20   12 days ago    915MB
+perl         latest    54c85145592c   12 days ago    860MB
+golang       latest    9f8b89ee4475   12 days ago    941MB
+gcc          latest    5ea684dc9701   12 days ago    1.23GB
+wordpress    latest    078a5bda8e50   12 days ago    618MB
+mysql        5.7       8a8a506ccfdc   12 days ago    448MB
+mysql        latest    9da615fced53   12 days ago    514MB
+rust         latest    85a8e7ff6b81   12 days ago    1.25GB
+httpd        2.4       d54056386fbb   12 days ago    138MB
+httpd        latest    d54056386fbb   12 days ago    138MB
+postgres     latest    d191afba1bb1   13 days ago    374MB
+debian       latest    f776cfb21b5e   13 days ago    124MB
+fedora       latest    0e58495b280f   3 weeks ago    178MB
+centos       latest    5d0da3dc9764   5 weeks ago    231MB
+busybox      latest    16ea53ea7c65   5 weeks ago    1.24MB
+bash         latest    8856ae160078   8 weeks ago    12.9MB
+alpine       latest    14119a10abf4   8 weeks ago    5.6MB
+$ docker container ls -a
+CONTAINER ID   IMAGE       COMMAND     CREATED        STATUS        PORTS                  NAMES
+5ae79a7823ec   mycustome   "/bin/sh"   23 hours ago   Up 23 hours   0.0.0.0:8080->80/tcp   myhoge
+$ docker container rm -f myhoge
+myhoge
+$ docker image rm mycustome
+Untagged: mycustome:latest
+Deleted: sha256:894638b0e4d0148a68f5d399fd47628ced2fc19df0b94220b53e8b6ad4a7c0ec
+Deleted: sha256:5b934ece76c0fc1d1454ed00672a79932eee11c0371f93d4757bfa39c086c74e
+$ docker image ls	←☆ローカルにイメージが無いことを確認した。
+REPOSITORY   TAG       IMAGE ID       CREATED       SIZE
+openjdk      latest    655a64be4fd7   5 days ago    471MB
+clearlinux   latest    29a4eb483fbc   6 days ago    209MB
+archlinux    latest    889c603fe707   6 days ago    384MB
+mariadb      latest    12e05d5da3c5   9 days ago    409MB
+mongo        latest    fefd78e9381a   9 days ago    699MB
+ubuntu       latest    ba6acccedd29   9 days ago    72.8MB
+php          latest    5fd676aeba6e   10 days ago   476MB
+openjdk      <none>    744cf265878b   11 days ago   471MB
+tomcat       latest    4ce9babdd885   12 days ago   680MB
+ruby         latest    090e42145ec2   12 days ago   881MB
+python       latest    c05c608cfa20   12 days ago   915MB
+perl         latest    54c85145592c   12 days ago   860MB
+golang       latest    9f8b89ee4475   12 days ago   941MB
+gcc          latest    5ea684dc9701   12 days ago   1.23GB
+wordpress    latest    078a5bda8e50   12 days ago   618MB
+mysql        5.7       8a8a506ccfdc   12 days ago   448MB
+mysql        latest    9da615fced53   12 days ago   514MB
+rust         latest    85a8e7ff6b81   12 days ago   1.25GB
+httpd        2.4       d54056386fbb   12 days ago   138MB
+httpd        latest    d54056386fbb   12 days ago   138MB
+postgres     latest    d191afba1bb1   13 days ago   374MB
+debian       latest    f776cfb21b5e   13 days ago   124MB
+fedora       latest    0e58495b280f   3 weeks ago   178MB
+centos       latest    5d0da3dc9764   5 weeks ago   231MB
+busybox      latest    16ea53ea7c65   5 weeks ago   1.24MB
+bash         latest    8856ae160078   8 weeks ago   12.9MB
+alpine       latest    14119a10abf4   8 weeks ago   5.6MB
+$ docker pull asakunotomohiro/example	←☆プル実施。
+Using default tag: latest
+latest: Pulling from asakunotomohiro/example
+a0d0a0d46f8b: Already exists
+24bbb5e8d8a3: Pull complete
+Digest: sha256:0d84f63e6184faae76a62e489507beac2f0a9a3b1dd195847b7eee4ecd39a054
+Status: Downloaded newer image for asakunotomohiro/example:latest
+docker.io/asakunotomohiro/example:latest
+$ docker image ls
+REPOSITORY                TAG       IMAGE ID       CREATED        SIZE
+asakunotomohiro/example   latest    894638b0e4d0   24 hours ago   7.78MB	←☆取得できた。
+openjdk                   latest    655a64be4fd7   5 days ago     471MB
+clearlinux                latest    29a4eb483fbc   6 days ago     209MB
+archlinux                 latest    889c603fe707   6 days ago     384MB
+mariadb                   latest    12e05d5da3c5   9 days ago     409MB
+mongo                     latest    fefd78e9381a   9 days ago     699MB
+ubuntu                    latest    ba6acccedd29   9 days ago     72.8MB
+php                       latest    5fd676aeba6e   10 days ago    476MB
+openjdk                   <none>    744cf265878b   11 days ago    471MB
+tomcat                    latest    4ce9babdd885   12 days ago    680MB
+ruby                      latest    090e42145ec2   12 days ago    881MB
+python                    latest    c05c608cfa20   12 days ago    915MB
+perl                      latest    54c85145592c   12 days ago    860MB
+golang                    latest    9f8b89ee4475   12 days ago    941MB
+gcc                       latest    5ea684dc9701   12 days ago    1.23GB
+wordpress                 latest    078a5bda8e50   12 days ago    618MB
+mysql                     5.7       8a8a506ccfdc   12 days ago    448MB
+mysql                     latest    9da615fced53   12 days ago    514MB
+rust                      latest    85a8e7ff6b81   12 days ago    1.25GB
+httpd                     2.4       d54056386fbb   12 days ago    138MB
+httpd                     latest    d54056386fbb   12 days ago    138MB
+postgres                  latest    d191afba1bb1   13 days ago    374MB
+debian                    latest    f776cfb21b5e   13 days ago    124MB
+fedora                    latest    0e58495b280f   3 weeks ago    178MB
+centos                    latest    5d0da3dc9764   5 weeks ago    231MB
+busybox                   latest    16ea53ea7c65   5 weeks ago    1.24MB
+bash                      latest    8856ae160078   8 weeks ago    12.9MB
+alpine                    latest    14119a10abf4   8 weeks ago    5.6MB
+$
+```
+
+<a name="dockerCloudInfrastructure100008privateregistry"></a>
+#### プライベートレジストリ場所の作成
+作成見送り。  
+私には永遠に訪れないであろう価値観だと思う。  
+仕事で関わることもなさそう。  
+仕事で(いつ働き始める前提よ)？  
 
 
 <a id="dockerCloudInfrastructure100007"></a>
