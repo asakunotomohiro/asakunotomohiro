@@ -1281,65 +1281,11 @@ $
 $ docker image ls
 REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
 mycustome    latest    894638b0e4d0   23 hours ago   7.78MB	←☆これをPushしたい。
-openjdk                   latest    655a64be4fd7   5 days ago     471MB
-clearlinux                latest    29a4eb483fbc   6 days ago     209MB
-archlinux                 latest    889c603fe707   6 days ago     384MB
-mariadb                   latest    12e05d5da3c5   9 days ago     409MB
-mongo                     latest    fefd78e9381a   9 days ago     699MB
-ubuntu                    latest    ba6acccedd29   9 days ago     72.8MB
-php                       latest    5fd676aeba6e   10 days ago    476MB
-openjdk                   <none>    744cf265878b   11 days ago    471MB
-tomcat                    latest    4ce9babdd885   12 days ago    680MB
-ruby                      latest    090e42145ec2   12 days ago    881MB
-python                    latest    c05c608cfa20   12 days ago    915MB
-perl                      latest    54c85145592c   12 days ago    860MB
-golang                    latest    9f8b89ee4475   12 days ago    941MB
-gcc                       latest    5ea684dc9701   12 days ago    1.23GB
-wordpress                 latest    078a5bda8e50   12 days ago    618MB
-mysql                     5.7       8a8a506ccfdc   12 days ago    448MB
-mysql                     latest    9da615fced53   12 days ago    514MB
-rust                      latest    85a8e7ff6b81   12 days ago    1.25GB
-httpd                     2.4       d54056386fbb   12 days ago    138MB
-httpd                     latest    d54056386fbb   12 days ago    138MB
-postgres                  latest    d191afba1bb1   13 days ago    374MB
-debian                    latest    f776cfb21b5e   13 days ago    124MB
-fedora                    latest    0e58495b280f   3 weeks ago    178MB
-centos                    latest    5d0da3dc9764   5 weeks ago    231MB
-busybox                   latest    16ea53ea7c65   5 weeks ago    1.24MB
-bash                      latest    8856ae160078   8 weeks ago    12.9MB
-alpine                    latest    14119a10abf4   8 weeks ago    5.6MB
 $ docker tag mycustome asakunotomohiro/example	←☆アカウント名に紐付けるための名前変更。
 $ docker image ls
 REPOSITORY                TAG       IMAGE ID       CREATED        SIZE
 asakunotomohiro/example   latest    894638b0e4d0   23 hours ago   7.78MB	←☆名前変更後。
 mycustome                 latest    894638b0e4d0   23 hours ago   7.78MB	←☆変更前のがそのまま残っているのは、コンテナが起動中だから？それとも残るのが普通？
-openjdk                   latest    655a64be4fd7   5 days ago     471MB
-clearlinux                latest    29a4eb483fbc   6 days ago     209MB
-archlinux                 latest    889c603fe707   6 days ago     384MB
-mariadb                   latest    12e05d5da3c5   9 days ago     409MB
-mongo                     latest    fefd78e9381a   9 days ago     699MB
-ubuntu                    latest    ba6acccedd29   9 days ago     72.8MB
-php                       latest    5fd676aeba6e   10 days ago    476MB
-openjdk                   <none>    744cf265878b   11 days ago    471MB
-tomcat                    latest    4ce9babdd885   12 days ago    680MB
-ruby                      latest    090e42145ec2   12 days ago    881MB
-python                    latest    c05c608cfa20   12 days ago    915MB
-perl                      latest    54c85145592c   12 days ago    860MB
-golang                    latest    9f8b89ee4475   12 days ago    941MB
-gcc                       latest    5ea684dc9701   12 days ago    1.23GB
-wordpress                 latest    078a5bda8e50   12 days ago    618MB
-mysql                     5.7       8a8a506ccfdc   12 days ago    448MB
-mysql                     latest    9da615fced53   12 days ago    514MB
-rust                      latest    85a8e7ff6b81   12 days ago    1.25GB
-httpd                     2.4       d54056386fbb   12 days ago    138MB
-httpd                     latest    d54056386fbb   12 days ago    138MB
-postgres                  latest    d191afba1bb1   13 days ago    374MB
-debian                    latest    f776cfb21b5e   13 days ago    124MB
-fedora                    latest    0e58495b280f   3 weeks ago    178MB
-centos                    latest    5d0da3dc9764   5 weeks ago    231MB
-busybox                   latest    16ea53ea7c65   5 weeks ago    1.24MB
-bash                      latest    8856ae160078   8 weeks ago    12.9MB
-alpine                    latest    14119a10abf4   8 weeks ago    5.6MB
 $ cat ~/.docker/config.json	←☆アカウント情報が載っかるファイル。
 {
   "credsStore" : "desktop",
@@ -1352,13 +1298,7 @@ Login with your Docker ID to push and pull images from Docker Hub. If you don't 
 Username: asakunotomohiro
 Password: Password
 Login Succeeded
-$ cat ~/.docker/config.json	←☆アカウント情報が載っかった。
-{
-    "auths": {
-        "https://index.docker.io/v1/": {}
-    },
-    "credsStore": "desktop"
-}$ docker push asakunoomohiro/example	←☆DockerHubにプッシュ実施。
+$ docker push asakunoomohiro/example	←☆DockerHubにプッシュ実施。
 Using default tag: latest
 The push refers to repository [docker.io/asakunotomohiro/example]
 87b17f8d6205: Pushed
@@ -1376,105 +1316,12 @@ $ docker image ls
 REPOSITORY                TAG       IMAGE ID       CREATED        SIZE
 asakunotomohiro/example   latest    894638b0e4d0   24 hours ago   7.78MB	←☆既存のイメージを削除する。
 mycustome                 latest    894638b0e4d0   24 hours ago   7.78MB
-openjdk                   latest    655a64be4fd7   5 days ago     471MB
-clearlinux                latest    29a4eb483fbc   6 days ago     209MB
-archlinux                 latest    889c603fe707   6 days ago     384MB
-mariadb                   latest    12e05d5da3c5   9 days ago     409MB
-mongo                     latest    fefd78e9381a   9 days ago     699MB
-ubuntu                    latest    ba6acccedd29   9 days ago     72.8MB
-php                       latest    5fd676aeba6e   10 days ago    476MB
-openjdk                   <none>    744cf265878b   11 days ago    471MB
-tomcat                    latest    4ce9babdd885   12 days ago    680MB
-ruby                      latest    090e42145ec2   12 days ago    881MB
-python                    latest    c05c608cfa20   12 days ago    915MB
-perl                      latest    54c85145592c   12 days ago    860MB
-golang                    latest    9f8b89ee4475   12 days ago    941MB
-gcc                       latest    5ea684dc9701   12 days ago    1.23GB
-wordpress                 latest    078a5bda8e50   12 days ago    618MB
-mysql                     5.7       8a8a506ccfdc   12 days ago    448MB
-mysql                     latest    9da615fced53   12 days ago    514MB
-rust                      latest    85a8e7ff6b81   12 days ago    1.25GB
-httpd                     2.4       d54056386fbb   12 days ago    138MB
-httpd                     latest    d54056386fbb   12 days ago    138MB
-postgres                  latest    d191afba1bb1   13 days ago    374MB
-debian                    latest    f776cfb21b5e   13 days ago    124MB
-fedora                    latest    0e58495b280f   3 weeks ago    178MB
-centos                    latest    5d0da3dc9764   5 weeks ago    231MB
-busybox                   latest    16ea53ea7c65   5 weeks ago    1.24MB
-bash                      latest    8856ae160078   8 weeks ago    12.9MB
-alpine                    latest    14119a10abf4   8 weeks ago    5.6MB
-$ docker image rm asakunotomohiro/example mycustome	←☆削除実施。
+$ docker image rm asakunotomohiro/example	←☆削除実施。
 Untagged: asakunotomohiro/example:latest
 Untagged: asakunotomohiro/example@sha256:0d84f63e6184faae76a62e489507beac2f0a9a3b1dd195847b7eee4ecd39a054
-Error response from daemon: conflict: unable to remove repository reference "mycustome" (must force) - container 5ae79a7823ec is using its referenced image 894638b0e4d0
-$ docker image ls
-REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
-mycustome    latest    894638b0e4d0   24 hours ago   7.78MB	←☆コンテナが動いているため、消せないようだ。
-openjdk      latest    655a64be4fd7   5 days ago     471MB
-clearlinux   latest    29a4eb483fbc   6 days ago     209MB
-archlinux    latest    889c603fe707   6 days ago     384MB
-mariadb      latest    12e05d5da3c5   9 days ago     409MB
-mongo        latest    fefd78e9381a   9 days ago     699MB
-ubuntu       latest    ba6acccedd29   9 days ago     72.8MB
-php          latest    5fd676aeba6e   10 days ago    476MB
-openjdk      <none>    744cf265878b   11 days ago    471MB
-tomcat       latest    4ce9babdd885   12 days ago    680MB
-ruby         latest    090e42145ec2   12 days ago    881MB
-python       latest    c05c608cfa20   12 days ago    915MB
-perl         latest    54c85145592c   12 days ago    860MB
-golang       latest    9f8b89ee4475   12 days ago    941MB
-gcc          latest    5ea684dc9701   12 days ago    1.23GB
-wordpress    latest    078a5bda8e50   12 days ago    618MB
-mysql        5.7       8a8a506ccfdc   12 days ago    448MB
-mysql        latest    9da615fced53   12 days ago    514MB
-rust         latest    85a8e7ff6b81   12 days ago    1.25GB
-httpd        2.4       d54056386fbb   12 days ago    138MB
-httpd        latest    d54056386fbb   12 days ago    138MB
-postgres     latest    d191afba1bb1   13 days ago    374MB
-debian       latest    f776cfb21b5e   13 days ago    124MB
-fedora       latest    0e58495b280f   3 weeks ago    178MB
-centos       latest    5d0da3dc9764   5 weeks ago    231MB
-busybox      latest    16ea53ea7c65   5 weeks ago    1.24MB
-bash         latest    8856ae160078   8 weeks ago    12.9MB
-alpine       latest    14119a10abf4   8 weeks ago    5.6MB
-$ docker container ls -a
-CONTAINER ID   IMAGE       COMMAND     CREATED        STATUS        PORTS                  NAMES
-5ae79a7823ec   mycustome   "/bin/sh"   23 hours ago   Up 23 hours   0.0.0.0:8080->80/tcp   myhoge
-$ docker container rm -f myhoge
-myhoge
-$ docker image rm mycustome
-Untagged: mycustome:latest
-Deleted: sha256:894638b0e4d0148a68f5d399fd47628ced2fc19df0b94220b53e8b6ad4a7c0ec
-Deleted: sha256:5b934ece76c0fc1d1454ed00672a79932eee11c0371f93d4757bfa39c086c74e
 $ docker image ls	←☆ローカルにイメージが無いことを確認した。
 REPOSITORY   TAG       IMAGE ID       CREATED       SIZE
-openjdk      latest    655a64be4fd7   5 days ago    471MB
-clearlinux   latest    29a4eb483fbc   6 days ago    209MB
-archlinux    latest    889c603fe707   6 days ago    384MB
-mariadb      latest    12e05d5da3c5   9 days ago    409MB
-mongo        latest    fefd78e9381a   9 days ago    699MB
-ubuntu       latest    ba6acccedd29   9 days ago    72.8MB
-php          latest    5fd676aeba6e   10 days ago   476MB
-openjdk      <none>    744cf265878b   11 days ago   471MB
-tomcat       latest    4ce9babdd885   12 days ago   680MB
-ruby         latest    090e42145ec2   12 days ago   881MB
-python       latest    c05c608cfa20   12 days ago   915MB
-perl         latest    54c85145592c   12 days ago   860MB
-golang       latest    9f8b89ee4475   12 days ago   941MB
-gcc          latest    5ea684dc9701   12 days ago   1.23GB
-wordpress    latest    078a5bda8e50   12 days ago   618MB
-mysql        5.7       8a8a506ccfdc   12 days ago   448MB
-mysql        latest    9da615fced53   12 days ago   514MB
-rust         latest    85a8e7ff6b81   12 days ago   1.25GB
-httpd        2.4       d54056386fbb   12 days ago   138MB
-httpd        latest    d54056386fbb   12 days ago   138MB
-postgres     latest    d191afba1bb1   13 days ago   374MB
-debian       latest    f776cfb21b5e   13 days ago   124MB
-fedora       latest    0e58495b280f   3 weeks ago   178MB
-centos       latest    5d0da3dc9764   5 weeks ago   231MB
-busybox      latest    16ea53ea7c65   5 weeks ago   1.24MB
-bash         latest    8856ae160078   8 weeks ago   12.9MB
-alpine       latest    14119a10abf4   8 weeks ago   5.6MB
+mycustome    latest    894638b0e4d0   24 hours ago  7.78MB
 $ docker pull asakunotomohiro/example	←☆プル実施。
 Using default tag: latest
 latest: Pulling from asakunotomohiro/example
@@ -1486,35 +1333,34 @@ docker.io/asakunotomohiro/example:latest
 $ docker image ls
 REPOSITORY                TAG       IMAGE ID       CREATED        SIZE
 asakunotomohiro/example   latest    894638b0e4d0   24 hours ago   7.78MB	←☆取得できた。
-openjdk                   latest    655a64be4fd7   5 days ago     471MB
-clearlinux                latest    29a4eb483fbc   6 days ago     209MB
-archlinux                 latest    889c603fe707   6 days ago     384MB
-mariadb                   latest    12e05d5da3c5   9 days ago     409MB
-mongo                     latest    fefd78e9381a   9 days ago     699MB
-ubuntu                    latest    ba6acccedd29   9 days ago     72.8MB
-php                       latest    5fd676aeba6e   10 days ago    476MB
-openjdk                   <none>    744cf265878b   11 days ago    471MB
-tomcat                    latest    4ce9babdd885   12 days ago    680MB
-ruby                      latest    090e42145ec2   12 days ago    881MB
-python                    latest    c05c608cfa20   12 days ago    915MB
-perl                      latest    54c85145592c   12 days ago    860MB
-golang                    latest    9f8b89ee4475   12 days ago    941MB
-gcc                       latest    5ea684dc9701   12 days ago    1.23GB
-wordpress                 latest    078a5bda8e50   12 days ago    618MB
-mysql                     5.7       8a8a506ccfdc   12 days ago    448MB
-mysql                     latest    9da615fced53   12 days ago    514MB
-rust                      latest    85a8e7ff6b81   12 days ago    1.25GB
-httpd                     2.4       d54056386fbb   12 days ago    138MB
-httpd                     latest    d54056386fbb   12 days ago    138MB
-postgres                  latest    d191afba1bb1   13 days ago    374MB
-debian                    latest    f776cfb21b5e   13 days ago    124MB
-fedora                    latest    0e58495b280f   3 weeks ago    178MB
-centos                    latest    5d0da3dc9764   5 weeks ago    231MB
-busybox                   latest    16ea53ea7c65   5 weeks ago    1.24MB
-bash                      latest    8856ae160078   8 weeks ago    12.9MB
-alpine                    latest    14119a10abf4   8 weeks ago    5.6MB
+mycustome                 latest    894638b0e4d0   24 hours ago   7.78MB
 $
 ```
+
+以下、タグ付きでプッシュ。
+```terminal
+$ docker push asakunotomohiro/example:9.9	←☆存在しないタグ付きのイメージはプッシュできない。
+The push refers to repository [docker.io/asakunotomohiro/example]
+tag does not exist: asakunotomohiro/example:9.9
+$ docker image ls	←☆タグ9.9のイメージはない。
+REPOSITORY                TAG       IMAGE ID       CREATED        SIZE
+asakunotomohiro/example   latest    894638b0e4d0   24 hours ago   7.78MB
+$ docker tag asakunotomohiro/example asakunotomohiro/example:9.9	←☆それを作る。
+$ docker image ls
+REPOSITORY                TAG       IMAGE ID       CREATED        SIZE
+asakunotomohiro/example   9.9       894638b0e4d0   24 hours ago   7.78MB	←☆タグ9.9付きのサンプルイメージ。
+asakunotomohiro/example   latest    894638b0e4d0   24 hours ago   7.78MB
+$ docker push asakunotomohiro/example:9.9	←☆プッシュ実施。
+The push refers to repository [docker.io/asakunotomohiro/example]
+87b17f8d6205: Layer already exists
+e2eb06d8af82: Layer already exists
+9.9: digest: sha256:0d84f63e6184faae76a62e489507beac2f0a9a3b1dd195847b7eee4ecd39a054 size: 739
+$
+```
+成功。
+<https://hub.docker.com/r/asakunotomohiro/example/tags>  
+`docker pull asakunotomohiro/example:9.9`  
+
 
 <a name="dockerCloudInfrastructure100008privateregistry"></a>
 #### プライベートレジストリ場所の作成
