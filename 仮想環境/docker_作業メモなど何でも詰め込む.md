@@ -487,7 +487,8 @@ WSL2(Windows Subsystem for Linux 2)をWindows10に導入することで、Docker
 
 
 <a id="dockerCloudInfrastructure100009"></a>
-### Kubernetesを用いたコンテナ運用
+### [Kubernetes](https://kubernetes.io/ja/docs/concepts/overview/what-is-kubernetes/)を用いたコンテナ運用
+Kubernetesは、**k8s**と略して表記するようだ。  
 
 * 処理分散  
   以下2種類に対応するためには、サーバ前にロードバランサを設置し、堅牢性を高める。  
@@ -505,6 +506,48 @@ WSL2(Windows Subsystem for Linux 2)をWindows10に導入することで、Docker
 そのデータをサーバとは全く別の場所に配置した場合にも注意が必要。  
 ユーザからのアップロードファイルの配置先がその場所である必要があり、サーバやコンテナが変わったことでアップロードファイルが見えなくなったのではサーバ運用に失敗していることになる。  
 
+オーケストレーションツールのひとつに、Kubernetesがある。  
+
+
+<a name="dockerCloudInfrastructure100009kubernetestool"></a>
+#### Kubernetesをオーケストレーションツールとして使う。
+Kubernetesを構成するサーバ群のことをKubernetesクラスタと言う。  
+それは、複数台で構成する前提があるため、単純にクラスタだけでも通じるそうだ。  
+
+管理サーバをマスターノードといい、管理されるサーバ群をワーカーノードと言う。  
+
+* [クラスタ構成のサーバ群](https://kubernetes.io/ja/docs/concepts/overview/components/)  
+  * マスターノード  
+    統括管理システムが導入されているサーバ。  
+    頭脳となるノードになるため、障害に対抗するため、複数台で構成する。  
+    以下、5つのコンポーネントが含まれている。  
+    * kube-apiserver  
+      外部とのやりとり用に使う。  
+    * etcd  
+      クラスタ情報を一元管理する(データベース)。  
+    * kube-scheduler  
+      コンテナが格納された最小実行単位(Pod)をワーカーノードに割り当てる。  
+    * kube-controller-manager  
+      複数のコンテナの状態を管理するためのコントローラを用いた管理部分？  
+    * cloud-controller-manager  
+      クラウドサービス(AWS・Azure・GCPなど)と連携するために必要なサービスを作成する仕組み。  
+  * ワーカーノード  
+    処理分散なども含め、複数台で処理をさばくのが一般的。  
+    以下、2つのコンポーネントが含まれている。  
+    * kubelet  
+      マスターノードから動く指示を渡されたことで、確実に動くようにしている仕組みのこと？  
+    * kube-proxy  
+      ネットワーク通信をルーティングする仕組み。  
+
+どれも理解できないものばかりで、理解できたものが無かったよ。  
+とりあえず、無茶苦茶数が多いため、管理が大変になるというのは分かった。  
+そして、それを必要最小限の管理にするために、マネージドサービス(クラウドサービス)というのを使うそうだ。  
+
+個人がマネージドサービス(クラウドサービス)を使うのは出費面でも大きいため、ローカルに用意できる[Minikube](https://kubernetes.io/ja/docs/setup/learning-environment/minikube/)を使う。  
+* Minikube利用での学習内容。  
+  やりたいこととやらなくて良いことの切り分けが出来るようになること。  
+  * Kubernetesの構成と仕組み。  
+  * Kubernetesの操作。  
 
 
 
