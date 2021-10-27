@@ -550,6 +550,11 @@ Kubernetesを構成するサーバ群のことをKubernetesクラスタと言う
   * Kubernetesの操作。  
 
 
+<a name="dockerCloudInfrastructure100009kubernetesdesirablestate"></a>
+#### Kubernetesの望ましい状態
+Kubernetesのetcdに設定した望ましい状態を正にしてコンテナの増減(だけでなく、ネットワーク・素トレーズなどの調整)を行う。  
+我々管理者が望ましい状態をKubernetesオブジェクトとして表現し、それをetcdに登録すること。  
+
 
 <a id="dockerCloudInfrastructure100008"></a>
 ### イメージを自作する
