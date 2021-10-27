@@ -556,6 +556,16 @@ Kubernetesのetcdに設定した望ましい状態を正にしてコンテナの
 我々管理者が望ましい状態をKubernetesオブジェクトとして表現し、それをetcdに登録すること。  
 
 
+<a name="dockerCloudInfrastructure100009kubernetesobject"></a>
+#### 代表的なKubernetesオブジェクト
+
+* Kubernetesオブジェクト
+  * Podオブジェクト  
+  * Serviceオブジェクト  
+  * ラベルとセレクタによるオブジェクトの選択  
+  * Serviceの外部への公開  
+
+
 <a id="dockerCloudInfrastructure100008"></a>
 ### イメージを自作する
 
