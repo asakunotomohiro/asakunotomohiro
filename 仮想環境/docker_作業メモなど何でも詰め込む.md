@@ -680,6 +680,8 @@ $
 
 </details>
 
+<details><summary>インストール成功に見えて失敗</summary>
+
 予想外のインストール実施。
 ```terminal
 $ minikube start	←☆なぜか、起動せずにインストールが始まった。
@@ -757,6 +759,52 @@ $ ps -A | grep minikube	←☆起動していない。
 $
 ```
 全く分からない。  
+
+</details>
+
+
+<a name="dockerCloudInfrastructure100009kubectlbasicoperation"></a>
+#### kubectlコマンドの基本操作
+Kubernetesは、kubectlコマンドにて操作する。  
+
+以下、[インストール](https://kubernetes.io/ja/docs/tasks/tools/install-kubectl/)作業。
+```terminal
+$ brew install kubectl	←☆インストール実施(成功)。
+Updating Homebrew...
+==> Auto-updated Homebrew!
+Updated 1 tap (homebrew/core).
+==> Updated Formulae
+Updated 7 formulae.
+
+Warning: kubernetes-cli 1.22.2 is already installed, it's just not linked.
+To link this version, run:
+  brew link kubernetes-cli
+$ echo $?
+0
+$
+$ brew link kubernetes-cli
+Linking /usr/local/Cellar/kubernetes-cli/1.22.2... 
+Error: Could not symlink bin/kubectl
+Target /usr/local/bin/kubectl
+already exists. You may want to remove it:
+  rm '/usr/local/bin/kubectl'
+
+To force the link and overwrite all conflicting files:
+  brew link --overwrite kubernetes-cli
+
+To list all files that would be deleted:
+  brew link --overwrite --dry-run kubernetes-cli
+$ echo $?
+1
+$
+```
+
+以下、バージョン確認。
+```terminal
+$ kubectl version --client
+Client Version: version.Info{Major:"1", Minor:"21", GitVersion:"v1.21.5", GitCommit:"aea7bbadd2fc0cd689de94a54e5b7b758869d691", GitTreeState:"clean", BuildDate:"2021-09-15T21:10:45Z", GoVersion:"go1.16.8", Compiler:"gc", Platform:"darwin/amd64"}
+$
+```
 
 
 <a id="dockerCloudInfrastructure100008"></a>
