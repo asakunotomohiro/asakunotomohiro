@@ -566,6 +566,199 @@ Kubernetesのetcdに設定した望ましい状態を正にしてコンテナの
   * Serviceの外部への公開  
 
 
+<a name="dockerCloudInfrastructure100009minikubeenvironment"></a>
+#### Minikube環境準備
+[Minikubeを使用してローカル環境でKubernetesを動かす](https://kubernetes.io/ja/docs/setup/learning-environment/minikube/)  
+[インストール方法](https://minikube.sigs.k8s.io/docs/start/)：英語版  
+
+<details><summary>ブリューでのインストール失敗</summary>
+
+```terminal
+$ brew install minikube	←☆インストール実施。
+Updating Homebrew...
+==> Auto-updated Homebrew!
+Updated 1 tap (homebrew/core).
+==> New Formulae
+clang-format@11
+==> Updated Formulae
+Updated 5 formulae.
+
+Warning: You are using macOS 10.14.
+We (and Apple) do not provide support for this old version.
+You will encounter build failures with some formulae.
+Please create pull requests instead of asking for help on Homebrew's GitHub,
+Twitter or any other official channels. You are responsible for resolving
+any issues you experience while you are running this
+old version.
+
+==> Downloading https://ghcr.io/v2/homebrew/core/kubernetes-cli/manifests/1.22.2
+######################################################################## 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/kubernetes-cli/blobs/sha256:5a36702c6abeb05683b5c0dc57255c7dfcc49191c0bae0b35b29
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:5a36702c6abeb05683b5c0dc57255c7dfcc49191c0ba
+######################################################################## 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/minikube/manifests/1.23.2
+######################################################################## 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/minikube/blobs/sha256:0103f2958d7609a9157e7de9c69b24bcc86e858a912080063aec594d0e
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:0103f2958d7609a9157e7de9c69b24bcc86e858a9120
+######################################################################## 100.0%
+==> Installing dependencies for minikube: kubernetes-cli
+==> Installing minikube dependency: kubernetes-cli
+==> Pouring kubernetes-cli--1.22.2.mojave.bottle.tar.gz
+Error: The `brew link` step did not complete successfully
+The formula built, but is not symlinked into /usr/local
+Could not symlink bin/kubectl
+Target /usr/local/bin/kubectl
+already exists. You may want to remove it:
+  rm '/usr/local/bin/kubectl'
+
+To force the link and overwrite all conflicting files:
+  brew link --overwrite kubernetes-cli
+
+To list all files that would be deleted:
+  brew link --overwrite --dry-run kubernetes-cli
+
+Possible conflicting files are:
+/usr/local/bin/kubectl -> /Applications/Docker.app/Contents/Resources/bin/kubectl
+==> Summary
+🍺  /usr/local/Cellar/kubernetes-cli/1.22.2: 226 files, 57.5MB
+==> Installing minikube
+==> Pouring minikube--1.23.2.mojave.bottle.tar.gz
+==> Caveats
+Bash completion has been installed to:
+  /usr/local/etc/bash_completion.d
+==> Summary
+🍺  /usr/local/Cellar/minikube/1.23.2: 9 files, 68.7MB
+==> Caveats
+==> minikube
+Bash completion has been installed to:
+  /usr/local/etc/bash_completion.d
+$ echo $?
+1
+$
+$ brew link	←☆どうやって使う？
+Usage: brew link, ln [options] installed_formula [...]
+
+Symlink all of formula's installed files into Homebrew's prefix. This is done
+automatically when you install formulae but can be useful for DIY installations.
+
+      --overwrite                  Delete files that already exist in the
+                                   prefix while linking.
+  -n, --dry-run                    List files which would be linked or deleted
+                                   by brew link --overwrite without actually
+                                   linking or deleting any files.
+  -f, --force                      Allow keg-only formulae to be linked.
+      --HEAD                       Link the HEAD version of the formula if it
+                                   is installed.
+  -d, --debug                      Display any debugging information.
+  -q, --quiet                      Make some output more quiet.
+  -v, --verbose                    Make some output more verbose.
+  -h, --help                       Show this message.
+
+Error: Invalid usage: This command requires at least 1 installed formula argument.
+$ brew link, ln installed_formula minikube
+Error: Unknown command: link,
+$
+$ brew install conntrack	←☆書籍通りとは言わないが、とりあえず使うそうなのでインストール・・・そして、失敗。
+Updating Homebrew...
+==> Auto-updated Homebrew!
+Updated 1 tap (homebrew/core).
+==> Updated Formulae
+Updated 3 formulae.
+
+Warning: No available formula or cask with the name "conntrack". Did you mean connect?
+==> Searching for similarly named formulae...
+This similarly named formula was found:
+connect
+To install it, run:
+  brew install connect
+==> Searching for a previously deleted formula (in the last month)...
+Error: No previously deleted formula found.
+==> Searching taps on GitHub...
+Error: No formulae found in taps.
+$
+```
+
+</details>
+
+予想外のインストール実施。
+```terminal
+$ minikube start	←☆なぜか、起動せずにインストールが始まった。
+😄  Darwin 10.14.6 上の minikube v1.23.2
+✨  dockerドライバーが自動的に選択されました
+👍  コントロールプレーンのノード minikube を minikube 上で起動しています
+🚜  イメージを Pull しています...
+💾  Kubernetes v1.22.2 のダウンロードの準備をしています
+    > gcr.io/k8s-minikube/kicbase: 355.40 MiB / 355.40 MiB  100.00% 3.94 MiB p/
+    > preloaded-images-k8s-v13-v1...: 511.69 MiB / 511.69 MiB  100.00% 5.21 MiB
+🔥  docker container (CPUs=2, Memory=1986MB) を作成しています...
+🐳  Docker 20.10.8 で Kubernetes v1.22.2 を準備しています...
+    ▪ 証明書と鍵を作成しています...
+    ▪ Control Plane を起動しています...
+    ▪ RBAC のルールを設定中です...
+🔎  Kubernetes コンポーネントを検証しています...
+    ▪ イメージ gcr.io/k8s-minikube/storage-provisioner:v5 を使用しています
+🌟  有効なアドオン: storage-provisioner, default-storageclass
+🏄  完了しました！ kubectl が「"minikube"」クラスタと「"default"」ネームスペースを使用するよう構成されました
+$ echo $?
+0
+$ ps -A | grep minikube	←☆なぜ起動しない？
+15442 ttys006    0:00.00 grep minikube
+$
+$ minikube version	←☆嘘でしょう!?
+minikube version: v1.23.2
+commit: 0a0ad764652082477c00d51d2475284b5d39ceed
+$
+```
+なぜにこのような動きがある!?  
+しかも、顔文字が多用されており、、、気持ち悪い。  
+書籍で表示されているバージョンよりだいぶ新しい。  
+
+以下、Minikube起動にて、Kubernetesクラスタ構成したいが、失敗した作業。
+```terminal
+$ minikube start --vm-driver=none
+😄  Darwin 10.14.6 上の minikube v1.23.2
+❗  Deleting existing cluster minikube with different driver docker due to --delete-on-failure flag set by the user.
+
+💢  Exiting due to GUEST_DRIVER_MISMATCH: The existing "minikube" cluster was created using the "docker" driver, which is incompatible with requested "none" driver.
+💡  提案: Delete the existing 'minikube' cluster using: 'minikube delete', or start the existing 'minikube' cluster using: 'minikube start --driver=docker'
+
+$ minikube delete
+🔥  docker の「minikube」を削除しています...
+🔥  コンテナ "minikube" を削除しています...
+🔥  /Users/asakunotomohiro/.minikube/machines/minikube を削除しています...
+💀  クラスタ "minikube" の全てのトレースを削除しました。
+$ minikube start --vm-driver=none	←☆指定不要ならnoneすら不要？
+😄  Darwin 10.14.6 上の minikube v1.23.2
+
+❌  Exiting due to DRV_UNSUPPORTED_OS: ドライバ「none」は、darwin/amd64 ではサポートされていません
+
+$
+$ minikube start --driver=docker	←☆エラー内容通りのコマンド実行。
+😄  Darwin 10.14.6 上の minikube v1.23.2
+✨  設定を元に、 docker ドライバを使用します
+👍  コントロールプレーンのノード minikube を minikube 上で起動しています
+🚜  イメージを Pull しています...
+🔥  docker container (CPUs=2, Memory=1986MB) を作成しています...
+🐳  Docker 20.10.8 で Kubernetes v1.22.2 を準備しています...
+    ▪ 証明書と鍵を作成しています...
+    ▪ Control Plane を起動しています...
+    ▪ RBAC のルールを設定中です...
+🔎  Kubernetes コンポーネントを検証しています...
+    ▪ イメージ gcr.io/k8s-minikube/storage-provisioner:v5 を使用しています
+🌟  有効なアドオン: storage-provisioner
+🏄  完了しました！ kubectl が「"minikube"」クラスタと「"default"」ネームスペースを使用するよう構成されました
+$
+$ echo $?
+0
+$ ps -A | grep minikube | grep -V grep	←☆-Vオプションは検索語を除くんじゃ無かったのかな。
+grep (BSD grep) 2.5.1-FreeBSD
+$ ps -A | grep minikube	←☆起動していない。
+16001 ttys006    0:00.00 grep minikube
+$
+```
+全く分からない。  
+
+
 <a id="dockerCloudInfrastructure100008"></a>
 ### イメージを自作する
 
