@@ -50,6 +50,7 @@ $
    概要：Dockerイメージの作成方法について。  
 1. [Kubernetesを用いたコンテナ運用](#dockerCloudInfrastructure100009)  
    概要：オーケストレーションツールであるKubernetesを用いた運用基礎の説明。  
+   断念。  
 1. [個人メモ](#memo1999)  
 
 ---
@@ -805,6 +806,40 @@ $ kubectl version --client
 Client Version: version.Info{Major:"1", Minor:"21", GitVersion:"v1.21.5", GitCommit:"aea7bbadd2fc0cd689de94a54e5b7b758869d691", GitTreeState:"clean", BuildDate:"2021-09-15T21:10:45Z", GoVersion:"go1.16.8", Compiler:"gc", Platform:"darwin/amd64"}
 $
 ```
+
+
+<a name="dockerCloudInfrastructure100009kubectlbasiccommand"></a>
+#### kubectlコマンドの基本コマンド
+
+|コマンド|意味|
+|--------|----|
+|create|リソース作成。|
+|get|リソース状態の表示。|
+|edit|リソース編集。|
+|delete|リソース削除。|
+|set|リソース値の設定。|
+|apply|リソース変更の反映。|
+|describe|詳細情報の確認。|
+|diff|「望ましい状態」と「現状」の差確認。|
+|expose|リソース生成用のマニフェスト作成。|
+|scacle|レプリカ数変更。|
+|autoscale|オートスケール設定。|
+|rollout|ロールアウト操作。|
+|exec|コンテナでコマンド実行(`docker exec`と同等)。|
+|run|コンテナでコマンド1回実行(`docker run`と同等)。|
+|attach|コンテナにアタッチ(`docker attach`と同等)。|
+|cp|コンテナにファイルコピー(`docker cp`と同等)。|
+|logs|コンテナのログ表示(`docker logs`と同等)。|
+|cluster-info|クラスタの詳細表示。|
+|top|CPU・メモリ・ストレージのリソース確認。|
+
+
+<a name="dockerCloudInfrastructure100009kubectlmanifest"></a>
+#### マニフェスト
+
+
+<a name="dockerCloudInfrastructure100009pod"></a>
+#### Pod
 
 
 <a id="dockerCloudInfrastructure100008"></a>
