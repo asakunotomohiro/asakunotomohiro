@@ -1,0 +1,38 @@
+version: "3"
+
+services:
+    wordpressdatabase:
+        image: mysql:5.7
+        networks:
+            - wordpressnetwork
+        volumes:
+            - wordpressvolume:/var/lib/mysql
+        restart: always
+        environment:
+            MYSQL_ROOT_PASSWORD: pass
+            MYSQL_DATABASE: databaseWordpress
+            MYSQL_USER: wpuser
+            MYSQL_PASSWORD: wpass
+
+    wordpress-app:
+        depends_on:
+            - wordpressdatabase
+        image: wordpress
+        networks:
+            - wordpressnetwork
+        ports:
+            - 8080:80
+        restart: always
+        environment:
+            WORDPRESS_DB_HOST: wordpressdatabase
+            WORDPRESS_DB_NAME: databaseWordpress
+            WORDPRESS_DB_USER: wpuser
+            WORDPRESS_DB_PASSWORD: wpass
+
+networks:
+    wordpressnetwork:
+
+volumes:
+    wordpressvolume:
+
+# vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=yaml expandtab:
