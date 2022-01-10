@@ -1148,7 +1148,7 @@ int型に収まらない桁数だと思うのに、普通に表示されるの�
   基礎的なプログラミングの力を養っていく。  
   例えば、配列利用の関数定義・繰り返し・再帰関数・条件分岐など。  
   以下、各項目(目次)。  
-  [ ] [平均値を求める。](#findTheAverageValueChapter2)  
+  [x] [平均値を求める。](#findTheAverageValueChapter2)2022/01/11  
   [ ] [1からnまで足し合わせる。](#addFrom1tonChapter2)  
   [ ] [九九の式を出力する。](#outputTheMultiplicationTableChapter2)  
   [ ] [素数を求める。](#findAPrimeNumberChapter2)  
@@ -1238,6 +1238,38 @@ int型に収まらない桁数だと思うのに、普通に表示されるの�
 
 <a name="findTheAverageValueChapter2"></a>
 #### 平均値を求める。
+勉強内容はPythonと基本同じ。  
+それをGo用に移植する。  
+
+* ルール。  
+  * 点数を配列で定義する。  
+    `score = [70, 98, 92, 88, 64]`
+  * `for`を用いる。  
+
+以下、プログラム。
+```go
+package main
+
+import "fmt"
+
+func main() {
+	var score = [...]int {70, 98, 92, 88, 64};
+	var total = 0;
+	var count = len(score);
+
+	for ii := 0;  count > ii; ii++ {
+		total += score[ii];
+	}
+	var average = float64(total) / float64(count);
+
+	fmt.Println("合格点", total);	// 合格点 412
+	fmt.Println("平均点", average);	// 平均点 82.4
+}
+```
+久しぶりのGo言語に触ったため、完全に忘れてしまっている。  
+半年ほど前・・・それ以上か？  
+当時は、Perl言語は時代後れだからGo言語に時間を費やしたいと思っていたのに、今は半年以上Perl言語に時間を費やしているという・・・。  
+完全にアホな行動だが、仕方ない。  
 
 
 <a name="addFrom1tonChapter2"></a>
