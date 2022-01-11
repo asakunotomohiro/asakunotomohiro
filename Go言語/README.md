@@ -1255,10 +1255,10 @@ import "fmt"
 func main() {
 	var score = [...]int {70, 98, 92, 88, 64};
 	var total = 0;
-	var count = len(score);
+	count := len(score);
 
-	for ii := 0;  count > ii; ii++ {
-		total += score[ii];
+	for _, value := range score {
+		total += value;
 	}
 	var average = float64(total) / float64(count);
 
@@ -1270,6 +1270,7 @@ func main() {
 半年ほど前・・・それ以上か？  
 当時は、Perl言語は時代後れだからGo言語に時間を費やしたいと思っていたのに、今は半年以上Perl言語に時間を費やしているという・・・。  
 完全にアホな行動だが、仕方ない。  
+Perlに慣れた体は、Goの奇っ怪なルールに慣れない。  
 
 
 <a name="addFrom1tonChapter2"></a>

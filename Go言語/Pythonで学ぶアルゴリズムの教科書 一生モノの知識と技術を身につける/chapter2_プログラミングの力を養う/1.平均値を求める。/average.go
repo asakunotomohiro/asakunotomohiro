@@ -5,12 +5,12 @@ import "fmt"
 func main() {
 	var score = [...]int {70, 98, 92, 88, 64};
 	var total = 0;
-	var count = len(score);
+	count := len(score);
 
-	for ii := 0;  count > ii; ii++ {
-		total += score[ii];
+	for _, value := range score {
+		total += value;
 	}
-	// var average = float64(total) / len(count);	←☆型が異なるという理由でエラーになる。
+	// var average = float64(total) / len(score);	←☆型が異なるという理由でエラーになる。
 	var average = float64(total) / float64(count);
 
 	fmt.Println("合格点", total);	// 合格点 412
