@@ -1148,7 +1148,7 @@ int型に収まらない桁数だと思うのに、普通に表示されるの�
   基礎的なプログラミングの力を養っていく。  
   例えば、配列利用の関数定義・繰り返し・再帰関数・条件分岐など。  
   以下、各項目(目次)。  
-  [ ] [平均値を求める。](#findTheAverageValueChapter2)  
+  [x] [平均値を求める。](#findTheAverageValueChapter2)2022/01/11  
   [ ] [1からnまで足し合わせる。](#addFrom1tonChapter2)  
   [ ] [九九の式を出力する。](#outputTheMultiplicationTableChapter2)  
   [ ] [素数を求める。](#findAPrimeNumberChapter2)  
@@ -1238,6 +1238,44 @@ int型に収まらない桁数だと思うのに、普通に表示されるの�
 
 <a name="findTheAverageValueChapter2"></a>
 #### 平均値を求める。
+勉強内容はPythonと基本同じ。  
+それをGo用に移植する。  
+
+* ルール。  
+  * 点数を配列で定義する。  
+    `var score = [...]int {70, 98, 92, 88, 64};`  
+    Python用配列：`score = [70, 98, 92, 88, 64]`  
+    Perl用配列：`my @score = (70, 98, 92, 88, 64);`  
+    vimScript9用配列：`var score = [70, 98, 92, 88, 64]`  
+    C言語用配列：`int score[] = {70, 98, 92, 88, 64};`  
+  * `for`を用いる。  
+
+以下、プログラム。
+```go
+package main
+
+import "fmt"
+
+func main() {
+	// 以下、配列用意(要素数はコンパイラ任せ)。
+	var score = [...]int {70, 98, 92, 88, 64};
+	count := len(score);	// 配列の要素数確認(var省略表記法利用)。
+	var total = 0;	// 合計点用変数。
+
+	fmt.Printf("配列要素数：%d\n", count);	// 配列要素数：5
+	count = 0;	// 上記の配列要素数を捨てる。
+	for ii, value := range score {
+		total += value;	// 1つづつの要素値を合算する。
+		count += ii		// ここで要素数を数え直す(無駄処理)。
+	}
+	// 以下、全種を浮動小数点に型変換しなければエラーになる。
+	var average = float64(total) / float64(count);
+
+	fmt.Println("合格点", total);	// 合格点 412
+	fmt.Println("平均点", average);	// 平均点 82.4
+}
+```
+**for**文の使い方が今までと勝手が違うため、慣れそうに無いな。  
 
 
 <a name="addFrom1tonChapter2"></a>
