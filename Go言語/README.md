@@ -1149,7 +1149,7 @@ int型に収まらない桁数だと思うのに、普通に表示されるの�
   例えば、配列利用の関数定義・繰り返し・再帰関数・条件分岐など。  
   以下、各項目(目次)。  
   [x] [平均値を求める。](#findTheAverageValueChapter2)2022/01/11  
-  [ ] [1からnまで足し合わせる。](#addFrom1tonChapter2)  
+  [x] [1からnまで足し合わせる。](#addFrom1tonChapter2)2022/01/20  
   [ ] [九九の式を出力する。](#outputTheMultiplicationTableChapter2)  
   [ ] [素数を求める。](#findAPrimeNumberChapter2)  
   [ ] [nの階乗を求める。](#findTheFactorialOfNChapter2)  
@@ -1280,6 +1280,88 @@ func main() {
 
 <a name="addFrom1tonChapter2"></a>
 #### 1からnまで足し合わせる。
+勉強内容はPythonと基本は同じ。  
+それをGo用に移植するだけのこと。  
+
+* ルール1もPythonと同じ。  
+  * `for`を用いる。  
+  * 関数は定義しない。  
+    私のルールは、必ず関数定義をすることに決めているため、ここだけ無視する。  
+
+以下、ルール1のプログラム。
+```go
+package main
+
+import "fmt"
+
+func addupFixed() {
+	var total = 0;
+	for ii := 0; ii <= 10; ii++ {
+		total += ii;
+	}
+	fmt.Println(total);	// 55
+}
+
+func main() {
+	addupFixed();
+}
+```
+完了。  
+for文の使い方に納得できない。  
+
+
+* ルール2もPythonと同じ。  
+  * nまでの値を関数の引数で受け取る。  
+  * 関数内で合算した結果をreturnで返す。  
+
+以下、ルール2のプログラム。
+```go
+package main
+
+import "fmt"
+
+func addupArg(number int) (total int) {
+	for ii := 0; ii <= number; ii++ {
+		total += ii;
+	}
+
+	return total;
+}
+
+func main() {
+	var total = addupArg(10);
+	fmt.Println(total);	// 55
+}
+```
+やばい。  
+Go言語の書き方を忘れている。  
+関数の作り方が分からず、悩んでしまったぞ。  
+
+
+* ルール3もPythonと同じ。  
+  * 工夫して計算する。  
+  * (初めの数+終わりの数)*(足し合わせる個数/2)  
+
+以下、ルール3のプログラム。
+```go
+package main
+
+import "fmt"
+
+func addupDevise(number int) (total int) {
+	total = (1 + number) * number / 2;
+
+	return total;
+}
+
+func main() {
+	var total = addupDevise(10);
+	fmt.Println(total);	// 55
+}
+```
+1行で済むプログラムって・・・。  
+しかし、公式が分かるからできることで、知らなければ、地道に数えるしかないという・・・。  
+教養(?)は大事だね。  
 
 
 <a name="outputTheMultiplicationTableChapter2"></a>
