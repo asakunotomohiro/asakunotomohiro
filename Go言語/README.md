@@ -1330,17 +1330,41 @@ func addupArg(number int) (total int) {
 
 func main() {
 	var total = addupArg(10);
-	fmt.Println(total);
+	fmt.Println(total);	// 55
 }
 ```
 やばい。  
 Go言語の書き方を忘れている。  
 関数の作り方が分からず、悩んでしまったぞ。  
 
+
+* ルール3もPythonと同じ。  
+  * 工夫して計算する。  
+  * (初めの数+終わりの数)*(足し合わせる個数/2)  
+
+以下、ルール3のプログラム。
+```go
+package main
+
+import "fmt"
+
+func addupDevise(number int) (total int) {
+	total = (1 + number) * number / 2;
+
+	return total;
+}
+
+func main() {
+	var total = addupDevise(10);
+	fmt.Println(total);
+}
+```
+
 以下、出力結果。
 ```terminal
 55
 ```
+これは悩みようがない。  
 
 
 <a name="outputTheMultiplicationTableChapter2"></a>

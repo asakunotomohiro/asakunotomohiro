@@ -21,9 +21,17 @@ func addupArg(number int) (total int) {
 	return total;
 }
 
+func addupDevise(number int) (total int) {
+	total = (1 + number) * number / 2;
+
+	return total;
+}
+
 func main() {
 	// addupFixed();
-	var total = addupArg(10);
+	// var total = addupArg(10);
+	// fmt.Println(total);
+	var total = addupDevise(10);
 	fmt.Println(total);
 }
 
