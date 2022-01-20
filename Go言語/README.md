@@ -1299,13 +1299,43 @@ func addupFixed() {
 	for ii := 0; ii <= 10; ii++ {
 		total += ii;
 	}
-	fmt.Println(total);
+	fmt.Println(total);	// 55
 }
 
 func main() {
 	addupFixed();
 }
 ```
+完了。  
+for文の使い方に納得できない。  
+
+
+* ルール2もPythonと同じ。  
+  * nまでの値を関数の引数で受け取る。  
+  * 関数内で合算した結果をreturnで返す。  
+
+以下、ルール2のプログラム。
+```go
+package main
+
+import "fmt"
+
+func addupArg(number int) (total int) {
+	for ii := 0; ii <= number; ii++ {
+		total += ii;
+	}
+
+	return total;
+}
+
+func main() {
+	var total = addupArg(10);
+	fmt.Println(total);
+}
+```
+やばい。  
+Go言語の書き方を忘れている。  
+関数の作り方が分からず、悩んでしまったぞ。  
 
 以下、出力結果。
 ```terminal
