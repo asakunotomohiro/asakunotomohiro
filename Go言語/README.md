@@ -1149,7 +1149,7 @@ int型に収まらない桁数だと思うのに、普通に表示されるの�
   例えば、配列利用の関数定義・繰り返し・再帰関数・条件分岐など。  
   以下、各項目(目次)。  
   [x] [平均値を求める。](#findTheAverageValueChapter2)2022/01/11  
-  [ ] [1からnまで足し合わせる。](#addFrom1tonChapter2)  
+  [x] [1からnまで足し合わせる。](#addFrom1tonChapter2)2022/01/20  
   [ ] [九九の式を出力する。](#outputTheMultiplicationTableChapter2)  
   [ ] [素数を求める。](#findAPrimeNumberChapter2)  
   [ ] [nの階乗を求める。](#findTheFactorialOfNChapter2)  
@@ -1280,6 +1280,37 @@ func main() {
 
 <a name="addFrom1tonChapter2"></a>
 #### 1からnまで足し合わせる。
+勉強内容はPythonと基本は同じ。  
+それをGo用に移植するだけのこと。  
+
+* ルール1もPythonと同じ。  
+  * `for`を用いる。  
+  * 関数は定義しない。  
+    私のルールは、必ず関数定義をすることに決めているため、ここだけ無視する。  
+
+以下、ルール1のプログラム。
+```go
+package main
+
+import "fmt"
+
+func addupFixed() {
+	var total = 0;
+	for ii := 0; ii <= 10; ii++ {
+		total += ii;
+	}
+	fmt.Println(total);
+}
+
+func main() {
+	addupFixed();
+}
+```
+
+以下、出力結果。
+```terminal
+55
+```
 
 
 <a name="outputTheMultiplicationTableChapter2"></a>
