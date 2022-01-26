@@ -1150,7 +1150,7 @@ int型に収まらない桁数だと思うのに、普通に表示されるの�
   以下、各項目(目次)。  
   [x] [平均値を求める。](#findTheAverageValueChapter2)2022/01/11  
   [x] [1からnまで足し合わせる。](#addFrom1tonChapter2)2022/01/20  
-  [ ] [九九の式を出力する。](#outputTheMultiplicationTableChapter2)  
+  [x] [九九の式を出力する。](#outputTheMultiplicationTableChapter2)  
   [ ] [素数を求める。](#findAPrimeNumberChapter2)  
   [ ] [nの階乗を求める。](#findTheFactorialOfNChapter2)  
   [ ] [エラトステネスの篩](#eratosthenesSieveChapter2)  
@@ -1366,6 +1366,46 @@ func main() {
 
 <a name="outputTheMultiplicationTableChapter2"></a>
 #### 九九の式を出力する。
+Pythonでやったように、九九の式を出すのではなく、九九表を出すことにする。  
+ルールはPythonと同じ。  
+※二重[ループ](#repetition繰り返し)[(forの入れ子)](#subRepetition4)を使う。  
+
+* 作業ルール。  
+  * 二重ループを使う。  
+
+<details><summary>2重ループのサンプルプログラム。</summary>
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+	boo := [...]int {1, 2, 3 };
+	bar := [...]string {"a", "b", "c"};
+
+	for _, value := range boo {
+		for _, valuf := range bar {
+			fmt.Printf("boo[%d], bar[%s]\n", value, valuf)
+		}
+	}
+}
+```
+
+以下、出力結果。
+```terminal
+boo[1], bar[a]
+boo[1], bar[b]
+boo[1], bar[c]
+boo[2], bar[a]
+boo[2], bar[b]
+boo[2], bar[c]
+boo[3], bar[a]
+boo[3], bar[b]
+boo[3], bar[c]
+```
+
+</details>
 
 
 <a name="findAPrimeNumberChapter2"></a>
