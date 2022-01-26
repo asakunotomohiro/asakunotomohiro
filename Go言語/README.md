@@ -1150,7 +1150,7 @@ int型に収まらない桁数だと思うのに、普通に表示されるの�
   以下、各項目(目次)。  
   [x] [平均値を求める。](#findTheAverageValueChapter2)2022/01/11  
   [x] [1からnまで足し合わせる。](#addFrom1tonChapter2)2022/01/20  
-  [x] [九九の式を出力する。](#outputTheMultiplicationTableChapter2)  
+  [x] [九九の式を出力する。](#outputTheMultiplicationTableChapter2)2022/01/26  
   [ ] [素数を求める。](#findAPrimeNumberChapter2)  
   [ ] [nの階乗を求める。](#findTheFactorialOfNChapter2)  
   [ ] [エラトステネスの篩](#eratosthenesSieveChapter2)  
@@ -1373,7 +1373,7 @@ Pythonでやったように、九九の式を出すのではなく、九九表�
 * 作業ルール。  
   * 二重ループを使う。  
 
-<details><summary>2重ループのサンプルプログラム。</summary>
+<details><summary>2重ループのサンプルプログラム(range編)。</summary>
 
 ```go
 package main
@@ -1403,6 +1403,37 @@ boo[2], bar[c]
 boo[3], bar[a]
 boo[3], bar[b]
 boo[3], bar[c]
+```
+
+</details>
+
+<details><summary>2重ループのサンプルプログラム(for編)。</summary>
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+	for ii := 0; 3 > ii; ii++ {
+		for jj := 0; 3 > jj; jj++ {
+			fmt.Printf("ii[%d], jj[%d]\n", ii, jj)
+		}
+	}
+}
+```
+
+以下、出力結果。
+```terminal
+ii[0], jj[0]
+ii[0], jj[1]
+ii[0], jj[2]
+ii[1], jj[0]
+ii[1], jj[1]
+ii[1], jj[2]
+ii[2], jj[0]
+ii[2], jj[1]
+ii[2], jj[2]
 ```
 
 </details>
