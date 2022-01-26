@@ -1150,7 +1150,7 @@ int型に収まらない桁数だと思うのに、普通に表示されるの�
   以下、各項目(目次)。  
   [x] [平均値を求める。](#findTheAverageValueChapter2)2022/01/11  
   [x] [1からnまで足し合わせる。](#addFrom1tonChapter2)2022/01/20  
-  [x] [九九の式を出力する。](#outputTheMultiplicationTableChapter2)2022/01/26  
+  [x] [九九の式を出力する。](#outputTheMultiplicationTableChapter2)2022/01/27  
   [ ] [素数を求める。](#findAPrimeNumberChapter2)  
   [ ] [nの階乗を求める。](#findTheFactorialOfNChapter2)  
   [ ] [エラトステネスの篩](#eratosthenesSieveChapter2)  
@@ -1575,8 +1575,41 @@ func main() {
  8x1= 8 8x2=16 8x3=24 8x4=32 8x5=40 8x6=48 8x7=56 8x8=64 8x9=72
  9x1= 9 9x2=18 9x3=27 9x4=36 9x5=45 9x6=54 9x7=63 9x8=72 9x9=81
 ```
-まぁ見慣れた感じかな。  
-しかし、まだまだ。  
+
+以下、我々学生時代から親しんできた九九表プログラム。
+```go
+package main
+
+import "fmt"
+
+func kuku1(number1 int, number2 int) {
+	for ii := 1; number1 >= ii; ii++ {
+		for jj := 1; number2 >= jj; jj++ {
+			// fmt.Printf(" %dx%d=%2d", ii, jj, ii * jj)
+			fmt.Printf("%3d", ii * jj)
+		}
+		fmt.Println("")
+	}
+}
+
+func main() {
+	kuku1(9, 9);
+}
+```
+
+以下、出力結果。
+```terminal
+  1  2  3  4  5  6  7  8  9
+  2  4  6  8 10 12 14 16 18
+  3  6  9 12 15 18 21 24 27
+  4  8 12 16 20 24 28 32 36
+  5 10 15 20 25 30 35 40 45
+  6 12 18 24 30 36 42 48 54
+  7 14 21 28 35 42 49 56 63
+  8 16 24 32 40 48 56 64 72
+  9 18 27 36 45 54 63 72 81
+```
+これぞ九九表だろう。  
 
 
 <a name="findAPrimeNumberChapter2"></a>
