@@ -10404,7 +10404,7 @@ todo: 後日読み直す。
 
 <a name="objectorientedPerl4894713004oneObject"></a>
 ##### オブジェクトとは
-
+Perlでは、ハッシュや配列などの通常データ型がパッケージに"**bless**"されたもの。  
 
 別名：
 クラスインスタンス・インスタンス変数  
@@ -10412,22 +10412,36 @@ todo: 後日読み直す。
 
 <a name="objectorientedPerl4894713004oneClass"></a>
 ##### クラスとは
-
+Perlでは、パッケージがクラスである。  
 
 別名：
 ユーザ定義型・オブジェクトテンプレート・メタオブジェクト・パッケージ・モジュール  
 
 
+<a name="objectorientedPerl4894713004oneConstructor"></a>
+##### コンストラクタとは
+Perlでは、新しく作成し、初期化したオブジェクト(blessされたデータ)へのリファレンスを返す関数。  
+
+別名：？  
+
+
+<a name="objectorientedPerl4894713004oneDeconstructor"></a>
+##### デコンストラクタとは
+Perlでは、オブジェクトの有効範囲から外れるか、他のオブジェクトから使われなくなったときに呼び出される関数。  
+
+別名：？  
+
+
 <a name="objectorientedPerl4894713004oneMethod"></a>
 ##### メソッドとは
-
+Perlでは、通常の関数を特別な呼び出し方にしたもの。  
 
 別名：？  
 
 
 <a name="objectorientedPerl4894713004oneInheritance"></a>
 ##### 継承とは
-
+Perlでは、データの継承はしないが、クラスは継承(単一継承・多重継承の両方)する。  
 
 別名：
 サブクラス化・クラスの特殊化・導出  
@@ -10436,6 +10450,13 @@ todo: 後日読み直す。
 <a name="objectorientedPerl4894713004oneDiversity"></a>
 ##### ポリモーフィズム(多態性)とは
 
+
+別名：？  
+
+
+<a name="objectorientedPerl4894713004oneOverloading"></a>
+##### オーバーロードとは
+Perlでは、オーバーローディング可能であり、**overload**プラグマモジュールを使う場合は、さらに演算子のオーバーロードも(C++のように)可能になる。  
 
 別名：？  
 
