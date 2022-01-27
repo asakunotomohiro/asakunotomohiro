@@ -206,6 +206,8 @@ $
     [x] グロブ  
     [x] ディレクトリハンドル。  
     [x] [プロパティ変更(パーミッション・オーナー・タイムスタンプ)](#practicalusePropertymanipulation)  
+  * [ ] [bless演算子](#practicaluseblessoperator)  
+    todo: 理解していないが、説明はしているため、調べ直す。  
   * [ ] [オブジェクト指向](#practicaluseObjectorientation)  
     [ ] オブジェクト指向入門  
     todo: やり残しあり。  
@@ -696,6 +698,7 @@ say $hoge;	# 83
     ビット否定演算子。  
   * [x] [マッチ演算子(正規表現)](#practicaluseRegularexpression)  
     [x] 結合演算子`=~`  
+  * [x] [bless演算子](#practicaluseblessoperator)  
   * [ ] 優先順位  
     [C言語での優先順位と代わらない](https://perldoc.jp/docs/perl/5.10.0/perlfaq7.pod#Why32do32Perl32operators32have32different32precedence32than32C32operators63)  
 
@@ -3157,6 +3160,7 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 * 応用部分  
   * [リファレンス](#practicalusePointer)  
   * [ハッシュ(連想配列)](#practicaluseHash)  
+  * [bless演算子](#practicaluseblessoperator)  
   * [オブジェクト指向](#practicaluseObjectorientation)  
     2021/11/11〜  
   * [switchステートメント](#practicaluseGivenwhen)  
@@ -10230,6 +10234,115 @@ $
 
 </details>
 
+<a name="practicaluseblessoperator"></a>
+<details><summary>応用知識-Bless演算子</summary>
+
+todo:
+いずれ、演算子を1つにまとめる。  
+
+オブジェクトはリファレンスであるが、リファレンスはオブジェクトとは限らない。  
+実体(リファレント)が所属するパッケージに紐付けることにより、リファレンスはオブジェクトとして動作する。  
+これをブレスと呼ぶ。  
+紐付けは、パッケージに実体を記載することではなく、そのままブレス演算子を使うことを指す。  
+
+様式：
+[`bless(リファレンス)`](https://perldoc.jp/func/bless)  
+`bless(リファレンス, リファレントに紐付くパッケージ)`  
+※第2引数を省略した場合、カレントパッケージがブレスされる。  
+第1引数には、変数・配列・関数・ハッシュ・型グロブなどありとあらゆるものを指定できる。  
+
+以下、参考プログラム。
+```perl
+use v5.24;
+
+sub respiration() {
+	my $breath = ['本日は', '晴天なり。'];	# 無名配列リファレンス。
+	#bless $breath, "perlStudyBless";
+	bless $breath;	←☆上記と同じ結果になっている。
+
+	return $breath;
+}
+
+package blessTest::main;
+my $scalar = main->respiration();
+say $scalar->[0];	# 本日は
+say $scalar->[1];	# 晴天なり。
+```
+
+ブレスが何かを知りたいのに、ブレスという言葉を使って解説しているという・・・。  
+
+<details><summary>継承として使っている？</summary>
+
+以下、応用例）
+```perl
+use v5.24;
+
+package boo;
+sub respiration() {
+	my $breath = ['本日は', '晴天なり。', ];	# 無名配列リファレンス
+
+	return $breath;
+}
+
+package bar;
+sub respiration() {
+	my $breath = ['today', '20220127', ];	# 無名配列リファレンス
+
+	return $breath;
+}
+
+package main;
+sub respiration() {
+	my $class = shift;
+	my $breath = [];	# 無名配列リファレンス
+	bless $breath, $class;	# 指定パッケージに$breath変数を紐付けている(逆か？)。$breath変数を指定パッケージに紐付けている？
+
+	return $breath;
+}
+my $scalar = &respiration('boo');
+say $scalar->respiration->[0];	# 本日は
+say $scalar->respiration->[1];	# 晴天なり。
+
+my $scalar = &respiration('bar');
+say $scalar->respiration->[0];	# today
+say $scalar->respiration->[1];	# 20220127
+```
+mainパッケージ内の関数を呼び出すときに、パッケージ名を渡し、その結果からパッケージに紐付いた関数を呼び出している？  
+この使い方で大丈夫か？  
+合っているのか？  
+
+</details>
+
+<details><summary>パッケージ名の指定間違いによるエラー。</summary>
+
+以下、存在しないパッケージ名を指定した場合の結果。
+```perl
+use v5.24;
+
+package test;
+sub respiration() {
+	my $breath = ['test', 'テスト', ];
+}
+
+package main;
+sub respiration() {
+	my $class = shift;
+	my $breath = [];	# 無名配列リファレンス
+	bless $breath, $class;
+
+	return $breath;
+}
+my $scalar = &respiration('hoge');	←☆この時点ではエラーにならない。
+say $scalar->respiration->[0];	# Can't locate object method "respiration" via package "hoge" at 複数のパッケージを跨ぐ場合のbless利用.pl line 17.
+```
+当たり前だが、エラーになる。  
+しかし、宣言時ではなく、呼び出し時にエラーになる。  
+
+</details>
+
+</details>
+
+
 <a name="practicaluseObjectorientation"></a>
 <details><summary>応用知識-オブジェクト指向</summary>
 
@@ -10413,6 +10526,7 @@ Perlでは、ハッシュや配列などの通常データ型がパッケージ�
 <a name="objectorientedPerl4894713004oneClass"></a>
 ##### クラスとは
 Perlでは、パッケージがクラスである。  
+リファレンスの実体をリファレントとし、そのリファレントにパッケージ名を紐付けることをブレス([Blessing](#practicaluseblessoperator))と言う。  
 
 別名：
 ユーザ定義型・オブジェクトテンプレート・メタオブジェクト・パッケージ・モジュール  
