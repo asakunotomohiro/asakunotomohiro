@@ -10255,9 +10255,9 @@ todo:
 use v5.24;
 
 sub respiration() {
-	my $breath = ['本日は晴天なり。', '就職活動', '頑張っている', ];	# 無名配列リファレンス
+	my $breath = ['本日は晴天なり。', '就職活動', '頑張っている', ];	# 無名配列リファレンス(無名変数リファレンスはエラーになる)。
 	#bless $breath, "perlStudyBless";
-	bless $breath;
+	bless $breath;	←☆上記と同じ結果になっている。
 
 	return $breath;
 }
