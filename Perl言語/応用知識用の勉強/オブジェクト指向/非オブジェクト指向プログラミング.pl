@@ -25,17 +25,49 @@ sub asakuno() {
 	}
 }
 
+package perlStudyObjectOrientedProgramming::LogMsg;
+sub message() {
+	my ($pkg, $data) = @_;
+	bless { value => $data };
+}
+sub output() {
+	my $self = shift;
+	say "$self->{value}";
+}
+
+package perlStudyObjectOrientedProgramming::errMsg;
+sub message() {
+	my ($pkg, $data) = @_;
+	bless { errValue => $data };
+}
+sub output() {
+	my $self = shift;
+	#warn "$self->{data}";
+	#warn $self->{data};
+	say STDERR "$self->{errValue}";
+}
+
+
+package perlStudyObjectOrientedProgramming::main;
 sub main() {
 	my %type = ();
 
 	$type{'type'} = 'LogMsg';
-	say "LogMsg：" . &asakuno(\%type);
+	say "LogMsg：" . &perlStudyObjectOrientedProgramming::asakuno(\%type);
 
 	$type{'type'} = 'errMsg';
-	say "errMsg：" . &asakuno(\%type);
+	say "errMsg：" . &perlStudyObjectOrientedProgramming::asakuno(\%type);
 
 	$type{'type'} = 'warnMsg';
-	say "warnMsg：" . &asakuno(\%type);
+	say "warnMsg：" . &perlStudyObjectOrientedProgramming::asakuno(\%type);
+
+	say "以下、上記をオブジェクト指向にしたやりかた。";
+	#my $objectMsg = &perlStudyObjectOrientedProgramming::message &perlStudyObjectOrientedProgramming::LogMsg('正常メッセージ');
+	#my $objectMsg = &message &perlStudyObjectOrientedProgramming::LogMsg('正常メッセージ');
+	my $objectMsg = message perlStudyObjectOrientedProgramming::LogMsg('正常メッセージ');
+	$objectMsg->output();
+	$objectMsg = message perlStudyObjectOrientedProgramming::errMsg('異常メッセージ');
+	$objectMsg->output();
 }
 
 main();

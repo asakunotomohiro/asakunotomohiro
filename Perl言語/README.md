@@ -10324,6 +10324,50 @@ errMsg：type == errMsg
 warnMsg：type == warnMsg
 ```
 
+以下、上記をオブジェクト指向プログラミングに置き換える。
+```perl
+use v5.24;
+
+package LogMsg;
+sub message() {
+	my ($pkg, $data) = @_;
+	bless { value => $data };
+}
+sub output() {
+	my $self = shift;
+	say "$self->{value}";
+}
+
+package errMsg;
+sub message() {
+	my ($pkg, $data) = @_;
+	bless { errValue => $data };
+}
+sub output() {
+	my $self = shift;
+	say STDERR "$self->{errValue}";	←☆warnではエラーになった(異常はどうやって使うのが正常)。
+                                        Warning: something's wrong at 非オブジェクト指向プログラミング.pl line 19.
+}
+
+package main;
+sub main() {
+	my $objectMsg;
+	$objectMsg = message LogMsg('正常メッセージ');
+	$objectMsg->output();
+	$objectMsg = message errMsg('異常メッセージ');
+	$objectMsg->output();
+}
+
+main();
+```
+これぞオブジェクト指向って感じかな。  
+
+以下、出力結果。
+```terminal
+異常メッセージ	←☆指定した順番ではなく、警告メッセージが先に出てきた。
+正常メッセージ
+```
+
 </details>
 
 
