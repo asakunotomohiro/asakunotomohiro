@@ -10250,6 +10250,31 @@ todo:
 ※第2引数を省略した場合、カレントパッケージがブレスされる。  
 第1引数には、変数・配列・関数・ハッシュ・型グロブなどありとあらゆるものを指定できる。  
 
+以下、参考プログラム。
+```perl
+use v5.24;
+
+sub respiration() {
+	my $breath = ['本日は晴天なり。', '就職活動', '頑張っている', ];	# 無名配列リファレンス
+	#bless $breath, "perlStudyBless";
+	bless $breath;
+
+	return $breath;
+}
+
+package blessTest::main;
+my $scalar = main->respiration();
+say $scalar->[0];
+say $scalar->[1];
+say $scalar->[2];
+```
+
+以下、出力結果。
+```terminal
+本日は晴天なり。
+就職活動
+頑張っている
+```
 
 ブレスが何かを知りたいのに、解説内容に、わざわざブレスという言葉を使って解説している。  
 それが知りたいんだよ。  
