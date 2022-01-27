@@ -206,6 +206,7 @@ $
     [x] グロブ  
     [x] ディレクトリハンドル。  
     [x] [プロパティ変更(パーミッション・オーナー・タイムスタンプ)](#practicalusePropertymanipulation)  
+  * [ ] [bless演算子](#practicaluseblessoperator)  
   * [ ] [オブジェクト指向](#practicaluseObjectorientation)  
     [ ] オブジェクト指向入門  
     todo: やり残しあり。  
@@ -696,6 +697,7 @@ say $hoge;	# 83
     ビット否定演算子。  
   * [x] [マッチ演算子(正規表現)](#practicaluseRegularexpression)  
     [x] 結合演算子`=~`  
+  * [x] [bless演算子](#practicaluseblessoperator)  
   * [ ] 優先順位  
     [C言語での優先順位と代わらない](https://perldoc.jp/docs/perl/5.10.0/perlfaq7.pod#Why32do32Perl32operators32have32different32precedence32than32C32operators63)  
 
@@ -3157,6 +3159,7 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 * 応用部分  
   * [リファレンス](#practicalusePointer)  
   * [ハッシュ(連想配列)](#practicaluseHash)  
+  * [bless演算子](#practicaluseblessoperator)  
   * [オブジェクト指向](#practicaluseObjectorientation)  
     2021/11/11〜  
   * [switchステートメント](#practicaluseGivenwhen)  
@@ -10230,6 +10233,19 @@ $
 
 </details>
 
+<a name="practicaluseblessoperator"></a>
+<details><summary>応用知識-Bless演算子</summary>
+
+todo:
+いずれ、演算子を1つにまとめる。  
+
+オブジェクトはリファレンスであるが、リファレンスはオブジェクトとは限らない。  
+実体(リファレント)が所属するパッケージに紐付けることにより、リファレンスはオブジェクトとして動作する。  
+これをブレスと呼ぶ。  
+紐付けは、パッケージに実体を記載することではなく、そのままブレス演算子を使うことを指す。  
+
+</details>
+
 <a name="practicaluseObjectorientation"></a>
 <details><summary>応用知識-オブジェクト指向</summary>
 
@@ -10413,6 +10429,7 @@ Perlでは、ハッシュや配列などの通常データ型がパッケージ�
 <a name="objectorientedPerl4894713004oneClass"></a>
 ##### クラスとは
 Perlでは、パッケージがクラスである。  
+リファレンスの実体をリファレントとし、そのリファレントにパッケージ名を紐付けることをブレス([Blessing](#practicaluseblessoperator))と言う。  
 
 別名：
 ユーザ定義型・オブジェクトテンプレート・メタオブジェクト・パッケージ・モジュール  
