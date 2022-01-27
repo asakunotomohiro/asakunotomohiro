@@ -206,7 +206,7 @@ $
     [x] グロブ  
     [x] ディレクトリハンドル。  
     [x] [プロパティ変更(パーミッション・オーナー・タイムスタンプ)](#practicalusePropertymanipulation)  
-  * [ ] [bless演算子](#practicaluseblessoperator)2022/01/27  
+  * [x] [bless演算子](#practicaluseblessoperator)2022/01/27  
   * [ ] [オブジェクト指向](#practicaluseObjectorientation)  
     [ ] オブジェクト指向入門  
     todo: やり残しあり。  
@@ -10245,7 +10245,7 @@ todo:
 紐付けは、パッケージに実体を記載することではなく、そのままブレス演算子を使うことを指す。  
 
 様式：
-`bless(リファレンス)`  
+[`bless(リファレンス)`](https://perldoc.jp/func/bless)  
 `bless(リファレンス, リファレントに紐付くパッケージ)`  
 ※第2引数を省略した場合、カレントパッケージがブレスされる。  
 第1引数には、変数・配列・関数・ハッシュ・型グロブなどありとあらゆるものを指定できる。  
@@ -10316,6 +10316,29 @@ say $scalar->respiration->[1];	# 20220127
 ```
 mainパッケージ内の関数を呼び出すときに、パッケージ名を渡し、その結果からパッケージに紐付いた関数を呼び出している？  
 メモリを馬鹿食いしてそうに思うのだが、この使い方で大丈夫なのか？  
+
+以下、存在しないパッケージ名を指定した場合の結果。
+```perl
+use v5.24;
+
+package test;
+sub respiration() {
+	my $breath = ['test', 'テスト', ];
+}
+
+package main;
+sub respiration() {
+	my $class = shift;
+	my $breath = [];	# 無名配列リファレンス
+	bless $breath, $class;	# 指定パッケージに$breath変数を紐付けている(逆か？)。$breath変数を指定パッケージに紐付けている？
+
+	return $breath;
+}
+my $scalar = &respiration('hoge');	←☆この時点ではエラーにならない。
+say $scalar->respiration->[0];	# Can't locate object method "respiration" via package "hoge" at 複数のパッケージを跨ぐ場合のbless利用.pl line 17.
+```
+当たり前だが、エラーになる。  
+しかし、宣言時ではなく、呼び出し時にエラーになる。  
 
 </details>
 
