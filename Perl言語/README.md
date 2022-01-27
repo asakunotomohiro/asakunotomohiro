@@ -10280,6 +10280,8 @@ say $scalar->[2];
 それが知りたいんだよ。  
 Perlが流行らないのはそんなところじゃないのか？  
 
+<details><summary>継承として使っている？</summary>
+
 以下、応用例）
 ```perl
 use v5.24;
@@ -10317,6 +10319,10 @@ say $scalar->respiration->[1];	# 20220127
 mainパッケージ内の関数を呼び出すときに、パッケージ名を渡し、その結果からパッケージに紐付いた関数を呼び出している？  
 メモリを馬鹿食いしてそうに思うのだが、この使い方で大丈夫なのか？  
 
+</details>
+
+<details><summary>パッケージ名の指定間違いによるエラー。</summary>
+
 以下、存在しないパッケージ名を指定した場合の結果。
 ```perl
 use v5.24;
@@ -10339,6 +10345,8 @@ say $scalar->respiration->[0];	# Can't locate object method "respiration" via pa
 ```
 当たり前だが、エラーになる。  
 しかし、宣言時ではなく、呼び出し時にエラーになる。  
+
+</details>
 
 </details>
 
