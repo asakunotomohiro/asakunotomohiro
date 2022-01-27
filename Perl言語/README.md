@@ -207,10 +207,10 @@ $
     [x] ディレクトリハンドル。  
     [x] [プロパティ変更(パーミッション・オーナー・タイムスタンプ)](#practicalusePropertymanipulation)  
   * [ ] [オブジェクト指向](#practicaluseObjectorientation)  
-    [x] オブジェクト指向入門(読み切っていない)  
-        * [オブジェクト指向入門](#objectorientedPerl4894713004one)を読み直す(要は全般)。  
-    [x] Perl入門(todoあり)  
-        * [モジュール](#practicaluseFunctionLibuse)部分読み直し。  
+    [ ] オブジェクト指向入門  
+    todo: やり残しあり。  
+    [ ] Perl入門  
+    todo: やり残しあり。  
     [ ] オブジェクト指向Perl入門  
     [ ] 配列とスカラのbless  
     [ ] その他のデータ型のbless  
@@ -10274,13 +10274,57 @@ Java言語当たりを対象としたオブジェクト指向本が主流にな�
 オブジェクト指向とは何かという初心者として始める。  
 C言語出身なもので・・・。  
 
+オブジェクト指向とは、型によって関数を選択する仕事をプログラミング言語に任せること。  
+
 Perlとオブジェクト指向との関係は、後付けのものであり、生来ではない。  
 そのため、中途半端になっているそうだ。  
 例えば、型保証と適切なデータカプセル化を強制しておらず、継承も完全なサポートになっていないそうだ。  
 そして、オブジェクト経由でのメソッド呼び出しは、通常のPerlサブルーチン呼び出しよりも著しく遅いそうだ。  
 もっとも、今から20年以上前のことなので、今はどうなっているのか分からない。  
 
-非オブジェクト指向プログラムに比べて20〜50%の速度低下があるとは言え、20年以上前の出来事であるため、最近発売された[MacBook Pro-Apple M1 Maxチップ](https://www.apple.com/jp/mac/)を使いさえすれば、瞬く間にコンパイルが終わるだろう。  
+非オブジェクト指向プログラムに比べて20〜50%の速度低下があるとは言え、20年以上前の出来事であるため、最新機種のコンピュータを使いさえすれば、瞬く間にコンパイルが終わるだろう。  
+
+
+<details><summary>非オブジェクト指向プログラミング</summary>
+
+オブジェクト指向と対極を成すプログラム。
+```perl
+use v5.24;
+
+my %type = ();
+sub guipoison() {
+	my $type = shift;
+
+	if( $type->{type} eq 'LogMsg' ) {
+		return "type == LogMsg";
+	}
+	elsif( $type->{type} eq 'errMsg' ) {
+		return "type == errMsg";
+	}
+	elsif( $type->{type} eq 'warnMsg' ) {
+		return "type == warnMsg";
+	}
+	else{
+		return "？";
+	}
+}
+
+$type{'type'} = 'LogMsg';
+say "LogMsg：" . &guipoison(\%type);
+$type{'type'} = 'errMsg';
+say "errMsg：" . &guipoison(\%type);
+$type{'type'} = 'warnMsg';
+say "warnMsg：" . &guipoison(\%type);
+```
+
+以下、出力結果。
+```terminal
+LogMsg：type == LogMsg
+errMsg：type == errMsg
+warnMsg：type == warnMsg
+```
+
+</details>
 
 
 <a name="objectorientedPerl4894713004one"></a>
