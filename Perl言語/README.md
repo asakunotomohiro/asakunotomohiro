@@ -10531,6 +10531,34 @@ Perlでは、パッケージがクラスである。
 別名：
 ユーザ定義型・オブジェクトテンプレート・メタオブジェクト・パッケージ・モジュール  
 
+以下、簡易的なクラスを作成し、それを呼び出すプログラム。
+```perl
+use v5.24;
+
+package package::string;
+say "クラス作成";
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名	package::string	←☆これが全く理解できない。
+	my $name = shift;	# 第2引数：ブレス内容。	today
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	bless { created => $name }, $pkg;
+}
+sub uppercaseletter() {
+	# ブレス内容を大文字化して呼び出す(英字に限る)。
+	my $self = shift;
+	return "\U$self->{created}";
+}
+
+package main;
+say "クラス利用";
+sub main() {
+	my $object = new package::string( qw(today) );
+	say $object->uppercaseletter();	# TODAY
+}
+main();
+```
+
 
 <a name="objectorientedPerl4894713004oneConstructor"></a>
 ##### コンストラクタとは
