@@ -13510,11 +13510,17 @@ $mw->Button(
     上記で説明済み。  
   * [`^`](#practicaluseTkgeometrymanagementgriddetailspecialcharacter)  
     上記で説明済み。  
-  * `-column => n`  
-  * `-row => m`  
-  * `-columnspan => n`  
-  * `-rowspan => m`  
-  * `-sticky => 文字列`  
+  * [`-column => n`](#practicaluseTkgeometrymanagementgriddetailoptioncolumn)  
+    ウィジェットを配置するセルの列を指定する(**n >= 0**)。  
+  * [`-row => m`](#practicaluseTkgeometrymanagementgriddetailoptionrow)  
+    ウィジェットを配置するセルの行を指定する(**m >= 0**)。  
+  * [`-columnspan => n`](#practicaluseTkgeometrymanagementgriddetailoptioncolumnspan)  
+    上記 **-column** で指定した**列**を先頭とし、複数**列**にまたがってウィジェットを配置する場合の**列**の数を指定する。  
+  * [`-rowspan => m`](#practicaluseTkgeometrymanagementgriddetailoptionrowspan)  
+    上記 **-row** で指定した**行**を先頭とし、複数**行**にまたがってウィジェットを配置する場合の**行**の数を指定する。  
+  * [`-sticky => 文字列`](#practicaluseTkgeometrymanagementgriddetailoptionsticky)  
+    **n**・**s**・**e**・**w**を含む文字列。  
+    指定した辺にウィジェットが接する。  
   * [`-in => ウィジェット名`](#practicaluseTkgeometrymanagementpack)  
     Packジオメトリマネージャと同じ。  
   * [`-ipadx => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
@@ -13525,6 +13531,26 @@ $mw->Button(
     Packジオメトリマネージャと同じ。  
   * [`-pady => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
     Packジオメトリマネージャと同じ。  
+
+
+<a name="practicaluseTkgeometrymanagementgriddetailoptioncolumn"></a>
+* Gridオプション-column
+
+
+<a name="practicaluseTkgeometrymanagementgriddetailoptionrow"></a>
+* Gridオプション-row
+
+
+<a name="practicaluseTkgeometrymanagementgriddetailoptioncolumnspan"></a>
+* Gridオプション-columnspan
+
+
+<a name="practicaluseTkgeometrymanagementgriddetailoptionrowspan"></a>
+* Gridオプション-rowspan
+
+
+<a name="practicaluseTkgeometrymanagementgriddetailoptionsticky"></a>
+* Gridオプション-sticky
 
 
 <a name="practicaluseTkgeometrymanagementgridprocession"></a>
