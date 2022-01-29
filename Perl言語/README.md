@@ -13331,11 +13331,9 @@ todo:
   * [gridオプション](#practicaluseTkgeometrymanagementgriddetail)  
     * 特殊文字  
     * オプション  
-  * [行と列の連結](#practicaluseTkgeometrymanagementgridprocession)  
+  * [行と列の設定](#practicaluseTkgeometrymanagementgridmatrixestablishment)  
+    todo: 何をすれば良い？  
   * [行と列の数](#practicaluseTkgeometrymanagementgridcountrocession)  
-  * [ウィジェットのフィル](#practicaluseTkgeometrymanagementgridWidgetfill)  
-  * [ウィジェットのパッド](#practicaluseTkgeometrymanagementgridWidgetpad)  
-  * [ウィジェットの親変更](#practicaluseTkgeometrymanagementgridWidgetin)  
   * [ウィジェットの非表示](#practicaluseTkgeometrymanagementgridWidgetdel)  
   * [ウィジェットの位置](#practicaluseTkgeometrymanagementgridWidgetposition)  
   * [ウィジェットの伝播](#practicaluseTkgeometrymanagementgridMasterspread)  
@@ -13730,9 +13728,11 @@ todo:
 
 <a name="practicaluseTkgeometrymanagementgriddetailoptionsticky"></a>
 * Gridオプション-sticky
+セルにおけるウィジェットのフィルについて。  
 Packジオメトリマネージャには、**fill**や**expand**を用いて、ウィジェットを広げたが、Gridジオメトリマネージャにはそれがない。  
 その代わりに、**sticky**がある。  
 これは、どの辺に対してウィジェットを広げるかを指示するためのオプションになる。  
+
 
 上辺に対して広げるには、**n**を指定する。  
 ウィジェットの高さをセルの高さに合わせ、幅は最小限にするには、**ns**を指定する。  
@@ -13791,21 +13791,9 @@ sub guiColumn() {
 ```
 
 
-<a name="practicaluseTkgeometrymanagementgridprocession"></a>
-##### Gridの行と列の連結。
-
-
-<a name="practicaluseTkgeometrymanagementgridWidgetfill"></a>
-##### Gridのウィジェットのフィル
-セルにおけるウィジェットのフィルについて。  
-
-
-<a name="practicaluseTkgeometrymanagementgridWidgetpad"></a>
-##### Gridのウィジェットのパッド
-
-
-<a name="practicaluseTkgeometrymanagementgridWidgetin"></a>
-##### Gridの異なる親ウィジェット指定
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishment"></a>
+##### Gridの行と列の設定
+何の話？  
 
 
 <a name="practicaluseTkgeometrymanagementgridWidgetdel"></a>
