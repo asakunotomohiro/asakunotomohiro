@@ -13328,7 +13328,7 @@ todo:
 **grid()** メソッドは、ウィジェットのリストを引数として受け取り、1度の実行でまとめて表示する。  
 
 * 目次。  
-  * [gridオプション](#practicaluseTkgeometrymanagementgridoption)  
+  * [gridオプション](#practicaluseTkgeometrymanagementgriddetail)  
     * 特殊文字  
     * オプション  
   * [行と列の連結](#practicaluseTkgeometrymanagementgridprocession)  
@@ -13342,6 +13342,7 @@ todo:
   * [スレーブ](#practicaluseTkgeometrymanagementgridservant)  
 
 
+<a name="practicaluseTkgeometrymanagementgridsampleprogram"></a>
 <details><summary>プログラム例。</summary>
 
 以下、表示姿。
@@ -13416,17 +13417,17 @@ sub guiGrid() {
 </details>
 
 
-<a name="practicaluseTkgeometrymanagementgridoption"></a>
-##### ジオメトリマネージャGridのオプション
+<a name="practicaluseTkgeometrymanagementgriddetail"></a>
+##### ジオメトリマネージャGridの詳細
 
 * オプション  
-  * [特殊文字](#practicaluseTkgeometrymanagementgridoptionspecialcharacter)  
-  * [オプション](#practicaluseTkgeometrymanagementgridoptionoption)  
+  * [特殊文字(`-`・`x`・`^`)](#practicaluseTkgeometrymanagementgriddetailspecialcharacter)  
+  * [オプション](#practicaluseTkgeometrymanagementgriddetailoption)  
 
 
-<a name="practicaluseTkgeometrymanagementgridoptionspecialcharacter"></a>
-###### Gridオプション-特殊文字
-上記のプログラム例をもとに説明する。  
+<a name="practicaluseTkgeometrymanagementgriddetailspecialcharacter"></a>
+###### Grid-特殊文字
+上記の[プログラム例](#practicaluseTkgeometrymanagementgridsampleprogram)をもとに説明する。  
 
 * 特殊文字。  
   * [**-**(負記号)](#practicaluseTkgeometrymanagementgridoptionspecialcharacterminus)  
@@ -13499,8 +13500,31 @@ $mw->Button(
 </details>
 
 
-<a name="practicaluseTkgeometrymanagementgridoptionoption"></a>
-###### Gridオプション-オプション
+<a name="practicaluseTkgeometrymanagementgriddetailoption"></a>
+###### Grid-オプション
+
+* オプション  
+  * [`-`](#practicaluseTkgeometrymanagementgriddetailspecialcharacter)  
+    上記で説明済み。  
+  * [`x`](#practicaluseTkgeometrymanagementgriddetailspecialcharacter)  
+    上記で説明済み。  
+  * [`^`](#practicaluseTkgeometrymanagementgriddetailspecialcharacter)  
+    上記で説明済み。  
+  * `-column => n`  
+  * `-row => m`  
+  * `-columnspan => n`  
+  * `-rowspan => m`  
+  * `-sticky => 文字列`  
+  * [`-in => ウィジェット名`](#practicaluseTkgeometrymanagementpack)  
+    Packジオメトリマネージャと同じ。  
+  * [`-ipadx => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
+    Packジオメトリマネージャと同じ。  
+  * [`-ipady => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
+    Packジオメトリマネージャと同じ。  
+  * [`-padx => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
+    Packジオメトリマネージャと同じ。  
+  * [`-pady => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
+    Packジオメトリマネージャと同じ。  
 
 
 <a name="practicaluseTkgeometrymanagementgridprocession"></a>
