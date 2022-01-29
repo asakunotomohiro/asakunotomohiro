@@ -10610,6 +10610,9 @@ package main;
 sub main() {
 	my $object = hello endofworld( 'We Are The World.' );
 	say $object->world(); #         WE ARE THE WORLD.
+	say '変数に代入';
+	$object = '終了';	←☆この時点で破棄されたのが分かる。
+	say 'main抜ける。';
 }
 
 say "main関数呼び出し開始。";
@@ -10621,7 +10624,9 @@ say "main関数呼び出し終了。";
 main関数呼び出し開始。
 世界の終わりクラス
 WE ARE THE WORLD.
+変数に代入
 破棄We Are The World.	←☆呼び出したつもりはないが、勝手に呼び出されている。
+main抜ける。
 main関数呼び出し終了。
 ```
 

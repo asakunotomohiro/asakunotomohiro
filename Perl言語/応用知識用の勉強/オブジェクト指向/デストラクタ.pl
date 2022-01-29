@@ -29,8 +29,11 @@ sub DESTROY {
 
 package perlStudyObjectOrientedProgramming::main;
 sub main() {
-	my $objectMsg = asakuno package::asakunotomohiro( qw(asakuno tomohiro) );
-	say $objectMsg->tomohiro();	# ASAKUNO
+	my $object = asakuno package::asakunotomohiro( qw(asakuno tomohiro) );
+	say $object->tomohiro();	# ASAKUNO
+	say '変数に代入';
+	$object = '代入';
+	say 'main抜け出る。';
 }
 
 say "main関数呼び出し開始。";
