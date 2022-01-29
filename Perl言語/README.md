@@ -13535,6 +13535,47 @@ $mw->Button(
 
 <a name="practicaluseTkgeometrymanagementgriddetailoptioncolumn"></a>
 * Gridオプション-column
+指定列を配置するためのオプション。  
+
+以下、5列目に配置するプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "----",
+			)->grid(
+				$mw->Button(
+							-text => "----",
+						),
+				$mw->Button(
+							-text => "----",
+						),
+				$mw->Button(
+							-text => "----",
+						),
+			);
+	$mw->Button(
+				-text => "exit",
+				-command => sub { exit },
+			)->grid(
+				-column => 5,
+			);
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、表示姿。
+```text
+| ---- | ---- | ---- | ---- |      |
+|                             exit |	←☆左側が何も無い状態で、突然exitボタンが現れることになる。
+```
 
 
 <a name="practicaluseTkgeometrymanagementgriddetailoptionrow"></a>
