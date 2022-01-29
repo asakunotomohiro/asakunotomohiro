@@ -10576,9 +10576,54 @@ Perlでは、新しく作成し、初期化したオブジェクト(blessされ�
 別名：？  
 
 
-<a name="objectorientedPerl4894713004oneDeconstructor"></a>
-##### デコンストラクタとは
+<a name="objectorientedPerl4894713004oneDestructor"></a>
+##### デストラクタとは
 Perlでは、オブジェクトの有効範囲から外れるか、他のオブジェクトから使われなくなったときに呼び出される関数。  
+また、blessされたデータの場合は、**DESTROY**関数が定義されている場合、それが呼び出されてから破棄(解放)される。  
+
+以下、プログラム。
+```perl
+use v5.24;
+
+package endofworld;
+sub hello() {
+	say "世界の終わりクラス";
+	my $pkg = shift;	# 第1引数：パッケージ名
+	my $name = shift;	# 第2引数：ブレス内容。
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	#bless { created => $name }, $pkg;
+	bless { created => $name };	# 第2引数不要と思っているのだが、どうだろう。
+}
+sub world() {
+	# ブレス内容を大文字化して呼び出す。
+	my $self = shift;
+	return "\U$self->{created}";
+}
+sub DESTROY {
+	# 処理が終了するときに破棄されるが、その前に呼び出される。
+	my $self = shift;
+	say "破棄$self->{created}";
+}
+
+package main;
+sub main() {
+	my $object = hello endofworld( 'We Are The World.' );
+	say $object->world(); #         WE ARE THE WORLD.
+}
+
+say "main関数呼び出し開始。";
+main();
+say "main関数呼び出し終了。";
+```
+
+```terminal
+main関数呼び出し開始。
+世界の終わりクラス
+WE ARE THE WORLD.
+破棄We Are The World.	←☆呼び出したつもりはないが、勝手に呼び出されている。
+main関数呼び出し終了。
+```
 
 別名：？  
 
