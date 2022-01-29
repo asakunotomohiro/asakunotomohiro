@@ -13629,6 +13629,51 @@ sub guiColumn() {
 <a name="practicaluseTkgeometrymanagementgriddetailoptioncolumnspan"></a>
 * Gridオプション-columnspan
 
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "----",
+			)->grid(
+				$mw->Button(
+							-text => "----",
+						),
+				$mw->Button(
+							-text => "----",
+						),
+				$mw->Button(
+							-text => "----",
+						),
+			);
+	$mw->Button(
+				-text => "exit",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "EXIT",
+							-command => sub { exit },
+						),
+				-columnspan => 2,	# ボタン2つ分の領域を使う。
+				#-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
+			);
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、表示姿。
+```text
+| ---- | ---- | ---- | ---- |
+|空| exit |  空  | EXIT | 空|	←☆ボタンがそれぞれ中央に寄っている。
+```
+
 
 <a name="practicaluseTkgeometrymanagementgriddetailoptionrowspan"></a>
 * Gridオプション-rowspan
