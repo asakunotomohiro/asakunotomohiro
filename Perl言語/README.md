@@ -13414,18 +13414,46 @@ sub guiGrid() {
 ```
 まだ、全く分かっていない状態。  
 
+以下、表示姿。
+```text
+| Button1 | Button1-Button1 | Button1-Button2 |
+| Button2 |                 | Button2-Button2 |
+| Button3 | Button3-Button1 | Button3-Button2 |
+|                 exit                        |
+```
+
 </details>
 
 
 <a name="practicaluseTkgeometrymanagementgridoption"></a>
 ##### ジオメトリマネージャGridのオプション
 
+* オプション  
+  * [特殊文字](#practicaluseTkgeometrymanagementgridoptionspecialcharacter)  
+  * [オプション](#practicaluseTkgeometrymanagementgridoptionoption)  
 
-<a name="practicaluseTkgeometrymanagementgridoption"></a>
+
+<a name="practicaluseTkgeometrymanagementgridoptionspecialcharacter"></a>
 ###### Gridオプション-特殊文字
+上記のプログラム例をもとに説明する。  
+
+以下、抜粋。
+```perl
+$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			"-",
+			"-",
+			-sticky => "nsew",	# 余白をボタンで埋める。
+		);
+```
+ここで使われている`"-"`は、負記号であり、この文字を使った部分を他のウィジェットで埋めることを意味する。  
+そのため、**exit**ボタンは、左右に広がっていた。  
 
 
-<a name="practicaluseTkgeometrymanagementgridoption"></a>
+
+<a name="practicaluseTkgeometrymanagementgridoptionoption"></a>
 ###### Gridオプション-オプション
 
 
