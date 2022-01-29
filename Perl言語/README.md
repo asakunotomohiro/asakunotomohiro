@@ -13334,6 +13334,7 @@ todo:
   * [行と列の設定](#practicaluseTkgeometrymanagementgridmatrixestablishment)  
     todo: 何をすれば良い？  
   * [ウィジェットの非表示](#practicaluseTkgeometrymanagementgridWidgetdel)  
+  * [ウィジェットの情報](#practicaluseTkgeometrymanagementgridcatalog)  
   * [ウィジェットの位置](#practicaluseTkgeometrymanagementgridWidgetposition)  
   * [ウィジェットの伝播](#practicaluseTkgeometrymanagementgridMasterspread)  
   * [行と列の数](#practicaluseTkgeometrymanagementgridcountrocession)  
@@ -13846,6 +13847,46 @@ sub guiColumn() {
 | ---- | ---- | | ---- |	←☆中途半端に消えている。
 |    exit     |  EXIT  |
 ```
+
+
+<a name="practicaluseTkgeometrymanagementgridcatalog"></a>
+##### Gridのウィジェット情報
+ウィジェットを非表示にするため、消えたように見えるが、実際は存在する。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	my $infoButton;
+	$mw->Button(
+				-text => "exit",
+				-command => sub { exit },
+			)->grid(
+				$infoButton = $mw->Button(
+							-text => "EXIT",
+							-command => sub { exit },
+						),
+				-columnspan => 2,	# ボタン2つ分の領域を使う。
+				-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
+			);
+	my @info = $infoButton->gridInfo();
+	say "@info";
+	MainLoop;
+}
+&guiColumn();
+```
+出力結果：
+**-in MainWindow=HASH(0x7f880225d3a8) -column 2 -row 0 -columnspan 2 -rowspan 1 -ipadx 0 -ipady 0 -padx 0 -pady 0 -sticky nesw**  
+
+todo:
+各ウィジェットの設定を変更できるようにすること。  
+ただ、これは、Packではできたというだけで、Gridでは出来ない可能性が高い。  
 
 
 <a name="practicaluseTkgeometrymanagementgridWidgetposition"></a>
