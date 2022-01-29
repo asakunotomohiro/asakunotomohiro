@@ -10665,6 +10665,56 @@ $
 ```
 現在は空になっているが、継承するときに、ここにクラスを持たせる。  
 
+以下、具体例）
+```perl
+use v5.24;
+
+package succession;
+sub main() {
+	say "succession Package";
+	my $pkg = shift;	# 第1引数：パッケージ名
+	my $name = shift;	# 第2引数：ブレス内容。
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	#bless { created => $name }, $pkg;
+	bless { created => $name };	# これでも十分だよね？
+}
+sub output() {
+	my $self = shift;
+	return "\U$self->{created}";	# ブレス内容を大文字化して呼び出す。
+}
+
+package accession;	←☆どうやら、このクラス内に同名の関数を作成した場合、上位の関数を呼ぶことになってしまう。
+our @ISA = qw( succession );	# 継承作業。
+
+sub main() {
+	say "accessionパッケージ";
+	my $pkg = shift;	# 第1引数：パッケージ名
+	my $number = shift;	# 第2引数：ブレス内容。
+
+	bless { created => $number };
+}
+
+package main;
+sub main() {
+	my $objectMsg = main succession( qw(helloWorld.) );
+	say $objectMsg->output();	# HELLOWORLD.
+
+	my $object = main accession( 20220130 );
+	say $object->output();	# 20220130
+}
+
+main();
+```
+現在、オーバーライドが出来ていない。  
+
+以下、出力結果。
+```terminal
+succession Package	←☆パッケージ(クラス)が分けられている。
+HELLOWORLD.
+accessionパッケージ	←☆パッケージ(クラス)が分けられている。
+20220130
+```
 
 
 別名：
