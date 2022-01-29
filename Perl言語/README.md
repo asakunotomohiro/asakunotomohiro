@@ -13628,6 +13628,7 @@ sub guiColumn() {
 
 <a name="practicaluseTkgeometrymanagementgriddetailoptioncolumnspan"></a>
 * Gridオプション-columnspan
+複数の列に跨いだ配置をする。  
 
 以下、プログラム。
 ```perl
@@ -13677,6 +13678,52 @@ sub guiColumn() {
 
 <a name="practicaluseTkgeometrymanagementgriddetailoptionrowspan"></a>
 * Gridオプション-rowspan
+複数の行に跨いだ配置をする。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "----",
+			)->grid(
+				$mw->Button(
+							-text => "----",
+						),
+			);
+	$mw->Button(
+				-text => "exit",
+				-command => sub { exit },
+			)->grid(
+				-rowspan => 2,
+			);
+	$mw->Button(
+				-text => "----",
+			)->grid(
+				-column => 1,
+				-row => 3,
+			);
+	MainLoop;
+}
+&guiColumn();
+```
+上記のプログラムでは動いてくれない。  
+
+以下、表示姿。
+```text
+| ---- |      |
+| exit |      |
+|      | ---- |	←☆exitボタンが下段までくると思っていたのだが、微動だにしない。
+```
+
+todo:
+**rowspan**について調べる。  
 
 
 <a name="practicaluseTkgeometrymanagementgriddetailoptionsticky"></a>
