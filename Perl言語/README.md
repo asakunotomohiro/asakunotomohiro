@@ -13333,10 +13333,10 @@ todo:
     * オプション  
   * [行と列の設定](#practicaluseTkgeometrymanagementgridmatrixestablishment)  
     todo: 何をすれば良い？  
-  * [行と列の数](#practicaluseTkgeometrymanagementgridcountrocession)  
   * [ウィジェットの非表示](#practicaluseTkgeometrymanagementgridWidgetdel)  
   * [ウィジェットの位置](#practicaluseTkgeometrymanagementgridWidgetposition)  
   * [ウィジェットの伝播](#practicaluseTkgeometrymanagementgridMasterspread)  
+  * [行と列の数](#practicaluseTkgeometrymanagementgridcountrocession)  
   * [スレーブ](#practicaluseTkgeometrymanagementgridservant)  
 
 
@@ -13798,6 +13798,54 @@ sub guiColumn() {
 
 <a name="practicaluseTkgeometrymanagementgridWidgetdel"></a>
 ##### Gridのウィジェット非表示
+ウィジェットを非表示にするため、消えたように見えるが、実際は存在する。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	my $deleteButton;
+	$mw->Button(
+				-text => "----",
+			)->grid(
+				$mw->Button(
+							-text => "----",
+						),
+				$deleteButton = $mw->Button(
+							-text => "delete",
+						),
+				$mw->Button(
+							-text => "----",
+						),
+			);
+	$mw->Button(
+				-text => "exit",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "EXIT",
+							-command => sub { exit },
+						),
+				-columnspan => 2,
+				-sticky => "news",
+			);
+	$deleteButton->gridForget();
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、表示姿。
+```text
+| ---- | ---- | | ---- |	←☆中途半端に消えている。
+|    exit     |  EXIT  |
+```
 
 
 <a name="practicaluseTkgeometrymanagementgridWidgetposition"></a>
