@@ -13535,9 +13535,9 @@ $mw->Button(
 
 <a name="practicaluseTkgeometrymanagementgriddetailoptioncolumn"></a>
 * Gridオプション-column
-指定列を配置するためのオプション。  
+指定列にウィジェットを配置するためのオプション。  
 
-以下、5列目に配置するプログラム。
+以下、6列目に配置するプログラム。
 ```perl
 use v5.24;
 use Tk;
@@ -13576,10 +13576,54 @@ sub guiColumn() {
 | ---- | ---- | ---- | ---- |      |
 |                             exit |	←☆左側が何も無い状態で、突然exitボタンが現れることになる。
 ```
+間違いではない表示だが、0はじまりなので、もうひとつ右側にずれるだろう。  
 
 
 <a name="practicaluseTkgeometrymanagementgriddetailoptionrow"></a>
 * Gridオプション-row
+指定行にウィジェットを配置するためのオプション。  
+
+以下、2行目に配置するプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "----",
+			)->grid();
+	$mw->Button(
+				-text => "----",
+			)->grid();
+	$mw->Button(
+				-text => "----",
+			)->grid();
+	$mw->Button(
+				-text => "----",
+			)->grid();
+	$mw->Button(
+				-text => "exit",
+				-command => sub { exit },
+			)->grid(
+				-column => 1,	←☆左から2番目の列指定。
+				-row => 2,	←☆上から3番目の行指定。
+			);
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、表示姿。
+```text
+| ---- |      |
+| ---- |      |
+| ---- | exit |	←☆上下側が何も無い状態で、突然exitボタンが現れることになる。
+| ---- |      |
+```
 
 
 <a name="practicaluseTkgeometrymanagementgriddetailoptioncolumnspan"></a>
