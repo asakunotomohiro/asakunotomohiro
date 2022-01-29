@@ -30,8 +30,14 @@ say $scalar->[3];
 #			朝来野智博
 #			智博
 
-say $scalar;	# perlStudyBless=ARRAY(0x7fe8af0027a8)
+say $scalar;		# perlStudyBless=ARRAY(0x7f9a4a8037a8)
 say ref $scalar;	# perlStudyBless	←☆ref演算子により、パッケージ名が返ってくる。
+
+say "以下、bless結果をコピー";
+my $copy = $scalar;
+say $copy->[0];	# asakuno
+say $copy;		# perlStudyBless=ARRAY(0x7f9a4a8037a8)
+say ref $copy;	# perlStudyBless
 
 say "以上。"
 # vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=perl noexpandtab:
