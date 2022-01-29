@@ -13451,6 +13451,22 @@ $mw->Button(
 ここで使われている`"-"`は、負記号であり、この文字を使った部分を他のウィジェットで埋めることを意味する。  
 そのため、**exit**ボタンは、左右に広がっていた。  
 
+以下、抜粋。
+```perl
+$mw->Button(
+			-text => "Button2",
+			-command => sub { exit },
+		)->grid(
+			"x",	# グリッドのセルを空ける。
+			$mw->Button(
+				-text => "Button2-Button2",
+				-command => sub { exit },
+			),
+		);
+```
+ここで使われている`"x"`は、ウィジェットが配置されるべき場所を空けたままにしておくことを意味する。  
+そのため、**Button2**ボタンの右側及び**Button2-Button2**ボタンの左側は開いている。  
+
 
 
 <a name="practicaluseTkgeometrymanagementgridoptionoption"></a>
