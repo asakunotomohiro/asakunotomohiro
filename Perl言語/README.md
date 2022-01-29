@@ -13391,10 +13391,9 @@ sub guiGrid() {
 				-text => "Button3",
 				-command => sub { exit },
 			)->grid(
-				$mw->Button(
-					-text => "Button3-Button1",
-					-command => sub { exit },
-				),
+				#"^",	# ボタンを上下で埋める。
+						# can't find slave to extend with "^". at Widget.pm line 1236.
+						# at guiGridジオメトリマネージャ.pl line xxxx.
 				$mw->Button(
 					-text => "Button3-Button2",
 					-command => sub { exit },
@@ -13406,7 +13405,7 @@ sub guiGrid() {
 			)->grid(
 				"-",
 				"-",
-				-sticky => "nsew",	# 余白をボタンで埋める。
+				-sticky => "nsew",	# 左右の余白をボタンで埋める。
 			);
 	MainLoop;
 }
@@ -13418,7 +13417,7 @@ sub guiGrid() {
 ```text
 | Button1 | Button1-Button1 | Button1-Button2 |
 | Button2 |                 | Button2-Button2 |
-| Button3 | Button3-Button1 | Button3-Button2 |
+| Button3 | Button3-Button2 |                 |
 |                 exit                        |
 ```
 
@@ -13467,6 +13466,22 @@ $mw->Button(
 ここで使われている`"x"`は、ウィジェットが配置されるべき場所を空けたままにしておくことを意味する。  
 そのため、**Button2**ボタンの右側及び**Button2-Button2**ボタンの左側は開いている。  
 
+以下、抜粋。
+```perl
+$mw->Button(
+			-text => "Button3",
+			-command => sub { exit },
+		)->grid(
+			"^",	# ボタンを上下で埋める。
+			$mw->Button(
+				-text => "Button3-Button2",
+				-command => sub { exit },
+			),
+		);
+```
+ここで使われている`"^"`は、上下にウィジェットが広がるそうだ。  
+しかし、使い方が分からず、エラーになる。  
+指定する場所だけでなく、広がる先のウィジェット部分も見る必要があるような感じだが、その部分を消そうが同じ記号を使おうが、エラーになる。  
 
 
 <a name="practicaluseTkgeometrymanagementgridoptionoption"></a>
