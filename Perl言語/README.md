@@ -1684,10 +1684,11 @@ print $hoge . '   <$count：' . "$count>\n";
   * [ ] 高階関数  
     変数の応用部分で説明する？  
 * オブジェクト指向  
-  * [ ] クラスの定義  
+  **関数名 パッケージ名();**の形式で呼び出す場合は、勝手が異なってくるため、気をつけること。  
+  * [x] クラスの定義  
   * [ ] フィールド  
-  * [ ] メソッド  
-  * [ ] コンストラクタ  
+  * [x] メソッド  
+  * [x] コンストラクタ  
 * オブジェクト指向  
   * [ ] カプセル化  
   * [ ] 継承  
@@ -10546,7 +10547,7 @@ sub new() {
 	my $name = shift;	# 第2引数：ブレス内容。	today	←☆その次に渡される引数に、直接渡した値が続く。
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
-	bless { created => $name }, $pkg;
+	bless { created => $name }, $pkg;	←☆パッケージ名が自身になるのだから第2引数不要だと思うが？
 }
 sub uppercaseletter() {
 	# ブレス内容を大文字化して呼び出す(英字に限る)。
@@ -10562,6 +10563,7 @@ sub main() {
 }
 main();
 ```
+`$object = new package::string( qw(today) );`の場合、`$object = package::string::new ( qw(today) );`と等価になる。  
 
 
 <a name="objectorientedPerl4894713004oneConstructor"></a>
@@ -10581,8 +10583,11 @@ Perlでは、オブジェクトの有効範囲から外れるか、他のオブ�
 <a name="objectorientedPerl4894713004oneMethod"></a>
 ##### メソッドとは
 Perlでは、通常の関数を特別な呼び出し方にしたもの。  
+[クラス](#objectorientedPerl4894713004oneClass)で説明したとおり、関数名の後ろにパッケージ名を付けた場合が特別な呼び出し方法になり、呼び出された関数の第1引数には、パッケージ名が渡される。  
+そのプログラム例で定義している**new**や**uppercaseletter**がメソッドにあたる。  
+そして、**uppercaseletter**がオブジェクトを介した呼び出しをするのが一般的である。  
 
-別名：？  
+別名：静的メソッド・クラスメソッド・パッケージメソッド  
 
 
 <a name="objectorientedPerl4894713004oneInheritance"></a>
