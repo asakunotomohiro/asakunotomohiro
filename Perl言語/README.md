@@ -10253,21 +10253,25 @@ todo:
 
 以下、参考プログラム。
 ```perl
+package blessTest;
 use v5.24;
 
 sub respiration() {
 	my $breath = ['本日は', '晴天なり。'];	# 無名配列リファレンス。
-	#bless $breath, "perlStudyBless";
-	bless $breath;	←☆上記と同じ結果になっている。
+	#bless $breath, "blessTest";
+	bless $breath;	#	上記と同じ結果。
 
 	return $breath;
 }
 
 package blessTest::main;
-my $scalar = main->respiration();
+my $scalar = blessTest->respiration();
 say $scalar->[0];	# 本日は
 say $scalar->[1];	# 晴天なり。
+say $scalar;	# blessTest=ARRAY(0x7f9f7f803448)
+say ref $scalar;	# blessTest	←☆パッケージ名が得られる(オブジェクト指向をするからには、得てはならない)。
 ```
+blessされるのはリファレンスが指しているデータである。  
 
 ブレスが何かを知りたいのに、ブレスという言葉を使って解説しているという・・・。  
 

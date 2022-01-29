@@ -13,7 +13,7 @@ sub asakuno() {
 					# 無名変数リファレンスは使えないようだ。
 	my $breath = ['asakuno', '朝来野', '朝来野智博', '智博', ];	# 無名配列リファレンス
 	#bless $breath, "perlStudyBless";
-	bless $breath;
+	bless $breath;	# 上の処理と同じ。
 
 	return $breath;
 }
@@ -24,12 +24,14 @@ say $scalar->[0];
 say $scalar->[1];
 say $scalar->[2];
 say $scalar->[3];
-# 以下、出力結果。
+# 以下、出力結果(blessされるのはリファレンスが指しているデータである)。
 #			asakuno
 #			朝来野
 #			朝来野智博
 #			智博
 
+say $scalar;	# perlStudyBless=ARRAY(0x7fe8af0027a8)
+say ref $scalar;	# perlStudyBless	←☆ref演算子により、パッケージ名が返ってくる。
 
 say "以上。"
 # vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=perl noexpandtab:
