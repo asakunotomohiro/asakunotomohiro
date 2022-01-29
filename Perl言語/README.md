@@ -13346,10 +13346,10 @@ todo:
 
 以下、表示姿。
 ```text
-Button1 | Button1-Button1 | Button1-Button2 |
-Button2 |                 | Button2-Button2 |	←☆空きがある。
-Button3 | Button3-Button1 | Button3-Button2 |
-                   exit                     |	←☆端から端までexitボタンが締めている。
+| Button1 | Button1-Button1 | Button1-Button2 |
+| Button2 |                 | Button2-Button2 |	←☆空きがある。
+| Button3 | Button3-Button2 |                 |	←☆^記号の利用に失敗したため、左に寄ってしまっている。
+|                 exit                        |	←☆端から端までexitボタンが締めている。
 ```
 gridは、packよりも奥が深く、プログラミング前の設計に頭を使う必要がある。  
 
@@ -13391,10 +13391,9 @@ sub guiGrid() {
 				-text => "Button3",
 				-command => sub { exit },
 			)->grid(
-				$mw->Button(
-					-text => "Button3-Button1",
-					-command => sub { exit },
-				),
+				#"^",	# ボタンを上下で埋める。
+						# can't find slave to extend with "^". at Widget.pm line 1236.
+						# at guiGridジオメトリマネージャ.pl line xxxx.
 				$mw->Button(
 					-text => "Button3-Button2",
 					-command => sub { exit },
@@ -13406,7 +13405,7 @@ sub guiGrid() {
 			)->grid(
 				"-",
 				"-",
-				-sticky => "nsew",	# 余白をボタンで埋める。
+				-sticky => "nsew",	# 左右の余白をボタンで埋める。
 			);
 	MainLoop;
 }
@@ -13420,12 +13419,87 @@ sub guiGrid() {
 <a name="practicaluseTkgeometrymanagementgridoption"></a>
 ##### ジオメトリマネージャGridのオプション
 
+* オプション  
+  * [特殊文字](#practicaluseTkgeometrymanagementgridoptionspecialcharacter)  
+  * [オプション](#practicaluseTkgeometrymanagementgridoptionoption)  
 
-<a name="practicaluseTkgeometrymanagementgridoption"></a>
+
+<a name="practicaluseTkgeometrymanagementgridoptionspecialcharacter"></a>
 ###### Gridオプション-特殊文字
+上記のプログラム例をもとに説明する。  
+
+* 特殊文字。  
+  * [**-**(負記号)](#practicaluseTkgeometrymanagementgridoptionspecialcharacterminus)  
+    ウィジェットをこの記号の部分まで埋める(左右)。  
+  * [**x**](#practicaluseTkgeometrymanagementgridoptionspecialcharacterx)  
+    この記号の部分空く。  
+  * [**^**](#practicaluseTkgeometrymanagementgridoptionspecialcharactercaret)  
+    ウィジェットをこの記号の部分まで埋める(上下)。  
+
+<a name="practicaluseTkgeometrymanagementgridoptionspecialcharacterminus"></a>
+<details><summary>-記号使用例。</summary>
+
+以下、抜粋。
+```perl
+$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			"-",
+			"-",
+			-sticky => "nsew",	# 余白をボタンで埋める。
+		);
+```
+ここで使われている`"-"`は、負記号であり、この文字を使った部分を他のウィジェットで埋めることを意味する。  
+そのため、**exit**ボタンは、左右に広がっていた。  
+
+</details>
+
+<a name="practicaluseTkgeometrymanagementgridoptionspecialcharacterx"></a>
+<details><summary>x記号使用例。</summary>
+
+以下、抜粋。
+```perl
+$mw->Button(
+			-text => "Button2",
+			-command => sub { exit },
+		)->grid(
+			"x",	# グリッドのセルを空ける。
+			$mw->Button(
+				-text => "Button2-Button2",
+				-command => sub { exit },
+			),
+		);
+```
+ここで使われている`"x"`は、ウィジェットが配置されるべき場所を空けたままにしておくことを意味する。  
+そのため、**Button2**ボタンの右側及び**Button2-Button2**ボタンの左側は開いている。  
+
+</details>
+
+<a name="practicaluseTkgeometrymanagementgridoptionspecialcharactercaret"></a>
+<details><summary>^記号使用例。</summary>
+
+以下、抜粋。
+```perl
+$mw->Button(
+			-text => "Button3",
+			-command => sub { exit },
+		)->grid(
+			"^",	# ボタンを上下で埋める。
+			$mw->Button(
+				-text => "Button3-Button2",
+				-command => sub { exit },
+			),
+		);
+```
+ここで使われている`"^"`は、上下にウィジェットが広がるそうだ。  
+しかし、使い方が分からず、エラーになる。  
+指定する場所だけでなく、広がる先のウィジェット部分も見る必要があるような感じだが、その部分を消そうが同じ記号を使おうが、エラーになる。  
+
+</details>
 
 
-<a name="practicaluseTkgeometrymanagementgridoption"></a>
+<a name="practicaluseTkgeometrymanagementgridoptionoption"></a>
 ###### Gridオプション-オプション
 
 
