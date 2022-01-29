@@ -10469,7 +10469,7 @@ sub output() {
 package main;
 sub main() {
 	my $objectMsg;
-	$objectMsg = message LogMsg('正常メッセージ');
+	$objectMsg = message LogMsg('正常メッセージ');	←☆関数名の後ろにパッケージ名が来る場合、渡される関数の第1引数がそのパッケージ名になる。
 	$objectMsg->output();
 	$objectMsg = message errMsg('異常メッセージ');
 	$objectMsg->output();
@@ -10542,8 +10542,8 @@ use v5.24;
 package package::string;
 say "クラス作成";
 sub new() {
-	my $pkg = shift;	# 第1引数：パッケージ名	package::string	←☆これが全く理解できない。
-	my $name = shift;	# 第2引数：ブレス内容。	today
+	my $pkg = shift;	# 第1引数：パッケージ名	package::string	←☆関数名の後ろにパッケージ名が来るため、こうなる。
+	my $name = shift;	# 第2引数：ブレス内容。	today	←☆その次に渡される引数に、直接渡した値が続く。
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
 	bless { created => $name }, $pkg;
@@ -10557,7 +10557,7 @@ sub uppercaseletter() {
 package main;
 say "クラス利用";
 sub main() {
-	my $object = new package::string( qw(today) );
+	my $object = new package::string( qw(today) );	←☆new関数の後ろにパッケージ名が来るため、new関数内の第1引数はそのパッケージ名が渡される。
 	say $object->uppercaseletter();	# TODAY
 }
 main();
