@@ -13523,14 +13523,15 @@ $mw->Button(
     指定した辺にウィジェットが接する。  
   * [`-in => ウィジェット名`](#practicaluseTkgeometrymanagementpack)  
     Packジオメトリマネージャと同じ。  
+    `-in => $otherwindow`  
   * [`-ipadx => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
-    Packジオメトリマネージャと同じ。  
+    Packジオメトリマネージャと基本は同じだが、微妙に異なる(ウィジェットへの大きさ指定ではなく、セルに対して指定する)。  
   * [`-ipady => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
-    Packジオメトリマネージャと同じ。  
+    Packジオメトリマネージャと基本は同じだが、微妙に異なる(ウィジェットへの大きさ指定ではなく、セルに対して指定する)。  
   * [`-padx => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
-    Packジオメトリマネージャと同じ。  
+    Packジオメトリマネージャと基本は同じだが、微妙に異なる(ウィジェットへの大きさ指定ではなく、セルに対して指定する)。  
   * [`-pady => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
-    Packジオメトリマネージャと同じ。  
+    Packジオメトリマネージャと基本は同じだが、微妙に異なる(ウィジェットへの大きさ指定ではなく、セルに対して指定する)。  
 
 
 <a name="practicaluseTkgeometrymanagementgriddetailoptioncolumn"></a>
