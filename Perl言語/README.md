@@ -13728,6 +13728,65 @@ todo:
 
 <a name="practicaluseTkgeometrymanagementgriddetailoptionsticky"></a>
 * Gridオプション-sticky
+Packジオメトリマネージャには、**fill**や**expand**を用いて、ウィジェットを広げたが、Gridジオメトリマネージャにはそれがない。  
+その代わりに、**sticky**がある。  
+これは、どの辺に対してウィジェットを広げるかを指示するためのオプションになる。  
+
+上辺に対して広げるには、**n**を指定する。  
+ウィジェットの高さをセルの高さに合わせ、幅は最小限にするには、**ns**を指定する。  
+
+以下、辺の位置。
+```text
+    n
+w       e
+    s
+```
+
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "----",
+			)->grid(
+				$mw->Button(
+							-text => "----",
+						),
+				$mw->Button(
+							-text => "----",
+						),
+				$mw->Button(
+							-text => "----",
+						),
+			);
+	$mw->Button(
+				-text => "exit",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "EXIT",
+							-command => sub { exit },
+						),
+				-columnspan => 2,	# ボタン2つ分の領域を使う。
+				-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
+			);
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、表示姿。
+```text
+| ---- | ---- | ---- | ---- |
+|    exit     |    EXIT     |	←☆ボタンが左右に埋まっている。
+```
 
 
 <a name="practicaluseTkgeometrymanagementgridprocession"></a>
