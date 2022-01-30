@@ -10810,7 +10810,18 @@ main();
 
 **@ISA**探索後、さらに[**AUTOLOAD関数**](#objectorientedPerl4894713004oneInheritanceautoloaduniversalautoload)・[**UNIVERSALパッケージ(クラス)**](#objectorientedPerl4894713004oneInheritanceautoloaduniversaluniversal)を探す。  
 パッケージの中に存在しない関数があり、かつAUTOLOAD関数がある場合は、そのAUTOLOAD関数を呼び出す。  
-また、複数の親クラスがあり、その呼び出し方(継承方法)が特別な呼び出し方法(メソッドコール構文)の場合、
+また、複数の親クラスがあり、その呼び出し方(継承方法)が特別な呼び出し方法(メソッドコール構文)の場合、親クラスの中から関数を探し出し、見つからなければ、さらに親をたどっていく。  
+そして、それでも見つからない場合に、今回の機能が働く。  
+
+* メソッド継承  
+  * [AUTOLOAD関数呼び出し](#objectorientedPerl4894713004oneInheritanceautoloaduniversalautoload)  
+    呼び出した関数がどこにもない場合、かつ、AUTOLOAD関数がある場合は、それを呼び出す。  
+    また、DESTROY関数があれば、それも呼び出す。  
+  * [UNIVERSALパッケージ内関数呼び出し](#objectorientedPerl4894713004oneInheritanceautoloaduniversaluniversal)  
+    呼び出した関数がどこにもない場合、かつ、AUTOLOAD関数もない場合は、UNIVERSALクラス内から該当の関数を探す。  
+    そして、このクラス内に上記のAUTOLOAD関数があれば、それを使う。  
+    それだけでなく、DESTROY関数があれば、それも呼び出す。  
+
 
 <a name="objectorientedPerl4894713004oneInheritanceautoloaduniversalautoload"></a>
 以下、AUTOLOAD関数呼び出し用プログラム。

@@ -20,6 +20,14 @@ sub AUTOLOAD {
 	my $self = shift;
 	return "$selfパッケージのAUTOLOADが呼ばれた。";
 }
+sub DESTROY {
+	# 呼び出さずとも呼ばれる。
+	my $self = shift;
+	$self = ref $self;
+	say "$selfパッケージのDESTROYが呼ばれた。";
+#			package::tomohiroパッケージのDESTROYが呼ばれた。
+#			package::asakunotomohiroパッケージのDESTROYが呼ばれた。
+}
 
 package package::tomohiro;
 our @ISA = qw( package::asakunotomohiro );	# 継承作業。

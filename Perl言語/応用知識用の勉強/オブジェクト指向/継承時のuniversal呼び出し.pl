@@ -16,6 +16,23 @@ sub AUTOLOAD {
 	return "$selfパッケージのAUTOLOADが呼ばれた。";
 }
 
+sub DESTROY {
+	# 呼び出さなければ、呼び出されないようだ。
+	my $self = shift;
+	$self = ref $self;
+	say "$selfパッケージのDESTROYが呼ばれた。";
+#	以下、気持ち悪いぐらい呼ばれているのだが、これは何？
+#			versionパッケージのDESTROYが呼ばれた。
+#			versionパッケージのDESTROYが呼ばれた。
+#			versionパッケージのDESTROYが呼ばれた。
+#			versionパッケージのDESTROYが呼ばれた。
+#			package::tomohiroパッケージのDESTROYが呼ばれた。
+#			package::asakunotomohiroパッケージのDESTROYが呼ばれた。
+#			versionパッケージのDESTROYが呼ばれた。
+#			IO::FileパッケージのDESTROYが呼ばれた。
+#			IO::FileパッケージのDESTROYが呼ばれた。
+}
+
 sub asakunotomohiro {
 	my $self = shift;
 	$self = ref $self;
