@@ -10449,7 +10449,7 @@ use v5.24;
 package LogMsg;
 sub message() {
 	my ($pkg, $data) = @_;
-	bless { value => $data };
+	bless { value => $data };	←☆第2引数必要。
 }
 sub output() {
 	my $self = shift;
@@ -10459,7 +10459,7 @@ sub output() {
 package errMsg;
 sub message() {
 	my ($pkg, $data) = @_;
-	bless { errValue => $data };
+	bless { errValue => $data };	←☆第2引数必要。
 }
 sub output() {
 	my $self = shift;
@@ -10547,7 +10547,7 @@ sub new() {
 	my $name = shift;	# 第2引数：ブレス内容。	today	←☆その次に渡される引数に、直接渡した値が続く。
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
-	bless { created => $name }, $pkg;	←☆パッケージ名が自身になるのだから第2引数不要だと思うが？
+	bless { created => $name }, $pkg;	←☆パッケージ名が自身になるのだから第2引数不要だと思うが？	←☆間違い(必要)。
 }
 sub uppercaseletter() {
 	# ブレス内容を大文字化して呼び出す(英字に限る)。
@@ -10592,8 +10592,8 @@ sub hello() {
 	my $name = shift;	# 第2引数：ブレス内容。
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
-	#bless { created => $name }, $pkg;
-	bless { created => $name };	# 第2引数不要と思っているのだが、どうだろう。
+	bless { created => $name }, $pkg;
+	#bless { created => $name };	# 第2引数不要と思っているのだが、どうだろう。	←☆間違い(必要)。
 }
 sub world() {
 	# ブレス内容を大文字化して呼び出す。
@@ -10671,42 +10671,58 @@ use v5.24;
 
 package succession;
 sub main() {
-	say "succession Package";
+	say "succession Package main関数";
 	my $pkg = shift;	# 第1引数：パッケージ名
 	my $name = shift;	# 第2引数：ブレス内容。
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
-	#bless { created => $name }, $pkg;
-	bless { created => $name };	# これでも十分だよね？
+	bless { created => $name }, $pkg;
+	#bless { created => $name };	# これでも十分だよね？	←☆駄目だった。
 }
 sub output() {
 	my $self = shift;
 	return "\U$self->{created}";	# ブレス内容を大文字化して呼び出す。
 }
 
-package accession;	←☆どうやら、このクラス内に同名の関数を作成した場合、上位の関数を呼ぶことになってしまう。
+package accession;	#	←☆どうやら、このクラス内に同名の関数を作成した場合、上位の関数を呼ぶことになってしまう。
+					#	その理由は、blessの第2引数を省略していたのが原因だった。
+					#	そのため、第2引数にパッケージ名を指定することで、問題が解決した。
 our @ISA = qw( succession );	# 継承作業。
 
-sub main() {
-	say "accessionパッケージ";
-	my $pkg = shift;	# 第1引数：パッケージ名
-	my $number = shift;	# 第2引数：ブレス内容。
+sub output() {
+	return 'accession--->output';
+}
 
-	bless { created => $number };
+sub accession_output() {
+	return "accession_output関数";
+}
+
+package inheritance;
+our @ISA = qw( accession );	# 継承作業。
+
+sub output() {
+	return "third_third";
 }
 
 package main;
 sub main() {
-	my $objectMsg = main succession( qw(helloWorld.) );
-	say $objectMsg->output();	# HELLOWORLD.
+	my $objectFirst = main succession( qw(helloWorld.) );	# succession Package main関数
+	say $objectFirst->output();	# HELLOWORLD.	←☆自身の関数。
 
-	my $object = main accession( 20220130 );
-	say $object->output();	# 20220130
+say "-" x 30;
+	my $objectSecond = main accession( 20220130 );	# succession Package main関数
+	say $objectSecond->output();	# accession--->output	←☆自身の関数。
+
+say "-" x 30;
+	my $objectThird = main inheritance( qw(third) );	# succession Package main関数
+	say $objectThird->output();	# third_third	←☆自身の関数。
+say "-" x 30;
+	say $objectThird->accession_output();	# accession_output関数	←☆上位クラスの関数を呼び出せている。
 }
 
 main();
 ```
-現在、オーバーライドが出来ていない。  
+
 
 以下、出力結果。
 ```terminal

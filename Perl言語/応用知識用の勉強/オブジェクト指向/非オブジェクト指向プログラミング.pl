@@ -28,7 +28,7 @@ sub asakuno() {
 package perlStudyObjectOrientedProgramming::LogMsg;
 sub message() {
 	my ($pkg, $data) = @_;
-	bless { value => $data };
+	bless { value => $data }, $pkg;
 }
 sub output() {
 	my $self = shift;
@@ -38,7 +38,7 @@ sub output() {
 package perlStudyObjectOrientedProgramming::errMsg;
 sub message() {
 	my ($pkg, $data) = @_;
-	bless { errValue => $data };
+	bless { errValue => $data }, $pkg;
 }
 sub output() {
 	my $self = shift;

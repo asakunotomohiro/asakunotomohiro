@@ -34,7 +34,7 @@ sub asakuno() {
 	}
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
-	bless { created => $number };
+	bless { created => $number }, $pkg;
 }
 sub tomohiro() {
 	# ブレス内容から20220000を引き算する。

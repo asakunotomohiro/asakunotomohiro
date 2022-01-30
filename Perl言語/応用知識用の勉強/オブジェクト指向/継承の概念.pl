@@ -16,8 +16,8 @@ sub asakuno() {
 	my $name = shift;	# 第2引数：ブレス内容。
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
-	#bless { created => $name }, $pkg;
-	bless { created => $name };	# これでも十分だよね？
+	bless { created => $name }, $pkg;	# 第2引数は必要。
+	#bless { created => $name };	# これでも十分だよね？
 }
 sub tomohiro() {
 	# ブレス内容を大文字化して呼び出す。
@@ -37,7 +37,7 @@ sub asakuno() {
 	}
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
-	bless { created => $number };
+	bless { created => $number }, $pkg;
 }
 
 package perlStudyObjectOrientedProgramming::main;
