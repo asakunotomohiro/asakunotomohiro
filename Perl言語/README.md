@@ -10917,6 +10917,56 @@ Perlにデータ継承できない仕組みは問題ないことの説明。
 1. コンストラクタ(一般に**new**で生成)は継承可能であり、非常に**薄く**汎用的にできる(1つの親のコンストラクタだけで、他の派生関数に応じられる)。  
 
 
+以下、データ継承不要を証明するプログラム・・・らしい。
+```perl
+use v5.24;
+
+package first;
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	bless { @_ }, $pkg;	# 第2引数必須。
+}
+sub output() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+
+	for my $key (keys(%$pkg)) {
+		my $value = $pkg->{$key};
+		say "$key -> $value";
+	}
+}
+
+package second;
+our @ISA = qw( first );	# 継承作業。
+
+package main;
+sub main() {
+	my $objectA = new first(
+							first=>'1番',
+							'ファースト'=>'First',
+						);
+	$objectA->output();
+				# ファースト -> First
+				# first -> 1番
+
+	my $objectB = new second(
+							second=>'2番',
+							'セコンド'=>'Second',
+						);
+	$objectB->output();
+				# セコンド -> Second
+				# second -> 2番
+}
+main();
+```
+よく考えれば、そもそものデータ継承が必要な理由を知らないのだから不要な理由を突きつけられても分からないわ。  
+悲しい。  
+
+todo:
+他のプログラミング言語でオブジェクト指向を理解したときに、ここに帰ってくること。  
+
+
 <a name="objectorientedPerl4894713004oneDiversity"></a>
 ##### ポリモーフィズム(多態性)とは
 
