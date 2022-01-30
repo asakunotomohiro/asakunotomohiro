@@ -10733,6 +10733,58 @@ accessionパッケージ	←☆パッケージ(クラス)が分けられてい�
 ```
 
 
+<a name="objectorientedPerl4894713004oneInheritanceMultipleinheritance"></a>
+###### 多重継承
+他のプログラミング言語では、多重継承は忌み嫌われているほど尻尾を巻いて逃げ出すほどの存在で有名だ。  
+しかし、Perlの場合は、継承するのは関数のみであり、データは継承しない。  
+そのため、Perlでの多重継承はよく使われているとのこと。  
+
+以下、多重継承プログラム。
+```perl
+use v5.24;
+
+package ALPHABET::AAA;
+sub AAAMethod() {
+	return "AAA::AAAMethod";
+}
+sub output() {
+	return "AAA::output";
+}
+
+package ALPHABET::BBB;
+sub BBBMethod() {
+	return "BBB::BBBMethod";
+}
+sub output() {
+	return "BBB::output";
+}
+
+package HORNBOOK::ABC;
+our @ISA = qw( ALPHABET::AAA ALPHABET::BBB );	# 多重継承作業。
+
+sub new {
+	bless{};
+}
+
+package main;
+sub main() {
+	#my $objectAAA = AAAMethod ALPHABET::AAA();	←☆なぜかエラーになる。
+	#my $objectBBB = BBBMethod ALPHABET::BBB();	←☆なぜかエラーになる。
+	my $objectABC = new HORNBOOK::ABC();
+
+	#say $objectAAA->AAAMethod();
+	#say $objectBBB->BBBMethod();
+	say $objectABC->output();
+}
+main();
+```
+
+以下、出力結果。
+```terminal
+AAA::output
+```
+
+
 別名：
 サブクラス化・クラスの特殊化・導出  
 
