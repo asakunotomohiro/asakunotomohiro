@@ -10449,7 +10449,7 @@ use v5.24;
 package LogMsg;
 sub message() {
 	my ($pkg, $data) = @_;
-	bless { value => $data };
+	bless { value => $data };	←☆第2引数必要。
 }
 sub output() {
 	my $self = shift;
@@ -10459,7 +10459,7 @@ sub output() {
 package errMsg;
 sub message() {
 	my ($pkg, $data) = @_;
-	bless { errValue => $data };
+	bless { errValue => $data };	←☆第2引数必要。
 }
 sub output() {
 	my $self = shift;
@@ -10547,7 +10547,7 @@ sub new() {
 	my $name = shift;	# 第2引数：ブレス内容。	today	←☆その次に渡される引数に、直接渡した値が続く。
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
-	bless { created => $name }, $pkg;	←☆パッケージ名が自身になるのだから第2引数不要だと思うが？
+	bless { created => $name }, $pkg;	←☆パッケージ名が自身になるのだから第2引数不要だと思うが？	←☆間違い(必要)。
 }
 sub uppercaseletter() {
 	# ブレス内容を大文字化して呼び出す(英字に限る)。
@@ -10563,13 +10563,16 @@ sub main() {
 }
 main();
 ```
-`$object = new package::string( qw(today) );`の場合、`$object = package::string::new ( qw(today) );`と等価になる。  
+`$object = new package::string( qw(today) );`の場合、`$object = package::string::new ( qw(package::string today) );`と等価になる。  
+そして、この前者での関数定義をすることにより、これをメソッドコールの構文と解釈され、特別な呼び出し方法として扱われる。  
+故に、呼び出した先の関数内(第1引数)に、パッケージ名が渡されることになる。  
+後者での呼び出しでは、わざわざパッケージ名を渡す必要がある。  
 
 
 <a name="objectorientedPerl4894713004oneConstructor"></a>
 ##### コンストラクタとは
 Perlでは、新しく作成し、初期化したオブジェクト(blessされたデータ)へのリファレンスを返す関数。  
-[クラス](#objectorientedPerl4894713004oneClass)で説明したとおり、関数名の後ろにパッケージ名を付けた場合が特別な呼び出し方法になり、呼び出された関数の第1引数には、パッケージ名が渡される。  
+[クラス](#objectorientedPerl4894713004oneClass)で説明したとおり、関数名の後ろにパッケージ名を付けた場合が特別な呼び出し方法(メソッドコール構文)になり、呼び出された関数の第1引数には、パッケージ名が渡される。  
 そのプログラム例で定義している**new**や**uppercaseletter**がメソッドにあたる。  
 そして、**new**がパッケージから呼び出すのが一般的である(例：`new package::string( 'today' );`)。  
 
@@ -10592,8 +10595,8 @@ sub hello() {
 	my $name = shift;	# 第2引数：ブレス内容。
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
-	#bless { created => $name }, $pkg;
-	bless { created => $name };	# 第2引数不要と思っているのだが、どうだろう。
+	bless { created => $name }, $pkg;
+	#bless { created => $name };	# 第2引数不要と思っているのだが、どうだろう。	←☆間違い(必要)。
 }
 sub world() {
 	# ブレス内容を大文字化して呼び出す。
@@ -10636,7 +10639,7 @@ main関数呼び出し終了。
 <a name="objectorientedPerl4894713004oneMethod"></a>
 ##### メソッドとは
 Perlでは、通常の関数を特別な呼び出し方にしたもの。  
-[クラス](#objectorientedPerl4894713004oneClass)で説明したとおり、関数名の後ろにパッケージ名を付けた場合が特別な呼び出し方法になり、呼び出された関数の第1引数には、パッケージ名が渡される。  
+[クラス](#objectorientedPerl4894713004oneClass)で説明したとおり、関数名の後ろにパッケージ名を付けた場合が特別な呼び出し方法(メソッドコール構文)になり、呼び出された関数の第1引数には、パッケージ名が渡される。  
 そのプログラム例で定義している**new**や**uppercaseletter**がメソッドにあたる。  
 そして、**uppercaseletter**がオブジェクトを介した呼び出しをするのが一般的である。  
 コンストラクタとして、newされた結果から呼び出す(例：`$object->uppercaseletter();`)。  
@@ -10651,10 +10654,386 @@ Perlでは、通常の関数を特別な呼び出し方にしたもの。
 
 <a name="objectorientedPerl4894713004oneInheritance"></a>
 ##### 継承とは
-Perlでは、データの継承はしないが、クラスは継承(単一継承・多重継承の両方)する。  
+Perlでは、データの継承はしないが、クラス(パッケージ)は継承(単一継承・多重継承)する。  
+正確に言うならば、メソッド(関数)継承がある。  
+
+そもそもの継承とは、既存の関数を引き継ぐこと。  
+自分で定義(作成)していない関数をさも作成したように使えるようになる。  
+
+パッケージ内で、**@ISA**を使う。  
+```terminal
+$ perl -E 'say @ISA';
+
+$
+```
+現在は空になっているが、継承するときに、ここにクラスを持たせる。  
+
+以下、具体例）
+```perl
+use v5.24;
+
+package succession;
+sub main() {
+	say "succession Package main関数";
+	my $pkg = shift;	# 第1引数：パッケージ名
+	my $name = shift;	# 第2引数：ブレス内容。
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	bless { created => $name }, $pkg;
+	#bless { created => $name };	# これでも十分だよね？	←☆駄目だった。
+}
+sub output() {
+	my $self = shift;
+	return "\U$self->{created}";	# ブレス内容を大文字化して呼び出す。
+}
+
+package accession;	#	←☆どうやら、このクラス内に同名の関数を作成した場合、上位の関数を呼ぶことになってしまう。
+					#	その理由は、blessの第2引数を省略していたのが原因だった。
+					#	そのため、第2引数にパッケージ名を指定することで、問題が解決した。
+our @ISA = qw( succession );	# 継承作業。
+
+sub output() {
+	return 'accession--->output';
+}
+
+sub accession_output() {
+	return "accession_output関数";
+}
+
+package inheritance;
+our @ISA = qw( accession );	# 継承作業。
+
+sub output() {
+	return "third_third";
+}
+
+package main;
+sub main() {
+	my $objectFirst = main succession( qw(helloWorld.) );	# succession Package main関数
+	say $objectFirst->output();	# HELLOWORLD.	←☆自身の関数。
+
+say "-" x 30;
+	my $objectSecond = main accession( 20220130 );	# succession Package main関数
+	say $objectSecond->output();	# accession--->output	←☆自身の関数。
+
+say "-" x 30;
+	my $objectThird = main inheritance( qw(third) );	# succession Package main関数
+	say $objectThird->output();	# third_third	←☆自身の関数。
+say "-" x 30;
+	say $objectThird->accession_output();	# accession_output関数	←☆上位クラスの関数を呼び出せている。
+}
+
+main();
+```
+
+
+以下、出力結果。
+```terminal
+succession Package	←☆パッケージ(クラス)が分けられている。
+HELLOWORLD.
+accessionパッケージ	←☆パッケージ(クラス)が分けられている。
+20220130
+```
 
 別名：
 サブクラス化・クラスの特殊化・導出  
+
+
+<a name="objectorientedPerl4894713004oneInheritanceMultipleinheritance"></a>
+###### 多重継承
+他のプログラミング言語では、多重継承は忌み嫌われているほど尻尾を巻いて逃げ出すほどの存在で有名だ。  
+しかし、Perlの場合は、継承するのは関数のみであり、データは継承しない。  
+そのため、Perlでの多重継承はよく使われているとのこと。  
+
+以下、多重継承プログラム。
+```perl
+use v5.24;
+
+package ALPHABET::AAA;
+sub AAAMethod() {
+	return "AAA::AAAMethod";
+}
+sub output() {
+	return "AAA::output";
+}
+
+package ALPHABET::BBB;
+sub BBBMethod() {
+	return "BBB::BBBMethod";
+}
+sub output() {
+	return "BBB::output";
+}
+
+package HORNBOOK::ABC;
+our @ISA = qw( ALPHABET::AAA ALPHABET::BBB );	# 多重継承作業(クォートする順番重要)。
+
+sub new {
+	bless{};
+}
+
+package main;
+sub main() {
+	#my $objectAAA = AAAMethod ALPHABET::AAA();	←☆なぜかエラーになる。
+	#my $objectBBB = BBBMethod ALPHABET::BBB();	←☆なぜかエラーになる。
+	my $objectABC = new HORNBOOK::ABC();
+
+	#say $objectAAA->AAAMethod();
+	#say $objectBBB->BBBMethod();
+	say $objectABC->output();
+}
+main();
+```
+
+以下、出力結果。
+```terminal
+AAA::output
+```
+
+以下、多重継承したことにより、どの親の関数を使うかを示したプログラム。
+```perl
+package main;
+sub main() {
+	my $objectABC = new HORNBOOK::ABC();
+	say $objectABC->output();	# AAA::output	←☆これは、多重継承作業で、先頭にAAAが来ていたため(上記)。
+	@ISA = qw( ALPHABET::BBB ALPHABET::AAA );	# 多重継承作業の入れ込む順番を変える。
+	say $objectABC->output();	# BBB::output	←☆入れ替えたことで、出力結果が変わった。
+}
+main();
+```
+※一部のみ抜粋(他の部分が同じため)。  
+
+
+<a name="objectorientedPerl4894713004oneInheritanceautoloaduniversal"></a>
+###### メソッド継承-AUTOLOAD・UNIVERSAL
+※バグを含む(過去のPerlバージョンのみであり、現在解消済み)。  
+
+**@ISA**探索後、さらに[**AUTOLOAD関数**](#objectorientedPerl4894713004oneInheritanceautoloaduniversalautoload)・[**UNIVERSALパッケージ(クラス)**](#objectorientedPerl4894713004oneInheritanceautoloaduniversaluniversal)を探す。  
+パッケージの中に存在しない関数があり、かつAUTOLOAD関数がある場合は、そのAUTOLOAD関数を呼び出す。  
+また、複数の親クラスがあり、その呼び出し方(継承方法)が特別な呼び出し方法(メソッドコール構文)の場合、親クラスの中から関数を探し出し、見つからなければ、さらに親をたどっていく。  
+そして、それでも見つからない場合に、今回の機能が働く。  
+
+* メソッド継承  
+  * [AUTOLOAD関数呼び出し](#objectorientedPerl4894713004oneInheritanceautoloaduniversalautoload)  
+    呼び出した関数がどこにもない場合、かつ、AUTOLOAD関数がある場合は、それを呼び出す。  
+    また、DESTROY関数があれば、それも呼び出す。  
+  * [UNIVERSALパッケージ内関数呼び出し](#objectorientedPerl4894713004oneInheritanceautoloaduniversaluniversal)  
+    呼び出した関数がどこにもない場合、かつ、AUTOLOAD関数もない場合は、UNIVERSALクラス内から該当の関数を探す。  
+    そして、このクラス内に上記のAUTOLOAD関数があれば、それを使う。  
+    それだけでなく、DESTROY関数があれば、それも呼び出す。  
+
+
+<a name="objectorientedPerl4894713004oneInheritanceautoloaduniversalautoload"></a>
+以下、AUTOLOAD関数呼び出し用プログラム。
+```perl
+use v5.24;
+
+package first;
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	bless {}, $pkg;	# 第2引数必須。
+}
+sub AUTOLOAD {	←☆下記の"$object->theThird();"時に、この関数が呼ばれる。
+	my $self = shift;
+	$self = ref $self;
+	return "$selfパッケージのAUTOLOADが呼ばれた。";
+}
+
+package second;
+our @ISA = qw( first );	# 継承作業。
+
+sub secondFunc() {
+	my $self = shift;
+	$self = ref $self;
+	return "$selfパッケージのsecondFunc関数";
+}
+
+package main;
+say "クラス利用";
+sub main() {
+	my $object = new first();
+
+	my $object = new second();
+	say $object->secondFunc();	# secondパッケージのsecondFunc関数
+	say $object->theThird();	# secondパッケージのAUTOLOADが呼ばれた。	←☆firstパッケージにあるが、secondパッケージとして呼んでいるようだ(なぜ？)。
+
+	say second::secondFunc();	# パッケージのsecondFunc関数
+}
+main();
+```
+よく分かっていない状態になっているため、再調査が必要。  
+
+
+<a name="objectorientedPerl4894713004oneInheritanceautoloaduniversaluniversal"></a>
+以下、UNIVERSALパッケージ内関数呼び出し用プログラム。
+```perl
+use v5.24;
+
+package UNIVERSAL;	# 存在しない関数を呼んだ場合、ここが使われる。
+sub AUTOLOAD {
+	my $self = shift;
+	$self = ref $self;
+	return "$selfパッケージのAUTOLOADが呼ばれた。";
+}
+
+sub speak {
+	my $self = shift;
+	$self = ref $self;
+	return "$selfパッケージのspeakが呼ばれた。";
+}
+
+package first;
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	bless {}, $pkg;	# 第2引数必須。
+}
+sub output() {
+	return 'first';
+}
+
+package second;
+our @ISA = qw( first );	# 継承作業。
+
+package main;
+say "クラス利用";
+sub main() {
+	my $object = new second();
+	say $object->output();	# first
+	say $object->third();	# secondパッケージのAUTOLOADが呼ばれた。
+	say $object->speak();	# secondパッケージのspeakが呼ばれた。
+}
+main();
+```
+
+
+<a name="objectorientedPerl4894713004oneInheritanceExplicitdata"></a>
+###### データの明示継承
+Perlにデータ継承できない仕組みは問題ないことの説明。  
+1. 基本的にPerlのオブジェクトは無名ハッシュリファレンスを使うため、キーと値の組みになり、親クラスでの変数宣言が不要である。  
+1. コンストラクタ(一般に**new**で生成)は継承可能であり、非常に**薄く**汎用的にできる(1つの親のコンストラクタだけで、他の派生関数に応じられる)。  
+
+
+以下、データ継承不要を証明するプログラム・・・らしい。
+```perl
+use v5.24;
+
+package first;
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	bless { @_ }, $pkg;	# 第2引数必須。
+}
+sub output() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+
+	for my $key (keys(%$pkg)) {
+		my $value = $pkg->{$key};
+		say "$key -> $value";
+	}
+}
+
+package second;
+our @ISA = qw( first );	# 継承作業。
+
+package main;
+sub main() {
+	my $objectA = new first(
+							first=>'1番',
+							'ファースト'=>'First',
+						);
+	$objectA->output();
+				# ファースト -> First
+				# first -> 1番
+
+	my $objectB = new second(
+							second=>'2番',
+							'セコンド'=>'Second',
+						);
+	$objectB->output();
+				# セコンド -> Second
+				# second -> 2番
+}
+main();
+```
+よく考えれば、そもそものデータ継承が必要な理由を知らないのだから不要な理由を突きつけられても分からないわ。  
+悲しい。  
+
+todo:
+他のプログラミング言語でオブジェクト指向を理解したときに、ここに帰ってくること。  
+
+
+<a name="objectorientedPerl4894713004oneInheritancedatainheritance"></a>
+###### データ継承
+結局なんだかんだ言いながらデータ継承する方法はある。  
+
+以下、そのプログラム。
+```perl
+use v5.24;
+
+package first;
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	bless { first=>'1番',
+			@_,
+		}, $pkg;	# 第2引数必須。
+}
+sub output() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+
+	for my $key (keys(%$pkg)) {
+		my $value = $pkg->{$key};
+		say "$key -> $value";
+	}
+}
+package second;
+our @ISA = qw( first );	# 継承作業。
+
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	SUPER::new $pkg (	# ここで、親の初期値を取り込む(親データの継承)。
+			second=>'2番',
+			@_,
+		);
+}
+
+package main;
+sub main() {
+	my $objectA = new first(
+							'ファースト'=>'First',
+						);
+	$objectA->output();
+			# ファースト -> First
+			# first -> 1番	←☆デフォルト値。
+
+	my $objectB = new second(
+							'セコンド'=>'Second',
+						);
+	$objectB->output();
+			# セコンド -> Second
+			# first -> 1番	←☆デフォルト値。
+			# second -> 2番	←☆デフォルト値。
+
+	my $object = new second(
+							'子'=>'child',
+							first=>'ファースト',
+						);
+	$object->output();
+			# 子 -> child
+			# second -> 2番	←☆デフォルト値。
+			# first -> ファースト	←☆デフォルト値を上書き。
+}
+main();
+```
+想像と違うデータ継承なのだが、これでいいのか？  
 
 
 <a name="objectorientedPerl4894713004oneDiversity"></a>
