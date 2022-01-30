@@ -7,9 +7,10 @@
 それぞれのブランチで勉強した内容は、そのまま派生させたブランチに置いておく。  
 万が一masterブランチに取り込む場合、結論だけをチェリーピッキングして統合する。  
 
-* 利用用途  
+* 利用用途(ブランチの種類)  
   * [生活用途のコンピューティング](#computingforMylife)  
     コンピュータを使った日常生活の紹介  
+  * [読書](#study2bookLife4asakunotomohiro)  
   * [プログラミング言語](#computerProgramming)  
     仕事や生活で使うプログラミングの詳解  
 
@@ -85,6 +86,12 @@ Macであれば、CotEditorも使っている。
 ブランチ名：gitMemoPocket  
 
 </details>
+
+
+<a id="study2bookLife4asakunotomohiro"></a>
+### "study2bookLife"ブランチ
+生活で読んだ本を記録に残すための読書用ブランチ。  
+
 
 <a name="computerProgramming"></a>
 ## プログラミング言語
