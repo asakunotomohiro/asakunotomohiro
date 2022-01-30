@@ -10760,7 +10760,7 @@ sub output() {
 }
 
 package HORNBOOK::ABC;
-our @ISA = qw( ALPHABET::AAA ALPHABET::BBB );	# 多重継承作業。
+our @ISA = qw( ALPHABET::AAA ALPHABET::BBB );	# 多重継承作業(クォートする順番重要)。
 
 sub new {
 	bless{};
@@ -10783,6 +10783,19 @@ main();
 ```terminal
 AAA::output
 ```
+
+以下、多重継承したことにより、どの親の関数を使うかを示したプログラム。
+```perl
+package main;
+sub main() {
+	my $objectABC = new HORNBOOK::ABC();
+	say $objectABC->output();	# AAA::output	←☆これは、多重継承作業で、先頭にAAAが来ていたため(上記)。
+	@ISA = qw( ALPHABET::BBB ALPHABET::AAA );	# 多重継承作業の入れ込む順番を変える。
+	say $objectABC->output();	# BBB::output	←☆入れ替えたことで、出力結果が変わった。
+}
+main();
+```
+※一部のみ抜粋(他の部分が同じため)。  
 
 
 別名：
