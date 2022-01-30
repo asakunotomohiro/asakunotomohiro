@@ -10563,13 +10563,16 @@ sub main() {
 }
 main();
 ```
-`$object = new package::string( qw(today) );`の場合、`$object = package::string::new ( qw(today) );`と等価になる。  
+`$object = new package::string( qw(today) );`の場合、`$object = package::string::new ( qw(package::string today) );`と等価になる。  
+そして、この前者での関数定義をすることにより、これをメソッドコールの構文と解釈され、特別な呼び出し方法として扱われる。  
+故に、呼び出した先の関数内(第1引数)に、パッケージ名が渡されることになる。  
+後者での呼び出しでは、わざわざパッケージ名を渡す必要がある。  
 
 
 <a name="objectorientedPerl4894713004oneConstructor"></a>
 ##### コンストラクタとは
 Perlでは、新しく作成し、初期化したオブジェクト(blessされたデータ)へのリファレンスを返す関数。  
-[クラス](#objectorientedPerl4894713004oneClass)で説明したとおり、関数名の後ろにパッケージ名を付けた場合が特別な呼び出し方法になり、呼び出された関数の第1引数には、パッケージ名が渡される。  
+[クラス](#objectorientedPerl4894713004oneClass)で説明したとおり、関数名の後ろにパッケージ名を付けた場合が特別な呼び出し方法(メソッドコール構文)になり、呼び出された関数の第1引数には、パッケージ名が渡される。  
 そのプログラム例で定義している**new**や**uppercaseletter**がメソッドにあたる。  
 そして、**new**がパッケージから呼び出すのが一般的である(例：`new package::string( 'today' );`)。  
 
@@ -10636,7 +10639,7 @@ main関数呼び出し終了。
 <a name="objectorientedPerl4894713004oneMethod"></a>
 ##### メソッドとは
 Perlでは、通常の関数を特別な呼び出し方にしたもの。  
-[クラス](#objectorientedPerl4894713004oneClass)で説明したとおり、関数名の後ろにパッケージ名を付けた場合が特別な呼び出し方法になり、呼び出された関数の第1引数には、パッケージ名が渡される。  
+[クラス](#objectorientedPerl4894713004oneClass)で説明したとおり、関数名の後ろにパッケージ名を付けた場合が特別な呼び出し方法(メソッドコール構文)になり、呼び出された関数の第1引数には、パッケージ名が渡される。  
 そのプログラム例で定義している**new**や**uppercaseletter**がメソッドにあたる。  
 そして、**uppercaseletter**がオブジェクトを介した呼び出しをするのが一般的である。  
 コンストラクタとして、newされた結果から呼び出す(例：`$object->uppercaseletter();`)。  
@@ -10732,6 +10735,9 @@ accessionパッケージ	←☆パッケージ(クラス)が分けられてい�
 20220130
 ```
 
+別名：
+サブクラス化・クラスの特殊化・導出  
+
 
 <a name="objectorientedPerl4894713004oneInheritanceMultipleinheritance"></a>
 ###### 多重継承
@@ -10798,8 +10804,54 @@ main();
 ※一部のみ抜粋(他の部分が同じため)。  
 
 
-別名：
-サブクラス化・クラスの特殊化・導出  
+<a name="objectorientedPerl4894713004oneInheritanceautoloaduniversal"></a>
+###### メソッド継承-AUTOLOAD・UNIVERSAL
+※バグを含む(過去のPerlバージョンのみであり、現在解消済み)。  
+
+**@ISA**探索後、さらに**AUTOLOAD関数**・**UNIVERSALパッケージ(クラス)**を探す。  
+パッケージの中に存在しない関数があり、かつAUTOLOAD関数がある場合は、そのAUTOLOAD関数を呼び出す。  
+また、複数の親クラスがあり、その呼び出し方(継承方法)が特別な呼び出し方法(メソッドコール構文)の場合、
+
+以下、AUTOLOAD関数呼び出し用プログラム。
+```perl
+use v5.24;
+
+package first;
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	bless {}, $pkg;	# 第2引数必須。
+}
+sub AUTOLOAD {	←☆下記の"$object->theThird();"時に、この関数が呼ばれる。
+	my $self = shift;
+	$self = ref $self;
+	return "$selfパッケージのAUTOLOADが呼ばれた。";
+}
+
+package second;
+our @ISA = qw( first );	# 継承作業。
+
+sub secondFunc() {
+	my $self = shift;
+	$self = ref $self;
+	return "$selfパッケージのsecondFunc関数";
+}
+
+package main;
+say "クラス利用";
+sub main() {
+	my $object = new first();
+
+	my $object = new second();
+	say $object->secondFunc();	# secondパッケージのsecondFunc関数
+	say $object->theThird();	# secondパッケージのAUTOLOADが呼ばれた。	←☆firstパッケージにあるが、secondパッケージとして呼んでいるようだ(なぜ？)。
+
+	say second::secondFunc();	# パッケージのsecondFunc関数
+}
+main();
+```
+よく分かっていない状態になっているため、再調査が必要。  
 
 
 <a name="objectorientedPerl4894713004oneDiversity"></a>
