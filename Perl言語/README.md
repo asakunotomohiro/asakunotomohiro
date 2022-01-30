@@ -10967,6 +10967,75 @@ todo:
 他のプログラミング言語でオブジェクト指向を理解したときに、ここに帰ってくること。  
 
 
+<a name="objectorientedPerl4894713004oneInheritancedatainheritance"></a>
+###### データ継承
+結局なんだかんだ言いながらデータ継承する方法はある。  
+
+以下、そのプログラム。
+```perl
+use v5.24;
+
+package first;
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	bless { first=>'1番',
+			@_,
+		}, $pkg;	# 第2引数必須。
+}
+sub output() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+
+	for my $key (keys(%$pkg)) {
+		my $value = $pkg->{$key};
+		say "$key -> $value";
+	}
+}
+package second;
+our @ISA = qw( first );	# 継承作業。
+
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	SUPER::new $pkg (	# ここで、親の初期値を取り込む(親データの継承)。
+			second=>'2番',
+			@_,
+		);
+}
+
+package main;
+sub main() {
+	my $objectA = new first(
+							'ファースト'=>'First',
+						);
+	$objectA->output();
+			# ファースト -> First
+			# first -> 1番	←☆デフォルト値。
+
+	my $objectB = new second(
+							'セコンド'=>'Second',
+						);
+	$objectB->output();
+			# セコンド -> Second
+			# first -> 1番	←☆デフォルト値。
+			# second -> 2番	←☆デフォルト値。
+
+	my $object = new second(
+							'子'=>'child',
+							first=>'ファースト',
+						);
+	$object->output();
+			# 子 -> child
+			# second -> 2番	←☆デフォルト値。
+			# first -> ファースト	←☆デフォルト値を上書き。
+}
+main();
+```
+想像と違うデータ継承なのだが、これでいいのか？  
+
+
 <a name="objectorientedPerl4894713004oneDiversity"></a>
 ##### ポリモーフィズム(多態性)とは
 
