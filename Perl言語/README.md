@@ -10808,10 +10808,11 @@ main();
 ###### メソッド継承-AUTOLOAD・UNIVERSAL
 ※バグを含む(過去のPerlバージョンのみであり、現在解消済み)。  
 
-**@ISA**探索後、さらに**AUTOLOAD関数**・**UNIVERSALパッケージ(クラス)**を探す。  
+**@ISA**探索後、さらに[**AUTOLOAD関数**](#objectorientedPerl4894713004oneInheritanceautoloaduniversalautoload)・[**UNIVERSALパッケージ(クラス)**](#objectorientedPerl4894713004oneInheritanceautoloaduniversaluniversal)を探す。  
 パッケージの中に存在しない関数があり、かつAUTOLOAD関数がある場合は、そのAUTOLOAD関数を呼び出す。  
 また、複数の親クラスがあり、その呼び出し方(継承方法)が特別な呼び出し方法(メソッドコール構文)の場合、
 
+<a name="objectorientedPerl4894713004oneInheritanceautoloaduniversalautoload"></a>
 以下、AUTOLOAD関数呼び出し用プログラム。
 ```perl
 use v5.24;
@@ -10852,6 +10853,50 @@ sub main() {
 main();
 ```
 よく分かっていない状態になっているため、再調査が必要。  
+
+
+<a name="objectorientedPerl4894713004oneInheritanceautoloaduniversaluniversal"></a>
+以下、UNIVERSALパッケージ内関数呼び出し用プログラム。
+```perl
+use v5.24;
+
+package UNIVERSAL;	# 存在しない関数を呼んだ場合、ここが使われる。
+sub AUTOLOAD {
+	my $self = shift;
+	$self = ref $self;
+	return "$selfパッケージのAUTOLOADが呼ばれた。";
+}
+
+sub speak {
+	my $self = shift;
+	$self = ref $self;
+	return "$selfパッケージのspeakが呼ばれた。";
+}
+
+package first;
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	bless {}, $pkg;	# 第2引数必須。
+}
+sub output() {
+	return 'first';
+}
+
+package second;
+our @ISA = qw( first );	# 継承作業。
+
+package main;
+say "クラス利用";
+sub main() {
+	my $object = new second();
+	say $object->output();	# first
+	say $object->third();	# secondパッケージのAUTOLOADが呼ばれた。
+	say $object->speak();	# secondパッケージのspeakが呼ばれた。
+}
+main();
+```
 
 
 <a name="objectorientedPerl4894713004oneDiversity"></a>

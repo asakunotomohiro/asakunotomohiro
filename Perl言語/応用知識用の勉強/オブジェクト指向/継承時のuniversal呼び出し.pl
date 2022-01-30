@@ -1,0 +1,59 @@
+package perlStudyObjectOrientedProgramming;
+$VERSION = "0.002";
+use v5.24;
+
+
+my $asakuno = "朝来野智博";
+my @asakuno = qw( 朝来野 智博 朝来野智博 );
+
+say "オブジェクト指向プログラミング-メソッド継承時のUniversalの扱い。";
+
+package UNIVERSAL;
+sub AUTOLOAD {
+	# どこからも呼び出していないのだが、存在しない関数を呼んだ場合、ここが使われる。
+	my $self = shift;
+	$self = ref $self;
+	return "$selfパッケージのAUTOLOADが呼ばれた。";
+}
+
+sub asakunotomohiro {
+	my $self = shift;
+	$self = ref $self;
+	return "$selfパッケージのasakunotomohiroが呼ばれた。";
+}
+
+package package::asakunotomohiro;
+sub asakuno() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+	my $name = shift;	# 第2引数：ブレス内容。
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	bless { created => $name }, $pkg;	# 第2引数は必須。
+}
+
+package package::tomohiro;
+our @ISA = qw( package::asakunotomohiro );	# 継承作業。
+
+sub tomohiro() {
+	my $self = shift;
+	return "$selfパッケージのtomohiro関数";
+}
+
+package perlStudyObjectOrientedProgramming::main;
+say "クラス利用";
+sub main() {
+	my $objectMsg = asakuno package::asakunotomohiro( qw(asakuno) );
+
+	my $object = asakuno package::tomohiro( 20220129 );
+	say $object->tomohiro();	# package::tomohiro=HASH(0x7fc1cd81a6a8)パッケージのtomohiro関数
+	say $object->asakunotomohiro();	# package::tomohiroパッケージのasakunotomohiroが呼ばれた。
+	say $object->tomohiroasakuno();	# package::tomohiroパッケージのAUTOLOADが呼ばれた。
+
+	say package::tomohiro::tomohiro();	# パッケージのtomohiro関数
+}
+
+main();
+
+
+say "以上。"
+# vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=perl noexpandtab:
