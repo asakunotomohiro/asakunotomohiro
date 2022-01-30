@@ -208,6 +208,7 @@ $
     [x] [プロパティ変更(パーミッション・オーナー・タイムスタンプ)](#practicalusePropertymanipulation)  
   * [ ] [bless演算子](#practicaluseblessoperator)  
     todo: 理解していないが、説明はしているため、調べ直す。  
+  * [ ] [tie演算子(タイ変数)](#practicalusetiemagically)  
   * [ ] [オブジェクト指向](#practicaluseObjectorientation)  
     [ ] オブジェクト指向入門  
     todo: やり残しあり。  
@@ -3162,6 +3163,7 @@ Python限定にしたくなかったが、他のプログラミング言語に�
   * [リファレンス](#practicalusePointer)  
   * [ハッシュ(連想配列)](#practicaluseHash)  
   * [bless演算子](#practicaluseblessoperator)  
+  * [タイ変数](#practicalusetiemagically)  
   * [オブジェクト指向](#practicaluseObjectorientation)  
     2021/11/11〜  
   * [switchステートメント](#practicaluseGivenwhen)  
@@ -10347,6 +10349,27 @@ say $scalar->respiration->[0];	# Can't locate object method "respiration" via pa
 
 </details>
 
+<a name="practicalusetiemagically"></a>
+<details><summary>応用知識-tie演算子(タイ変数)</summary>
+
+todo:
+いずれ、演算子を1つにまとめる。  
+タイ変数が正しい？  
+タイ演算子？  
+タイ関数？  
+どの表現が正しい？  
+
+### [タイ変数](https://perldoc.jp/func/tie#tie32VARIABLE44CLASSNAME44LIST)
+どうやら、[tie関数](https://perldoc.jp/docs/perl/5.8.8/perltie.pod)のようだな。  
+しかし、いまいち分からない。  
+そもそも、検索に掛けるための単語ではない。  
+**タイム**や**ネクタイ**って・・・。  
+そんなの求めていない。  
+しかし、ネクタイを付けることで、紳士に見せかけることができるように、今回のタイ変数を使うことで、変数を欺くことができるのも事実だ。  
+タイ変数⇒大変すう⇒大変数をごまかすとか？  
+
+
+</details>
 
 <a name="practicaluseObjectorientation"></a>
 <details><summary>応用知識-オブジェクト指向</summary>
