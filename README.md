@@ -92,6 +92,19 @@ Macであれば、CotEditorも使っている。
 ### "study2bookLife"ブランチ
 生活で読んだ本を記録に残すための読書用ブランチ。  
 
+<details><summary>詳細</summary>
+
+* 読書目録  
+  * [史記](#study2bookLife4asakunotomohiroHistory)  
+
+
+<a id="study2bookLife4asakunotomohiroHistory"></a>
+#### 史記(司馬遷・中国の歴史書)
+横山光輝さんの著書から読み始めることにする(司馬遷どこいったんやねん)。  
+
+
+</details>
+
 
 <a name="computerProgramming"></a>
 ## プログラミング言語
