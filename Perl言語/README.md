@@ -10350,7 +10350,7 @@ say $scalar->respiration->[0];	# Can't locate object method "respiration" via pa
 </details>
 
 <a name="practicalusetiemagically"></a>
-<details><summary>応用知識-tie演算子(タイ変数)</summary>
+<details><summary>応用知識-tie演算子(タイ変数・タイ関数)</summary>
 
 todo:
 いずれ、演算子を1つにまとめる。  
@@ -10359,7 +10359,32 @@ todo:
 タイ関数？  
 どの表現が正しい？  
 
-### [タイ変数](https://perldoc.jp/func/tie#tie32VARIABLE44CLASSNAME44LIST)
+### 用語-タイ関数
+tie関数を利用し、変数(スカラー)・配列・ハッシュ・ファイルハンドルを適切な名前の関数(メソッド)があるパッケージ(クラス)に結びつけることにより、これら(変数・配列・ハッシュ・ファイルハンドルをまとめて変数と呼ぶ)に対する通常利用を横取りし、エミュレートすることができる・・・とのこと。  
+エミュレートって何？  
+横取りした変数のことをタイ変数(**tied variable**)と言う。  
+
+様式：
+`$new変数名 = tie 既存変数名, パッケージ名, リスト(引数のこと);`
+により、既存変数をパッケージに紐付けることができる。  
+new変数を呼び出すことで、パッケージ内の関数を呼び出すことができる。  
+そして、以下を用いて破棄できる。  
+`untie $new変数名;`  
+
+それは、[bless演算子](#practicaluseblessoperator)のようだが、違うのは、今回変数をブレスすると言うこと。  
+Blessの場合は、オブジェクトリファレンスを取る。  
+また、tieブレスできない関数がある。  
+
+そして、tieブレスでは、引数を渡せる。  
+これは、コンストラクタ(**new**生成が一般)と同じ扱いをしているためでもある。  
+変数の型(スカラー・配列・ハッシュ・ファイルハンドル)に応じて、**TIESCALAR**・**TIEARRAY**・**TIEHASH**・**TIEHANDLE**のいずれかが決まる。  
+
+tie変数にあらかじめ組み込まれている変数は、大文字で定義されている(**FETCH**・**STORE**など)。  
+ちなみに、組み込み演算子やプラグマの場合は、すべて小文字で定義されている。  
+
+
+
+### 用語-[タイ変数](https://perldoc.jp/func/tie#tie32VARIABLE44CLASSNAME44LIST)
 どうやら、[tie関数](https://perldoc.jp/docs/perl/5.8.8/perltie.pod)のようだな。  
 しかし、いまいち分からない。  
 そもそも、検索に掛けるための単語ではない。  
