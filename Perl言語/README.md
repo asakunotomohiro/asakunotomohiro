@@ -10372,6 +10372,12 @@ tie関数を利用し、変数(スカラー)・配列・ハッシュ・ファイ
 エミュレートって何？  
 横取りした変数のことをタイ変数(**tied variable**)と言う。  
 
+* 種類  
+  * [スカラー(変数)](#practicalusetiemagicallytievariableparlance)  
+  * [配列](#practicalusetiemagicallytiearrangementTie)  
+  * ハッシュ  
+  * ファイルハンドル  
+
 様式：
 `$newオブジェクト = tie 変数名, パッケージ名, リスト;`
 により、変数をパッケージに紐付けることができる。  
@@ -10527,13 +10533,28 @@ main();
 賃金未払いで頑張れるわけないだろうに・・・。  
 どうせぇと・・・(辞めたから問題ないが、、、問題はあるが、、、あぁ)。  
 
-<a name="practicalusetiemagicallytievariableparlance"></a>
+<a name="practicalusetiemagicallytievariableparlancedefault"></a>
 [デフォルト変数(`$_`)](#variable変数)を消し去るには、`no Underscore;`を実行する必要がある。  
 しかし、私の環境ではエラーが発生した。  
 どうすればいい？  
 **Can't locate Underscore.pm in @INC (you may need to install the Underscore module) (@INC contains: darwin-2level 5.34.0) at XXXX.pl line xx.**  
 明らかに使えないよね。  
 どういうこと？  
+
+
+<a name="practicalusetiemagicallytiearrangementTie"></a>
+### 配列のタイ変数
+配列のタイ変数実装には、**TIEARRAY**メソッド・**FETCH**・**STORE**を定義する必要がある。  
+また、汎用性を高めるにためにも **$#array** ・**scalar(@array)**が使えるような下地作りが必要になる。  
+そのためには、**STORESIZE**・**FETCHSIZE**を定義する。  
+そして、配列内の削除には**CLEAR**、さらに配列拡張に**EXTEND**を起動できるようにする。  
+
+タイ配列に対応するには、**POP**・**PUSH**・**SHIFT**・**UNSHIFT**・**SPLICE**・**DELETE**・**EXISTS**らの定義も必要になる。
+前半五つは、**Tie::Array**クラスを用いることで**FETCH**・**STORE***が補う。  
+
+もうひとつの**Tie::StdArray**クラスは、通常配列を含むことを前提とした作りになっている。  
+そのため、独自に作りたい関数(メソッド)のみを作れば良いことになる。  
+
 
 </details>
 
