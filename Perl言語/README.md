@@ -10603,42 +10603,42 @@ main();
 #### 配列のタイ変数用メソッド
 
 * メソッドの種類。  
-  * `パッケージ(クラス)名->TIEARRAY(リスト)`  
+  * [`パッケージ(クラス)名->TIEARRAY(リスト)`](#practicalusetiemagicallytiearrangementTiemethodtiearray)  
     コンストラクタ  
     ブレス済みのリファレンスを返す(型不問)。  
-  * `オブジェクト名->FETCH(添え字)`  
+  * [`オブジェクト名->FETCH(添え字)`](#practicalusetiemagicallytiearrangementTiemethodfetch)  
     読み出し。  
-  * `オブジェクト名->STORE(添え字, 値)`  
+  * [`オブジェクト名->STORE(添え字, 値)`](#practicalusetiemagicallytiearrangementTiemethodstore)  
     格納。  
-  * `オブジェクト名->DESTROY`  
+  * [`オブジェクト名->DESTROY`](#practicalusetiemagicallytiearrangementTiemethoddestroy)  
     オブジェクト消滅時に呼び出される。  
-  * `オブジェクト名->FETCHSIZE`  
+  * [`オブジェクト名->FETCHSIZE`](#practicalusetiemagicallytiearrangementTiemethodfetchsize)  
     要素の個数を返す。  
     **scalar(@array)** と等価。  
     もしくは、 **$#array+1**と等しい。  
-  * `オブジェクト名->STORESIZE(拡張数)`  
+  * [`オブジェクト名->STORESIZE(拡張数)`](#practicalusetiemagicallytiearrangementTiemethodstoresize)  
     要素の個数を指定数に変更する。  
     拡張だけでなく、縮むこともあり、その場合は後ろの要素が削除される。  
     拡張の場合は、新しい追加部分が未定義になっていること。  
-  * `オブジェクト名->EXTEND(拡張予定数)`  
+  * [`オブジェクト名->EXTEND(拡張予定数)`](#practicalusetiemagicallytiearrangementTiemethodextend)  
     配列要素数が指定数にまで膨れ上がる可能性の通知を行う(誰に？)。  
-  * `オブジェクト名->EXISTS(添え字)`  
+  * [`オブジェクト名->EXISTS(添え字)`](#practicalusetiemagicallytiearrangementTiemethodexists)  
     添え字の要素値が存在するかを調べる。  
-  * `オブジェクト名->DELETE(添え字)`  
+  * [`オブジェクト名->DELETE(添え字)`](#practicalusetiemagicallytiearrangementTiemethoddelete)  
     添え字の要素値を削除する。  
-  * `オブジェクト名->CLEAR`  
+  * [`オブジェクト名->CLEAR`](#practicalusetiemagicallytiearrangementTiemethodclear)  
     配列を空にするときに必ず呼び出される。  
     その条件は、新規に代入が発生するとき。  
     また、undef値の代入では呼び出されない。  
-  * `オブジェクト名->PUSH(リスト)`  
+  * [`オブジェクト名->PUSH(リスト)`](#practicalusetiemagicallytiearrangementTiemethodpush)  
     配列の末尾に追加する。  
-  * `オブジェクト名->UNSHIFT(リスト)`  
+  * [`オブジェクト名->UNSHIFT(リスト)`](#practicalusetiemagicallytiearrangementTiemethodunshift)  
     配列の先頭に追加する。  
-  * `オブジェクト名->POP`  
+  * [`オブジェクト名->POP`](#practicalusetiemagicallytiearrangementTiemethodpop)  
     最後の要素を取り出して返す(そのため、最後の要素は配列から消える)。  
-  * `オブジェクト名->SHIFT`  
+  * [`オブジェクト名->SHIFT`](#practicalusetiemagicallytiearrangementTiemethodshift)  
     先頭の要素を取り出して返す(そのため、先頭の要素は配列から消える)。  
-  * `オブジェクト名->SPLICE(オフセット, 長さ, リスト)`  
+  * [`オブジェクト名->SPLICE(オフセット, 長さ, リスト)`](#practicalusetiemagicallytiearrangementTiemethodsplice)  
     引数は省略可能？  
     オフセットだけが省略可能？  
     オフセットを省略した場合、0になる。  
