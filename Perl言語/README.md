@@ -10486,6 +10486,45 @@ sub main() {
 main();
 ```
 
+<a name="practicalusetiemagicallytievariableparlancesimplecount"></a>
+以下、簡易カウンタ。
+```perl
+use v5.24;
+
+package tieClass;
+sub TIESCALAR() {
+	my ($pkg, $self) = @_;
+	$self = 0 unless defined $self;
+	bless \$self=>$pkg;
+}
+
+sub STORE() {
+	${$_[0]} = $_[1];
+}
+
+sub FETCH() {
+	++${ $_[0] };
+}
+
+package main;
+sub main() {
+	my $tieCopy = tie my $tieVariable , "tieClass", 44016164327;
+	foreach my $value ( qw(本日は 晴天なり。 就職活動 頑張るなり。) ) {
+		say "$tieVariable\t$value";
+	}
+}
+main();
+```
+
+以下、出力結果。
+```terminal
+44016164328	本日は
+44016164329	晴天なり。
+44016164330	就職活動
+44016164331	頑張るなり。
+```
+賃金未払いで頑張れるわけないだろうに・・・。  
+どうせぇと・・・(辞めたから問題ないが、、、問題はあるが、、、あぁ)。  
 
 </details>
 
