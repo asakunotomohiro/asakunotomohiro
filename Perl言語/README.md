@@ -10555,6 +10555,47 @@ main();
 もうひとつの**Tie::StdArray**クラスは、通常配列を含むことを前提とした作りになっている。  
 そのため、独自に作りたい関数(メソッド)のみを作れば良いことになる。  
 
+以下、参考プログラム）
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub STORE() {
+	# 配列への初期化は、一度に代入するのではなく、個数分ループして1つづつ入れている？
+	my $pkg = shift;	# パッケージ(要素値？)。	ref $pkg == sample
+	my $self = shift;	# 配列(添え字？)。
+	my $value = shift;	# 引数(要素値)。
+	if( $value =~ /[a-zA-Z]+/ ) {
+		$pkg->[ $self ] = "\U$value";	# 大文字化
+	}
+	else{
+		# ここの処理をコメントアウトした場合、配列内に代入しない部分がundefになってしまう(なぜ？)。
+		$pkg->[ $self ] = "$value";	# アルファベット以外の場合は、そのまま代入。
+	}
+}
+
+sub FETCH() {
+	my $pkg = shift;
+	my $self = shift;
+	$pkg->[ $self ];
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+	@word = qw( today 20220131 本日は晴天なり。 hello world . );
+	say "@word";	# TODAY 20220131 本日は晴天なり。 HELLO WORLD .
+	push @word, 'we are';	# この追加方法では、STORE関数を呼び出さないようだ(当然か)。
+	say "@word";	# TODAY 20220131 本日は晴天なり。 HELLO WORLD . we are
+	$word[$#word] = 'the world';	# 通常追加になるため、STORE関数を呼び出すようだ。
+	say "@word";	# TODAY 20220131 本日は晴天なり。 HELLO WORLD . THE WORLD
+}
+
+main();
+```
+
 
 </details>
 
