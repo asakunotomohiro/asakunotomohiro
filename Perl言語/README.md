@@ -10604,10 +10604,9 @@ main();
 #### 配列のタイ変数用メソッド
 
 * メソッドの種類。  
-  * `パッケージ(クラス)名->TIEARRAY(リスト)`  
+  * [`パッケージ(クラス)名->TIEARRAY(リスト)`](#practicalusetiemagicallytiearrangementTiemethodtiearray)  
     コンストラクタ  
     ブレス済みのリファレンスを返す(型不問)。  
-    ※変数のタイ変数メソッドと同じため、説明省略([配列のタイ変数プログラム例にも使用済み](#practicalusetiemagicallytiearrangementTiesample))。  
   * [`オブジェクト名->FETCH(添え字)`](#practicalusetiemagicallytiearrangementTiemethodfetch)  
     読み出し。  
   * [`オブジェクト名->STORE(添え字, 値)`](#practicalusetiemagicallytiearrangementTiemethodstore)  
@@ -10649,8 +10648,79 @@ main();
     何より、このメソッドは複雑な処理が要求されるため、独自の主張をせず、既存(**Tie::Array**)に身を委ねた方が良い。  
 
 
+<a name="practicalusetiemagicallytiearrangementTiemethodtiearray"></a>
+##### 配列のタイメソッド-TIEARRAY
+※変数のタイ変数メソッドと同じ。  
+
+今回は、配列ではなく、ハッシュリファレンスを用いることにする。  
+※型不問の証明のため。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,	←☆配列の添え字にあたる。
+			DATA  => [],		←☆無名配列リファレンスをハッシュ値で紐付けている。。
+		}, $class;
+            # 構造
+            #   index => DATA[]
+            #   0     => DATA[ユーザ指定の値が入る]
+            #   1     => DATA[ユーザ指定の値が入る]
+            #   2     => DATA[ユーザ指定の値が入る]
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+            # 上記の構造を具体的にした代入。
+            #   ユーザ指定の値A[$index例：0]？
+            #   ユーザ指定の値B[$index例：1]？
+            #   ユーザ指定の値C[$index例：2]？
+            # なぜこんなことが可能なのか？
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+package main;
+sub main() {
+	tie my @word, "sample", 3;
+	# 以下、STOREとFETCHを未構築の状態。
+	#$word[0] = '1番目の要素';
+	#	Not an ARRAY reference at 配列のタイ変数.pl line 25.
+	#$word{0} = '1番目の要素';
+	#	Global symbol "%word" requires explicit package name (did you forget to declare "my %word"?) at 配列のタイ変数.pl line 40.
+	#	Execution of 配列のタイ変数.pl aborted due to compilation errors.
+
+	# 以下、STOREとFETCHを構築済み。
+	$word[0] = '1番目の要素';
+	#say "@word";	←☆これが出来ないのは致命的だよね。
+	#	Not an ARRAY reference at Array.pm line 89.
+	say $word[0];	# 1番目の要素
+}
+
+main();
+```
+
+
 <a name="practicalusetiemagicallytiearrangementTiemethodfetch"></a>
 ##### 配列のタイメソッド-FETCH
+※変数のタイ変数メソッドと同じ([配列のタイ変数プログラム例に使用済み](#practicalusetiemagicallytiearrangementTiesample))。  
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethodstore"></a>
