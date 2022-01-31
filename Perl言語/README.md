@@ -13891,6 +13891,53 @@ todo:
 
 <a name="practicaluseTkgeometrymanagementgridWidgetposition"></a>
 ##### Gridのウィジェットの位置
+指定する**(x, y)**の座標に最も近いウィジェットの列と行のインデックスを返す。  
+`$mw->gridLocation($x, $y);`  
+そもそも、そこに何を当てはめればいいのかわからい。  
+
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	my $infoButton;
+	$mw->Button(
+				-text => "exit",
+				-command => sub { exit },
+			)->grid(
+				$infoButton = $mw->Button(
+							-text => "EXIT",
+							-command => sub { exit },
+						),
+				-columnspan => 2,	# ボタン2つ分の領域を使う。
+				-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
+			);
+	my ($column, $row) = $mw->gridLocation(0, 0);	# exitボタンだと思っていたが、違うようだ。
+	say '$column：' . $column;	# 0
+	say '$row：' . $row;		# 0
+	my ($column, $row) = $mw->gridLocation(0, 1);	# EXITボタンだと思っていたが、違うようだ。
+	say '$column：' . $column;	# 0
+	say '$row：' . $row;		# 0
+	my ($column, $row) = $mw->gridLocation(1, 0);
+	say '$column：' . $column;	# 0	←☆想定値ではあるが・・・。
+	say '$row：' . $row;		# 0	←☆想定値ではあるが・・・。
+	my ($column, $row) = $mw->gridLocation(1, 1);
+	say '$column：' . $column;	# 0	←☆想定値ではあるが・・・。
+	say '$row：' . $row;		# 0	←☆想定値ではあるが・・・。
+	MainLoop;
+}
+&guiColumn();
+```
+
+todo:
+無理。  
+何を当てはめても0が返ってくるのは先に進めない。  
 
 
 <a name="practicaluseTkgeometrymanagementgridMasterspread"></a>
