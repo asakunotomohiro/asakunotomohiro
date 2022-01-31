@@ -207,8 +207,9 @@ $
     [x] ディレクトリハンドル。  
     [x] [プロパティ変更(パーミッション・オーナー・タイムスタンプ)](#practicalusePropertymanipulation)  
   * [ ] [bless演算子](#practicaluseblessoperator)  
-    todo: 理解していないが、説明はしているため、調べ直す。  
+    todo: 理解していないため、調べ直す。  
   * [ ] [tie演算子(タイ変数)](#practicalusetiemagically)  
+    todo: 理解していないため、調べ直す。  
   * [ ] [オブジェクト指向](#practicaluseObjectorientation)  
     [ ] オブジェクト指向入門  
     todo: やり残しあり。  
@@ -436,7 +437,7 @@ sub gui() {
 
 
 ##### デフォルト変数(`$_`)
-変数を指定する場所で変数が指定されていない場合、`$_`が自動的に使われる(ユーザからの目には見えないが、あえてそれを指定することもできる)。  
+変数を指定する場所で変数が指定されていない場合、[`$_`](https://perldoc.jp/docs/perl/5.20.1/perlvar.pod)が自動的に使われる(ユーザからの目には見えないが、あえてそれを指定することもできる)。  
 
 ```Perl
 $_ = "hoge";	# myを付けてはならない(暗黙宣言)。
@@ -10365,17 +10366,18 @@ todo:
 しかし、ネクタイを付けることで、紳士に見せかけることができるように、今回のタイ変数を使うことで、変数を欺くことができるのも事実だ。  
 
 
+<a name="practicalusetiemagicallytiefuncparlance"></a>
 ### 用語-[タイ関数](https://perldoc.jp/func/tie#tie32VARIABLE44CLASSNAME44LIST)
 tie関数を利用し、変数(スカラー)・配列・ハッシュ・ファイルハンドルを適切な名前の関数(メソッド)があるパッケージ(クラス)に結びつけることにより、これら(変数・配列・ハッシュ・ファイルハンドルをまとめて変数と呼ぶ)に対する通常利用を横取りし、エミュレートすることができる・・・とのこと。  
 エミュレートって何？  
 横取りした変数のことをタイ変数(**tied variable**)と言う。  
 
 様式：
-`$new変数名 = tie 既存変数名, パッケージ名, リスト(引数のこと);`
-により、既存変数をパッケージに紐付けることができる。  
-new変数を呼び出すことで、パッケージ内の関数を呼び出すことができる。  
+`$newオブジェクト = tie 変数名, パッケージ名, リスト;`
+により、変数をパッケージに紐付けることができる。  
+変数を呼び出すことで、パッケージ内の関数を呼び出すことができる。  
 そして、以下を用いて破棄できる。  
-`untie $new変数名;`  
+`untie $変数名;`  
 
 それは、[bless演算子](#practicaluseblessoperator)のようだが、違うのは、今回変数をブレスすると言うこと。  
 Blessの場合は、オブジェクトリファレンスを取る。  
@@ -10383,12 +10385,14 @@ Blessの場合は、オブジェクトリファレンスを取る。
 
 そして、tieブレスでは、引数を渡せる。  
 これは、コンストラクタ(**new**生成が一般)と同じ扱いをしているためでもある。  
+リスト部分に引数を与えるのだが、このリストは、、、（調査中）。  
 変数の型(スカラー・配列・ハッシュ・ファイルハンドル)に応じて、**TIESCALAR**・**TIEARRAY**・**TIEHASH**・**TIEHANDLE**のいずれかが決まる。  
 
 tie変数にあらかじめ組み込まれている変数は、大文字で定義されている(**FETCH**・**STORE**など)。  
 ちなみに、組み込み演算子やプラグマの場合は、すべて小文字で定義されている。  
 
 
+<a name="practicalusetiemagicallytievariableparlance"></a>
 ### スカラーのタイ変数
 スカラーのタイ変数実装には、**TIESCALAR**メソッド・**FETCH**・**STORE**を定義する必要がある。  
 
@@ -10398,7 +10402,8 @@ tie変数にあらかじめ組み込まれている変数は、大文字で定�
 
   1. タイ変数の値を取得する場合、FETCHが呼び出される(この関数定義は必須のようだ)。  
   1. タイ変数に値を代入する場合、STOREが呼び出される(この関数定義は必須のようだ)。  
-  1. tie関数が最初に返したオブジェクトを持っている場合への取得・代入では、FETCH・STOREが呼び出されない(どういう意味？)。  
+  1. tie関数が最初に返したオブジェクトを持っている場合への取得・代入では、FETCH・STOREが呼び出されない。  
+     [`$これ = tie $変数名, パッケージ名, リスト`](#practicalusetiemagicallytievariableparlancecopy)  
 
   1. タイされているオブジェクトの消滅時に、DESTROYメソッドが呼ばれる。  
      もしくは、untie関数で消滅させるときにもDESTROYメソッドが呼び出されるが、untie関数で消滅させることができるのは、指定したオブジェクトだけになるため、他に生き残っている場合は、DESTROYメソッドの呼び出しは発生しない。  
@@ -10406,6 +10411,8 @@ tie変数にあらかじめ組み込まれている変数は、大文字で定�
   1. **Tie::Scalar**モジュールには、**Tie::Scalar**及び**Tie::StdScalar**が含まれている。  
      手の込んだことをしない場合は、このモジュールを使うのが言い。  
 
+
+<a name="practicalusetiemagicallytievariableparlancetiescalar"></a>
 以下、スカラーのタイ変数用プログラム。
 ```perl
 use v5.24;
@@ -10439,6 +10446,94 @@ sub main() {
 main();
 ```
 
+<a name="practicalusetiemagicallytievariableparlancecopy"></a>
+以下、スカラーのタイ変数をコピーするプログラム。
+```perl
+use v5.24;
+
+package tieClass;
+sub TIESCALAR() {
+	bless \my $self, shift;
+}
+
+sub output() {
+	return 'output関数';
+}
+
+sub STORE() {
+	my $store = $_[1];
+	${$_[0]} = "[$store]";
+}
+
+sub FETCH() {
+	sprintf "<%s>", ${ my $self = shift};
+}
+
+package main;
+sub main() {
+	my $tieCopy = tie my $tieVariable , "tieClass";
+	$tieVariable = '本日は';
+	$tieVariable .= '晴天なり。';
+	say $tieVariable;	# <[<[本日は]>晴天なり。]>
+	my $copy = $tieVariable;	# 変数から値を取り出す。
+	say $copy;			# <[<[本日は]>晴天なり。]>
+	my $copy = $tieCopy;		# オブジェクト自体をコピー。
+	say $copy;			# tieClass=SCALAR(0x7fc4e5006298)
+	say $copy->FETCH();	# <[<[本日は]>晴天なり。]>
+	say $copy->output();	# output関数	←☆$tieVariable変数からの呼び出し方法が分からない。
+
+	say "クラス内の関数を直接呼び出す：" . tieClass::output;	# クラス内の関数を直接呼び出す：output関数
+}
+main();
+```
+
+<a name="practicalusetiemagicallytievariableparlancesimplecount"></a>
+以下、簡易カウンタ。
+```perl
+use v5.24;
+
+package tieClass;
+sub TIESCALAR() {
+	my ($pkg, $self) = @_;
+	$self = 0 unless defined $self;
+	bless \$self=>$pkg;
+}
+
+sub STORE() {
+	${$_[0]} = $_[1];
+}
+
+sub FETCH() {
+	++${ $_[0] };
+}
+
+package main;
+sub main() {
+	my $tieCopy = tie my $tieVariable , "tieClass", 44016164327;
+	foreach my $value ( qw(本日は 晴天なり。 就職活動 頑張るなり。) ) {
+		say "$tieVariable\t$value";
+	}
+}
+main();
+```
+
+以下、出力結果。
+```terminal
+44016164328	本日は
+44016164329	晴天なり。
+44016164330	就職活動
+44016164331	頑張るなり。
+```
+賃金未払いで頑張れるわけないだろうに・・・。  
+どうせぇと・・・(辞めたから問題ないが、、、問題はあるが、、、あぁ)。  
+
+<a name="practicalusetiemagicallytievariableparlance"></a>
+[デフォルト変数(`$_`)](#variable変数)を消し去るには、`no Underscore;`を実行する必要がある。  
+しかし、私の環境ではエラーが発生した。  
+どうすればいい？  
+**Can't locate Underscore.pm in @INC (you may need to install the Underscore module) (@INC contains: darwin-2level 5.34.0) at XXXX.pl line xx.**  
+明らかに使えないよね。  
+どういうこと？  
 
 </details>
 
