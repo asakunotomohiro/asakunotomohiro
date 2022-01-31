@@ -10555,6 +10555,7 @@ main();
 もうひとつの**Tie::StdArray**クラスは、通常配列を含むことを前提とした作りになっている。  
 そのため、独自に作りたい関数(メソッド)のみを作れば良いことになる。  
 
+<a name="practicalusetiemagicallytiearrangementTiesample"></a>
 以下、参考プログラム）
 ```perl
 use v5.24;
@@ -10603,9 +10604,10 @@ main();
 #### 配列のタイ変数用メソッド
 
 * メソッドの種類。  
-  * [`パッケージ(クラス)名->TIEARRAY(リスト)`](#practicalusetiemagicallytiearrangementTiemethodtiearray)  
+  * `パッケージ(クラス)名->TIEARRAY(リスト)`  
     コンストラクタ  
     ブレス済みのリファレンスを返す(型不問)。  
+    ※変数のタイ変数メソッドと同じため、説明省略([配列のタイ変数プログラム例にも使用済み](#practicalusetiemagicallytiearrangementTiesample))。  
   * [`オブジェクト名->FETCH(添え字)`](#practicalusetiemagicallytiearrangementTiemethodfetch)  
     読み出し。  
   * [`オブジェクト名->STORE(添え字, 値)`](#practicalusetiemagicallytiearrangementTiemethodstore)  
@@ -10645,10 +10647,6 @@ main();
     そして、負の値を指定した場合は、最後の要素から先頭に向かうようにすること。  
     長さも省略可能で、その場合は、配列全体を表すことになる。  
     何より、このメソッドは複雑な処理が要求されるため、独自の主張をせず、既存(**Tie::Array**)に身を委ねた方が良い。  
-
-
-<a name="practicalusetiemagicallytiearrangementTiemethodtiearray"></a>
-##### 配列のタイメソッド-TIEARRAY
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethodfetch"></a>
