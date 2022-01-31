@@ -436,7 +436,7 @@ sub gui() {
 
 
 ##### デフォルト変数(`$_`)
-変数を指定する場所で変数が指定されていない場合、`$_`が自動的に使われる(ユーザからの目には見えないが、あえてそれを指定することもできる)。  
+変数を指定する場所で変数が指定されていない場合、[`$_`](https://perldoc.jp/docs/perl/5.20.1/perlvar.pod)が自動的に使われる(ユーザからの目には見えないが、あえてそれを指定することもできる)。  
 
 ```Perl
 $_ = "hoge";	# myを付けてはならない(暗黙宣言)。
@@ -10525,6 +10525,14 @@ main();
 ```
 賃金未払いで頑張れるわけないだろうに・・・。  
 どうせぇと・・・(辞めたから問題ないが、、、問題はあるが、、、あぁ)。  
+
+<a name="practicalusetiemagicallytievariableparlance"></a>
+[デフォルト変数(`$_`)](#variable変数)を消し去るには、`no Underscore;`を実行する必要がある。  
+しかし、私の環境ではエラーが発生した。  
+どうすればいい？  
+**Can't locate Underscore.pm in @INC (you may need to install the Underscore module) (@INC contains: darwin-2level 5.34.0) at XXXX.pl line xx.**  
+明らかに使えないよね。  
+どういうこと？  
 
 </details>
 
