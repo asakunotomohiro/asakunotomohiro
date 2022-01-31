@@ -30,6 +30,19 @@ Docker version 20.10.8, build 3967b7d
 $
 ```
 
+[Twitter@Docker](https://twitter.com/Docker/status/1432739340266913797)
+```text
+We're updating and extending our product subscriptions! New subscription tiers include Personal, Pro, Team, and Business. Details here: https://buff.ly/2Y4bHNM #Docker #Subscriptions
+```
+250名以上であり、年間売り上げ1千万ドル以上の組織の場合は、有料になるそうだ。  
+今日(令和4年1月31日(月))までは無料枠でつかるようだ。  
+もちろん、私は[個人利用(Personal)](https://www.docker.com/blog/updating-product-subscriptions/)です。  
+誰からも利用されないのは当然だが、誰のも利用していない状態で・・・。  
+そろそろ、勉強を再開しなければならぬが・・・。  
+明日(2022/02/01)から有料に移行する組織があるのだろう・・・個人でも年間売り上げを満たしている人は有料なのだろう。  
+1円どころか、そもそも働いてもない・・・やばいぞ。  
+
+
 <!-- 目次部分(リンクになるところ) -->
 <a id="nikkeibpDocker9784296106424contents"></a>
 ## [目次](#nikkeibpDocker9784296106424)
