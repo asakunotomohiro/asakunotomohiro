@@ -49,6 +49,7 @@ sub DESTROY() {
 
 package perlStudyTiefuncProgramming::main;
 sub main() {
+	say "cout：" . perlStudyTiefuncProgramming::sample->count;	# cout：0
 	my $tieasakuno = tie my $asakuno , "perlStudyTiefuncProgramming::sample";
 	$asakuno = 'asakuno';
 	$asakuno .= 'tomohiro';
@@ -58,6 +59,8 @@ sub main() {
 	say $tietomohiro->count();	# 2
 	#say $tomohiro;
 	#	Use of uninitialized value in sprintf at スカラーのタイ変数からのクラス作成.pl line 40.
+
+	say "cout：" . perlStudyTiefuncProgramming::sample->count;	# cout：2
 }
 
 main();

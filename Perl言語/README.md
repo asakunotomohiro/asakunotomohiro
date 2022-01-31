@@ -10480,11 +10480,11 @@ sub main() {
 	say $copy;			# tieClass=SCALAR(0x7fc4e5006298)
 	say $copy->FETCH();	# <[<[本日は]>晴天なり。]>
 	say $copy->output();	# output関数	←☆$tieVariable変数からの呼び出し方法が分からない。
+
+	say "クラス内の関数を直接呼び出す：" . tieClass::output;	# クラス内の関数を直接呼び出す：output関数
 }
 main();
 ```
-追加関数(output)の呼び出し方法が分からない限り、個別にオブジェクトを取得するのが必須になる。  
-tieは使えないものに成り下がるのだが・・・どういうこと？  
 
 
 </details>
