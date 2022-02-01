@@ -13942,6 +13942,16 @@ todo:
 
 <a name="practicaluseTkgeometrymanagementgridMasterspread"></a>
 ##### Gridの伝播
+packPropagateと同様のメソッドに、**gridPropagate**メソッドがある。  
+これは、引数に偽を与えた場合、サイズに関する情報が親ウィジェットへの伝播が抑止される。  
+通常(何もしなければ)伝播する。  
+
+これだけでは絶対に気づかない(影響するプログラムの記載が必要)。  
+`$メインウィンドウ->gridPropagate(-1);`  
+
+※高度な技術が必要なため、プログラム例はない。  
+todo:
+メインウィンドウのなかにメインウィンドウを配置して、子メインウィンドウに設定するのだと思っている。  
 
 
 <a name="practicaluseTkgeometrymanagementgridcountrocession"></a>
