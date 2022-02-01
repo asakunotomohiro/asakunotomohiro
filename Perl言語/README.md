@@ -13805,6 +13805,8 @@ sub guiColumn() {
     **-weight**  
   * [最小値設定](#practicaluseTkgeometrymanagementgridmatrixestablishmentminsize)
     **-minsize**  
+  * [パッド](#)  
+    **-pad**  
 
 
 <a name="practicaluseTkgeometrymanagementgridmatrixestablishmentsample"></a>
@@ -13854,6 +13856,7 @@ sub guiConfigure() {
 <a name="practicaluseTkgeometrymanagementgridmatrixestablishmentweight"></a>
 **-weight**  
 ウィンドウ分割時の列と行に割り当てる領域を指定する。  
+
 以下、重み付けを設定したプログラム。
 ```perl
 use v5.24;
@@ -13896,7 +13899,7 @@ sub guiConfigure() {
 <a name="practicaluseTkgeometrymanagementgridmatrixestablishmentminsize"></a>
 **-minsize**  
 列の最小幅・行の最小高さを設定する。  
-同時に設定も可能。  
+同時設定も可能。  
 
 以下、最小値設定したプログラム。
 ```perl
@@ -13935,6 +13938,51 @@ sub guiConfigure() {
 }
 &guiConfigure();
 ```
+
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentpad"></a>
+**-pad**  
+他のパッドと同じように、余白作成をする。  
+今回のパッドは、ウィジェットの外側に付ける。  
+
+以下、最小値設定したプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "topLeft",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "topRight",
+							-command => sub { exit },
+						),
+				-sticky => "news",
+			);
+	$mw->Button(
+				-text => "underLeft",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "underRight",
+							-command => sub { exit },
+						),
+				#-sticky => "news",
+			);
+
+	$mw->gridColumnconfigure(1, -pad => 500);	# 列へのパッド設定。	←☆Rightボタン(左から2番目の列)
+	$mw->gridRowconfigure(   0, -pad => 100);	# 行へのパッド設定。	←☆上段のボタン(Top行)
+	MainLoop;
+}
+&guiConfigure();
+```
+結局、パッドって何？  
 
 
 <a name="practicaluseTkgeometrymanagementgridWidgetdel"></a>
