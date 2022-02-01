@@ -13332,7 +13332,6 @@ todo:
     * 特殊文字  
     * オプション  
   * [行と列の設定](#practicaluseTkgeometrymanagementgridmatrixestablishment)  
-    todo: 何をすれば良い？  
   * [ウィジェットの非表示](#practicaluseTkgeometrymanagementgridWidgetdel)  
   * [ウィジェットの情報](#practicaluseTkgeometrymanagementgridcatalog)  
   * [ウィジェットの位置](#practicaluseTkgeometrymanagementgridWidgetposition)  
@@ -13794,7 +13793,58 @@ sub guiColumn() {
 
 <a name="practicaluseTkgeometrymanagementgridmatrixestablishment"></a>
 ##### Gridの行と列の設定
-何の話？  
+メソッドを用いて、各ウィジェットの設定を変更することができる。  
+
+* メソッド  
+  * セルの大きさ変更  
+    メソッド名：**gridColumnconfigure**  
+    オプション：**-weight**・**-minsize**・**pad**  
+  * 最小値設定  
+    メソッド名：**gridRowconfigure**  
+    オプション：**-weight**・**-minsize**・**pad**  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "exit",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "EXIT",
+							-command => sub { exit },
+						),
+				-sticky => "news",
+			);
+	my @column = $mw->gridColumnconfigure(0);	# 現在のオプションとそれに対する値を取得する。
+	my @row = $mw->gridRowconfigure(0);			# 現在のオプションとそれに対する値を取得する。
+	say '@column：' . "@column";	# @column：-minsize 0 -pad 0 -uniform  -weight 0
+	say '@row：' . "@row";			#    @row：-minsize 0 -pad 0 -uniform  -weight 0
+
+	my $column_pad = $mw->gridColumnconfigure(0, -pad);	# 第2引数にオプション名を付けた場合、その値を取得する。
+	say '$column_pad：' . "$column_pad";	# $column_pad：0
+
+    # 以下、起動時の最小ウィンドウ設定であり、起動後に手動で変更することが出来た(固定できないのか？)。
+	$mw->gridColumnconfigure(0, -minsize => 500);	# 設定変更には、指定列・オプション名とその値を付ける。
+	$mw->gridRowconfigure(0, -minsize => 300);		# 設定変更には、指定行・オプション名とその値を付ける。
+	MainLoop;
+}
+&guiConfigure();
+```
+
+以下、表示姿。
+```text
+| ---------------- | ---- |
+|       exit       | EXIT |
+```
+大きさが可笑しいぞ。  
 
 
 <a name="practicaluseTkgeometrymanagementgridWidgetdel"></a>
