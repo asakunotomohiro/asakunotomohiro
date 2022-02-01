@@ -13332,7 +13332,6 @@ todo:
     * 特殊文字  
     * オプション  
   * [行と列の設定](#practicaluseTkgeometrymanagementgridmatrixestablishment)  
-    todo: 何をすれば良い？  
   * [ウィジェットの非表示](#practicaluseTkgeometrymanagementgridWidgetdel)  
   * [ウィジェットの情報](#practicaluseTkgeometrymanagementgridcatalog)  
   * [ウィジェットの位置](#practicaluseTkgeometrymanagementgridWidgetposition)  
@@ -13794,7 +13793,250 @@ sub guiColumn() {
 
 <a name="practicaluseTkgeometrymanagementgridmatrixestablishment"></a>
 ##### Gridの行と列の設定
-何の話？  
+メソッドを用いて、各ウィジェットの設定を変更することができる。  
+
+* [メソッド](#practicaluseTkgeometrymanagementgridmatrixestablishmentsample)  
+  オプション一覧：**-weight**・**-minsize**・**pad**  
+  * 列用メソッド名：**gridColumnconfigure**  
+  * 行用メソッド名：**gridRowconfigure**  
+
+* オプション  
+  * [重み変更](#practicaluseTkgeometrymanagementgridmatrixestablishmentweight)
+    **-weight**  
+  * [最小値設定](#practicaluseTkgeometrymanagementgridmatrixestablishmentminsize)
+    **-minsize**  
+  * [パッド](#practicaluseTkgeometrymanagementgridmatrixestablishmentpad)
+    **-pad**  
+  * -uniform  
+    これ何？  
+
+* バウンディングボックスメソッド  
+  [**gridBbox**](#practicaluseTkgeometrymanagementgridmatrixestablishmentgridbbox)  
+  todo: バウンディングボックスが何かを調べる。  
+
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentsample"></a>
+以下、メソッド利用例プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "exit",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "EXIT",
+							-command => sub { exit },
+						),
+				-sticky => "news",
+			);
+	my @column = $mw->gridColumnconfigure(0);	# 現在のオプションとそれに対する値を取得する。
+	my @row = $mw->gridRowconfigure(0);			# 現在のオプションとそれに対する値を取得する。
+	say '@column：' . "@column";	# @column：-minsize 0 -pad 0 -uniform  -weight 0
+	say '@row：' . "@row";			#    @row：-minsize 0 -pad 0 -uniform  -weight 0
+
+	my $column_pad = $mw->gridColumnconfigure(0, -pad);	# 第2引数にオプション名を付けた場合、その値を取得する。
+	say '$column_pad：' . "$column_pad";	# $column_pad：0
+
+    # 以下、起動時の最小ウィンドウ設定例）
+	$mw->gridColumnconfigure(0, -minsize => 500);	# 設定変更には、指定列・オプション名とその値を付ける。
+	$mw->gridRowconfigure(0, -minsize => 300);		# 設定変更には、指定行・オプション名とその値を付ける。
+	MainLoop;
+}
+&guiConfigure();
+```
+
+以下、表示姿。
+```text
+| ---------------- | ---- |
+|       exit       | EXIT |
+```
+大きさ比率が可笑しいぞ。  
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentweight"></a>
+**-weight**  
+ウィンドウ分割時の列と行に割り当てる領域を指定する。  
+
+以下、重み付けを設定したプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "topLeft",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "topRight",
+							-command => sub { exit },
+						),
+				-sticky => "news",
+			);
+	$mw->Button(
+				-text => "underLeft",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "underRight",
+							-command => sub { exit },
+						),
+				-sticky => "news",
+			);
+
+	$mw->gridColumnconfigure(1, -weight => 5);	# 列への重み付け。	←☆Rightボタン(左から2番目の列)
+	$mw->gridRowconfigure(   0, -weight => 1);	# 行への重み付け。	←☆上段のボタン(Top行)
+	MainLoop;
+}
+&guiConfigure();
+```
+
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentminsize"></a>
+**-minsize**  
+列の最小幅・行の最小高さを設定する。  
+同時設定も可能。  
+
+以下、最小値設定したプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "topLeft",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "topRight",
+							-command => sub { exit },
+						),
+				-sticky => "news",
+			);
+	$mw->Button(
+				-text => "underLeft",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "underRight",
+							-command => sub { exit },
+						),
+				-sticky => "news",
+			);
+
+	$mw->gridColumnconfigure(1, -minsize => 500);	# 列への最小幅設定。	←☆Rightボタン(左から2番目の列)
+	$mw->gridRowconfigure(   0, -minsize => 100);	# 行への最小高さ設定。	←☆上段のボタン(Top行)
+	MainLoop;
+}
+&guiConfigure();
+```
+
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentpad"></a>
+**-pad**  
+他のパッドと同じように、余白作成をする。  
+今回のパッドは、ウィジェットの外側に付ける。  
+
+以下、最小値設定したプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "topLeft",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "topRight",
+							-command => sub { exit },
+						),
+				-sticky => "news",
+			);
+	$mw->Button(
+				-text => "underLeft",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "underRight",
+							-command => sub { exit },
+						),
+				#-sticky => "news",
+			);
+
+	$mw->gridColumnconfigure(1, -pad => 500);	# 列へのパッド設定。	←☆Rightボタン(左から2番目の列)
+	$mw->gridRowconfigure(   0, -pad => 100);	# 行へのパッド設定。	←☆上段のボタン(Top行)
+	MainLoop;
+}
+&guiConfigure();
+```
+結局、パッドって何？  
+
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentgridbbox"></a>
+**gridBbox**  
+バウンディングボックスを得るためのメソッドなのだが、バウンディングボックスとはなんぞや。  
+
+以下、バウンディングボックス設定したプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "topLeft",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "topRight",
+							-command => sub { exit },
+						),
+				-sticky => "news",
+			);
+	$mw->Button(
+				-text => "underLeft",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "underRight",
+							-command => sub { exit },
+						),
+				#-sticky => "news",
+			);
+
+	my ($xoffset, $yoffset, $width, $height) = $mw->gridBbox(0, 2);	# 2行0列のセルからバウンディングボックスを求めている。
+	say "$xoffset";	# 0	x座標のオフセット
+	say "$yoffset";	# 0	y座標のオフセット
+	say "$width";	# 0	セルの幅
+	say "$height";	# 0	セルの高さ
+	MainLoop;
+}
+&guiConfigure();
+```
+何なのか全く分からない。  
+ウィンドウの大きさを変更した場合にバウンディングボックスの値も変わるはずなのだが、よく分かっていないのか、変わらない。  
 
 
 <a name="practicaluseTkgeometrymanagementgridWidgetdel"></a>
@@ -13891,7 +14133,7 @@ todo:
 
 <a name="practicaluseTkgeometrymanagementgridWidgetposition"></a>
 ##### Gridのウィジェットの位置
-指定する**(x, y)**の座標に最も近いウィジェットの列と行のインデックスを返す。  
+指定する **(x, y)** の座標に最も近いウィジェットの列と行のインデックスを返す。  
 `$mw->gridLocation($x, $y);`  
 そもそも、そこに何を当てはめればいいのかわからい。  
 
