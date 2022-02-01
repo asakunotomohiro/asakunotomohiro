@@ -13352,14 +13352,15 @@ todo:
 <a name="practicaluseTkgeometrymanagementgridsampleprogram"></a>
 <details><summary>プログラム例。</summary>
 
-以下、表示姿。
+以下、改造後の表示姿。
 ```text
-| Button1 | Button1-Button1 | Button1-Button2 |
-| Button2 |                 | Button2-Button2 |	←☆空きがある。
-| Button3 | Button3-Button2 |                 |	←☆^記号の利用に失敗したため、左に寄ってしまっている。
-|                 exit                        |	←☆端から端までexitボタンが締めている。
+| Button1-0 |       Button1-2       |
+|    空     | Button2-1 | Button2-2 |	←☆左端は空いているように見えるが、下記のプログラム上、ラベルがある。
+| Button3-0 | Button2-1 |    空     |	←☆右端は本当に空いている。
+|               exit                |	←☆端から端までexitボタンが占めている。
 ```
 gridは、packよりも奥が深く、プログラミング前の設計に頭を使う必要がある。  
+記号の使う場所で埋まり方が変わってくる。  
 
 
 以下、プログラム例。
@@ -13373,37 +13374,124 @@ sub guiGrid() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "Button1",
+				-text => "Button1-0",
 				-command => sub { exit },
 			)->grid(
+#				$mw->Button(
+#					-text => "Button1-1",
+#					-command => sub { exit },
+#				),
+#				"-",	←☆1-0ボタンで埋まってしまう。
 				$mw->Button(
-					-text => "Button1-Button1",
+					-text => "Button1-2",
+					-command => sub { exit },
+				),
+				"-",	# 1-2ボタンで埋まってくれる。
+				-sticky => "nsew",	# 余白を埋める。
+			);
+	$mw->Label(
+				#-text => "",
+			)->grid(
+				$mw->Button(
+					-text => "Button2-1",
 					-command => sub { exit },
 				),
 				$mw->Button(
-					-text => "Button1-Button2",
+					-text => "Button2-2",
 					-command => sub { exit },
 				),
+				-sticky => "nsew",	# 余白を埋める。
 			);
 	$mw->Button(
-				-text => "Button2",
+				-text => "Button3-0",
 				-command => sub { exit },
 			)->grid(
-				"x",	# グリッドのセルを空ける。
-				$mw->Button(
-					-text => "Button2-Button2",
-					-command => sub { exit },
-				),
+#				$mw->Button(
+#					-text => "Button3-1",
+#					-command => sub { exit },
+#				),
+				"^",	# ボタンが上下(ここ)に埋まる。
+#				$mw->Button(
+#					-text => "Button3-2",
+#					-command => sub { exit },
+#				),
+				#"-",	←☆3-2ボタンが無いため、空指定をする必要が無い(むしろ、指定した場合エラーになる)。
+				-column => 0,
+				-row => 2,
 			);
 	$mw->Button(
-				-text => "Button3",
+				-text => "exit",
 				-command => sub { exit },
 			)->grid(
-				#"^",	# ボタンを上下で埋める。
-						# can't find slave to extend with "^". at Widget.pm line 1236.
-						# at guiGridジオメトリマネージャ.pl line xxxx.
+				"-",
+				"x",
+				-sticky => "nsew",	# 左の余白をボタンで埋める。
+			);
+	MainLoop;
+}
+&guiGrid();
+```
+まだ、分かっていない状態。  
+
+以下、改造前の表示姿。
+```text
+| Button1-0 | Button1-1 | Button1-2 |
+| Button2-0 | Button2-1 | Button2-2 |
+| Button3-0 | Button3-1 | Button3-2 |
+|               exit                |
+```
+
+<details><summary>改造前のプログラム原本。</summary>
+
+```perl
+use v5.24;
+use Tk;
+
+sub guiGrid() {
+	my $mw = MainWindow->new;
+	$mw->title("Grid Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "Button1-0",
+				-command => sub { exit },
+			)->grid(
 				$mw->Button(
-					-text => "Button3-Button2",
+					-text => "Button1-1",
+					-command => sub { exit },
+				),
+				#"-",	←☆1-0ボタンで埋まってしまう。
+				$mw->Button(
+					-text => "Button1-2",
+					-command => sub { exit },
+				),
+				#"-",	# 1-2ボタンで埋まってくれる。
+				-sticky => "nsew",	# 余白を埋める。
+			);
+	$mw->Button(
+				-text => "Button2-0",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+					-text => "Button2-1",
+					-command => sub { exit },
+				),
+				$mw->Button(
+					-text => "Button2-2",
+					-command => sub { exit },
+				),
+				-sticky => "nsew",	# 余白を埋める。
+			);
+	$mw->Button(
+				-text => "Button3-0",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+					-text => "Button3-1",
+					-command => sub { exit },
+				),
+				$mw->Button(
+					-text => "Button3-2",
 					-command => sub { exit },
 				),
 			);
@@ -13413,13 +13501,14 @@ sub guiGrid() {
 			)->grid(
 				"-",
 				"-",
-				-sticky => "nsew",	# 左右の余白をボタンで埋める。
+				-sticky => "nsew",	# 左の余白をボタンで埋める。
 			);
 	MainLoop;
 }
 &guiGrid();
 ```
-まだ、全く分かっていない状態。  
+
+</details>
 
 </details>
 
@@ -13429,7 +13518,7 @@ sub guiGrid() {
 
 * オプション  
   * [特殊文字(`-`・`x`・`^`)](#practicaluseTkgeometrymanagementgriddetailspecialcharacter)  
-  * [オプション](#practicaluseTkgeometrymanagementgriddetailoption)  
+  * [オプション(`-column`・`-row`・`-columnspan`・`-rowspan`・`-sticky`・`-in`・`-ipadx`・`-ipady`・`-padx`・`-pady`)](#practicaluseTkgeometrymanagementgriddetailoption)  
 
 [目次に戻る](#practicaluseTkgeometrymanagementgridcontents)  
 
@@ -13445,6 +13534,8 @@ sub guiGrid() {
     この記号のセル部分を空にする。  
   * [**^**](#practicaluseTkgeometrymanagementgridoptionspecialcharactercaret)  
     ウィジェットをこの記号の上セルを埋める。  
+    **can't find slave to extend with "^". at Widget.pm line 1236.**のエラーが発生する。  
+    その理由は、利用場所の上のセルを空けておく必要がある。  
 
 <a name="practicaluseTkgeometrymanagementgridoptionspecialcharacterminus"></a>
 <details><summary>-記号使用例。</summary>
@@ -13452,16 +13543,20 @@ sub guiGrid() {
 以下、抜粋。
 ```perl
 $mw->Button(
-			-text => "exit",
+			-text => "Button1-0",
 			-command => sub { exit },
 		)->grid(
-			"-",
-			"-",
-			-sticky => "nsew",	# 余白をボタンで埋める。
+			$mw->Button(
+				-text => "Button1-2",
+				-command => sub { exit },
+			),
+			"-",	# 1-2ボタンで埋まってくれる。
+			-sticky => "nsew",	# 余白を埋める。
 		);
 ```
 ここで使われている`"-"`は、負記号であり、この文字を使った部分を他のウィジェットで埋めることを意味する。  
-そのため、**exit**ボタンは、左右に広がっていた。  
+そのため、**Button2-2**ボタンは、左右に広がっていた。  
+ここで難しいのは、**Button2-2**を消した場合、**Button2-2**の右側が縮められてしまうと言うこと。  
 
 </details>
 
@@ -13471,18 +13566,18 @@ $mw->Button(
 以下、抜粋。
 ```perl
 $mw->Button(
-			-text => "Button2",
+			-text => "exit",
 			-command => sub { exit },
 		)->grid(
-			"x",	# グリッドのセルを空ける。
-			$mw->Button(
-				-text => "Button2-Button2",
-				-command => sub { exit },
-			),
+			"-",
+			"x",	←☆今回は、これのこと。
+			-sticky => "nsew",	# 左の余白をボタンで埋める。
 		);
 ```
 ここで使われている`"x"`は、ウィジェットが配置されるべき場所を空けたままにしておくことを意味する。  
-そのため、**Button2**ボタンの右側及び**Button2-Button2**ボタンの左側は開いている。  
+そのため、**exit**ボタンの右側は開いている。  
+余談だが、全ての右側が空いているのではなく、本当に右端が空いているのは、"-"で中間部分を埋めているため、ボタン2個分の幅を取り、3個分目が空になっている。  
+ここの3個分目にも"-"を指定した場合、exitボタンで埋まってしまう。  
 
 </details>
 
@@ -13492,19 +13587,21 @@ $mw->Button(
 以下、抜粋。
 ```perl
 $mw->Button(
-			-text => "Button3",
+			-text => "Button3-0",
 			-command => sub { exit },
 		)->grid(
-			"^",	# ボタンを上下で埋める。
-			$mw->Button(
-				-text => "Button3-Button2",
-				-command => sub { exit },
-			),
+			"^",	# ボタンが上下(ここ)に埋まる。
+			-column => 0,
+			-row => 2,
 		);
 ```
-ここで使われている`"^"`は、上下にウィジェットが広がるそうだ。  
-しかし、使い方が分からず、エラーになる。  
-指定する場所だけでなく、広がる先のウィジェット部分も見る必要があるような感じだが、その部分を消そうが同じ記号を使おうが、エラーになる。  
+ここで使われている`"^"`は、ここにウィジェットが広がってくる。  
+今回は、上のセルから降りてきたが、指定方法を変えた場合、下のセルが迫ってくる。  
+
+ここで言う空けるというのは、[x](#practicaluseTkgeometrymanagementgridoptionspecialcharacterx)記号を使って空けるのではなく、何も指定しないこと。  
+もし、何かしらの指定がある場合は、**can't find slave to extend with "^". at perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/Tk/Widget.pm line 1236.**と言うエラーが発生する。  
+エラー内容が不適切だと思うのだが、どうだろう(空きがあるとか埋まっているとか、何かしらの表現があるだろうに・・・英語圏の人にはこれで十分か？それとも私の技術力不足か？)。  
+
 
 </details>
 
