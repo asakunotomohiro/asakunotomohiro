@@ -3767,6 +3767,17 @@ todo: ファイル名とパッケージ名の相違がある場合のuse方法�
 **defreferencing**のスペルあっていますか？  
 誤字と思うが？  
 
+* [目次](#practicalusePointerreference)  
+  * [配列リファレンス](#practicalusePointerArrayreference)  
+  * [ハッシュリファレンス](#practicalusePointerHashreference)  
+  * [無名変数リファレンス](#practicalusePointerAnonymousscalarreference)  
+  * [無名配列リファレンス](#practicalusePointerAnonymousarrayreference)  
+  * [無名ハッシュリファレンス](#practicalusePointerAnonymoushashreference)  
+  * [無名関数リファレンス](#practicalusePointerAnonymousfuncreference)  
+  * [シンボリックリファレンス](#practicalusePointerAnonymoussymbolicreference)  
+  * [デリファレンス](#practicalusePointerdereference)  
+  * [入れ子](#practicalusePointernesting)  
+
 
 <a name="practicalusePointerreference"></a>
 #### リファレンス
@@ -3802,6 +3813,7 @@ say *{$globref}  ;	# \*foo     	←☆個人的には、同名の変数・配列
 当たり前だが、配列のリファレンスに対して、ハッシュのリファレント扱いした場合、エラーになる([解決っぽい何か](#practicalusePointerreferentidentification))。  
 ※上記は、配列やハッシュの個々の取得にアロー演算子を活用した。  
 
+<a name="practicalusePointerArrayreference"></a>
 配列リファレンス例）
 ```perl
 use v5.24;
@@ -3834,6 +3846,7 @@ say $hoge[1];	# 書き換え：リファレンスを書き換える
 難しいが、C言語のポインタと思えば良いだろう。  
 しかし、記号を使い分けるのは慣れないと思う。  
 
+<a name="practicalusePointerHashreference"></a>
 ハッシュリファレンス例）
 ```perl
 use v5.24;
@@ -3843,7 +3856,7 @@ my %hoge = (20211216=>"Perlのハッシュリファレンス", 20211217=>"本日
 sub hashReference() {
 	my $refHash   = shift;	# ハッシュのアドレスを取得している。
 
-	say "以下、ハッシュリファレンス ";
+	say "以下、ハッシュリファレンス";
 	say "%$refHash";	# %HASH(0x7f9fc5805328)
 	say %$refHash;		# 20211216Perlのハッシュリファレンス20211217本日は晴天なり。
 	say "-" x 10;
@@ -3853,13 +3866,13 @@ sub hashReference() {
 	my @boo = sort keys %$refHash;
 	say "@boo";	# 20211216 20211217
 	foreach my $value (@boo) {
-		say "$$refHash{$value}";
+		say "$$refHash{$value}";	←☆見にくい書き方。
 		# Perlのハッシュリファレンス
 		# 本日は晴天なり。
 	}
 	# 以下、上記と同じ事。
 	foreach my $value (@boo) {
-		say "$refHash->{$value}";
+		say "$refHash->{$value}";	←☆見やすい書き方。
 		# Perlのハッシュリファレンス
 		# 本日は晴天なり。
 	}
@@ -3874,6 +3887,7 @@ sub hashReference() {
 そのエラーを事前に回避するには、`ref`関数を用いることで、識別し、適切なリファレントとして扱える。  
 ※間違った使い方が可能なのは、**シンボルリファレンス(ソフトリファレンス)**のために存在しているため(私に理解できない部分)。  
 
+以下、プログラム。
 ```perl
 use v5.24;
 
@@ -3963,6 +3977,7 @@ refの戻り値
 ##### 名前無し変数へのリファレンス(無名変数)
 ※"名前なし"とは、変数からリファレンスを作らずに、いきなり変数リファレンスを作ることを指す。  
 
+以下、プログラム。
 ```perl
 use v5.10;
 
@@ -4175,7 +4190,7 @@ my $subfunc = sub {
 			say "引数：" . $_[0];	# 引数：関数内から関数外の無名関数を呼ぶ。
 
 			return $boo;
-	};
+	};	←☆最後の;記号を付け忘れないこと。
 
 sub funcReference() {
 	my $bar = say $subfunc->("関数内から関数外の無名関数を呼ぶ。");
@@ -4190,16 +4205,17 @@ sub funcReference() {
 my $hoge = \&funcReference;
 $hoge->($boo, \@boo);
 ```
-関数呼び出し後に表示される**1**は、抑止できない？  
 正常終了したかどうかを暗黙的に教えてもらいたいとは思っていない。  
 
 ※**クロージャ**によるオブジェクト指向の概念で説明が行われる。  
 また、第5章と11章にも今回の無名サブルーチンを使う。  
 
 
+<a name="practicalusePointerAnonymoussymbolicreference"></a>
 #### シンボリックリファレンス
 リファレンスとして使われた値が既に定義されていたときには、それはシンボリックリファレンスとして扱われるようだが、何を言っている？  
 
+以下、プログラム。
 ```perl
 $name = "foo";
 
@@ -4288,6 +4304,7 @@ sub dereferenceHash() {
 当然関数用など他にもデリファレンスが必要なリファレンスもある。  
 
 
+<a name="practicalusePointernesting"></a>
 #### 入れ子
 入れ子にできる種類は、複数ある。  
 
@@ -4516,19 +4533,6 @@ say $funcRef;	# CODE(0x7fc6db002850)
 ```
 また、`&$funcRef();`の呼び出し方法も可能(見にくいように思うが、人それぞれ)。  
 
-以下、無名関数リファレンスの作成及び利用例）
-```perl
-use v5.24;
-
-our $function = sub
-{
-	say "無名関数リファレンス";
-};	←☆最後の;記号を付け忘れないこと。
-$function->();
-	# 出力結果：無名関数リファレンス
-
-say $function;	# CODE(0x7f90fc01c608)
-```
 
 
 #### 応用利用
