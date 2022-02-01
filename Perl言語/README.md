@@ -13335,6 +13335,7 @@ todo:
     * オプション  
   * [行と列の設定](#practicaluseTkgeometrymanagementgridmatrixestablishment)  
   * [ウィジェットの非表示](#practicaluseTkgeometrymanagementgridWidgetdel)  
+  * [ウィジェットの削除](#practicaluseTkgeometrymanagementgridWidgetremove)  
   * [ウィジェットの情報](#practicaluseTkgeometrymanagementgridcatalog)  
   * [ウィジェットの位置](#practicaluseTkgeometrymanagementgridWidgetposition)  
   * [ウィジェットの伝播](#practicaluseTkgeometrymanagementgridMasterspread)  
@@ -13546,6 +13547,7 @@ $mw->Button(
   * gridRowconfigure  
   * gridBbox  
   * [gridForget](#practicaluseTkgeometrymanagementgridWidgetdel)  
+  * [gridRemove](#practicaluseTkgeometrymanagementgridWidgetremove)  
   * [gridInfo](#practicaluseTkgeometrymanagementgridcatalog)  
   * [gridLocation](#practicaluseTkgeometrymanagementgridWidgetposition)  
     todo: あり。  
@@ -14076,6 +14078,7 @@ sub guiConfigure() {
 ウィジェットを非表示にするため、消えたように見えるが、実際は存在する。  
 **gridForget**メソッド。  
 ※非表示にした場合、オプション設定は全て初期化される。  
+再表示方法が分からない。  
 
 以下、プログラム。
 ```perl
@@ -14123,6 +14126,14 @@ sub guiColumn() {
 | ---- | ---- | | ---- |	←☆中途半端に消えている。
 |    exit     |  EXIT  |
 ```
+
+
+<a name="practicaluseTkgeometrymanagementgridWidgetremove"></a>
+##### Gridのウィジェット削除(非表示)
+ウィジェットを削除するが、消えたように見えるだけであり、実際は存在する。  
+**gridRemove**メソッド。  
+※非表示にした場合、オプション設定は全て初期化される。  
+再表示方法が分からない。  
 
 
 <a name="practicaluseTkgeometrymanagementgridcatalog"></a>
