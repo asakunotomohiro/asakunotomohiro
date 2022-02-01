@@ -13445,6 +13445,8 @@ sub guiGrid() {
     この記号のセル部分を空にする。  
   * [**^**](#practicaluseTkgeometrymanagementgridoptionspecialcharactercaret)  
     ウィジェットをこの記号の上セルを埋める。  
+    **can't find slave to extend with "^". at Widget.pm line 1236.**のエラーが発生する。  
+    その理由は、利用場所の上のセルを空けておく必要がある。  
 
 <a name="practicaluseTkgeometrymanagementgridoptionspecialcharacterminus"></a>
 <details><summary>-記号使用例。</summary>
@@ -13502,9 +13504,7 @@ $mw->Button(
 			),
 		);
 ```
-ここで使われている`"^"`は、上下にウィジェットが広がるそうだ。  
-しかし、使い方が分からず、エラーになる。  
-指定する場所だけでなく、広がる先のウィジェット部分も見る必要があるような感じだが、その部分を消そうが同じ記号を使おうが、エラーになる。  
+ここで使われている`"^"`は、上にウィジェットが広がる。  
 
 </details>
 
