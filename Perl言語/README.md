@@ -13354,10 +13354,10 @@ todo:
 
 以下、表示姿。
 ```text
-| Button1 | Button1-Button1 | Button1-Button2 |
-| Button2 |                 | Button2-Button2 |	←☆空きがある。
-| Button3 | Button3-Button2 |                 |	←☆^記号の利用に失敗したため、左に寄ってしまっている。
-|                 exit                        |	←☆端から端までexitボタンが締めている。
+| Button1-0 | Button1-1 | Button1-2 |
+| Button2-0 |           | Button2-2 |	←☆空きがある。
+| Button3-0 | Button3-2 |           |	←☆^記号の利用に失敗したため、左に寄ってしまっている。
+|               exit                |	←☆端から端までexitボタンが占めている。
 ```
 gridは、packよりも奥が深く、プログラミング前の設計に頭を使う必要がある。  
 
@@ -13390,6 +13390,7 @@ sub guiGrid() {
 				-command => sub { exit },
 			)->grid(
 				"x",	# グリッドのセルを空ける。
+                        # 下記の^記号を有効化する場合は、ここをコメントアウトする。
 				$mw->Button(
 					-text => "Button2-Button2",
 					-command => sub { exit },
@@ -13429,7 +13430,7 @@ sub guiGrid() {
 
 * オプション  
   * [特殊文字(`-`・`x`・`^`)](#practicaluseTkgeometrymanagementgriddetailspecialcharacter)  
-  * [オプション](#practicaluseTkgeometrymanagementgriddetailoption)  
+  * [オプション(`-column`・`-row`・`-columnspan`・`-rowspan`・`-sticky`・`-in`・`-ipadx`・`-ipady`・`-padx`・`-pady`)](#practicaluseTkgeometrymanagementgriddetailoption)  
 
 [目次に戻る](#practicaluseTkgeometrymanagementgridcontents)  
 
@@ -13505,6 +13506,13 @@ $mw->Button(
 		);
 ```
 ここで使われている`"^"`は、上にウィジェットが広がる。  
+そのため、上のセルを空けておく必要がある。  
+また、空け方を間違えた場合、下のセルが埋まることになる。  
+
+ここで言う空けるというのは、[x](#practicaluseTkgeometrymanagementgridoptionspecialcharacterx)記号を使って空けるのではなく、何も指定しないこと。  
+もし、何かしらの指定がある場合は、**can't find slave to extend with "^". at perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/Tk/Widget.pm line 1236.**と言うエラーが発生する。  
+エラー内容が不適切だと思うのだが、どうだろう(空きがあるとか埋まっているとか、何かしらの表現があるだろうに・・・英語圏の人にはこれで十分か？それとも私の技術力不足か？)。  
+
 
 </details>
 
