@@ -3402,13 +3402,13 @@ sub typedef() {
 以下、悪手。
 ```perl
 sub hoge{
-    my %bar = @_;	←☆引数のハッシュがコピーとして受け取る。
+    my %bar = @_;	←☆引数のハッシュをコピーとして受け取る。
 }
 &hoge(%boo);	←☆ハッシュを引数に指定する。
 ```
 大変無駄な処理になっている。  
 
-以下、通常の関数への渡し方。
+以下、効率を考慮した関数への渡し方(第2引数部分)。
 ```perl
 use v5.24;
 
@@ -3767,6 +3767,17 @@ todo: ファイル名とパッケージ名の相違がある場合のuse方法�
 **defreferencing**のスペルあっていますか？  
 誤字と思うが？  
 
+* [目次](#practicalusePointerreference)  
+  * [配列リファレンス](#practicalusePointerArrayreference)  
+  * [ハッシュリファレンス](#practicalusePointerHashreference)  
+  * [無名変数リファレンス](#practicalusePointerAnonymousscalarreference)  
+  * [無名配列リファレンス](#practicalusePointerAnonymousarrayreference)  
+  * [無名ハッシュリファレンス](#practicalusePointerAnonymoushashreference)  
+  * [無名関数リファレンス](#practicalusePointerAnonymousfuncreference)  
+  * [シンボリックリファレンス](#practicalusePointerAnonymoussymbolicreference)  
+  * [デリファレンス](#practicalusePointerdereference)  
+  * [入れ子](#practicalusePointernesting)  
+
 
 <a name="practicalusePointerreference"></a>
 #### リファレンス
@@ -3802,6 +3813,7 @@ say *{$globref}  ;	# \*foo     	←☆個人的には、同名の変数・配列
 当たり前だが、配列のリファレンスに対して、ハッシュのリファレント扱いした場合、エラーになる([解決っぽい何か](#practicalusePointerreferentidentification))。  
 ※上記は、配列やハッシュの個々の取得にアロー演算子を活用した。  
 
+<a name="practicalusePointerArrayreference"></a>
 配列リファレンス例）
 ```perl
 use v5.24;
@@ -3834,6 +3846,7 @@ say $hoge[1];	# 書き換え：リファレンスを書き換える
 難しいが、C言語のポインタと思えば良いだろう。  
 しかし、記号を使い分けるのは慣れないと思う。  
 
+<a name="practicalusePointerHashreference"></a>
 ハッシュリファレンス例）
 ```perl
 use v5.24;
@@ -3843,7 +3856,7 @@ my %hoge = (20211216=>"Perlのハッシュリファレンス", 20211217=>"本日
 sub hashReference() {
 	my $refHash   = shift;	# ハッシュのアドレスを取得している。
 
-	say "以下、ハッシュリファレンス ";
+	say "以下、ハッシュリファレンス";
 	say "%$refHash";	# %HASH(0x7f9fc5805328)
 	say %$refHash;		# 20211216Perlのハッシュリファレンス20211217本日は晴天なり。
 	say "-" x 10;
@@ -3853,13 +3866,13 @@ sub hashReference() {
 	my @boo = sort keys %$refHash;
 	say "@boo";	# 20211216 20211217
 	foreach my $value (@boo) {
-		say "$$refHash{$value}";
+		say "$$refHash{$value}";	←☆見にくい書き方。
 		# Perlのハッシュリファレンス
 		# 本日は晴天なり。
 	}
 	# 以下、上記と同じ事。
 	foreach my $value (@boo) {
-		say "$refHash->{$value}";
+		say "$refHash->{$value}";	←☆見やすい書き方。
 		# Perlのハッシュリファレンス
 		# 本日は晴天なり。
 	}
@@ -3874,6 +3887,7 @@ sub hashReference() {
 そのエラーを事前に回避するには、`ref`関数を用いることで、識別し、適切なリファレントとして扱える。  
 ※間違った使い方が可能なのは、**シンボルリファレンス(ソフトリファレンス)**のために存在しているため(私に理解できない部分)。  
 
+以下、プログラム。
 ```perl
 use v5.24;
 
@@ -3963,6 +3977,7 @@ refの戻り値
 ##### 名前無し変数へのリファレンス(無名変数)
 ※"名前なし"とは、変数からリファレンスを作らずに、いきなり変数リファレンスを作ることを指す。  
 
+以下、プログラム。
 ```perl
 use v5.10;
 
@@ -4162,6 +4177,9 @@ say $hashref->{SpiderMan}{nickname1};	# 空文字列(undef)
 ※"名前なし"とは、サブルーチンからリファレンスを作らずに、いきなりサブルーチンリファレンスを作ることを指す。  
 > 無名サブルーチンのへのリファレンスは、サブルーチン名の無い sub を使って 作ることができます:  
 
+そもそもサブルーチンへのリファレンスは、別名コードレフ(coderef)と言うそうだ。  
+
+
 以下、無名の関数例）
 ```perl
 use v5.24;
@@ -4170,36 +4188,38 @@ my $boo = "本日は晴天なり。";
 my @boo = ("本日は", "晴天なり。");
 
 my $subfunc = sub {
-			say $boo;	# 本日は晴天なり。
 			$boo = "boo";
 			say "引数：" . $_[0];	# 引数：関数内から関数外の無名関数を呼ぶ。
 
 			return $boo;
-	};
+	};#	←☆最後の;記号を付け忘れないこと。
 
 sub funcReference() {
-	my $bar = say $subfunc->("関数内から関数外の無名関数を呼ぶ。");
+	my $bar = $subfunc->("関数内から関数外の無名関数を呼ぶ。");
 	say $bar;	# boo
-				# 1
 	$bar = sub {
-			say $boo . "関数内の無名サブルーチンからの表記" . $boo[0];
-		};
+			$boo . "関数内の無名サブルーチンからの表記" . $boo[0];
+		};#	←☆最後の;記号を付け忘れないこと。
 	say $bar->();	# boo関数内の無名サブルーチンからの表記本日は
-					# 1
 }
 my $hoge = \&funcReference;
 $hoge->($boo, \@boo);
+say "-" x 30;
+&$hoge;	←☆通常呼び出し？しかし、見にくい。
+	# 引数：関数内から関数外の無名関数を呼ぶ。
+	# boo
+	# boo関数内の無名サブルーチンからの表記本日は
 ```
-関数呼び出し後に表示される**1**は、抑止できない？  
-正常終了したかどうかを暗黙的に教えてもらいたいとは思っていない。  
 
 ※**クロージャ**によるオブジェクト指向の概念で説明が行われる。  
 また、第5章と11章にも今回の無名サブルーチンを使う。  
 
 
+<a name="practicalusePointerAnonymoussymbolicreference"></a>
 #### シンボリックリファレンス
 リファレンスとして使われた値が既に定義されていたときには、それはシンボリックリファレンスとして扱われるようだが、何を言っている？  
 
+以下、プログラム。
 ```perl
 $name = "foo";
 
@@ -4283,11 +4303,12 @@ sub dereferenceHash() {
 }
 &dereferenceHash();
 ```
-※そもそもの[ハッシュとは](#practicaluseHash)  
+※[ハッシュとは](#practicaluseHash)  
 
 当然関数用など他にもデリファレンスが必要なリファレンスもある。  
 
 
+<a name="practicalusePointernesting"></a>
 #### 入れ子
 入れ子にできる種類は、複数ある。  
 
@@ -4453,7 +4474,8 @@ sub hashReference() {
 }
 &hashReference();
 ```
-また、以下は、無名ハッシュリファレンスを配列に代入している。
+
+また、以下は、無名ハッシュリファレンスを無名配列に代入している(主体は配列？)。
 ```perl
 use v5.24;
 
@@ -4483,51 +4505,57 @@ sub hashReference() {
 ```
 どちらが見やすいかは人それぞれだろうか。  
 
-
-<a name="practicaluseReferencefunc"></a>
-#### サブルーチンへのリファレンス(別名コードレフと言う)。
-コードレフ(coderef)  
-関数呼び出し時には、関数名を記載するだけで呼び出せた。  
-通常の関数呼び出し例）
-```per
-use v5.24;
-sub function
-{
-	say "関数";
-}
-function();	←☆関数呼び出し。
-```
-その関数を無名関数リファレンスにする場合、必ずアンパサンド`&`記号を関数名の先頭に付ける必要が出てくる(上記で言う`\&function`となる)。  
-
-以下、関数リファレンスの作成及び利用例）
+そして、以下は、無名ハッシュに無名配列を代入している(主体はハッシュ？)。
 ```perl
 use v5.24;
 
-sub function
-{
-	say "関数";
+sub hashReference() {
+	my $hashRef = {
+				20220201=>[
+						'ブラック企業',
+						'避けたい',
+					],
+				44016164327=>[
+						'本日は晴天なり。',
+						'就職活動日和',
+					],
+			};
+	say $hashRef;						# HASH(0x7ffd79814278)
+	say $hashRef->{20220201};			# ARRAY(0x7ffd79803448)
+	say $hashRef->{20220201}[0];		# ブラック企業
+	say $hashRef->{20220201}[1];		# 避けたい
+	say $hashRef->{20220201}[2];		# 空文字列(undef)
+	#say $hashRef->[0];	#	Not an ARRAY reference at XXX.pl line 19.
+	#say $hashRef->[0]{20220201};	#	Not an ARRAY reference at XXX.pl line 20.
+	say $hashRef->{44016164327};		# ARRAY(0x7ffd798141a0)
+	say $hashRef->{44016164327}[0];		# 本日は晴天なり。
+	say $hashRef->{44016164327}[1];		# 就職活動日和
+	say $hashRef->{44016164327}[2];		# 空文字列(undef)
 }
-
-my $funcRef = \&function;
-$funcRef->();
-	# 出力結果：関数
-
-say $funcRef;	# CODE(0x7fc6db002850)
+&hashReference();
 ```
-また、`&$funcRef();`の呼び出し方法も可能(見にくいように思うが、人それぞれ)。  
 
-以下、無名関数リファレンスの作成及び利用例）
+上記の組み合わせで悩んだことがあり、入れ替えて試したのが以下になる。
 ```perl
 use v5.24;
 
-our $function = sub
-{
-	say "無名関数リファレンス";
-};	←☆最後の;記号を付け忘れないこと。
-$function->();
-	# 出力結果：無名関数リファレンス
+sub hashReference() {
+	my $hashRef = {
+				20220201=>[
+						99,
+					],
+				'本日は晴天なり。'=>[
+						'就職活動日和',
+					],
+			};
+	say $hashRef->{20220201}[0];			# 99
+	say $hashRef->{'本日は晴天なり。'}[0];	# 就職活動日和
 
-say $function;	# CODE(0x7f90fc01c608)
+	say $hashRef->{'本日は晴天なり。'}[2];	# 空文字列(undef)	←☆代入前。
+	$hashRef->{'本日は晴天なり。'}[2]       = '求人に応募';		←☆代入。
+	say $hashRef->{'本日は晴天なり。'}[2];	# 求人に応募		←☆代入後の結果。
+}
+&hashReference();
 ```
 
 
@@ -4542,7 +4570,7 @@ say $function;	# CODE(0x7f90fc01c608)
 > リストコンテキストでは、指定したハッシュのすべての値を返します。  
 
 [キー/値のハッシュスライス](https://perldoc.jp/docs/perl/5.34.0/perldata.pod#Key47Value32Hash32Slices)  
-※[リファレンス](#practicalusePointer)のハッシュもある。
+※[リファレンス](#practicalusePointer)のハッシュもある(例：`%hash = (abc=>'Perl'); $hashref   = \%hash; say $hashref->{key1};`)。
 
 * 3つの特徴  
   * キーは重複不可(一意であること)。  
@@ -4582,6 +4610,7 @@ my %hoge = (
 `$ハッシュ名{キー};`  
 
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4622,6 +4651,7 @@ sub associativearray() {
 ##### キーと値を入れ替える。
 **reverse**により、入れ替えが可能。  
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4658,6 +4688,7 @@ sub associativearray() {
 順不同ではあるが、かならず対になる取得ができる。  
 先頭から末尾までを1つづつ取り出すには、**keys**・**values**・[**each**](#practicaluseHasheach)の3種類が使える。  
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4726,6 +4757,7 @@ sub associativearray() {
 ##### キーの並べ替え
 以下のプログラムで良いようだ。
 
+以下、プログラム。
 ```perl
 my %hoge = (
 	hoge => 20210922,
@@ -4743,6 +4775,7 @@ foreach ( sort keys %hoge ) {
 ##### 値での並べ替え
 以下のプログラムで良いようだ。
 
+以下、プログラム。
 ```perl
 my %hoge = (
 	hoge => 20210922,
@@ -4813,6 +4846,7 @@ sub associativearray() {
 <a name="practicaluseHasheach"></a>
 #### 繰り返し処理(`each`関数)。
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4839,6 +4873,7 @@ sub associativearray() {
 ##### 既存キーの確認方法(`exists`関数)。
 キーが存在すれば、どのようなキーだろうが、存在するとして扱われる。  
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4864,6 +4899,7 @@ sub associativearray() {
 #### 値の削除方法(`delete`関数)。
 削除すると言うことは、ハッシュ定義内から消すと言うことであり、`undef`を代入することではない。  
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4934,6 +4970,7 @@ for (1..1000000) {
 	say $_ . "回目の実行";
 }
 ```
+
 以下、実行結果
 ```terminal
 　　　省略）
@@ -10651,6 +10688,7 @@ main();
 <a name="practicalusetiemagicallytiearrangementTiemethodtiearray"></a>
 ##### 配列のタイメソッド-TIEARRAY
 ※変数のタイ変数メソッドと同じ。  
+基本は、コンストラクタであることに変わりは無い。  
 
 今回は、配列ではなく、ハッシュリファレンスを用いることにする。  
 ※型不問の証明のため。  
@@ -10664,17 +10702,17 @@ package sample;
 our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
 sub TIEARRAY() {
 	my $class = shift;	# クラス(パッケージ)名
-	my $index = shift;	# 配列数(要素数)。
+	my $index = shift;	# 配列数(要素数)。	←☆コンストラクタで、これを定義しておく必要は無い。
 
 	# 以下、無名ハッシュリファレンスをブレスする。
-	bless { index => $index,	←☆配列の添え字にあたる。
+	bless { index => $index,	←☆配列の添え字にあたる()。
 			DATA  => [],		←☆無名配列リファレンスをハッシュ値で紐付けている。。
 		}, $class;
             # 構造
-            #   index => DATA[]
-            #   0     => DATA[ユーザ指定の値が入る]
-            #   1     => DATA[ユーザ指定の値が入る]
-            #   2     => DATA[ユーザ指定の値が入る]
+            #   DATA[$index]
+            #   DATA[0] = 'a'
+            #   DATA[1] = 'b'
+            #   DATA[2] = 'c'
 }
 
 sub STORE() {
@@ -10684,10 +10722,11 @@ sub STORE() {
 
 	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
             # 上記の構造を具体的にした代入。
-            #   ユーザ指定の値A[$index例：0]？
-            #   ユーザ指定の値B[$index例：1]？
-            #   ユーザ指定の値C[$index例：2]？
-            # なぜこんなことが可能なのか？
+            # 例）
+            #   Hash_A[0] = 'a';
+            #   Hash_A[1] = 'b';
+            #   Hash_A[2] = 'c';
+            # 1つのハッシュを起点に、配列への代入を行っている。
 }
 
 sub FETCH() {
