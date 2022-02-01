@@ -14014,6 +14014,61 @@ sub guiColumn() {
 
 <a name="practicaluseTkgeometrymanagementgridservant"></a>
 ##### Gridのスレーブ
+メインウィンドウもしくは、フレームに配置されているウィジェットを知る方法。  
+メソッド名：**gridSlaves**  
+
+* 調査方法。  
+  * `$mw->gridSlaves(空);`  
+    ウィジェットの一覧を取得する。  
+  * `$mw->gridSlaves( -row => ウィジェットの配置場所, -column => ウィジェットの配置場所 );`  
+    指定したウィジェットを取得する。  
+    **-row**だけの場合、指定**行**ウィジェット一覧を取得する。  
+    **-column**だけの場合、指定**列**ウィジェット一覧を取得する。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	my $infoButton;
+	$mw->Button(
+				-text => "exit",
+				-command => sub { exit },
+			)->grid(
+				$infoButton = $mw->Button(
+							-text => "EXIT",
+							-command => sub { exit },
+						),
+				-sticky => "news",
+			);
+	my @slaves = $mw->gridSlaves();
+	foreach my $slave ( @slaves ) {
+		say $slave;	# ウィジェット一覧
+			# Tk::Button=HASH(0x7ffe6728b3e0)
+			# Tk::Button=HASH(0x7ffe6728b0f8)
+	}
+	say "-" x 30;
+	my @info = $mw->gridInfo();
+	foreach my $slave ( @info ) {
+		say $slave;	# ウィジェット一覧
+			# 取得できない。
+	}
+	my @infos = $infoButton->gridInfo();
+	foreach my $info ( @infos ) {
+		say $info;	# 個別ウィジェットの情報。
+			# 細かい個別情報が出てくる。
+	}
+	MainLoop;
+}
+&guiColumn();
+```
+[インフォメソッド](#practicaluseTkgeometrymanagementgridcatalog)との違いがあるのかと思ったら全く違った。  
+向こうは個別ウィジェットの情報であり、こちらは、ウィンドウ(もしくはフレーム)に付随するウィジェット情報だった。  
 
 
 <a name="practicaluseTkgeometrymanagementplace"></a>
