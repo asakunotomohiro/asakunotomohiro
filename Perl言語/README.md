@@ -13956,6 +13956,60 @@ todo:
 
 <a name="practicaluseTkgeometrymanagementgridcountrocession"></a>
 ##### Gridの行と列の数。
+ウィジェットを配置しているグリッドの大きさは、**gridSize**メソッドを使う。  
+
+以下のプログラムは、[ウィジェットの非表示](#practicaluseTkgeometrymanagementgridWidgetdel)の使い回し。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	my $deleteButton;
+	$mw->Button(
+				-text => "----",
+			)->grid(
+				$mw->Button(
+							-text => "----",
+						),
+				$deleteButton = $mw->Button(
+							-text => "delete",
+						),
+				$mw->Button(
+							-text => "----",
+						),
+			);
+	$mw->Button(
+				-text => "exit",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "EXIT",
+							-command => sub { exit },
+						),
+				-columnspan => 2,
+				-sticky => "news",
+			);
+	my ($column, $row) = $mw->gridSize();
+	say '$column：' . "$column";	# 4
+	say '$row：' . "$row";			# 2
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、表示姿。
+```text
+| ---- | ---- |delete| ---- |
+|    exit     |    EXIT     |
+```
+4列・2行ということだろう。  
+
+グリッドの特徴として、この得られた場所内にウィジェットを配置する必要がないと言うこと。  
+範囲外にウィジェットを指定した場合、このサイズが大きくなるだけのこと。  
 
 
 <a name="practicaluseTkgeometrymanagementgridservant"></a>
