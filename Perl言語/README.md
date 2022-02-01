@@ -13807,6 +13807,12 @@ sub guiColumn() {
     **-minsize**  
   * [パッド](#)  
     **-pad**  
+  * -uniform  
+    これ何？  
+
+* バウンディングボックスメソッド  
+  [**gridBbox**](#practicaluseTkgeometrymanagementgridmatrixestablishmentgridbbox)  
+  todo: バウンディングボックスが何かを調べる。  
 
 
 <a name="practicaluseTkgeometrymanagementgridmatrixestablishmentsample"></a>
@@ -13983,6 +13989,54 @@ sub guiConfigure() {
 &guiConfigure();
 ```
 結局、パッドって何？  
+
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentgridbbox"></a>
+**gridBbox**  
+バウンディングボックスを得るためのメソッドなのだが、バウンディングボックスとはなんぞや。  
+
+以下、バウンディングボックス設定したプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "topLeft",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "topRight",
+							-command => sub { exit },
+						),
+				-sticky => "news",
+			);
+	$mw->Button(
+				-text => "underLeft",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "underRight",
+							-command => sub { exit },
+						),
+				#-sticky => "news",
+			);
+
+	my ($xoffset, $yoffset, $width, $height) = $mw->gridBbox(0, 2);	# 2行0列のセルからバウンディングボックスを求めている。
+	say "$xoffset";	# 0	x座標のオフセット
+	say "$yoffset";	# 0	y座標のオフセット
+	say "$width";	# 0	セルの幅
+	say "$height";	# 0	セルの高さ
+	MainLoop;
+}
+&guiConfigure();
+```
+何なのか全く分からない。  
+ウィンドウの大きさを変更した場合にバウンディングボックスの値も変わるはずなのだが、よく分かっていないのか、変わらない。  
 
 
 <a name="practicaluseTkgeometrymanagementgridWidgetdel"></a>
