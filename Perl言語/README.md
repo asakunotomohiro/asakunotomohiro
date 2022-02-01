@@ -3402,13 +3402,13 @@ sub typedef() {
 以下、悪手。
 ```perl
 sub hoge{
-    my %bar = @_;	←☆引数のハッシュがコピーとして受け取る。
+    my %bar = @_;	←☆引数のハッシュをコピーとして受け取る。
 }
 &hoge(%boo);	←☆ハッシュを引数に指定する。
 ```
 大変無駄な処理になっている。  
 
-以下、通常の関数への渡し方。
+以下、効率を考慮した関数への渡し方(第2引数部分)。
 ```perl
 use v5.24;
 
@@ -4283,7 +4283,7 @@ sub dereferenceHash() {
 }
 &dereferenceHash();
 ```
-※そもそもの[ハッシュとは](#practicaluseHash)  
+※[ハッシュとは](#practicaluseHash)  
 
 当然関数用など他にもデリファレンスが必要なリファレンスもある。  
 
@@ -4542,7 +4542,7 @@ say $function;	# CODE(0x7f90fc01c608)
 > リストコンテキストでは、指定したハッシュのすべての値を返します。  
 
 [キー/値のハッシュスライス](https://perldoc.jp/docs/perl/5.34.0/perldata.pod#Key47Value32Hash32Slices)  
-※[リファレンス](#practicalusePointer)のハッシュもある。
+※[リファレンス](#practicalusePointer)のハッシュもある(例：`%hash = (abc=>'Perl'); $hashref   = \%hash; say $hashref->{key1};`)。
 
 * 3つの特徴  
   * キーは重複不可(一意であること)。  
@@ -4582,6 +4582,7 @@ my %hoge = (
 `$ハッシュ名{キー};`  
 
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4622,6 +4623,7 @@ sub associativearray() {
 ##### キーと値を入れ替える。
 **reverse**により、入れ替えが可能。  
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4658,6 +4660,7 @@ sub associativearray() {
 順不同ではあるが、かならず対になる取得ができる。  
 先頭から末尾までを1つづつ取り出すには、**keys**・**values**・[**each**](#practicaluseHasheach)の3種類が使える。  
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4726,6 +4729,7 @@ sub associativearray() {
 ##### キーの並べ替え
 以下のプログラムで良いようだ。
 
+以下、プログラム。
 ```perl
 my %hoge = (
 	hoge => 20210922,
@@ -4743,6 +4747,7 @@ foreach ( sort keys %hoge ) {
 ##### 値での並べ替え
 以下のプログラムで良いようだ。
 
+以下、プログラム。
 ```perl
 my %hoge = (
 	hoge => 20210922,
@@ -4813,6 +4818,7 @@ sub associativearray() {
 <a name="practicaluseHasheach"></a>
 #### 繰り返し処理(`each`関数)。
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4839,6 +4845,7 @@ sub associativearray() {
 ##### 既存キーの確認方法(`exists`関数)。
 キーが存在すれば、どのようなキーだろうが、存在するとして扱われる。  
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4864,6 +4871,7 @@ sub associativearray() {
 #### 値の削除方法(`delete`関数)。
 削除すると言うことは、ハッシュ定義内から消すと言うことであり、`undef`を代入することではない。  
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4934,6 +4942,7 @@ for (1..1000000) {
 	say $_ . "回目の実行";
 }
 ```
+
 以下、実行結果
 ```terminal
 　　　省略）
