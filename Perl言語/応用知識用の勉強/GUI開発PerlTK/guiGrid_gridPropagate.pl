@@ -8,7 +8,7 @@ my $asakuno = "朝来野智博";
 my @asakuno = qw( 朝来野 智博 朝来野智博 );
 
 say "Perl/TK開発でのGridジオメトリマネージャ";
-say "\t\tプログラム諦めた。"
+say "\t\tプログラム諦めた。";
 
 sub asakunoGUIGrid() {
 	my $mw = MainWindow->new;
@@ -33,7 +33,8 @@ sub asakunoGUIGrid() {
 			)->grid(
 			);		# 終了ボタン。
 	#$checkButton->gridPropagate(-1);
-	$mw->gridPropagate(-1);
+	#$mw->gridPropagate(-1);
+	$mw->gridPropagate(0);
 	MainLoop;
 	say "終了。";	# 出力されない(exit終了のため)。
 }

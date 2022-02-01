@@ -12746,6 +12746,7 @@ none
 ウィジェット自体の大きさを変えることができる。  
 x方向・y方向に対して指定できる。  
 
+<a name="practicaluseTkgeometrymanagementpackoptionindirection"></a>
 * 方向指定  
   **i**付きが、ウィジェットそのもの(内部(**i**nside)にあるPadだからという意味)。  
   付いていないのが、ウィジェットの周りに枠を付ける。  
@@ -12759,6 +12760,7 @@ x方向・y方向に対して指定できる。
 ※基本は、`$widget`を`$otherwindow`の中にパックする。  
 そして、通常では、`$widget`の親ウィンドウの中にパックする。  
 
+<a name="practicaluseTkgeometrymanagementpackoptioninunit"></a>
 * 単位指定  
   画面上の距離(スクリーンユニット)用の値は、指定することができる。  
   ※指定が無い場合、ピクセルを単位として計算される。  
@@ -13514,23 +13516,43 @@ $mw->Button(
     ウィジェットを配置するセルの行を指定する(**m >= 0**)。  
   * [`-columnspan => n`](#practicaluseTkgeometrymanagementgriddetailoptioncolumnspan)  
     上記 **-column** で指定した**列**を先頭とし、複数**列**にまたがってウィジェットを配置する場合の**列**の数を指定する。  
+    要は、列の拡張。  
   * [`-rowspan => m`](#practicaluseTkgeometrymanagementgriddetailoptionrowspan)  
     上記 **-row** で指定した**行**を先頭とし、複数**行**にまたがってウィジェットを配置する場合の**行**の数を指定する。  
+    要は、行の拡張。  
     todo: 使い方が分からない。  
   * [`-sticky => 文字列`](#practicaluseTkgeometrymanagementgriddetailoptionsticky)  
     **n**・**s**・**e**・**w**を含む文字列。  
     指定した辺にウィジェットが接する。  
   * [`-in => ウィジェット名`](#practicaluseTkgeometrymanagementpack)  
     Packジオメトリマネージャと同じ。  
+    親ウィジェットを指定し、そこに配置する。  
     `-in => $otherwindow`  
   * [`-ipadx => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
     Packジオメトリマネージャと基本は同じだが、微妙に異なる(ウィジェットへの大きさ指定ではなく、セルに対して指定する)。  
+    ウィジェット内部のx方向の余白を指定する。  
   * [`-ipady => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
     Packジオメトリマネージャと基本は同じだが、微妙に異なる(ウィジェットへの大きさ指定ではなく、セルに対して指定する)。  
+    ウィジェット内部のy方向の余白を指定する。  
   * [`-padx => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
     Packジオメトリマネージャと基本は同じだが、微妙に異なる(ウィジェットへの大きさ指定ではなく、セルに対して指定する)。  
+    ウィジェットとのx方向の余白を指定する。  
   * [`-pady => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
     Packジオメトリマネージャと基本は同じだが、微妙に異なる(ウィジェットへの大きさ指定ではなく、セルに対して指定する)。  
+    ウィジェットとのy方向の余白を指定する。  
+
+* [メソッド](#practicaluseTkgeometrymanagementgridmatrixestablishment)は別で解説。  
+  * gridColumnconfigure  
+  * gridRowconfigure  
+  * gridBbox  
+  * [gridForget](#practicaluseTkgeometrymanagementgridWidgetdel)  
+  * [gridInfo](#practicaluseTkgeometrymanagementgridcatalog)  
+  * [gridLocation](#practicaluseTkgeometrymanagementgridWidgetposition)  
+    todo: あり。  
+  * [gridPropagate](#practicaluseTkgeometrymanagementgridMasterspread)  
+    todo: あり。  
+  * [gridSize](#practicaluseTkgeometrymanagementgridcountrocession)  
+  * [gridSlaves](#practicaluseTkgeometrymanagementgridservant)  
 
 
 <a name="practicaluseTkgeometrymanagementgriddetailoptioncolumn"></a>
@@ -13801,6 +13823,7 @@ sub guiColumn() {
   * 行用メソッド名：**gridRowconfigure**  
 
 * オプション  
+  設定値単位を指定せずに使う場合は、[ピクセル](#practicaluseTkgeometrymanagementpackoptioninunit)になる。  
   * [重み変更](#practicaluseTkgeometrymanagementgridmatrixestablishmentweight)
     **-weight**  
   * [最小値設定](#practicaluseTkgeometrymanagementgridmatrixestablishmentminsize)
@@ -13863,6 +13886,9 @@ sub guiConfigure() {
 **-weight**  
 ウィンドウ分割時の列と行に割り当てる領域を指定する。  
 
+**gridColumnconfigure**メソッドで使用した場合、指定**列**の相対的な**列**間の最小列幅が整数で設定される。  
+**gridRowconfigure**メソッドで使用した場合、指定**行**の相対的な**行**間の最小行幅が整数で設定される。  
+
 以下、重み付けを設定したプログラム。
 ```perl
 use v5.24;
@@ -13907,6 +13933,9 @@ sub guiConfigure() {
 列の最小幅・行の最小高さを設定する。  
 同時設定も可能。  
 
+**gridColumnconfigure**メソッドで使用した場合、指定**列**の最小列幅がピクセルで設定される。  
+**gridRowconfigure**メソッドで使用した場合、指定**行**の最小行幅がピクセルで設定される。  
+
 以下、最小値設定したプログラム。
 ```perl
 use v5.24;
@@ -13950,6 +13979,9 @@ sub guiConfigure() {
 **-pad**  
 他のパッドと同じように、余白作成をする。  
 今回のパッドは、ウィジェットの外側に付ける。  
+
+**gridColumnconfigure**メソッドで使用した場合、もっとも**列**幅のあるウィジェットを基準に加えられる**横**方向の余白が設定される。  
+**gridRowconfigure**メソッドで使用した場合、もっとも**行**高のあるウィジェットを基準に加えられる**縦**方向の余白が設定される。  
 
 以下、最小値設定したプログラム。
 ```perl
@@ -14042,6 +14074,8 @@ sub guiConfigure() {
 <a name="practicaluseTkgeometrymanagementgridWidgetdel"></a>
 ##### Gridのウィジェット非表示
 ウィジェットを非表示にするため、消えたように見えるが、実際は存在する。  
+**gridForget**メソッド。  
+※非表示にした場合、オプション設定は全て初期化される。  
 
 以下、プログラム。
 ```perl
@@ -14078,7 +14112,7 @@ sub guiColumn() {
 				-columnspan => 2,
 				-sticky => "news",
 			);
-	$deleteButton->gridForget();
+	$deleteButton->gridForget();	←☆非表示メソッド。
 	MainLoop;
 }
 &guiColumn();
@@ -14093,7 +14127,8 @@ sub guiColumn() {
 
 <a name="practicaluseTkgeometrymanagementgridcatalog"></a>
 ##### Gridのウィジェット情報
-ウィジェットを非表示にするため、消えたように見えるが、実際は存在する。  
+指定ウィジェットのオプション情報を取得する。  
+**gridInfo**メソッドを用いる。  
 
 以下、プログラム。
 ```perl
@@ -14117,7 +14152,7 @@ sub guiColumn() {
 				-columnspan => 2,	# ボタン2つ分の領域を使う。
 				-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
 			);
-	my @info = $infoButton->gridInfo();
+	my @info = $infoButton->gridInfo();	←☆メソッド利用。
 	say "@info";
 	MainLoop;
 }
@@ -14136,6 +14171,7 @@ todo:
 指定する **(x, y)** の座標に最も近いウィジェットの列と行のインデックスを返す。  
 `$mw->gridLocation($x, $y);`  
 そもそも、そこに何を当てはめればいいのかわからい。  
+ウィンドウもしくはフレームから外れる場合は、-1が返ってくる。  
 
 
 以下、プログラム。
@@ -14186,10 +14222,12 @@ todo:
 ##### Gridの伝播
 packPropagateと同様のメソッドに、**gridPropagate**メソッドがある。  
 これは、引数に偽を与えた場合、サイズに関する情報が親ウィジェットへの伝播が抑止される。  
-通常(何もしなければ)伝播する。  
+通常(何もしなければ)伝播する(1が設定されているため)。  
 
 これだけでは絶対に気づかない(影響するプログラムの記載が必要)。  
 `$メインウィンドウ->gridPropagate(-1);`  
+0を設定するのが言い？  
+それでも変わらず。  
 
 ※高度な技術が必要なため、プログラム例はない。  
 todo:
@@ -14235,7 +14273,7 @@ sub guiColumn() {
 				-columnspan => 2,
 				-sticky => "news",
 			);
-	my ($column, $row) = $mw->gridSize();
+	my ($column, $row) = $mw->gridSize();	←☆ここでメソッド利用。
 	say '$column：' . "$column";	# 4
 	say '$row：' . "$row";			# 2
 	MainLoop;
