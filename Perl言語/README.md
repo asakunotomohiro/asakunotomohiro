@@ -14130,10 +14130,64 @@ sub guiColumn() {
 
 <a name="practicaluseTkgeometrymanagementgridWidgetremove"></a>
 ##### Gridのウィジェット削除(非表示)
-ウィジェットを削除するが、消えたように見えるだけであり、実際は存在する。  
+ウィジェットを削除するが、消えたように見えるだけであり、実際は存在する・・・ようだ。  
 **gridRemove**メソッド。  
 ※非表示にした場合、オプション設定は全て初期化される。  
 再表示方法が分からない。  
+むしろ、[非表示メソッド](#practicaluseTkgeometrymanagementgridWidgetdel)との違いが分からない。  
+
+以下、削除前の姿。
+```text
+| ---- | ---- | delete | ---- |
+|    exit     |      EXIT     |
+```
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	my $deleteButton;
+	$mw->Button(
+				-text => "----",
+			)->grid(
+				$mw->Button(
+							-text => "----",
+						),
+				$deleteButton = $mw->Button(
+							-text => "delete",
+						),
+				$mw->Button(
+							-text => "----",
+						),
+			);
+	$mw->Button(
+				-text => "exit",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "EXIT",
+							-command => sub { exit },
+						),
+				-columnspan => 2,
+				-sticky => "news",
+			);
+	$deleteButton->gridRemove();	←☆削除メソッド。
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、削除後の姿。
+```text
+| ---- | ---- | | ---- |	←☆中途半端に消えているため、ボタンの配置位置が崩れている。
+|    exit     |  EXIT  |
+```
 
 
 <a name="practicaluseTkgeometrymanagementgridcatalog"></a>
