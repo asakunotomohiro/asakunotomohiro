@@ -4474,7 +4474,8 @@ sub hashReference() {
 }
 &hashReference();
 ```
-また、以下は、無名ハッシュリファレンスを配列に代入している。
+
+また、以下は、無名ハッシュリファレンスを無名配列に代入している(主体は配列？)。
 ```perl
 use v5.24;
 
@@ -4504,6 +4505,35 @@ sub hashReference() {
 ```
 どちらが見やすいかは人それぞれだろうか。  
 
+そして、以下は、無名ハッシュに無名配列を代入している(主体はハッシュ？)。
+```perl
+use v5.24;
+
+sub hashReference() {
+	my $hashRef = {
+				20220201=>[
+						'ブラック企業',
+						'避けたい',
+					],
+				44016164327=>[
+						'本日は晴天なり。',
+						'就職活動日和',
+					],
+			};
+	say $hashRef;						# HASH(0x7ffd79814278)
+	say $hashRef->{20220201};			# ARRAY(0x7ffd79803448)
+	say $hashRef->{20220201}[0];		# ブラック企業
+	say $hashRef->{20220201}[1];		# 避けたい
+	say $hashRef->{20220201}[2];		# 空文字列(undef)
+	#say $hashRef->[0];	#	Not an ARRAY reference at XXX.pl line 19.
+	#say $hashRef->[0]{20220201};	#	Not an ARRAY reference at XXX.pl line 20.
+	say $hashRef->{44016164327};		# ARRAY(0x7ffd798141a0)
+	say $hashRef->{44016164327}[0];		# 本日は晴天なり。
+	say $hashRef->{44016164327}[1];		# 就職活動日和
+	say $hashRef->{44016164327}[2];		# 空文字列(undef)
+}
+&hashReference();
+```
 
 #### 応用利用
 
