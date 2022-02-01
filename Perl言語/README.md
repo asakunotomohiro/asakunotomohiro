@@ -13329,18 +13329,24 @@ todo:
 ウィジェットは、**grid()** のオプション指定により、グリッドのセルに割り当てる。  
 **grid()** メソッドは、ウィジェットのリストを引数として受け取り、1度の実行でまとめて表示する。  
 
+<a name="practicaluseTkgeometrymanagementgridcontents"></a>
 * 目次。  
   * [gridオプション](#practicaluseTkgeometrymanagementgriddetail)  
-    * 特殊文字  
+    * 特殊文字(`-`・`x`・`^`)  
     * オプション  
   * [行と列の設定](#practicaluseTkgeometrymanagementgridmatrixestablishment)  
-  * [ウィジェットの非表示](#practicaluseTkgeometrymanagementgridWidgetdel)  
-  * [ウィジェットの削除](#practicaluseTkgeometrymanagementgridWidgetremove)  
-  * [ウィジェットの情報](#practicaluseTkgeometrymanagementgridcatalog)  
-  * [ウィジェットの位置](#practicaluseTkgeometrymanagementgridWidgetposition)  
-  * [ウィジェットの伝播](#practicaluseTkgeometrymanagementgridMasterspread)  
-  * [行と列の数](#practicaluseTkgeometrymanagementgridcountrocession)  
-  * [スレーブ](#practicaluseTkgeometrymanagementgridservant)  
+    * gridColumnconfigure  
+    * gridRowconfigure  
+    * gridBbox  
+      todo: あり。  
+  * [ウィジェットの非表示(gridForget)](#practicaluseTkgeometrymanagementgridWidgetdel)  
+  * [ウィジェットの削除(gridRemove)](#practicaluseTkgeometrymanagementgridWidgetremove)  
+  * [ウィジェットの情報(gridInfo)](#practicaluseTkgeometrymanagementgridcatalog)  
+  * [ウィジェットの位置(gridLocation)](#practicaluseTkgeometrymanagementgridWidgetposition)  
+  * [ウィジェットの伝播(gridPropagate)](#practicaluseTkgeometrymanagementgridMasterspread)  
+    todo: あり。  
+  * [行と列の数(gridSize)](#practicaluseTkgeometrymanagementgridcountrocession)  
+  * [スレーブ(gridSlaves)](#practicaluseTkgeometrymanagementgridservant)  
 
 
 <a name="practicaluseTkgeometrymanagementgridsampleprogram"></a>
@@ -13425,6 +13431,8 @@ sub guiGrid() {
   * [特殊文字(`-`・`x`・`^`)](#practicaluseTkgeometrymanagementgriddetailspecialcharacter)  
   * [オプション](#practicaluseTkgeometrymanagementgriddetailoption)  
 
+[目次に戻る](#practicaluseTkgeometrymanagementgridcontents)  
+
 
 <a name="practicaluseTkgeometrymanagementgriddetailspecialcharacter"></a>
 ###### Grid-特殊文字
@@ -13432,11 +13440,11 @@ sub guiGrid() {
 
 * 特殊文字。  
   * [**-**(負記号)](#practicaluseTkgeometrymanagementgridoptionspecialcharacterminus)  
-    ウィジェットをこの記号の部分まで埋める(左右)。  
+    ウィジェットをこの記号の左部分を埋める。  
   * [**x**](#practicaluseTkgeometrymanagementgridoptionspecialcharacterx)  
-    この記号の部分空く。  
+    この記号のセル部分を空にする。  
   * [**^**](#practicaluseTkgeometrymanagementgridoptionspecialcharactercaret)  
-    ウィジェットをこの記号の部分まで埋める(上下)。  
+    ウィジェットをこの記号の上セルを埋める。  
 
 <a name="practicaluseTkgeometrymanagementgridoptionspecialcharacterminus"></a>
 <details><summary>-記号使用例。</summary>
@@ -13541,20 +13549,6 @@ $mw->Button(
   * [`-pady => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
     Packジオメトリマネージャと基本は同じだが、微妙に異なる(ウィジェットへの大きさ指定ではなく、セルに対して指定する)。  
     ウィジェットとのy方向の余白を指定する。  
-
-* [メソッド](#practicaluseTkgeometrymanagementgridmatrixestablishment)は別で解説。  
-  * gridColumnconfigure  
-  * gridRowconfigure  
-  * gridBbox  
-  * [gridForget](#practicaluseTkgeometrymanagementgridWidgetdel)  
-  * [gridRemove](#practicaluseTkgeometrymanagementgridWidgetremove)  
-  * [gridInfo](#practicaluseTkgeometrymanagementgridcatalog)  
-  * [gridLocation](#practicaluseTkgeometrymanagementgridWidgetposition)  
-    todo: あり。  
-  * [gridPropagate](#practicaluseTkgeometrymanagementgridMasterspread)  
-    todo: あり。  
-  * [gridSize](#practicaluseTkgeometrymanagementgridcountrocession)  
-  * [gridSlaves](#practicaluseTkgeometrymanagementgridservant)  
 
 
 <a name="practicaluseTkgeometrymanagementgriddetailoptioncolumn"></a>
@@ -13838,6 +13832,8 @@ sub guiColumn() {
 * バウンディングボックスメソッド  
   [**gridBbox**](#practicaluseTkgeometrymanagementgridmatrixestablishmentgridbbox)  
   todo: バウンディングボックスが何かを調べる。  
+
+[目次に戻る](#practicaluseTkgeometrymanagementgridcontents)  
 
 
 <a name="practicaluseTkgeometrymanagementgridmatrixestablishmentsample"></a>
@@ -14339,6 +14335,8 @@ sub guiColumn() {
 				-sticky => "news",
 			);
 	my ($column, $row) = $mw->gridSize();	←☆ここでメソッド利用。
+    #     列      行
+
 	say '$column：' . "$column";	# 4
 	say '$row：' . "$row";			# 2
 	MainLoop;
