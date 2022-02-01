@@ -13424,7 +13424,7 @@ sub guiGrid() {
 				-command => sub { exit },
 			)->grid(
 				"-",
-				"-",
+				"x",
 				-sticky => "nsew",	# 左の余白をボタンで埋める。
 			);
 	MainLoop;
@@ -13543,16 +13543,20 @@ sub guiGrid() {
 以下、抜粋。
 ```perl
 $mw->Button(
-			-text => "exit",
+			-text => "Button1-0",
 			-command => sub { exit },
 		)->grid(
-			"-",
-			"-",
-			-sticky => "nsew",	# 余白をボタンで埋める。
+			$mw->Button(
+				-text => "Button1-2",
+				-command => sub { exit },
+			),
+			"-",	# 1-2ボタンで埋まってくれる。
+			-sticky => "nsew",	# 余白を埋める。
 		);
 ```
 ここで使われている`"-"`は、負記号であり、この文字を使った部分を他のウィジェットで埋めることを意味する。  
-そのため、**exit**ボタンは、左右に広がっていた。  
+そのため、**Button2-2**ボタンは、左右に広がっていた。  
+ここで難しいのは、**Button2-2**を消した場合、**Button2-2**の右側が縮められてしまうと言うこと。  
 
 </details>
 
@@ -13562,18 +13566,18 @@ $mw->Button(
 以下、抜粋。
 ```perl
 $mw->Button(
-			-text => "Button2",
+			-text => "exit",
 			-command => sub { exit },
 		)->grid(
-			"x",	# グリッドのセルを空ける。
-			$mw->Button(
-				-text => "Button2-Button2",
-				-command => sub { exit },
-			),
+			"-",
+			"x",	←☆今回は、これのこと。
+			-sticky => "nsew",	# 左の余白をボタンで埋める。
 		);
 ```
 ここで使われている`"x"`は、ウィジェットが配置されるべき場所を空けたままにしておくことを意味する。  
-そのため、**Button2**ボタンの右側及び**Button2-Button2**ボタンの左側は開いている。  
+そのため、**exit**ボタンの右側は開いている。  
+余談だが、全ての右側が空いているのではなく、本当に右端が空いているのは、"-"で中間部分を埋めているため、ボタン2個分の幅を取り、3個分目が空になっている。  
+ここの3個分目にも"-"を指定した場合、exitボタンで埋まってしまう。  
 
 </details>
 
@@ -13583,19 +13587,16 @@ $mw->Button(
 以下、抜粋。
 ```perl
 $mw->Button(
-			-text => "Button3",
+			-text => "Button3-0",
 			-command => sub { exit },
 		)->grid(
-			"^",	# ボタンを上下で埋める。
-			$mw->Button(
-				-text => "Button3-Button2",
-				-command => sub { exit },
-			),
+			"^",	# ボタンが上下(ここ)に埋まる。
+			-column => 0,
+			-row => 2,
 		);
 ```
-ここで使われている`"^"`は、上にウィジェットが広がる。  
-そのため、上のセルを空けておく必要がある。  
-また、空け方を間違えた場合、下のセルが埋まることになる。  
+ここで使われている`"^"`は、ここにウィジェットが広がってくる。  
+今回は、上のセルから降りてきたが、指定方法を変えた場合、下のセルが迫ってくる。  
 
 ここで言う空けるというのは、[x](#practicaluseTkgeometrymanagementgridoptionspecialcharacterx)記号を使って空けるのではなく、何も指定しないこと。  
 もし、何かしらの指定がある場合は、**can't find slave to extend with "^". at perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/Tk/Widget.pm line 1236.**と言うエラーが発生する。  
