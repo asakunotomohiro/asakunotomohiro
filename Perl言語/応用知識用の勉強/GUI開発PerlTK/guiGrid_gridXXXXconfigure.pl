@@ -41,6 +41,19 @@ sub asakunoGUIGrid() {
 	say "-" x 30;
 	$mw->gridColumnconfigure(0, -minsize => 500);	# 設定変更には、指定列・オプション名とその値を付ける。
 	$mw->gridRowconfigure(0, -minsize => 300);		# 設定変更には、指定行・オプション名とその値を付ける。
+
+	say '以下、重み付け ' . "-" x 30;
+	$mw->gridColumnconfigure(0, -weight => 1);
+	$mw->gridRowconfigure(   0, -weight => 3);
+
+	say '以下、セルの最小サイズ ' . "-" x 30;
+	$mw->gridColumnconfigure(0, -minsize => 100);
+	$mw->gridRowconfigure(   0, -minsize => 300);
+
+	say '以下、パッド ' . "-" x 30;
+	$mw->gridColumnconfigure(0, -pad => 100);
+	$mw->gridRowconfigure(   0, -pad => 300);
+
 	MainLoop;
 	say "終了。";	# 出力されない(exit終了のため)。
 }

@@ -13795,15 +13795,18 @@ sub guiColumn() {
 ##### Gridの行と列の設定
 メソッドを用いて、各ウィジェットの設定を変更することができる。  
 
-* メソッド  
-  * セルの大きさ変更  
-    メソッド名：**gridColumnconfigure**  
-    オプション：**-weight**・**-minsize**・**pad**  
-  * 最小値設定  
-    メソッド名：**gridRowconfigure**  
-    オプション：**-weight**・**-minsize**・**pad**  
+* [メソッド](#practicaluseTkgeometrymanagementgridmatrixestablishmentsample)  
+  オプション一覧：**-weight**・**-minsize**・**pad**  
+  * 列用メソッド名：**gridColumnconfigure**  
+    * 重み変更  
+      オプション：**-weight**  
+  * 行用メソッド名：**gridRowconfigure**  
+    * 重み変更  
+      オプション：**-weight**  
 
-以下、プログラム。
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentsample"></a>
+以下、メソッド利用例プログラム。
 ```perl
 use v5.24;
 use Tk;
@@ -13844,7 +13847,46 @@ sub guiConfigure() {
 | ---------------- | ---- |
 |       exit       | EXIT |
 ```
-大きさが可笑しいぞ。  
+大きさ比率が可笑しいぞ。  
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentweight"></a>
+以下、重み付けを設定したプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "topLeft",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "topRight",
+							-command => sub { exit },
+						),
+				-sticky => "news",
+			);
+	$mw->Button(
+				-text => "underLeft",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "underRight",
+							-command => sub { exit },
+						),
+				-sticky => "news",
+			);
+
+	$mw->gridColumnconfigure(1, -weight => 5);	# 列への重み付け。	←☆Rightボタン(左から2番目の列)
+	$mw->gridRowconfigure(   0, -weight => 1);	# 行への重み付け。	←☆上段のボタン(Top行)
+	MainLoop;
+}
+&guiConfigure();
+```
 
 
 <a name="practicaluseTkgeometrymanagementgridWidgetdel"></a>
@@ -13941,7 +13983,7 @@ todo:
 
 <a name="practicaluseTkgeometrymanagementgridWidgetposition"></a>
 ##### Gridのウィジェットの位置
-指定する**(x, y)**の座標に最も近いウィジェットの列と行のインデックスを返す。  
+指定する **(x, y)** の座標に最も近いウィジェットの列と行のインデックスを返す。  
 `$mw->gridLocation($x, $y);`  
 そもそも、そこに何を当てはめればいいのかわからい。  
 
