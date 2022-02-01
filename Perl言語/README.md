@@ -13798,11 +13798,13 @@ sub guiColumn() {
 * [メソッド](#practicaluseTkgeometrymanagementgridmatrixestablishmentsample)  
   オプション一覧：**-weight**・**-minsize**・**pad**  
   * 列用メソッド名：**gridColumnconfigure**  
-    * 重み変更  
-      オプション：**-weight**  
   * 行用メソッド名：**gridRowconfigure**  
-    * 重み変更  
-      オプション：**-weight**  
+
+* オプション  
+  * [重み変更](#practicaluseTkgeometrymanagementgridmatrixestablishmentweight)
+    **-weight**  
+  * [最小値設定](#practicaluseTkgeometrymanagementgridmatrixestablishmentminsize)
+    **-minsize**  
 
 
 <a name="practicaluseTkgeometrymanagementgridmatrixestablishmentsample"></a>
@@ -13834,7 +13836,7 @@ sub guiConfigure() {
 	my $column_pad = $mw->gridColumnconfigure(0, -pad);	# 第2引数にオプション名を付けた場合、その値を取得する。
 	say '$column_pad：' . "$column_pad";	# $column_pad：0
 
-    # 以下、起動時の最小ウィンドウ設定であり、起動後に手動で変更することが出来た(固定できないのか？)。
+    # 以下、起動時の最小ウィンドウ設定例）
 	$mw->gridColumnconfigure(0, -minsize => 500);	# 設定変更には、指定列・オプション名とその値を付ける。
 	$mw->gridRowconfigure(0, -minsize => 300);		# 設定変更には、指定行・オプション名とその値を付ける。
 	MainLoop;
@@ -13850,6 +13852,8 @@ sub guiConfigure() {
 大きさ比率が可笑しいぞ。  
 
 <a name="practicaluseTkgeometrymanagementgridmatrixestablishmentweight"></a>
+**-weight**  
+ウィンドウ分割時の列と行に割り当てる領域を指定する。  
 以下、重み付けを設定したプログラム。
 ```perl
 use v5.24;
@@ -13883,6 +13887,50 @@ sub guiConfigure() {
 
 	$mw->gridColumnconfigure(1, -weight => 5);	# 列への重み付け。	←☆Rightボタン(左から2番目の列)
 	$mw->gridRowconfigure(   0, -weight => 1);	# 行への重み付け。	←☆上段のボタン(Top行)
+	MainLoop;
+}
+&guiConfigure();
+```
+
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentminsize"></a>
+**-minsize**  
+列の最小幅・行の最小高さを設定する。  
+同時に設定も可能。  
+
+以下、最小値設定したプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "topLeft",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "topRight",
+							-command => sub { exit },
+						),
+				-sticky => "news",
+			);
+	$mw->Button(
+				-text => "underLeft",
+				-command => sub { exit },
+			)->grid(
+				$mw->Button(
+							-text => "underRight",
+							-command => sub { exit },
+						),
+				-sticky => "news",
+			);
+
+	$mw->gridColumnconfigure(1, -minsize => 500);	# 列への最小幅設定。	←☆Rightボタン(左から2番目の列)
+	$mw->gridRowconfigure(   0, -minsize => 100);	# 行への最小高さ設定。	←☆上段のボタン(Top行)
 	MainLoop;
 }
 &guiConfigure();
