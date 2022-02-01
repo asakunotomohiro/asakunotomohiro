@@ -4535,6 +4535,30 @@ sub hashReference() {
 &hashReference();
 ```
 
+上記の組み合わせで悩んだことがあり、入れ替えて試したのが以下になる。
+```perl
+use v5.24;
+
+sub hashReference() {
+	my $hashRef = {
+				20220201=>[
+						99,
+					],
+				'本日は晴天なり。'=>[
+						'就職活動日和',
+					],
+			};
+	say $hashRef->{20220201}[0];			# 99
+	say $hashRef->{'本日は晴天なり。'}[0];	# 就職活動日和
+
+	say $hashRef->{'本日は晴天なり。'}[2];	# 空文字列(undef)	←☆代入前。
+	$hashRef->{'本日は晴天なり。'}[2]       = '求人に応募';		←☆代入。
+	say $hashRef->{'本日は晴天なり。'}[2];	# 求人に応募		←☆代入後の結果。
+}
+&hashReference();
+```
+
+
 #### 応用利用
 
 </details>
