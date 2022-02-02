@@ -10767,6 +10767,10 @@ main();
 
 <a name="practicalusetiemagicallytiearrangementTiemethodstore"></a>
 ##### 配列のタイメソッド-STORE
+※変数のタイ変数メソッドと同じ([配列のタイ変数プログラム例に使用済み](#practicalusetiemagicallytiearrangementTiesample))。  
+　他のプログラム例は、上記の[TIEARRAY](#practicalusetiemagicallytiearrangementTiemethodtiearray)にも記載済み。  
+
+このメソッドの機能は、(配列の)タイ変数に書き出すたびに、ここのメソッドを呼び出す。  
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethoddestroy"></a>
