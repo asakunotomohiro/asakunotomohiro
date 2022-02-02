@@ -10968,6 +10968,96 @@ todo:
 
 <a name="practicalusetiemagicallytiearrangementTiemethodexists"></a>
 ##### 配列のタイメソッド-EXISTS
+タイ配列の指定添え字に、要素が存在するかどうかを調べるメソッド。  
+
+使用例）
+```perl
+sub EXISTS() {
+	my $pkg = shift;
+	my $index = shift;
+
+	if( exists $pkg->{DATA}[$index] ) {
+		say "値あり[$pkg->{DATA}[$index]]";
+	}
+	else{
+		say "値なし[---]";
+	}
+}
+```
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+our @ISA = ("Tie::Array");
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub DESTROY() {
+	say '指定配列破棄';
+}
+
+sub FETCHSIZE() {
+	my $pkg = shift;
+
+	scalar @{$pkg->{DATA}};
+}
+
+sub EXISTS() {
+	my $pkg = shift;
+	my $index = shift;
+
+	# returnで返すつもりだったが、文字列を返すことは出来なかった。
+	# そのため、ここのメソッド内で文字列を出力することにした。
+	if( exists $pkg->{DATA}[$index] ) {
+		say "値あり[$pkg->{DATA}[$index]]";
+	}
+	else{
+		say "値なし[---]";
+	}
+}
+
+package main;
+sub main() {
+	tie my @word, "sample", 2;
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+
+	exists $word[1];	# 値あり[2番目の要素]
+	exists $word[2];	# 値なし[---]
+}
+
+main();
+```
+
+</details>
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethoddelete"></a>
