@@ -10758,19 +10758,21 @@ main();
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethodfetch"></a>
-##### 配列のタイメソッド-FETCH
+##### 配列のタイメソッド-FETCH(引数：インデックス)
 ※変数のタイ変数メソッドと同じ([配列のタイ変数プログラム例に使用済み](#practicalusetiemagicallytiearrangementTiesample))。  
 　他のプログラム例は、上記の[TIEARRAY](#practicalusetiemagicallytiearrangementTiemethodtiearray)にも記載済み。  
 
 このメソッドの機能は、(配列の)タイ変数が呼び出されるたびに、ここのメソッドも呼び出される。  
+※引数の0番目は、パッケージ名が格納されている。  
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethodstore"></a>
-##### 配列のタイメソッド-STORE
+##### 配列のタイメソッド-STORE(引数：インデックス, 値)
 ※変数のタイ変数メソッドと同じ([配列のタイ変数プログラム例に使用済み](#practicalusetiemagicallytiearrangementTiesample))。  
 　他のプログラム例は、上記の[TIEARRAY](#practicalusetiemagicallytiearrangementTiemethodtiearray)にも記載済み。  
 
 このメソッドの機能は、(配列の)タイ変数に書き出すたびに、ここのメソッドを呼び出す。  
+※引数の0番目は、パッケージ名が格納されている。  
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethoddestroy"></a>
@@ -10922,7 +10924,30 @@ main();
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethodstoresize"></a>
-##### 配列のタイメソッド-STORESIZE
+##### 配列のタイメソッド-STORESIZE(引数：指定数)
+タイ配列の要素数を引数に従い変更する。  
+これは、**scalar(@配列名)**と等価であり、**$#配列名 + 1**と等しい。  
+※引数の0番目は、パッケージ名が格納されている。  
+難しい。  
+ちょっと触っただけではこの[メソッド](https://perldoc.jp/docs/perl/5.34.0/perltie.pod)に触れることが出来ない。  
+
+使用例）
+```perl
+sub STORESIZE() {
+	my $pkg = shift;
+	my $count = shift;
+
+	say 'STORESIZE関数';
+}
+```
+文字列などを構築して返却したかったが、できなかった。  
+むしろ、呼び出し方が全く分からない。  
+同じパッケージ内(例：`$pkg->STORESIZE(5);`)からは呼び出せるが、外部(例：`$word[0] = '代入';`)からは無理だった。  
+では、配列への代入は無理だったため、パッケージ内から呼び出して使うのかもしれない。  
+
+todo:
+使い方を調べる(むしろ、フック条件を調べる)。  
+※フックの言葉の使い方はあっているよね？  
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethodextend"></a>
