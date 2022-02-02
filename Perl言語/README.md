@@ -10775,6 +10775,75 @@ main();
 
 <a name="practicalusetiemagicallytiearrangementTiemethoddestroy"></a>
 ##### 配列のタイメソッド-DESTROY
+基本的に、Perlは、ガーベージコレクション(略称**GC**と言うらしい)が備わっているため、このメソッドを使うことは稀。  
+そして、[bless演算子](#objectorientedPerl4894713004oneDestructor)での呼び出し動作(挙動？)と異なる。  
+
+使用例）
+```perl
+sub DESTROY() {
+	say '指定配列破棄';
+}
+```
+配列のタイ変数での破棄時に呼び出すのだが、手動で呼び出せないため、いつ呼ばれるのか分からない。  
+むしろ、このメソッドを自作する必要が無いのも確かではあるが・・・。  
+ファイルハンドルを閉じるときに必要？  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless {
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub DESTROY() {
+	say '指定配列破棄';
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+
+	# 以下、STOREとFETCHを構築済み。
+	say $word[0];	# 空文字列(undef)
+	$word[0] = '1番目の要素';
+	say $word[0];	# 1番目の要素
+	#@word = ('代入');
+	#	Not an ARRAY reference at perlbrew/perls/perl-5.34.0/lib/5.34.0/Tie/Array.pm line 93.
+	my @word = ('代入');
+	say '配列に新規代入。';
+	say $word[0];	# 代入
+	say "@word";	# 代入
+					# 指定配列破棄	←☆これが最後に出力される(どういうこと？)。配列への新規代入時に発生するとばかり思っていたぞ。
+}
+main();
+```
+
+</details>
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethodfetchsize"></a>
