@@ -11062,6 +11062,80 @@ main();
 
 <a name="practicalusetiemagicallytiearrangementTiemethoddelete"></a>
 ##### 配列のタイメソッド-DELETE
+タイ配列の指定添え字から要素を削除するメソッド。  
+
+使用例）
+```perl
+sub DELETE() {
+	my $pkg = shift;
+	my $index = shift;
+
+	delete $pkg->{DATA}[$index];
+}
+```
+プログラムの作りによっては、独自にこのメソッドを用いて削除させる必要がある。  
+今回は、配列と言う名のハッシュを使っているため、今回のメソッドで削除する必要がある(独自に作らずに削除する場合エラーになる)。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub DELETE() {
+	my $pkg = shift;
+	my $index = shift;
+
+	if( exists $pkg->{DATA}[$index] ) {
+		say "指定添え字の要素削除実施：[$pkg->{DATA}[$index]]";
+	}
+
+	delete $pkg->{DATA}[$index];
+}
+
+package main;
+sub main() {
+	tie my @word, "sample", 2;
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+
+	say $word[1];		# 2番目の要素
+	delete $word[1];	# 指定添え字の要素削除実施：[2番目の要素]
+	say $word[1];		# 空文字列(undef)
+}
+
+main();
+```
+
+</details>
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethodclear"></a>
