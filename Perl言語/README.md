@@ -10760,6 +10760,9 @@ main();
 <a name="practicalusetiemagicallytiearrangementTiemethodfetch"></a>
 ##### 配列のタイメソッド-FETCH
 ※変数のタイ変数メソッドと同じ([配列のタイ変数プログラム例に使用済み](#practicalusetiemagicallytiearrangementTiesample))。  
+　他のプログラム例は、上記の[TIEARRAY](#practicalusetiemagicallytiearrangementTiemethodtiearray)にも記載済み。  
+
+このメソッドの機能は、(配列の)タイ変数が呼び出されるたびに、ここのメソッドも呼び出される。  
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethodstore"></a>
