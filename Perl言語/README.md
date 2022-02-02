@@ -10952,6 +10952,18 @@ todo:
 
 <a name="practicalusetiemagicallytiearrangementTiemethodextend"></a>
 ##### 配列のタイメソッド-EXTEND
+このメソッドは普段[使わない](https://perldoc.jp/docs/perl/5.34.0/perltie.pod)そうだ。  
+
+> 配列の割り当てサイズがperlプログラマが配列サイズを検査して見える物よりも大きい可能性があるtie配列実装にのみ関係があります。  
+> 多くのtie配列実装ではこれを実装する理由はありません。  
+
+**注意**
+> これをSTORESIZEと等価にするのは一般的に誤りです。
+> Perlは時々、実際に配列のサイズを直接変更する目的なしにEXTENDを呼び出すことがあります。
+> tie配列は、例えおそらくこのメソッドが実装されている場合ほど効率ではない場合でも、このメソッドがなにもしない場合正しく動作するべきです。  
+
+todo:
+使い方を調べる(呼び出し動作のきっかけが全く分からない)。  
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethodexists"></a>
