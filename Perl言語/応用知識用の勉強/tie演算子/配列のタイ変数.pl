@@ -36,6 +36,9 @@ sub main() {
 	tie my @asakuno, "perlStudyTiefuncProgramming::sample";
 	@asakuno = qw( asakuno tomohiro 朝来野 智博 asakunotomohiro 朝来野智博 );
 	say "@asakuno";	# ASAKUNO TOMOHIRO 朝来野 智博 ASAKUNOTOMOHIRO 朝来野智博
+	say "-" x 30;
+	say scalar(@asakuno);	# 6
+	say $#asakuno;	# 5
 }
 
 main();

@@ -10839,6 +10839,8 @@ sub main() {
 	say $word[0];	# 代入
 	say "@word";	# 代入
 					# 指定配列破棄	←☆これが最後に出力される(どういうこと？)。配列への新規代入時に発生するとばかり思っていたぞ。
+                                        # 要は、上記の代入時に破棄されていないということなのだろう。
+                                        # ここのブロックから抜け出たときに破棄されているのが証明されている。
 }
 main();
 ```
@@ -10848,6 +10850,75 @@ main();
 
 <a name="practicalusetiemagicallytiearrangementTiemethodfetchsize"></a>
 ##### 配列のタイメソッド-FETCHSIZE
+タイ配列の要素数を扱う(返却する)。  
+これは、**scalar(@配列名)**と等価であり、**$#配列名 + 1**と等しい。  
+
+使用例）
+```perl
+sub FETCHSIZE() {
+    # このメソッド内での加工はできない？
+	my $pkg = shift;
+	scalar @{$pkg};
+}
+```
+文字列などを構築して返却したかったが、できなかった。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless {
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub FETCHSIZE() {
+	my $pkg = shift;
+
+	scalar @{$pkg->{DATA}};
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+	say "@word";	# 1番目の要素 2番目の要素	←☆この出力が出来るようになったのは、FETCHSIZEメソッドで対処したおかげ。
+								# このメソッドがない場合、
+								#	Not an ARRAY reference at perlbrew/perls/perl-5.34.0/lib/5.34.0/Tie/Array.pm line 89.
+								# エラーが発生する。
+	say scalar(@word);	# 2
+	say $#word;	# 1
+}
+
+main();
+```
+
+</details>
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethodstoresize"></a>
