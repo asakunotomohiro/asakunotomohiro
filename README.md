@@ -92,6 +92,22 @@ Macであれば、CotEditorも使っている。
 ### "study2bookLife"ブランチ
 生活で読んだ本を記録に残すための読書用ブランチ。  
 
+<details><summary>詳細</summary>
+
+* 読書目録  
+  * [自己啓発](#study2bookLife4asakunotomohiroSelfenlightenment)  
+
+
+<a id="study2bookLife4asakunotomohiroSelfenlightenment"></a>
+#### 自己啓発
+[ウィキペディア](https://ja.wikipedia.org/wiki/自己啓発)  
+> 自己啓発（じこけいはつ）とは、自己を人間としてより高い段階へ上昇させようとする行為である。  
+> 「より高い能力」、「より大きい成功」、「より充実した生き方」、「より優れた人格」などの獲得を目指す。  
+> 他に、自己開発、自己啓蒙、自己変革、自己改革などの表現も使用される。  
+
+
+</details>
+
 
 <a name="computerProgramming"></a>
 ## プログラミング言語

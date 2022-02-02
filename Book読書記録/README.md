@@ -7,6 +7,7 @@
   * [項羽と劉邦](#xiangyuAndLiukun)  
   * [中国古典](#chineseClassicoldbook)  
   * [日本語(文書作成)](#japaneseMakingdocument)  
+  * [自己啓発シリーズ](#selfEnlightenment)  
   * [その他：シリーズ](#seriesOthers)  
 
 ※将棋などは、別途ブランチを設けようと思っている。  
@@ -30,6 +31,10 @@
 
 <a id="japaneseMakingdocument"></a>
 ## 日本語(文書作成)
+
+
+<a id="selfEnlightenment"></a>
+## 自己啓発シリーズ
 
 
 <a id="seriesOthers"></a>
