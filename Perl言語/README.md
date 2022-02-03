@@ -14589,13 +14589,13 @@ sub guiPlace() {
     ウィンドウの枠の部分を座標系の一部として含めるか決める。  
   * [`-height`・`-width`・`-relheight`・`-relwidth`](#practicaluseTkgeometrymanagementplaceoptionpadxy)  
     ウィジェットの幅と高さを変更する。  
+  * [`-x`・`-y`](#practicaluseTkgeometrymanagementplaceoptionxy)  
+    ウィジェット配置の座標を指定値のまま用いる。  
   * [`-relx`・`-rely`](#practicaluseTkgeometrymanagementplaceoptionrelxrely)  
     ウィジェット配置の座標を親ウィジェット全体に対する割合で指定する。  
   * [`-in`](#practicaluseTkgeometrymanagementplaceoptionin)  
     子ウィジェットを指定ウィジェットの中に配置する。  
     しかし、相対的な座標・大きさは、親ウィジェットを元にする。  
-  * `-x`  
-  * `-y`  
 
 
 <a name="practicaluseTkgeometrymanagementplaceoptionanchor"></a>
@@ -14823,6 +14823,48 @@ sub guiPlace() {
 違いは現れているのだが、なぜこのような配置になるのかが分からない。  
 
 
+<a name="practicaluseTkgeometrymanagementplaceoptionxy"></a>
+###### Placeオプション-絶対座標(-x・-y)
+ウィジェット配置の座標を指定値に設定する。  
+
+* オプション  
+  * `-x => x値`  
+    ウィジェット配置用の指定x値をx座標として設定する。  
+    指定x値は、任意の画面上の距離である。  
+  * `-y => y値`  
+    ウィジェット配置用の指定y値をy座標として設定する。  
+    指定y値は、任意の画面上の距離である。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-x => 25,
+				-y => 30,
+			);		# ラベル。
+	my $exit = $mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-x => 65,
+				-y => 60,
+			);		# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+
+
 <a name="practicaluseTkgeometrymanagementplaceoptionrelxrely"></a>
 ###### Placeオプション-相対座標(-relx・-rely)
 ウィジェット配置の座標を親ウィジェット全体に対する割合で指定する。  
@@ -14866,14 +14908,6 @@ sub guiPlace() {
 &guiPlace();
 ```
 この相対指定での配置は、[`-anchor`](#practicaluseTkgeometrymanagementplaceoptionanchor)との併用によって見映えが変わってくる。  
-
-
-<a name="practicaluseTkgeometrymanagementplaceabsolutecoordinates"></a>
-##### ジオメトリマネージャPlaceの絶対座標
-
-
-<a name="practicaluseTkgeometrymanagementplacerelativecoordinates"></a>
-##### ジオメトリマネージャPlaceの相対座標
 
 
 <a name="practicaluseTkgeometrymanagementplacemethod"></a>
