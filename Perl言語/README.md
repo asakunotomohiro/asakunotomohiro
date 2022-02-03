@@ -14587,13 +14587,11 @@ sub guiPlace() {
     ウィジェットの仮止め位置に鋲を打ち込む(その仮止めを基準に、他のオプションで今回のウィジェットを動かす)。  
   * [`-bordermode`](#practicaluseTkgeometrymanagementplaceoptionipadxy)  
     ウィンドウの枠の部分を座標系の一部として含めるか決める。  
-  * `-height`  
-  * `-in`  
-  * `-relheight`  
-  * `-relwidth`  
+  * [`-height`・`-width`・`-relheight`・`-relwidth`](#practicaluseTkgeometrymanagementplaceoptionpadxy)  
+    ウィジェットの幅と高さを変更する。  
   * `-relx`  
   * `-rely`  
-  * `-width`  
+  * `-in`  
   * `-x`  
   * `-y`  
 
@@ -14700,6 +14698,86 @@ sub guiPlace() {
 
 <a name="practicaluseTkgeometrymanagementplaceoptionpadxy"></a>
 ###### Placeオプション-幅と高さ
+ウィジェットの幅と高さを決める方法は、3種類ある。 　
+
+* 種類  
+  * ウィジェットに大きさを決めさせる。  
+    オプションを使わないことで、自動で決まる。  
+  * 幅または高さを[絶対座標系](#practicaluseTkgeometrymanagementplaceoptionheightwidth)の値で指定する。  
+    `-height`・`-width`を用いる。  
+  * 幅または高さを[相対座標系](#practicaluseTkgeometrymanagementplaceoptionrelheightrelwidth)の値で指定する。  
+    `-relheight`・`-relwidth`を用いる。  
+    1を指定することで、親と同じ大きさになる(ゆえに、通常は浮動小数点指定をする)。  
+
+<a name="practicaluseTkgeometrymanagementplaceoptionheightwidth"></a>
+以下、絶対座標系の値を用いたプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-x => 25,
+				-y => 30,
+				-height => 50,	# 絶対座標系の値
+				-width => 80,	# 絶対座標系の値
+			);		# ラベル。
+	$mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-x => 65,
+				-y => 60,
+				-height => 50,	# 絶対座標系の値
+				-width => 90,	# 絶対座標系の値
+			);		# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+
+<a name="practicaluseTkgeometrymanagementplaceoptionrelheightrelwidth"></a>
+以下、相対座標系の値を用いたプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-x => 25,
+				-y => 30,
+				-relheight => 0.5,	# 相対座標系の値
+				-relwidth => 0.2,	# 相対座標系の値
+			);		# ラベル。
+	$mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-x => 65,
+				-y => 60,
+				-relheight => 0.3,	# 相対座標系の値
+				-relwidth => 0.8,	# 相対座標系の値
+			);		# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+これを使いこなせれば、どのようなOSだろうが、どのようなディスプレイサイズだろうが、柔軟に対応できるだろう。  
+逆に言えば、使いこなすのはかなり難しい。  
 
 
 <a name="practicaluseTkgeometrymanagementplaceabsolutecoordinates"></a>
