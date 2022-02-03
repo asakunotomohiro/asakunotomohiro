@@ -11685,8 +11685,7 @@ CPANでの[Perl/Qt](https://metacpan.org/release/AWIN/PerlQt-1.05)と言うの�
   * [HelloWorld](#practicaluseTkHelloWorld)  
   * [ジオメトリ管理](#practicaluseTkgeometrymanagement)  
     かなり重要な存在。  
-    現在pack・gridを調べた。  
-    ゆくゆくはplaceも調べる。  
+    現在pack・grid・placeを調べた。  
   * 基本的なボタン  
   * チェックボタン  
   * ラジオボタン  
@@ -11917,7 +11916,7 @@ $
   * [`Tk::grid`](#practicaluseTkgeometrymanagementgrid)  
     表形式の配置が必要な場合に向いている。  
   * [`Tk::place`](#practicaluseTkgeometrymanagementplace)  
-    親ウィジェットから相対位置及び大きさを決める場合に向いている。  
+    親ウィジェットから相対的な位置及び大きさを決める場合に向いている。  
   * `Tk::Adjuster`  
   * `Tk::form`  
   * `Tk::Table`  
@@ -11929,7 +11928,7 @@ $
 しかし、入れ子にすることは問題ないようだ。  
 例えば、packで構築したウィジェットにフレームを配置し、そのフレーム内にplaceを使うなど。  
 
-ジオメトリマネージャのオプション名とウィジェットのオプション名が同じ場合がある。  
+各ジオメトリマネージャのオプション名とウィジェットのオプション名がそれぞれ同じ場合がある。  
 機能も似ているのだが、全く同じではなく、微妙に違う部分があるため、気をつけること。  
 
 
@@ -12191,7 +12190,7 @@ sub guipackFillnone() {
 			)->pack(
 					-side => 'bottom',
 					-fill => 'none',
-				);		# ラベル。
+				);		# ボタン。
 	$mw->Button(
 				-text => "second",
 			)->pack(
@@ -12488,7 +12487,7 @@ sub guipackAnchor() {
 ```text
 --    --    --
 
---    --    --
+--    --    e
 
 --    --    se	←☆e指定だが、ここに表示される。
 ```
@@ -14543,7 +14542,7 @@ sub guiPlace() {
 				-y => 45,
 				-height => 30,
 				-width => 30,
-			);		# チェックボタン1つ目。
+			);	# チェックボタン1つ目。
 	$mw->Checkbutton(
 				-text => "check2",
 			)->place(
@@ -14551,14 +14550,14 @@ sub guiPlace() {
 				-y => 60,
 				-height => 30,
 				-width => 30,
-			);		# チェックボタン2つ目。
+			);	# チェックボタン2つ目。
 	$mw->Button(
 				-text => "exit",
 				-command => sub { exit }
 			)->place(
 				-x => 85,
 				-y => 75,
-			);		# 終了ボタン。
+			);	# 終了ボタン。
 	MainLoop;
 }
 &guiPlace();
@@ -14568,48 +14567,472 @@ sub guiPlace() {
 
 </details>
 
-* 目次。  
+* 大まかな目次。  
   * [placeオプション](#practicaluseTkgeometrymanagementplaceoption)  
-    以下のオプションは、Packのオプションとちょっとズレた意味合いがあるはず。  
-    * [アンカー](#practicaluseTkgeometrymanagementplaceoptionanchor)  
-    * [幅と高さ](#practicaluseTkgeometrymanagementplaceoptionpadxy)  
-    * [枠](#practicaluseTkgeometrymanagementplaceoptionipadxy)  
-  * [place絶対座標](#practicaluseTkgeometrymanagementplaceabsolutecoordinates)  
-  * [place相対座標](#practicaluseTkgeometrymanagementplacerelativecoordinates)  
+    * [ウィジェットの相対位置決め。](#practicaluseTkgeometrymanagementplaceoptionpadxy)  
+    * [ウィジェットの絶対位置決め。](#practicaluseTkgeometrymanagementplaceoptionxy)  
+    * [ウィジェットの(相対・絶対)大きさ決め。](#practicaluseTkgeometrymanagementplaceoptionpadxy)  
   * [placeメソッド](#practicaluseTkgeometrymanagementplacemethod)  
 
 
 <a name="practicaluseTkgeometrymanagementplaceoption"></a>
 ##### ジオメトリマネージャPlaceのオプション
 
+* オプション一覧  
+  * [`-anchor`](#practicaluseTkgeometrymanagementplaceoptionanchor)  
+    ウィジェットの仮止め位置に鋲を打ち込む(その仮止めを基準に、他のオプションで今回のウィジェットを動かす)。  
+  * [`-bordermode`](#practicaluseTkgeometrymanagementplaceoptionipadxy)  
+    ウィンドウの枠の部分を座標系の一部として含めるか決める。  
+  * [`-height`・`-width`・`-relheight`・`-relwidth`](#practicaluseTkgeometrymanagementplaceoptionpadxy)  
+    ウィジェットの幅と高さを変更する。  
+  * [`-x`・`-y`](#practicaluseTkgeometrymanagementplaceoptionxy)  
+    ウィジェット配置の座標を指定値のまま用いる。  
+  * [`-relx`・`-rely`](#practicaluseTkgeometrymanagementplaceoptionrelxrely)  
+    ウィジェット配置の座標を親ウィジェット全体に対する割合で指定する。  
+  * [`-in`](#practicaluseTkgeometrymanagementplaceoptionin)  
+    子ウィジェットを指定ウィジェットの中に配置する。  
+    しかし、相対的な座標・大きさは、親ウィジェットを元にする。  
+
 
 <a name="practicaluseTkgeometrymanagementplaceoptionanchor"></a>
 ###### Placeオプション-アンカー
+[Pack](#practicaluseTkgeometrymanagementpackoptionanchor)に似た挙動を取る。  
+今回は、指定座標点にウィジェットのアンカー位置を決める。  
+
+以下、座標点の大まかな位置。
+```text
+nw      n       ne
+
+w     center    e
+
+sw      s       se
+```
+
+以下、有効値。
+```perl
+-anchor =>
+        'n'|
+        's'|
+        'w'|
+        'e'|
+        'center'|	←☆デフォルト値。
+        'nw'|
+        'ne'|
+        'sw'|
+        'se'|
+```
+
+以下、プログラム例）
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-x => 25,
+				-y => 30,
+				-height => 50,
+				-width => 80,
+			);	# ボタン。
+	$mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-x => 65,
+				-y => 60,
+				-height => 50,
+				-width => 90,
+				-anchor => 'n',
+			);	# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+このオプションを使ったことで、先に宣言したウィジェットの位置に合うようになった(`'n'`指定)。  
+~~その位置というのが**w**の延長であり、指定した**n**ではない~~。  
+また、これもPackと同じように、このオプション単体では意味を成さないのだろう。  
+
+以下、表示姿。
+```text
+|                |
+|    |Button|    |
+|   |->exit<-|   |	←☆anchorオプションが無い場合、もっと右に寄っている。
+|                |
+|                |
+```
+
+
+<a name="practicaluseTkgeometrymanagementplaceoptionipadxy"></a>
+###### Placeオプション-枠(bordermode)
+基本的に、枠の内部が座標の位置になるが、枠そのものを座標位置にすることができる。  
+そのため、枠にかぶせる理由は分からないが、オプション値を変更することで、1〜2ピクセルほど枠を基準にすることで、本来の内部からずらすことができる(極端な表現をするならば、文字切れが発生する)。  
+
+以下、有効値。
+```perl
+-bordermode =>
+        'inside'|	←☆デフォルト値。
+        'outside'|
+        'ignore'|
+```
+
+* 機能  
+  * inside  
+    境界内部に配置する(?)。  
+  * outside  
+    枠の部分も含めて座標系の一部と見なす。  
+  * ignore  
+    枠の部分はウィンドウシステムが管理する領域として扱う。  
+
+ただ、極端な話が必要なほど無駄な配慮になる。  
+（目をこらさなければ気づかないどころか、見比べても気づかないほどだろう）。  
 
 
 <a name="practicaluseTkgeometrymanagementplaceoptionpadxy"></a>
 ###### Placeオプション-幅と高さ
+ウィジェットの幅と高さを決める方法は、3種類ある。  
+
+* 種類  
+  * ウィジェットに大きさを決めさせる。  
+    オプションを使わないことで、自動で決まる。  
+  * 幅または高さを[絶対座標系](#practicaluseTkgeometrymanagementplaceoptionheightwidth)の値で指定する。  
+    `-height`・`-width`を用いる。  
+  * 幅または高さを[相対座標系](#practicaluseTkgeometrymanagementplaceoptionrelheightrelwidth)の値で指定する。  
+    `-relheight`・`-relwidth`を用いる。  
+    1を指定することで、親と同じ大きさになる(ゆえに、通常は浮動小数点指定をする)。  
+
+<a name="practicaluseTkgeometrymanagementplaceoptionheightwidth"></a>
+以下、絶対座標系の値を用いたプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-x => 25,
+				-y => 30,
+				-height => 50,	# 絶対座標系の値
+				-width => 80,	# 絶対座標系の値
+			);	# ボタン。
+	$mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-x => 65,
+				-y => 60,
+				-height => 50,	# 絶対座標系の値
+				-width => 90,	# 絶対座標系の値
+			);	# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+
+<a name="practicaluseTkgeometrymanagementplaceoptionrelheightrelwidth"></a>
+以下、相対座標系の値を用いたプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-x => 25,
+				-y => 30,
+				-relheight => 0.5,	# 相対座標系の値
+				-relwidth => 0.2,	# 相対座標系の値
+			);	# ボタン。
+	$mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-x => 65,
+				-y => 60,
+				-relheight => 0.3,	# 相対座標系の値
+				-relwidth => 0.8,	# 相対座標系の値
+			);	# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+これを使いこなせれば、どのようなOSだろうが、どのようなディスプレイサイズだろうが、柔軟に対応できるだろう。  
+逆に言えば、使いこなすのはかなり難しい。  
 
 
-<a name="practicaluseTkgeometrymanagementplaceoptionipadxy"></a>
-###### Placeオプション-枠
+<a name="practicaluseTkgeometrymanagementplaceoptionin"></a>
+###### Placeオプション-ウィジェットを指定ウィンドウに表示。
+指定ウィジェットを親として配置し直す。  
+しかし、相対的な座標・大きさは、親ウィジェットを元にする。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-x => 25,
+				-y => 30,
+				-relheight => 0.5,
+				-relwidth => 0.4,
+			);	# ボタン。
+	my $exit = $mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-x => 65,
+				-y => 60,
+				-relheight => 0.4,
+				-relwidth => 0.3,
+				-in => $button,	 # 上記ボタンを親ウィジェットとする。
+			);	# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+違いは現れているのだが、なぜこのような配置になるのかが分からない。  
 
 
-<a name="practicaluseTkgeometrymanagementplaceabsolutecoordinates"></a>
-##### ジオメトリマネージャPlaceの絶対座標
+<a name="practicaluseTkgeometrymanagementplaceoptionxy"></a>
+###### Placeオプション-絶対座標(-x・-y)
+ウィジェット配置の座標を指定値に設定する。  
+
+* オプション  
+  * `-x => x値`  
+    ウィジェット配置用の指定x値をx座標として設定する。  
+    指定x値は、任意の画面上の距離である。  
+  * `-y => y値`  
+    ウィジェット配置用の指定y値をy座標として設定する。  
+    指定y値は、任意の画面上の距離である。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-x => 25,
+				-y => 30,
+			);	# ボタン。
+	my $exit = $mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-x => 65,
+				-y => 60,
+			);	# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
 
 
-<a name="practicaluseTkgeometrymanagementplaceabsolutecoordinates"></a>
-##### ジオメトリマネージャPlaceの絶対座標
+<a name="practicaluseTkgeometrymanagementplaceoptionrelxrely"></a>
+###### Placeオプション-相対座標(-relx・-rely)
+ウィジェット配置の座標を親ウィジェット全体に対する割合で指定する。  
 
+* オプション  
+  * `-relx => x値`  
+    配置するx座標を親ウィジェットの幅全体に対する割合(x値)で指定する。  
+  * `-rely => y値`  
+    配置するy座標を親ウィジェットの高さ全体に対する割合(y値)で指定する。  
 
-<a name="practicaluseTkgeometrymanagementplacerelativecoordinates"></a>
-##### ジオメトリマネージャPlaceの相対座標
+親ウィンドウの左上の角を(0, 0)とし、右下の角を(1.0, 1.0)とする。  
+ウィンドウ中心点を(0.5, 0.5)とする。  
+要は、浮動小数点を用いるのが一般的である(1以上でも構わないが、画面から見切れるだろう)。  
+
+以下、参考プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-relx => 0.1,
+				-rely => 0.2,
+			);	# ボタン。
+	my $exit = $mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-relx => 0.2,
+				-rely => 0.3,
+			);	# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+この相対指定での配置は、[`-anchor`](#practicaluseTkgeometrymanagementplaceoptionanchor)との併用によって見映えが変わってくる。  
 
 
 <a name="practicaluseTkgeometrymanagementplacemethod"></a>
 ##### ジオメトリマネージャPlaceのメソッド
+他のジオメトリマネージャと違い、Placeではウィジェットに対して複雑な操作はできない。  
 
+* 目次  
+  * [ウィジェットの削除](#practicaluseTkgeometrymanagementplacemethodforget)  
+  * [placeに関する情報](#practicaluseTkgeometrymanagementplacemethodinfo)  
+  * [placeにおけるスレーブ](#practicaluseTkgeometrymanagementplacemethodslave)  
+
+
+<a name="practicaluseTkgeometrymanagementplacemethodforget"></a>
+###### Placeメソッド-ウィジェットの削除
+ウィジェットを削除する。  
+**placeForget**メソッド。  
+※実際に消すため、再表示させることは出来ないようだ。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(	←☆このウィジェットを消す。
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-x => 25,
+				-y => 30,
+			);
+	my $exit = $mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-x => 65,
+				-y => 60,
+			);
+	$button->placeForget();	# ウィジェット削除。
+	MainLoop;
+}
+&guiPlace();
+```
+再表示方法が分からないため、本当に削除されているのか判断できないが、メインウィンドウから消えたのは確認できる。  
+
+
+<a name="practicaluseTkgeometrymanagementplacemethodinfo"></a>
+###### Placeメソッド-placeにおける情報
+指定ウィジェットのオプション情報を取得する。  
+**placeInfo**メソッドを用いる。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-x => 25,
+				-y => 30,
+			);
+	my $exit = $mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-x => 65,
+				-y => 60,
+			);
+	my @info = $button->placeInfo();	# ウィジェット情報取得。
+	say "@info";	# -in . -x 25 -relx 0 -y 30 -rely 0 -width  -relwidth  -height  -relheight  -anchor nw -bordermode inside
+	MainLoop;
+}
+&guiPlace();
+```
+このメソッドを使って設定変更出来ないように思うのだが・・・。  
+※設定値がない箇所は空文字列になっている。  
+
+
+<a name="practicaluseTkgeometrymanagementplacemethodslave"></a>
+###### Placeメソッド-placeにおけるスレーブ
+メインウィンドウもしくは、フレームに配置されているウィジェットを知る方法。  
+メソッド名：**placeSlaves**  
+※[**packSlaves**](#practicaluseTkgeometrymanagementpackmethodcatalog)・[**gridSlaves**](#practicaluseTkgeometrymanagementgridservant)と同じ。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-x => 25,
+				-y => 30,
+			);
+	my $exit = $mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-x => 65,
+				-y => 60,
+			);
+	my @slaves = $mw->placeSlaves();	# ウィジェット情報取得。
+	foreach my $slave ( @slaves ) {
+		say $slave;
+			# Tk::Button=HASH(0x7fb5ca21ad38)
+			# Tk::Button=HASH(0x7fb5ca205bd0)
+	}
+	MainLoop;
+}
+&guiPlace();
+```
 
 </details>
 
