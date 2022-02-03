@@ -14957,6 +14957,41 @@ sub guiPlace() {
 
 <a name="practicaluseTkgeometrymanagementplacemethodinfo"></a>
 ###### Placeメソッド-placeにおける情報
+指定ウィジェットのオプション情報を取得する。  
+**placeInfo**メソッドを用いる。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-x => 25,
+				-y => 30,
+			);		# ラベル。
+	my $exit = $mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-x => 65,
+				-y => 60,
+			);		# 終了ボタン。
+	my @info = $button->placeInfo();	# ウィジェット情報取得。
+	say "@info";	# -in . -x 25 -relx 0 -y 30 -rely 0 -width  -relwidth  -height  -relheight  -anchor nw -bordermode inside
+	MainLoop;
+}
+&guiPlace();
+```
+このメソッドを使って設定変更出来ないように思うのだが・・・。  
+※設定値がない箇所は空文字列になっている。  
 
 
 <a name="practicaluseTkgeometrymanagementplacemethodslave"></a>
