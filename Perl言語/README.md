@@ -14916,17 +14916,124 @@ sub guiPlace() {
   * [placeに関する情報](#practicaluseTkgeometrymanagementplacemethodinfo)  
   * [placeにおけるスレーブ](#practicaluseTkgeometrymanagementplacemethodslave)  
 
+
 <a name="practicaluseTkgeometrymanagementplacemethodforget"></a>
 ###### Placeメソッド-ウィジェットの削除
+ウィジェットを削除する。  
+**placeForget**メソッド。  
+※実際に消すため、再表示させることは出来ないようだ。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(	←☆このウィジェットを消す。
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-x => 25,
+				-y => 30,
+			);
+	my $exit = $mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-x => 65,
+				-y => 60,
+			);		# 終了ボタン。
+	$button->placeForget();	# ウィジェット削除。
+	MainLoop;
+}
+&guiPlace();
+```
+再表示方法が分からないため、本当に削除されているのか判断できないが、メインウィンドウから消えたのは確認できる。  
 
 
 <a name="practicaluseTkgeometrymanagementplacemethodinfo"></a>
 ###### Placeメソッド-placeにおける情報
+指定ウィジェットのオプション情報を取得する。  
+**placeInfo**メソッドを用いる。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-x => 25,
+				-y => 30,
+			);
+	my $exit = $mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-x => 65,
+				-y => 60,
+			);		# 終了ボタン。
+	my @info = $button->placeInfo();	# ウィジェット情報取得。
+	say "@info";	# -in . -x 25 -relx 0 -y 30 -rely 0 -width  -relwidth  -height  -relheight  -anchor nw -bordermode inside
+	MainLoop;
+}
+&guiPlace();
+```
+このメソッドを使って設定変更出来ないように思うのだが・・・。  
+※設定値がない箇所は空文字列になっている。  
 
 
 <a name="practicaluseTkgeometrymanagementplacemethodslave"></a>
 ###### Placeメソッド-placeにおけるスレーブ
+メインウィンドウもしくは、フレームに配置されているウィジェットを知る方法。  
+メソッド名：**placeSlaves**  
+※[**packSlaves**](#practicaluseTkgeometrymanagementpackmethodcatalog)・[**gridSlaves**](#practicaluseTkgeometrymanagementgridservant)と同じ。  
 
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-x => 25,
+				-y => 30,
+			);
+	my $exit = $mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-x => 65,
+				-y => 60,
+			);		# 終了ボタン。
+	my @slaves = $mw->placeSlaves();	# ウィジェット情報取得。
+	foreach my $slave ( @slaves ) {
+		say $slave;
+			# Tk::Button=HASH(0x7fb5ca21ad38)
+			# Tk::Button=HASH(0x7fb5ca205bd0)
+	}
+	MainLoop;
+}
+&guiPlace();
+```
 
 </details>
 
