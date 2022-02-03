@@ -14585,7 +14585,8 @@ sub guiPlace() {
 * オプション一覧  
   * [`-anchor`](#practicaluseTkgeometrymanagementplaceoptionanchor)  
     ウィジェットの仮止め位置に鋲を打ち込む(その仮止めを基準に、他のオプションで今回のウィジェットを動かす)。  
-  * `-bordermode`  
+  * [`-bordermode`](#practicaluseTkgeometrymanagementplaceoptionipadxy)  
+    ウィンドウの枠の部分を座標系の一部として含めるか決める。  
   * `-height`  
   * `-in`  
   * `-relheight`  
@@ -14672,12 +14673,33 @@ sub guiPlace() {
 ```
 
 
+<a name="practicaluseTkgeometrymanagementplaceoptionipadxy"></a>
+###### Placeオプション-枠(bordermode)
+基本的に、枠の内部が座標の位置になるが、枠そのものを座標位置にすることができる。  
+そのため、枠にかぶせる理由は分からないが、オプション値を変更することで、1〜2ピクセルほど枠を基準にすることで、本来の内部からずらすことができる(極端な表現をするならば、文字切れが発生する)。  
+
+以下、有効値。
+```perl
+-bordermode =>
+        'inside'|	←☆デフォルト値。
+        'outside'|
+        'ignore'|
+```
+
+* 機能  
+  * inside  
+    境界内部に配置する(?)。  
+  * outside  
+    枠の部分も含めて座標系の一部と見なす。  
+  * ignore  
+    枠の部分はウィンドウシステムが管理する領域として扱う。  
+
+ただ、極端な話が必要なほど無駄な配慮になる。  
+（目をこらさなければ気づかないどころか、見比べても気づかないほどだろう）。  
+
+
 <a name="practicaluseTkgeometrymanagementplaceoptionpadxy"></a>
 ###### Placeオプション-幅と高さ
-
-
-<a name="practicaluseTkgeometrymanagementplaceoptionipadxy"></a>
-###### Placeオプション-枠
 
 
 <a name="practicaluseTkgeometrymanagementplaceabsolutecoordinates"></a>
