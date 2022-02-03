@@ -14916,8 +14916,43 @@ sub guiPlace() {
   * [placeに関する情報](#practicaluseTkgeometrymanagementplacemethodinfo)  
   * [placeにおけるスレーブ](#practicaluseTkgeometrymanagementplacemethodslave)  
 
+
 <a name="practicaluseTkgeometrymanagementplacemethodforget"></a>
 ###### Placeメソッド-ウィジェットの削除
+ウィジェットを削除する。  
+**placeForget**メソッド。  
+※実際に消すため、再表示させることは出来ないようだ。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(	←☆このウィジェットを消す。
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-x => 25,
+				-y => 30,
+			);		# ラベル。
+	my $exit = $mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-x => 65,
+				-y => 60,
+			);		# 終了ボタン。
+	$button->placeForget();	# ウィジェット削除。
+	MainLoop;
+}
+&guiPlace();
+```
+再表示方法が分からないため、本当に削除されているのか判断できないが、メインウィンドウから消えたのは確認できる。  
 
 
 <a name="practicaluseTkgeometrymanagementplacemethodinfo"></a>
