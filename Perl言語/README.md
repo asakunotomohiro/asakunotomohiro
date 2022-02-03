@@ -10951,8 +10951,9 @@ todo:
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethodextend"></a>
-##### 配列のタイメソッド-EXTEND
+##### 配列のタイメソッド-EXTEND(引数：指定数)
 このメソッドは普段[使わない](https://perldoc.jp/docs/perl/5.34.0/perltie.pod)そうだ。  
+※引数の0番目は、パッケージ名が格納されている。  
 
 > 配列の割り当てサイズがperlプログラマが配列サイズを検査して見える物よりも大きい可能性があるtie配列実装にのみ関係があります。  
 > 多くのtie配列実装ではこれを実装する理由はありません。  
@@ -10967,8 +10968,9 @@ todo:
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethodexists"></a>
-##### 配列のタイメソッド-EXISTS
+##### 配列のタイメソッド-EXISTS(引数：添え字番号)
 タイ配列の指定添え字に、要素が存在するかどうかを調べるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
 
 使用例）
 ```perl
@@ -11061,8 +11063,9 @@ main();
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethoddelete"></a>
-##### 配列のタイメソッド-DELETE
+##### 配列のタイメソッド-DELETE(引数：添え字番号)
 タイ配列の指定添え字から要素を削除するメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
 
 使用例）
 ```perl
@@ -11212,7 +11215,89 @@ main();
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethodpush"></a>
-##### 配列のタイメソッド-PUSH
+##### 配列のタイメソッド-PUSH(引数：要素's)
+配列末尾にリスト要素を追加する。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+使用例）
+```perl
+sub PUSH() {
+	my $pkg = shift;
+
+	push @{$pkg->{DATA}}, @_;
+}
+```
+pushを呼び出した先でpushを呼び出すという・・・今までと同じことをしている。  
+オーバーライド？  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub PUSH() {
+	my $pkg = shift;
+
+	say "配列末尾追加" if push @{$pkg->{DATA}}, @_;
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+
+	tie my @today, "sample";
+	$today[0] = '20220203';
+
+	say $word[1];	# 2番目の要素
+	say $word[2];	# 空文字列(undef)
+	#push @word, @today;	Not an ARRAY reference at perlbrew/perls/perl-5.34.0/lib/5.34.0/Tie/Array.pm line 89.
+	say $word[1];	# 2番目の要素
+	say $word[2];	# 
+
+	say "-" x 30;
+
+	my @vocabulary = qw(20220203);
+	push @word, @vocabulary;	# 配列末尾追加
+	say $word[1];	# 2番目の要素
+	say $word[2];	# 20220203
+}
+
+main();
+```
+今回、どう考えても異常なほどハッシュを配列として使っているため、面倒くさいことになっている。  
+
+</details>
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethodunshift"></a>
