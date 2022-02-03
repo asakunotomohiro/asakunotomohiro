@@ -14589,8 +14589,8 @@ sub guiPlace() {
     ウィンドウの枠の部分を座標系の一部として含めるか決める。  
   * [`-height`・`-width`・`-relheight`・`-relwidth`](#practicaluseTkgeometrymanagementplaceoptionpadxy)  
     ウィジェットの幅と高さを変更する。  
-  * `-relx`  
-  * `-rely`  
+  * [`-relx`・`-rely`](#practicaluseTkgeometrymanagementplaceoptionrelxrely)  
+    ウィジェット配置の座標を親ウィジェット全体に対する割合で指定する。  
   * [`-in`](#practicaluseTkgeometrymanagementplaceoptionin)  
     子ウィジェットを指定ウィジェットの中に配置する。  
     しかし、相対的な座標・大きさは、親ウィジェットを元にする。  
@@ -14823,8 +14823,49 @@ sub guiPlace() {
 違いは現れているのだが、なぜこのような配置になるのかが分からない。  
 
 
-<a name="practicaluseTkgeometrymanagementplaceabsolutecoordinates"></a>
-##### ジオメトリマネージャPlaceの絶対座標
+<a name="practicaluseTkgeometrymanagementplaceoptionrelxrely"></a>
+###### Placeオプション-相対座標(-relx・-rely)
+ウィジェット配置の座標を親ウィジェット全体に対する割合で指定する。  
+
+* オプション  
+  * `-relx => x値`  
+    配置するx座標を親ウィジェットの幅全体に対する割合(x値)で指定する。  
+  * `-rely => y値`  
+    配置するy座標を親ウィジェットの高さ全体に対する割合(y値)で指定する。  
+
+親ウィンドウの左上の角を(0, 0)とし、右下の角を(1.0, 1.0)とする。  
+ウィンドウ中心点を(0.5, 0.5)とする。  
+要は、浮動小数点を用いるのが一般的である(1以上でも構わないが、画面から見切れるだろう)。  
+
+以下、参考プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-relx => 0.1,
+				-rely => 0.2,
+			);		# ラベル。
+	my $exit = $mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-relx => 0.2,
+				-rely => 0.3,
+			);		# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+この相対指定での配置は、[`-anchor`](#practicaluseTkgeometrymanagementplaceoptionanchor)との併用によって見映えが変わってくる。  
 
 
 <a name="practicaluseTkgeometrymanagementplaceabsolutecoordinates"></a>
