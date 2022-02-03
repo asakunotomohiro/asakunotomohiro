@@ -14909,6 +14909,23 @@ sub guiPlace() {
 
 <a name="practicaluseTkgeometrymanagementplacemethod"></a>
 ##### ジオメトリマネージャPlaceのメソッド
+他のジオメトリマネージャと違い、Placeではウィジェットに対して複雑な操作はできない。  
+
+* 目次  
+  * [ウィジェットの削除](#practicaluseTkgeometrymanagementplacemethodforget)  
+  * [placeに関する情報](#practicaluseTkgeometrymanagementplacemethodinfo)  
+  * [placeにおけるスレーブ](#practicaluseTkgeometrymanagementplacemethodslave)  
+
+<a name="practicaluseTkgeometrymanagementplacemethodforget"></a>
+###### Placeメソッド-ウィジェットの削除
+
+
+<a name="practicaluseTkgeometrymanagementplacemethodinfo"></a>
+###### Placeメソッド-placeにおける情報
+
+
+<a name="practicaluseTkgeometrymanagementplacemethodslave"></a>
+###### Placeメソッド-placeにおけるスレーブ
 
 
 </details>
