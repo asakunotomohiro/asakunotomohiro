@@ -3172,7 +3172,7 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 
 
 <a name="practicaluseArrangement配列"></a>
-<details><summary>応用知識-配列</summary>
+<details><summary>応用知識-配列(splice含む)</summary>
 
 ### スプライス(任意の場所への追加・削除)
 配列への操作方法の応用として、配列途中への追加・削除を行う。  
@@ -3402,13 +3402,13 @@ sub typedef() {
 以下、悪手。
 ```perl
 sub hoge{
-    my %bar = @_;	←☆引数のハッシュがコピーとして受け取る。
+    my %bar = @_;	←☆引数のハッシュをコピーとして受け取る。
 }
 &hoge(%boo);	←☆ハッシュを引数に指定する。
 ```
 大変無駄な処理になっている。  
 
-以下、通常の関数への渡し方。
+以下、効率を考慮した関数への渡し方(第2引数部分)。
 ```perl
 use v5.24;
 
@@ -3767,6 +3767,17 @@ todo: ファイル名とパッケージ名の相違がある場合のuse方法�
 **defreferencing**のスペルあっていますか？  
 誤字と思うが？  
 
+* [目次](#practicalusePointerreference)  
+  * [配列リファレンス](#practicalusePointerArrayreference)  
+  * [ハッシュリファレンス](#practicalusePointerHashreference)  
+  * [無名変数リファレンス](#practicalusePointerAnonymousscalarreference)  
+  * [無名配列リファレンス](#practicalusePointerAnonymousarrayreference)  
+  * [無名ハッシュリファレンス](#practicalusePointerAnonymoushashreference)  
+  * [無名関数リファレンス](#practicalusePointerAnonymousfuncreference)  
+  * [シンボリックリファレンス](#practicalusePointerAnonymoussymbolicreference)  
+  * [デリファレンス](#practicalusePointerdereference)  
+  * [入れ子](#practicalusePointernesting)  
+
 
 <a name="practicalusePointerreference"></a>
 #### リファレンス
@@ -3802,6 +3813,7 @@ say *{$globref}  ;	# \*foo     	←☆個人的には、同名の変数・配列
 当たり前だが、配列のリファレンスに対して、ハッシュのリファレント扱いした場合、エラーになる([解決っぽい何か](#practicalusePointerreferentidentification))。  
 ※上記は、配列やハッシュの個々の取得にアロー演算子を活用した。  
 
+<a name="practicalusePointerArrayreference"></a>
 配列リファレンス例）
 ```perl
 use v5.24;
@@ -3834,6 +3846,7 @@ say $hoge[1];	# 書き換え：リファレンスを書き換える
 難しいが、C言語のポインタと思えば良いだろう。  
 しかし、記号を使い分けるのは慣れないと思う。  
 
+<a name="practicalusePointerHashreference"></a>
 ハッシュリファレンス例）
 ```perl
 use v5.24;
@@ -3843,7 +3856,7 @@ my %hoge = (20211216=>"Perlのハッシュリファレンス", 20211217=>"本日
 sub hashReference() {
 	my $refHash   = shift;	# ハッシュのアドレスを取得している。
 
-	say "以下、ハッシュリファレンス ";
+	say "以下、ハッシュリファレンス";
 	say "%$refHash";	# %HASH(0x7f9fc5805328)
 	say %$refHash;		# 20211216Perlのハッシュリファレンス20211217本日は晴天なり。
 	say "-" x 10;
@@ -3853,13 +3866,13 @@ sub hashReference() {
 	my @boo = sort keys %$refHash;
 	say "@boo";	# 20211216 20211217
 	foreach my $value (@boo) {
-		say "$$refHash{$value}";
+		say "$$refHash{$value}";	←☆見にくい書き方。
 		# Perlのハッシュリファレンス
 		# 本日は晴天なり。
 	}
 	# 以下、上記と同じ事。
 	foreach my $value (@boo) {
-		say "$refHash->{$value}";
+		say "$refHash->{$value}";	←☆見やすい書き方。
 		# Perlのハッシュリファレンス
 		# 本日は晴天なり。
 	}
@@ -3874,6 +3887,7 @@ sub hashReference() {
 そのエラーを事前に回避するには、`ref`関数を用いることで、識別し、適切なリファレントとして扱える。  
 ※間違った使い方が可能なのは、**シンボルリファレンス(ソフトリファレンス)**のために存在しているため(私に理解できない部分)。  
 
+以下、プログラム。
 ```perl
 use v5.24;
 
@@ -3963,6 +3977,7 @@ refの戻り値
 ##### 名前無し変数へのリファレンス(無名変数)
 ※"名前なし"とは、変数からリファレンスを作らずに、いきなり変数リファレンスを作ることを指す。  
 
+以下、プログラム。
 ```perl
 use v5.10;
 
@@ -4162,6 +4177,9 @@ say $hashref->{SpiderMan}{nickname1};	# 空文字列(undef)
 ※"名前なし"とは、サブルーチンからリファレンスを作らずに、いきなりサブルーチンリファレンスを作ることを指す。  
 > 無名サブルーチンのへのリファレンスは、サブルーチン名の無い sub を使って 作ることができます:  
 
+そもそもサブルーチンへのリファレンスは、別名コードレフ(coderef)と言うそうだ。  
+
+
 以下、無名の関数例）
 ```perl
 use v5.24;
@@ -4170,36 +4188,38 @@ my $boo = "本日は晴天なり。";
 my @boo = ("本日は", "晴天なり。");
 
 my $subfunc = sub {
-			say $boo;	# 本日は晴天なり。
 			$boo = "boo";
 			say "引数：" . $_[0];	# 引数：関数内から関数外の無名関数を呼ぶ。
 
 			return $boo;
-	};
+	};#	←☆最後の;記号を付け忘れないこと。
 
 sub funcReference() {
-	my $bar = say $subfunc->("関数内から関数外の無名関数を呼ぶ。");
+	my $bar = $subfunc->("関数内から関数外の無名関数を呼ぶ。");
 	say $bar;	# boo
-				# 1
 	$bar = sub {
-			say $boo . "関数内の無名サブルーチンからの表記" . $boo[0];
-		};
+			$boo . "関数内の無名サブルーチンからの表記" . $boo[0];
+		};#	←☆最後の;記号を付け忘れないこと。
 	say $bar->();	# boo関数内の無名サブルーチンからの表記本日は
-					# 1
 }
 my $hoge = \&funcReference;
 $hoge->($boo, \@boo);
+say "-" x 30;
+&$hoge;	←☆通常呼び出し？しかし、見にくい。
+	# 引数：関数内から関数外の無名関数を呼ぶ。
+	# boo
+	# boo関数内の無名サブルーチンからの表記本日は
 ```
-関数呼び出し後に表示される**1**は、抑止できない？  
-正常終了したかどうかを暗黙的に教えてもらいたいとは思っていない。  
 
 ※**クロージャ**によるオブジェクト指向の概念で説明が行われる。  
 また、第5章と11章にも今回の無名サブルーチンを使う。  
 
 
+<a name="practicalusePointerAnonymoussymbolicreference"></a>
 #### シンボリックリファレンス
 リファレンスとして使われた値が既に定義されていたときには、それはシンボリックリファレンスとして扱われるようだが、何を言っている？  
 
+以下、プログラム。
 ```perl
 $name = "foo";
 
@@ -4283,11 +4303,12 @@ sub dereferenceHash() {
 }
 &dereferenceHash();
 ```
-※そもそもの[ハッシュとは](#practicaluseHash)  
+※[ハッシュとは](#practicaluseHash)  
 
 当然関数用など他にもデリファレンスが必要なリファレンスもある。  
 
 
+<a name="practicalusePointernesting"></a>
 #### 入れ子
 入れ子にできる種類は、複数ある。  
 
@@ -4453,7 +4474,8 @@ sub hashReference() {
 }
 &hashReference();
 ```
-また、以下は、無名ハッシュリファレンスを配列に代入している。
+
+また、以下は、無名ハッシュリファレンスを無名配列に代入している(主体は配列？)。
 ```perl
 use v5.24;
 
@@ -4483,51 +4505,57 @@ sub hashReference() {
 ```
 どちらが見やすいかは人それぞれだろうか。  
 
-
-<a name="practicaluseReferencefunc"></a>
-#### サブルーチンへのリファレンス(別名コードレフと言う)。
-コードレフ(coderef)  
-関数呼び出し時には、関数名を記載するだけで呼び出せた。  
-通常の関数呼び出し例）
-```per
-use v5.24;
-sub function
-{
-	say "関数";
-}
-function();	←☆関数呼び出し。
-```
-その関数を無名関数リファレンスにする場合、必ずアンパサンド`&`記号を関数名の先頭に付ける必要が出てくる(上記で言う`\&function`となる)。  
-
-以下、関数リファレンスの作成及び利用例）
+そして、以下は、無名ハッシュに無名配列を代入している(主体はハッシュ？)。
 ```perl
 use v5.24;
 
-sub function
-{
-	say "関数";
+sub hashReference() {
+	my $hashRef = {
+				20220201=>[
+						'ブラック企業',
+						'避けたい',
+					],
+				44016164327=>[
+						'本日は晴天なり。',
+						'就職活動日和',
+					],
+			};
+	say $hashRef;						# HASH(0x7ffd79814278)
+	say $hashRef->{20220201};			# ARRAY(0x7ffd79803448)
+	say $hashRef->{20220201}[0];		# ブラック企業
+	say $hashRef->{20220201}[1];		# 避けたい
+	say $hashRef->{20220201}[2];		# 空文字列(undef)
+	#say $hashRef->[0];	#	Not an ARRAY reference at XXX.pl line 19.
+	#say $hashRef->[0]{20220201};	#	Not an ARRAY reference at XXX.pl line 20.
+	say $hashRef->{44016164327};		# ARRAY(0x7ffd798141a0)
+	say $hashRef->{44016164327}[0];		# 本日は晴天なり。
+	say $hashRef->{44016164327}[1];		# 就職活動日和
+	say $hashRef->{44016164327}[2];		# 空文字列(undef)
 }
-
-my $funcRef = \&function;
-$funcRef->();
-	# 出力結果：関数
-
-say $funcRef;	# CODE(0x7fc6db002850)
+&hashReference();
 ```
-また、`&$funcRef();`の呼び出し方法も可能(見にくいように思うが、人それぞれ)。  
 
-以下、無名関数リファレンスの作成及び利用例）
+上記の組み合わせで悩んだことがあり、入れ替えて試したのが以下になる。
 ```perl
 use v5.24;
 
-our $function = sub
-{
-	say "無名関数リファレンス";
-};	←☆最後の;記号を付け忘れないこと。
-$function->();
-	# 出力結果：無名関数リファレンス
+sub hashReference() {
+	my $hashRef = {
+				20220201=>[
+						99,
+					],
+				'本日は晴天なり。'=>[
+						'就職活動日和',
+					],
+			};
+	say $hashRef->{20220201}[0];			# 99
+	say $hashRef->{'本日は晴天なり。'}[0];	# 就職活動日和
 
-say $function;	# CODE(0x7f90fc01c608)
+	say $hashRef->{'本日は晴天なり。'}[2];	# 空文字列(undef)	←☆代入前。
+	$hashRef->{'本日は晴天なり。'}[2]       = '求人に応募';		←☆代入。
+	say $hashRef->{'本日は晴天なり。'}[2];	# 求人に応募		←☆代入後の結果。
+}
+&hashReference();
 ```
 
 
@@ -4542,7 +4570,7 @@ say $function;	# CODE(0x7f90fc01c608)
 > リストコンテキストでは、指定したハッシュのすべての値を返します。  
 
 [キー/値のハッシュスライス](https://perldoc.jp/docs/perl/5.34.0/perldata.pod#Key47Value32Hash32Slices)  
-※[リファレンス](#practicalusePointer)のハッシュもある。
+※[リファレンス](#practicalusePointer)のハッシュもある(例：`%hash = (abc=>'Perl'); $hashref   = \%hash; say $hashref->{key1};`)。
 
 * 3つの特徴  
   * キーは重複不可(一意であること)。  
@@ -4582,6 +4610,7 @@ my %hoge = (
 `$ハッシュ名{キー};`  
 
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4622,6 +4651,7 @@ sub associativearray() {
 ##### キーと値を入れ替える。
 **reverse**により、入れ替えが可能。  
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4658,6 +4688,7 @@ sub associativearray() {
 順不同ではあるが、かならず対になる取得ができる。  
 先頭から末尾までを1つづつ取り出すには、**keys**・**values**・[**each**](#practicaluseHasheach)の3種類が使える。  
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4726,6 +4757,7 @@ sub associativearray() {
 ##### キーの並べ替え
 以下のプログラムで良いようだ。
 
+以下、プログラム。
 ```perl
 my %hoge = (
 	hoge => 20210922,
@@ -4743,6 +4775,7 @@ foreach ( sort keys %hoge ) {
 ##### 値での並べ替え
 以下のプログラムで良いようだ。
 
+以下、プログラム。
 ```perl
 my %hoge = (
 	hoge => 20210922,
@@ -4813,6 +4846,7 @@ sub associativearray() {
 <a name="practicaluseHasheach"></a>
 #### 繰り返し処理(`each`関数)。
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4839,6 +4873,7 @@ sub associativearray() {
 ##### 既存キーの確認方法(`exists`関数)。
 キーが存在すれば、どのようなキーだろうが、存在するとして扱われる。  
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4864,6 +4899,7 @@ sub associativearray() {
 #### 値の削除方法(`delete`関数)。
 削除すると言うことは、ハッシュ定義内から消すと言うことであり、`undef`を代入することではない。  
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4934,6 +4970,7 @@ for (1..1000000) {
 	say $_ . "回目の実行";
 }
 ```
+
 以下、実行結果
 ```terminal
 　　　省略）
@@ -10372,6 +10409,12 @@ tie関数を利用し、変数(スカラー)・配列・ハッシュ・ファイ
 エミュレートって何？  
 横取りした変数のことをタイ変数(**tied variable**)と言う。  
 
+* 種類  
+  * [スカラー(変数)](#practicalusetiemagicallytievariableparlance)  
+  * [配列](#practicalusetiemagicallytiearrangementTie)  
+  * ハッシュ  
+  * ファイルハンドル  
+
 様式：
 `$newオブジェクト = tie 変数名, パッケージ名, リスト;`
 により、変数をパッケージに紐付けることができる。  
@@ -10527,13 +10570,1072 @@ main();
 賃金未払いで頑張れるわけないだろうに・・・。  
 どうせぇと・・・(辞めたから問題ないが、、、問題はあるが、、、あぁ)。  
 
-<a name="practicalusetiemagicallytievariableparlance"></a>
+<a name="practicalusetiemagicallytievariableparlancedefault"></a>
 [デフォルト変数(`$_`)](#variable変数)を消し去るには、`no Underscore;`を実行する必要がある。  
 しかし、私の環境ではエラーが発生した。  
 どうすればいい？  
 **Can't locate Underscore.pm in @INC (you may need to install the Underscore module) (@INC contains: darwin-2level 5.34.0) at XXXX.pl line xx.**  
 明らかに使えないよね。  
 どういうこと？  
+
+
+<a name="practicalusetiemagicallytiearrangementTie"></a>
+### 配列のタイ変数
+配列のタイ変数実装には、[**TIEARRAY**](#practicalusetiemagicallytiearrangementTiemethodtiearray)・[**FETCH**](#practicalusetiemagicallytiearrangementTiemethodfetch)・[**STORE**](#practicalusetiemagicallytiearrangementTiemethodstore)を定義する必要がある。  
+また、汎用性を高めるにためにも **$#array** ・**scalar(@array)** が使えるような下地作りが必要になる。  
+そのためには、[**STORESIZE**](#practicalusetiemagicallytiearrangementTiemethodstoresize)・[**FETCHSIZE**](#practicalusetiemagicallytiearrangementTiemethodfetchsize)を定義する。  
+そして、配列内の削除には[**CLEAR**](#practicalusetiemagicallytiearrangementTiemethodclear)、さらに配列拡張に[**EXTEND**](#practicalusetiemagicallytiearrangementTiemethodextend)を起動できるようにする。  
+それらは、[メソッド](#practicalusetiemagicallytiearrangementTiemethod)にて対応する。  
+
+タイ配列に対応するには、[**POP**](#practicalusetiemagicallytiearrangementTiemethodpop)・[**PUSH**](#practicalusetiemagicallytiearrangementTiemethodpush)・[**SHIFT**](#practicalusetiemagicallytiearrangementTiemethodshift)・[**UNSHIFT**](#practicalusetiemagicallytiearrangementTiemethodunshift)・[**SPLICE**](#practicalusetiemagicallytiearrangementTiemethodsplice)・[**DELETE**](#practicalusetiemagicallytiearrangementTiemethoddelete)・[**EXISTS**](#practicalusetiemagicallytiearrangementTiemethodexists)らの定義も必要になる。
+前半五つは、**Tie::Array**クラスを用いることで**FETCH**・**STORE**が補う。  
+それらは、[メソッド](#practicalusetiemagicallytiearrangementTiemethod)にて対応する。  
+
+もうひとつの**Tie::StdArray**クラスは、通常配列を含むことを前提とした作りになっている。  
+そのため、独自に作りたい関数(メソッド)のみを作れば良いことになる。  
+
+<a name="practicalusetiemagicallytiearrangementTiesample"></a>
+以下、参考プログラム）
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub STORE() {
+	# 配列への初期化は、一度に代入するのではなく、個数分ループして1つづつ入れている？
+	my $pkg = shift;	# パッケージ(要素値？)。	ref $pkg == sample
+	my $self = shift;	# 配列(添え字？)。
+	my $value = shift;	# 引数(要素値)。
+	if( $value =~ /[a-zA-Z]+/ ) {
+		$pkg->[ $self ] = "\U$value";	# 大文字化
+	}
+	else{
+		# ここの処理をコメントアウトした場合、配列内に代入しない部分がundefになってしまう(なぜ？)。
+		$pkg->[ $self ] = "$value";	# アルファベット以外の場合は、そのまま代入。
+	}
+}
+
+sub FETCH() {
+	my $pkg = shift;
+	my $self = shift;
+	$pkg->[ $self ];
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+	@word = qw( today 20220131 本日は晴天なり。 hello world . );
+	say "@word";	# TODAY 20220131 本日は晴天なり。 HELLO WORLD .
+	push @word, 'we are';	# この追加方法では、STORE関数を呼び出さないようだ(当然か)。
+	say "@word";	# TODAY 20220131 本日は晴天なり。 HELLO WORLD . we are
+	$word[$#word] = 'the world';	# 通常追加になるため、STORE関数を呼び出すようだ。
+	say "@word";	# TODAY 20220131 本日は晴天なり。 HELLO WORLD . THE WORLD
+	push @word, 'small talk';
+	say pop @word;	# これもPushと同じで、FETCH関数の影響を受けない。
+}
+
+main();
+```
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethod"></a>
+#### 配列のタイ変数用メソッド
+
+* メソッドの種類。  
+  * [`パッケージ(クラス)名->TIEARRAY(リスト)`](#practicalusetiemagicallytiearrangementTiemethodtiearray)  
+    コンストラクタ  
+    ブレス済みのリファレンスを返す(型不問)。  
+  * [`オブジェクト名->FETCH(添え字)`](#practicalusetiemagicallytiearrangementTiemethodfetch)  
+    読み出し。  
+  * [`オブジェクト名->STORE(添え字, 値)`](#practicalusetiemagicallytiearrangementTiemethodstore)  
+    格納。  
+  * [`オブジェクト名->DESTROY`](#practicalusetiemagicallytiearrangementTiemethoddestroy)  
+    オブジェクト消滅時に呼び出される。  
+  * [`オブジェクト名->FETCHSIZE`](#practicalusetiemagicallytiearrangementTiemethodfetchsize)  
+    要素の個数を返す。  
+    **scalar(@array)** と等価。  
+    もしくは、 **$#array+1**と等しい。  
+  * [`オブジェクト名->STORESIZE(拡張数)`](#practicalusetiemagicallytiearrangementTiemethodstoresize)  
+    要素の個数を指定数に変更する。  
+    拡張だけでなく、縮むこともあり、その場合は後ろの要素が削除される。  
+    拡張の場合は、新しい追加部分が未定義になっていること。  
+  * [`オブジェクト名->EXTEND(拡張予定数)`](#practicalusetiemagicallytiearrangementTiemethodextend)  
+    配列要素数が指定数にまで膨れ上がる可能性の通知を行う(誰に？)。  
+  * [`オブジェクト名->EXISTS(添え字)`](#practicalusetiemagicallytiearrangementTiemethodexists)  
+    添え字の要素値が存在するかを調べる。  
+  * [`オブジェクト名->DELETE(添え字)`](#practicalusetiemagicallytiearrangementTiemethoddelete)  
+    添え字の要素値を削除する。  
+  * [`オブジェクト名->CLEAR`](#practicalusetiemagicallytiearrangementTiemethodclear)  
+    配列を空にするときに必ず呼び出される。  
+    その条件は、新規に代入が発生するとき。  
+    また、undef値の代入では呼び出されない。  
+  * [`オブジェクト名->PUSH(リスト)`](#practicalusetiemagicallytiearrangementTiemethodpush)  
+    配列の末尾に追加する。  
+  * [`オブジェクト名->UNSHIFT(リスト)`](#practicalusetiemagicallytiearrangementTiemethodunshift)  
+    配列の先頭に追加する。  
+  * [`オブジェクト名->POP`](#practicalusetiemagicallytiearrangementTiemethodpop)  
+    最後の要素を取り出して返す(そのため、最後の要素は配列から消える)。  
+  * [`オブジェクト名->SHIFT`](#practicalusetiemagicallytiearrangementTiemethodshift)  
+    先頭の要素を取り出して返す(そのため、先頭の要素は配列から消える)。  
+  * [`オブジェクト名->SPLICE(オフセット, 長さ, リスト)`](#practicalusetiemagicallytiearrangementTiemethodsplice)  
+    普段から[splice関数](#practicaluseArrangement配列)を付かないのであれば、このメソッドを作成するのは無駄骨になる。  
+    独自の拡張をせず、既存(**Tie::Array**)に身を委ねた方が良い。  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodtiearray"></a>
+##### 配列のタイメソッド-TIEARRAY
+※変数のタイ変数メソッドと同じ。  
+基本は、コンストラクタであることに変わりは無い。  
+
+今回は、配列ではなく、ハッシュリファレンスを用いることにする。  
+※型不問の証明のため。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。	←☆コンストラクタで、これを定義しておく必要は無い。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,	←☆配列の添え字にあたる()。
+			DATA  => [],		←☆無名配列リファレンスをハッシュ値で紐付けている。。
+		}, $class;
+            # 構造
+            #   DATA[$index]
+            #   DATA[0] = 'a'
+            #   DATA[1] = 'b'
+            #   DATA[2] = 'c'
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+            # 上記の構造を具体的にした代入。
+            # 例）
+            #   Hash_A[0] = 'a';
+            #   Hash_A[1] = 'b';
+            #   Hash_A[2] = 'c';
+            # 1つのハッシュを起点に、配列への代入を行っている。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+package main;
+sub main() {
+	tie my @word, "sample", 3;
+	# 以下、STOREとFETCHを未構築の状態。
+	#$word[0] = '1番目の要素';
+	#	Not an ARRAY reference at 配列のタイ変数.pl line 25.
+	#$word{0} = '1番目の要素';
+	#	Global symbol "%word" requires explicit package name (did you forget to declare "my %word"?) at 配列のタイ変数.pl line 40.
+	#	Execution of 配列のタイ変数.pl aborted due to compilation errors.
+
+	# 以下、STOREとFETCHを構築済み。
+	$word[0] = '1番目の要素';
+	#say "@word";	←☆これが出来ないのは致命的だよね。
+	#	Not an ARRAY reference at Array.pm line 89.
+	say $word[0];	# 1番目の要素
+}
+
+main();
+```
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodfetch"></a>
+##### 配列のタイメソッド-FETCH(引数：インデックス)
+※変数のタイ変数メソッドと同じ([配列のタイ変数プログラム例に使用済み](#practicalusetiemagicallytiearrangementTiesample))。  
+　他のプログラム例は、上記の[TIEARRAY](#practicalusetiemagicallytiearrangementTiemethodtiearray)にも記載済み。  
+
+このメソッドの機能は、(配列の)タイ変数が呼び出されるたびに、ここのメソッドも呼び出される。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodstore"></a>
+##### 配列のタイメソッド-STORE(引数：インデックス, 値)
+※変数のタイ変数メソッドと同じ([配列のタイ変数プログラム例に使用済み](#practicalusetiemagicallytiearrangementTiesample))。  
+　他のプログラム例は、上記の[TIEARRAY](#practicalusetiemagicallytiearrangementTiemethodtiearray)にも記載済み。  
+
+このメソッドの機能は、(配列の)タイ変数に書き出すたびに、ここのメソッドを呼び出す。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethoddestroy"></a>
+##### 配列のタイメソッド-DESTROY
+基本的に、Perlは、ガーベージコレクション(略称**GC**と言うらしい)が備わっているため、このメソッドを使うことは稀。  
+そして、[bless演算子](#objectorientedPerl4894713004oneDestructor)での呼び出し動作(挙動？)と異なる。  
+
+使用例）
+```perl
+sub DESTROY() {
+	say '指定配列破棄';
+}
+```
+配列のタイ変数での破棄時に呼び出すのだが、手動で呼び出せないため、いつ呼ばれるのか分からない。  
+むしろ、このメソッドを自作する必要が無いのも確かではあるが・・・。  
+ファイルハンドルを閉じるときに必要？  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless {
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub DESTROY() {
+	say '指定配列破棄';
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+
+	# 以下、STOREとFETCHを構築済み。
+	say $word[0];	# 空文字列(undef)
+	$word[0] = '1番目の要素';
+	say $word[0];	# 1番目の要素
+	#@word = ('代入');
+	#	Not an ARRAY reference at perlbrew/perls/perl-5.34.0/lib/5.34.0/Tie/Array.pm line 93.
+	my @word = ('代入');
+	say '配列に新規代入。';
+	say $word[0];	# 代入
+	say "@word";	# 代入
+					# 指定配列破棄	←☆これが最後に出力される(どういうこと？)。
+                                  # 配列への新規代入時に発生するとばかり思っていたぞ。
+                                  # 要は、上記の代入時に破棄されていないということなのだろう。
+                                  # ここのブロックから抜け出たときに破棄されているのが証明されている。
+}
+main();
+```
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodfetchsize"></a>
+##### 配列のタイメソッド-FETCHSIZE
+タイ配列の要素数を扱う(返却する)。  
+これは、**scalar(@配列名)**と等価であり、**$#配列名 + 1**と等しい。  
+
+使用例）
+```perl
+sub FETCHSIZE() {
+    # このメソッド内での加工はできない？
+	my $pkg = shift;
+	scalar @{$pkg};
+}
+```
+文字列などを構築して返却したかったが、できなかった。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless {
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub FETCHSIZE() {
+	my $pkg = shift;
+
+	scalar @{$pkg->{DATA}};
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+	say "@word";	# 1番目の要素 2番目の要素	←☆この出力が出来るようになったのは、FETCHSIZEメソッドで対処したおかげ。
+					# このメソッドがない場合、
+					#	Not an ARRAY reference at perlbrew/perls/perl-5.34.0/lib/5.34.0/Tie/Array.pm line 89.
+					# エラーが発生する。
+	say scalar(@word);	# 2
+	say $#word;	# 1
+}
+
+main();
+```
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodstoresize"></a>
+##### 配列のタイメソッド-STORESIZE(引数：指定数)
+タイ配列の要素数を引数の個数に変更する。  
+※引数の0番目は、パッケージ名が格納されている。  
+難しい。  
+ちょっと触っただけではこの[メソッド](https://perldoc.jp/docs/perl/5.34.0/perltie.pod)に触れることが出来ない。  
+
+使用例）
+```perl
+sub STORESIZE() {
+	my $pkg = shift;
+	my $count = shift;
+
+	say 'STORESIZE関数';
+}
+```
+文字列などを構築して返却したかったが、できなかった。  
+むしろ、呼び出し方が全く分からない。  
+同じパッケージ内(例：`$pkg->STORESIZE(5);`)からは呼び出せるが、外部(例：`$word[0] = '代入';`)からは無理だった。  
+では、配列への代入は無理だったため、パッケージ内から呼び出して使うのかもしれない。  
+
+todo:
+使い方を調べる(むしろ、フック条件を調べる)。  
+※フックの言葉の使い方はあっているよね？  
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodextend"></a>
+##### 配列のタイメソッド-EXTEND(引数：指定数)
+このメソッドは普段[使わない](https://perldoc.jp/docs/perl/5.34.0/perltie.pod)そうだ。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+> 配列の割り当てサイズがperlプログラマが配列サイズを検査して見える物よりも大きい可能性があるtie配列実装にのみ関係があります。  
+> 多くのtie配列実装ではこれを実装する理由はありません。  
+
+**注意**
+> これをSTORESIZEと等価にするのは一般的に誤りです。
+> Perlは時々、実際に配列のサイズを直接変更する目的なしにEXTENDを呼び出すことがあります。
+> tie配列は、例えおそらくこのメソッドが実装されている場合ほど効率ではない場合でも、このメソッドがなにもしない場合正しく動作するべきです。  
+
+todo:
+使い方を調べる(呼び出し動作のきっかけが全く分からない)。  
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodexists"></a>
+##### 配列のタイメソッド-EXISTS(引数：添え字番号)
+タイ配列の指定添え字に、要素が存在するかどうかを調べるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+使用例）
+```perl
+sub EXISTS() {
+	my $pkg = shift;
+	my $index = shift;
+
+	exists $pkg->[ $count ];
+}
+```
+※**$pkg**に紐付くのが配列である前提の例。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+our @ISA = ("Tie::Array");
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub EXISTS() {
+	my $pkg = shift;
+	my $index = shift;
+
+	# returnで返すつもりだったが、文字列を返すことは出来なかった。
+	# そのため、ここのメソッド内で文字列を出力することにした。
+	if( exists $pkg->{DATA}[$index] ) {
+		say "値あり[$pkg->{DATA}[$index]]";
+	}
+	else{
+		say "値なし[---]";
+	}
+}
+
+package main;
+sub main() {
+	tie my @word, "sample", 2;
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+
+	exists $word[1];	# 値あり[2番目の要素]
+	exists $word[2];	# 値なし[---]
+}
+
+main();
+```
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethoddelete"></a>
+##### 配列のタイメソッド-DELETE(引数：添え字番号)
+タイ配列の指定添え字から要素を削除するメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+使用例）
+```perl
+sub DELETE() {
+	my $pkg = shift;
+	my $index = shift;
+
+	delete $pkg->[$index];
+}
+```
+プログラムの作りによっては、独自にこのメソッドを用いて削除させる必要がある。  
+※今回、**$pkg**に紐付くのが配列である前提の例。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub DELETE() {
+	my $pkg = shift;
+	my $index = shift;
+
+	if( exists $pkg->{DATA}[$index] ) {
+		say "指定添え字の要素削除実施：[$pkg->{DATA}[$index]]";
+	}
+
+	delete $pkg->{DATA}[$index];
+}
+
+package main;
+sub main() {
+	tie my @word, "sample", 2;
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+
+	say $word[1];		# 2番目の要素
+	delete $word[1];	# 指定添え字の要素削除実施：[2番目の要素]
+	say $word[1];		# 空文字列(undef)
+}
+
+main();
+```
+今回は、配列と言う名のハッシュを使っているため、今回のメソッドで削除する必要がある(独自に作らずに削除する場合エラーになる)。  
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodclear"></a>
+##### 配列のタイメソッド-CLEAR
+配列を空にするときに必ず呼び出される必須のメソッド。  
+配列への新規代入(空リスト含む)時に呼び出される。  
+また、undef関数を代入したときには、呼び出されないそうだ(そんなことなかったが？)。  
+
+使用例）
+```perl
+sub CLEAR() {
+	my $pkg = shift;
+
+	$pkg->{DATA} = [];
+}
+```
+初期化時に呼ばれるため、消去しているのか代入しているのか判断できかねるのが困る。  
+※今回、**$pkg**に紐付くのが配列である前提の例。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub CLEAR() {
+	my $pkg = shift;
+
+	say "配列消去" if $pkg->{DATA} = [];
+}
+
+package main;
+sub main() {
+	tie my @word, "sample", 2;
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+
+	say $word[1];	# 2番目の要素
+	@word = [];		# 配列消去
+	say $word[1];	# 空文字列(undef)
+}
+
+main();
+```
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodpush"></a>
+##### 配列のタイメソッド-PUSH(引数：要素's)
+配列末尾にリスト要素を追加する。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+使用例）
+```perl
+sub PUSH() {
+	my $pkg = shift;
+
+	push @$pkg, @_;
+}
+```
+※今回、**$pkg**に紐付くのが配列である前提の例。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub PUSH() {
+	my $pkg = shift;
+
+	say "配列末尾追加" if push @{$pkg->{DATA}}, @_;
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+
+	tie my @today, "sample";
+	$today[0] = '20220203';
+
+	say $word[1];	# 2番目の要素
+	say $word[2];	# 空文字列(undef)
+	#push @word, @today;	Not an ARRAY reference at perlbrew/perls/perl-5.34.0/lib/5.34.0/Tie/Array.pm line 89.
+	say $word[1];	# 2番目の要素
+	say $word[2];	# 
+
+	say "-" x 30;
+
+	my @vocabulary = qw(20220203);
+	push @word, @vocabulary;	# 配列末尾追加
+	say $word[1];	# 2番目の要素
+	say $word[2];	# 20220203
+}
+
+main();
+```
+今回、どう考えても異常なほどハッシュを配列として使っているため、面倒くさいことになっている。  
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodunshift"></a>
+##### 配列のタイメソッド-UNSHIFT(引数：要素's)
+配列先頭にリスト要素を追加する。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+使用例）
+```perl
+sub UNSHIFT() {
+	my $pkg = shift;
+
+	unshift @$pkg, @_;
+}
+```
+※今回、**$pkg**に紐付くのが配列である前提の例。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub UNSHIFT() {
+	my $pkg = shift;
+
+	say "配列先頭追加" if unshift @{$pkg->{DATA}}, @_;
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+
+	tie my @today, "sample";
+	$today[0] = '20220203';
+
+	say $word[1];	# 2番目の要素
+	say $word[2];	# 空文字列(undef)
+	#unshift @word, @today;	Not an ARRAY reference at perlbrew/perls/perl-5.34.0/lib/5.34.0/Tie/Array.pm line 89.
+	say $word[1];	# 2番目の要素
+	say $word[2];	# 空文字列(undef)
+
+	say "-" x 30;
+
+	my @vocabulary = qw(20220203);
+	unshift @word, @vocabulary;	# 配列先頭追加
+	say $word[0];	# 20220203
+	say $word[1];	# 1番目の要素
+	say $word[2];	# 2番目の要素
+}
+
+main();
+```
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodpop"></a>
+##### 配列のタイメソッド-POP
+配列末尾から要素を取り除き、それを返却する。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+使用例）
+```perl
+sub POP() {
+	my $pkg = shift;
+
+	pop @$pkg;
+}
+```
+※今回、**$pkg**に紐付くのが配列である前提の例。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub POP() {
+	my $pkg = shift;
+
+	say "配列末尾除去" if pop @{$pkg->{DATA}};
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+
+	say "-" x 30;
+
+	pop @word;		# 配列末尾除去
+	say $word[0];	# 1番目の要素
+	say $word[1];	# 空文字列(undef)
+	say $word[2];	# 空文字列(undef)
+}
+
+main();
+```
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodshift"></a>
+##### 配列のタイメソッド-SHIFT
+配列先頭から要素を取り除き、それを返却する。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+使用例）
+```perl
+sub SHIFT() {
+	my $pkg = shift;
+
+	shift @$pkg;
+}
+```
+※今回、**$pkg**に紐付くのが配列である前提の例。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub SHIFT() {
+	my $pkg = shift;
+
+	say "配列先頭除去" if shift @{$pkg->{DATA}};
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+
+	say "-" x 30;
+
+	shift @word;	# 配列先頭除去
+	say $word[0];	# 2番目の要素
+	say $word[1];	# 空文字列(undef)
+	say $word[2];	# 空文字列(undef)
+}
+
+main();
+```
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodsplice"></a>
+##### 配列のタイメソッド-SPLICE(引数：オフセット, 長さ, 要素's)
+splice関数を呼び出したときに呼び出されるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+* 引数  
+  * オフセット  
+    省略可能(その場合、0扱い)。  
+    負値の場合は、末尾から先頭に向かう。  
+  * 長さ  
+    省略可能(その場合、配列の全体を表す)。  
+  * 要素(リスト)  
+    空の場合がある。  
+    オフセットから指定長さの要素をリストとして返却する必要がある。  
+
+使用例）
+```perl
+sub SPLICE() {
+	my $pkg = shift;
+	my $offset = shift;
+	my $length = shift;
+
+	splice @$pkg, $offset, $length, @_;
+}
+```
+※今回、**$pkg**に紐付くのが配列である前提の例。  
+
+通常は、独自に作成不要のメソッドになる。  
+普段から使わない関数だろうから・・・。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名配列リファレンスをブレスする。
+	bless [], $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;
+	my $self = shift;
+	my $value = shift;
+
+	$pkg->[ $self ] = $value;
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->[ $index ];
+}
+
+sub SPLICE() {
+	my $pkg = shift;
+	my $offset = shift;
+	my $length = shift;
+
+	say "splice関数発動(オフセット$offset, 長さ$length, 要素@_)" if splice @$pkg, $offset, $length, @_;
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+
+	@word = qw(1番目の要素 2番目の要素 3番目の要素);
+
+	say "-" x 30;
+
+	say "@word";		# 1番目の要素 2番目の要素 3番目の要素
+	splice @word, 1, 1;	# splice関数発動(オフセット1, 長さ1, 要素)
+	say "@word";		# 1番目の要素 3番目の要素
+}
+
+main();
+```
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
 
 </details>
 
