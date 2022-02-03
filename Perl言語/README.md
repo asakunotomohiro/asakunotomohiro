@@ -11533,8 +11533,89 @@ main();
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethodsplice"></a>
-##### 配列のタイメソッド-SPLICE
+##### 配列のタイメソッド-SPLICE(引数：オフセット, 長さ, 要素's)
+splice関数を呼び出したときに呼び出されるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
 
+* 引数  
+  * オフセット  
+    省略可能(その場合、0扱い)。  
+    負値の場合は、末尾から先頭に向かう。  
+  * 長さ  
+    省略可能(その場合、配列の全体を表す)。  
+  * 要素(リスト)  
+    空の場合がある。  
+    オフセットから指定長さの要素をリストとして返却する必要がある。  
+
+使用例）
+```perl
+sub SPLICE() {
+	my $pkg = shift;
+	my $offset = shift;
+	my $length = shift;
+
+	splice @$pkg, $offset, $length, @_;
+}
+```
+通常は、独自に作成不要のメソッドになる。  
+普段から使わない関数だろうから・・・。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名配列リファレンスをブレスする。
+	bless [], $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;
+	my $self = shift;
+	my $value = shift;
+
+	$pkg->[ $self ] = $value;
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->[ $index ];
+}
+
+sub SPLICE() {
+	my $pkg = shift;
+	my $offset = shift;
+	my $length = shift;
+
+	say "splice関数発動(オフセット$offset, 長さ$length, 要素@_)" if splice @$pkg, $offset, $length, @_;
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+
+	@word = qw(1番目の要素 2番目の要素 3番目の要素);
+
+	say "-" x 30;
+
+	say "@word";		# 1番目の要素 2番目の要素 3番目の要素
+	splice @word, 1, 1;	# splice関数発動(オフセット1, 長さ1, 要素)
+	say "@word";		# 1番目の要素 3番目の要素
+}
+
+main();
+```
+
+</details>
 
 </details>
 
