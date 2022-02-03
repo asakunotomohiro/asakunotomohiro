@@ -14591,7 +14591,9 @@ sub guiPlace() {
     ウィジェットの幅と高さを変更する。  
   * `-relx`  
   * `-rely`  
-  * `-in`  
+  * [`-in`](#practicaluseTkgeometrymanagementplaceoptionin)  
+    子ウィジェットを指定ウィジェットの中に配置する。  
+    しかし、相対的な座標・大きさは、親ウィジェットを元にする。  
   * `-x`  
   * `-y`  
 
@@ -14698,7 +14700,7 @@ sub guiPlace() {
 
 <a name="practicaluseTkgeometrymanagementplaceoptionpadxy"></a>
 ###### Placeオプション-幅と高さ
-ウィジェットの幅と高さを決める方法は、3種類ある。 　
+ウィジェットの幅と高さを決める方法は、3種類ある。  
 
 * 種類  
   * ウィジェットに大きさを決めさせる。  
@@ -14778,6 +14780,47 @@ sub guiPlace() {
 ```
 これを使いこなせれば、どのようなOSだろうが、どのようなディスプレイサイズだろうが、柔軟に対応できるだろう。  
 逆に言えば、使いこなすのはかなり難しい。  
+
+
+<a name="practicaluseTkgeometrymanagementplaceoptionin"></a>
+###### Placeオプション-ウィジェットを指定ウィンドウに表示。
+指定ウィジェットを親として配置し直す。  
+しかし、相対的な座標・大きさは、親ウィジェットを元にする。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-x => 25,
+				-y => 30,
+				-relheight => 0.5,
+				-relwidth => 0.4,
+			);		# ラベル。
+	my $exit = $mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-x => 65,
+				-y => 60,
+				-relheight => 0.4,
+				-relwidth => 0.3,
+				-in => $button,	 # 上記ボタンを親ウィジェットとする。
+			);		# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+違いは現れているのだが、なぜこのような配置になるのかが分からない。  
 
 
 <a name="practicaluseTkgeometrymanagementplaceabsolutecoordinates"></a>
