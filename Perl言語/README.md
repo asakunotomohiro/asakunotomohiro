@@ -11679,14 +11679,14 @@ CPANでの[Perl/Qt](https://metacpan.org/release/AWIN/PerlQt-1.05)と言うの�
 
 当たり前だが、GUI開発はちょっとした衝動に駆られただけなので、上っ面のみ調べる。  
 深掘りすることはない。  
+また、基本的なGUI開発にはPackジオメトリマネージャを主に使っていくため、何かあれば、そこに書き込んでいくことにする。  
 
 * 目次  
   * [Perl/Tkの概要](#practicaluseTksummary)  
   * [HelloWorld](#practicaluseTkHelloWorld)  
   * [ジオメトリ管理](#practicaluseTkgeometrymanagement)  
     かなり重要な存在。  
-    現在packのみ調べた。  
-    ゆくゆくは、gridとplaceも調べる。  
+    現在pack・grid・placeを調べた。  
   * 基本的なボタン  
   * テキスト  
   * メニュー  
@@ -11723,12 +11723,12 @@ Perlを用いたTk開発のために、Tkをインストールするのは当然
 couldn't connect to display ":0" at MainWindow.pm line 53.
 MainWindow->new() at xxxx.pl line 12.
 ```
-そのため、まず初めに、Xサーバの準備をする。  
+そのため、Xサーバの準備をする。  
 
 一昔前は、[Macにも導入済み](https://support.apple.com/ja-jp/HT201341)だったようだが、今は個別に入れる必要がある。  
-そのため、MacのXサーバ(X11？)である[XQuartz](https://www.xquartz.org)を入手し、インストールする。  
+今回は、MacのXサーバ(X11？)である[XQuartz](https://www.xquartz.org)を入手し、インストールする。  
 また、インストール後は、端末のログアウトが必要になるため、事前にありとあらゆるソフトウェアでの編集作業を保存しておいた方が良い。  
-現時点のバージョンは**2.8.1**のリリース日**2021-04-25**になっている。  
+現時点の最新バージョンは**2.8.1**のリリース日**2021-04-25**が存在している。  
 
 
 <a name="practicaluseTkinstall"></a>
@@ -11736,7 +11736,7 @@ MainWindow->new() at xxxx.pl line 12.
 当たり前だが、Perlには、GUI開発するための道具がない。  
 そのため、外部から入手する必要がある。  
 そして、[Tcl/Tk](https://www.tcl.tk)から派生した[Perl/Tk](https://metacpan.org/dist/Tk/view/Tk.pod)を使うことにする。  
-※Tkのリンク先が合っているのか不明(数が多いが、とりあえず1つ選んだ)。  
+※Tkのリンク先が合っているのか不明(数が多いなかから1つ選んだ)。  
 
 以下、Tkモジュール導入済みか確認する。
 ```terminal
@@ -11746,8 +11746,6 @@ BEGIN failed--compilation aborted at -e line 1.
 $
 ```
 エラーが発生したため、インストールされていないと言うこと・・・。  
-数年前に、試しに入れたはずなのだが・・・他の端末だったかもな。  
-インストールされていない状況が記録に残せるので由としよう。  
 
 <details><summary>CPAN経由のインストール。</summary>
 
@@ -11764,9 +11762,6 @@ Appending installation info to darwin-2level/perllocal.pod
 cpan[2]> q
 $
 ```
-指定した**Tk**は間違えた？  
-大量にインストールされてしまった。  
-関係ないのまで入ってしまったのだろうか？  
 
 以下、別のインストール方法。
 ```terminal
@@ -11857,8 +11852,9 @@ $
     オプションはハイフン記号から始まり、その次から文字列が続く。  
     文字列はただの文字列であり、特別な意味は持たない。  
     そして、オプション文字列であることが判明しているため、ダブルクォーテーションで括る必要も無い(例外あり)。  
-    `$mw->Button( -text => "Done", -command => sub { exit })->pack;`  
-    **-** がオプション開始の合図であり、その次の**text**がオプションそのものになる。  
+    要は、[ハッシュ](#practicaluseHash)[リファレンス](#practicalusePointer)。  
+    例）`$mw->Button( -text => "Done", -command => sub { exit })->pack;`  
+    **-** がオプション開始の合図であり、その次の**text**がオプションそのもの(ハッシュで言うキー)になる。  
 
 <a name="practicaluseTksummaryWidgetdisplay"></a>
 * ウィジェット表示  
@@ -11867,7 +11863,7 @@ $
      例）`my $button = $mw->Button();`  
   1. ウィジェット表示。  
      例）`$button->pack;`  
-     ※**pack**は、ジオメトリマネージャのひとつであり、他にもある。  
+     ※**pack**は、[ジオメトリマネージャ](#practicaluseTkgeometrymanagement)のひとつであり、他にもある。  
 
   上記をひとつにまとめるのが一般的。  
   例）`$mw->Button()->pack;`  
@@ -11875,7 +11871,7 @@ $
 <a name="practicaluseTksummaryInfiniteeventexecution"></a>
 * イベントループ`MainLoop;`  
   キーボードだけでなく、マウス操作も検知する。  
-  そのため、ユーザがウィンドウを終了させない限り、起動していることになる。  
+  そして、ユーザがウィンドウを終了させない限り、起動が維持される。  
   また、この記述以前の処理は、ユーザインタフェイス(UI)の初期化処理である。  
   そして、この記述以降の処理は、[`$mw->destroy`](#practicaluseTksummaryWidgetexitdestroy)により、GUIが閉じられた後に実行される。  
   当然、この**MainLoop**を付け忘れた場合は、GUI画面が表示されずにプログラムが終了する(素通りする)。  
@@ -11887,10 +11883,9 @@ $
   * `sub { exit }`  
     Tk終了に必要な処理が走り、終了する。  
     ユーザ(開発者)はどうすることも出来ない。  
-    ※`use Tk;`宣言が必須。  
   <a name="practicaluseTksummaryWidgetexitdestroy"></a>
   * `$mw->destroy`  
-    上記**MainLoop**以降の終了説明通り、GUI終了後の処理をユーザが定義する。  
+    上記[**MainLoop**](#practicaluseTksummaryInfiniteeventexecution)以降の終了説明通り、GUI終了後の処理をユーザが定義する。  
     ユーザ側で制御可能ということ。  
 
 <a name="practicaluseTksummaryNamingconvention"></a>
@@ -11902,12 +11897,35 @@ $
   違うプログラムを作るにしても、開発者側で一貫した方が良い。  
   検索のしやすさなどを考えれば分かることだろう。  
 
-<a name="practicaluseTksummary"></a>
+<a name="practicaluseTksummarydebug"></a>
 * デバッグ  
   GUIによる実行時に**print**などによる出力をする場合、ターミナル側に出力される。  
   しかし、改行を含めない場合の出力は、GUI画面を終了するまでバッファにためられる。  
   そのため、実行都度出したい場合は、`\n`を**print**末尾に付けておくこと。  
   ※個人的に、どこの話をしているのか分からないが・・・。  
+
+<a name="practicaluseTksummarydenomination"></a>
+* 単位指定  
+  画面上の距離(スクリーンユニット)用の値は、指定することができる。  
+  ※指定無しは、ピクセル単位計算(通常はピクセルを使うこと)。  
+  例）`$button->pack(-ipadx => '1m'); # 1ミリ`  
+  * 無指定  
+    ピクセル(デフォルト)  
+    例）`20・30・"20"・"30"`  
+    基本は、ピクセルを使うのが望ましい(他のでは、ディスプレイによって見た目の大きさが変わる)。  
+  * `c`  
+    センチ  
+    例）`'3c'`・`'4c'`・`"3c"`  
+  * `i`  
+    インチ  
+    例）`'2i'`・`"3i"`  
+  * `m`  
+    ミリ  
+    例）`'4m'`・`"4m"`  
+  * `p`  
+    プリンタポイント(72分の1インチ)  
+    例）`'40p'`・`"72p"`  
+    ※pを付けた場合、ピクセルにならないため、気をつけること(説明通り)。  
 
 
 <a name="practicaluseTkgeometrymanagement"></a>
@@ -11921,7 +11939,7 @@ $
   * [`Tk::grid`](#practicaluseTkgeometrymanagementgrid)  
     表形式の配置が必要な場合に向いている。  
   * [`Tk::place`](#practicaluseTkgeometrymanagementplace)  
-    親ウィジェットから相対位置及び大きさを決める場合に向いている。  
+    親ウィジェットから相対的な位置及び大きさを決める場合に向いている。  
   * `Tk::Adjuster`  
   * `Tk::form`  
   * `Tk::Table`  
@@ -11933,7 +11951,7 @@ $
 しかし、入れ子にすることは問題ないようだ。  
 例えば、packで構築したウィジェットにフレームを配置し、そのフレーム内にplaceを使うなど。  
 
-ジオメトリマネージャのオプション名とウィジェットのオプション名が同じ場合がある。  
+各ジオメトリマネージャのオプション名とウィジェットのオプション名がそれぞれ同じ場合がある。  
 機能も似ているのだが、全く同じではなく、微妙に違う部分があるため、気をつけること。  
 
 
@@ -11967,18 +11985,18 @@ sub gui() {
 	$mw->title("pack Geometry Manager");
 
 	$mw->Label(
-				-text => "Label",
-			)->pack;	←☆ラベル。
+			-text => "Label",
+		)->pack;	←☆ラベル。
 	$mw->Checkbutton(
-				-text => "check1",
-			)->pack;	←☆チェックボタン1つ目。
+			-text => "check1",
+		)->pack;	←☆チェックボタン1つ目。
 	$mw->Checkbutton(
-				-text => "check2",
-			)->pack;	←☆チェックボタン2つ目。
+			-text => "check2",
+		)->pack;	←☆チェックボタン2つ目。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit },
-			)->pack;	←☆ボタン。
+			-text => "exit",
+			-command => sub { exit },
+		)->pack;	←☆ボタン。
 	MainLoop;
 }
 &gui();
@@ -12005,32 +12023,32 @@ sub guipack() {
 
 	# 以下、ウィジェット生成。
 	$mw->Label(
-				-text => "Label"
-			)->pack(
-					-side => 'bottom',
-					-expand => 1,
-					-fill => 'x'
-				);		# ラベル。
+			-text => "Label"
+		)->pack(
+				-side => 'bottom',
+				-expand => 1,
+				-fill => 'x'
+			);	# ラベル。
 	$mw->Checkbutton(
-				-text => "check 1",
-			)->pack(
-					-side => 'left',
-					-expand => 1,
-				);		# チェックボタン1つ目。
+			-text => "check 1",
+		)->pack(
+				-side => 'left',
+				-expand => 1,
+			);	# チェックボタン1つ目。
 	$mw->Checkbutton(
-				-text => "check 2",
-			)->pack(
-					-side => 'left',
-					-expand => 1,
-				);		# チェックボタン2つ目。
+			-text => "check 2",
+		)->pack(
+				-side => 'left',
+				-expand => 1,
+			);	# チェックボタン2つ目。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-side => 'top',
-					-expand => 1,
-					-fill => 'x'
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+				-side => 'top',
+				-expand => 1,
+				-fill => 'x'
+			);
 	MainLoop;
 }
 &guipack();
@@ -12063,8 +12081,10 @@ exitボタンが一番上に来ると思ったのに・・・そもそも引数�
     ウィジェット生成時の順序に割り込む(指定ウィジェットの前に配置)。  
   * [`-ipadx`・`-ipady`](#practicaluseTkgeometrymanagementpackoptionin)  
     ウィジェットの大きさを変更する(ウィジェット自体)。  
+    例えば、部品(ウィジェット)を風船に入れ、その風船を膨らませるような状態(実際は、部品そのものが膨らむ)。  
   * [`-padx`・`-pady`](#practicaluseTkgeometrymanagementpackoptionin)  
     ウィジェットの大きさを変更する(ウィジェットの周り)。  
+    例えば、部品(ウィジェット)の周りに梱包材を敷き詰めるような状態。  
   * [`-in`](#practicaluseTkgeometrymanagementpackprint)  
     指定ウィジェットに乗せることができる。  
   * [packジオメトリマネージャのメソッド](#practicaluseTkgeometrymanagementpackmethod)  
@@ -12095,32 +12115,32 @@ sub guipackSide() {
 
 	# 以下、ウィジェット生成。
 	$mw->Label(
-				-text => "Label"
-			)->pack(
-					-side => 'top',
-					-expand => 1,
-					-fill => 'x'
-				);		# ラベル。
+			-text => "Label"
+		)->pack(
+			-side => 'top',
+			-expand => 1,
+			-fill => 'x'
+		);	# ラベル。
 	$mw->Checkbutton(
-				-text => "check1",
-			)->pack(
-					-side => 'top',
-					-expand => 1,
-				);		# チェックボタン1つ目。
+			-text => "check1",
+		)->pack(
+			-side => 'top',
+			-expand => 1,
+		);	# チェックボタン1つ目。
 	$mw->Checkbutton(
-				-text => "check2",
-			)->pack(
-					-side => 'top',
-					-expand => 1,
-				);		# チェックボタン2つ目。
+			-text => "check2",
+		)->pack(
+			-side => 'top',
+			-expand => 1,
+		);	# チェックボタン2つ目。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-side => 'top',
-					-expand => 1,
-					-fill => 'x'
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-side => 'top',
+			-expand => 1,
+			-fill => 'x'
+		);
 	MainLoop;
 }
 &guipackSide();
@@ -12191,30 +12211,30 @@ sub guipackFillnone() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "first",
-			)->pack(
-					-side => 'bottom',
-					-fill => 'none',
-				);		# ラベル。
+			-text => "first",
+		)->pack(
+			-side => 'bottom',
+			-fill => 'none',
+		);	# ボタン。
 	$mw->Button(
-				-text => "second",
-			)->pack(
-					-side => 'left',
-					-fill => 'none',
-				);		# チェックボタン1つ目。
+			-text => "second",
+		)->pack(
+			-side => 'left',
+			-fill => 'none',
+		);	# チェックボタン1つ目。
 	$mw->Button(
-				-text => "third",
-			)->pack(
-					-side => 'top',
-					-fill => 'none',
-				);		# チェックボタン2つ目。
+			-text => "third",
+		)->pack(
+			-side => 'top',
+			-fill => 'none',
+		);	# チェックボタン2つ目。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-side => 'right',
-					-fill => 'none',
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-side => 'right',
+			-fill => 'none',
+		);
 	MainLoop;
 }
 &guipackFillnone();
@@ -12282,19 +12302,19 @@ sub expandzero() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack(
-					-fill => 'none',
-					-expand => 0,	←☆0指定あり。
-				);
+			-text => "none",
+			-command => sub { exit }
+		)->pack(
+			-fill => 'none',
+			-expand => 0,	←☆0指定あり。
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-fill => 'y',
-					-expand => 0,	←☆0指定あり。
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-fill => 'y',
+			-expand => 0,	←☆0指定あり。
+		);
 	MainLoop;
 }
 &expandzero();
@@ -12318,19 +12338,19 @@ sub expandone() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack(
-					-fill => 'none',
-					-expand => 1,	←☆1指定あり。
-				);
+			-text => "none",
+			-command => sub { exit }
+		)->pack(
+			-fill => 'none',
+			-expand => 1,	←☆1指定あり。
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-fill => 'y',
-					-expand => 1,	←☆1指定あり。
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-fill => 'y',
+			-expand => 1,	←☆1指定あり。
+		);
 	MainLoop;
 }
 &expandone();
@@ -12357,19 +12377,19 @@ sub expandone() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack(
-					-fill => 'none',	←☆none指定あり。
-					-expand => 1,	←☆1指定あり。
-				);
+			-text => "none",
+			-command => sub { exit }
+		)->pack(
+			-fill => 'none',	←☆none指定あり。
+			-expand => 1,	←☆1指定あり。
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-fill => 'both',	←☆both指定あり。
-					-expand => 1,	←☆1指定あり(広がる条件が揃った)。
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-fill => 'both',	←☆both指定あり。
+			-expand => 1,	←☆1指定あり(広がる条件が揃った)。
+		);
 	MainLoop;
 }
 &expandone();
@@ -12432,11 +12452,11 @@ sub guipackAnchor() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-anchor => 'e',
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-anchor => 'e',
+		);
 	MainLoop;
 }
 &guipackAnchor();
@@ -12477,12 +12497,12 @@ sub guipackAnchor() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-side => 'bottom',
-					-anchor => 'e',
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-side => 'bottom',
+			-anchor => 'e',
+		);
 	MainLoop;
 }
 &guipackAnchor();
@@ -12492,7 +12512,7 @@ sub guipackAnchor() {
 ```text
 --    --    --
 
---    --    --
+--    --    e
 
 --    --    se	←☆e指定だが、ここに表示される。
 ```
@@ -12511,19 +12531,19 @@ sub guipackAnchorTop() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack(
-					-side => 'top',
-					-anchor => 'se',
-				);
+			-text => "top",
+			-command => sub { exit }
+		)->pack(
+			-side => 'top',
+			-anchor => 'se',
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-side => 'top',
-					-anchor => 'se',
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-side => 'top',
+			-anchor => 'se',
+		);
 	MainLoop;
 }
 &guipackAnchorTop();
@@ -12578,17 +12598,17 @@ sub guiPure() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack();
+			-text => "none",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack();
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
 	MainLoop;
 }
 &guiPure();
@@ -12615,21 +12635,19 @@ sub guiAfter() {
 
 	# 以下、ウィジェット生成。
 	my $top = $mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack(
-				);
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack(
-				);
+			-text => "none",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-after => $top,
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-after => $top,
+		);
 	MainLoop;
 }
 &guiAfter();
@@ -12680,17 +12698,17 @@ sub guiPure() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack();
+			-text => "none",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack();
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
 	MainLoop;
 }
 &guiPure();
@@ -12717,19 +12735,19 @@ sub guiBefore() {
 
 	# 以下、ウィジェット生成。
 	my $top = $mw->Button(	←☆これの前に追加予定。
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack();
+			-text => "none",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-before => $top,	←☆先頭に追加予定。
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-before => $top,	←☆先頭に追加予定。
+		);
 	MainLoop;
 }
 &guiBefore();
@@ -12750,6 +12768,7 @@ none
 ウィジェット自体の大きさを変えることができる。  
 x方向・y方向に対して指定できる。  
 
+<a name="practicaluseTkgeometrymanagementpackoptionindirection"></a>
 * 方向指定  
   **i**付きが、ウィジェットそのもの(内部(**i**nside)にあるPadだからという意味)。  
   付いていないのが、ウィジェットの周りに枠を付ける。  
@@ -12762,29 +12781,6 @@ x方向・y方向に対して指定できる。
 
 ※基本は、`$widget`を`$otherwindow`の中にパックする。  
 そして、通常では、`$widget`の親ウィンドウの中にパックする。  
-
-* 単位指定  
-  画面上の距離(スクリーンユニット)用の値は、指定することができる。  
-  ※指定が無い場合、ピクセルを単位として計算される。  
-  例）`$button->pack(-ipadx => '1m'); # 1ミリ`  
-  * 無指定  
-    ピクセル(デフォルト)  
-    例）`20・30・"20"・"30"`  
-    基本は、ピクセルを使うのが望ましい(他のでは、ディスプレイによって見た目の大きさが変わる)。  
-  * `c`  
-    センチ  
-    例）`'3c'`・`'4c'`・`"3c"`  
-  * `i`  
-    インチ  
-    例）`'2i'`・`"3i"`  
-  * `m`  
-    ミリ  
-    例）`'4m'`・`"4m"`  
-  * `p`  
-    プリンタポイント(72分の1インチ)  
-    例）`'40p'`・`"72p"`  
-    ※pを付けた場合、ピクセルにならないため、気をつけること(説明通り)。  
-
 
 <a name="practicaluseTkgeometrymanagementpackoptionipadx"></a>
 * Packオプション-ウィジェットの幅を増やす。
@@ -12804,19 +12800,19 @@ sub guiipadx() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "sec",
-				-command => sub { exit }
-			)->pack();
+			-text => "sec",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-ipadx => 6,	←☆これ。
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-ipadx => 6,	←☆これ。
+		);
 	MainLoop;
 }
 &guiipadx();
@@ -12845,19 +12841,19 @@ sub guiipady() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "sec",
-				-command => sub { exit }
-			)->pack();
+			-text => "sec",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-ipady => 6,	←☆これ。
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-ipady => 6,	←☆これ。
+		);
 	MainLoop;
 }
 &guiipady();
@@ -12885,30 +12881,30 @@ sub guiipadx() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack(
-					-side => 'left',
-				);
+			-text => "top",
+			-command => sub { exit }
+		)->pack(
+			-side => 'left',
+		);
 	$mw->Button(
-				-text => "sec",
-				-command => sub { exit }
-			)->pack(
-					-side => 'left',
-					-padx => 10,	←☆見えない枠が作られるのが確認できる。
-				);
+			-text => "sec",
+			-command => sub { exit }
+		)->pack(
+			-side => 'left',
+			-padx => 10,	←☆見えない枠が作られるのが確認できる。
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-side => 'left',
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-side => 'left',
+		);
 	$mw->Button(
-				-text => "end",
-				-command => sub { exit }
-			)->pack(
-					-side => 'left',
-				);
+			-text => "end",
+			-command => sub { exit }
+		)->pack(
+			-side => 'left',
+		);
 	MainLoop;
 }
 &guiipadx();
@@ -12936,26 +12932,23 @@ sub guiipady() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack(
-				);
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "sec",
-				-command => sub { exit }
-			)->pack(
-					-pady => 6,	←☆見えない枠が作られるのが確認できる。
-				);
+			-text => "sec",
+			-command => sub { exit }
+		)->pack(
+				-pady => 6,	←☆見えない枠が作られるのが確認できる。
+			);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "end",
-				-command => sub { exit }
-			)->pack(
-				);
+			-text => "end",
+			-command => sub { exit }
+		)->pack();
 	MainLoop;
 }
 &guiipady();
@@ -12996,17 +12989,17 @@ sub guiPure() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack();
+			-text => "none",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack();
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
 	MainLoop;
 }
 &guiPure();
@@ -13036,25 +13029,25 @@ sub guiInwidget() {
 
 	# 以下、ウィジェット生成。
 	my $top = $mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	my $none = $mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack();
+			-text => "none",
+			-command => sub { exit }
+		)->pack();
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack();
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
 	my $bottom = $mw->Button(
-				-text => "bottom",
-				-command => sub { exit }
-			)->pack(
-					-in =>
-						#$mainwin,	←☆変化なし(このウィンドウに表示すると思っていた)。
-						$top,
-				);
+			-text => "bottom",
+			-command => sub { exit }
+		)->pack(
+			-in =>
+				#$mainwin,	←☆変化なし(このウィンドウに表示すると思っていた)。
+				$top,
+		);
 	MainLoop;
 }
 &guiInwidget();
@@ -13099,27 +13092,28 @@ sub method() {
 
 	# 以下、ウィジェット生成。
 	my $top = $mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	my $none = $mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack();	# このボタンが非表示になる。
+			-text => "none",
+			-command => sub { exit }
+		)->pack();	←☆このボタンが非表示になる。
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack();
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
 	my $bottom = $mw->Button(
-				-text => "bottom",
-				-command => sub { exit }
-			)->pack();
+			-text => "bottom",
+			-command => sub { exit }
+		)->pack();
 
-	$none->packForget();	# アンパック(非表示)メソッド。
+	$none->packForget();	←☆非表示用メソッド。
 	MainLoop;
 }
 &method();
 ```
+ウィジェットをアンパックするのが**packForget**メソッドであって、アンパックメソッドとは言わないよね。  
 
 以下、表示姿。
 ```text
@@ -13151,18 +13145,18 @@ sub method() {
 
 	# 以下、ウィジェット生成。
 	my $top = $mw->Button(
-				-text => "top",
-				-command => \&buttoninfo,
-			)->pack();
+			-text => "top",
+			-command => \&buttoninfo,
+		)->pack();
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { $mw->destroy; &buttoninfo; },	←☆この関数の中に外で宣言した変数を持ち込めないようだ。
-			)->pack();
-	my %topButtonList = $top->packInfo();		# Topボタンに関する情報を取得する。
+			-text => "exit",
+			-command => sub { $mw->destroy; &buttoninfo; },	←☆この関数の中に外で宣言した変数を持ち込めないようだ。
+		)->pack();
+	my %topButtonList = $top->packInfo();	# Topボタンに関する情報を取得する。
 	my $buttoninfo = 'null';
 	my $text = $mw->Label(
-				-textvariable => \$buttoninfo,
-			)->pack();
+			-textvariable => \$buttoninfo,
+		)->pack();
 
 	sub buttoninfo() {
 		$buttoninfo = "Top Button Info\n" . "-" x 30 . "\n";
@@ -13223,26 +13217,26 @@ sub method() {
 
 	# 以下、ウィジェット生成。
 	my $top = $mw->Button(
-				-text => "top",
-				-command => sub { exit },
-			)->pack();
+			-text => "top",
+			-command => sub { exit },
+		)->pack();
 	my $none = $mw->Button(
-				-text => "none",
-				-command => sub { exit },
-			)->pack();
+			-text => "none",
+			-command => sub { exit },
+		)->pack();
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { $mw->destroy },
-			)->pack(
-					-ipadx => 60,
-					-ipady => 60,
-				);
+			-text => "exit",
+			-command => sub { $mw->destroy },
+		)->pack(
+			-ipadx => 60,
+			-ipady => 60,
+		);
 	#$exit->packPropagate(0);	# ウィンドウの自動リサイズ停止できず。	←☆こっちでできると思うのだが・・・。
-	$mw->packPropagate(0);		# ウィンドウの自動リサイズ停止。
+	$mw->packPropagate(0);	# ウィンドウの自動リサイズ停止。
 	my $bottom = $mw->Button(
-				-text => "bottom",
-				-command => sub { exit }
-			)->pack();
+			-text => "bottom",
+			-command => sub { exit }
+		)->pack();
 	MainLoop;
 }
 &method();
@@ -13272,22 +13266,22 @@ sub method() {
 
 	# 以下、ウィジェット生成。
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { $mw->destroy }
-			)->pack(
-					-ipadx => 60,
-					-ipady => 60,
-				);
+			-text => "exit",
+			-command => sub { $mw->destroy }
+		)->pack(
+			-ipadx => 60,
+			-ipady => 60,
+		);
 	my $bottom = $mw->Button(
-				-text => "bottom",
-				-command => \&widgetinfo,
-			)->pack();
+			-text => "bottom",
+			-command => \&widgetinfo,
+		)->pack();
 	#my @slaveList = $bottom->packSlaves();	←☆これは取得できない(このウィジェットに属したウィジェットがないのだから当たり前)。
 	my @slaveList = $mw->packSlaves();
 	my $buttoninfo = 'null';
 	my $text = $mw->Label(
-				-textvariable => \$buttoninfo,
-			)->pack();
+			-textvariable => \$buttoninfo,
+		)->pack();
 
 	sub widgetinfo() {
 		$buttoninfo = "Buttonボタン情報\n" . "-" x 30 . "\n";
@@ -13331,31 +13325,38 @@ todo:
 ウィジェットは、**grid()** のオプション指定により、グリッドのセルに割り当てる。  
 **grid()** メソッドは、ウィジェットのリストを引数として受け取り、1度の実行でまとめて表示する。  
 
+<a name="practicaluseTkgeometrymanagementgridcontents"></a>
 * 目次。  
-  * [gridオプション](#practicaluseTkgeometrymanagementgridoption)  
-    * 特殊文字  
+  * [gridオプション](#practicaluseTkgeometrymanagementgriddetail)  
+    * 特殊文字(`-`・`x`・`^`)  
     * オプション  
-  * [行と列の連結](#practicaluseTkgeometrymanagementgridprocession)  
-  * [行と列の数](#practicaluseTkgeometrymanagementgridcountrocession)  
-  * [ウィジェットのフィル](#practicaluseTkgeometrymanagementgridWidgetfill)  
-  * [ウィジェットのパッド](#practicaluseTkgeometrymanagementgridWidgetpad)  
-  * [ウィジェットの親変更](#practicaluseTkgeometrymanagementgridWidgetin)  
-  * [ウィジェットの非表示](#practicaluseTkgeometrymanagementgridWidgetdel)  
-  * [ウィジェットの位置](#practicaluseTkgeometrymanagementgridWidgetposition)  
-  * [ウィジェットの伝播](#practicaluseTkgeometrymanagementgridMasterspread)  
-  * [スレーブ](#practicaluseTkgeometrymanagementgridservant)  
+  * [行と列の設定](#practicaluseTkgeometrymanagementgridmatrixestablishment)  
+    * gridColumnconfigure  
+    * gridRowconfigure  
+    * gridBbox  
+      todo: あり。  
+  * [ウィジェットの非表示(gridForget)](#practicaluseTkgeometrymanagementgridWidgetdel)  
+  * [ウィジェットの削除(gridRemove)](#practicaluseTkgeometrymanagementgridWidgetremove)  
+  * [ウィジェットの情報(gridInfo)](#practicaluseTkgeometrymanagementgridcatalog)  
+  * [ウィジェットの位置(gridLocation)](#practicaluseTkgeometrymanagementgridWidgetposition)  
+  * [ウィジェットの伝播(gridPropagate)](#practicaluseTkgeometrymanagementgridMasterspread)  
+    todo: あり。  
+  * [行と列の数(gridSize)](#practicaluseTkgeometrymanagementgridcountrocession)  
+  * [スレーブ(gridSlaves)](#practicaluseTkgeometrymanagementgridservant)  
 
 
+<a name="practicaluseTkgeometrymanagementgridsampleprogram"></a>
 <details><summary>プログラム例。</summary>
 
-以下、表示姿。
+以下、改造後の表示姿。
 ```text
-Button1 | Button1-Button1 | Button1-Button2 |
-Button2 |                 | Button2-Button2 |	←☆空きがある。
-Button3 | Button3-Button1 | Button3-Button2 |
-                   exit                     |	←☆端から端までexitボタンが締めている。
+| Button1-0 |       Button1-2       |
+|    空     | Button2-1 | Button2-2 |	←☆左端は空いているように見えるが、下記のプログラム上、ラベルがある。
+| Button3-0 | Button2-1 |    空     |	←☆右端は本当に空いている。
+|               exit                |	←☆端から端までexitボタンが占めている。
 ```
 gridは、packよりも奥が深く、プログラミング前の設計に頭を使う必要がある。  
+記号の使う場所で埋まり方が変わってくる。  
 
 
 以下、プログラム例。
@@ -13369,105 +13370,1142 @@ sub guiGrid() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "Button1",
+			-text => "Button1-0",
+			-command => sub { exit },
+		)->grid(
+#			$mw->Button(
+#				-text => "Button1-1",
+#				-command => sub { exit },
+#			),
+#			"-",	←☆1-0ボタンで埋まってしまう。
+			$mw->Button(
+				-text => "Button1-2",
 				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-					-text => "Button1-Button1",
-					-command => sub { exit },
-				),
-				$mw->Button(
-					-text => "Button1-Button2",
-					-command => sub { exit },
-				),
-			);
+			),
+			"-",	# 1-2ボタンで埋まってくれる。
+			-sticky => "nsew",	# 余白を埋める。
+		);
+	$mw->Label(
+			#-text => "",
+		)->grid(
+			$mw->Button(
+				-text => "Button2-1",
+				-command => sub { exit },
+			),
+			$mw->Button(
+				-text => "Button2-2",
+				-command => sub { exit },
+			),
+			-sticky => "nsew",	# 余白を埋める。
+		);
 	$mw->Button(
-				-text => "Button2",
-				-command => sub { exit },
-			)->grid(
-				"x",	# グリッドのセルを空ける。
-				$mw->Button(
-					-text => "Button2-Button2",
-					-command => sub { exit },
-				),
-			);
+			-text => "Button3-0",
+			-command => sub { exit },
+		)->grid(
+#			$mw->Button(
+#				-text => "Button3-1",
+#				-command => sub { exit },
+#			),
+			"^",	# ボタンが上下(ここ)に埋まる。
+#			$mw->Button(
+#				-text => "Button3-2",
+#				-command => sub { exit },
+#			),
+			#"-",	←☆3-2ボタンが無いため、空指定をする必要が無い(むしろ、指定した場合エラーになる)。
+			-column => 0,
+			-row => 2,
+		);
 	$mw->Button(
-				-text => "Button3",
-				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-					-text => "Button3-Button1",
-					-command => sub { exit },
-				),
-				$mw->Button(
-					-text => "Button3-Button2",
-					-command => sub { exit },
-				),
-			);
-	$mw->Button(
-				-text => "exit",
-				-command => sub { exit },
-			)->grid(
-				"-",
-				"-",
-				-sticky => "nsew",	# 余白をボタンで埋める。
-			);
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			"-",
+			"x",
+			-sticky => "nsew",	# 左の余白をボタンで埋める。
+		);
 	MainLoop;
 }
 &guiGrid();
 ```
-まだ、全く分かっていない状態。  
+まだ、分かっていない状態。  
+
+以下、改造前の表示姿。
+```text
+| Button1-0 | Button1-1 | Button1-2 |
+| Button2-0 | Button2-1 | Button2-2 |
+| Button3-0 | Button3-1 | Button3-2 |
+|               exit                |
+```
+
+<details><summary>改造前のプログラム原本。</summary>
+
+```perl
+use v5.24;
+use Tk;
+
+sub guiGrid() {
+	my $mw = MainWindow->new;
+	$mw->title("Grid Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "Button1-0",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+				-text => "Button1-1",
+				-command => sub { exit },
+			),
+			#"-",
+			$mw->Button(
+				-text => "Button1-2",
+				-command => sub { exit },
+			),
+			#"-",
+			-sticky => "nsew",	# 余白を埋める。
+		);
+	$mw->Button(
+			-text => "Button2-0",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+				-text => "Button2-1",
+				-command => sub { exit },
+			),
+			$mw->Button(
+				-text => "Button2-2",
+				-command => sub { exit },
+			),
+			-sticky => "nsew",	# 余白を埋める。
+		);
+	$mw->Button(
+			-text => "Button3-0",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+				-text => "Button3-1",
+				-command => sub { exit },
+			),
+			$mw->Button(
+				-text => "Button3-2",
+				-command => sub { exit },
+			),
+		);
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			"-",
+			"-",
+			-sticky => "nsew",	# 左の余白をボタンで埋める。
+		);
+	MainLoop;
+}
+&guiGrid();
+```
+
+</details>
 
 </details>
 
 
-<a name="practicaluseTkgeometrymanagementgridoption"></a>
-##### ジオメトリマネージャGridのオプション
+<a name="practicaluseTkgeometrymanagementgriddetail"></a>
+##### ジオメトリマネージャGridの詳細
+
+* オプション  
+  * [特殊文字](#practicaluseTkgeometrymanagementgriddetailspecialcharacter)([`-`](#practicaluseTkgeometrymanagementgridoptionspecialcharacterminus)・[`x`](#practicaluseTkgeometrymanagementgridoptionspecialcharacterx)・[`^`](#practicaluseTkgeometrymanagementgridoptionspecialcharactercaret))  
+  * [オプション](#practicaluseTkgeometrymanagementgriddetailoption)(
+  [`-column`](#practicaluseTkgeometrymanagementgriddetailoptioncolumn)・
+  [`-row`](#practicaluseTkgeometrymanagementgriddetailoptionrow)・[`-columnspan`](#practicaluseTkgeometrymanagementgriddetailoptioncolumnspan)・[`-rowspan`](#practicaluseTkgeometrymanagementgriddetailoptionrowspan)・[`-sticky`](#practicaluseTkgeometrymanagementgriddetailoptionsticky)・[`-in`](#practicaluseTkgeometrymanagementpackprint)・[`-ipadx`](#practicaluseTkgeometrymanagementpackoptionin)・[`-ipady`](#practicaluseTkgeometrymanagementpackoptionin)・[`-padx`](#practicaluseTkgeometrymanagementpackoptionin)・[`-pady`](#practicaluseTkgeometrymanagementpackoptionin))  
+
+[目次に戻る](#practicaluseTkgeometrymanagementgridcontents)  
 
 
-<a name="practicaluseTkgeometrymanagementgridoption"></a>
-###### Gridオプション-特殊文字
+<a name="practicaluseTkgeometrymanagementgriddetailspecialcharacter"></a>
+###### Grid-特殊文字
+上記の[プログラム例](#practicaluseTkgeometrymanagementgridsampleprogram)をもとに説明する。  
+
+* 特殊文字。  
+  * [**-**(負記号)](#practicaluseTkgeometrymanagementgridoptionspecialcharacterminus)  
+    ウィジェットをこの記号の左部分を埋める。  
+  * [**x**](#practicaluseTkgeometrymanagementgridoptionspecialcharacterx)  
+    この記号のセル部分を空にする。  
+  * [**^**](#practicaluseTkgeometrymanagementgridoptionspecialcharactercaret)  
+    ウィジェットをこの記号の上セルを埋める。  
+    **can't find slave to extend with "^". at Widget.pm line 1236.** のエラーが発生する。  
+    その理由は、利用場所の上のセルを空けておく必要がある。  
+
+<a name="practicaluseTkgeometrymanagementgridoptionspecialcharacterminus"></a>
+<details><summary>-記号使用例。</summary>
+
+以下、抜粋。
+```perl
+$mw->Button(
+		-text => "Button1-0",
+		-command => sub { exit },
+	)->grid(
+		$mw->Button(
+			-text => "Button1-2",
+			-command => sub { exit },
+		),
+		"-",	# 1-2ボタンで埋まってくれる。
+		-sticky => "nsew",	# 余白を埋める。
+	);
+```
+ここで使われている`"-"`は、負記号であり、この文字を使った部分を他のウィジェットで埋めることを意味する。  
+そのため、**Button2-2**ボタンは、左右に広がっていた。  
+ここで難しいのは、**Button2-2**を消した場合、**Button2-2**の右側が縮められてしまうと言うこと。  
+
+</details>
+
+<a name="practicaluseTkgeometrymanagementgridoptionspecialcharacterx"></a>
+<details><summary>x記号使用例。</summary>
+
+以下、抜粋。
+```perl
+$mw->Button(
+		-text => "exit",
+		-command => sub { exit },
+	)->grid(
+		"-",
+		"x",	←☆今回は、これのこと。
+		-sticky => "nsew",	# 左の余白をボタンで埋める。
+	);
+```
+ここで使われている`"x"`は、ウィジェットが配置されるべき場所を空けたままにしておくことを意味する。  
+そのため、**exit**ボタンの右側は開いている。  
+余談だが、全ての右側が空いているのではなく、本当に右端が空いているのは、"-"で中間部分を埋めているため、ボタン2個分の幅を取り、3個分目が空になっている。  
+ここの3個分目にも"-"を指定した場合、exitボタンで埋まってしまう。  
+
+</details>
+
+<a name="practicaluseTkgeometrymanagementgridoptionspecialcharactercaret"></a>
+<details><summary>^記号使用例。</summary>
+
+以下、抜粋。
+```perl
+$mw->Button(
+		-text => "Button3-0",
+		-command => sub { exit },
+	)->grid(
+		"^",	# ボタンが上下(ここ)に埋まる。
+		-column => 0,
+		-row => 2,
+	);
+```
+ここで使われている`"^"`は、ここにウィジェットが広がってくる。  
+今回は、上のセルから降りてきたが、指定方法を変えた場合、下のセルが迫ってくる。  
+
+ここで言う空けるというのは、[x](#practicaluseTkgeometrymanagementgridoptionspecialcharacterx)記号を使って空けるのではなく、何も指定しないこと。  
+もし、何かしらの指定がある場合は、**can't find slave to extend with "^". at perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/Tk/Widget.pm line 1236.** と言うエラーが発生する。  
+エラー内容が不適切だと思うのだが、どうだろう(空きがあるとか埋まっているとか、何かしらの表現があるだろうに・・・英語圏の人にはこれで十分か？それとも私の技術力不足か？)。  
 
 
-<a name="practicaluseTkgeometrymanagementgridoption"></a>
-###### Gridオプション-オプション
+</details>
 
 
-<a name="practicaluseTkgeometrymanagementgridprocession"></a>
-##### Gridの行と列の連結。
+<a name="practicaluseTkgeometrymanagementgriddetailoption"></a>
+###### Grid-オプション
+
+* オプション  
+  * [`-`](#practicaluseTkgeometrymanagementgriddetailspecialcharacter)  
+    上記で説明済み。  
+  * [`x`](#practicaluseTkgeometrymanagementgriddetailspecialcharacter)  
+    上記で説明済み。  
+  * [`^`](#practicaluseTkgeometrymanagementgriddetailspecialcharacter)  
+    上記で説明済み。  
+  * [`-column => n`](#practicaluseTkgeometrymanagementgriddetailoptioncolumn)  
+    ウィジェットを配置するセルの列を指定する(**n >= 0**)。  
+  * [`-row => m`](#practicaluseTkgeometrymanagementgriddetailoptionrow)  
+    ウィジェットを配置するセルの行を指定する(**m >= 0**)。  
+  * [`-columnspan => n`](#practicaluseTkgeometrymanagementgriddetailoptioncolumnspan)  
+    上記 **-column** で指定した**列**を先頭とし、複数**列**にまたがってウィジェットを配置する場合の**列**の数を指定する。  
+    要は、列の拡張。  
+  * [`-rowspan => m`](#practicaluseTkgeometrymanagementgriddetailoptionrowspan)  
+    上記 **-row** で指定した**行**を先頭とし、複数**行**にまたがってウィジェットを配置する場合の**行**の数を指定する。  
+    要は、行の拡張。  
+    todo: 使い方が分からない。  
+  * [`-sticky => 文字列`](#practicaluseTkgeometrymanagementgriddetailoptionsticky)  
+    **n**・**s**・**e**・**w**を含む文字列。  
+    指定した辺にウィジェットが接する。  
+  * [`-in => ウィジェット名`](#practicaluseTkgeometrymanagementpack)  
+    Packジオメトリマネージャと同じ。  
+    親ウィジェットを指定し、そこに配置する。  
+    `-in => $otherwindow`  
+  * [`-ipadx => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
+    Packジオメトリマネージャと基本は同じだが、微妙に異なる(ウィジェットへの大きさ指定ではなく、セルに対して指定する)。  
+    ウィジェット内部のx方向の余白を指定する。  
+  * [`-ipady => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
+    Packジオメトリマネージャと基本は同じだが、微妙に異なる(ウィジェットへの大きさ指定ではなく、セルに対して指定する)。  
+    ウィジェット内部のy方向の余白を指定する。  
+  * [`-padx => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
+    Packジオメトリマネージャと基本は同じだが、微妙に異なる(ウィジェットへの大きさ指定ではなく、セルに対して指定する)。  
+    ウィジェットとのx方向の余白を指定する。  
+  * [`-pady => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
+    Packジオメトリマネージャと基本は同じだが、微妙に異なる(ウィジェットへの大きさ指定ではなく、セルに対して指定する)。  
+    ウィジェットとのy方向の余白を指定する。  
 
 
-<a name="practicaluseTkgeometrymanagementgridWidgetfill"></a>
-##### Gridのウィジェットのフィル
+<a name="practicaluseTkgeometrymanagementgriddetailoptioncolumn"></a>
+* Gridオプション-column  
+指定列にウィジェットを配置するためのオプション。  
+
+以下、6列目に配置するプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+		);
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			-column => 5,
+		);
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、表示姿。
+```text
+| ---- | ---- | ---- | ---- |      |
+|                             exit |	←☆左側が何も無い状態で、突然exitボタンが現れることになる。
+```
+間違いではない表示だが、0はじまりなので、もうひとつ右側にずれるだろう。  
+
+
+<a name="practicaluseTkgeometrymanagementgriddetailoptionrow"></a>
+* Gridオプション-row  
+指定行にウィジェットを配置するためのオプション。  
+
+以下、2行目に配置するプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "----",
+		)->grid();
+	$mw->Button(
+			-text => "----",
+		)->grid();
+	$mw->Button(
+			-text => "----",
+		)->grid();
+	$mw->Button(
+			-text => "----",
+		)->grid();
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			-column => 1,	←☆左から2番目の列指定。
+			-row => 2,	←☆上から3番目の行指定。
+		);
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、表示姿。
+```text
+| ---- |      |
+| ---- |      |
+| ---- | exit |	←☆上下側が何も無い状態で、突然exitボタンが現れることになる。
+| ---- |      |
+```
+
+
+<a name="practicaluseTkgeometrymanagementgriddetailoptioncolumnspan"></a>
+* Gridオプション-columnspan  
+複数の列に跨いだ配置をする。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+		);
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,	# ボタン2つ分の領域を使う。
+			#-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
+		);
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、表示姿。
+```text
+| ---- | ---- | ---- | ---- |
+|空| exit |  空  | EXIT | 空|	←☆ボタンがそれぞれ中央に寄っている。
+```
+
+
+<a name="practicaluseTkgeometrymanagementgriddetailoptionrowspan"></a>
+* Gridオプション-rowspan  
+複数の行に跨いだ配置をする。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+		);
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			-rowspan => 2,
+		);
+	$mw->Button(
+			-text => "----",
+		)->grid(
+			-column => 1,
+			-row => 3,
+		);
+	MainLoop;
+}
+&guiColumn();
+```
+上記のプログラムでは動いてくれない。  
+
+以下、表示姿。
+```text
+| ---- |      |
+| exit |      |
+|      | ---- |	←☆exitボタンが下段までくると思っていたのだが、微動だにしない。
+```
+
+todo:
+**rowspan**について調べる。  
+
+
+<a name="practicaluseTkgeometrymanagementgriddetailoptionsticky"></a>
+* Gridオプション-sticky  
 セルにおけるウィジェットのフィルについて。  
+Packジオメトリマネージャには、**fill**や**expand**を用いて、ウィジェットを広げたが、Gridジオメトリマネージャにはそれがない。  
+その代わりに、**sticky**がある。  
+これは、どの辺に対してウィジェットを広げるかを指示するためのオプションになる。  
 
 
-<a name="practicaluseTkgeometrymanagementgridWidgetpad"></a>
-##### Gridのウィジェットのパッド
+上辺に対して広げるには、**n**を指定する。  
+ウィジェットの高さをセルの高さに合わせ、幅は最小限にするには、**ns**を指定する。  
+
+以下、辺の位置。
+```text
+    n
+w       e
+    s
+```
 
 
-<a name="practicaluseTkgeometrymanagementgridWidgetin"></a>
-##### Gridの異なる親ウィジェット指定
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+		);
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,	# ボタン2つ分の領域を使う。
+			-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
+		);
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、表示姿。
+```text
+| ---- | ---- | ---- | ---- |
+|    exit     |    EXIT     |	←☆ボタンが左右に埋まっている。
+```
+
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishment"></a>
+##### Gridの行と列の設定
+メソッドを用いて、各ウィジェットの設定を変更することができる。  
+
+* [メソッド](#practicaluseTkgeometrymanagementgridmatrixestablishmentsample)  
+  オプション一覧：**-weight**・**-minsize**・**pad**  
+  * 列用メソッド名：**gridColumnconfigure**  
+  * 行用メソッド名：**gridRowconfigure**  
+
+* オプション  
+  設定値単位を指定せずに使う場合は、[ピクセル](#practicaluseTksummarydenomination)になる。  
+  * [重み変更](#practicaluseTkgeometrymanagementgridmatrixestablishmentweight)
+    **-weight**  
+  * [最小値設定](#practicaluseTkgeometrymanagementgridmatrixestablishmentminsize)
+    **-minsize**  
+  * [パッド](#practicaluseTkgeometrymanagementgridmatrixestablishmentpad)
+    **-pad**  
+  * -uniform  
+    これ何？  
+
+* バウンディングボックスメソッド  
+  [**gridBbox**](#practicaluseTkgeometrymanagementgridmatrixestablishmentgridbbox)  
+  todo: バウンディングボックスが何かを調べる。  
+
+[目次に戻る](#practicaluseTkgeometrymanagementgridcontents)  
+
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentsample"></a>
+以下、メソッド利用例プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
+	my @column = $mw->gridColumnconfigure(0);	# 現在のオプションとそれに対する値を取得する(列)。
+	my @row    = $mw->gridRowconfigure(0)   ;	# 現在のオプションとそれに対する値を取得する(行)。
+	say '@column：' . "@column";	# @column：-minsize 0 -pad 0 -uniform  -weight 0
+	say '@row：'    . "@row"   ;	# @row   ：-minsize 0 -pad 0 -uniform  -weight 0
+
+	my $column_pad = $mw->gridColumnconfigure(0, -pad);	# 第2引数にオプション名を付けた場合、その値を取得する。
+	say '$column_pad：' . "$column_pad";	# $column_pad：0
+
+    # 以下、起動時の最小ウィンドウ設定例）
+	$mw->gridColumnconfigure(0, -minsize => 500);	# 設定変更には、指定列・オプション名とその値を付ける。
+	$mw->gridRowconfigure(0, -minsize => 300);	# 設定変更には、指定行・オプション名とその値を付ける。
+	MainLoop;
+}
+&guiConfigure();
+```
+
+以下、表示姿。
+```text
+| ---------------- | ---- |
+|       exit       | EXIT |
+```
+大きさ比率が可笑しいぞ。  
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentweight"></a>
+**-weight**  
+ウィンドウ分割時の列と行に割り当てる領域を指定する。  
+
+**gridColumnconfigure**メソッドで使用した場合、指定**列**の相対的な**列**間の最小列幅が整数で設定される。  
+**gridRowconfigure**メソッドで使用した場合、指定**行**の相対的な**行**間の最小行幅が整数で設定される。  
+
+以下、重み付けを設定したプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "topLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "topRight",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
+	$mw->Button(
+			-text => "underLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "underRight",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
+
+	$mw->gridColumnconfigure(1, -weight => 5);	# 列への重み付け。	←☆Rightボタン(左から2番目の列)
+	$mw->gridRowconfigure(   0, -weight => 1);	# 行への重み付け。	←☆上段のボタン(Top行)
+	MainLoop;
+}
+&guiConfigure();
+```
+
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentminsize"></a>
+**-minsize**  
+列の最小幅・行の最小高さを設定する。  
+同時設定も可能。  
+
+**gridColumnconfigure**メソッドで使用した場合、指定**列**の最小列幅がピクセルで設定される。  
+**gridRowconfigure**メソッドで使用した場合、指定**行**の最小行幅がピクセルで設定される。  
+
+以下、最小値設定したプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "topLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "topRight",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
+	$mw->Button(
+			-text => "underLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "underRight",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
+
+	$mw->gridColumnconfigure(1, -minsize => 500);	# 列への最小幅設定。	←☆Rightボタン(左から2番目の列)
+	$mw->gridRowconfigure(   0, -minsize => 100);	# 行への最小高さ設定。	←☆上段のボタン(Top行)
+	MainLoop;
+}
+&guiConfigure();
+```
+
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentpad"></a>
+**-pad**  
+他のパッドと同じように、余白作成をする。  
+今回のパッドは、ウィジェットの外側に付ける。  
+
+**gridColumnconfigure**メソッドで使用した場合、もっとも**列**幅のあるウィジェットを基準に加えられる**横**方向の余白が設定される。  
+**gridRowconfigure**メソッドで使用した場合、もっとも**行**高のあるウィジェットを基準に加えられる**縦**方向の余白が設定される。  
+
+以下、最小値設定したプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "topLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "topRight",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
+	$mw->Button(
+			-text => "underLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "underRight",
+					-command => sub { exit },
+				),
+			#-sticky => "news",
+		);
+
+	$mw->gridColumnconfigure(1, -pad => 500);	# 列へのパッド設定。	←☆Rightボタン(左から2番目の列)
+	$mw->gridRowconfigure(   0, -pad => 100);	# 行へのパッド設定。	←☆上段のボタン(Top行)
+	MainLoop;
+}
+&guiConfigure();
+```
+
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentgridbbox"></a>
+**gridBbox**  
+バウンディングボックスを得るためのメソッドなのだが、バウンディングボックスとはなんぞや。  
+
+以下、バウンディングボックス設定したプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "topLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "topRight",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
+	$mw->Button(
+			-text => "underLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "underRight",
+					-command => sub { exit },
+				),
+			#-sticky => "news",
+		);
+
+	my ($xoffset, $yoffset, $width, $height) = $mw->gridBbox(0, 2);	# 2行0列のセルからバウンディングボックスを求めている。
+	say "$xoffset";	# 0	x座標のオフセット
+	say "$yoffset";	# 0	y座標のオフセット
+	say "$width";	# 0	セルの幅
+	say "$height";	# 0	セルの高さ
+	MainLoop;
+}
+&guiConfigure();
+```
+何なのか全く分からない。  
+ウィンドウの大きさを変更した場合にバウンディングボックスの値も変わるはずなのだが、よく分かっていないのか、変わらない。  
 
 
 <a name="practicaluseTkgeometrymanagementgridWidgetdel"></a>
 ##### Gridのウィジェット非表示
+ウィジェットを非表示にするため、消えたように見えるが、実際は存在する。  
+**gridForget**メソッド。  
+※非表示にした場合、オプション設定は全て初期化される。  
+再表示方法が分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	my $deleteButton;
+	$mw->Button(
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+			$deleteButton = $mw->Button(
+					-text => "delete",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+		);
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,
+			-sticky => "news",
+		);
+	$deleteButton->gridForget();	←☆非表示メソッド。
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、表示姿。
+```text
+| ---- | ---- | | ---- |	←☆中途半端に消えている。
+|    exit     |  EXIT  |
+```
+
+
+<a name="practicaluseTkgeometrymanagementgridWidgetremove"></a>
+##### Gridのウィジェット削除(非表示)
+ウィジェットを削除するが、消えたように見えるだけであり、実際は存在する・・・ようだ。  
+**gridRemove**メソッド。  
+※非表示にした場合、オプション設定は全て初期化される。  
+再表示方法が分からない。  
+むしろ、[非表示メソッド](#practicaluseTkgeometrymanagementgridWidgetdel)との違いが分からない。  
+
+以下、削除前の姿。
+```text
+| ---- | ---- | delete | ---- |
+|    exit     |      EXIT     |
+```
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	my $deleteButton;
+	$mw->Button(
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+			$deleteButton = $mw->Button(
+					-text => "delete",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+		);
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,
+			-sticky => "news",
+		);
+	$deleteButton->gridRemove();	←☆削除メソッド。
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、削除後の姿。
+```text
+| ---- | ---- | | ---- |	←☆中途半端に消えているため、ボタンの配置位置が崩れている。
+|    exit     |  EXIT  |
+```
+
+
+<a name="practicaluseTkgeometrymanagementgridcatalog"></a>
+##### Gridのウィジェット情報
+指定ウィジェットのオプション情報を取得する。  
+**gridInfo**メソッドを用いる。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	my $infoButton;
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$infoButton = $mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,	# ボタン2つ分の領域を使う。
+			-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
+		);
+	my @info = $infoButton->gridInfo();	←☆メソッド利用。
+	say "@info";
+	MainLoop;
+}
+&guiColumn();
+```
+出力結果：
+**-in MainWindow=HASH(0x7f880225d3a8) -column 2 -row 0 -columnspan 2 -rowspan 1 -ipadx 0 -ipady 0 -padx 0 -pady 0 -sticky nesw**  
+
+todo:
+各ウィジェットの設定を変更できるようにすること。  
+ただ、これは、Packではできたというだけで、Gridでは出来ない可能性が高い。  
 
 
 <a name="practicaluseTkgeometrymanagementgridWidgetposition"></a>
 ##### Gridのウィジェットの位置
+指定する **(x, y)** の座標に最も近いウィジェットの列と行のインデックスを返す。  
+`$mw->gridLocation($x, $y);`  
+そもそも、そこに何を当てはめればいいのかわからい。  
+ウィンドウもしくはフレームから外れる場合は、-1が返ってくる。  
+
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	my $infoButton;
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$infoButton = $mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,	# ボタン2つ分の領域を使う。
+			-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
+		);
+	my ($column, $row) = $mw->gridLocation(0, 0);	# exitボタンだと思っていたが、違うようだ。
+	say '$column：' . $column;	# 0
+	say '$row：'    . $row   ;	# 0
+	my ($column, $row) = $mw->gridLocation(0, 1);	# EXITボタンだと思っていたが、違うようだ。
+	say '$column：' . $column;	# 0
+	say '$row：'    . $row   ;	# 0
+	my ($column, $row) = $mw->gridLocation(1, 0);
+	say '$column：' . $column;	# 0	←☆想定値ではあるが、設定が反映されていない。
+	say '$row：'    . $row   ;	# 0	←☆想定値ではあるが、設定が反映されていない。
+	my ($column, $row) = $mw->gridLocation(1, 1);
+	say '$column：' . $column;	# 0	←☆想定値ではあるが、設定が反映されていない。
+	say '$row：'    . $row   ;	# 0	←☆想定値ではあるが、設定が反映されていない。
+	MainLoop;
+}
+&guiColumn();
+```
+
+todo:
+無理。  
+何を当てはめても0が返ってくるのは先に進めない。  
 
 
 <a name="practicaluseTkgeometrymanagementgridMasterspread"></a>
 ##### Gridの伝播
+packPropagateと同様のメソッドに、**gridPropagate**メソッドがある。  
+これは、引数に偽を与えた場合、サイズに関する情報が親ウィジェットへの伝播が抑止される。  
+通常(何もしなければ)伝播する(1が設定されているため)。  
+
+これだけでは絶対に気づかない(影響するプログラムの記載が必要)。  
+`$メインウィンドウ->gridPropagate(-1);`  
+0を設定するのが言い？  
+それでも変わらず。  
+
+※高度な技術が必要なため、プログラム例はない。  
+todo:
+メインウィンドウのなかにメインウィンドウを配置して、子メインウィンドウに設定するのだと思っている。  
 
 
 <a name="practicaluseTkgeometrymanagementgridcountrocession"></a>
 ##### Gridの行と列の数。
+ウィジェットを配置しているグリッドの大きさは、**gridSize**メソッドを使う。  
+
+以下のプログラムは、[ウィジェットの非表示](#practicaluseTkgeometrymanagementgridWidgetdel)の使い回し。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	my $deleteButton;
+	$mw->Button(
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+			$deleteButton = $mw->Button(
+					-text => "delete",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+		);
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,
+			-sticky => "news",
+		);
+	my ($column, $row) = $mw->gridSize();	←☆ここでメソッド利用。
+    #     列      行
+
+	say '$column：' . "$column";	# 4
+	say '$row：'    . "$row"   ;	# 2
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、表示姿。
+```text
+| ---- | ---- |delete| ---- |
+|    exit     |    EXIT     |
+```
+4列・2行ということだろう。  
+
+グリッドの特徴として、この得られた場所内にウィジェットを配置する必要がないと言うこと。  
+範囲外にウィジェットを指定した場合、このサイズが大きくなるだけのこと。  
 
 
 <a name="practicaluseTkgeometrymanagementgridservant"></a>
 ##### Gridのスレーブ
+メインウィンドウもしくは、フレームに配置されているウィジェットを知る方法。  
+メソッド名：**gridSlaves**  
+
+* 調査方法。  
+  * `$mw->gridSlaves(空);`  
+    ウィジェットの一覧を取得する。  
+  * `$mw->gridSlaves( -row => ウィジェットの配置場所, -column => ウィジェットの配置場所 );`  
+    指定したウィジェットを取得する。  
+    **-row**だけの場合、指定**行**ウィジェット一覧を取得する。  
+    **-column**だけの場合、指定**列**ウィジェット一覧を取得する。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	my $infoButton;
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$infoButton = $mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
+	my @slaves = $mw->gridSlaves();
+	foreach my $slave ( @slaves ) {
+		say $slave;	# ウィジェット一覧
+			# Tk::Button=HASH(0x7ffe6728b3e0)
+			# Tk::Button=HASH(0x7ffe6728b0f8)
+	}
+	say "-" x 30;
+	my @info = $mw->gridInfo();
+	foreach my $slave ( @info ) {
+		say $slave;	# ウィジェット一覧
+			# メインウィンドウ情報は取得できない。
+	}
+	my @infos = $infoButton->gridInfo();
+	foreach my $info ( @infos ) {
+		say $info;	# 個別ウィジェットの情報。
+			# 細かい個別ウィジェット情報が出てくる。
+	}
+	MainLoop;
+}
+&guiColumn();
+```
+[インフォメソッド](#practicaluseTkgeometrymanagementgridcatalog)との違いがあるのかと思ったら全く違った。  
+向こうは個別ウィジェットの情報であり、こちらは、ウィンドウ(もしくはフレーム)に付随するウィジェット情報だった。  
 
 
 <a name="practicaluseTkgeometrymanagementplace"></a>
@@ -13488,34 +14526,34 @@ sub guiPlace() {
 
 	# 以下、ウィジェット生成。
 	$mw->Label(
-				-text => "Label",
-			)->place(
-				-x => 25,
-				-y => 30,
-			);	# ラベル。
+			-text => "Label",
+		)->place(
+			-x => 25,
+			-y => 30,
+		);	# ラベル。
 	$mw->Checkbutton(
-				-text => "check1",
-			)->place(
-				-x => 45,
-				-y => 45,
-				-height => 30,
-				-width => 30,
-			);		# チェックボタン1つ目。
+			-text => "check1",
+		)->place(
+			-x => 45,
+			-y => 45,
+			-height => 30,
+			-width => 30,
+		);	# チェックボタン1つ目。
 	$mw->Checkbutton(
-				-text => "check2",
-			)->place(
-				-x => 65,
-				-y => 60,
-				-height => 30,
-				-width => 30,
-			);		# チェックボタン2つ目。
+			-text => "check2",
+		)->place(
+			-x => 65,
+			-y => 60,
+			-height => 30,
+			-width => 30,
+		);	# チェックボタン2つ目。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->place(
-				-x => 85,
-				-y => 75,
-			);		# 終了ボタン。
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 85,
+			-y => 75,
+		);	# 終了ボタン。
 	MainLoop;
 }
 &guiPlace();
@@ -13525,48 +14563,472 @@ sub guiPlace() {
 
 </details>
 
-* 目次。  
+* 大まかな目次。  
   * [placeオプション](#practicaluseTkgeometrymanagementplaceoption)  
-    以下のオプションは、Packのオプションとちょっとズレた意味合いがあるはず。  
-    * [アンカー](#practicaluseTkgeometrymanagementplaceoptionanchor)  
-    * [幅と高さ](#practicaluseTkgeometrymanagementplaceoptionpadxy)  
-    * [枠](#practicaluseTkgeometrymanagementplaceoptionipadxy)  
-  * [place絶対座標](#practicaluseTkgeometrymanagementplaceabsolutecoordinates)  
-  * [place相対座標](#practicaluseTkgeometrymanagementplacerelativecoordinates)  
+    * [ウィジェットの相対位置決め。](#practicaluseTkgeometrymanagementplaceoptionpadxy)  
+    * [ウィジェットの絶対位置決め。](#practicaluseTkgeometrymanagementplaceoptionxy)  
+    * [ウィジェットの(相対・絶対)大きさ決め。](#practicaluseTkgeometrymanagementplaceoptionpadxy)  
   * [placeメソッド](#practicaluseTkgeometrymanagementplacemethod)  
 
 
 <a name="practicaluseTkgeometrymanagementplaceoption"></a>
 ##### ジオメトリマネージャPlaceのオプション
 
+* オプション一覧  
+  * [`-anchor`](#practicaluseTkgeometrymanagementplaceoptionanchor)  
+    ウィジェットの仮止め位置に鋲を打ち込む(その仮止めを基準に、他のオプションで今回のウィジェットを動かす)。  
+  * [`-bordermode`](#practicaluseTkgeometrymanagementplaceoptionipadxy)  
+    ウィンドウの枠の部分を座標系の一部として含めるか決める。  
+  * [`-height`・`-width`・`-relheight`・`-relwidth`](#practicaluseTkgeometrymanagementplaceoptionpadxy)  
+    ウィジェットの幅と高さを変更する。  
+  * [`-x`・`-y`](#practicaluseTkgeometrymanagementplaceoptionxy)  
+    ウィジェット配置の座標を指定値のまま用いる。  
+  * [`-relx`・`-rely`](#practicaluseTkgeometrymanagementplaceoptionrelxrely)  
+    ウィジェット配置の座標を親ウィジェット全体に対する割合で指定する。  
+  * [`-in`](#practicaluseTkgeometrymanagementplaceoptionin)  
+    子ウィジェットを指定ウィジェットの中に配置する。  
+    しかし、相対的な座標・大きさは、親ウィジェットを元にする。  
+
 
 <a name="practicaluseTkgeometrymanagementplaceoptionanchor"></a>
 ###### Placeオプション-アンカー
+[Pack](#practicaluseTkgeometrymanagementpackoptionanchor)に似た挙動を取る。  
+今回は、指定座標点にウィジェットのアンカー位置を決める。  
+
+以下、座標点の大まかな位置。
+```text
+nw      n       ne
+
+w     center    e
+
+sw      s       se
+```
+
+以下、有効値。
+```perl
+-anchor =>
+        'n'|
+        's'|
+        'w'|
+        'e'|
+        'center'|	←☆デフォルト値。
+        'nw'|
+        'ne'|
+        'sw'|
+        'se'|
+```
+
+以下、プログラム例）
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+			-height => 50,
+			-width => 80,
+		);	# ボタン。
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+			-height => 50,
+			-width => 90,
+			-anchor => 'n',
+		);	# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+このオプションを使ったことで、先に宣言したウィジェットの位置に合うようになった(`'n'`指定)。  
+~~その位置というのが**w**の延長であり、指定した**n**ではない~~。  
+また、これもPackと同じように、このオプション単体では意味を成さないのだろう。  
+
+以下、表示姿。
+```text
+|                |
+|    |Button|    |
+|   |->exit<-|   |	←☆anchorオプションが無い場合、もっと右に寄っている。
+|                |
+|                |
+```
+
+
+<a name="practicaluseTkgeometrymanagementplaceoptionipadxy"></a>
+###### Placeオプション-枠(bordermode)
+基本的に、枠の内部が座標の位置になるが、枠そのものを座標位置にすることができる。  
+そのため、枠にかぶせる理由は分からないが、オプション値を変更することで、1〜2ピクセルほど枠を基準にすることで、本来の内部からずらすことができる(極端な表現をするならば、文字切れが発生する)。  
+
+以下、有効値。
+```perl
+-bordermode =>
+        'inside'|	←☆デフォルト値。
+        'outside'|
+        'ignore'|
+```
+
+* 機能  
+  * inside  
+    境界内部に配置する(?)。  
+  * outside  
+    枠の部分も含めて座標系の一部と見なす。  
+  * ignore  
+    枠の部分はウィンドウシステムが管理する領域として扱う。  
+
+ただ、極端な話が必要なほど無駄な配慮になる。  
+（目をこらさなければ気づかないどころか、見比べても気づかないほどだろう）。  
 
 
 <a name="practicaluseTkgeometrymanagementplaceoptionpadxy"></a>
 ###### Placeオプション-幅と高さ
+ウィジェットの幅と高さを決める方法は、3種類ある。  
+
+* 種類  
+  * ウィジェットに大きさを決めさせる。  
+    オプションを使わないことで、自動で決まる。  
+  * 幅または高さを[絶対座標系](#practicaluseTkgeometrymanagementplaceoptionheightwidth)の値で指定する。  
+    `-height`・`-width`を用いる。  
+  * 幅または高さを[相対座標系](#practicaluseTkgeometrymanagementplaceoptionrelheightrelwidth)の値で指定する。  
+    `-relheight`・`-relwidth`を用いる。  
+    1を指定することで、親と同じ大きさになる(ゆえに、通常は浮動小数点指定をする)。  
+
+<a name="practicaluseTkgeometrymanagementplaceoptionheightwidth"></a>
+以下、絶対座標系の値を用いたプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+			-height => 50,	# 絶対座標系の値
+			-width => 80,	# 絶対座標系の値
+		);	# ボタン。
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+			-height => 50,	# 絶対座標系の値
+			-width => 90,	# 絶対座標系の値
+		);	# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+
+<a name="practicaluseTkgeometrymanagementplaceoptionrelheightrelwidth"></a>
+以下、相対座標系の値を用いたプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+			-relheight => 0.5,	# 相対座標系の値
+			-relwidth => 0.2,	# 相対座標系の値
+		);	# ボタン。
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+			-relheight => 0.3,	# 相対座標系の値
+			-relwidth => 0.8,	# 相対座標系の値
+		);	# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+これを使いこなせれば、どのようなOSだろうが、どのようなディスプレイサイズだろうが、柔軟に対応できるだろう。  
+逆に言えば、使いこなすのはかなり難しい。  
 
 
-<a name="practicaluseTkgeometrymanagementplaceoptionipadxy"></a>
-###### Placeオプション-枠
+<a name="practicaluseTkgeometrymanagementplaceoptionin"></a>
+###### Placeオプション-ウィジェットを指定ウィンドウに表示。
+指定ウィジェットを親として配置し直す。  
+しかし、相対的な座標・大きさは、親ウィジェットを元にする。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+			-relheight => 0.5,
+			-relwidth => 0.4,
+		);	# ボタン。
+	my $exit = $mw->Button(
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+			-relheight => 0.4,
+			-relwidth => 0.3,
+			-in => $button,	 # 上記ボタンを親ウィジェットとする。
+		);	# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+違いは現れているのだが、なぜこのような配置になるのかが分からない。  
 
 
-<a name="practicaluseTkgeometrymanagementplaceabsolutecoordinates"></a>
-##### ジオメトリマネージャPlaceの絶対座標
+<a name="practicaluseTkgeometrymanagementplaceoptionxy"></a>
+###### Placeオプション-絶対座標(-x・-y)
+ウィジェット配置の座標を指定値に設定する。  
+
+* オプション  
+  * `-x => x値`  
+    ウィジェット配置用の指定x値をx座標として設定する。  
+    指定x値は、任意の画面上の距離である。  
+  * `-y => y値`  
+    ウィジェット配置用の指定y値をy座標として設定する。  
+    指定y値は、任意の画面上の距離である。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+		);	# ボタン。
+	my $exit = $mw->Button(
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+		);	# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
 
 
-<a name="practicaluseTkgeometrymanagementplaceabsolutecoordinates"></a>
-##### ジオメトリマネージャPlaceの絶対座標
+<a name="practicaluseTkgeometrymanagementplaceoptionrelxrely"></a>
+###### Placeオプション-相対座標(-relx・-rely)
+ウィジェット配置の座標を親ウィジェット全体に対する割合で指定する。  
 
+* オプション  
+  * `-relx => x値`  
+    配置するx座標を親ウィジェットの幅全体に対する割合(x値)で指定する。  
+  * `-rely => y値`  
+    配置するy座標を親ウィジェットの高さ全体に対する割合(y値)で指定する。  
 
-<a name="practicaluseTkgeometrymanagementplacerelativecoordinates"></a>
-##### ジオメトリマネージャPlaceの相対座標
+親ウィンドウの左上の角を(0, 0)とし、右下の角を(1.0, 1.0)とする。  
+ウィンドウ中心点を(0.5, 0.5)とする。  
+要は、浮動小数点を用いるのが一般的である(1以上でも構わないが、画面から見切れるだろう)。  
+
+以下、参考プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-relx => 0.1,
+			-rely => 0.2,
+		);	# ボタン。
+	my $exit = $mw->Button(
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-relx => 0.2,
+			-rely => 0.3,
+		);	# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+この相対指定での配置は、[`-anchor`](#practicaluseTkgeometrymanagementplaceoptionanchor)との併用によって見映えが変わってくる。  
 
 
 <a name="practicaluseTkgeometrymanagementplacemethod"></a>
 ##### ジオメトリマネージャPlaceのメソッド
+他のジオメトリマネージャと違い、Placeではウィジェットに対して複雑な操作はできない。  
 
+* 目次  
+  * [ウィジェットの削除](#practicaluseTkgeometrymanagementplacemethodforget)  
+  * [placeに関する情報](#practicaluseTkgeometrymanagementplacemethodinfo)  
+  * [placeにおけるスレーブ](#practicaluseTkgeometrymanagementplacemethodslave)  
+
+
+<a name="practicaluseTkgeometrymanagementplacemethodforget"></a>
+###### Placeメソッド-ウィジェットの削除
+ウィジェットを削除する。  
+**placeForget**メソッド。  
+※実際に消すため、再表示させることは出来ないようだ。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(	←☆このウィジェットを消す。
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+		);
+	my $exit = $mw->Button(
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+		);
+	$button->placeForget();	# ウィジェット削除。
+	MainLoop;
+}
+&guiPlace();
+```
+再表示方法が分からないため、本当に削除されているのか判断できないが、メインウィンドウから消えたのは確認できる。  
+
+
+<a name="practicaluseTkgeometrymanagementplacemethodinfo"></a>
+###### Placeメソッド-placeにおける情報
+指定ウィジェットのオプション情報を取得する。  
+**placeInfo**メソッドを用いる。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+		);
+	my $exit = $mw->Button(
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+		);
+	my @info = $button->placeInfo();	# ウィジェット情報取得。
+	say "@info";	# -in . -x 25 -relx 0 -y 30 -rely 0 -width  -relwidth  -height  -relheight  -anchor nw -bordermode inside
+	MainLoop;
+}
+&guiPlace();
+```
+このメソッドを使って設定変更出来ないように思うのだが・・・。  
+※設定値がない箇所は空文字列になっている。  
+
+
+<a name="practicaluseTkgeometrymanagementplacemethodslave"></a>
+###### Placeメソッド-placeにおけるスレーブ
+メインウィンドウもしくは、フレームに配置されているウィジェットを知る方法。  
+メソッド名：**placeSlaves**  
+※[**packSlaves**](#practicaluseTkgeometrymanagementpackmethodcatalog)・[**gridSlaves**](#practicaluseTkgeometrymanagementgridservant)と同じ。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+		);
+	my $exit = $mw->Button(
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+		);
+	my @slaves = $mw->placeSlaves();	# ウィジェット情報取得。
+	foreach my $slave ( @slaves ) {
+		say $slave;
+			# Tk::Button=HASH(0x7fb5ca21ad38)
+			# Tk::Button=HASH(0x7fb5ca205bd0)
+	}
+	MainLoop;
+}
+&guiPlace();
+```
 
 </details>
 
