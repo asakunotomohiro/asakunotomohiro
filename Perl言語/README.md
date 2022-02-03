@@ -14568,14 +14568,11 @@ sub guiPlace() {
 
 </details>
 
-* 目次。  
+* 大まかな目次。  
   * [placeオプション](#practicaluseTkgeometrymanagementplaceoption)  
-    以下のオプションは、Packのオプションとちょっとズレた意味合いがあるはず。  
-    * [アンカー](#practicaluseTkgeometrymanagementplaceoptionanchor)  
-    * [幅と高さ](#practicaluseTkgeometrymanagementplaceoptionpadxy)  
-    * [枠](#practicaluseTkgeometrymanagementplaceoptionipadxy)  
-  * [place絶対座標](#practicaluseTkgeometrymanagementplaceabsolutecoordinates)  
-  * [place相対座標](#practicaluseTkgeometrymanagementplacerelativecoordinates)  
+    * [ウィジェットの相対位置決め。](#practicaluseTkgeometrymanagementplaceoptionpadxy)  
+    * [ウィジェットの絶対位置決め。](#practicaluseTkgeometrymanagementplaceoptionxy)  
+    * [ウィジェットの(相対・絶対)大きさ決め。](#practicaluseTkgeometrymanagementplaceoptionpadxy)  
   * [placeメソッド](#practicaluseTkgeometrymanagementplacemethod)  
 
 
