@@ -11301,7 +11301,87 @@ main();
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethodunshift"></a>
-##### 配列のタイメソッド-UNSHIFT
+##### 配列のタイメソッド-UNSHIFT(引数：要素's)
+配列先頭にリスト要素を追加する。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+使用例）
+```perl
+sub PUSH() {
+	my $pkg = shift;
+
+	unshift @{$pkg->{DATA}}, @_;
+}
+```
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub PUSH() {
+	my $pkg = shift;
+
+	say "配列先頭追加" if unshift @{$pkg->{DATA}}, @_;
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+
+	tie my @today, "sample";
+	$today[0] = '20220203';
+
+	say $word[1];	# 2番目の要素
+	say $word[2];	# 空文字列(undef)
+	#unshift @word, @today;	Not an ARRAY reference at perlbrew/perls/perl-5.34.0/lib/5.34.0/Tie/Array.pm line 89.
+	say $word[1];	# 2番目の要素
+	say $word[2];	# 空文字列(undef)
+
+	say "-" x 30;
+
+	my @vocabulary = qw(20220203);
+	push @word, @vocabulary;	# 配列先頭追加
+	say $word[0];	# 20220203
+	say $word[1];	# 1番目の要素
+	say $word[2];	# 2番目の要素
+}
+
+main();
+```
+
+</details>
 
 
 <a name="practicalusetiemagicallytiearrangementTiemethodpop"></a>
