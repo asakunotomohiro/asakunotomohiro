@@ -11679,6 +11679,7 @@ CPANでの[Perl/Qt](https://metacpan.org/release/AWIN/PerlQt-1.05)と言うの�
 
 当たり前だが、GUI開発はちょっとした衝動に駆られただけなので、上っ面のみ調べる。  
 深掘りすることはない。  
+また、基本的なGUI開発にはPackジオメトリマネージャを主に使っていくため、何かあれば、そこに書き込んでいくことにする。  
 
 * 目次  
   * [Perl/Tkの概要](#practicaluseTksummary)  
@@ -11718,12 +11719,12 @@ Perlを用いたTk開発のために、Tkをインストールするのは当然
 couldn't connect to display ":0" at MainWindow.pm line 53.
 MainWindow->new() at xxxx.pl line 12.
 ```
-そのため、まず初めに、Xサーバの準備をする。  
+そのため、Xサーバの準備をする。  
 
 一昔前は、[Macにも導入済み](https://support.apple.com/ja-jp/HT201341)だったようだが、今は個別に入れる必要がある。  
-そのため、MacのXサーバ(X11？)である[XQuartz](https://www.xquartz.org)を入手し、インストールする。  
+今回は、MacのXサーバ(X11？)である[XQuartz](https://www.xquartz.org)を入手し、インストールする。  
 また、インストール後は、端末のログアウトが必要になるため、事前にありとあらゆるソフトウェアでの編集作業を保存しておいた方が良い。  
-現時点のバージョンは**2.8.1**のリリース日**2021-04-25**になっている。  
+現時点の最新バージョンは**2.8.1**のリリース日**2021-04-25**が存在している。  
 
 
 <a name="practicaluseTkinstall"></a>
@@ -11731,7 +11732,7 @@ MainWindow->new() at xxxx.pl line 12.
 当たり前だが、Perlには、GUI開発するための道具がない。  
 そのため、外部から入手する必要がある。  
 そして、[Tcl/Tk](https://www.tcl.tk)から派生した[Perl/Tk](https://metacpan.org/dist/Tk/view/Tk.pod)を使うことにする。  
-※Tkのリンク先が合っているのか不明(数が多いが、とりあえず1つ選んだ)。  
+※Tkのリンク先が合っているのか不明(数が多いなかから1つ選んだ)。  
 
 以下、Tkモジュール導入済みか確認する。
 ```terminal
@@ -11741,8 +11742,6 @@ BEGIN failed--compilation aborted at -e line 1.
 $
 ```
 エラーが発生したため、インストールされていないと言うこと・・・。  
-数年前に、試しに入れたはずなのだが・・・他の端末だったかもな。  
-インストールされていない状況が記録に残せるので由としよう。  
 
 <details><summary>CPAN経由のインストール。</summary>
 
@@ -11759,9 +11758,6 @@ Appending installation info to darwin-2level/perllocal.pod
 cpan[2]> q
 $
 ```
-指定した**Tk**は間違えた？  
-大量にインストールされてしまった。  
-関係ないのまで入ってしまったのだろうか？  
 
 以下、別のインストール方法。
 ```terminal
@@ -11852,8 +11848,9 @@ $
     オプションはハイフン記号から始まり、その次から文字列が続く。  
     文字列はただの文字列であり、特別な意味は持たない。  
     そして、オプション文字列であることが判明しているため、ダブルクォーテーションで括る必要も無い(例外あり)。  
-    `$mw->Button( -text => "Done", -command => sub { exit })->pack;`  
-    **-** がオプション開始の合図であり、その次の**text**がオプションそのものになる。  
+    要は、[ハッシュ](#practicaluseHash)[リファレンス](#practicalusePointer)。  
+    例）`$mw->Button( -text => "Done", -command => sub { exit })->pack;`  
+    **-** がオプション開始の合図であり、その次の**text**がオプションそのもの(ハッシュで言うキー)になる。  
 
 <a name="practicaluseTksummaryWidgetdisplay"></a>
 * ウィジェット表示  
@@ -11862,7 +11859,7 @@ $
      例）`my $button = $mw->Button();`  
   1. ウィジェット表示。  
      例）`$button->pack;`  
-     ※**pack**は、ジオメトリマネージャのひとつであり、他にもある。  
+     ※**pack**は、[ジオメトリマネージャ](#practicaluseTkgeometrymanagement)のひとつであり、他にもある。  
 
   上記をひとつにまとめるのが一般的。  
   例）`$mw->Button()->pack;`  
@@ -11870,7 +11867,7 @@ $
 <a name="practicaluseTksummaryInfiniteeventexecution"></a>
 * イベントループ`MainLoop;`  
   キーボードだけでなく、マウス操作も検知する。  
-  そのため、ユーザがウィンドウを終了させない限り、起動していることになる。  
+  そして、ユーザがウィンドウを終了させない限り、起動が維持される。  
   また、この記述以前の処理は、ユーザインタフェイス(UI)の初期化処理である。  
   そして、この記述以降の処理は、[`$mw->destroy`](#practicaluseTksummaryWidgetexitdestroy)により、GUIが閉じられた後に実行される。  
   当然、この**MainLoop**を付け忘れた場合は、GUI画面が表示されずにプログラムが終了する(素通りする)。  
@@ -11882,10 +11879,9 @@ $
   * `sub { exit }`  
     Tk終了に必要な処理が走り、終了する。  
     ユーザ(開発者)はどうすることも出来ない。  
-    ※`use Tk;`宣言が必須。  
   <a name="practicaluseTksummaryWidgetexitdestroy"></a>
   * `$mw->destroy`  
-    上記**MainLoop**以降の終了説明通り、GUI終了後の処理をユーザが定義する。  
+    上記[**MainLoop**](#practicaluseTksummaryInfiniteeventexecution)以降の終了説明通り、GUI終了後の処理をユーザが定義する。  
     ユーザ側で制御可能ということ。  
 
 <a name="practicaluseTksummaryNamingconvention"></a>
@@ -11897,12 +11893,35 @@ $
   違うプログラムを作るにしても、開発者側で一貫した方が良い。  
   検索のしやすさなどを考えれば分かることだろう。  
 
-<a name="practicaluseTksummary"></a>
+<a name="practicaluseTksummarydebug"></a>
 * デバッグ  
   GUIによる実行時に**print**などによる出力をする場合、ターミナル側に出力される。  
   しかし、改行を含めない場合の出力は、GUI画面を終了するまでバッファにためられる。  
   そのため、実行都度出したい場合は、`\n`を**print**末尾に付けておくこと。  
   ※個人的に、どこの話をしているのか分からないが・・・。  
+
+<a name="practicaluseTksummarydenomination"></a>
+* 単位指定  
+  画面上の距離(スクリーンユニット)用の値は、指定することができる。  
+  ※指定無しは、ピクセル単位計算(通常はピクセルを使うこと)。  
+  例）`$button->pack(-ipadx => '1m'); # 1ミリ`  
+  * 無指定  
+    ピクセル(デフォルト)  
+    例）`20・30・"20"・"30"`  
+    基本は、ピクセルを使うのが望ましい(他のでは、ディスプレイによって見た目の大きさが変わる)。  
+  * `c`  
+    センチ  
+    例）`'3c'`・`'4c'`・`"3c"`  
+  * `i`  
+    インチ  
+    例）`'2i'`・`"3i"`  
+  * `m`  
+    ミリ  
+    例）`'4m'`・`"4m"`  
+  * `p`  
+    プリンタポイント(72分の1インチ)  
+    例）`'40p'`・`"72p"`  
+    ※pを付けた場合、ピクセルにならないため、気をつけること(説明通り)。  
 
 
 <a name="practicaluseTkgeometrymanagement"></a>
@@ -11962,18 +11981,18 @@ sub gui() {
 	$mw->title("pack Geometry Manager");
 
 	$mw->Label(
-				-text => "Label",
-			)->pack;	←☆ラベル。
+			-text => "Label",
+		)->pack;		←☆ラベル。
 	$mw->Checkbutton(
-				-text => "check1",
-			)->pack;	←☆チェックボタン1つ目。
+			-text => "check1",
+		)->pack;		←☆チェックボタン1つ目。
 	$mw->Checkbutton(
-				-text => "check2",
-			)->pack;	←☆チェックボタン2つ目。
+			-text => "check2",
+		)->pack;		←☆チェックボタン2つ目。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit },
-			)->pack;	←☆ボタン。
+			-text => "exit",
+			-command => sub { exit },
+		)->pack;		←☆ボタン。
 	MainLoop;
 }
 &gui();
@@ -11982,10 +12001,10 @@ sub gui() {
 
 そのため、以下、目視した姿を書き写す。
 ```text
-Label	←☆ラベル。
-check1	←☆チェックボタン1つ目。
-check2	←☆チェックボタン2つ目。
-exit	←☆ボタン。
+Label		←☆ラベル。
+check1		←☆チェックボタン1つ目。
+check2		←☆チェックボタン2つ目。
+exit		←☆ボタン。
 ```
 packの引数に何も指定せずに動かした結果。  
 
@@ -12000,32 +12019,32 @@ sub guipack() {
 
 	# 以下、ウィジェット生成。
 	$mw->Label(
-				-text => "Label"
-			)->pack(
-					-side => 'bottom',
-					-expand => 1,
-					-fill => 'x'
-				);		# ラベル。
+			-text => "Label"
+		)->pack(
+				-side => 'bottom',
+				-expand => 1,
+				-fill => 'x'
+			);	# ラベル。
 	$mw->Checkbutton(
-				-text => "check 1",
-			)->pack(
-					-side => 'left',
-					-expand => 1,
-				);		# チェックボタン1つ目。
+			-text => "check 1",
+		)->pack(
+				-side => 'left',
+				-expand => 1,
+			);	# チェックボタン1つ目。
 	$mw->Checkbutton(
-				-text => "check 2",
-			)->pack(
-					-side => 'left',
-					-expand => 1,
-				);		# チェックボタン2つ目。
+			-text => "check 2",
+		)->pack(
+				-side => 'left',
+				-expand => 1,
+			);	# チェックボタン2つ目。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-side => 'top',
-					-expand => 1,
-					-fill => 'x'
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+				-side => 'top',
+				-expand => 1,
+				-fill => 'x'
+			);
 	MainLoop;
 }
 &guipack();
@@ -12058,8 +12077,10 @@ exitボタンが一番上に来ると思ったのに・・・そもそも引数�
     ウィジェット生成時の順序に割り込む(指定ウィジェットの前に配置)。  
   * [`-ipadx`・`-ipady`](#practicaluseTkgeometrymanagementpackoptionin)  
     ウィジェットの大きさを変更する(ウィジェット自体)。  
+    例えば、部品(ウィジェット)を風船に入れ、その風船を膨らませるような状態(実際は、部品そのものが膨らむ)。  
   * [`-padx`・`-pady`](#practicaluseTkgeometrymanagementpackoptionin)  
     ウィジェットの大きさを変更する(ウィジェットの周り)。  
+    例えば、部品(ウィジェット)の周りに梱包材を敷き詰めるような状態。  
   * [`-in`](#practicaluseTkgeometrymanagementpackprint)  
     指定ウィジェットに乗せることができる。  
   * [packジオメトリマネージャのメソッド](#practicaluseTkgeometrymanagementpackmethod)  
@@ -12073,7 +12094,7 @@ exitボタンが一番上に来ると思ったのに・・・そもそも引数�
 -side =>
         'left'|
         'right'|
-        'top'|	←☆デフォルト値。
+        'top'|		←☆デフォルト値。
         'bottom'
 ```
 各ウィンドウには、上下左右の4つの辺があり、この辺に対してウィジェットが配置される。  
@@ -12090,32 +12111,32 @@ sub guipackSide() {
 
 	# 以下、ウィジェット生成。
 	$mw->Label(
-				-text => "Label"
-			)->pack(
-					-side => 'top',
-					-expand => 1,
-					-fill => 'x'
-				);		# ラベル。
+			-text => "Label"
+		)->pack(
+			-side => 'top',
+			-expand => 1,
+			-fill => 'x'
+		);	# ラベル。
 	$mw->Checkbutton(
-				-text => "check1",
-			)->pack(
-					-side => 'top',
-					-expand => 1,
-				);		# チェックボタン1つ目。
+			-text => "check1",
+		)->pack(
+			-side => 'top',
+			-expand => 1,
+		);	# チェックボタン1つ目。
 	$mw->Checkbutton(
-				-text => "check2",
-			)->pack(
-					-side => 'top',
-					-expand => 1,
-				);		# チェックボタン2つ目。
+			-text => "check2",
+		)->pack(
+			-side => 'top',
+			-expand => 1,
+		);	# チェックボタン2つ目。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-side => 'top',
-					-expand => 1,
-					-fill => 'x'
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-side => 'top',
+			-expand => 1,
+			-fill => 'x'
+		);
 	MainLoop;
 }
 &guipackSide();
@@ -12186,30 +12207,30 @@ sub guipackFillnone() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "first",
-			)->pack(
-					-side => 'bottom',
-					-fill => 'none',
-				);		# ボタン。
+			-text => "first",
+		)->pack(
+			-side => 'bottom',
+			-fill => 'none',
+		);	# ボタン。
 	$mw->Button(
-				-text => "second",
-			)->pack(
-					-side => 'left',
-					-fill => 'none',
-				);		# チェックボタン1つ目。
+			-text => "second",
+		)->pack(
+			-side => 'left',
+			-fill => 'none',
+		);	# チェックボタン1つ目。
 	$mw->Button(
-				-text => "third",
-			)->pack(
-					-side => 'top',
-					-fill => 'none',
-				);		# チェックボタン2つ目。
+			-text => "third",
+		)->pack(
+			-side => 'top',
+			-fill => 'none',
+		);	# チェックボタン2つ目。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-side => 'right',
-					-fill => 'none',
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-side => 'right',
+			-fill => 'none',
+		);
 	MainLoop;
 }
 &guipackFillnone();
@@ -12277,19 +12298,19 @@ sub expandzero() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack(
-					-fill => 'none',
-					-expand => 0,	←☆0指定あり。
-				);
+			-text => "none",
+			-command => sub { exit }
+		)->pack(
+			-fill => 'none',
+			-expand => 0,		←☆0指定あり。
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-fill => 'y',
-					-expand => 0,	←☆0指定あり。
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-fill => 'y',
+			-expand => 0,		←☆0指定あり。
+		);
 	MainLoop;
 }
 &expandzero();
@@ -12313,19 +12334,19 @@ sub expandone() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack(
-					-fill => 'none',
-					-expand => 1,	←☆1指定あり。
-				);
+			-text => "none",
+			-command => sub { exit }
+		)->pack(
+			-fill => 'none',
+			-expand => 1,		←☆1指定あり。
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-fill => 'y',
-					-expand => 1,	←☆1指定あり。
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-fill => 'y',
+			-expand => 1,		←☆1指定あり。
+		);
 	MainLoop;
 }
 &expandone();
@@ -12352,19 +12373,19 @@ sub expandone() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack(
-					-fill => 'none',	←☆none指定あり。
-					-expand => 1,	←☆1指定あり。
-				);
+			-text => "none",
+			-command => sub { exit }
+		)->pack(
+			-fill => 'none',		←☆none指定あり。
+			-expand => 1,		←☆1指定あり。
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-fill => 'both',	←☆both指定あり。
-					-expand => 1,	←☆1指定あり(広がる条件が揃った)。
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-fill => 'both',		←☆both指定あり。
+			-expand => 1,		←☆1指定あり(広がる条件が揃った)。
+		);
 	MainLoop;
 }
 &expandone();
@@ -12397,7 +12418,7 @@ exit	←☆上下左右に広がった。
         's'|
         'w'|
         'e'|
-        'center'|	←☆デフォルト値。
+        'center'|		←☆デフォルト値。
         'nw'|
         'ne'|
         'sw'|
@@ -12427,11 +12448,11 @@ sub guipackAnchor() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-anchor => 'e',
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-anchor => 'e',
+		);
 	MainLoop;
 }
 &guipackAnchor();
@@ -12450,7 +12471,7 @@ Tkが流行らないのはこういうところでは？
 
 上記のオプションを全て削除した場合は、以下の結果になる。
 ```text
---    n     --	←☆ここに表示される。
+--    n     --		←☆ここに表示される。
 
 --    --    --
 
@@ -12472,12 +12493,12 @@ sub guipackAnchor() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-side => 'bottom',
-					-anchor => 'e',
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-side => 'bottom',
+			-anchor => 'e',
+		);
 	MainLoop;
 }
 &guipackAnchor();
@@ -12489,7 +12510,7 @@ sub guipackAnchor() {
 
 --    --    e
 
---    --    se	←☆e指定だが、ここに表示される。
+--    --    se		←☆e指定だが、ここに表示される。
 ```
 アンカー指定が無駄になる結果が出てきた。  
 
@@ -12506,19 +12527,19 @@ sub guipackAnchorTop() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack(
-					-side => 'top',
-					-anchor => 'se',
-				);
+			-text => "top",
+			-command => sub { exit }
+		)->pack(
+			-side => 'top',
+			-anchor => 'se',
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-side => 'top',
-					-anchor => 'se',
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-side => 'top',
+			-anchor => 'se',
+		);
 	MainLoop;
 }
 &guipackAnchorTop();
@@ -12526,12 +12547,12 @@ sub guipackAnchorTop() {
 
 以下、表示場所。
 ```text
---    --    Top	←☆右上にへばりついている。
-            exit	←☆よく分かっていないが、Topボタンの真下にひっついている感じだった。
+--    --    Top		←☆右上にへばりついている。
+            exit		←☆よく分かっていないが、Topボタンの真下にひっついている感じだった。
 
 --    --    --
 
---    --    --	←☆右下に配置される指定をした。
+--    --    --		←☆右下に配置される指定をした。
 ```
 張り付き方が可笑しい。  
 **se**は、右下なのに、右上に張り付いてしまう。  
@@ -12556,8 +12577,8 @@ $widget->pack(
 
 以下、表示例。
 ```text
-$otherwidget	←☆既存ウィジェット(この前に追加指定)。
-$widget	←☆今回の追加ウィジェット。
+$otherwidget		←☆既存ウィジェット(この前に追加指定)。
+$widget		←☆今回の追加ウィジェット。
 ```
 
 <details><summary>オプション設定なし用GUIプログラム</summary>
@@ -12573,17 +12594,17 @@ sub guiPure() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack();
+			-text => "none",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack();
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
 	MainLoop;
 }
 &guiPure();
@@ -12610,21 +12631,19 @@ sub guiAfter() {
 
 	# 以下、ウィジェット生成。
 	my $top = $mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack(
-				);
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack(
-				);
+			-text => "none",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-after => $top,
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-after => $top,
+		);
 	MainLoop;
 }
 &guiAfter();
@@ -12658,8 +12677,8 @@ $widget->pack(
 
 以下、表示例。
 ```text
-$widget	←☆今回の追加ウィジェット。
-$otherwidget	←☆既存ウィジェット(この前に追加指定)。
+$widget		←☆今回の追加ウィジェット。
+$otherwidget		←☆既存ウィジェット(この前に追加指定)。
 ```
 
 <details><summary>オプション設定なし用GUIプログラム</summary>
@@ -12675,17 +12694,17 @@ sub guiPure() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack();
+			-text => "none",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack();
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
 	MainLoop;
 }
 &guiPure();
@@ -12711,20 +12730,20 @@ sub guiBefore() {
 	$mw->title("pack Geometry Manager");
 
 	# 以下、ウィジェット生成。
-	my $top = $mw->Button(	←☆これの前に追加予定。
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+	my $top = $mw->Button(		←☆これの前に追加予定。
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack();
+			-text => "none",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-before => $top,	←☆先頭に追加予定。
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-before => $top,		←☆先頭に追加予定。
+		);
 	MainLoop;
 }
 &guiBefore();
@@ -12759,30 +12778,6 @@ x方向・y方向に対して指定できる。
 ※基本は、`$widget`を`$otherwindow`の中にパックする。  
 そして、通常では、`$widget`の親ウィンドウの中にパックする。  
 
-<a name="practicaluseTkgeometrymanagementpackoptioninunit"></a>
-* 単位指定  
-  画面上の距離(スクリーンユニット)用の値は、指定することができる。  
-  ※指定が無い場合、ピクセルを単位として計算される。  
-  例）`$button->pack(-ipadx => '1m'); # 1ミリ`  
-  * 無指定  
-    ピクセル(デフォルト)  
-    例）`20・30・"20"・"30"`  
-    基本は、ピクセルを使うのが望ましい(他のでは、ディスプレイによって見た目の大きさが変わる)。  
-  * `c`  
-    センチ  
-    例）`'3c'`・`'4c'`・`"3c"`  
-  * `i`  
-    インチ  
-    例）`'2i'`・`"3i"`  
-  * `m`  
-    ミリ  
-    例）`'4m'`・`"4m"`  
-  * `p`  
-    プリンタポイント(72分の1インチ)  
-    例）`'40p'`・`"72p"`  
-    ※pを付けた場合、ピクセルにならないため、気をつけること(説明通り)。  
-
-
 <a name="practicaluseTkgeometrymanagementpackoptionipadx"></a>
 * Packオプション-ウィジェットの幅を増やす。
   ウィジェットの幅を指定分2倍にする(左右同時に増えるため、指定の2倍になる)。  
@@ -12801,19 +12796,19 @@ sub guiipadx() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "sec",
-				-command => sub { exit }
-			)->pack();
+			-text => "sec",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-ipadx => 6,	←☆これ。
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-ipadx => 6,		←☆これ。
+		);
 	MainLoop;
 }
 &guiipadx();
@@ -12842,19 +12837,19 @@ sub guiipady() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "sec",
-				-command => sub { exit }
-			)->pack();
+			-text => "sec",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-ipady => 6,	←☆これ。
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-ipady => 6,		←☆これ。
+		);
 	MainLoop;
 }
 &guiipady();
@@ -12882,30 +12877,30 @@ sub guiipadx() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack(
-					-side => 'left',
-				);
+			-text => "top",
+			-command => sub { exit }
+		)->pack(
+			-side => 'left',
+		);
 	$mw->Button(
-				-text => "sec",
-				-command => sub { exit }
-			)->pack(
-					-side => 'left',
-					-padx => 10,	←☆見えない枠が作られるのが確認できる。
-				);
+			-text => "sec",
+			-command => sub { exit }
+		)->pack(
+			-side => 'left',
+			-padx => 10,		←☆見えない枠が作られるのが確認できる。
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-side => 'left',
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-side => 'left',
+		);
 	$mw->Button(
-				-text => "end",
-				-command => sub { exit }
-			)->pack(
-					-side => 'left',
-				);
+			-text => "end",
+			-command => sub { exit }
+		)->pack(
+			-side => 'left',
+		);
 	MainLoop;
 }
 &guiipadx();
@@ -12933,26 +12928,23 @@ sub guiipady() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack(
-				);
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "sec",
-				-command => sub { exit }
-			)->pack(
-					-pady => 6,	←☆見えない枠が作られるのが確認できる。
-				);
+			-text => "sec",
+			-command => sub { exit }
+		)->pack(
+				-pady => 6,		←☆見えない枠が作られるのが確認できる。
+			);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "end",
-				-command => sub { exit }
-			)->pack(
-				);
+			-text => "end",
+			-command => sub { exit }
+		)->pack();
 	MainLoop;
 }
 &guiipady();
@@ -12993,17 +12985,17 @@ sub guiPure() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack();
+			-text => "none",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack();
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
 	MainLoop;
 }
 &guiPure();
@@ -13029,29 +13021,29 @@ sub guiInwidget() {
 	$mainwin->title("mainウィンドウ");	←☆このウィンドウ単体で表示される。
 
 	my $mw = MainWindow->new;
-	$mw->title("pack Geometry Manager");	←☆このウィンドウに、以下で生成されるウィジェットが付く。
+	$mw->title("pack Geometry Manager");		←☆このウィンドウに、以下で生成されるウィジェットが付く。
 
 	# 以下、ウィジェット生成。
 	my $top = $mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	my $none = $mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack();
+			-text => "none",
+			-command => sub { exit }
+		)->pack();
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack();
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
 	my $bottom = $mw->Button(
-				-text => "bottom",
-				-command => sub { exit }
-			)->pack(
-					-in =>
-						#$mainwin,	←☆変化なし(このウィンドウに表示すると思っていた)。
-						$top,
-				);
+			-text => "bottom",
+			-command => sub { exit }
+		)->pack(
+			-in =>
+				#$mainwin,		←☆変化なし(このウィンドウに表示すると思っていた)。
+				$top,
+		);
 	MainLoop;
 }
 &guiInwidget();
@@ -13096,27 +13088,28 @@ sub method() {
 
 	# 以下、ウィジェット生成。
 	my $top = $mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	my $none = $mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack();	# このボタンが非表示になる。
+			-text => "none",
+			-command => sub { exit }
+		)->pack();		←☆このボタンが非表示になる。
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack();
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
 	my $bottom = $mw->Button(
-				-text => "bottom",
-				-command => sub { exit }
-			)->pack();
+			-text => "bottom",
+			-command => sub { exit }
+		)->pack();
 
-	$none->packForget();	# アンパック(非表示)メソッド。
+	$none->packForget();		←☆非表示用メソッド。
 	MainLoop;
 }
 &method();
 ```
+ウィジェットをアンパックするのが**packForget**メソッドであって、アンパックメソッドとは言わないよね。  
 
 以下、表示姿。
 ```text
@@ -13148,18 +13141,18 @@ sub method() {
 
 	# 以下、ウィジェット生成。
 	my $top = $mw->Button(
-				-text => "top",
-				-command => \&buttoninfo,
-			)->pack();
+			-text => "top",
+			-command => \&buttoninfo,
+		)->pack();
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { $mw->destroy; &buttoninfo; },	←☆この関数の中に外で宣言した変数を持ち込めないようだ。
-			)->pack();
-	my %topButtonList = $top->packInfo();		# Topボタンに関する情報を取得する。
+			-text => "exit",
+			-command => sub { $mw->destroy; &buttoninfo; },		←☆この関数の中に外で宣言した変数を持ち込めないようだ。
+		)->pack();
+	my %topButtonList = $top->packInfo();	# Topボタンに関する情報を取得する。
 	my $buttoninfo = 'null';
 	my $text = $mw->Label(
-				-textvariable => \$buttoninfo,
-			)->pack();
+			-textvariable => \$buttoninfo,
+		)->pack();
 
 	sub buttoninfo() {
 		$buttoninfo = "Top Button Info\n" . "-" x 30 . "\n";
@@ -13168,7 +13161,7 @@ sub method() {
 			$buttoninfo .= "$key -> $value\n";
 		}
 		$buttoninfo .= "-" x 30;
-		say $buttoninfo;	←☆ターミナル上に出力する用。
+		say $buttoninfo;		←☆ターミナル上に出力する用。
 	}
 
 	MainLoop;
@@ -13220,26 +13213,26 @@ sub method() {
 
 	# 以下、ウィジェット生成。
 	my $top = $mw->Button(
-				-text => "top",
-				-command => sub { exit },
-			)->pack();
+			-text => "top",
+			-command => sub { exit },
+		)->pack();
 	my $none = $mw->Button(
-				-text => "none",
-				-command => sub { exit },
-			)->pack();
+			-text => "none",
+			-command => sub { exit },
+		)->pack();
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { $mw->destroy },
-			)->pack(
-					-ipadx => 60,
-					-ipady => 60,
-				);
-	#$exit->packPropagate(0);	# ウィンドウの自動リサイズ停止できず。	←☆こっちでできると思うのだが・・・。
+			-text => "exit",
+			-command => sub { $mw->destroy },
+		)->pack(
+			-ipadx => 60,
+			-ipady => 60,
+		);
+	#$exit->packPropagate(0);	# ウィンドウの自動リサイズ停止できず。		←☆こっちでできると思うのだが・・・。
 	$mw->packPropagate(0);		# ウィンドウの自動リサイズ停止。
 	my $bottom = $mw->Button(
-				-text => "bottom",
-				-command => sub { exit }
-			)->pack();
+			-text => "bottom",
+			-command => sub { exit }
+		)->pack();
 	MainLoop;
 }
 &method();
@@ -13269,22 +13262,22 @@ sub method() {
 
 	# 以下、ウィジェット生成。
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { $mw->destroy }
-			)->pack(
-					-ipadx => 60,
-					-ipady => 60,
-				);
+			-text => "exit",
+			-command => sub { $mw->destroy }
+		)->pack(
+			-ipadx => 60,
+			-ipady => 60,
+		);
 	my $bottom = $mw->Button(
-				-text => "bottom",
-				-command => \&widgetinfo,
-			)->pack();
-	#my @slaveList = $bottom->packSlaves();	←☆これは取得できない(このウィジェットに属したウィジェットがないのだから当たり前)。
+			-text => "bottom",
+			-command => \&widgetinfo,
+		)->pack();
+	#my @slaveList = $bottom->packSlaves();		←☆これは取得できない(このウィジェットに属したウィジェットがないのだから当たり前)。
 	my @slaveList = $mw->packSlaves();
 	my $buttoninfo = 'null';
 	my $text = $mw->Label(
-				-textvariable => \$buttoninfo,
-			)->pack();
+			-textvariable => \$buttoninfo,
+		)->pack();
 
 	sub widgetinfo() {
 		$buttoninfo = "Buttonボタン情報\n" . "-" x 30 . "\n";
@@ -13373,59 +13366,59 @@ sub guiGrid() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "Button1-0",
+			-text => "Button1-0",
+			-command => sub { exit },
+		)->grid(
+#			$mw->Button(
+#				-text => "Button1-1",
+#				-command => sub { exit },
+#			),
+#			"-",		←☆1-0ボタンで埋まってしまう。
+			$mw->Button(
+				-text => "Button1-2",
 				-command => sub { exit },
-			)->grid(
-#				$mw->Button(
-#					-text => "Button1-1",
-#					-command => sub { exit },
-#				),
-#				"-",	←☆1-0ボタンで埋まってしまう。
-				$mw->Button(
-					-text => "Button1-2",
-					-command => sub { exit },
-				),
-				"-",	# 1-2ボタンで埋まってくれる。
-				-sticky => "nsew",	# 余白を埋める。
-			);
+			),
+			"-",		# 1-2ボタンで埋まってくれる。
+			-sticky => "nsew",	# 余白を埋める。
+		);
 	$mw->Label(
-				#-text => "",
-			)->grid(
-				$mw->Button(
-					-text => "Button2-1",
-					-command => sub { exit },
-				),
-				$mw->Button(
-					-text => "Button2-2",
-					-command => sub { exit },
-				),
-				-sticky => "nsew",	# 余白を埋める。
-			);
-	$mw->Button(
-				-text => "Button3-0",
+			#-text => "",
+		)->grid(
+			$mw->Button(
+				-text => "Button2-1",
 				-command => sub { exit },
-			)->grid(
-#				$mw->Button(
-#					-text => "Button3-1",
-#					-command => sub { exit },
-#				),
-				"^",	# ボタンが上下(ここ)に埋まる。
-#				$mw->Button(
-#					-text => "Button3-2",
-#					-command => sub { exit },
-#				),
-				#"-",	←☆3-2ボタンが無いため、空指定をする必要が無い(むしろ、指定した場合エラーになる)。
-				-column => 0,
-				-row => 2,
-			);
-	$mw->Button(
-				-text => "exit",
+			),
+			$mw->Button(
+				-text => "Button2-2",
 				-command => sub { exit },
-			)->grid(
-				"-",
-				"x",
-				-sticky => "nsew",	# 左の余白をボタンで埋める。
-			);
+			),
+			-sticky => "nsew",	# 余白を埋める。
+		);
+	$mw->Button(
+			-text => "Button3-0",
+			-command => sub { exit },
+		)->grid(
+#			$mw->Button(
+#				-text => "Button3-1",
+#				-command => sub { exit },
+#			),
+			"^",	# ボタンが上下(ここ)に埋まる。
+#			$mw->Button(
+#				-text => "Button3-2",
+#				-command => sub { exit },
+#			),
+			#"-",		←☆3-2ボタンが無いため、空指定をする必要が無い(むしろ、指定した場合エラーになる)。
+			-column => 0,
+			-row => 2,
+		);
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			"-",
+			"x",
+			-sticky => "nsew",	# 左の余白をボタンで埋める。
+		);
 	MainLoop;
 }
 &guiGrid();
@@ -13452,56 +13445,56 @@ sub guiGrid() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "Button1-0",
+			-text => "Button1-0",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+				-text => "Button1-1",
 				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-					-text => "Button1-1",
-					-command => sub { exit },
-				),
-				#"-",
-				$mw->Button(
-					-text => "Button1-2",
-					-command => sub { exit },
-				),
-				#"-",
-				-sticky => "nsew",	# 余白を埋める。
-			);
+			),
+			#"-",
+			$mw->Button(
+				-text => "Button1-2",
+				-command => sub { exit },
+			),
+			#"-",
+			-sticky => "nsew",	# 余白を埋める。
+		);
 	$mw->Button(
-				-text => "Button2-0",
+			-text => "Button2-0",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+				-text => "Button2-1",
 				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-					-text => "Button2-1",
-					-command => sub { exit },
-				),
-				$mw->Button(
-					-text => "Button2-2",
-					-command => sub { exit },
-				),
-				-sticky => "nsew",	# 余白を埋める。
-			);
+			),
+			$mw->Button(
+				-text => "Button2-2",
+				-command => sub { exit },
+			),
+			-sticky => "nsew",	# 余白を埋める。
+		);
 	$mw->Button(
-				-text => "Button3-0",
+			-text => "Button3-0",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+				-text => "Button3-1",
 				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-					-text => "Button3-1",
-					-command => sub { exit },
-				),
-				$mw->Button(
-					-text => "Button3-2",
-					-command => sub { exit },
-				),
-			);
+			),
+			$mw->Button(
+				-text => "Button3-2",
+				-command => sub { exit },
+			),
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit },
-			)->grid(
-				"-",
-				"-",
-				-sticky => "nsew",	# 左の余白をボタンで埋める。
-			);
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			"-",
+			"-",
+			-sticky => "nsew",	# 左の余白をボタンで埋める。
+		);
 	MainLoop;
 }
 &guiGrid();
@@ -13544,16 +13537,16 @@ sub guiGrid() {
 以下、抜粋。
 ```perl
 $mw->Button(
-			-text => "Button1-0",
+		-text => "Button1-0",
+		-command => sub { exit },
+	)->grid(
+		$mw->Button(
+			-text => "Button1-2",
 			-command => sub { exit },
-		)->grid(
-			$mw->Button(
-				-text => "Button1-2",
-				-command => sub { exit },
-			),
-			"-",	# 1-2ボタンで埋まってくれる。
-			-sticky => "nsew",	# 余白を埋める。
-		);
+		),
+		"-",	# 1-2ボタンで埋まってくれる。
+		-sticky => "nsew",	# 余白を埋める。
+	);
 ```
 ここで使われている`"-"`は、負記号であり、この文字を使った部分を他のウィジェットで埋めることを意味する。  
 そのため、**Button2-2**ボタンは、左右に広がっていた。  
@@ -13567,13 +13560,13 @@ $mw->Button(
 以下、抜粋。
 ```perl
 $mw->Button(
-			-text => "exit",
-			-command => sub { exit },
-		)->grid(
-			"-",
-			"x",	←☆今回は、これのこと。
-			-sticky => "nsew",	# 左の余白をボタンで埋める。
-		);
+		-text => "exit",
+		-command => sub { exit },
+	)->grid(
+		"-",
+		"x",		←☆今回は、これのこと。
+		-sticky => "nsew",	# 左の余白をボタンで埋める。
+	);
 ```
 ここで使われている`"x"`は、ウィジェットが配置されるべき場所を空けたままにしておくことを意味する。  
 そのため、**exit**ボタンの右側は開いている。  
@@ -13588,13 +13581,13 @@ $mw->Button(
 以下、抜粋。
 ```perl
 $mw->Button(
-			-text => "Button3-0",
-			-command => sub { exit },
-		)->grid(
-			"^",	# ボタンが上下(ここ)に埋まる。
-			-column => 0,
-			-row => 2,
-		);
+		-text => "Button3-0",
+		-command => sub { exit },
+	)->grid(
+		"^",	# ボタンが上下(ここ)に埋まる。
+		-column => 0,
+		-row => 2,
+	);
 ```
 ここで使われている`"^"`は、ここにウィジェットが広がってくる。  
 今回は、上のセルから降りてきたが、指定方法を変えた場合、下のセルが迫ってくる。  
@@ -13664,24 +13657,24 @@ sub guiColumn() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "----",
-			)->grid(
-				$mw->Button(
-							-text => "----",
-						),
-				$mw->Button(
-							-text => "----",
-						),
-				$mw->Button(
-							-text => "----",
-						),
-			);
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit },
-			)->grid(
-				-column => 5,
-			);
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			-column => 5,
+		);
 	MainLoop;
 }
 &guiColumn();
@@ -13710,24 +13703,24 @@ sub guiColumn() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "----",
-			)->grid();
+			-text => "----",
+		)->grid();
 	$mw->Button(
-				-text => "----",
-			)->grid();
+			-text => "----",
+		)->grid();
 	$mw->Button(
-				-text => "----",
-			)->grid();
+			-text => "----",
+		)->grid();
 	$mw->Button(
-				-text => "----",
-			)->grid();
+			-text => "----",
+		)->grid();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit },
-			)->grid(
-				-column => 1,	←☆左から2番目の列指定。
-				-row => 2,	←☆上から3番目の行指定。
-			);
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			-column => 1,		←☆左から2番目の列指定。
+			-row => 2,		←☆上から3番目の行指定。
+		);
 	MainLoop;
 }
 &guiColumn();
@@ -13757,29 +13750,29 @@ sub guiColumn() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "----",
-			)->grid(
-				$mw->Button(
-							-text => "----",
-						),
-				$mw->Button(
-							-text => "----",
-						),
-				$mw->Button(
-							-text => "----",
-						),
-			);
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-							-text => "EXIT",
-							-command => sub { exit },
-						),
-				-columnspan => 2,	# ボタン2つ分の領域を使う。
-				#-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
-			);
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,	# ボタン2つ分の領域を使う。
+			#-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
+		);
 	MainLoop;
 }
 &guiColumn();
@@ -13807,24 +13800,24 @@ sub guiColumn() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "----",
-			)->grid(
-				$mw->Button(
-							-text => "----",
-						),
-			);
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit },
-			)->grid(
-				-rowspan => 2,
-			);
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			-rowspan => 2,
+		);
 	$mw->Button(
-				-text => "----",
-			)->grid(
-				-column => 1,
-				-row => 3,
-			);
+			-text => "----",
+		)->grid(
+			-column => 1,
+			-row => 3,
+		);
 	MainLoop;
 }
 &guiColumn();
@@ -13872,29 +13865,29 @@ sub guiColumn() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "----",
-			)->grid(
-				$mw->Button(
-							-text => "----",
-						),
-				$mw->Button(
-							-text => "----",
-						),
-				$mw->Button(
-							-text => "----",
-						),
-			);
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-							-text => "EXIT",
-							-command => sub { exit },
-						),
-				-columnspan => 2,	# ボタン2つ分の領域を使う。
-				-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
-			);
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,	# ボタン2つ分の領域を使う。
+			-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
+		);
 	MainLoop;
 }
 &guiColumn();
@@ -13917,7 +13910,7 @@ sub guiColumn() {
   * 行用メソッド名：**gridRowconfigure**  
 
 * オプション  
-  設定値単位を指定せずに使う場合は、[ピクセル](#practicaluseTkgeometrymanagementpackoptioninunit)になる。  
+  設定値単位を指定せずに使う場合は、[ピクセル](#practicaluseTksummarydenomination)になる。  
   * [重み変更](#practicaluseTkgeometrymanagementgridmatrixestablishmentweight)
     **-weight**  
   * [最小値設定](#practicaluseTkgeometrymanagementgridmatrixestablishmentminsize)
@@ -13946,17 +13939,17 @@ sub guiConfigure() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-							-text => "EXIT",
-							-command => sub { exit },
-						),
-				-sticky => "news",
-			);
-	my @column = $mw->gridColumnconfigure(0);	# 現在のオプションとそれに対する値を取得する。
-	my @row = $mw->gridRowconfigure(0);			# 現在のオプションとそれに対する値を取得する。
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
+	my @column = $mw->gridColumnconfigure(0);	# 現在のオプションとそれに対する値を取得する(列)。
+	my @row = $mw->gridRowconfigure(0);			# 現在のオプションとそれに対する値を取得する(行)。
 	say '@column：' . "@column";	# @column：-minsize 0 -pad 0 -uniform  -weight 0
 	say '@row：' . "@row";			#    @row：-minsize 0 -pad 0 -uniform  -weight 0
 
@@ -13996,28 +13989,28 @@ sub guiConfigure() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "topLeft",
-				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-							-text => "topRight",
-							-command => sub { exit },
-						),
-				-sticky => "news",
-			);
+			-text => "topLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "topRight",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
 	$mw->Button(
-				-text => "underLeft",
-				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-							-text => "underRight",
-							-command => sub { exit },
-						),
-				-sticky => "news",
-			);
+			-text => "underLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "underRight",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
 
-	$mw->gridColumnconfigure(1, -weight => 5);	# 列への重み付け。	←☆Rightボタン(左から2番目の列)
-	$mw->gridRowconfigure(   0, -weight => 1);	# 行への重み付け。	←☆上段のボタン(Top行)
+	$mw->gridColumnconfigure(1, -weight => 5);	# 列への重み付け。		←☆Rightボタン(左から2番目の列)
+	$mw->gridRowconfigure(   0, -weight => 1);	# 行への重み付け。		←☆上段のボタン(Top行)
 	MainLoop;
 }
 &guiConfigure();
@@ -14043,28 +14036,28 @@ sub guiConfigure() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "topLeft",
-				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-							-text => "topRight",
-							-command => sub { exit },
-						),
-				-sticky => "news",
-			);
+			-text => "topLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "topRight",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
 	$mw->Button(
-				-text => "underLeft",
-				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-							-text => "underRight",
-							-command => sub { exit },
-						),
-				-sticky => "news",
-			);
+			-text => "underLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "underRight",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
 
-	$mw->gridColumnconfigure(1, -minsize => 500);	# 列への最小幅設定。	←☆Rightボタン(左から2番目の列)
-	$mw->gridRowconfigure(   0, -minsize => 100);	# 行への最小高さ設定。	←☆上段のボタン(Top行)
+	$mw->gridColumnconfigure(1, -minsize => 500);	# 列への最小幅設定。		←☆Rightボタン(左から2番目の列)
+	$mw->gridRowconfigure(   0, -minsize => 100);	# 行への最小高さ設定。		←☆上段のボタン(Top行)
 	MainLoop;
 }
 &guiConfigure();
@@ -14090,33 +14083,32 @@ sub guiConfigure() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "topLeft",
-				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-							-text => "topRight",
-							-command => sub { exit },
-						),
-				-sticky => "news",
-			);
+			-text => "topLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "topRight",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
 	$mw->Button(
-				-text => "underLeft",
-				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-							-text => "underRight",
-							-command => sub { exit },
-						),
-				#-sticky => "news",
-			);
+			-text => "underLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "underRight",
+					-command => sub { exit },
+				),
+			#-sticky => "news",
+		);
 
-	$mw->gridColumnconfigure(1, -pad => 500);	# 列へのパッド設定。	←☆Rightボタン(左から2番目の列)
-	$mw->gridRowconfigure(   0, -pad => 100);	# 行へのパッド設定。	←☆上段のボタン(Top行)
+	$mw->gridColumnconfigure(1, -pad => 500);	# 列へのパッド設定。		←☆Rightボタン(左から2番目の列)
+	$mw->gridRowconfigure(   0, -pad => 100);	# 行へのパッド設定。		←☆上段のボタン(Top行)
 	MainLoop;
 }
 &guiConfigure();
 ```
-結局、パッドって何？  
 
 
 <a name="practicaluseTkgeometrymanagementgridmatrixestablishmentgridbbox"></a>
@@ -14134,25 +14126,25 @@ sub guiConfigure() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "topLeft",
-				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-							-text => "topRight",
-							-command => sub { exit },
-						),
-				-sticky => "news",
-			);
+			-text => "topLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "topRight",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
 	$mw->Button(
-				-text => "underLeft",
-				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-							-text => "underRight",
-							-command => sub { exit },
-						),
-				#-sticky => "news",
-			);
+			-text => "underLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "underRight",
+					-command => sub { exit },
+				),
+			#-sticky => "news",
+		);
 
 	my ($xoffset, $yoffset, $width, $height) = $mw->gridBbox(0, 2);	# 2行0列のセルからバウンディングボックスを求めている。
 	say "$xoffset";	# 0	x座標のオフセット
@@ -14186,30 +14178,30 @@ sub guiColumn() {
 	# 以下、ウィジェット生成。
 	my $deleteButton;
 	$mw->Button(
-				-text => "----",
-			)->grid(
-				$mw->Button(
-							-text => "----",
-						),
-				$deleteButton = $mw->Button(
-							-text => "delete",
-						),
-				$mw->Button(
-							-text => "----",
-						),
-			);
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+			$deleteButton = $mw->Button(
+					-text => "delete",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-							-text => "EXIT",
-							-command => sub { exit },
-						),
-				-columnspan => 2,
-				-sticky => "news",
-			);
-	$deleteButton->gridForget();	←☆非表示メソッド。
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,
+			-sticky => "news",
+		);
+	$deleteButton->gridForget();		←☆非表示メソッド。
 	MainLoop;
 }
 &guiColumn();
@@ -14248,30 +14240,30 @@ sub guiColumn() {
 	# 以下、ウィジェット生成。
 	my $deleteButton;
 	$mw->Button(
-				-text => "----",
-			)->grid(
-				$mw->Button(
-							-text => "----",
-						),
-				$deleteButton = $mw->Button(
-							-text => "delete",
-						),
-				$mw->Button(
-							-text => "----",
-						),
-			);
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+			$deleteButton = $mw->Button(
+					-text => "delete",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-							-text => "EXIT",
-							-command => sub { exit },
-						),
-				-columnspan => 2,
-				-sticky => "news",
-			);
-	$deleteButton->gridRemove();	←☆削除メソッド。
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,
+			-sticky => "news",
+		);
+	$deleteButton->gridRemove();		←☆削除メソッド。
 	MainLoop;
 }
 &guiColumn();
@@ -14301,17 +14293,17 @@ sub guiColumn() {
 	# 以下、ウィジェット生成。
 	my $infoButton;
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit },
-			)->grid(
-				$infoButton = $mw->Button(
-							-text => "EXIT",
-							-command => sub { exit },
-						),
-				-columnspan => 2,	# ボタン2つ分の領域を使う。
-				-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
-			);
-	my @info = $infoButton->gridInfo();	←☆メソッド利用。
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$infoButton = $mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,	# ボタン2つ分の領域を使う。
+			-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
+		);
+	my @info = $infoButton->gridInfo();		←☆メソッド利用。
 	say "@info";
 	MainLoop;
 }
@@ -14345,16 +14337,16 @@ sub guiColumn() {
 	# 以下、ウィジェット生成。
 	my $infoButton;
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit },
-			)->grid(
-				$infoButton = $mw->Button(
-							-text => "EXIT",
-							-command => sub { exit },
-						),
-				-columnspan => 2,	# ボタン2つ分の領域を使う。
-				-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
-			);
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$infoButton = $mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,	# ボタン2つ分の領域を使う。
+			-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
+		);
 	my ($column, $row) = $mw->gridLocation(0, 0);	# exitボタンだと思っていたが、違うようだ。
 	say '$column：' . $column;	# 0
 	say '$row：' . $row;		# 0
@@ -14362,11 +14354,11 @@ sub guiColumn() {
 	say '$column：' . $column;	# 0
 	say '$row：' . $row;		# 0
 	my ($column, $row) = $mw->gridLocation(1, 0);
-	say '$column：' . $column;	# 0	←☆想定値ではあるが・・・。
-	say '$row：' . $row;		# 0	←☆想定値ではあるが・・・。
+	say '$column：' . $column;	# 0		←☆想定値ではあるが、設定が反映されていない。
+	say '$row：' . $row;		# 0		←☆想定値ではあるが、設定が反映されていない。
 	my ($column, $row) = $mw->gridLocation(1, 1);
-	say '$column：' . $column;	# 0	←☆想定値ではあるが・・・。
-	say '$row：' . $row;		# 0	←☆想定値ではあるが・・・。
+	say '$column：' . $column;	# 0		←☆想定値ではあるが、設定が反映されていない。
+	say '$row：' . $row;		# 0		←☆想定値ではあるが、設定が反映されていない。
 	MainLoop;
 }
 &guiColumn();
@@ -14409,30 +14401,30 @@ sub guiColumn() {
 	# 以下、ウィジェット生成。
 	my $deleteButton;
 	$mw->Button(
-				-text => "----",
-			)->grid(
-				$mw->Button(
-							-text => "----",
-						),
-				$deleteButton = $mw->Button(
-							-text => "delete",
-						),
-				$mw->Button(
-							-text => "----",
-						),
-			);
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+			$deleteButton = $mw->Button(
+					-text => "delete",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-							-text => "EXIT",
-							-command => sub { exit },
-						),
-				-columnspan => 2,
-				-sticky => "news",
-			);
-	my ($column, $row) = $mw->gridSize();	←☆ここでメソッド利用。
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,
+			-sticky => "news",
+		);
+	my ($column, $row) = $mw->gridSize();		←☆ここでメソッド利用。
     #     列      行
 
 	say '$column：' . "$column";	# 4
@@ -14478,15 +14470,15 @@ sub guiColumn() {
 	# 以下、ウィジェット生成。
 	my $infoButton;
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit },
-			)->grid(
-				$infoButton = $mw->Button(
-							-text => "EXIT",
-							-command => sub { exit },
-						),
-				-sticky => "news",
-			);
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$infoButton = $mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
 	my @slaves = $mw->gridSlaves();
 	foreach my $slave ( @slaves ) {
 		say $slave;	# ウィジェット一覧
@@ -14497,12 +14489,12 @@ sub guiColumn() {
 	my @info = $mw->gridInfo();
 	foreach my $slave ( @info ) {
 		say $slave;	# ウィジェット一覧
-			# 取得できない。
+			# メインウィンドウ情報は取得できない。
 	}
 	my @infos = $infoButton->gridInfo();
 	foreach my $info ( @infos ) {
 		say $info;	# 個別ウィジェットの情報。
-			# 細かい個別情報が出てくる。
+			# 細かい個別ウィジェット情報が出てくる。
 	}
 	MainLoop;
 }
@@ -14530,34 +14522,34 @@ sub guiPlace() {
 
 	# 以下、ウィジェット生成。
 	$mw->Label(
-				-text => "Label",
-			)->place(
-				-x => 25,
-				-y => 30,
-			);	# ラベル。
+			-text => "Label",
+		)->place(
+			-x => 25,
+			-y => 30,
+		);	# ラベル。
 	$mw->Checkbutton(
-				-text => "check1",
-			)->place(
-				-x => 45,
-				-y => 45,
-				-height => 30,
-				-width => 30,
-			);	# チェックボタン1つ目。
+			-text => "check1",
+		)->place(
+			-x => 45,
+			-y => 45,
+			-height => 30,
+			-width => 30,
+		);	# チェックボタン1つ目。
 	$mw->Checkbutton(
-				-text => "check2",
-			)->place(
-				-x => 65,
-				-y => 60,
-				-height => 30,
-				-width => 30,
-			);	# チェックボタン2つ目。
+			-text => "check2",
+		)->place(
+			-x => 65,
+			-y => 60,
+			-height => 30,
+			-width => 30,
+		);	# チェックボタン2つ目。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->place(
-				-x => 85,
-				-y => 75,
-			);	# 終了ボタン。
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 85,
+			-y => 75,
+		);	# 終了ボタン。
 	MainLoop;
 }
 &guiPlace();
@@ -14633,24 +14625,24 @@ sub guiPlace() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "Button",
-				-command => sub { exit }
-			)->place(
-				-x => 25,
-				-y => 30,
-				-height => 50,
-				-width => 80,
-			);	# ボタン。
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+			-height => 50,
+			-width => 80,
+		);	# ボタン。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->place(
-				-x => 65,
-				-y => 60,
-				-height => 50,
-				-width => 90,
-				-anchor => 'n',
-			);	# 終了ボタン。
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+			-height => 50,
+			-width => 90,
+			-anchor => 'n',
+		);	# 終了ボタン。
 	MainLoop;
 }
 &guiPlace();
@@ -14719,23 +14711,23 @@ sub guiPlace() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "Button",
-				-command => sub { exit }
-			)->place(
-				-x => 25,
-				-y => 30,
-				-height => 50,	# 絶対座標系の値
-				-width => 80,	# 絶対座標系の値
-			);	# ボタン。
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+			-height => 50,	# 絶対座標系の値
+			-width => 80,	# 絶対座標系の値
+		);	# ボタン。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->place(
-				-x => 65,
-				-y => 60,
-				-height => 50,	# 絶対座標系の値
-				-width => 90,	# 絶対座標系の値
-			);	# 終了ボタン。
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+			-height => 50,	# 絶対座標系の値
+			-width => 90,	# 絶対座標系の値
+		);	# 終了ボタン。
 	MainLoop;
 }
 &guiPlace();
@@ -14753,23 +14745,23 @@ sub guiPlace() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "Button",
-				-command => sub { exit }
-			)->place(
-				-x => 25,
-				-y => 30,
-				-relheight => 0.5,	# 相対座標系の値
-				-relwidth => 0.2,	# 相対座標系の値
-			);	# ボタン。
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+			-relheight => 0.5,	# 相対座標系の値
+			-relwidth => 0.2,	# 相対座標系の値
+		);	# ボタン。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->place(
-				-x => 65,
-				-y => 60,
-				-relheight => 0.3,	# 相対座標系の値
-				-relwidth => 0.8,	# 相対座標系の値
-			);	# 終了ボタン。
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+			-relheight => 0.3,	# 相対座標系の値
+			-relwidth => 0.8,	# 相対座標系の値
+		);	# 終了ボタン。
 	MainLoop;
 }
 &guiPlace();
@@ -14794,24 +14786,24 @@ sub guiPlace() {
 
 	# 以下、ウィジェット生成。
 	my $button = $mw->Button(
-				-text => "Button",
-				-command => sub { exit }
-			)->place(
-				-x => 25,
-				-y => 30,
-				-relheight => 0.5,
-				-relwidth => 0.4,
-			);	# ボタン。
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+			-relheight => 0.5,
+			-relwidth => 0.4,
+		);	# ボタン。
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->place(
-				-x => 65,
-				-y => 60,
-				-relheight => 0.4,
-				-relwidth => 0.3,
-				-in => $button,	 # 上記ボタンを親ウィジェットとする。
-			);	# 終了ボタン。
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+			-relheight => 0.4,
+			-relwidth => 0.3,
+			-in => $button,	 # 上記ボタンを親ウィジェットとする。
+		);	# 終了ボタン。
 	MainLoop;
 }
 &guiPlace();
@@ -14842,19 +14834,19 @@ sub guiPlace() {
 
 	# 以下、ウィジェット生成。
 	my $button = $mw->Button(
-				-text => "Button",
-				-command => sub { exit }
-			)->place(
-				-x => 25,
-				-y => 30,
-			);	# ボタン。
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+		);	# ボタン。
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->place(
-				-x => 65,
-				-y => 60,
-			);	# 終了ボタン。
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+		);	# 終了ボタン。
 	MainLoop;
 }
 &guiPlace();
@@ -14886,19 +14878,19 @@ sub guiPlace() {
 
 	# 以下、ウィジェット生成。
 	my $button = $mw->Button(
-				-text => "Button",
-				-command => sub { exit }
-			)->place(
-				-relx => 0.1,
-				-rely => 0.2,
-			);	# ボタン。
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-relx => 0.1,
+			-rely => 0.2,
+		);	# ボタン。
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->place(
-				-relx => 0.2,
-				-rely => 0.3,
-			);	# 終了ボタン。
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-relx => 0.2,
+			-rely => 0.3,
+		);	# 終了ボタン。
 	MainLoop;
 }
 &guiPlace();
@@ -14932,20 +14924,20 @@ sub guiPlace() {
 	$mw->title("Place Geometry Manager");
 
 	# 以下、ウィジェット生成。
-	my $button = $mw->Button(	←☆このウィジェットを消す。
-				-text => "Button",
-				-command => sub { exit }
-			)->place(
-				-x => 25,
-				-y => 30,
-			);
+	my $button = $mw->Button(		←☆このウィジェットを消す。
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+		);
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->place(
-				-x => 65,
-				-y => 60,
-			);
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+		);
 	$button->placeForget();	# ウィジェット削除。
 	MainLoop;
 }
@@ -14970,19 +14962,19 @@ sub guiPlace() {
 
 	# 以下、ウィジェット生成。
 	my $button = $mw->Button(
-				-text => "Button",
-				-command => sub { exit }
-			)->place(
-				-x => 25,
-				-y => 30,
-			);
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+		);
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->place(
-				-x => 65,
-				-y => 60,
-			);
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+		);
 	my @info = $button->placeInfo();	# ウィジェット情報取得。
 	say "@info";	# -in . -x 25 -relx 0 -y 30 -rely 0 -width  -relwidth  -height  -relheight  -anchor nw -bordermode inside
 	MainLoop;
@@ -15010,19 +15002,19 @@ sub guiPlace() {
 
 	# 以下、ウィジェット生成。
 	my $button = $mw->Button(
-				-text => "Button",
-				-command => sub { exit }
-			)->place(
-				-x => 25,
-				-y => 30,
-			);
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+		);
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->place(
-				-x => 65,
-				-y => 60,
-			);
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+		);
 	my @slaves = $mw->placeSlaves();	# ウィジェット情報取得。
 	foreach my $slave ( @slaves ) {
 		say $slave;
