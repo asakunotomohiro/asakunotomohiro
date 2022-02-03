@@ -12488,7 +12488,7 @@ sub guipackAnchor() {
 ```text
 --    --    --
 
---    --    --
+--    --    e
 
 --    --    se	←☆e指定だが、ここに表示される。
 ```
@@ -14582,9 +14582,94 @@ sub guiPlace() {
 <a name="practicaluseTkgeometrymanagementplaceoption"></a>
 ##### ジオメトリマネージャPlaceのオプション
 
+* オプション一覧  
+  * [`-anchor`](#practicaluseTkgeometrymanagementplaceoptionanchor)  
+    ウィジェットの仮止め位置に鋲を打ち込む(その仮止めを基準に、他のオプションで今回のウィジェットを動かす)。  
+  * `-bordermode`  
+  * `-height`  
+  * `-in`  
+  * `-relheight`  
+  * `-relwidth`  
+  * `-relx`  
+  * `-rely`  
+  * `-width`  
+  * `-x`  
+  * `-y`  
+
 
 <a name="practicaluseTkgeometrymanagementplaceoptionanchor"></a>
 ###### Placeオプション-アンカー
+[Pack](#practicaluseTkgeometrymanagementpackoptionanchor)に似た挙動を取る。  
+今回は、指定座標点にウィジェットのアンカー位置を決める。  
+
+以下、座標点の大まかな位置。
+```text
+nw      n       ne
+
+w     center    e
+
+sw      s       se
+```
+
+以下、有効値。
+```perl
+-anchor =>
+        'n'|
+        's'|
+        'w'|
+        'e'|
+        'center'|	←☆デフォルト値。
+        'nw'|
+        'ne'|
+        'sw'|
+        'se'|
+```
+
+以下、プログラム例）
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-text => "Button",
+				-command => sub { exit }
+			)->place(
+				-x => 25,
+				-y => 30,
+				-height => 50,
+				-width => 80,
+			);		# ラベル。
+	$mw->Button(
+				-text => "exit",
+				-command => sub { exit }
+			)->place(
+				-x => 65,
+				-y => 60,
+				-height => 50,
+				-width => 90,
+				-anchor => 'n',
+			);		# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+このオプションを使ったことで、先に宣言したウィジェットの位置に合うようになった(`'n'`指定)。  
+~~その位置というのが**w**の延長であり、指定した**n**ではない~~。  
+また、これもPackと同じように、このオプション単体では意味を成さないのだろう。  
+
+以下、表示姿。
+```text
+|                |
+|    |Button|    |
+|   |->exit<-|   |	←☆anchorオプションが無い場合、もっと右に寄っている。
+|                |
+|                |
+```
 
 
 <a name="practicaluseTkgeometrymanagementplaceoptionpadxy"></a>
