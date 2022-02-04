@@ -11766,7 +11766,7 @@ todo:
   * [CLOSE](#practicalusetiemagicallytienamegivenconnectionclose)  
   * [EOF](#practicalusetiemagicallytienamegivenconnectioneof)  
   * [FILENO](#practicalusetiemagicallytienamegivenconnectionfileno)  
-  * SEEK  
+  * [SEEK](#practicalusetiemagicallytienamegivenconnectionseek)  
   * TELL  
   * READ  
   * WRITE  
@@ -11864,6 +11864,13 @@ OS(オペレーティングシステム)がタイファイルハンドルに関�
 ※引数の0番目は、パッケージ名が格納されている。  
 
 どういう意味？  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionseek"></a>
+#### ファイルハンドルのタイメソッド-SEEK
+seek発生時に呼ばれるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
 
 </details>
 
