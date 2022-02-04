@@ -11669,7 +11669,7 @@ main();
   * CLEAR  
   * EXISTS  
   * FIRSTKEY  
-  * NEXTKEY(前回のキーを引数に取るが、PERLがやる)  
+  * NEXTKEY  
   * DESTROY  
 
 
@@ -11718,6 +11718,14 @@ main();
 タイハッシュの要素を1つづつ取得するメソッド。  
 正確に言うならば、**keys**・**values**・**each**の繰り返し時に呼び出されるメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytiemishmashtiemethodnextkey"></a>
+##### ハッシュのタイメソッド-NEXTKEY(引数：前回のキーを引数に取るがPerlがやる)
+**keys**・**values**・**each**の関数に対する反復子(iterator)メソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+このメソッドを使ってまで作る必要があるのはどんなとき？  
 
 
 <a name="practicalusetiemagicallytienamegivenconnection"></a>
