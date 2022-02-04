@@ -11756,12 +11756,12 @@ todo:
   * [READLINE](#practicalusetiemagicallytienamegivenconnectionreadline)  
   * [GETC](#practicalusetiemagicallytienamegivenconnectiongetc)  
   * [READ](#practicalusetiemagicallytienamegivenconnectionread)  
-  * [DESTROY](#practicalusetiemagicallytienamegivenconnectionDESTROY)  
+  * [DESTROY](#practicalusetiemagicallytienamegivenconnectiondestroy)  
 
 そして、タイファイルハンドルに対して、対応するPerl組み込み関数を使えるようにするメソッド作成が別途発生する。  
 
 * その一覧  
-  * BINMODE  
+  * [BINMODE](#practicalusetiemagicallytienamegivenconnectionbinmode)  
   * OPEN  
   * CLOSE  
   * EOF  
@@ -11819,12 +11819,21 @@ readもしくは、sysreadのファイルハンドルからデータ読み出し
 ※引数の0番目は、パッケージ名が格納されている。  
 
 
-<a name="practicalusetiemagicallytienamegivenconnectionDESTROY"></a>
+<a name="practicalusetiemagicallytienamegivenconnectiondestroy"></a>
 #### ファイルハンドルのタイメソッド-DESTROY
 タイファイルハンドルが破棄される直前に起動されるメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
 
 このメソッドを実装するときは、CLOSEメソッドを呼び出して後始末した方が良い。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionbinmode"></a>
+#### ファイルハンドルのタイメソッド-BINMODE(引数：I/Oディシプリン)
+ファイルハンドルに対して、適用すべきI/Oディシプリンを指定する。  
+また、引数がない場合、テキストファイルとバイナリファイルを区別するファイルシステムでは、バイナリモード(:rawディシプリン)に設定する。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+何を説明しているのか全く分からない。  
 
 
 </details>
