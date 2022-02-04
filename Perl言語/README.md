@@ -10323,6 +10323,9 @@ blessされるのはリファレンスが指しているデータである。
 
 <details><summary>継承として使っている？</summary>
 
+bless全く使っておらず、無関係だと思っていたが、使っているようだ。  
+再調査が必要。  
+
 以下、応用例）
 ```perl
 use v5.24;
@@ -10352,14 +10355,19 @@ sub respiration() {
 my $scalar = &respiration('boo');
 say $scalar->respiration->[0];	# 本日は
 say $scalar->respiration->[1];	# 晴天なり。
+my $scalar = respiration boo;	# 上記の別の記述方法。
+say $$scalar[0];	# 本日は
+say $scalar->[1];	# 晴天なり。
 
 my $scalar = &respiration('bar');
 say $scalar->respiration->[0];	# today
 say $scalar->respiration->[1];	# 20220127
 ```
 mainパッケージ内の関数を呼び出すときに、パッケージ名を渡し、その結果からパッケージに紐付いた関数を呼び出している？  
-この使い方で大丈夫か？  
-合っているのか？  
+~~この使い方で大丈夫か？~~  
+~~合っているのか？~~  
+あっていないと思っているが？  
+普通に関数を呼び出しているだけで、bless全く関係ないと思っているが、bless部分を削除した場合、エラーになる。  
 
 </details>
 
@@ -10384,6 +10392,10 @@ sub respiration() {
 }
 my $scalar = &respiration('hoge');	←☆この時点ではエラーにならない。
 say $scalar->respiration->[0];	# Can't locate object method "respiration" via package "hoge" at 複数のパッケージを跨ぐ場合のbless利用.pl line 17.
+
+my $scalar = &respiration('test');	←☆今回の使い方ではこれであっているが、そもそもbless全く無関係と思ったが、関係ありそうだ。
+say $scalar->respiration->[0];	# test
+say $scalar->respiration->[1];	# テスト
 ```
 当たり前だが、エラーになる。  
 しかし、宣言時ではなく、呼び出し時にエラーになる。  
@@ -11686,7 +11698,7 @@ todo:
 
 
 <a name="practicalusetiemagicallytiemishmashtiemethodtiehash"></a>
-##### ハッシュのタイメソッド-TIEHASH
+##### ハッシュのタイメソッド-TIEHASH(引数：キー)
 コンストラクタ  
 
 
@@ -12605,7 +12617,9 @@ Perlでは、オーバーローディング可能であり、**overload**プラ�
 
 <a name="objectorientedPerl4894713004oneInterface"></a>
 ##### インタフェイスとは
-基本的には、[tie変数](#practicalusetiemagically)を用いて実装するそうだ。  
+残念なことに、基本的には、[tie変数](#practicalusetiemagically)の[ハッシュ](#practicalusetiemagicallytiemishmash)を用いて実装するそうだ。  
+あぁさすがに、そこまで不要だと思った矢先に、こんな結果になってしまった。  
+余談だが、タイ変数のなかで最初に作られたのがハッシュとのこと(配列版が最後なのだろう)。  
 
 別名：？  
 
