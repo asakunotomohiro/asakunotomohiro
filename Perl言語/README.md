@@ -10412,6 +10412,7 @@ tie関数を利用し、変数(スカラー)・配列・ハッシュ・ファイ
 
 * 種類  
   * [スカラー(変数)](#practicalusetiemagicallytievariableparlance)  
+    **$!**のようなマジック変数を自作できる。  
   * [配列](#practicalusetiemagicallytiearrangementTie)  
   * [ハッシュ](#practicalusetiemagicallytiemishmash)  
   * [ファイルハンドル](#practicalusetiemagicallytienamegivenconnection)  
@@ -12043,13 +12044,22 @@ main();
     データの特定・アクセス・修正・保護を行う手段の提供。  
   * **[クラスとは](#objectorientedPerl4894713004oneClass)**  
     特定オブジェクトからのアクセス可能なデータ種類及びアクセス方法を記述したものの提供。  
+  * **[コンストラクタとは](#objectorientedPerl4894713004oneConstructor)**  
+  * **[デストラクタとは](#objectorientedPerl4894713004oneDestructor)**  
   * **[メソッドとは](#objectorientedPerl4894713004oneMethod)**  
     オブジェクトのデータに対するアクセス・修正・処理を行うための手段の提供。  
   * **[継承とは](#objectorientedPerl4894713004oneInheritance)**  
     オブジェクトの既存クラスにデータもしくはメソッドを追加する手段の提供。  
+    * 多重継承  
+    * メソッド継承  
+    * データの明示継承  
+    * データ継承  
   * **[ポリモーフィズム(多態性)とは](#objectorientedPerl4894713004oneDiversity)**  
     個々のオブジェクトに属するクラスに応じて、同じメッセージに対して異なった応答を行うことが可能な手段の提供。  
     プログラミング言語によっては、かなりしんどい定義方法になる。  
+  * **[オーバーロードとは](#objectorientedPerl4894713004oneOverloading)**  
+  * **[インタフェイスとは](#objectorientedPerl4894713004oneInterface)**  
+
 
 余談：
 執筆時点でオブジェクト指向プログラミングは30年の歴史があったようだ。  
@@ -12589,6 +12599,13 @@ main();
 <a name="objectorientedPerl4894713004oneOverloading"></a>
 ##### オーバーロードとは
 Perlでは、オーバーローディング可能であり、**overload**プラグマモジュールを使う場合は、さらに演算子のオーバーロードも(C++のように)可能になる。  
+
+別名：？  
+
+
+<a name="objectorientedPerl4894713004oneInterface"></a>
+##### インタフェイスとは
+基本的には、[tie変数](#practicalusetiemagically)を用いて実装するそうだ。  
 
 別名：？  
 
