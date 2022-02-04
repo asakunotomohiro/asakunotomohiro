@@ -11839,6 +11839,37 @@ main();
 タイハッシュの要素を削除するメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
 
+以下、プログラム。
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+our @ISA = ('Tie::StdHash');
+sub DELETE() {
+	# 値の削除。
+	my $pkg = shift;
+	my $key = shift;
+
+	say "値削除($pkg->{$key})";
+	delete $pkg->{$key};	←☆直接削除させている。
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+	say $mainHash{KEY};	# 空文字列(undef)
+
+	$mainHash{today} = 20220204;
+	say $mainHash{today};		# 20220204
+	delete $mainHash{today};	# 値削除(20220204)
+	say $mainHash{today};		# 空文字列(undef)
+
+	say $mainHash{Yesterday};	# 空文字列(undef)
+}
+main();
+```
+
 
 <a name="practicalusetiemagicallytiemishmashtiemethodclear"></a>
 ##### ハッシュのタイメソッド-CLEAR
