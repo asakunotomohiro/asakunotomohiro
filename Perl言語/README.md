@@ -11645,7 +11645,7 @@ main();
 
 <a name="practicalusetiemagicallytiemishmash"></a>
 ### ハッシュのタイ変数
-ハッシュのタイ変数実装には、8個のメソッドを定義する必要がある。  
+ハッシュのタイ変数実装には、8個のメソッドを定義する必要がある(必須ではないと思うが・・・)。  
 コンストラクタであるTIEHASHが1個目。  
 2個目と3個目は、キーと値の組を格納取りだし用に、STORE・FETCHを定義する。  
 4個目は、ハッシュ内のキー存在確認用に、EXISTSを定義する。  
@@ -11745,7 +11745,33 @@ todo:
 
 <a name="practicalusetiemagicallytienamegivenconnection"></a>
 ### ファイルハンドルのタイ変数
+最低でも**TIEHANDLE**メソッドの定義が必要になる。  
 
+* 作成可能なメソッド一覧。  
+  * PRINT  
+  * PRINTF  
+  * WRITE  
+  * READLINE  
+  * GETC  
+  * READ  
+  * DESTROY  
+
+そして、タイファイルハンドルに対して、対応するPerl組み込み関数を使えるようにするメソッド作成が別途発生する。  
+
+* その一覧  
+  * BINMODE  
+  * OPEN  
+  * CLOSE  
+  * EOF  
+  * FILENO  
+  * SEEK  
+  * TELL  
+  * READ  
+  * WRITE  
+    このメソッドは、SYSWRITE組み込み関数に対応しており、format宣言時の出力用write関数とは関係ない。  
+
+今回のタイ変数は、PerlプログラムをApacheやviの中に組み込んだときに、STDOUT・STDERRへの出力を特殊な方法でリダイレクトする必要があるときに使うそうだ。  
+この説明だけで何を言っているのか分からない。  
 
 </details>
 
