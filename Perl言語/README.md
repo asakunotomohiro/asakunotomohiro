@@ -11745,18 +11745,18 @@ todo:
 
 <a name="practicalusetiemagicallytienamegivenconnection"></a>
 ### ファイルハンドルのタイ変数
-最低でも**TIEHANDLE**メソッドの定義が必須になる。  
+最低でも[**TIEHANDLE**](#practicalusetiemagicallytienamegivenconnectiontiehandle)メソッドの定義が必須になる。  
 通常は、タイファイルハンドルというだけで通じる？  
 
 * 作成可能なメソッド一覧。  
-  * PRINT  
-  * PRINTF  
-  * WRITE  
+  * [PRINT](#practicalusetiemagicallytienamegivenconnectionprint)  
+  * [PRINTF](#practicalusetiemagicallytienamegivenconnectionprintf)  
+  * [WRITE](#practicalusetiemagicallytienamegivenconnectionwrite)  
     下記のと同じようだ。  
-  * READLINE  
-  * GETC  
-  * READ  
-  * DESTROY  
+  * [READLINE](#practicalusetiemagicallytienamegivenconnectionreadline)  
+  * [GETC](#practicalusetiemagicallytienamegivenconnectiongetc)  
+  * [READ](#practicalusetiemagicallytienamegivenconnectionread)  
+  * [DESTROY](#practicalusetiemagicallytienamegivenconnectionDESTROY)  
 
 そして、タイファイルハンドルに対して、対応するPerl組み込み関数を使えるようにするメソッド作成が別途発生する。  
 
