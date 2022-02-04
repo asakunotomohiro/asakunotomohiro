@@ -11673,6 +11673,11 @@ main();
   * DESTROY  
 
 
+<a name="practicalusetiemagicallytiemishmashtiemethodtiehash"></a>
+##### ハッシュのタイメソッド-TIEHASH
+コンストラクタ  
+
+
 <a name="practicalusetiemagicallytienamegivenconnection"></a>
 ### ファイルハンドルのタイ変数
 
