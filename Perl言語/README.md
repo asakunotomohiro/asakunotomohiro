@@ -11765,7 +11765,7 @@ todo:
   * [OPEN](#practicalusetiemagicallytienamegivenconnectionopen)  
   * [CLOSE](#practicalusetiemagicallytienamegivenconnectionclose)  
   * [EOF](#practicalusetiemagicallytienamegivenconnectioneof)  
-  * FILENO  
+  * [FILENO](#practicalusetiemagicallytienamegivenconnectionfileno)  
   * SEEK  
   * TELL  
   * READ  
@@ -11856,6 +11856,14 @@ open呼び出し時に呼ばれるメソッド。
 ※引数の0番目は、パッケージ名が格納されている。  
 
 呼び出し側を実装する必要は無い？  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionfileno"></a>
+#### ファイルハンドルのタイメソッド-FILENO
+OS(オペレーティングシステム)がタイファイルハンドルに関連付けたファイル記述子(fileno)を返さなければならない。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+どういう意味？  
 
 </details>
 
