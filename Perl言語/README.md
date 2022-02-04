@@ -11658,6 +11658,21 @@ main();
 **Tie::StdHash**は、メソッド作成にハッシュを使う前提のクラスになる(`our @ISA = ("Tie::StdHash");`)。  
 
 
+<a name="practicalusetiemagicallytiemishmashtiemethod"></a>
+#### ハッシュのタイメソッド
+
+* メソッド一覧  
+  * TIEHASH(リスト)  
+  * FETCH(キー)  
+  * STORE(キー, 値)  
+  * DELETE(キー)  
+  * CLEAR  
+  * EXISTS(キー)  
+  * FIRSTKEY  
+  * NEXTKEY(前回のキーを引数に取るが、PERLがやる)  
+  * DESTROY  
+
+
 <a name="practicalusetiemagicallytienamegivenconnection"></a>
 ### ファイルハンドルのタイ変数
 
