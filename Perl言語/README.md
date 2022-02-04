@@ -11700,6 +11700,13 @@ main();
 ※引数の0番目は、パッケージ名が格納されている。  
 
 
+<a name="practicalusetiemagicallytiemishmashtiemethodclear"></a>
+##### ハッシュのタイメソッド-CLEAR
+タイハッシュの要素を全削除(オールクリア)するメソッド。  
+空リストが渡されたときに呼び出される。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
 <a name="practicalusetiemagicallytienamegivenconnection"></a>
 ### ファイルハンドルのタイ変数
 
