@@ -11745,7 +11745,8 @@ todo:
 
 <a name="practicalusetiemagicallytienamegivenconnection"></a>
 ### ファイルハンドルのタイ変数
-最低でも**TIEHANDLE**メソッドの定義が必要になる。  
+最低でも**TIEHANDLE**メソッドの定義が必須になる。  
+通常は、タイファイルハンドルというだけで通じる？  
 
 * 作成可能なメソッド一覧。  
   * PRINT  
@@ -11772,6 +11773,11 @@ todo:
 
 今回のタイ変数は、PerlプログラムをApacheやviの中に組み込んだときに、STDOUT・STDERRへの出力を特殊な方法でリダイレクトする必要があるときに使うそうだ。  
 この説明だけで何を言っているのか分からない。  
+
+<a name="practicalusetiemagicallytienamegivenconnectiontiehandle"></a>
+#### ファイルハンドルのタイメソッド-TIEHANDLE
+コンストラクタ。  
+
 
 </details>
 
