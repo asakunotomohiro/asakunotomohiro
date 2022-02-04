@@ -11667,7 +11667,7 @@ main();
   * STORE  
   * DELETE  
   * CLEAR  
-  * EXISTS(キー)  
+  * EXISTS  
   * FIRSTKEY  
   * NEXTKEY(前回のキーを引数に取るが、PERLがやる)  
   * DESTROY  
@@ -11704,6 +11704,12 @@ main();
 ##### ハッシュのタイメソッド-CLEAR
 タイハッシュの要素を全削除(オールクリア)するメソッド。  
 空リストが渡されたときに呼び出される。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytiemishmashtiemethodexists"></a>
+##### ハッシュのタイメソッド-EXISTS(引数：キー)
+タイハッシュの要素を存在確認するメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
 
 
