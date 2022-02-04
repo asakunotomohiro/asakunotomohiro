@@ -11645,7 +11645,7 @@ main();
 
 <a name="practicalusetiemagicallytiemishmash"></a>
 ### ハッシュのタイ変数
-ハッシュのタイ変数実装には、8個のメソッドを定義する必要がある。  
+ハッシュのタイ変数実装には、8個のメソッドを定義する必要がある(必須ではないと思うが・・・)。  
 コンストラクタであるTIEHASHが1個目。  
 2個目と3個目は、キーと値の組を格納取りだし用に、STORE・FETCHを定義する。  
 4個目は、ハッシュ内のキー存在確認用に、EXISTSを定義する。  
@@ -11745,6 +11745,138 @@ todo:
 
 <a name="practicalusetiemagicallytienamegivenconnection"></a>
 ### ファイルハンドルのタイ変数
+最低でも[**TIEHANDLE**](#practicalusetiemagicallytienamegivenconnectiontiehandle)メソッドの定義が必須になる。  
+
+* 作成可能なメソッド一覧。  
+  * [PRINT](#practicalusetiemagicallytienamegivenconnectionprint)  
+  * [PRINTF](#practicalusetiemagicallytienamegivenconnectionprintf)  
+  * [WRITE](#practicalusetiemagicallytienamegivenconnectionwrite)  
+    このメソッドは、SYSWRITE組み込み関数に対応しており、format宣言時の出力用write関数とは関係ない。  
+  * [READLINE](#practicalusetiemagicallytienamegivenconnectionreadline)  
+  * [GETC](#practicalusetiemagicallytienamegivenconnectiongetc)  
+  * [READ](#practicalusetiemagicallytienamegivenconnectionread)  
+  * [DESTROY](#practicalusetiemagicallytienamegivenconnectiondestroy)  
+
+そして、タイファイルハンドルに対して、対応するPerl組み込み関数を使えるようにするメソッド作成が別途発生する。  
+
+* その一覧  
+  * [BINMODE](#practicalusetiemagicallytienamegivenconnectionbinmode)  
+  * [OPEN](#practicalusetiemagicallytienamegivenconnectionopen)  
+  * [CLOSE](#practicalusetiemagicallytienamegivenconnectionclose)  
+  * [EOF](#practicalusetiemagicallytienamegivenconnectioneof)  
+  * [FILENO](#practicalusetiemagicallytienamegivenconnectionfileno)  
+  * [SEEK](#practicalusetiemagicallytienamegivenconnectionseek)  
+  * [TELL](#practicalusetiemagicallytienamegivenconnectiontell)  
+
+今回のタイ変数は、PerlプログラムをApacheやviの中に組み込んだときに、STDOUT・STDERRへの出力を特殊な方法でリダイレクトする必要があるときに使うそうだ。  
+この説明だけで何を言っているのか分からない。  
+
+通常は、タイファイルハンドルというだけで通じる？  
+
+todo:
+プログラム例を作成する。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectiontiehandle"></a>
+#### ファイルハンドルのタイメソッド-TIEHANDLE
+コンストラクタ。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionprint"></a>
+#### ファイルハンドルのタイメソッド-PRINT(引数：リスト)
+printに渡された引数をそのまま受け取り、それをPRINTメソッドとして実装する(どういうこと？)。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionprintf"></a>
+#### ファイルハンドルのタイメソッド-PRINTF(引数：リスト)
+printf呼び出し時に呼ばれるメソッド。  
+引数のリストには、フォーマット指定および出力すべき値がある。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionwrite"></a>
+#### ファイルハンドルのタイメソッド-WRITE
+syswrite経由にて、ファイルハンドルへのデータ書き込みをしたときに呼び出されるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionreadline"></a>
+#### ファイルハンドルのタイメソッド-READLINE
+山括弧演算子(`<FH>`)またはreadlineからファイルハンドルを読むときに、データ供給をするメソッド。  
+データが無くなったときは、undefを返却する。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectiongetc"></a>
+#### ファイルハンドルのタイメソッド-GETC
+getc呼び出し時に呼ばれるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionread"></a>
+#### ファイルハンドルのタイメソッド-READ(引数：リスト)
+readもしくは、sysreadのファイルハンドルからデータ読み出し時に呼ばれるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectiondestroy"></a>
+#### ファイルハンドルのタイメソッド-DESTROY
+タイファイルハンドルが破棄される直前に起動されるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+このメソッドを実装するときは、[CLOSE](#practicalusetiemagicallytienamegivenconnectionclose)メソッドを呼び出して後始末した方が良い。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionbinmode"></a>
+#### ファイルハンドルのタイメソッド-BINMODE(引数：ディシプリン)
+ファイルハンドルに対して、適用すべきI/Oディシプリンを指定する。  
+また、引数がない場合、テキストファイルとバイナリファイルを区別するファイルシステムでは、バイナリモード(:rawディシプリン)に設定する。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+何を説明しているのか全く分からない。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionopen"></a>
+#### ファイルハンドルのタイメソッド-OPEN(引数：リスト)
+open呼び出し時に呼ばれるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+このメソッドを実装するときは、open前に[CLOSE](#practicalusetiemagicallytienamegivenconnectionclose)メソッドを呼び出してからopenした方が良い。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionclose"></a>
+#### ファイルハンドルのタイメソッド-CLOSE
+ファイルハンドルを閉じたときに呼ばれるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectioneof"></a>
+#### ファイルハンドルのタイメソッド-EOF
+ファイルハンドルがファイルの終わりに到達したかどうかをeof関数によってテストされたときに呼び出されるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+呼び出し側を実装する必要は無い？  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionfileno"></a>
+#### ファイルハンドルのタイメソッド-FILENO
+OS(オペレーティングシステム)がタイファイルハンドルに関連付けたファイル記述子(fileno)を返さなければならない。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+どういう意味？  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionseek"></a>
+#### ファイルハンドルのタイメソッド-SEEK
+seek発生時に呼ばれるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectiontell"></a>
+#### ファイルハンドルのタイメソッド-TELL
+tell発生時に呼ばれるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
 
 
 </details>
