@@ -33,19 +33,30 @@ sub FETCH() {
 	'[' . $hashvalue . ']';
 }
 
+sub STORE() {
+	# 値の格納。
+	my $pkg = shift;
+	my $key = shift;
+	my $value = shift;
+
+	$pkg->{$key} = '{' . $value . '}';
+}
+
 package perlStudyTiefuncProgramming::main;
 sub main() {
 	tie my %asakuno, "perlStudyTiefuncProgramming::sample";
-	say $asakuno{KEY};	# <>
+	say $asakuno{KEY};	# [<>]
 
 	$asakuno{asakuno} = 'tomohiro';
-	say $asakuno{asakuno};	# tomohiro
+	say $asakuno{asakuno};	# [{tomohiro}]
 
 	%asakuno = (
 			asakuno => 'asakuno',
 			tomohiro => '智博',
 		);
-	say $asakuno{tomohiro};	# 智博
+	say $asakuno{tomohiro};	# [{智博}]
+
+	say $asakuno{asakunotomohiro};	# []
 }
 
 main();

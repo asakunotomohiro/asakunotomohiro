@@ -11784,6 +11784,55 @@ main();
   1. キー  
   1. 値  
 
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+#our @ISA = ('Tie::StdHash');	←☆必須のメソッドを記載しているため、この処理不要。
+sub TIEHASH() {
+	# コンストラクタ。
+	my $pkg = shift;
+	my $self = shift;
+
+	my $value = "<$self>";
+
+	bless {
+			KEY => $value,
+		}, $pkg;
+}
+
+sub FETCH() {
+	# 値の取り出し。
+	my $pkg = shift;
+	my $key = shift;
+
+	my $hashvalue = "[$pkg->{$key}]";
+	$hashvalue;
+}
+
+sub STORE() {
+	# 値の格納。
+	my $pkg = shift;
+	my $key = shift;
+	my $value = shift;
+
+	$pkg->{$key} = "{$value}";
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+	say $mainHash{KEY};	# <>
+
+	$mainHash{today} = 20220204;
+	say $mainHash{today};	# [{20220204}]
+
+	say $mainHash{Yesterday};	# []
+}
+main();
+```
+
 
 <a name="practicalusetiemagicallytiemishmashtiemethoddelete"></a>
 ##### ハッシュのタイメソッド-DELETE(引数：キー)
