@@ -11664,7 +11664,7 @@ main();
 * メソッド一覧  
   * TIEHASH(リスト)  
   * FETCH  
-  * STORE(キー, 値)  
+  * STORE  
   * DELETE(キー)  
   * CLEAR  
   * EXISTS(キー)  
@@ -11682,6 +11682,16 @@ main();
 ##### ハッシュのタイメソッド-FETCH(引数：キー)
 タイハッシュからの読み出しをするメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytiemishmashtiemethod"></a>
+##### ハッシュのタイメソッド-STORE(引数：キー, 値)
+タイハッシュの要素に値を設定するメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+* 引数  
+  1. キー  
+  1. 値  
 
 
 <a name="practicalusetiemagicallytienamegivenconnection"></a>
