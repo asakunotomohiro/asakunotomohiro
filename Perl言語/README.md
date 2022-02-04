@@ -11752,7 +11752,7 @@ todo:
   * [PRINT](#practicalusetiemagicallytienamegivenconnectionprint)  
   * [PRINTF](#practicalusetiemagicallytienamegivenconnectionprintf)  
   * [WRITE](#practicalusetiemagicallytienamegivenconnectionwrite)  
-    下記のと同じようだ。  
+    このメソッドは、SYSWRITE組み込み関数に対応しており、format宣言時の出力用write関数とは関係ない。  
   * [READLINE](#practicalusetiemagicallytienamegivenconnectionreadline)  
   * [GETC](#practicalusetiemagicallytienamegivenconnectiongetc)  
   * [READ](#practicalusetiemagicallytienamegivenconnectionread)  
@@ -11768,9 +11768,6 @@ todo:
   * [FILENO](#practicalusetiemagicallytienamegivenconnectionfileno)  
   * [SEEK](#practicalusetiemagicallytienamegivenconnectionseek)  
   * [TELL](#practicalusetiemagicallytienamegivenconnectiontell)  
-  * READ  
-  * WRITE  
-    このメソッドは、SYSWRITE組み込み関数に対応しており、format宣言時の出力用write関数とは関係ない。  
 
 今回のタイ変数は、PerlプログラムをApacheやviの中に組み込んだときに、STDOUT・STDERRへの出力を特殊な方法でリダイレクトする必要があるときに使うそうだ。  
 この説明だけで何を言っているのか分からない。  
@@ -11871,6 +11868,8 @@ OS(オペレーティングシステム)がタイファイルハンドルに関�
 seek発生時に呼ばれるメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
 
+必要が無ければ実装不要？  
+
 
 <a name="practicalusetiemagicallytienamegivenconnectiontell"></a>
 #### ファイルハンドルのタイメソッド-TELL
@@ -11878,6 +11877,7 @@ tell発生時に呼ばれるメソッド。
 ※引数の0番目は、パッケージ名が格納されている。  
 
 電話？  
+必要が無ければ実装不要？  
 
 
 </details>
