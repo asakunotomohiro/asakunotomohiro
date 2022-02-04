@@ -10304,8 +10304,8 @@ use v5.24;
 
 sub respiration() {
 	my $breath = ['本日は', '晴天なり。'];	# 無名配列リファレンス。
-	#bless $breath, "blessTest";
-	bless $breath;	#	上記と同じ結果。
+	bless $breath, "blessTest";
+	#bless $breath;	#	上記と同じ結果(オブジェクト指向プログラミングでは、異なる結果になることだろう)。
 
 	return $breath;
 }
@@ -10322,6 +10322,9 @@ blessされるのはリファレンスが指しているデータである。
 ブレスが何かを知りたいのに、ブレスという言葉を使って解説しているという・・・。  
 
 <details><summary>継承として使っている？</summary>
+
+bless全く使っておらず、無関係だと思っていたが、使っているようだ。  
+再調査が必要。  
 
 以下、応用例）
 ```perl
@@ -10349,17 +10352,22 @@ sub respiration() {
 
 	return $breath;
 }
-my $scalar = &respiration('boo');
+my $scalar = &respiration('boo');	←☆この処理が、mainクラス内の関数を呼び出し、そこで外部のクラスに紐付けているのだろう。
+                # そのため、この呼び出し方の場合は、必ずmainクラス内に関数を作成する必要が出てくる。
+                # 逆に言えば、この呼び出し方をするからこそ、blessが役に立つ。
 say $scalar->respiration->[0];	# 本日は
 say $scalar->respiration->[1];	# 晴天なり。
+my $scalar = respiration boo;	# 上記の別の記述方法。
+say $$scalar[0];	# 本日は
+say $scalar->[1];	# 晴天なり。
 
 my $scalar = &respiration('bar');
 say $scalar->respiration->[0];	# today
 say $scalar->respiration->[1];	# 20220127
 ```
-mainパッケージ内の関数を呼び出すときに、パッケージ名を渡し、その結果からパッケージに紐付いた関数を呼び出している？  
-この使い方で大丈夫か？  
-合っているのか？  
+mainパッケージ内の関数を呼び出すときに、パッケージ(クラス)名を渡し、その結果からパッケージに紐付いた関数を呼び出している。  
+これこそが、blessを利用した醍醐味なのだろう。  
+そして、ここからオブジェクト指向プログラミングに発展していく・・・はず。  
 
 </details>
 
@@ -10384,6 +10392,14 @@ sub respiration() {
 }
 my $scalar = &respiration('hoge');	←☆この時点ではエラーにならない。
 say $scalar->respiration->[0];	# Can't locate object method "respiration" via package "hoge" at 複数のパッケージを跨ぐ場合のbless利用.pl line 17.
+
+my $scalar = &respiration('test');	←☆今回の使い方として、この呼び出し方が正解。
+say $scalar->respiration->[0];	# test
+say $scalar->respiration->[1];	# テスト
+
+my $scalar = respiration test;	←☆この呼び出し方では、blessが無関係になってくる。
+say $scalar->[0];	# test
+say $scalar->[1];	# テスト
 ```
 当たり前だが、エラーになる。  
 しかし、宣言時ではなく、呼び出し時にエラーになる。  
@@ -11671,29 +11687,105 @@ main();
   * [TIEHASH](#practicalusetiemagicallytiemishmashtiemethodtiehash)  
     コンストラクタ  
   * [FETCH](#practicalusetiemagicallytiemishmashtiemethodfetch)  
+    ハッシュ内のキーを元に値を読み出し。  
   * [STORE](#practicalusetiemagicallytiemishmashtiemethodstore)  
+    要素(キー・値)をハッシュに格納。  
   * [DELETE](#practicalusetiemagicallytiemishmashtiemethoddelete)  
+    ハッシュ内から指定キーを元に値削除。  
   * [CLEAR](#practicalusetiemagicallytiemishmashtiemethodclear)  
+    全ての要素を初期化。  
   * [EXISTS](#practicalusetiemagicallytiemishmashtiemethodexists)  
+    値の存在有無確認。  
   * [FIRSTKEY](#practicalusetiemagicallytiemishmashtiemethodfirstkey)  
+    todo: 使い方分からず。  
   * [NEXTKEY](#practicalusetiemagicallytiemishmashtiemethodnextkey)  
+    todo: 使い方分からず。  
   * [DESTROY](#practicalusetiemagicallytiemishmashtiemethoddestroy)  
+  * SCALAR  
+    ハッシュがスカラコンテキストで評価されたときに呼び出される。  
 
 基本的な機能は、既出の配列のタイ変数と同じ。  
 反復子部分は異なるが、説明していない。  
 todo:
-プログラム例を作成する。  
+不足部分のプログラミング方法を調べる。  
 
 
 <a name="practicalusetiemagicallytiemishmashtiemethodtiehash"></a>
-##### ハッシュのタイメソッド-TIEHASH
+##### ハッシュのタイメソッド-TIEHASH(引数：キー)
 コンストラクタ  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+our @ISA = ('Tie::StdHash');	←☆他にも必須のメソッドを記述する必要あるが、省略するためにこの処理が必要。
+sub TIEHASH() {
+	# コンストラクタ。
+	my $pkg = shift;
+	my $self = shift;
+
+	my $value = "<$self>";	←☆ハッシュ変数作成時に、初期値として訳の分からないことをしてみる。
+
+	bless {
+			KEY => $value,
+		}, $pkg;	←☆それをブレスでまとめる。
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+	say $mainHash{KEY};	# <>	←☆呼び出す。
+}
+main();
+```
+利点が全く分からない。  
 
 
 <a name="practicalusetiemagicallytiemishmashtiemethodfetch"></a>
 ##### ハッシュのタイメソッド-FETCH(引数：キー)
 タイハッシュからの読み出しをするメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+our @ISA = ('Tie::StdHash');	←☆他にも必須のメソッドを記述する必要あるが、省略するためにこの処理が必要。
+sub TIEHASH() {
+	# コンストラクタ。
+	my $pkg = shift;
+	my $self = shift;
+
+	my $value = "<$self>";
+
+	bless {
+			KEY => $value,
+		}, $pkg;
+}
+
+sub FETCH() {
+	# 値の取り出し。
+	my $pkg = shift;
+	my $key = shift;
+
+	my $hashvalue = "[$pkg->{$key}]";	←☆この部分が全く理解できない(なぜ$pkgでハッシュの中身にたどり着く？)。
+	$hashvalue;
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+	say $mainHash{KEY};	# <>
+
+	$mainHash{today} = 20220204;
+	say $mainHash{today};	# [20220204]
+}
+main();
+```
 
 
 <a name="practicalusetiemagicallytiemishmashtiemethodstore"></a>
@@ -11705,11 +11797,91 @@ todo:
   1. キー  
   1. 値  
 
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+#our @ISA = ('Tie::StdHash');	←☆必須のメソッドを記載しているため、この処理不要。
+sub TIEHASH() {
+	# コンストラクタ。
+	my $pkg = shift;
+	my $self = shift;
+
+	my $value = "<$self>";
+
+	bless {
+			KEY => $value,
+		}, $pkg;
+}
+
+sub FETCH() {
+	# 値の取り出し。
+	my $pkg = shift;
+	my $key = shift;
+
+	my $hashvalue = "[$pkg->{$key}]";
+	$hashvalue;
+}
+
+sub STORE() {
+	# 値の格納。
+	my $pkg = shift;
+	my $key = shift;
+	my $value = shift;
+
+	$pkg->{$key} = "{$value}";
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+	say $mainHash{KEY};	# <>
+
+	$mainHash{today} = 20220204;
+	say $mainHash{today};	# [{20220204}]
+
+	say $mainHash{Yesterday};	# []
+}
+main();
+```
+
 
 <a name="practicalusetiemagicallytiemishmashtiemethoddelete"></a>
 ##### ハッシュのタイメソッド-DELETE(引数：キー)
 タイハッシュの要素を削除するメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+our @ISA = ('Tie::StdHash');
+sub DELETE() {
+	# 値の削除。
+	my $pkg = shift;
+	my $key = shift;
+
+	say "値削除($pkg->{$key})";
+	delete $pkg->{$key};	←☆直接削除させている。
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+	say $mainHash{KEY};	# 空文字列(undef)
+
+	$mainHash{today} = 20220204;
+	say $mainHash{today};		# 20220204
+	delete $mainHash{today};	# 値削除(20220204)
+	say $mainHash{today};		# 空文字列(undef)
+
+	say $mainHash{Yesterday};	# 空文字列(undef)
+}
+main();
+```
 
 
 <a name="practicalusetiemagicallytiemishmashtiemethodclear"></a>
@@ -11718,11 +11890,85 @@ todo:
 空リストが渡されたときに呼び出される。  
 ※引数の0番目は、パッケージ名が格納されている。  
 
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+our @ISA = ('Tie::StdHash');
+
+sub CLEAR() {
+	# ハッシュ内容全削除。
+	my $pkg = shift;
+
+	%$pkg = ();
+	$pkg->{clear} = "全クリ";
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+
+	$mainHash{today} = 20220204;
+	say $mainHash{today};	# 20220204	←☆当然ある。
+	say $mainHash{clear};	# 空文字列(undef)	←☆当然存在しない。
+	%mainHash = ();
+	say $mainHash{today};	# 空文字列(undef)	←☆消えている。
+	say $mainHash{clear};	# 全クリ	←☆ここのクラス内で代入したわけでもないのに出力される。
+}
+main();
+```
+
 
 <a name="practicalusetiemagicallytiemishmashtiemethodexists"></a>
 ##### ハッシュのタイメソッド-EXISTS(引数：キー)
 タイハッシュの要素を存在確認するメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+our @ISA = ('Tie::StdHash');
+
+sub EXISTS() {
+	# ハッシュ内容存在確認。
+	my $pkg = shift;
+	my $key = shift;
+
+	if( exists $pkg->{$key}) {
+		say "ハッシュ内に値あり。";
+	}
+	else{
+		say "ハッシュ内に値なし。";
+		return 0;	←☆値がない場合、何を返すのが正解？
+	}
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+#	say $mainHash{KEY};	# 空文字列(undef)
+
+	$mainHash{today} = 20220204;
+	if( exists $mainHash{today} ) {			# ハッシュ内に値あり。
+		say "exists結果：$mainHash{today}";	# exists結果：20220204
+	}
+	if( exists $mainHash{Yesterday} ) {		# ハッシュ内に値なし。
+		say "exists結果：$mainHash{Yesterday}";
+	}
+	else{
+		say "exists結果見たくない。";	# exists結果見たくない。
+	}
+	if( defined(exists $mainHash{Yesterday} )) {	# ハッシュ内に値なし。
+		say "exists結果：$mainHash{Yesterday}";		# exists結果：
+	}
+}
+main();
+```
+アホなことやってないで、普通に結果を返せば良いだけだよね。  
 
 
 <a name="practicalusetiemagicallytiemishmashtiemethodfirstkey"></a>
@@ -11731,13 +11977,17 @@ todo:
 正確に言うならば、**keys**・**values**・**each**の繰り返し時に呼び出されるメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
 
+調査断念。  
+難しい。  
+
 
 <a name="practicalusetiemagicallytiemishmashtiemethodnextkey"></a>
 ##### ハッシュのタイメソッド-NEXTKEY(引数：前回のキーを引数に取るがPerlがやる)
 **keys**・**values**・**each**の関数に対する反復子(iterator)メソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
 
-このメソッドを使ってまで作る必要があるのはどんなとき？  
+調査断念。  
+難しい。  
 
 
 <a name="practicalusetiemagicallytiemishmashtiemethoddestroy"></a>
@@ -11745,7 +11995,35 @@ todo:
 タイハッシュが破棄される直前に起動されるメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
 
-このメソッドもわざわざ使う必要は無いだろう。  
+以下、プログラム。
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+our @ISA = ('Tie::StdHash');
+
+sub DESTROY() {
+	my $pkg = shift;
+
+	say "ハッシュのタイ変数破棄。";
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+
+	$mainHash{'today'} = '本日は晴天なり。';
+	say $mainHash{'today'};
+}
+main();
+```
+
+以下、出力結果。
+```terminal
+本日は晴天なり。
+ハッシュのタイ変数破棄。
+```
 
 
 <a name="practicalusetiemagicallytienamegivenconnection"></a>
@@ -12605,7 +12883,9 @@ Perlでは、オーバーローディング可能であり、**overload**プラ�
 
 <a name="objectorientedPerl4894713004oneInterface"></a>
 ##### インタフェイスとは
-基本的には、[tie変数](#practicalusetiemagically)を用いて実装するそうだ。  
+残念なことに、基本的には、[tie変数](#practicalusetiemagically)の[ハッシュ](#practicalusetiemagicallytiemishmash)を用いて実装するそうだ。  
+あぁさすがに、そこまで不要だと思った矢先に、こんな結果になってしまった。  
+余談だが、タイ変数のなかで最初に作られたのがハッシュとのこと(配列版が最後なのだろう)。  
 
 別名：？  
 

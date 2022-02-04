@@ -7,6 +7,8 @@ my @asakuno = qw( 朝来野 智博 朝来野智博 );
 
 say "Bless演算子利用(複数のパッケージを跨いでいない)。";
 	# オーバーライド？
+	#	オーバーライドではないかな・・・。
+	say 'オーバーライドをもう一度調べる';
 
 package perlStudyBless::asa;
 sub asakuno() {
@@ -25,14 +27,14 @@ sub asakuno() {
 }
 
 package perlStudyBless::main;
-my $scalar = perlStudyBless::asa->asakuno();
+my $scalar = perlStudyBless::asa->asakuno();	# この呼び出し方は間違っている(bless利用意味なし)。
 say $scalar->[0];
 say $scalar->[1];
 # 以下、出力結果。
 #			asakuno
 #			tomohiro
 
-my $scalar = perlStudyBless::tomo->asakuno();
+my $scalar = perlStudyBless::tomo->asakuno();	# この呼び出し方は間違っている(bless利用意味なし)。
 say $scalar->[0];
 say $scalar->[1];
 # 以下、出力結果。
