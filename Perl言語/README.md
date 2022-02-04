@@ -11763,7 +11763,7 @@ todo:
 * その一覧  
   * [BINMODE](#practicalusetiemagicallytienamegivenconnectionbinmode)  
   * [OPEN](#practicalusetiemagicallytienamegivenconnectionopen)  
-  * CLOSE  
+  * [CLOSE](#practicalusetiemagicallytienamegivenconnectionclose)  
   * EOF  
   * FILENO  
   * SEEK  
@@ -11824,7 +11824,7 @@ readもしくは、sysreadのファイルハンドルからデータ読み出し
 タイファイルハンドルが破棄される直前に起動されるメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
 
-このメソッドを実装するときは、CLOSEメソッドを呼び出して後始末した方が良い。  
+このメソッドを実装するときは、[CLOSE](#practicalusetiemagicallytienamegivenconnectionclose)メソッドを呼び出して後始末した方が良い。  
 
 
 <a name="practicalusetiemagicallytienamegivenconnectionbinmode"></a>
@@ -11841,7 +11841,13 @@ readもしくは、sysreadのファイルハンドルからデータ読み出し
 open呼び出し時に呼ばれるメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
 
-このメソッドを実装するときは、open前にcloseを呼び出してからopenしたほうがいいようだ。  
+このメソッドを実装するときは、open前に[CLOSE](#practicalusetiemagicallytienamegivenconnectionclose)を呼び出してからopenしたほうがいいようだ。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionclose"></a>
+#### ファイルハンドルのタイメソッド-CLOSE
+ファイルハンドルを閉じたときに呼ばれるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
 
 </details>
 
