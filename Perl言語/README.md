@@ -11767,7 +11767,7 @@ todo:
   * [EOF](#practicalusetiemagicallytienamegivenconnectioneof)  
   * [FILENO](#practicalusetiemagicallytienamegivenconnectionfileno)  
   * [SEEK](#practicalusetiemagicallytienamegivenconnectionseek)  
-  * TELL  
+  * [TELL](#practicalusetiemagicallytienamegivenconnectiontell)  
   * READ  
   * WRITE  
     このメソッドは、SYSWRITE組み込み関数に対応しており、format宣言時の出力用write関数とは関係ない。  
@@ -11870,6 +11870,14 @@ OS(オペレーティングシステム)がタイファイルハンドルに関�
 #### ファイルハンドルのタイメソッド-SEEK
 seek発生時に呼ばれるメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectiontell"></a>
+#### ファイルハンドルのタイメソッド-TELL
+tell発生時に呼ばれるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+電話？  
 
 
 </details>
