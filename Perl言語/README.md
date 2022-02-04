@@ -10424,7 +10424,7 @@ tie関数を利用し、変数(スカラー)・配列・ハッシュ・ファイ
 `$newオブジェクト = tie 変数名, パッケージ名, リスト;`
 により、変数をパッケージに紐付けることができる。  
 変数を呼び出すことで、パッケージ内の関数を呼び出すことができる。  
-そして、以下を用いて破棄できる。  
+そして、以下を用いて破棄できる(使い方を間違えた場合破棄に[失敗](#practicalusetiemagicallytieuntiepitfall)する)。  
 `untie $変数名;`  
 
 それは、[bless演算子](#practicaluseblessoperator)のようだが、違うのは、今回変数をブレスすると言うこと。  
@@ -10438,6 +10438,12 @@ Blessの場合は、オブジェクトリファレンスを取る。
 
 tie変数にあらかじめ組み込まれている変数は、大文字で定義されている(**FETCH**・**STORE**など)。  
 ちなみに、組み込み演算子やプラグマの場合は、すべて小文字で定義されている。  
+
+
+<a name="practicalusetiemagicallytieuntiepitfall"></a>
+### untieの落とし穴。
+todo:
+要調査。  
 
 
 <a name="practicalusetiemagicallytievariableparlance"></a>
@@ -11877,6 +11883,12 @@ seek発生時に呼ばれるメソッド。
 #### ファイルハンドルのタイメソッド-TELL
 tell発生時に呼ばれるメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytieuncpangettiemodule"></a>
+### CPANから入手できるタイモジュール
+todo:
+要記載。  
 
 
 </details>
