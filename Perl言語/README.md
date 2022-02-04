@@ -11713,6 +11713,13 @@ main();
 ※引数の0番目は、パッケージ名が格納されている。  
 
 
+<a name="practicalusetiemagicallytiemishmashtiemethodfirstkey"></a>
+##### ハッシュのタイメソッド-FIRSTKEY
+タイハッシュの要素を1つづつ取得するメソッド。  
+正確に言うならば、**keys**・**values**・**each**の繰り返し時に呼び出されるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
 <a name="practicalusetiemagicallytienamegivenconnection"></a>
 ### ファイルハンドルのタイ変数
 
