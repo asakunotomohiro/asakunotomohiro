@@ -11912,6 +11912,51 @@ main();
 タイハッシュの要素を存在確認するメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
 
+以下、プログラム。
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+our @ISA = ('Tie::StdHash');
+
+sub EXISTS() {
+	# ハッシュ内容存在確認。
+	my $pkg = shift;
+	my $key = shift;
+
+	if( exists $pkg->{$key}) {
+		say "ハッシュ内に値あり。";
+	}
+	else{
+		say "ハッシュ内に値なし。";
+		return 0;	←☆値がない場合、何を返すのが正解？
+	}
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+#	say $mainHash{KEY};	# 空文字列(undef)
+
+	$mainHash{today} = 20220204;
+	if( exists $mainHash{today} ) {			# ハッシュ内に値あり。
+		say "exists結果：$mainHash{today}";	# exists結果：20220204
+	}
+	if( exists $mainHash{Yesterday} ) {		# ハッシュ内に値なし。
+		say "exists結果：$mainHash{Yesterday}";
+	}
+	else{
+		say "exists結果見たくない。";	# exists結果見たくない。
+	}
+	if( defined(exists $mainHash{Yesterday} )) {	# ハッシュ内に値なし。
+		say "exists結果：$mainHash{Yesterday}";		# exists結果：
+	}
+}
+main();
+```
+アホなことやってないで、普通に結果を返せば良いだけだよね。  
+
 
 <a name="practicalusetiemagicallytiemishmashtiemethodfirstkey"></a>
 ##### ハッシュのタイメソッド-FIRSTKEY
