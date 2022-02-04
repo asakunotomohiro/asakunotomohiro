@@ -11762,7 +11762,7 @@ todo:
 
 * その一覧  
   * [BINMODE](#practicalusetiemagicallytienamegivenconnectionbinmode)  
-  * OPEN  
+  * [OPEN](#practicalusetiemagicallytienamegivenconnectionopen)  
   * CLOSE  
   * EOF  
   * FILENO  
@@ -11835,6 +11835,13 @@ readもしくは、sysreadのファイルハンドルからデータ読み出し
 
 何を説明しているのか全く分からない。  
 
+
+<a name="practicalusetiemagicallytienamegivenconnectionopen"></a>
+#### ファイルハンドルのタイメソッド-OPEN(引数：リスト)
+open呼び出し時に呼ばれるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+このメソッドを実装するときは、open前にcloseを呼び出してからopenしたほうがいいようだ。  
 
 </details>
 
