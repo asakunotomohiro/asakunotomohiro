@@ -11665,7 +11665,7 @@ main();
   * TIEHASH(リスト)  
   * FETCH  
   * STORE  
-  * DELETE(キー)  
+  * DELETE  
   * CLEAR  
   * EXISTS(キー)  
   * FIRSTKEY  
@@ -11684,7 +11684,7 @@ main();
 ※引数の0番目は、パッケージ名が格納されている。  
 
 
-<a name="practicalusetiemagicallytiemishmashtiemethod"></a>
+<a name="practicalusetiemagicallytiemishmashtiemethodstore"></a>
 ##### ハッシュのタイメソッド-STORE(引数：キー, 値)
 タイハッシュの要素に値を設定するメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
@@ -11692,6 +11692,12 @@ main();
 * 引数  
   1. キー  
   1. 値  
+
+
+<a name="practicalusetiemagicallytiemishmashtiemethoddelete"></a>
+##### ハッシュのタイメソッド-DELETE(引数：キー)
+タイハッシュの要素を削除するメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
 
 
 <a name="practicalusetiemagicallytienamegivenconnection"></a>
