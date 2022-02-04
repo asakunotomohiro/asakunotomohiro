@@ -32,13 +32,16 @@ sub asakuno() {
 
 	return $breath;
 }
-my $scalar = &asakuno('perlStudyBless::asa');
+
+#	今回の関数呼び出しは、&記号を付けて良い物なのか？
+
+my $scalar = &asakuno('perlStudyBless::asa');	# blessに関係のある呼び出し方。
 say $scalar->asakuno->[0];
 say $scalar->asakuno->[1];
 #			朝来野
 #			智博
 
-my $scalar = &asakuno('perlStudyBless::tomo');
+my $scalar = &asakuno('perlStudyBless::tomo');	# blessに関係のある呼び出し方。
 say $scalar->asakuno->[0];
 say $scalar->asakuno->[1];
 #			asakuno
@@ -49,6 +52,13 @@ say "-" x 30;
 #my $scalar = asakuno('perlStudyBless::asa') perlStudyBless::main;	err
 #my $scalar = perlStudyBless::main::asakuno('perlStudyBless::asa');	err
 #my $scalar = &asakuno('perlStudyBless::asa') perlStudyBless::main;	err
+
+my $scalar = asakuno perlStudyBless::asa;	# bless無関係の呼び出し方。
+say $scalar->[0];	# 朝来野
+say $scalar->[1];	# 智博
+
+say "-" x 30;
+
 my $scalar = &perlStudyBless::main::asakuno('perlStudyBless::asa');
 say $scalar->asakuno->[0];	# 朝来野
 say $scalar->asakuno->[1];	# 智博

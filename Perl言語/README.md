@@ -10304,8 +10304,8 @@ use v5.24;
 
 sub respiration() {
 	my $breath = ['本日は', '晴天なり。'];	# 無名配列リファレンス。
-	#bless $breath, "blessTest";
-	bless $breath;	#	上記と同じ結果。
+	bless $breath, "blessTest";
+	#bless $breath;	#	上記と同じ結果(オブジェクト指向プログラミングでは、異なる結果になることだろう)。
 
 	return $breath;
 }
@@ -10352,7 +10352,9 @@ sub respiration() {
 
 	return $breath;
 }
-my $scalar = &respiration('boo');
+my $scalar = &respiration('boo');	←☆この処理が、mainクラス内の関数を呼び出し、そこで外部のクラスに紐付けているのだろう。
+                # そのため、この呼び出し方の場合は、必ずmainクラス内に関数を作成する必要が出てくる。
+                # 逆に言えば、この呼び出し方をするからこそ、blessが役に立つ。
 say $scalar->respiration->[0];	# 本日は
 say $scalar->respiration->[1];	# 晴天なり。
 my $scalar = respiration boo;	# 上記の別の記述方法。
@@ -10363,11 +10365,9 @@ my $scalar = &respiration('bar');
 say $scalar->respiration->[0];	# today
 say $scalar->respiration->[1];	# 20220127
 ```
-mainパッケージ内の関数を呼び出すときに、パッケージ名を渡し、その結果からパッケージに紐付いた関数を呼び出している？  
-~~この使い方で大丈夫か？~~  
-~~合っているのか？~~  
-あっていないと思っているが？  
-普通に関数を呼び出しているだけで、bless全く関係ないと思っているが、bless部分を削除した場合、エラーになる。  
+mainパッケージ内の関数を呼び出すときに、パッケージ(クラス)名を渡し、その結果からパッケージに紐付いた関数を呼び出している。  
+これこそが、blessを利用した醍醐味なのだろう。  
+そして、ここからオブジェクト指向プログラミングに発展していく・・・はず。  
 
 </details>
 
@@ -10393,9 +10393,13 @@ sub respiration() {
 my $scalar = &respiration('hoge');	←☆この時点ではエラーにならない。
 say $scalar->respiration->[0];	# Can't locate object method "respiration" via package "hoge" at 複数のパッケージを跨ぐ場合のbless利用.pl line 17.
 
-my $scalar = &respiration('test');	←☆今回の使い方ではこれであっているが、そもそもbless全く無関係と思ったが、関係ありそうだ。
+my $scalar = &respiration('test');	←☆今回の使い方として、この呼び出し方が正解。
 say $scalar->respiration->[0];	# test
 say $scalar->respiration->[1];	# テスト
+
+my $scalar = respiration test;	←☆この呼び出し方では、blessが無関係になってくる。
+say $scalar->[0];	# test
+say $scalar->[1];	# テスト
 ```
 当たり前だが、エラーになる。  
 しかし、宣言時ではなく、呼び出し時にエラーになる。  
