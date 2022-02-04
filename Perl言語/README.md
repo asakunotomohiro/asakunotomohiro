@@ -11752,6 +11752,7 @@ todo:
   * PRINT  
   * PRINTF  
   * WRITE  
+    下記のと同じようだ。  
   * READLINE  
   * GETC  
   * READ  
@@ -11790,6 +11791,12 @@ printに渡された引数をそのまま受け取り、それをPRINTメソッ�
 #### ファイルハンドルのタイメソッド-PRINTF
 山括弧演算子(`<FH>`)またはreadlineからファイルハンドルを読むときに、データ供給をするメソッド。  
 データが無くなったときは、undefを返却する。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionwrite"></a>
+#### ファイルハンドルのタイメソッド-WRITE
+syswrite経由にて、ファイルハンドルへのデータ書き込みをしたときに呼び出されるメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
 
 
