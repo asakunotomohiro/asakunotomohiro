@@ -11788,15 +11788,22 @@ printに渡された引数をそのまま受け取り、それをPRINTメソッ�
 
 
 <a name="practicalusetiemagicallytienamegivenconnectionprintf"></a>
-#### ファイルハンドルのタイメソッド-PRINTF
-山括弧演算子(`<FH>`)またはreadlineからファイルハンドルを読むときに、データ供給をするメソッド。  
-データが無くなったときは、undefを返却する。  
+#### ファイルハンドルのタイメソッド-PRINTF(引数：リスト)
+printf呼び出し時に呼ばれるメソッド。  
+引数のリストには、フォーマット指定および出力すべき値がある。  
 ※引数の0番目は、パッケージ名が格納されている。  
 
 
 <a name="practicalusetiemagicallytienamegivenconnectionwrite"></a>
 #### ファイルハンドルのタイメソッド-WRITE
 syswrite経由にて、ファイルハンドルへのデータ書き込みをしたときに呼び出されるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionreadline"></a>
+#### ファイルハンドルのタイメソッド-READLINE
+山括弧演算子(`<FH>`)またはreadlineからファイルハンドルを読むときに、データ供給をするメソッド。  
+データが無くなったときは、undefを返却する。  
 ※引数の0番目は、パッケージ名が格納されている。  
 
 
