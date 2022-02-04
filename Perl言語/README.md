@@ -11982,7 +11982,35 @@ main();
 タイハッシュが破棄される直前に起動されるメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
 
-このメソッドもわざわざ使う必要は無いだろう。  
+以下、プログラム。
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+our @ISA = ('Tie::StdHash');
+
+sub DESTROY() {
+	my $pkg = shift;
+
+	say "ハッシュのタイ変数破棄。";
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+
+	$mainHash{'today'} = '本日は晴天なり。';
+	say $mainHash{'today'};
+}
+main();
+```
+
+以下、出力結果。
+```terminal
+本日は晴天なり。
+ハッシュのタイ変数破棄。
+```
 
 
 <a name="practicalusetiemagicallytienamegivenconnection"></a>
