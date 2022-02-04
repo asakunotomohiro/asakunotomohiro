@@ -210,6 +210,11 @@ $
     todo: 理解していないため、調べ直す。  
   * [ ] [tie演算子(タイ変数)](#practicalusetiemagically)  
     todo: 理解していないため、調べ直す。  
+    * [x] スカラーのタイ変数  
+    * [x] 配列のタイ変数  
+      ある程度調査終了(todoあり)。  
+    * [ ] ハッシュのタイ変数  
+    * [ ] ファイルハンドルのタイ変数  
   * [ ] [オブジェクト指向](#practicaluseObjectorientation)  
     [ ] オブジェクト指向入門  
     todo: やり残しあり。  
@@ -10412,8 +10417,8 @@ tie関数を利用し、変数(スカラー)・配列・ハッシュ・ファイ
 * 種類  
   * [スカラー(変数)](#practicalusetiemagicallytievariableparlance)  
   * [配列](#practicalusetiemagicallytiearrangementTie)  
-  * ハッシュ  
-  * ファイルハンドル  
+  * [ハッシュ](#practicalusetiemagicallytiemishmash)  
+  * [ファイルハンドル](#practicalusetiemagicallytienamegivenconnection)  
 
 様式：
 `$newオブジェクト = tie 変数名, パッケージ名, リスト;`
@@ -11636,6 +11641,26 @@ main();
 </details>
 
 [先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiemishmash"></a>
+### ハッシュのタイ変数
+ハッシュのタイ変数実装には、8個のメソッドを定義する必要がある。  
+コンストラクタであるTIEHASHが1個目。  
+2個目と3個目は、キーと値の組を格納取りだし用に、STORE・FETCHを定義する。  
+4個目は、ハッシュ内のキー存在確認用に、EXISTSを定義する。  
+5個目は、キーと値の組を削除する用に、DELETEを定義する。  
+6個目は、ハッシュ内の全てのキーと値の組を削除するために、CLEARを定義する(要は、空にする)。  
+7個目と8個目は、**keys**・**values**・**each**を呼び出したときに、ハッシュ内のキーと値の組を順に処理する用に、FIRSTKEY・NEXTKEYを定義する。  
+9個目の定義をするならば、オブジェクト破棄用に、DESTROYメソッドを作成する。  
+
+デフォルトメソッドを**Tie::Hash**モジュールから継承し、必要なメソッドを作成するのは、配列のタイ変数と変わらない。  
+**Tie::StdHash**は、メソッド作成にハッシュを使う前提のクラスになる(`our @ISA = ("Tie::StdHash");`)。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnection"></a>
+### ファイルハンドルのタイ変数
+
 
 </details>
 
