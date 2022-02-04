@@ -11786,6 +11786,13 @@ printに渡された引数をそのまま受け取り、それをPRINTメソッ�
 ※引数の0番目は、パッケージ名が格納されている。  
 
 
+<a name="practicalusetiemagicallytienamegivenconnectionprintf"></a>
+#### ファイルハンドルのタイメソッド-PRINTF
+山括弧演算子(`<FH>`)またはreadlineからファイルハンドルを読むときに、データ供給をするメソッド。  
+データが無くなったときは、undefを返却する。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
 </details>
 
 <a name="practicaluseObjectorientation"></a>
