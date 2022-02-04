@@ -68,6 +68,7 @@ sub EXISTS() {
 
 sub FIRSTKEY() {
 	# 繰り返し時に呼び出されるメソッド。
+	#	使い方が全く分からない。
 	my $pkg = shift;
 
 	say "並び替え含む。";
