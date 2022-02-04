@@ -11764,7 +11764,7 @@ todo:
   * [BINMODE](#practicalusetiemagicallytienamegivenconnectionbinmode)  
   * [OPEN](#practicalusetiemagicallytienamegivenconnectionopen)  
   * [CLOSE](#practicalusetiemagicallytienamegivenconnectionclose)  
-  * EOF  
+  * [EOF](#practicalusetiemagicallytienamegivenconnectioneof)  
   * FILENO  
   * SEEK  
   * TELL  
@@ -11848,6 +11848,14 @@ open呼び出し時に呼ばれるメソッド。
 #### ファイルハンドルのタイメソッド-CLOSE
 ファイルハンドルを閉じたときに呼ばれるメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectioneof"></a>
+#### ファイルハンドルのタイメソッド-EOF
+ファイルハンドルがファイルの終わりに到達したかどうかをeof関数によってテストされたときに呼び出されるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+呼び出し側を実装する必要は無い？  
 
 </details>
 
