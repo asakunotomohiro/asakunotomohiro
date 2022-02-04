@@ -11735,6 +11735,45 @@ main();
 タイハッシュからの読み出しをするメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
 
+以下、プログラム。
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+our @ISA = ('Tie::StdHash');	←☆他にも必須のメソッドを記述する必要あるが、省略するためにこの処理が必要。
+sub TIEHASH() {
+	# コンストラクタ。
+	my $pkg = shift;
+	my $self = shift;
+
+	my $value = "<$self>";
+
+	bless {
+			KEY => $value,
+		}, $pkg;
+}
+
+sub FETCH() {
+	# 値の取り出し。
+	my $pkg = shift;
+	my $key = shift;
+
+	my $hashvalue = "[$pkg->{$key}]";	←☆この部分が全く理解できない(なぜ$pkgでハッシュの中身にたどり着く？)。
+	$hashvalue;
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+	say $mainHash{KEY};	# <>
+
+	$mainHash{today} = 20220204;
+	say $mainHash{today};	# [20220204]
+}
+main();
+```
+
 
 <a name="practicalusetiemagicallytiemishmashtiemethodstore"></a>
 ##### ハッシュのタイメソッド-STORE(引数：キー, 値)

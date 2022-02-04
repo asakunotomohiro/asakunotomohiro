@@ -24,14 +24,14 @@ sub TIEHASH() {
 		}, $pkg;
 }
 
-#sub FETCH() {
-#	# 値の取り出し。
-#	my $pkg = shift;
-#	my $key = shift;
-#
-#	my $hashvalue = $pkg->{$key};
-#	'[' . $hashvalue . ']';
-#}
+sub FETCH() {
+	# 値の取り出し。
+	my $pkg = shift;
+	my $key = shift;
+
+	my $hashvalue = $pkg->{$key};
+	'[' . $hashvalue . ']';
+}
 
 package perlStudyTiefuncProgramming::main;
 sub main() {
