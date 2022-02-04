@@ -11701,6 +11701,34 @@ todo:
 ##### ハッシュのタイメソッド-TIEHASH(引数：キー)
 コンストラクタ  
 
+以下、プログラム。
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+our @ISA = ('Tie::StdHash');	←☆他にも必須のメソッドを記述する必要あるが、省略するためにこの処理が必要。
+sub TIEHASH() {
+	# コンストラクタ。
+	my $pkg = shift;
+	my $self = shift;
+
+	my $value = "<$self>";	←☆ハッシュ変数作成時に、初期値として訳の分からないことをしてみる。
+
+	bless {
+			KEY => $value,
+		}, $pkg;	←☆それをブレスでまとめる。
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+	say $mainHash{KEY};	# <>	←☆呼び出す。
+}
+main();
+```
+利点が全く分からない。  
+
 
 <a name="practicalusetiemagicallytiemishmashtiemethodfetch"></a>
 ##### ハッシュのタイメソッド-FETCH(引数：キー)
