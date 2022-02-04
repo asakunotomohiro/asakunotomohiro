@@ -11877,6 +11877,35 @@ main();
 空リストが渡されたときに呼び出される。  
 ※引数の0番目は、パッケージ名が格納されている。  
 
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+our @ISA = ('Tie::StdHash');
+
+sub CLEAR() {
+	# ハッシュ内容全削除。
+	my $pkg = shift;
+
+	%$pkg = ();
+	$pkg->{clear} = "全クリ";
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+
+	$mainHash{today} = 20220204;
+	say $mainHash{today};	# 20220204	←☆当然ある。
+	say $mainHash{clear};	# 空文字列(undef)	←☆当然存在しない。
+	%mainHash = ();
+	say $mainHash{today};	# 空文字列(undef)	←☆消えている。
+	say $mainHash{clear};	# 全クリ	←☆ここのクラス内で代入したわけでもないのに出力される。
+}
+main();
+```
+
 
 <a name="practicalusetiemagicallytiemishmashtiemethodexists"></a>
 ##### ハッシュのタイメソッド-EXISTS(引数：キー)
