@@ -11807,6 +11807,12 @@ syswrite経由にて、ファイルハンドルへのデータ書き込みをし
 ※引数の0番目は、パッケージ名が格納されている。  
 
 
+<a name="practicalusetiemagicallytienamegivenconnectiongetc"></a>
+#### ファイルハンドルのタイメソッド-GETC
+getc呼び出し時に呼ばれるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
 </details>
 
 <a name="practicaluseObjectorientation"></a>
