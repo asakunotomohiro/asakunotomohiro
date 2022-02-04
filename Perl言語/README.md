@@ -11964,6 +11964,53 @@ main();
 正確に言うならば、**keys**・**values**・**each**の繰り返し時に呼び出されるメソッド。  
 ※引数の0番目は、パッケージ名が格納されている。  
 
+以下、プログラム。
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+our @ISA = ('Tie::StdHash');
+
+sub FIRSTKEY() {
+	# 繰り返し時に呼び出されるメソッド。
+	my $pkg = shift;
+
+	say "繰り返し開始。";
+	scalar each %{$pkg};
+	#foreach my $key (sort keys %$pkg){
+	#	#scalar ($key, $pkg->{$key});
+	#	#$key;
+	#	#last;
+	#}
+	#my @tmp = sort {$pkg->{$b} <=> $pkg->{$a}} keys %$pkg;
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+#	say $mainHash{KEY};	# 空文字列(undef)
+
+	%mainHash = (
+			today => '2022年2月4日',
+			now => '本日は晴天なり。',
+			hello => 'World.',
+			we => 'we are the world.',
+		);
+	foreach my $key ( keys(%mainHash)) {
+		#say "key($key)=>value($mainHash{$key})";
+		say "$key=>$mainHash{$key}";
+				# 繰り返し開始。
+				# now=>本日は晴天なり。
+				# hello=>World.
+				# today=>2022年2月4日
+				# we=>we are the world.
+	}
+}
+main();
+```
+このメソッドだけで、ハッシュから取り出す内容を並び替えできると思っていたが、できないようだ。  
+
 
 <a name="practicalusetiemagicallytiemishmashtiemethodnextkey"></a>
 ##### ハッシュのタイメソッド-NEXTKEY(引数：前回のキーを引数に取るがPerlがやる)
