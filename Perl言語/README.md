@@ -11774,9 +11774,16 @@ todo:
 今回のタイ変数は、PerlプログラムをApacheやviの中に組み込んだときに、STDOUT・STDERRへの出力を特殊な方法でリダイレクトする必要があるときに使うそうだ。  
 この説明だけで何を言っているのか分からない。  
 
+
 <a name="practicalusetiemagicallytienamegivenconnectiontiehandle"></a>
 #### ファイルハンドルのタイメソッド-TIEHANDLE
 コンストラクタ。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionprint"></a>
+#### ファイルハンドルのタイメソッド-PRINT(引数：リスト)
+printに渡された引数をそのまま受け取り、それをPRINTメソッドとして実装する(どういうこと？)。  
+※引数の0番目は、パッケージ名が格納されている。  
 
 
 </details>
