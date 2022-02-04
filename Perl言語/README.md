@@ -11663,7 +11663,7 @@ main();
 
 * メソッド一覧  
   * TIEHASH(リスト)  
-  * FETCH(キー)  
+  * FETCH  
   * STORE(キー, 値)  
   * DELETE(キー)  
   * CLEAR  
@@ -11676,6 +11676,12 @@ main();
 <a name="practicalusetiemagicallytiemishmashtiemethodtiehash"></a>
 ##### ハッシュのタイメソッド-TIEHASH
 コンストラクタ  
+
+
+<a name="practicalusetiemagicallytiemishmashtiemethodfetch"></a>
+##### ハッシュのタイメソッド-FETCH(引数：キー)
+タイハッシュからの読み出しをするメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
 
 
 <a name="practicalusetiemagicallytienamegivenconnection"></a>
