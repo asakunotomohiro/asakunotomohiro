@@ -11819,6 +11819,14 @@ readもしくは、sysreadのファイルハンドルからデータ読み出し
 ※引数の0番目は、パッケージ名が格納されている。  
 
 
+<a name="practicalusetiemagicallytienamegivenconnectionDESTROY"></a>
+#### ファイルハンドルのタイメソッド-DESTROY
+タイファイルハンドルが破棄される直前に起動されるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+このメソッドを実装するときは、CLOSEメソッドを呼び出して後始末した方が良い。  
+
+
 </details>
 
 <a name="practicaluseObjectorientation"></a>
