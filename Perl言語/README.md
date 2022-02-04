@@ -11728,6 +11728,14 @@ main();
 このメソッドを使ってまで作る必要があるのはどんなとき？  
 
 
+<a name="practicalusetiemagicallytiemishmashtiemethoddestroy"></a>
+##### ハッシュのタイメソッド-DESTROY
+タイハッシュが破棄される直前に起動されるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+このメソッドもわざわざ使う必要は無いだろう。  
+
+
 <a name="practicalusetiemagicallytienamegivenconnection"></a>
 ### ファイルハンドルのタイ変数
 
