@@ -15113,7 +15113,6 @@ sub guiPlace() {
   * highlightbackground
   * highlightthickness
   * image
-  * justify
   * padx
   * pady
   * relief
@@ -15128,6 +15127,8 @@ sub guiPlace() {
       通常のテキスト表示設定  
     * [textvariable](#practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable)  
       再描画用テキスト表示設定  
+    * [justify](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)  
+      段落書式属性設定。  
     * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
       ショートカットキー設定(キーボードからの入力でボタン押下が可能)  
   * 色設定。  
@@ -15555,6 +15556,46 @@ sub generalButtonWidget() {
 &generalButtonWidget();
 ```
 悲しいことに、私の環境では動かなかった。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionjustify"></a>
+###### 複数行に渡る文字列の先頭揃え設定(-justify)
+オプション：
+```perl
+-justify =>
+        'left'  |
+        'center'|	←☆デフォルト値。
+        'right' |
+```
+ボタン内で複数行になっている文字列を整列させる方向の設定。  
+複数行になっていることで寄っている状態が判断できるため、1単語程度では設定する意味が無い。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "このボタンを押すことで、\nこ\nの\nボタン\nだ\nけ\nで\nな\nく\n、\nウィンドウごと終了する。";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+				-textvariable => \$text,
+				-font => 'HKG',
+				-justify => 'right',	←☆文字列の複数行整列方向設定
+				-command => sub { exit },
+			)->pack();
+	$button->fontCreate('HKG', -family => 'ヒラギノ角ゴシック', -size => 36);
+	MainLoop;
+}
+&generalButtonWidget();
+```
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 

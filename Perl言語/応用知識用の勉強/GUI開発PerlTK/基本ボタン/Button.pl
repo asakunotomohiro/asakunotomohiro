@@ -44,6 +44,7 @@ sub asakunoGUIButton() {
 				#-font => $font,	# ボタン表示の文字列フォント設定
 				-font => 'ヒラギノ角ゴシック 14 normal',
 				-underline => 1,	# キーボードマップ設定
+				-justify => 'left',	# 文字列の複数行整列方向設定
 				-command => sub { exit },
 			)->pack(
 				);	# 終了ボタン。
