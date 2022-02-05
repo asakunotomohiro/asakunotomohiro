@@ -45,6 +45,8 @@ sub asakunoGUIButton() {
 				-font => 'ヒラギノ角ゴシック 14 normal',
 				-underline => 1,	# キーボードマップ設定
 				-justify => 'left',	# 文字列の複数行整列方向設定
+				-wraplength => 50,	# 1文に収める画面距離を設定
+				-anchor => 'sw',	# 文章表示位置設定(今回左下)
 				-command => sub { exit },
 			)->pack(
 				);	# 終了ボタン。

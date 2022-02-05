@@ -15104,7 +15104,6 @@ sub guiPlace() {
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
-  * anchor
   * bitmap
   * borderwidth
   * command
@@ -15119,7 +15118,6 @@ sub guiPlace() {
   * state
   * takefocus
   * width
-  * wraplength
   * テキスト表示設定。  
     * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
       ボタン表示の文字列フォント設定  
@@ -15129,6 +15127,10 @@ sub guiPlace() {
       再描画用テキスト表示設定  
     * [justify](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)  
       段落書式属性設定。  
+    * [wraplength](#practicaluseTkwidgetscompendiumnormalbuttonoptionwraplength)  
+      1行分の表示可能最大文字数の設定。  
+    * [anchor](#practicaluseTkwidgetscompendiumnormalbuttonoptionanchor)  
+      文字列の表示位置の指定設定。  
     * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
       ショートカットキー設定(キーボードからの入力でボタン押下が可能)  
   * 色設定。  
@@ -15596,6 +15598,122 @@ sub generalButtonWidget() {
 }
 &generalButtonWidget();
 ```
+下記の[1文に収める画面距離指定設定](#practicaluseTkwidgetscompendiumnormalbuttonoptionwraplength)と組み合わせるのが良いかもしれない。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionwraplength"></a>
+###### 1行に表示可能な画面上の距離を設定(-wraplength)
+オプション：
+`-wraplength => `  
+デフォルトでは0に設定されている。  
+また、文字数を設定するのではなく、画面上での[距離](#practicaluseTksummarydenomination)を指定するため、文字数で考えるのは御法度。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "このボタンを押すことで、このボタンだけでなく、ウィンドウごと終了する。";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+				-textvariable => \$text,
+				-font => 'HKG',
+				-wraplength => 50,	# 1文に収める画面距離を設定
+				-command => sub { exit },
+			)->pack();
+	$button->fontCreate('HKG', -family => 'ヒラギノ角ゴシック', -size => 36);
+	MainLoop;
+}
+&generalButtonWidget();
+```
+上記の[複数行に渡る文字列の先頭揃え設定](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)と組み合わせるのが良いかもしれない。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionanchor"></a>
+###### 文字列の表示位置の指定設定(-anchor)
+オプション：
+```perl
+-anchor =>
+        'e'|
+        'w'|
+        's'|
+        'n'|
+        'center'|	←☆デフォルト値。
+        'nw'|
+        'ne'|
+        'sw'|
+        'se'|
+```
+packジオメトリマネージャでの[**-anchor**](#practicaluseTkgeometrymanagementpackoptionanchor)に似ているが、今回は文章位置を設定する。  
+※ちなみに、pack用はウィジェット位置を設定する。  
+
+以下、大まかな指定位置。
+```text
+nw      n       ne
+
+w     center    e
+
+sw      s       se
+```
+方位磁石の位置が基準になっている。  
+ちなみに、[北の方向は動く](https://www.gsi.go.jp/buturisokuchi/press_magnetic_charts2020.html)そうだ。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "このボタンを押すことで、このボタンだけでなく、ウィンドウごと終了する。";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+				-textvariable => \$text,
+				-font => 'HKG',
+				-anchor => 'se',	# 文章表示位置設定(今回右下)
+				-command => sub { exit },
+			)->pack();
+	$button->fontCreate('HKG', -family => 'ヒラギノ角ゴシック', -size => 36);
+	MainLoop;
+}
+&generalButtonWidget();
+```
+この程度の文章では違いが分からない。  
+見比べれば分かるが、その程度。  
+
+以下、日本語表記。
+```text
+北西   北   北東
+
+ 西   中央   東
+
+南西   南   南東
+```
+日本語表記にした意味は無い。  
+
+以下、英語表記。
+```text
+Northwest    North    Northeast
+
+   West      中央        East
+
+Southwest    South    Southeast
+```
+頭文字だけでは寂しいからな。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
