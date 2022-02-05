@@ -15350,9 +15350,32 @@ sub generalButtonWidget() {
 	# 以下、ウィジェット生成。
 	my $text = 'exit';
 	$mw->Button(
-				-text => $text,
+				-text => $text,	←☆通常のテキスト表示設定(再描画不可)
 				-command => sub { exit }
 			)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+この形式では、変数内容が変わったことで、ボタン表示の文字列に反映されないままになる。  
+変化させる場合は、**configure**メソッドで対応する必要がある。  
+
+以下、configureメソッド利用プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $text = 'exit';
+	my $button = $mw->Button(
+				#-text => $text,	←☆ここでは文字列を設定しない。
+				-command => sub { exit },
+			)->pack();
+	$button->configure(-text => $text);	←☆通常のテキスト表示設定(再描画可能)
 	MainLoop;
 }
 &generalButtonWidget();

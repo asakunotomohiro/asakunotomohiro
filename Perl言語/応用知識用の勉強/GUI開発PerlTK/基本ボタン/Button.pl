@@ -15,7 +15,7 @@ sub asakunoGUIButton() {
 	$asakuno = 'asakuno';
 
 	# 以下、ウィジェット生成。
-	$mw->Button(
+	my $button = $mw->Button(
 				-activebackground => 'red',	# マウスオーバ用背景色設定。
 				-activeforeground => 'blue',	# マウスオーバー用文字色設定
 				-background => 'yellow',	# ボタンの背景色設定
@@ -23,10 +23,11 @@ sub asakunoGUIButton() {
 				-disabledforeground => 'maroon1',	# ボタン無効時の表示テキスト色設定
 #				-state => 'disabled',	# 現在ボタン無効。
 				-highlightcolor => 'chocolate1',	# 強調表示用枠の背景となる領域の色設定
-				-text => $asakuno,	# 通常のテキスト表示設定
+				#-text => $asakuno,	# 通常のテキスト表示設定(再描画不可)
 				-command => sub { exit }
 			)->pack(
 				);	# 終了ボタン。
+	$button->configure(-text => $asakuno);	# 通常のテキスト表示設定(再描画可能)
 	MainLoop;
 	say "終了。";	# 出力されない(exit終了のため)。
 }
