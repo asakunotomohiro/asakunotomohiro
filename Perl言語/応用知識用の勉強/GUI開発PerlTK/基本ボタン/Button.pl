@@ -48,6 +48,7 @@ sub asakunoGUIButton() {
 				-wraplength => 50,	# 1文に収める画面距離を設定
 				-anchor => 'sw',	# 文章表示位置設定(今回左下)
 				-relief => 'sunken',	# ボタン周りの枠の種類設定
+				-borderwidth => 10,	# ボタン周りの枠の太さ設定
 				-command => sub { exit },
 			)->pack(
 				);	# 終了ボタン。

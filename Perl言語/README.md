@@ -15105,7 +15105,6 @@ sub guiPlace() {
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * bitmap
-  * borderwidth
   * command
   * cursor
   * height
@@ -15120,6 +15119,8 @@ sub guiPlace() {
   * ボタンの見映え設定。  
     * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
       ボタン周りの枠の種類設定  
+    * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
+      ボタン周りの枠の太さ設定  
   * テキスト表示設定。  
     * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
       ボタン表示の文字列フォント設定  
@@ -15766,15 +15767,56 @@ sub generalButtonWidget() {
 		my $string = "$value" . ($index + 1);
 		my $text = decode('utf8', $string);
 		$mw->Button(
-					-textvariable => \$value,
-					-relief => $value,	# ボタン周りの枠の種類設定
-					-command => sub { exit },
-				)->pack();
+				-textvariable => \$value,
+				-relief => $value,	# ボタン周りの枠の種類設定
+				-command => sub { exit },
+			)->pack();
 	}
 	MainLoop;
 }
 &generalButtonWidget();
 ```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth"></a>
+###### ボタン周りの枠の太さ設定(-borderwidth)
+オプション：
+`-borderwidth => 幅値`  
+上記の[枠の種類(relief)](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)と組み合わせるのが一般的だろう。  
+デフォルト値は、2に設定されている。  
+
+以下、設定値を10にしたプログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my @list = qw( flat groove raised ridge sunken solid);
+	while( my($index, $value) = each @list ){
+		my $string = "$value" . ($index + 1);
+		my $text = decode('utf8', $string);
+		$mw->Button(
+				-textvariable => \$value,
+				-relief => $value,	# ボタン周りの枠の種類設定
+				-borderwidth => 10,	# ボタン周りの枠の太さ設定
+				-command => sub { exit },
+			)->pack();
+	}
+	MainLoop;
+}
+&generalButtonWidget();
+```
+異なる種類を見比べた場合、太くなっていないような錯覚をするが、同じ種類で比べれば変わっている。  
+見映えは劇的に変わる。  
+しかし、変えるべきではない。  
+一時的に設定した箇所に気づくきっかけ用だけに留め、設置したウィジェットの場所を特定次第、設定を戻すべきである。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
