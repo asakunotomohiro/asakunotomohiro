@@ -1441,6 +1441,7 @@ while( ( my $index, my $value ) = each @hoge ) {
 
 ### 関数
 Perlでは、サブルーチンというようだ。  
+[オブジェクト指向プログラミング](#practicaluseObjectorientation)では、[メソッド](#objectorientedPerl4894713004oneMethod)とも言う。  
 
 * 絶対的に勉強する一覧  
   * [x] 使い回せるようにまとめること。  
@@ -4182,7 +4183,7 @@ say $hashref->{SpiderMan}{nickname1};	# 空文字列(undef)
 ※"名前なし"とは、サブルーチンからリファレンスを作らずに、いきなりサブルーチンリファレンスを作ることを指す。  
 > 無名サブルーチンのへのリファレンスは、サブルーチン名の無い sub を使って 作ることができます:  
 
-そもそもサブルーチンへのリファレンスは、別名コードレフ(coderef)と言うそうだ。  
+そもそもサブルーチンへのリファレンスは、別名コードレフ(coderef)と言うそうだ(基本的に、その使い方はオブジェクト指向プログラミング的に問題があるようだが、作り方によるのかもしれない)。  
 
 
 以下、無名の関数例）
@@ -9837,6 +9838,7 @@ todo:
 <details><summary>応用知識-パッケージ</summary>
 
 どちらかと言えば、基礎知識5種類の関数のうちスコープに当てはまりそうな気がする。  
+また、[オブジェクト指向プログラミング](#practicaluseObjectorientation)では、[クラス](#objectorientedPerl4894713004oneClass)とも言う。  
 
 
 <a name="practicalusePackagesmain"></a>
@@ -11950,7 +11952,6 @@ sub EXISTS() {
 package main;
 sub main() {
 	tie my %mainHash, "sample";
-#	say $mainHash{KEY};	# 空文字列(undef)
 
 	$mainHash{today} = 20220204;
 	if( exists $mainHash{today} ) {			# ハッシュ内に値あり。
@@ -12367,6 +12368,7 @@ Perlでは、パッケージがクラスである。
 別名：
 ユーザ定義型・オブジェクトテンプレート・メタオブジェクト・パッケージ・モジュール  
 
+<a name="objectorientedPerl4894713004oneClassprogram"></a>
 以下、簡易的なクラスを作成し、それを呼び出すプログラム。
 ```perl
 use v5.24;
@@ -12389,7 +12391,7 @@ sub uppercaseletter() {
 package main;
 say "クラス利用";
 sub main() {
-	my $object = new package::string( qw(today) );	←☆new関数の後ろにパッケージ名が来るため、new関数内の第1引数はそのパッケージ名が渡される。
+	my $object = new package::string( qw(today) );	←☆new関数の後ろにパッケージ名が来るため、new関数内の第1引数はそのパッケージ名が渡される(todayは、第2引数値になる)。
 	say $object->uppercaseletter();	# TODAY
 }
 main();
@@ -12470,14 +12472,16 @@ main関数呼び出し終了。
 <a name="objectorientedPerl4894713004oneMethod"></a>
 ##### メソッドとは
 Perlでは、通常の関数を特別な呼び出し方にしたもの。  
-[クラス](#objectorientedPerl4894713004oneClass)で説明したとおり、関数名の後ろにパッケージ名を付けた場合が特別な呼び出し方法(メソッドコール構文)になり、呼び出された関数の第1引数には、パッケージ名が渡される。  
-そのプログラム例で定義している**new**や**uppercaseletter**がメソッドにあたる。  
-そして、**uppercaseletter**がオブジェクトを介した呼び出しをするのが一般的である。  
-コンストラクタとして、newされた結果から呼び出す(例：`$object->uppercaseletter();`)。  
+[クラス](#objectorientedPerl4894713004oneClass)で説明したとおり、関数名の後ろにパッケージ名を付けた場合が特別な呼び出し方法(**メソッドコール構文**)になり、呼び出された関数の第1引数には、パッケージ名が渡される。  
+上記[プログラム例](#objectorientedPerl4894713004oneClassprogram)で定義している**new**や**uppercaseletter**がメソッドにあたる。  
+例）`my $object = new package::string( qw(today) );`(new関数内の第1引数で受け取った値はパッケージ名)。  
+そして、**uppercaseletter**メソッドは、**$object**から間接的(?)に呼び出すのが一般的であり、パッケージ名と関数名を連ねた呼び出し(`package::string::uppercaseletter`など)はメソッド流儀に反する。  
+例：`$object->uppercaseletter();`  
 
 このとき**$object**は、クラス(パッケージ)を探すところから始めるが、通常はblessにより紐付けられているため、その作業は省略される？  
 その次に、クラス内から必要な関数を探すことになる。  
-呼び出された関数内では、第1引数として、左側から呼ばれた(**$object**)オブジェクト名が設定される。  
+呼び出された関数内では、第1引数として、左側から呼ばれた(**$object**)オブジェクト(クラス)名が設定される。  
+もし、必要な関数を探し出せない場合、[継承](#objectorientedPerl4894713004oneInheritance)問題が発生し、親クラスを探し始めることになる。  
 
 パッケージから呼び出されたメソッドの別名：静的メソッド・クラスメソッド・パッケージメソッド  
 オブジェクトから呼び出されたメソッドの別名：オブジェクトメソッド・動的メソッド  
