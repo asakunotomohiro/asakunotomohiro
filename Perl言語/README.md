@@ -15421,7 +15421,7 @@ sub generalButtonWidget() {
 オプション：
 `-font => フォント名`  
 
-以下、プログラム。
+以下、古い利用形式(Tk4)のプログラム。
 ```perl
 use v5.24;
 use Tk;
