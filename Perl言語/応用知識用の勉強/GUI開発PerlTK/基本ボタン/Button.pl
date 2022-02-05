@@ -1,7 +1,7 @@
 package perlStudyguiTk;
 $VERSION = "0.003";
 use v5.24;
-#use utf8;
+#use utf8;	←☆sayなどで、通常の文字列を扱えなくなってしまう。
 use Tk;
 #use Encode;
 use Encode qw(decode);
@@ -43,6 +43,7 @@ sub asakunoGUIButton() {
 				#-font => '{Hiragino Maru Gothic ProN W4} 10 {normal}',	# ボタン表示の文字列フォント設定
 				#-font => $font,	# ボタン表示の文字列フォント設定
 				-font => 'ヒラギノ角ゴシック 14 normal',
+				-underline => 1,	# キーボードマップ設定
 				-command => sub { exit },
 			)->pack(
 				);	# 終了ボタン。

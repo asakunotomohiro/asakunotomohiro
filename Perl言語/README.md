@@ -15119,7 +15119,6 @@ sub guiPlace() {
   * relief
   * state
   * takefocus
-  * underline
   * width
   * wraplength
   * テキスト表示設定。  
@@ -15129,6 +15128,8 @@ sub guiPlace() {
       通常のテキスト表示設定  
     * [textvariable](#practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable)  
       再描画用テキスト表示設定  
+    * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)  
   * 色設定。  
     * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
       表示テキストの色設定  
@@ -15516,6 +15517,44 @@ sub generalButtonWidget() {
 &generalButtonWidget();
 ```
 意図した動きをしていないように思うが、確証はない。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionunderline"></a>
+###### キーボードマップ(ショートカットキー)設定(-underline)
+オプション：
+`-underline => 添え字`  
+添え字部分に、テキストに表示させた文字数目を指定することで、キーボードからの入力でボタン押下が可能になる。  
+
+例えば、`-text => "exit",`の場合**e**が0番目であり、**t**が3番目になる。  
+`-underline => 1`を設定した場合、**x**が有効化され、ボタンにフォーカスがあたっている状態で、キーボードの**x**キー押下にて、アクティブボタンが押下される。  
+※指定文字に下線が付くことで判別できるようになっている(他バイト文字を指定した場合、押下手段がなくなるだろう)。  
+
+デフォルト値は、**-1**が設定されている(下線が付かない)。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = 'exit';
+	my $button = $mw->Button(
+				-textvariable => \$string,
+				-underline => 1,	←☆キーボードマップ設定
+				-command => sub { exit },
+			)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+悲しいことに、私の環境では動かなかった。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
