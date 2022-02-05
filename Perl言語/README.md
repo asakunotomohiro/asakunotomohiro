@@ -15134,7 +15134,8 @@ sub guiPlace() {
       マウスオーバー用文字色設定  
     * [activebackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground)  
       マウスオーバー用背景色設定  
-    * disabledforeground
+    * [disabledforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptiondisabledforeground)  
+      ボタン無効時の表示テキスト色設定  
     * highlightcolor
 
 
@@ -15251,6 +15252,38 @@ sub generalButtonWidget() {
 	# 以下、ウィジェット生成。
 	$mw->Button(
 				-foreground => 'red',	←☆表示テキストの色設定
+				-text => "exit",
+				-command => sub { exit }
+			)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptiondisabledforeground"></a>
+###### ボタン無効時の表示テキスト色設定(-disabledforeground)
+オプション：
+`-disabledforeground => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+この指定できる色がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-disabledforeground => 'red',	←☆ボタン無効時の表示テキスト色設定
+				-state => 'disabled',	←☆これ(ボタン無効化)が必須になる。
 				-text => "exit",
 				-command => sub { exit }
 			)->pack();
