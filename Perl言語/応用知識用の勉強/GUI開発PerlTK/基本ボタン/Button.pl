@@ -14,7 +14,8 @@ say "Perl/TK開発での基本ボタン作成(Pack利用)";
 
 sub asakunoGUIButton() {
 	my $mw = MainWindow->new;
-	$mw->title("基本ボタン(usePack)");
+	#$mw->title("基本ボタン(usePack)");
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
 #	$asakuno = 'asakuno';
 	#my $font = ['Hiragino Sans W0', 10, 'normal'];
 	#my $font = ['ヒラギノ角ゴシック W0', 10, 'normal'];
