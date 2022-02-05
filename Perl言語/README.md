@@ -15124,8 +15124,10 @@ sub guiPlace() {
   * wraplength
   * テキスト表示設定。  
     * font
-    * text
-    * textvariable
+    * [text](#practicaluseTkwidgetscompendiumnormalbuttonoptiontext)  
+      通常のテキスト表示設定  
+    * [textvariable](#practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable)  
+      再描画用テキスト表示設定  
   * 色設定。  
     * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
       表示テキストの色設定  
@@ -15376,6 +15378,35 @@ sub generalButtonWidget() {
 				-command => sub { exit },
 			)->pack();
 	$button->configure(-text => $text);	←☆通常のテキスト表示設定(再描画可能)
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable"></a>
+###### 再描画用テキスト表示設定(-textvariable)
+オプション：
+`-textvariable => 変数リファレンス`  
+上記[**-text**](#practicaluseTkwidgetscompendiumnormalbuttonoptiontext)と異なり、今回の場合は変数内容変化に伴い、ボタン表示の文字列も変化する。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $text = 'exit';
+	my $button = $mw->Button(
+				-textvariable => \$text,	←☆再描画用テキスト表示設定
+				-command => sub { exit },
+			)->pack();
 	MainLoop;
 }
 &generalButtonWidget();

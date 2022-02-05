@@ -24,10 +24,11 @@ sub asakunoGUIButton() {
 #				-state => 'disabled',	# 現在ボタン無効。
 				-highlightcolor => 'chocolate1',	# 強調表示用枠の背景となる領域の色設定
 				#-text => $asakuno,	# 通常のテキスト表示設定(再描画不可)
+				-textvariable => \$asakuno,	# 再描画用テキスト表示設定
 				-command => sub { exit }
 			)->pack(
 				);	# 終了ボタン。
-	$button->configure(-text => $asakuno);	# 通常のテキスト表示設定(再描画可能)
+	#$button->configure(-text => $asakuno);	# 通常のテキスト表示設定(再描画可能)
 	MainLoop;
 	say "終了。";	# 出力されない(exit終了のため)。
 }
