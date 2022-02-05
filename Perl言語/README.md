@@ -15109,7 +15109,6 @@ sub guiPlace() {
   * borderwidth
   * command
   * cursor
-  * font
   * height
   * highlightbackground
   * highlightthickness
@@ -15120,11 +15119,13 @@ sub guiPlace() {
   * relief
   * state
   * takefocus
-  * text
-  * textvariable
   * underline
   * width
   * wraplength
+  * テキスト表示設定。  
+    * font
+    * text
+    * textvariable
   * 色設定。  
     * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
       表示テキストの色設定  
@@ -15325,6 +15326,37 @@ sub generalButtonWidget() {
 &generalButtonWidget();
 ```
 これだけでは色が変わらず、どうすれば良いのか分からない。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptiontext"></a>
+###### 通常のテキスト表示設定(-text)
+オプション：
+`-text => 文字列`  
+ここでの文字列は、通常のPerlで利用する文字列と同じ扱いをする。  
+要は、シングルクォートで囲んだ場合は、リテラルとして扱う。  
+ダブルクォートで囲んだ場合は、変数値を置き換える(この置換は構文解析の1度目のみであり、後からの書き換えには対応しない)。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $text = 'exit';
+	$mw->Button(
+				-text => $text,
+				-command => sub { exit }
+			)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 

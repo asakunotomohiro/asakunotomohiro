@@ -12,17 +12,18 @@ say "Perl/TK開発での基本ボタン作成(Pack利用)";
 sub asakunoGUIButton() {
 	my $mw = MainWindow->new;
 	$mw->title("基本ボタン(usePack)");
+	$asakuno = 'asakuno';
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-#				-activebackground => 'red',	# マウスオーバ用背景色設定。
-#				-activeforeground => 'blue',	# マウスオーバー用文字色設定
-#				-background => 'yellow',	# ボタンの背景色設定
-#				-foreground => 'green',	# 表示テキストの色設定
-#				-disabledforeground => 'maroon1',	# ボタン無効時の表示テキスト色設定
+				-activebackground => 'red',	# マウスオーバ用背景色設定。
+				-activeforeground => 'blue',	# マウスオーバー用文字色設定
+				-background => 'yellow',	# ボタンの背景色設定
+				-foreground => 'green',	# 表示テキストの色設定
+				-disabledforeground => 'maroon1',	# ボタン無効時の表示テキスト色設定
 #				-state => 'disabled',	# 現在ボタン無効。
 				-highlightcolor => 'chocolate1',	# 強調表示用枠の背景となる領域の色設定
-				-text => "exit",
+				-text => $asakuno,	# 通常のテキスト表示設定
 				-command => sub { exit }
 			)->pack(
 				);	# 終了ボタン。
