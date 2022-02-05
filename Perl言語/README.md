@@ -15123,7 +15123,8 @@ sub guiPlace() {
   * width
   * wraplength
   * テキスト表示設定。  
-    * font
+    * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
+      ボタン表示の文字列フォント設定  
     * [text](#practicaluseTkwidgetscompendiumnormalbuttonoptiontext)  
       通常のテキスト表示設定  
     * [textvariable](#practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable)  
@@ -15411,6 +15412,110 @@ sub generalButtonWidget() {
 }
 &generalButtonWidget();
 ```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionfont"></a>
+###### ボタン表示の文字列フォント設定(-font)
+オプション：
+`-font => フォント名`  
+
+以下、古い利用形式(Tk4)のプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $text = 'exit';
+	my $button = $mw->Button(
+				-font => '',	←☆ボタン表示の文字列フォント設定(ここにフォント名を付ける)。
+				-text => $text,
+				-command => sub { exit },
+			)->pack();
+	my @font = $button->configure(-font);
+	say "@font";	# -font font Font Helvetica -12 bold Tk::Font=SCALAR(0x7fcf9a0b68d0)
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+以下、**-text**オプションの古い利用形式(Tk4)のプログラム(多バイト文字対応)。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);	←☆これが大事なようだ。
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $text = '終了';	←☆ボタンにこの文字列を表示させられた。
+	my $button = $mw->Button(
+				-text => decode('utf8', $text),	# フォントの文字コード設定
+				-command => sub { exit },
+			)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+以下、**-textvariable**オプションの古い利用形式(Tk4)のプログラム(多バイト文字対応)。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $string = '終了';
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+				-textvariable => \$text,	# 再描画用テキスト表示設定
+				-command => sub { exit },
+			)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+どれもフォント指定することが出来ない。  
+
+以下、フォントメソッド利用形式(Tk8以降)のプログラム失敗。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $string = '終了';
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+				-textvariable => \$text,	# 再描画用テキスト表示設定
+				#-font => 'HKG',	←☆この指定意味が無い。
+				#-font => 'K-H',	←☆この指定意味が無い。
+				-font => '',	←☆空で動く(指定フォントを使っていないということだと思う)。
+				-command => sub { exit },
+			)->pack();
+	#$button->fontCreate('HKG', -family => 'ヒラギノ角ゴシック', -size => 36);	←☆指定せずに動く
+                                                                            # $buttonではなく、$mwでも意味なし。
+	#$button->fontCreate('K-H', -family => '黒体-繁', -size => 36);	←☆このフォントも反映されず。
+	MainLoop;
+}
+&generalButtonWidget();
+```
+意図した動きをしていないように思うが、確証はない。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
