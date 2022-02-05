@@ -15092,17 +15092,20 @@ sub guiPlace() {
 例えば、チェックボタン・ラジオボタン・メニューボタンなど。  
 
 
+<a name="practicaluseTkwidgetscompendiumnormalbuttongenerate"></a>
 ##### ボタン生成方法
 例）
 `my $button = $mainWindow->Button( オプション=>'値', ・・・ ); $button->pack;`  
 `my $button = $mainWindow->Button( オプション=>'値', ・・・ )->pack;`  
 
 
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoption"></a>
 ##### ボタンオプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
-  * activebackground
+  * [activebackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground)  
+    マウスオーバー用背景色設定  
   * activeforeground
   * anchor
   * background
@@ -15129,6 +15132,49 @@ sub guiPlace() {
   * underline
   * width
   * wraplength
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground"></a>
+###### マウスオーバー用背景色設定(-activebackground)
+オプション：
+`-activebackground => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+この指定できる色がどこに格納されているのか分からない。  
+
+例えば、
+```terminal
+$ find perl5/ -name "*colors*" -type f
+perl5//perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/Tk/demos/widget_lib/colors.pl
+$
+```
+のファイルが見つかった。  
+しかし、本来であれば、C言語(?)のヘッダファイルのはずだが、なぜかPerlプログラムとして見つかった。  
+しかも、中身がよく分からない。  
+本当にこれで有効化するのか？  
+デモファイルだから関係ないよね。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-activebackground => 'red',	←☆マウスオーバ用背景色設定。
+				-text => "exit",
+				-command => sub { exit }
+			)->pack(
+				);	# 終了ボタン。
+	MainLoop;
+	say "終了。";	# 出力されない(exit終了のため)。
+}
+&generalButtonWidget();
+```
 
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  

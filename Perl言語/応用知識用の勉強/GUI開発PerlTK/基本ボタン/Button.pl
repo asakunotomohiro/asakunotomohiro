@@ -1,0 +1,30 @@
+package perlStudyguiTk;
+$VERSION = "0.003";
+use v5.24;
+use Tk;
+
+
+my $asakuno = "朝来野智博";
+my @asakuno = qw( 朝来野 智博 朝来野智博 );
+
+say "Perl/TK開発での基本ボタン作成(Pack利用)";
+
+sub asakunoGUIButton() {
+	my $mw = MainWindow->new;
+	$mw->title("基本ボタン(usePack)");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-activebackground => 'red',	# マウスオーバ用背景色設定。
+				-text => "exit",
+				-command => sub { exit }
+			)->pack(
+				);	# 終了ボタン。
+	MainLoop;
+	say "終了。";	# 出力されない(exit終了のため)。
+}
+&asakunoGUIButton(@ARGV);
+
+
+say "以上。"
+# vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=perl noexpandtab:
