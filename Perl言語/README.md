@@ -15098,6 +15098,39 @@ sub guiPlace() {
 `my $button = $mainWindow->Button( オプション=>'値', ・・・ )->pack;`  
 
 
+##### ボタンオプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * activebackground
+  * activeforeground
+  * anchor
+  * background
+  * bitmap
+  * borderwidth
+  * command
+  * cursor
+  * disabledforeground
+  * font
+  * foreground
+  * height
+  * highlightbackground
+  * highlightcolor
+  * highlightthickness
+  * image
+  * justify
+  * padx
+  * pady
+  * relief
+  * state
+  * takefocus
+  * text
+  * textvariable
+  * underline
+  * width
+  * wraplength
+
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 </details>
