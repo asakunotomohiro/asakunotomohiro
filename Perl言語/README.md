@@ -15136,7 +15136,8 @@ sub guiPlace() {
       マウスオーバー用背景色設定  
     * [disabledforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptiondisabledforeground)  
       ボタン無効時の表示テキスト色設定  
-    * highlightcolor
+    * [highlightcolor](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor)  
+      強調表示用枠の背景となる領域の色設定(設定失敗、解決できず)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground"></a>
@@ -15291,6 +15292,39 @@ sub generalButtonWidget() {
 }
 &generalButtonWidget();
 ```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor"></a>
+###### 強調表示用枠の背景となる領域の色設定(-highlightcolor)
+オプション：
+`-highlightcolor => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+この指定できる色がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-highlightcolor => 'red',	←☆強調表示用枠の背景となる領域の色設定
+				-highlightthickness => 10,
+				-text => "exit",
+				-command => sub { exit }
+			)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+これだけでは色が変わらず、どうすれば良いのか分からない。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 

@@ -19,8 +19,9 @@ sub asakunoGUIButton() {
 #				-activeforeground => 'blue',	# マウスオーバー用文字色設定
 #				-background => 'yellow',	# ボタンの背景色設定
 #				-foreground => 'green',	# 表示テキストの色設定
-				-disabledforeground => 'maroon1',	# ボタン無効時の表示テキスト色設定
-				-state => 'disabled',	# 現在ボタン無効。
+#				-disabledforeground => 'maroon1',	# ボタン無効時の表示テキスト色設定
+#				-state => 'disabled',	# 現在ボタン無効。
+				-highlightcolor => 'chocolate1',	# 強調表示用枠の背景となる領域の色設定
 				-text => "exit",
 				-command => sub { exit }
 			)->pack(
