@@ -15123,8 +15123,8 @@ sub guiPlace() {
   * width
   * wraplength
   * テキスト表示設定。  
-    * [font](#)  
-      ボタン表示の文字列フォント設定。  
+    * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
+      ボタン表示の文字列フォント設定  
     * [text](#practicaluseTkwidgetscompendiumnormalbuttonoptiontext)  
       通常のテキスト表示設定  
     * [textvariable](#practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable)  
@@ -15433,12 +15433,33 @@ sub generalButtonWidget() {
 	# 以下、ウィジェット生成。
 	my $text = 'exit';
 	my $button = $mw->Button(
-				-font => '',	←☆ボタン表示の文字列フォント設定(ここにフォント名を付けるのだが、日本語を表示させられない)。
+				-font => '',	←☆ボタン表示の文字列フォント設定(ここにフォント名を付ける)。
 				-text => $text,
 				-command => sub { exit },
 			)->pack();
 	my @font = $button->configure(-font);
 	say "@font";	# -font font Font Helvetica -12 bold Tk::Font=SCALAR(0x7fcf9a0b68d0)
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+以下、古い利用形式(Tk4)のプログラム(多バイト文字対応)。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);	←☆これが大事なようだ。
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $text = '終了';	←☆ボタンにこの文字列を表示させられた。
+	my $button = $mw->Button(
+				-text => decode('utf8', $text),	# フォントの文字コード設定
+				-command => sub { exit },
+			)->pack();
 	MainLoop;
 }
 &generalButtonWidget();
