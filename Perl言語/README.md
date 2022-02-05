@@ -15114,10 +15114,12 @@ sub guiPlace() {
   * image
   * padx
   * pady
-  * relief
   * state
   * takefocus
   * width
+  * ボタンの見映え設定。  
+    * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
+      ボタン周りの枠の種類設定  
   * テキスト表示設定。  
     * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
       ボタン表示の文字列フォント設定  
@@ -15714,6 +15716,65 @@ Northwest    North    Northeast
 Southwest    South    Southeast
 ```
 頭文字だけでは寂しいからな。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionrelief"></a>
+###### ボタン周りの枠の種類設定(-relief)
+オプション：
+```perl
+-relief =>
+        'flat'   |
+        'groove' |
+        'raised' |	←☆デフォルト値。
+        'ridge'  |
+        'sunken' |
+        'solid'  |
+```
+デフォルトではボタンの右下に影がついた3D効果を与える設定になっているため、少し浮き上がってみる。  
+
+* 意味  
+  * flat  
+    文字列だけが表示された状態。  
+    通常のラベルと同じように見え、ボタンだと気づかれないぐらい境目が分からない。  
+  * groove  
+    枠が少しくぼんでいるように見える状態。  
+    文字列の周りに溝ができる。  
+  * raised  
+    デフォルト値。  
+  * ridge  
+    畝(うね・少し盛り上がった土手であり、ここに苗や種を植える場所)ができる。
+  * sunken  
+    上記**raised**と逆で、少し沈み込んだ3D効果のある状態。  
+  * solid  
+    **ridge**とは少し違う(だいぶか？)が、太枠が付く。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my @list = qw( flat groove raised ridge sunken solid);	←☆each使うときは、一旦配列で用意しておく必要があるんだね。
+	while( my($index, $value) = each @list ){
+		my $string = "$value" . ($index + 1);
+		my $text = decode('utf8', $string);
+		$mw->Button(
+					-textvariable => \$value,
+					-relief => $value,	# ボタン周りの枠の種類設定
+					-command => sub { exit },
+				)->pack();
+	}
+	MainLoop;
+}
+&generalButtonWidget();
+```
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
