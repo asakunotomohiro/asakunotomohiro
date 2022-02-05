@@ -15109,7 +15109,8 @@ sub guiPlace() {
   * [activeforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground)  
     マウスオーバー用文字色設定  
   * anchor
-  * background
+  * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
+    ボタンの背景色設定  
   * bitmap
   * borderwidth
   * command
@@ -15157,10 +15158,8 @@ sub generalButtonWidget() {
 				-activebackground => 'red',	←☆マウスオーバ用背景色設定。
 				-text => "exit",
 				-command => sub { exit }
-			)->pack(
-				);	# 終了ボタン。
+			)->pack();
 	MainLoop;
-	say "終了。";	# 出力されない(exit終了のため)。
 }
 &generalButtonWidget();
 ```
@@ -15188,10 +15187,37 @@ sub generalButtonWidget() {
 				-activeforeground => 'red',	←☆マウスオーバー用文字色設定
 				-text => "exit",
 				-command => sub { exit }
-			)->pack(
-				);	# 終了ボタン。
+			)->pack();
 	MainLoop;
-	say "終了。";	# 出力されない(exit終了のため)。
+}
+&generalButtonWidget();
+```
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionbackground"></a>
+###### ボタンの背景色設定(-background)
+オプション：
+`-background => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+この指定できる色がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-background => 'red',	←☆ボタンの背景色設定
+				-text => "exit",
+				-command => sub { exit }
+			)->pack();
+	MainLoop;
 }
 &generalButtonWidget();
 ```
