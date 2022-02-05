@@ -15042,7 +15042,7 @@ sub guiPlace() {
 ### ウィジェット一覧
 
 * ウィジェット群  
-  * 基本ボタン  
+  * [基本ボタン](#practicaluseTkwidgetscompendiumnormalbutton)  
   * 基本ボタン以外。  
     * チェックボタン  
     * ラジオボタン  
@@ -15083,6 +15083,22 @@ sub guiPlace() {
 
 [目次に戻る。](#practicaluseGUIPerlTkcontents)  
 
+
+<a name="practicaluseTkwidgetscompendiumnormalbutton"></a>
+#### 基本ボタンウィジェット
+ボタンに一言付いているボタンのことを基本ボタンと表現している。  
+例えば、Okボタン・終了ボタン・保存ボタンなど。  
+複雑な機能を持つボタンは、別途解説している。  
+例えば、チェックボタン・ラジオボタン・メニューボタンなど。  
+
+
+##### ボタン生成方法
+例）
+`my $button = $mainWindow->Button( オプション=>'値', ・・・ ); $button->pack;`  
+`my $button = $mainWindow->Button( オプション=>'値', ・・・ )->pack;`  
+
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 </details>
 
