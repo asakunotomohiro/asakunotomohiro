@@ -16,6 +16,7 @@ sub asakunoGUIButton() {
 	# 以下、ウィジェット生成。
 	$mw->Button(
 				-activebackground => 'red',	# マウスオーバ用背景色設定。
+				-activeforeground => 'blue',	# マウスオーバー用文字色設定
 				-text => "exit",
 				-command => sub { exit }
 			)->pack(

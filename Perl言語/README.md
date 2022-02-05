@@ -15106,7 +15106,8 @@ sub guiPlace() {
   ※以下、ハイフン記号省略。  
   * [activebackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground)  
     マウスオーバー用背景色設定  
-  * activeforeground
+  * [activeforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground)  
+    マウスオーバー用文字色設定  
   * anchor
   * background
   * bitmap
@@ -15142,18 +15143,6 @@ sub guiPlace() {
 例えば、**red**など。  
 この指定できる色がどこに格納されているのか分からない。  
 
-例えば、
-```terminal
-$ find perl5/ -name "*colors*" -type f
-perl5//perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/Tk/demos/widget_lib/colors.pl
-$
-```
-のファイルが見つかった。  
-しかし、本来であれば、C言語(?)のヘッダファイルのはずだが、なぜかPerlプログラムとして見つかった。  
-しかも、中身がよく分からない。  
-本当にこれで有効化するのか？  
-デモファイルだから関係ないよね。  
-
 以下、プログラム。
 ```perl
 use v5.24;
@@ -15166,6 +15155,37 @@ sub generalButtonWidget() {
 	# 以下、ウィジェット生成。
 	$mw->Button(
 				-activebackground => 'red',	←☆マウスオーバ用背景色設定。
+				-text => "exit",
+				-command => sub { exit }
+			)->pack(
+				);	# 終了ボタン。
+	MainLoop;
+	say "終了。";	# 出力されない(exit終了のため)。
+}
+&generalButtonWidget();
+```
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground"></a>
+###### マウスオーバー用文字色設定(-activeforeground)
+オプション：
+`-activeforeground => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+この指定できる色がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-activeforeground => 'red',	←☆マウスオーバー用文字色設定
 				-text => "exit",
 				-command => sub { exit }
 			)->pack(
