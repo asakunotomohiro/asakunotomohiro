@@ -1,7 +1,9 @@
 package perlStudyguiTk;
 $VERSION = "0.003";
 use v5.24;
+#use utf8;
 use Tk;
+use Encode qw(decode);
 
 
 my $asakuno = "朝来野智博";
@@ -12,7 +14,9 @@ say "Perl/TK開発での基本ボタン作成(Pack利用)";
 sub asakunoGUIButton() {
 	my $mw = MainWindow->new;
 	$mw->title("基本ボタン(usePack)");
-	$asakuno = 'asakuno';
+#	$asakuno = 'asakuno';
+	my $font = ['Hiragino Sans W0', 10, 'normal'];
+	#my $font = ['ヒラギノ角ゴシック W0', 10, 'normal'];
 
 	# 以下、ウィジェット生成。
 	my $button = $mw->Button(
@@ -24,11 +28,22 @@ sub asakunoGUIButton() {
 #				-state => 'disabled',	# 現在ボタン無効。
 				-highlightcolor => 'chocolate1',	# 強調表示用枠の背景となる領域の色設定
 				#-text => $asakuno,	# 通常のテキスト表示設定(再描画不可)
-				-textvariable => \$asakuno,	# 再描画用テキスト表示設定
-				-command => sub { exit }
+				-text => decode('utf8', $asakuno),	# 再描画用テキスト表示設定
+				#-text => decode('sjis', $asakuno),	# 再描画用テキスト表示設定
+				#-textvariable => \$asakuno,	# 再描画用テキスト表示設定
+				#-font => '{ヒラギノ角ゴシック} 10 {normal}',	# ボタン表示の文字列フォント設定
+				#-font => '{ヒラギノ角ゴシック W0} 10 {normal}',	# ボタン表示の文字列フォント設定
+				#-font => '{ヒラギノ角ゴシック} 10 ',	# ボタン表示の文字列フォント設定
+				#-font => '{ヒラギノ角ゴシック W0} 10 ',	# ボタン表示の文字列フォント設定
+				#-font => '{ヒラギノ角ゴシック W0} 10 {}',	# ボタン表示の文字列フォント設定
+				#-font => '{Hiragino Maru Gothic ProN W4} 10 {normal}',	# ボタン表示の文字列フォント設定
+				-font => $font,	# ボタン表示の文字列フォント設定
+				-command => sub { exit },
 			)->pack(
 				);	# 終了ボタン。
 	#$button->configure(-text => $asakuno);	# 通常のテキスト表示設定(再描画可能)
+	my @configFont = $button->configure(-text => $asakuno);	# 通常のテキスト表示設定(再描画可能)
+	say "@configFont";
 	MainLoop;
 	say "終了。";	# 出力されない(exit終了のため)。
 }

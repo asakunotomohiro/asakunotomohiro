@@ -15123,7 +15123,8 @@ sub guiPlace() {
   * width
   * wraplength
   * テキスト表示設定。  
-    * font
+    * [font](#)  
+      ボタン表示の文字列フォント設定。  
     * [text](#practicaluseTkwidgetscompendiumnormalbuttonoptiontext)  
       通常のテキスト表示設定  
     * [textvariable](#practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable)  
@@ -15407,6 +15408,37 @@ sub generalButtonWidget() {
 				-textvariable => \$text,	←☆再描画用テキスト表示設定
 				-command => sub { exit },
 			)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionfont"></a>
+###### ボタン表示の文字列フォント設定(-font)
+オプション：
+`-font => フォント名`  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $text = 'exit';
+	my $button = $mw->Button(
+				-font => '',	←☆ボタン表示の文字列フォント設定(ここにフォント名を付けるのだが、日本語を表示させられない)。
+				-text => $text,
+				-command => sub { exit },
+			)->pack();
+	my @font = $button->configure(-font);
+	say "@font";	# -font font Font Helvetica -12 bold Tk::Font=SCALAR(0x7fcf9a0b68d0)
 	MainLoop;
 }
 &generalButtonWidget();
