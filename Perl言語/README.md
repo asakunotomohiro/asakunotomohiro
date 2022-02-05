@@ -15104,23 +15104,14 @@ sub guiPlace() {
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
-  * [activebackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground)  
-    マウスオーバー用背景色設定  
-  * [activeforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground)  
-    マウスオーバー用文字色設定  
   * anchor
-  * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
-    ボタンの背景色設定  
   * bitmap
   * borderwidth
   * command
   * cursor
-  * disabledforeground
   * font
-  * foreground
   * height
   * highlightbackground
-  * highlightcolor
   * highlightthickness
   * image
   * justify
@@ -15134,6 +15125,17 @@ sub guiPlace() {
   * underline
   * width
   * wraplength
+  * 色設定。  
+    * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
+      表示テキストの色設定  
+    * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
+      ボタンの背景色設定  
+    * [activeforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground)  
+      マウスオーバー用文字色設定  
+    * [activebackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground)  
+      マウスオーバー用背景色設定  
+    * disabledforeground
+    * highlightcolor
 
 
 <a name="practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground"></a>
@@ -15164,6 +15166,8 @@ sub generalButtonWidget() {
 &generalButtonWidget();
 ```
 
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
 
 <a name="practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground"></a>
 ###### マウスオーバー用文字色設定(-activeforeground)
@@ -15192,6 +15196,8 @@ sub generalButtonWidget() {
 }
 &generalButtonWidget();
 ```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalbuttonoptionbackground"></a>
@@ -15222,8 +15228,39 @@ sub generalButtonWidget() {
 &generalButtonWidget();
 ```
 
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionforeground"></a>
+###### 表示テキストの色設定(-foreground)
+オプション：
+`-foreground => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+この指定できる色がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+				-foreground => 'red',	←☆表示テキストの色設定
+				-text => "exit",
+				-command => sub { exit }
+			)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
 
 </details>
 
