@@ -15444,7 +15444,7 @@ sub generalButtonWidget() {
 &generalButtonWidget();
 ```
 
-以下、古い利用形式(Tk4)のプログラム(多バイト文字対応)。
+以下、**-text**オプションの古い利用形式(Tk4)のプログラム(多バイト文字対応)。
 ```perl
 use v5.24;
 use Tk;
@@ -15464,6 +15464,29 @@ sub generalButtonWidget() {
 }
 &generalButtonWidget();
 ```
+
+以下、**-textvariable**オプションの古い利用形式(Tk4)のプログラム(多バイト文字対応)。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $string = '終了';
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+				-textvariable => \$text,	# 再描画用テキスト表示設定
+				-command => sub { exit },
+			)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+どれもフォント指定することが出来ない。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
