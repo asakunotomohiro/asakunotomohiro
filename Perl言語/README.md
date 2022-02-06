@@ -16660,7 +16660,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormalrotext"></a>
 #### 読み専用テキストウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->ROText( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
