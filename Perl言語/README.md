@@ -16591,7 +16591,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormaladjuster"></a>
 #### アジャスタウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->Adjuster()->packAfter(ウィジェット, オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
