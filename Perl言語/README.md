@@ -15104,20 +15104,6 @@ sub guiPlace() {
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
-  * height
-  * padx
-  * pady
-  * width
-  * ボタンの見映え設定。  
-    * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
-      ボタン周りの枠の種類設定  
-    * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
-      ボタン周りの枠の太さ設定  
-    * [highlightthickness](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightthickness)  
-      ボタン周りの強調表示枠の太さ設定。  
-    * [cursor](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
-      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
-      ボタンの見映えというのもどうかと思うが・・・。  
   * テキスト表示設定。  
     * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
       ボタン表示の文字列フォント設定  
@@ -15131,6 +15117,8 @@ sub guiPlace() {
       1行分の表示可能最大文字数の設定。  
     * [anchor](#practicaluseTkwidgetscompendiumnormalbuttonoptionanchor)  
       文字列の表示位置の指定設定。  
+    * padx  
+    * pady  
     * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
       ショートカットキー設定(キーボードからの入力でボタン押下が可能)  
   * 画像表示設定。  
@@ -15138,6 +15126,20 @@ sub guiPlace() {
       GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
     * [bitmap](#practicaluseTkwidgetscompendiumnormalbuttonoptionbitmap)  
       ビットマップ表示設定(文字列の代わりに画像を使う)。  
+  * ボタンの見映え設定。  
+    * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
+      ボタン周りの枠の種類設定  
+    * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
+      ボタン周りの枠の太さ設定  
+    * [highlightthickness](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightthickness)  
+      ボタン周りの強調表示枠の太さ設定。  
+    * [cursor](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+      ボタンの見映えというのもどうかと思うが・・・。  
+  * ボタンの大きさ変更設定。  
+    * [height](#practicaluseTkwidgetscompendiumnormalbuttonoptionheight)  
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での高さ設定  
+    * width  
   * 色設定。  
     * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
       表示テキストの色設定  
@@ -15428,6 +15430,43 @@ sub generalButtonWidget() {
 また、[フォーカス設定(takefocus)](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)の設定値を0(フォーカス不可)にしていなければ、今回の太さを0にすべきではない。  
 何より、フォーカスを当てなければ、気づかないだろう(色が付いていなければ、なおのこと分からない。)。  
 デフォルト色は黒？  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionheight"></a>
+###### 文字列(画像・ビットマップ)として文字単位(画面上での距離単位)の高さ設定(-height)
+オプション：
+`-height => ボタンの高さ`  
+文字列の場合は、文字単位でボタンの高さ設定を行う。  
+画像(もしくはビットマップ)の場合は、画面上の距離単位でボタンの高さ設定を行う。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-height => 20,	# 文字列の場合は文字単位そして画像の場合は画面上の距離単位での高さ設定
+			-command => sub { $mw->destroy },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+当たり前だが、縦に長くなる。  
+それにしても20文字文の長さよりも長いように思うのだが・・・文字単位というのはどういう意味？  
+それとも渡しの見間違いというか勘違い？  
+正しく数えれば20文字文になる？  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
