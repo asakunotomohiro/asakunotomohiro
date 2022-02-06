@@ -77,9 +77,9 @@ sub asakunoGUIButton() {
 				-state => 'active',	# ボタン押下可能可否状態の設定
 				-cursor => 'watch',	# マウスオーバ時のマウスカーソル形状変更設定
 				-takefocus => 1,	# フォーカス所持可否設定
-#				-height => 15,	# 文字列の場合は文字単位そして画像の場合は画面上の距離単位での高さ設定
-#				-width => 20,	# 文字列の場合は文字単位そして画像の場合は画面上の距離単位での幅設定
-#				-padx => 30,	# ボタン内の左右に余白を設ける設定(ボタンを大きくする設定をしていた場合、区別が付かない)
+				-height => 15,	# 文字列の場合は文字単位そして画像の場合は画面上の距離単位での高さ設定
+				-width => 20,	# 文字列の場合は文字単位そして画像の場合は画面上の距離単位での幅設定
+				-padx => 30,	# ボタン内の左右に余白を設ける設定(ボタンを大きくする設定をしていた場合、区別が付かない)
 				-pady => 30,	# ボタン内の上下に余白を設ける設定(ボタンを大きくする設定をしていた場合、区別が付かない)
 				-command => sub { exit },	# 左クリック時に呼び出す関数ポインタ設定(無名関数)
 			)->pack(
@@ -89,6 +89,7 @@ sub asakunoGUIButton() {
 	#say "@configFont";
 	#my $buttonFont = $button->fontCreate('Hiragino Sans W0');
 	#my $buttonFont = $button->fontCreate('ヒラギノ角ゴシック W0');
+	$button->flash();	# ボタンの明滅
 	MainLoop;
 	say "終了。";	# 出力されない(exit終了のため)。
 }

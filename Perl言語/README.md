@@ -15107,6 +15107,45 @@ todo:
 設定情報の取得には、**configure**・**cget**の2種類がある。  
 
 
+<a name="practicaluseTkwidgetscompendiumnormalbuttonflickering"></a>
+##### ボタン明滅
+メソッド名：
+`$ボタン名->flash()`  
+
+'normal'・'active'状態を切り替えるメソッドになる。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-activeforeground => 'red',	# マウスオーバー用文字色設定
+			-command => sub { $mw->destroy },
+		)->pack();
+	$button->flash();	←☆ボタンの明滅
+	MainLoop;
+}
+&generalButtonWidget();
+```
+私の環境では再現できなかった。  
+どういうこと？  
+何をフラッシュする？  
+どの部分をフラッシュする？  
+
+todo:
+後日、光らせること。  
+
+
 <a name="practicaluseTkwidgetscompendiumnormalbuttonoption"></a>
 ##### ボタンオプション
 
@@ -16256,7 +16295,7 @@ sub generalButtonWidget() {
         'disabled' |
         'active'   |
 ```
-デフォルトでは、マウスオーバ時にボタンの色が変わったり、クリック時に[コールバック](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommand)が行われる。  
+デフォルトでは、マウスオーバ時に[ボタンの色](#practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground)が変わったり、クリック時に[コールバック](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommand)が行われる。  
 
 * その他の設定値  
   * 'disabled'  
