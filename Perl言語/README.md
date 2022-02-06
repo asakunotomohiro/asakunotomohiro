@@ -16502,7 +16502,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormalmenubutton"></a>
 #### メニューボタンウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->Menubutton( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
