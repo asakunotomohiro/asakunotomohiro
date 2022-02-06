@@ -15099,6 +15099,14 @@ sub guiPlace() {
 `my $button = $mainWindow->Button( オプション=>'値', ・・・ )->pack;`  
 
 
+<a name="practicaluseTkwidgetscompendiumnormalbuttonconfiguration"></a>
+##### ボタン設定
+todo:
+ここに記載するのではなく、ウィジェット全般に関する設定として調査する。  
+
+設定情報の取得には、**configure**・**cget**の2種類がある。  
+
+
 <a name="practicaluseTkwidgetscompendiumnormalbuttonoption"></a>
 ##### ボタンオプション
 
