@@ -16493,91 +16493,145 @@ sub generalButtonWidget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalradiobutton"></a>
 #### ラジオボタンウィジェット
+様式：
+`$mainWindow->Radiobutton( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalmenubutton"></a>
 #### メニューボタンウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormallabel"></a>
 #### ラベルウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalentry"></a>
 #### エントリウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvas"></a>
 #### キャンバスウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscrolled"></a>
 #### スクロールバーウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormallistbox"></a>
 #### リストボックスウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormaltext"></a>
 #### テキストウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
 #### スケールウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalframe"></a>
 #### フレームウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalmessage"></a>
 #### メッセージウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormaldialog"></a>
 #### ダイアログウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormaladjuster"></a>
 #### アジャスタウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalballoon"></a>
 #### バルーンウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalbrowseentry"></a>
 #### ブラウズエントリウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcoloreditor"></a>
 #### カラーエディタウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalfileselect"></a>
 #### ファイルセレクトウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalhierarchicalstructure"></a>
 #### 階層構造ウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 * 種類  
@@ -16588,36 +16642,57 @@ sub generalButtonWidget() {
 
 <a name="practicaluseTkwidgetscompendiumnormallabframe"></a>
 #### [フレームラベル](https://metacpan.org/dist/Tk/view/pod/LabFrame.pod)ウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalnotebook"></a>
 #### ノートブックウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalrotext"></a>
 #### 読み専用テキストウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormaltable"></a>
 #### テーブルウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormaltiler"></a>
 #### タイラーウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormaltixgrid"></a>
 #### 格子テーブルウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormaltlist"></a>
 #### 笊リストウィジェット
+様式：
+`$mainWindow->`  
+
 ウィジェットの説明。  
 
 
