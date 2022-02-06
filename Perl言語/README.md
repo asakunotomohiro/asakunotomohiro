@@ -16676,7 +16676,9 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormaltiler"></a>
 #### タイラーウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->Scrolled( オプションなど )->packなど;`  
+タイラーって何だよ。  
+適切な名前があっただろう。  
 
 ウィジェットの説明。  
 
