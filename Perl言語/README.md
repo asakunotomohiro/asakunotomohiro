@@ -15106,7 +15106,6 @@ sub guiPlace() {
   ※以下、ハイフン記号省略。  
   * height
   * highlightbackground
-  * highlightthickness
   * padx
   * pady
   * width
@@ -15115,6 +15114,8 @@ sub guiPlace() {
       ボタン周りの枠の種類設定  
     * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
       ボタン周りの枠の太さ設定  
+    * [highlightthickness](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightthickness)  
+      ボタン周りの強調表示枠の太さ設定。  
     * [cursor](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
       マウスオーバ時に、マウスカーソルの形状を変更する設定。  
       ボタンの見映えというのもどうかと思うが・・・。  
@@ -15294,7 +15295,7 @@ sub generalButtonWidget() {
 `-disabledforeground => 色`  
 この色には、文字列を指定する。  
 例えば、**red**など。  
-この指定できる色がどこに格納されているのか分からない。  
+この指定できる色一覧がどこに格納されているのか分からない。  
 
 以下、プログラム。
 ```perl
@@ -15326,7 +15327,8 @@ sub generalButtonWidget() {
 `-highlightcolor => 色`  
 この色には、文字列を指定する。  
 例えば、**red**など。  
-この指定できる色がどこに格納されているのか分からない。  
+そして、ボタン周りにフォーカスが当てられたときに設定色が出てくる。  
+しかし、この指定できる色一覧がどこに格納されているのか分からない。  
 
 以下、プログラム。
 ```perl
@@ -15351,6 +15353,42 @@ sub generalButtonWidget() {
 ```
 フォーカスを持たせることで、今回の設定が反映される。  
 要は、キーボードのTabキー押下でボタンにフォーカスを移動させる必要がある。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightthickness"></a>
+###### 強調表示用枠の太さ設定(-highlightthickness)
+オプション：
+`-highlightthickness => 強調表示枠の太さ`  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-highlightthickness => 30,	# 強調表示用枠の太さ設定
+			#-highlightcolor => 'blue',	# その部分に色を付ける。
+			-command => sub { $mw->destroy },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+この太さ部分もボタンの一部のようで、ここをクリックするだけでもボタン押下になる。  
+また、[フォーカス設定(takefocus)](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)の設定値を0(フォーカス不可)にしていなければ、今回の太さを0にすべきではない。  
+何より、フォーカスを当てなければ、気づかないだろう(色が付いていなければ、なおのこと分からない。)。  
+デフォルト色は黒？  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 

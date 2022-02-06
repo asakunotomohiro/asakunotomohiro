@@ -47,6 +47,7 @@ sub asakunoGUIButton() {
 				-disabledforeground => 'maroon1',	# ボタン無効時の表示テキスト色設定
 #				-state => 'disabled',	# 現在ボタン無効。
 				-highlightcolor => 'chocolate1',	# 強調表示用枠の背景となる領域の色設定
+				-highlightthickness => 10,	# 強調表示用枠の太さ設定
 				#-text => $asakuno,	# 通常のテキスト表示設定(再描画不可)
 				#-text => decode('utf8', $asakuno),	# フォントの文字コード設定
 				#-text => decode('utf8', '朝来野智博'),	# フォントの文字コード設定(これで表示できた)
