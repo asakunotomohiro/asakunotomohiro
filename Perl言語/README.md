@@ -15211,6 +15211,8 @@ todo:
       * 無名関数での呼び出し方法(即興用・簡便用)。  
       * 関数ポインタからの呼び出し方法(引数なし)。  
       * 無名リストからの呼び出し方法(引数あり)。  
+    * [invokeメソッド](#practicaluseTkwidgetscompendiumnormalbuttoninvoke)  
+      ボタンに紐付けた関数を任意に呼び出すメソッド(ボタンオプションではない)。  
   * ボタンの反応切り替え設定。  
     * [state](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)  
       反応状態の設定(押下可能かどうかを決める)。  
@@ -16278,6 +16280,41 @@ sub generalButtonWidget() {
 				#-command => sub { exit },	←☆無名サブルーチン呼び出し。
 				-command => [\&funcExit, $string],	# 左クリック時に呼び出す関数ポインタ設定(関数ポインタ, 無名リストの1つ目は関数ポインタであり、2番目以降に引数を渡す)。
 			)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttoninvoke"></a>
+##### ボダン作動(ボタンに設定した関数を任意に呼び出す)。
+メソッド名：
+`$ボタン名->invoke()`  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub { $mw->destroy },
+		)->pack();
+	my $invokeButton = $mw->Button(
+			-text => decode('utf8', 'invokeメソッドによろしく'),
+			-command => sub { say "say hello to invoke." },	←☆何もせずともターミナル上に、このメッセージが出てきた。
+		)->pack();
+	$invokeButton->invoke();	←☆画面起動直後に、上記の関数を呼び出す。
 	MainLoop;
 }
 &generalButtonWidget();

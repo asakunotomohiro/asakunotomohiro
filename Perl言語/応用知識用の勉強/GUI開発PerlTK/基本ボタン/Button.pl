@@ -90,6 +90,7 @@ sub asakunoGUIButton() {
 	#my $buttonFont = $button->fontCreate('Hiragino Sans W0');
 	#my $buttonFont = $button->fontCreate('ヒラギノ角ゴシック W0');
 	$button->flash();	# ボタンの明滅
+	#$button->invoke();	# ボタンの作動	←☆これを有効化した場合、ウィンドウが起動しない。
 	MainLoop;
 	say "終了。";	# 出力されない(exit終了のため)。
 }
