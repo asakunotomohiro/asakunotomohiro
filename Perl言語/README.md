@@ -16652,7 +16652,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormalnotebook"></a>
 #### ノートブックウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->NoteBook( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
