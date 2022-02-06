@@ -74,6 +74,7 @@ sub asakunoGUIButton() {
 				#	format error in bitmap dataerror reading bitmap file "~/Desktop/abc.bmp" at perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/Tk/Widget.pm line 205.
 				-state => 'active',	# ボタン押下可能可否状態の設定
 				-cursor => 'watch',	# マウスオーバ時のマウスカーソル形状変更設定
+				-takefocus => 1,	# フォーカス所持可否設定
 				-command => sub { exit },	# 左クリック時に呼び出す関数ポインタ設定(無名関数)
 			)->pack(
 				);	# 終了ボタン。

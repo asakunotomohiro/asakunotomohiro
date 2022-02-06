@@ -15109,7 +15109,6 @@ sub guiPlace() {
   * highlightthickness
   * padx
   * pady
-  * takefocus
   * width
   * ボタンの見映え設定。  
     * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
@@ -15151,16 +15150,18 @@ sub guiPlace() {
     * [disabledforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptiondisabledforeground)  
       ボタン無効時の表示テキスト色設定  
     * [highlightcolor](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor)  
-      強調表示用枠の背景となる領域の色設定(設定失敗、解決できず)  
+      強調表示用枠の背景となる領域の色設定(フォーカスを持たせる)  
   * 関数呼び出し(コールバック)設定。  
     * [command](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommand)  
       左クリック時に呼び出す関数ポインタ設定。  
       * 無名関数での呼び出し方法(即興用・簡便用)。  
       * 関数ポインタからの呼び出し方法(引数なし)。  
       * 無名リストからの呼び出し方法(引数あり)。  
-  * ボタンの有効無効化切り替え設定。  
+  * ボタンの反応切り替え設定。  
     * [state](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)  
       反応状態の設定(押下可能かどうかを決める)。  
+    * [takefocus](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)  
+      フォーカス所持可否設定。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground"></a>
@@ -15341,13 +15342,15 @@ sub generalButtonWidget() {
 				-highlightcolor => 'red',	←☆強調表示用枠の背景となる領域の色設定
 				-highlightthickness => 10,
 				-text => "exit",
+				-takefocus => 1,	# フォーカス所持可否設定(今回意味が無い)
 				-command => sub { exit }
 			)->pack();
 	MainLoop;
 }
 &generalButtonWidget();
 ```
-これだけでは色が変わらず、どうすれば良いのか分からない。  
+フォーカスを持たせることで、今回の設定が反映される。  
+要は、キーボードのTabキー押下でボタンにフォーカスを移動させる必要がある。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -16114,6 +16117,64 @@ sub generalButtonWidget() {
 
 todo:
 プログラムを書き換え、縦と横で並べ、ディスプレイ内に収まるように頑張ること。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus"></a>
+###### フォーカス所持可否設定(-takefocus)
+オプション：
+```perl
+-takefocus =>
+        0     |
+        1     |
+        undef |	←☆デフォルト値。
+```
+キーボードのTabキー押下時に、ボタンへのフォーカスを持たせるかどうかを決める設定。  
+フォーカスを持たせない場合は、0を設定する。  
+また、[state(押下可能可否設定)](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)にて、**disabled(ボタン無効化)**の場合は、フォーカスが移ることがない。  
+1を設定する場合は、常にフォーカスを持つことになる。  
+
+* 設定  
+  * 0  
+    決してフォーカスを持つことはない。  
+  * 1  
+    常にフォーカスを持つ。  
+  * undef  
+    アプリケーションが決める。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my @list = qw( 0 1 undef );
+	while( my($index, $value) = each @list ){
+		if( $value eq 'undef') {
+		$mw->Button(
+				-textvariable => \$value,
+				#-takefocus => $value,	←☆フォーカス所持可否設定として、今回undefにしている(Tabによるフォーカス移動あり)。
+				-command => sub { $mw->destroy },
+			)->pack();
+		}
+		else{
+		$mw->Button(
+				-textvariable => \$value,
+				-takefocus => $value,	# フォーカス所持可否設定
+				-command => sub { $mw->destroy },
+			)->pack();
+		}
+	}
+	MainLoop;
+}
+&generalButtonWidget();
+```
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
