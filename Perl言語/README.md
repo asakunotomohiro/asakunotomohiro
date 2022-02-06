@@ -11681,6 +11681,7 @@ CPANでの[Perl/Qt](https://metacpan.org/release/AWIN/PerlQt-1.05)と言うの�
 深掘りすることはない。  
 また、基本的なGUI開発にはPackジオメトリマネージャを主に使っていくため、何かあれば、そこに書き込んでいくことにする。  
 
+<a name="practicaluseGUIPerlTkcontents"></a>
 * 目次  
   * [Perl/Tkの概要](#practicaluseTksummary)  
   * [HelloWorld](#practicaluseTkHelloWorld)  
@@ -11688,6 +11689,8 @@ CPANでの[Perl/Qt](https://metacpan.org/release/AWIN/PerlQt-1.05)と言うの�
     かなり重要な存在。  
     現在pack・grid・placeを調べた。  
   * 基本的なボタン  
+    下記に項目を出していないボタンのこと。  
+    (チェックボタン・ラジオボタン・メニューボタン)以外  
   * テキスト  
   * メニュー  
   * フレーム  
@@ -15029,6 +15032,1459 @@ sub guiPlace() {
 }
 &guiPlace();
 ```
+
+
+<a name="practicaluseTkeventbind"></a>
+### イベントのバインディング
+
+
+<a name="practicaluseTkwidgetscompendium"></a>
+### ウィジェット一覧
+
+* ウィジェット群  
+  * [基本ボタン](#practicaluseTkwidgetscompendiumnormalbutton)  
+  * 基本ボタン以外。  
+    * チェックボタン  
+    * ラジオボタン  
+    * メニューボタン  
+  * ラベル  
+  * エントリ  
+  * スクロールバー  
+  * リストボックス  
+  * テキスト  
+  * キャンバス  
+  * スケール  
+  * トップレベル  
+
+  * 複合ウィジェット  
+
+  * 全てのウィジェット用共通メソッド  
+    * 階層構造  
+    * 色関連  
+    * オプションデータベース  
+    * アプリケーションの名前  
+    * ウィジェットの存在  
+    * ウィジェットのマップ確認  
+    * 画面上の距離の換算  
+    * ウィジェットの大きさ  
+    * ウィジェットの位置  
+    * スクリーン情報  
+    * アトム関連  
+    * ベル(鳴らす)  
+    * クリップボード  
+    * セレクション関連  
+    * ウィジェット削除  
+    * フォーカス関連  
+    * グラブ関連  
+    * アプリケーション間通信  
+    * イベント発生待ち  
+    * コマンド行オプション解析  
+    * 実行遅延  
+
+[目次に戻る。](#practicaluseGUIPerlTkcontents)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbutton"></a>
+#### 基本ボタンウィジェット
+ボタンに一言付いているボタンのことを基本ボタンと表現している。  
+例えば、Okボタン・終了ボタン・保存ボタンなど。  
+複雑な機能を持つボタンは、別途解説している。  
+例えば、チェックボタン・ラジオボタン・メニューボタンなど。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttongenerate"></a>
+##### ボタン生成方法
+例）
+`my $button = $mainWindow->Button( オプション=>'値', ・・・ ); $button->pack;`  
+`my $button = $mainWindow->Button( オプション=>'値', ・・・ )->pack;`  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonconfiguration"></a>
+##### ボタン設定
+todo:
+ここに記載するのではなく、ウィジェット全般に関する設定として調査する。  
+
+設定情報の取得には、**configure**・**cget**の2種類がある。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonflickering"></a>
+##### ボタン明滅
+メソッド名：
+`$ボタン名->flash()`  
+
+'normal'・'active'状態を切り替えるメソッドになる。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-activeforeground => 'red',	←☆マウスオーバー用文字色設定
+			-command => sub { $mw->destroy },
+		)->pack();
+	$button->flash();	←☆ボタンの明滅
+	MainLoop;
+}
+&generalButtonWidget();
+```
+私の環境では再現できなかった。  
+どういうこと？  
+何をフラッシュする？  
+どの部分をフラッシュする？  
+
+todo:
+後日、光らせること。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoption"></a>
+##### ボタンオプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * テキスト表示設定。  
+    * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
+      ボタン表示の文字列フォント設定  
+    * [text](#practicaluseTkwidgetscompendiumnormalbuttonoptiontext)  
+      通常のテキスト表示設定  
+    * [textvariable](#practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable)  
+      再描画用テキスト表示設定  
+    * [justify](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)  
+      段落書式属性設定。  
+    * [wraplength](#practicaluseTkwidgetscompendiumnormalbuttonoptionwraplength)  
+      1行分の表示可能最大文字数の設定。  
+    * [anchor](#practicaluseTkwidgetscompendiumnormalbuttonoptionanchor)  
+      文字列の表示位置の指定設定。  
+    * [padx](#practicaluseTkwidgetscompendiumnormalbuttonoptionpadx)  
+      ボタン内の左右に余白を設ける設定  
+    * [pady](#practicaluseTkwidgetscompendiumnormalbuttonoptionpady)  
+      ボタン内の上下に余白を設ける設定  
+    * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)  
+  * 画像表示設定。  
+    * [image](#practicaluseTkwidgetscompendiumnormalbuttonoptionimage)  
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * [bitmap](#practicaluseTkwidgetscompendiumnormalbuttonoptionbitmap)  
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+  * ボタンの見映え設定。  
+    * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
+      ボタン周りの枠の種類設定  
+    * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
+      ボタン周りの枠の太さ設定  
+    * [highlightthickness](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightthickness)  
+      ボタン周りの強調表示枠の太さ設定。  
+    * [cursor](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+      ボタンの見映えというのもどうかと思うが・・・。  
+  * ボタンの大きさ変更設定。  
+    * [height](#practicaluseTkwidgetscompendiumnormalbuttonoptionheight)  
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での高さ設定  
+    * [width](#practicaluseTkwidgetscompendiumnormalbuttonoptionwidth)  
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
+  * 色設定。  
+    * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
+      表示テキストの色設定  
+    * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
+      ボタンの背景色設定  
+    * [activeforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground)  
+      マウスオーバー用文字色設定  
+    * [activebackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground)  
+      マウスオーバー用背景色設定  
+    * [disabledforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptiondisabledforeground)  
+      ボタン無効時の表示テキスト色設定  
+    * [highlightcolor](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor)  
+      強調表示用枠の背景となる領域の色設定(フォーカスを持たせる)  
+    * [highlightbackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightbackground)  
+      強調表示用枠の非フォーカス時の色設定(フォーカスが無いとき)  
+  * 関数呼び出し(コールバック)設定。  
+    * [command](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommand)  
+      左クリック時に呼び出す関数ポインタ設定。  
+      * 無名関数での呼び出し方法(即興用・簡便用)。  
+      * 関数ポインタからの呼び出し方法(引数なし)。  
+      * 無名リストからの呼び出し方法(引数あり)。  
+    * [invokeメソッド](#practicaluseTkwidgetscompendiumnormalbuttoninvoke)  
+      ボタンに紐付けた関数を任意に呼び出すメソッド(ボタンオプションではない)。  
+  * ボタンの反応切り替え設定。  
+    * [state](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)  
+      反応状態の設定(押下可能かどうかを決める)。  
+    * [takefocus](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)  
+      フォーカス所持可否設定。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground"></a>
+###### マウスオーバー用背景色設定(-activebackground)
+オプション：
+`-activebackground => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+この指定できる色がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-activebackground => 'red',	←☆マウスオーバ用背景色設定。
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground"></a>
+###### マウスオーバー用文字色設定(-activeforeground)
+オプション：
+`-activeforeground => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+この指定できる色がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-activeforeground => 'red',	←☆マウスオーバー用文字色設定
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionbackground"></a>
+###### ボタンの背景色設定(-background)
+オプション：
+`-background => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+この指定できる色がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-background => 'red',	←☆ボタンの背景色設定
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionforeground"></a>
+###### 表示テキストの色設定(-foreground)
+オプション：
+`-foreground => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+この指定できる色がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-foreground => 'red',	←☆表示テキストの色設定
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptiondisabledforeground"></a>
+###### ボタン無効時の表示テキスト色設定(-disabledforeground)
+オプション：
+`-disabledforeground => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+この指定できる色一覧がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-disabledforeground => 'red',	←☆ボタン無効時の表示テキスト色設定
+			-state => 'disabled',	←☆これ(ボタン無効化)が必須になる。
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor"></a>
+###### 強調表示用枠の背景となる領域の色設定(-highlightcolor)
+オプション：
+`-highlightcolor => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+そして、ボタン周りにフォーカスが当てられたときに設定色が出てくる。  
+しかし、この指定できる色一覧がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-highlightcolor => 'red',	←☆強調表示用枠の背景となる領域の色設定
+			-highlightthickness => 10,
+			-text => "exit",
+			-takefocus => 1,	# フォーカス所持可否設定(今回意味が無い)
+			-command => sub { exit }
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+フォーカスを持たせることで、今回の設定が反映される。  
+要は、キーボードのTabキー押下でボタンにフォーカスを移動させる必要がある。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightbackground"></a>
+###### 強調表示用枠の非フォーカス時の色設定(-highlightbackground)
+オプション：
+`-highlightbackground => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+ボタン周りにフォーカスが当てられていないときに設定色が出てくる。  
+そして、この指定できる色一覧がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-highlightthickness => 30,	# 強調表示用枠の太さ設定
+			-highlightbackground => 'red',	←☆強調表示用枠の非フォーカス時の色設定
+			-command => sub { $mw->destroy },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+太くしていなければ気づかないだろう。  
+そもそも押す気も無いボタンの周りの色を付けておく必要は何だろうか。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightthickness"></a>
+###### 強調表示用枠の太さ設定(-highlightthickness)
+オプション：
+`-highlightthickness => 強調表示枠の太さ`  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-highlightthickness => 30,	←☆強調表示用枠の太さ設定
+			#-highlightcolor => 'blue',	# その部分に色を付ける。
+			-command => sub { $mw->destroy },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+この太さ部分もボタンの一部のようで、ここをクリックするだけでもボタン押下になる。  
+また、[フォーカス設定(takefocus)](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)の設定値を0(フォーカス不可)にしていなければ、今回の太さを0にすべきではない。  
+何より、フォーカスを当てなければ、気づかないだろう(色が付いていなければ、なおのこと分からない。)。  
+デフォルト色は黒？  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionheight"></a>
+###### 文字列(画像・ビットマップ)として文字単位(画面上での距離単位)の高さ設定(-height)
+オプション：
+`-height => ボタンの高さ`  
+文字列の場合は、文字単位でボタンの高さ設定を行う。  
+画像(もしくはビットマップ)の場合は、画面上の距離単位でボタンの高さ設定を行う。  
+デフォルト値は、0であり、この場合は、プログラムにより、動的に決められる。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-height => 20,	←☆文字列の場合は文字単位そして画像の場合は画面上の距離単位での高さ設定
+			-command => sub { $mw->destroy },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+当たり前だが、縦に長くなる。  
+それにしても20文字文の長さよりも長いように思うのだが・・・文字単位というのはどういう意味？  
+それとも渡しの見間違いというか勘違い？  
+正しく数えれば20文字文になる？  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionwidth"></a>
+###### 文字列(画像・ビットマップ)として文字単位(画面上での距離単位)の幅設定(-width)
+オプション：
+`-width => ボタンの幅`  
+文字列の場合は、文字単位でボタンの幅設定を行う。  
+画像(もしくはビットマップ)の場合は、画面上の距離単位でボタンの幅設定を行う。  
+デフォルト値は、0であり、この場合は、プログラムにより、動的に決められる。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-width => 20,	←☆文字列の場合は文字単位そして画像の場合は画面上の距離単位での幅設定
+			-command => sub { $mw->destroy },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+当たり前だが、横に長くなる。  
+高さ設定に比べて、こちらは正しく20文字文の横幅に見える。  
+ディスプレイによるのだろうか。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionpadx"></a>
+###### ボタン内の左右に余白を設ける設定(-padx)
+オプション：
+`-padx => 左右の余白の幅`  
+ボタンの枠内の左右余白部分を付与する。  
+ただし、画像(もしくはビットマップ)の場合は、この設定が無視される。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-padx => 30,	←☆ボタン内の左右に余白を設ける設定(ボタンを大きくする設定をしていた場合、区別が付かない)
+			-command => sub { $mw->destroy },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionpady"></a>
+###### ボタン内の上下に余白を設ける設定(-pady)
+オプション：
+`-pady => 上下の余白の幅`  
+ボタンの枠内の上下余白部分を付与する。  
+ただし、画像(もしくはビットマップ)の場合は、この設定が無視される。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-pady => 30,	←☆ボタン内の上下に余白を設ける設定(ボタンを大きくする設定をしていた場合、区別が付かない)
+			-command => sub { $mw->destroy },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptiontext"></a>
+###### 通常のテキスト表示設定(-text)
+オプション：
+`-text => 文字列`  
+ここでの文字列は、通常のPerlで利用する文字列と同じ扱いをする。  
+要は、シングルクォートで囲んだ場合は、リテラルとして扱う。  
+ダブルクォートで囲んだ場合は、変数値を置き換える(この置換は構文解析の1度目のみであり、後からの書き換えには対応しない)。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $text = 'exit';
+	$mw->Button(
+			-text => $text,	←☆通常のテキスト表示設定(再描画不可)
+			-command => sub { exit }
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+この形式では、変数内容が変わったことで、ボタン表示の文字列に反映されないままになる。  
+変化させる場合は、**configure**メソッドで対応する必要がある。  
+
+以下、configureメソッド利用プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $text = 'exit';
+	my $button = $mw->Button(
+			#-text => $text,	←☆ここでは文字列を設定しない。
+			-command => sub { exit },
+		)->pack();
+	$button->configure(-text => $text);	←☆通常のテキスト表示設定(再描画可能)
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable"></a>
+###### 再描画用テキスト表示設定(-textvariable)
+オプション：
+`-textvariable => 変数リファレンス`  
+上記[**-text**](#practicaluseTkwidgetscompendiumnormalbuttonoptiontext)と異なり、今回の場合は変数内容変化に伴い、ボタン表示の文字列も変化する。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $text = 'exit';
+	my $button = $mw->Button(
+			-textvariable => \$text,	←☆再描画用テキスト表示設定
+			-command => sub { exit },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionfont"></a>
+###### ボタン表示の文字列フォント設定(-font)
+オプション：
+`-font => フォント名`  
+
+以下、古い利用形式(Tk4)のプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $text = 'exit';
+	my $button = $mw->Button(
+			-font => '',	←☆ボタン表示の文字列フォント設定(ここにフォント名を付ける)。
+			-text => $text,
+			-command => sub { exit },
+		)->pack();
+	my @font = $button->configure(-font);
+	say "@font";	# -font font Font Helvetica -12 bold Tk::Font=SCALAR(0x7fcf9a0b68d0)
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+以下、**-text**オプションの古い利用形式(Tk4)のプログラム(多バイト文字対応)。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);	←☆これが大事なようだ。
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $text = '終了';	←☆ボタンにこの文字列を表示させられた。
+	my $button = $mw->Button(
+			-text => decode('utf8', $text),	# フォントの文字コード設定
+			-command => sub { exit },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+以下、**-textvariable**オプションの古い利用形式(Tk4)のプログラム(多バイト文字対応)。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $string = '終了';
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,	# 再描画用テキスト表示設定
+			-command => sub { exit },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+どれもフォント指定することが出来ない。  
+
+以下、フォントメソッド利用形式(Tk8以降)のプログラム失敗。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $string = '終了';
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,	# 再描画用テキスト表示設定
+			#-font => 'HKG',	←☆この指定意味が無い。
+			#-font => 'K-H',	←☆この指定意味が無い。
+			-font => '',	←☆空で動く(指定フォントを使っていないということだと思う)。
+			-command => sub { exit },
+		)->pack();
+	#$button->fontCreate('HKG', -family => 'ヒラギノ角ゴシック', -size => 36);	←☆指定せずに動く
+                                                                # $buttonではなく、$mwでも意味なし。
+	#$button->fontCreate('K-H', -family => '黒体-繁', -size => 36);	←☆このフォントも反映されず。
+	MainLoop;
+}
+&generalButtonWidget();
+```
+意図した動きをしていないように思うが、確証はない。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionunderline"></a>
+###### キーボードマップ(ショートカットキー)設定(-underline)
+オプション：
+`-underline => 添え字`  
+添え字部分に、テキストに表示させた文字数目を指定することで、キーボードからの入力でボタン押下が可能になる。  
+
+例えば、`-text => "exit",`の場合**e**が0番目であり、**t**が3番目になる。  
+`-underline => 1`を設定した場合、**x**が有効化され、ボタンにフォーカスがあたっている状態で、キーボードの**x**キー押下にて、アクティブボタンが押下される。  
+※指定文字に下線が付くことで判別できるようになっている(他バイト文字を指定した場合、押下手段がなくなるだろう)。  
+
+デフォルト値は、**-1**が設定されている(下線が付かない)。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = 'exit';
+	my $button = $mw->Button(
+			-textvariable => \$string,
+			-underline => 1,	←☆キーボードマップ設定
+			-command => sub { exit },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+悲しいことに、私の環境では動かなかった。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionjustify"></a>
+###### 複数行に渡る文字列の先頭揃え設定(-justify)
+オプション：
+```perl
+-justify =>
+        'left'  |
+        'center'|	←☆デフォルト値。
+        'right' |
+```
+ボタン内で複数行になっている文字列を整列させる方向の設定。  
+複数行になっていることで寄っている状態が判断できるため、1単語程度では設定する意味が無い。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "このボタンを押すことで、\nこ\nの\nボタン\nだ\nけ\nで\nな\nく\n、\nウィンドウごと終了する。";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-font => 'HKG',
+			-justify => 'right',	←☆文字列の複数行整列方向設定
+			-command => sub { exit },
+		)->pack();
+	$button->fontCreate('HKG', -family => 'ヒラギノ角ゴシック', -size => 36);
+	MainLoop;
+}
+&generalButtonWidget();
+```
+下記の[1文に収める画面距離指定設定](#practicaluseTkwidgetscompendiumnormalbuttonoptionwraplength)と組み合わせるのが良いかもしれない。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionwraplength"></a>
+###### 1行に表示可能な画面上の距離を設定(-wraplength)
+オプション：
+`-wraplength => `  
+デフォルトでは0に設定されている。  
+また、文字数を設定するのではなく、画面上での[距離](#practicaluseTksummarydenomination)を指定するため、文字数で考えるのは御法度。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "このボタンを押すことで、このボタンだけでなく、ウィンドウごと終了する。";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-font => 'HKG',
+			-wraplength => 50,	←☆1文に収める画面距離を設定
+			-command => sub { exit },
+		)->pack();
+	$button->fontCreate('HKG', -family => 'ヒラギノ角ゴシック', -size => 36);
+	MainLoop;
+}
+&generalButtonWidget();
+```
+上記の[複数行に渡る文字列の先頭揃え設定](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)と組み合わせるのが良いかもしれない。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionanchor"></a>
+###### 文字列の表示位置の指定設定(-anchor)
+オプション：
+```perl
+-anchor =>
+        'e'|
+        'w'|
+        's'|
+        'n'|
+        'center'|	←☆デフォルト値。
+        'nw'|
+        'ne'|
+        'sw'|
+        'se'|
+```
+packジオメトリマネージャでの[**-anchor**](#practicaluseTkgeometrymanagementpackoptionanchor)に似ているが、今回は文章位置を設定する。  
+※ちなみに、pack用はウィジェット位置を設定する。  
+
+以下、大まかな指定位置。
+```text
+nw      n       ne
+
+w     center    e
+
+sw      s       se
+```
+方位磁石の位置が基準になっている。  
+ちなみに、[北の方向は動く](https://www.gsi.go.jp/buturisokuchi/press_magnetic_charts2020.html)そうだ。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "このボタンを押すことで、このボタンだけでなく、ウィンドウごと終了する。";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-font => 'HKG',
+			-anchor => 'se',	←☆文章表示位置設定(今回右下)
+			-command => sub { exit },
+		)->pack();
+	$button->fontCreate('HKG', -family => 'ヒラギノ角ゴシック', -size => 36);
+	MainLoop;
+}
+&generalButtonWidget();
+```
+この程度の文章では違いが分からない。  
+見比べれば分かるが、その程度。  
+
+以下、日本語表記。
+```text
+北西   北   北東
+
+ 西   中央   東
+
+南西   南   南東
+```
+日本語表記にした意味は無い。  
+
+以下、英語表記。
+```text
+Northwest    North    Northeast
+
+   West      中央        East
+
+Southwest    South    Southeast
+```
+頭文字だけでは寂しいからな。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionimage"></a>
+###### GIF形式画像の表示設定(-image)
+オプション：
+`-image => $イメージオブジェクトポインタ変数`  
+文字列の代わりに、GIF画像またはPPM/PGM画像をボタンに表示する。  
+※Jpeg画像は利用不可(専用モジュールの導入が必須`Tk::JPEG`)。また、他の画像形式もモジュールがあるならば利用可能。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	my @image = glob '~/Desktop/*.gif';	# 画像ファイル一覧抜き出し。
+	my $image = $image[0];	# 画像ファイルを1枚だけ取り出す。
+	$image = $mw->Photo(-file => $image);	# ポインタ変数変換
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-image => $image,	←☆GIF形式画像の表示設定
+			-command => sub { exit },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionbitmap"></a>
+###### ビットマップ表示設定(-bitmap)
+オプション：
+`-bitmap => ビットマップ名(もしくは、Path/ファイル名)`  
+文字列の代わりに、ビットマップをボタンに表示する。  
+組み込みで用意されているビットマップを用いる場合は、シングルクォートで囲む必要がある。  
+自作のビットマップを利用する場合は、Pathの先頭に@記号を付ける必要があり(`'@/usr/name/bitmap.bmp'`)、文字列をダブルクォートで囲む場合は@記号の先頭をバックスラッシュでエスケープする必要がある(`"\@/usr/name/bitmap.bmp"`)。  
+
+* 組み込みビットマップ一覧  
+  * error  
+    エラー。  
+  * gray12  
+  * gray25  
+  * gray50  
+  * gray75  
+  * hourglass  
+    砂時計。  
+  * info  
+    **i**文字。  
+  * questhead  
+    頭部に？記号。  
+  * question  
+    疑問符(**?**記号)。
+  * warning  
+    感嘆符(**!**記号)。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my @list = qw( error gray12 gray25 gray50 gray75 hourglass info questhead question warning );
+	while( my($index, $bitmap) = each @list ){
+		$mw->Button(
+				-bitmap => $bitmap,	←☆ビットマップ表示設定
+				-command => sub { exit },
+			)->pack(
+				-side => 'left',	# 左辺に配置。
+				-fill => 'both',	# xy方向に広げる。
+				-expand => 1,		# 空き領域まで広げる。
+			);
+	}
+	MainLoop;
+}
+&generalButtonWidget();
+```
+**grayXX**は何？  
+何に使うのか全く分からない。  
+12と25は、見比べてもよく分からない。  
+
+自前でビットマップ画像を用意したが、フォーマット形式が違うらしく、エラーになってしまった。  
+**format error in bitmap dataerror reading bitmap file "~/Desktop/abc.bmp" at perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/Tk/Widget.pm line 205.**
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionrelief"></a>
+###### ボタン周りの枠の種類設定(-relief)
+オプション：
+```perl
+-relief =>
+        'flat'   |
+        'groove' |
+        'raised' |	←☆デフォルト値。
+        'ridge'  |
+        'sunken' |
+        'solid'  |
+```
+デフォルトではボタンの右下に影がついた3D効果を与える設定になっているため、少し浮き上がってみる。  
+
+* 意味  
+  * flat  
+    文字列だけが表示された状態。  
+    通常のラベルと同じように見え、ボタンだと気づかれないぐらい境目が分からない。  
+  * groove  
+    枠が少しくぼんでいるように見える状態。  
+    文字列の周りに溝ができる。  
+  * raised  
+    デフォルト値。  
+  * ridge  
+    畝(うね・少し盛り上がった土手であり、ここに苗や種を植える場所)ができる。
+  * sunken  
+    上記**raised**と逆で、少し沈み込んだ3D効果のある状態。  
+  * solid  
+    **ridge**とは少し違う(だいぶか？)が、太枠が付く。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my @list = qw( flat groove raised ridge sunken solid);	←☆each使うときは、一旦配列で用意しておく必要があるんだね。
+	while( my($index, $value) = each @list ){
+		my $string = "$value" . ($index + 1);
+		my $text = decode('utf8', $string);
+		$mw->Button(
+				-textvariable => \$value,
+				-relief => $value,	←☆ボタン周りの枠の種類設定
+				-command => sub { exit },
+			)->pack();
+	}
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth"></a>
+###### ボタン周りの枠の太さ設定(-borderwidth)
+オプション：
+`-borderwidth => 幅値`  
+上記の[枠の種類(relief)](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)と組み合わせるのが一般的だろう。  
+デフォルト値は、2に設定されている。  
+
+以下、設定値を10にしたプログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my @list = qw( flat groove raised ridge sunken solid);
+	while( my($index, $value) = each @list ){
+		my $string = "$value" . ($index + 1);
+		my $text = decode('utf8', $string);
+		$mw->Button(
+				-textvariable => \$value,
+				-relief => $value,	# ボタン周りの枠の種類設定
+				-borderwidth => 10,	←☆ボタン周りの枠の太さ設定
+				-command => sub { exit },
+			)->pack();
+	}
+	MainLoop;
+}
+&generalButtonWidget();
+```
+異なる種類を見比べた場合、太くなっていないような錯覚をするが、同じ種類で比べれば変わっている。  
+見映えは劇的に変わる。  
+しかし、変えるべきではない。  
+一時的に設定した箇所に気づくきっかけ用だけに留め、設置したウィジェットの場所を特定次第、設定を戻すべきである。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptioncommand"></a>
+###### 左クリック時に呼び出す関数ポインタ設定(-command)
+オプション：
+`-command => 関数名`  
+正確に言うならば、マウスクリック及びボタンが解放されたときにもマウスオーバしている場合に限り、関数を呼ぶ。  
+ボタン上でマウスクリック後、クリックしたままボタンから移動して解放した場合、関数呼び出しは発生しない。  
+
+* コールバック定義の種類。  
+  詳細は、[リファレンス](#practicalusePointer)の[無名関数(サブルーチン)](#practicalusePointerAnonymousfuncreference)参照。  
+  * 無名関数  
+    例）`sub{ 処理; }`  
+    既出(今までの終了ボタンに紐付けてきたexit処理が無名関数にあたる)。  
+    ※簡易的に作れるのは利点だが、関数が実際に呼ばれるまで処理の中身が解析されないため、関数外での宣言(`$_`)は引き継がれないことに注意すること。  
+  * [関数ポインタ](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommandnoarg)  
+    例）`\&tmpFunc`  
+  * [無名リスト](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommandargdo)(最初に関数ポインタ、2番目以降に引数)  
+    例）`[ \&tmpFunc, $arg0, \@arg1, ・・・ ]`  
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptioncommandnoarg"></a>
+以下、関数ポインタ(引数なし)利用プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub funcExit() {	←☆この関数を呼び出す。
+	say "関数ポインタ利用での関数呼び出し終了処理。";
+	exit;
+}
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			#-command => sub { exit },	←☆無名サブルーチン呼び出し。
+			-command => \&funcExit,	←☆左クリック時に呼び出す関数ポインタ設定(関数ポインタ)
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptioncommandargdo"></a>
+以下、関数ポインタ(引数あり)利用プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub funcExit() {	←☆この関数を呼び出す。
+	my $arg = shift;	←☆呼び出し元で$stringを渡していたのがここに来る。
+	say "関数ポインタ利用での関数呼び出し終了処理(引数：$arg)。";
+	# 関数ポインタ利用での関数呼び出し終了処理(引数：終了)。	←☆出力結果。
+	exit;
+}
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			#-command => sub { exit },	←☆無名サブルーチン呼び出し。
+			-command => [\&funcExit, $string],	# 左クリック時に呼び出す関数ポインタ設定(関数ポインタ, 無名リストの1つ目は関数ポインタであり、2番目以降に引数を渡す)。
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttoninvoke"></a>
+##### ボダン作動(ボタンに設定した関数を任意に呼び出す)。
+メソッド名：
+`$ボタン名->invoke()`  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub { $mw->destroy },
+		)->pack();
+	my $invokeButton = $mw->Button(
+			-text => decode('utf8', 'invokeメソッドによろしく'),
+			-command => sub { say "say hello to invoke." },	←☆何もせずともターミナル上に、このメッセージが出てきた。
+		)->pack();
+	$invokeButton->invoke();	←☆画面起動直後に、上記の関数を呼び出す。
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionstate"></a>
+###### ボタン押下可能可否状態の設定(-state)
+オプション：
+```perl
+-state =>
+        'normal'   |	←☆デフォルト値。
+        'disabled' |
+        'active'   |
+```
+デフォルトでは、マウスオーバ時に[ボタンの色](#practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground)が変わったり、クリック時に[コールバック](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommand)が行われる。  
+
+* その他の設定値  
+  * 'disabled'  
+    ボタンが灰色になり、押せない(クリックできない)状態になる。  
+  * 'active'  
+    マウスオーバされた状態が維持されている(他はデフォルト値と一緒)。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my @list = qw( normal disabled active );
+	while( my($index, $value) = each @list ){
+		$mw->Button(
+				-textvariable => \$value,
+				-state => $value,	←☆ボタン押下可能可否状態の設定
+				-activeforeground => 'blue',	# マウスオーバー用文字色設定
+				-command => sub { $mw->destroy },
+			)->pack();
+	}
+	MainLoop;
+}
+&generalButtonWidget();
+```
+今回、**active**の確認をするために、マウスオーバ用文字色設定をした。  
+意図した通りに、マウスオーバせずとも文字色が設定色になっていた。  
+しかし、一度マウスオーバさせた後、フォーカスを移動させたときには文字色がデフォルト値に戻っている(再びマウスオーバすれば色は変わるが、そういうことではない)。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptioncursor"></a>
+###### マウスオーバ時のマウスカーソル形状変更設定(-cursor)
+オプション：
+`-cursor => カーソル名`  
+マウスがボタンの上に来たときに、マウスカーソルの形状を変更する。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my @list = qw( X_cursor arrow based_arrow_down based_arrow_up
+					boat bogosity
+					bottom_left_corner bottom_right_corner bottom_side bottom_tee
+					box_spiral center_ptr circle clock coffee_mug
+					cross cross_reverse crosshair diamond_cross
+					dot dotbox
+					double_arrow draft_large draft_small draped_box
+					exchange fleur gobbler gumby
+					hand1 hand2
+					heart icon iron_cross
+					left_ptr left_side left_tee leftbutton
+					ll_angle lr_angle man
+					middlebutton mouse pencil pirate plus
+					question_arrow
+					right_ptr right_side right_tee rightbutton
+					rtl_logo sailboat sb_down_arrow sb_h_double_arrow sb_left_arrow sb_right_arrow sb_up_arrow sb_v_double_arrow
+					shuttle sizing spider spraycan star target tcross
+					top_left_arrow top_left_corner top_right_corner top_side top_tee
+					trek ul_angle umbrella ur_angle watch xterm );
+	while( my($index, $value) = each @list ){
+		$mw->Button(
+				-textvariable => \$value,
+				-cursor => $value,	←☆マウスオーバ時のマウスカーソル形状変更設定
+				-command => sub { $mw->destroy },
+			)->pack();
+	}
+
+	MainLoop;
+}
+&generalButtonWidget();
+```
+1列になっているため、全てを表示させることが出来なくなってしまった。  
+大変悲しい。  
+
+todo:
+プログラムを書き換え、縦と横で並べ、ディスプレイ内に収まるように頑張ること。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus"></a>
+###### フォーカス所持可否設定(-takefocus)
+オプション：
+```perl
+-takefocus =>
+        0     |
+        1     |
+        undef |	←☆デフォルト値。
+```
+キーボードのTabキー押下時に、ボタンへのフォーカスを持たせるかどうかを決める設定。  
+フォーカスを持たせない場合は、0を設定する。  
+また、[state(押下可能可否設定)](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)にて、**disabled(ボタン無効化)**の場合は、フォーカスが移ることがない。  
+1を設定する場合は、常にフォーカスを持つことになる。  
+
+* 設定  
+  * 0  
+    決してフォーカスを持つことはない。  
+  * 1  
+    常にフォーカスを持つ。  
+  * undef  
+    アプリケーションが決める。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my @list = qw( 0 1 undef );
+	while( my($index, $value) = each @list ){
+		if( $value eq 'undef') {
+		$mw->Button(
+				-textvariable => \$value,
+				#-takefocus => $value,	←☆フォーカス所持可否設定として、今回undefにしている(Tabによるフォーカス移動あり)。
+				-command => sub { $mw->destroy },
+			)->pack();
+		}
+		else{
+		$mw->Button(
+				-textvariable => \$value,
+				-takefocus => $value,	←☆フォーカス所持可否設定
+				-command => sub { $mw->destroy },
+			)->pack();
+		}
+	}
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
 
 </details>
 
