@@ -15938,11 +15938,12 @@ sub generalButtonWidget() {
     例）`sub{ 処理; }`  
     既出(今までの終了ボタンに紐付けてきたexit処理が無名関数にあたる)。  
     ※簡易的に作れるのは利点だが、関数が実際に呼ばれるまで処理の中身が解析されないため、関数外での宣言(`$_`)は引き継がれないことに注意すること。  
-  * 関数ポインタ  
+  * [関数ポインタ](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommandnoarg)  
     例）`\&tmpFunc`  
-  * 無名リスト(最初に関数ポインタ、2番目以降に引数)  
+  * [無名リスト](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommandargdo)(最初に関数ポインタ、2番目以降に引数)  
     例）`[ \&tmpFunc, $arg0, \@arg1, ・・・ ]`  
 
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptioncommandnoarg"></a>
 以下、関数ポインタ(引数なし)利用プログラム。
 ```perl
 use v5.24;
@@ -15971,6 +15972,7 @@ sub generalButtonWidget() {
 &generalButtonWidget();
 ```
 
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptioncommandargdo"></a>
 以下、関数ポインタ(引数あり)利用プログラム。
 ```perl
 use v5.24;
