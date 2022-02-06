@@ -15119,7 +15119,8 @@ sub guiPlace() {
       文字列の表示位置の指定設定。  
     * [padx](#practicaluseTkwidgetscompendiumnormalbuttonoptionpadx)  
       ボタン内の左右に余白を設ける設定  
-    * pady  
+    * [pady](#practicaluseTkwidgetscompendiumnormalbuttonoptionpady)  
+      ボタン内の上下に余白を設ける設定  
     * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
       ショートカットキー設定(キーボードからの入力でボタン押下が可能)  
   * 画像表示設定。  
@@ -15533,7 +15534,40 @@ sub generalButtonWidget() {
 	my $text = decode('utf8', $string);
 	my $button = $mw->Button(
 			-textvariable => \$text,
-			-padx => 30,	# ボタン内の左右に余白を設ける設定(ボタンを大きくする設定をしていた場合、区別が付かない)
+			-padx => 30,	←☆ボタン内の左右に余白を設ける設定(ボタンを大きくする設定をしていた場合、区別が付かない)
+			-command => sub { $mw->destroy },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionpady"></a>
+###### ボタン内の上下に余白を設ける設定(-pady)
+オプション：
+`-pady => 上下の余白の幅`  
+ボタンの枠内の上下余白部分を付与する。  
+ただし、画像(もしくはビットマップ)の場合は、この設定が無視される。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-pady => 30,	←☆ボタン内の上下に余白を設ける設定(ボタンを大きくする設定をしていた場合、区別が付かない)
 			-command => sub { $mw->destroy },
 		)->pack();
 	MainLoop;
