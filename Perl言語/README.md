@@ -15136,8 +15136,9 @@ sub guiPlace() {
       ショートカットキー設定(キーボードからの入力でボタン押下が可能)  
   * 画像表示設定。  
     * [image](#practicaluseTkwidgetscompendiumnormalbuttonoptionimage)  
-      GIF形式画像の表示(文字列の代わりに画像を使う)。  
-    * bitmap
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * [bitmap](#practicaluseTkwidgetscompendiumnormalbuttonoptionbitmap)  
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
   * 色設定。  
     * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
       表示テキストの色設定  
@@ -15756,6 +15757,68 @@ sub generalButtonWidget() {
 }
 &generalButtonWidget();
 ```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionbitmap"></a>
+###### ビットマップ表示設定(-bitmap)
+オプション：
+`-bitmap => ビットマップ名(もしくは、Path/ファイル名)`  
+文字列の代わりに、ビットマップをボタンに表示する。  
+組み込みで用意されているビットマップを用いる場合は、シングルクォートで囲む必要がある。  
+自作のビットマップを利用する場合は、Pathの先頭に@記号を付ける必要があり(`'@/usr/name/bitmap.bmp'`)、文字列をダブルクォートで囲む場合は@記号の先頭をバックスラッシュでエスケープする必要がある(`"\@/usr/name/bitmap.bmp"`)。  
+
+* 組み込みビットマップ一覧  
+  * error  
+    エラー。  
+  * gray12  
+  * gray25  
+  * gray50  
+  * gray75  
+  * hourglass  
+    砂時計。  
+  * info  
+    **i**文字。  
+  * questhead  
+    頭部に？記号。  
+  * question  
+    疑問符(**?**記号)。
+  * warning  
+    感嘆符(**!**記号)。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my @list = qw( error gray12 gray25 gray50 gray75 hourglass info questhead question warning );
+	while( my($index, $bitmap) = each @list ){
+		$mw->Button(
+				-bitmap => $bitmap,	# ビットマップ表示設定
+				-command => sub { exit },
+			)->pack(
+					-side => 'left',	# 左辺に配置。
+					-fill => 'both',	# xy方向に広げる。
+					-expand => 1,		# 空き領域まで広げる。
+				);
+	}
+	MainLoop;
+}
+&generalButtonWidget();
+```
+**grayXX**は何？  
+何に使うのか全く分からない。  
+12と25は、見比べてもよく分からない。  
+
+自前でビットマップ画像を用意したが、フォーマット形式が違うらしく、エラーになってしまった。  
+**format error in bitmap dataerror reading bitmap file "~/Desktop/abc.bmp" at perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/Tk/Widget.pm line 205.**
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 

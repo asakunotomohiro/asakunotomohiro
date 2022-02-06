@@ -20,13 +20,22 @@ sub asakunoGUIButton() {
 	#my $font = ['Hiragino Sans W0', 10, 'normal'];
 	#my $font = ['ヒラギノ角ゴシック W0', 10, 'normal'];
 
-	my @image = glob '~/Desktop/*.gif';	# 画像ファイル一覧抜き出し。
-	my $image = $image[0];	# 画像ファイルを1枚だけ取り出す。
-	if( -f $image ) {
-		$image = $mw->Photo(-file => $image);	# ポインタ変数変換
+#	my @image = glob '~/Desktop/*.gif';	# 画像ファイル一覧抜き出し。
+#	my $image = $image[0];	# 画像ファイルを1枚だけ取り出す。
+#	if( -f $image ) {
+#		$image = $mw->Photo(-file => $image);	# ポインタ変数変換
+#	}
+#	else{
+#		warn "GIF画像をデスクトップ上に配置しておくこと。";
+#	}
+
+	my @bitmap = glob '~/Desktop/*.bmp';	# 画像ファイル一覧抜き出し。
+	my $bitmap = $bitmap[0];	# 画像ファイルを1枚だけ取り出す。
+	if( -f $bitmap ) {
+		$bitmap = "\@$bitmap";
 	}
 	else{
-		warn "GIF画像をデスクトップ上に配置しておくこと。";
+		warn "ビットマップ画像をデスクトップ上に配置しておくこと。";
 	}
 
 	# 以下、ウィジェット生成。
@@ -58,7 +67,11 @@ sub asakunoGUIButton() {
 				-anchor => 'sw',	# 文章表示位置設定(今回左下)
 				-relief => 'sunken',	# ボタン周りの枠の種類設定
 				-borderwidth => 10,	# ボタン周りの枠の太さ設定
-				-image => $image,	# GIF形式画像の表示設定
+#文字列を出したいため、コメントアウト。				-image => $image,	# GIF形式画像の表示設定
+				-bitmap => 'error',	# ビットマップ表示設定
+				#-bitmap => $bitmap,	# ビットマップ表示設定
+				#-bitmap => '@~/Desktop/abc.bmp',	# ビットマップ表示設定
+				#	format error in bitmap dataerror reading bitmap file "~/Desktop/abc.bmp" at perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/Tk/Widget.pm line 205.
 				-command => sub { exit },
 			)->pack(
 				);	# 終了ボタン。
