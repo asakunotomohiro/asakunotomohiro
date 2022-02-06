@@ -29,14 +29,14 @@ sub asakunoGUIButton() {
 #		warn "GIF画像をデスクトップ上に配置しておくこと。";
 #	}
 
-	my @bitmap = glob '~/Desktop/*.bmp';	# 画像ファイル一覧抜き出し。
-	my $bitmap = $bitmap[0];	# 画像ファイルを1枚だけ取り出す。
-	if( -f $bitmap ) {
-		$bitmap = "\@$bitmap";
-	}
-	else{
-		warn "ビットマップ画像をデスクトップ上に配置しておくこと。";
-	}
+#	my @bitmap = glob '~/Desktop/*.bmp';	# 画像ファイル一覧抜き出し。
+#	my $bitmap = $bitmap[0];	# 画像ファイルを1枚だけ取り出す。
+#	if( -f $bitmap ) {
+#		$bitmap = "\@$bitmap";
+#	}
+#	else{
+#		warn "ビットマップ画像をデスクトップ上に配置しておくこと。";
+#	}
 
 	# 以下、ウィジェット生成。
 	my $button = $mw->Button(
@@ -68,11 +68,11 @@ sub asakunoGUIButton() {
 				-relief => 'sunken',	# ボタン周りの枠の種類設定
 				-borderwidth => 10,	# ボタン周りの枠の太さ設定
 #文字列を出したいため、コメントアウト。				-image => $image,	# GIF形式画像の表示設定
-				-bitmap => 'error',	# ビットマップ表示設定
+#文字列を出したいため、コメントアウト。				-bitmap => 'error',	# ビットマップ表示設定
 				#-bitmap => $bitmap,	# ビットマップ表示設定
 				#-bitmap => '@~/Desktop/abc.bmp',	# ビットマップ表示設定
 				#	format error in bitmap dataerror reading bitmap file "~/Desktop/abc.bmp" at perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/Tk/Widget.pm line 205.
-				-command => sub { exit },
+				-command => sub { exit },	# 左クリック時に呼び出す関数ポインタ設定(無名関数)
 			)->pack(
 				);	# 終了ボタン。
 	#$button->configure(-text => $asakuno);	# 通常のテキスト表示設定(再描画可能)

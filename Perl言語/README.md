@@ -15104,7 +15104,6 @@ sub guiPlace() {
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
-  * command
   * cursor
   * height
   * highlightbackground
@@ -15152,6 +15151,12 @@ sub guiPlace() {
       ボタン無効時の表示テキスト色設定  
     * [highlightcolor](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor)  
       強調表示用枠の背景となる領域の色設定(設定失敗、解決できず)  
+  * 関数呼び出し(コールバック)設定。  
+    * [command](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommand)  
+      左クリック時に呼び出す関数ポインタ設定。  
+      * 無名関数での呼び出し方法(即興用・簡便用)。  
+      * 関数ポインタからの呼び出し方法(引数なし)。  
+      * 無名リストからの呼び出し方法(引数あり)。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground"></a>
@@ -15919,6 +15924,87 @@ sub generalButtonWidget() {
 見映えは劇的に変わる。  
 しかし、変えるべきではない。  
 一時的に設定した箇所に気づくきっかけ用だけに留め、設置したウィジェットの場所を特定次第、設定を戻すべきである。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptioncommand"></a>
+###### 左クリック時に呼び出す関数ポインタ設定(-command)
+オプション：
+`-command => 関数名`  
+正確に言うならば、マウスクリック及びボタンが解放されたときにもマウスオーバしている場合に限り、関数を呼ぶ。  
+ボタン上でマウスクリック後、クリックしたままボタンから移動して解放した場合、関数呼び出しは発生しない。  
+
+* コールバック定義の種類。  
+  詳細は、[リファレンス](#practicalusePointer)の[無名関数(サブルーチン)](#practicalusePointerAnonymousfuncreference)参照。  
+  * 無名関数  
+    例）`sub{ 処理; }`  
+    既出(今までの終了ボタンに紐付けてきたexit処理が無名関数にあたる)。  
+    ※簡易的に作れるのは利点だが、関数が実際に呼ばれるまで処理の中身が解析されないため、関数外での宣言(`$_`)は引き継がれないことに注意すること。  
+  * [関数ポインタ](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommandnoarg)  
+    例）`\&tmpFunc`  
+  * [無名リスト](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommandargdo)(最初に関数ポインタ、2番目以降に引数)  
+    例）`[ \&tmpFunc, $arg0, \@arg1, ・・・ ]`  
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptioncommandnoarg"></a>
+以下、関数ポインタ(引数なし)利用プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub funcExit() {	←☆この関数を呼び出す。
+	say "関数ポインタ利用での関数呼び出し終了処理。";
+	exit;
+}
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+				-textvariable => \$text,
+				#-command => sub { exit },	←☆無名サブルーチン呼び出し。
+				-command => \&funcExit,	←☆左クリック時に呼び出す関数ポインタ設定(関数ポインタ)
+			)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptioncommandargdo"></a>
+以下、関数ポインタ(引数あり)利用プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub funcExit() {	←☆この関数を呼び出す。
+	my $arg = shift;	←☆呼び出し元で$stringを渡していたのがここに来る。
+	say "関数ポインタ利用での関数呼び出し終了処理(引数：$arg)。";
+	# 関数ポインタ利用での関数呼び出し終了処理(引数：終了)。	←☆出力結果。
+	exit;
+}
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+				-textvariable => \$text,
+				#-command => sub { exit },	←☆無名サブルーチン呼び出し。
+				-command => [\&funcExit, $string],	# 左クリック時に呼び出す関数ポインタ設定(関数ポインタ, 無名リストの1つ目は関数ポインタであり、2番目以降に引数を渡す)。
+			)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
