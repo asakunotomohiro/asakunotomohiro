@@ -16599,7 +16599,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormalballoon"></a>
 #### バルーンウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->Balloon(-statusbar => ウィジェット, オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
