@@ -16575,7 +16575,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormalmessage"></a>
 #### メッセージウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->Message( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
