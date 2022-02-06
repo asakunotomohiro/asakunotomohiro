@@ -16510,7 +16510,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormallabel"></a>
 #### ラベルウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->Label( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
