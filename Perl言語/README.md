@@ -16644,7 +16644,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormallabframe"></a>
 #### [フレームラベル](https://metacpan.org/dist/Tk/view/pod/LabFrame.pod)ウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->LabFrame( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
