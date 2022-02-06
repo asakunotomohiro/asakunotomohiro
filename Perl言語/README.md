@@ -15117,7 +15117,8 @@ sub guiPlace() {
       1行分の表示可能最大文字数の設定。  
     * [anchor](#practicaluseTkwidgetscompendiumnormalbuttonoptionanchor)  
       文字列の表示位置の指定設定。  
-    * padx  
+    * [padx](#practicaluseTkwidgetscompendiumnormalbuttonoptionpadx)  
+      ボタン内の左右に余白を設ける設定  
     * pady  
     * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
       ショートカットキー設定(キーボードからの入力でボタン押下が可能)  
@@ -15441,6 +15442,7 @@ sub generalButtonWidget() {
 `-height => ボタンの高さ`  
 文字列の場合は、文字単位でボタンの高さ設定を行う。  
 画像(もしくはビットマップ)の場合は、画面上の距離単位でボタンの高さ設定を行う。  
+デフォルト値は、0であり、この場合は、プログラムにより、動的に決められる。  
 
 以下、プログラム。
 ```perl
@@ -15478,6 +15480,7 @@ sub generalButtonWidget() {
 `-width => ボタンの幅`  
 文字列の場合は、文字単位でボタンの幅設定を行う。  
 画像(もしくはビットマップ)の場合は、画面上の距離単位でボタンの幅設定を行う。  
+デフォルト値は、0であり、この場合は、プログラムにより、動的に決められる。  
 
 以下、プログラム。
 ```perl
@@ -15504,6 +15507,39 @@ sub generalButtonWidget() {
 当たり前だが、横に長くなる。  
 高さ設定に比べて、こちらは正しく20文字文の横幅に見える。  
 ディスプレイによるのだろうか。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionpadx"></a>
+###### ボタン内の左右に余白を設ける設定(-padx)
+オプション：
+`-padx => 左右の余白の幅`  
+ボタンの枠内の左右余白部分を付与する。  
+ただし、画像(もしくはビットマップ)の場合は、この設定が無視される。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-padx => 30,	# ボタン内の左右に余白を設ける設定(ボタンを大きくする設定をしていた場合、区別が付かない)
+			-command => sub { $mw->destroy },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
