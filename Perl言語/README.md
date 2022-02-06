@@ -16518,7 +16518,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormalentry"></a>
 #### エントリウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->Entry( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
