@@ -15949,7 +15949,7 @@ sub generalButtonWidget() {
 packジオメトリマネージャでの[**-anchor**](#practicaluseTkgeometrymanagementpackoptionanchor)に似ているが、今回は文章位置を設定する。  
 ※ちなみに、pack用はウィジェット位置を設定する。  
 
-以下、大まかな指定位置。
+以下、大まかな指定座標位置。
 ```text
 nw      n       ne
 
@@ -16535,7 +16535,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormalscrolled"></a>
 #### スクロールバーウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->Scrolled(ウィジェット, -scrollbars => 座標位置, オプションなど );`  
 
 ウィジェットの説明。  
 
