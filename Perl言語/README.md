@@ -16615,7 +16615,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormalcoloreditor"></a>
 #### カラーエディタウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->ColorEditor(-title => タイトル, -cursor => カーソルリスト, オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
