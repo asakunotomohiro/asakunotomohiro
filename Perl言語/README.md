@@ -16543,7 +16543,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormallistbox"></a>
 #### リストボックスウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->Listbox( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
