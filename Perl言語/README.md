@@ -16526,7 +16526,8 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormalcanvas"></a>
 #### キャンバスウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->Canvas( オプションなど )->packなど;`  
+`$mainWindow->Scrolled('Canvas', オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
