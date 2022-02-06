@@ -20,6 +20,15 @@ sub asakunoGUIButton() {
 	#my $font = ['Hiragino Sans W0', 10, 'normal'];
 	#my $font = ['ヒラギノ角ゴシック W0', 10, 'normal'];
 
+	my @image = glob '~/Desktop/*.gif';	# 画像ファイル一覧抜き出し。
+	my $image = $image[0];	# 画像ファイルを1枚だけ取り出す。
+	if( -f $image ) {
+		$image = $mw->Photo(-file => $image);	# ポインタ変数変換
+	}
+	else{
+		warn "GIF画像をデスクトップ上に配置しておくこと。";
+	}
+
 	# 以下、ウィジェット生成。
 	my $button = $mw->Button(
 				-activebackground => 'red',	# マウスオーバ用背景色設定。
@@ -49,6 +58,7 @@ sub asakunoGUIButton() {
 				-anchor => 'sw',	# 文章表示位置設定(今回左下)
 				-relief => 'sunken',	# ボタン周りの枠の種類設定
 				-borderwidth => 10,	# ボタン周りの枠の太さ設定
+				-image => $image,	# GIF形式画像の表示設定
 				-command => sub { exit },
 			)->pack(
 				);	# 終了ボタン。

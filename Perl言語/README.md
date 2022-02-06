@@ -15104,13 +15104,11 @@ sub guiPlace() {
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
-  * bitmap
   * command
   * cursor
   * height
   * highlightbackground
   * highlightthickness
-  * image
   * padx
   * pady
   * state
@@ -15136,6 +15134,10 @@ sub guiPlace() {
       文字列の表示位置の指定設定。  
     * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
       ショートカットキー設定(キーボードからの入力でボタン押下が可能)  
+  * 画像表示設定。  
+    * [image](#practicaluseTkwidgetscompendiumnormalbuttonoptionimage)  
+      GIF形式画像の表示(文字列の代わりに画像を使う)。  
+    * bitmap
   * 色設定。  
     * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
       表示テキストの色設定  
@@ -15717,6 +15719,43 @@ Northwest    North    Northeast
 Southwest    South    Southeast
 ```
 頭文字だけでは寂しいからな。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionimage"></a>
+###### GIF形式画像の表示設定(-image)
+オプション：
+`-image => $イメージオブジェクトポインタ変数`  
+文字列の代わりに、GIF画像またはPPM/PGM画像をボタンに表示する。  
+※Jpeg画像は利用不可(専用モジュールの導入が必須`Tk::JPEG`)。また、他の画像形式もモジュールがあるならば利用可能。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	my @image = glob '~/Desktop/*.gif';	# 画像ファイル一覧抜き出し。
+	my $image = $image[0];	# 画像ファイルを1枚だけ取り出す。
+	$image = $mw->Photo(-file => $image);	# ポインタ変数変換
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+				-textvariable => \$text,
+				-image => $image,	# GIF形式画像の表示設定
+				-command => sub { exit },
+			)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
