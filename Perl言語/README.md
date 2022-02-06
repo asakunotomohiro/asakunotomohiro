@@ -15104,7 +15104,6 @@ sub guiPlace() {
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
-  * command
   * cursor
   * height
   * highlightbackground
@@ -15152,6 +15151,9 @@ sub guiPlace() {
       ボタン無効時の表示テキスト色設定  
     * [highlightcolor](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor)  
       強調表示用枠の背景となる領域の色設定(設定失敗、解決できず)  
+  * 関数呼び出し(コールバック)設定。  
+    * [command](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommand)  
+      左クリック時に呼び出す関数ポインタ設定。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground"></a>
@@ -15919,6 +15921,28 @@ sub generalButtonWidget() {
 見映えは劇的に変わる。  
 しかし、変えるべきではない。  
 一時的に設定した箇所に気づくきっかけ用だけに留め、設置したウィジェットの場所を特定次第、設定を戻すべきである。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptioncommand"></a>
+###### 左クリック時に呼び出す関数ポインタ設定(-command)
+オプション：
+`-command => 関数名`  
+正確に言うならば、マウスクリック及びボタンが解放されたときにもマウスオーバしている場合に限り、関数を呼ぶ。  
+ボタン上でマウスクリック後、クリックしたままボタンから移動して解放した場合、関数呼び出しは発生しない。  
+
+* コールバック定義の種類。  
+  詳細は、[リファレンス](#practicalusePointer)の[無名関数(サブルーチン)](#practicalusePointerAnonymousfuncreference)参照。  
+  * 無名関数  
+    例）`sub{ 処理; }`  
+    既出(今までの終了ボタンに紐付けてきたexit処理が無名関数にあたる)。  
+    ※簡易的に作れるのは利点だが、関数が実際に呼ばれるまで処理の中身が解析されないため、関数外での宣言(`$_`)は引き継がれないことに注意すること。  
+  * 関数ポインタ  
+    例）`\&tmpFunc`  
+  * 無名リスト(最初に関数ポインタ、2番目以降に引数)  
+    例）`[ \&tmpFunc, $arg0, \@arg1, ・・・ ]`  
+
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
