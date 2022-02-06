@@ -15943,7 +15943,7 @@ sub generalButtonWidget() {
   * 無名リスト(最初に関数ポインタ、2番目以降に引数)  
     例）`[ \&tmpFunc, $arg0, \@arg1, ・・・ ]`  
 
-以下、関数ポインタ利用プログラム。
+以下、関数ポインタ(引数なし)利用プログラム。
 ```perl
 use v5.24;
 use Tk;
@@ -15965,6 +15965,35 @@ sub generalButtonWidget() {
 				-textvariable => \$text,
 				#-command => sub { exit },	←☆無名サブルーチン呼び出し。
 				-command => \&funcExit,	←☆左クリック時に呼び出す関数ポインタ設定(関数ポインタ)
+			)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+以下、関数ポインタ(引数あり)利用プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub funcExit() {	←☆この関数を呼び出す。
+	my $arg = shift;	←☆呼び出し元で$stringを渡していたのがここに来る。
+	say "関数ポインタ利用での関数呼び出し終了処理(引数：$arg)。";
+	# 関数ポインタ利用での関数呼び出し終了処理(引数：終了)。	←☆出力結果。
+	exit;
+}
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+				-textvariable => \$text,
+				-command => [\&funcExit, $string],	# 左クリック時に呼び出す関数ポインタ設定(関数ポインタ, 無名リストの1つ目は関数ポインタであり、2番目以降に引数を渡す)。
 			)->pack();
 	MainLoop;
 }
