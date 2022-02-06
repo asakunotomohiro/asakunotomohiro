@@ -16559,7 +16559,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
 #### スケールウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->Scale( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
