@@ -15052,7 +15052,7 @@ sub guiPlace() {
   * [ノートブック](#practicaluseTkwidgetscompendiumnormalnotebook)  
   * [読み専用テキスト](#practicaluseTkwidgetscompendiumnormalrotext)  
   * [テーブル](#practicaluseTkwidgetscompendiumnormaltable)  
-  * [タイラー](#practicaluseTkwidgetscompendiumnormaltiler)  
+  * [フレームロール](#practicaluseTkwidgetscompendiumnormaltiler)  
   * [格子テーブル](#practicaluseTkwidgetscompendiumnormaltixgrid)  
   * [笊リスト](#practicaluseTkwidgetscompendiumnormaltlist)  
 
@@ -15949,7 +15949,7 @@ sub generalButtonWidget() {
 packジオメトリマネージャでの[**-anchor**](#practicaluseTkgeometrymanagementpackoptionanchor)に似ているが、今回は文章位置を設定する。  
 ※ちなみに、pack用はウィジェット位置を設定する。  
 
-以下、大まかな指定位置。
+以下、大まかな指定座標位置。
 ```text
 nw      n       ne
 
@@ -16485,91 +16485,146 @@ sub generalButtonWidget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalcheckbutton"></a>
 #### チェックボタンウィジェット
+様式：
+`$mainWindow->Checkbutton( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalradiobutton"></a>
 #### ラジオボタンウィジェット
+様式：
+`$mainWindow->Radiobutton( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalmenubutton"></a>
 #### メニューボタンウィジェット
+様式：
+`$mainWindow->Menubutton( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormallabel"></a>
 #### ラベルウィジェット
+様式：
+`$mainWindow->Label( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalentry"></a>
 #### エントリウィジェット
+様式：
+`$mainWindow->Entry( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvas"></a>
 #### キャンバスウィジェット
+様式：
+`$mainWindow->Canvas( オプションなど )->packなど;`  
+`$mainWindow->Scrolled('Canvas', オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscrolled"></a>
 #### スクロールバーウィジェット
+様式：
+`$mainWindow->Scrolled(ウィジェット, -scrollbars => 座標位置, オプションなど );`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormallistbox"></a>
 #### リストボックスウィジェット
+様式：
+`$mainWindow->Listbox( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormaltext"></a>
 #### テキストウィジェット
+様式：
+`$mainWindow->Text( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
 #### スケールウィジェット
+様式：
+`$mainWindow->Scale( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalframe"></a>
 #### フレームウィジェット
+様式：
+`$mainWindow->Frame( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalmessage"></a>
 #### メッセージウィジェット
+様式：
+`$mainWindow->Message( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormaldialog"></a>
 #### ダイアログウィジェット
+様式：
+`$mainWindow->Dialog( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormaladjuster"></a>
 #### アジャスタウィジェット
+様式：
+`$mainWindow->Adjuster()->packAfter(ウィジェット, オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalballoon"></a>
 #### バルーンウィジェット
+様式：
+`$mainWindow->Balloon(-statusbar => ウィジェット, オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalbrowseentry"></a>
 #### ブラウズエントリウィジェット
+様式：
+`$mainWindow->BrowseEntry(-label => ラベル内容, -variable => 変数ポインタ, オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcoloreditor"></a>
 #### カラーエディタウィジェット
+様式：
+`$mainWindow->ColorEditor(-title => タイトル, -cursor => カーソルリスト, オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalfileselect"></a>
 #### ファイルセレクトウィジェット
+様式：
+`$mainWindow->FileSelect( -directory => ディレクトリ )->packなど;`  
+
 ウィジェットの説明。  
 
 
@@ -16578,43 +16633,67 @@ sub generalButtonWidget() {
 ウィジェットの説明。  
 
 * 種類  
-  * 列リストツリー
-  * ツリー
-  * ディレクトリツリー
+  * 列リストツリー  
+    様式：`$mainWindow->HList( オプションなど )->packなど;`  
+  * ツリー  
+    様式：`$mainWindow->Tree( オプションなど )->packなど;`  
+  * ディレクトリツリー  
+    様式：`$mainWindow->DirTree( オプションなど )->packなど;`  
 
 
 <a name="practicaluseTkwidgetscompendiumnormallabframe"></a>
 #### [フレームラベル](https://metacpan.org/dist/Tk/view/pod/LabFrame.pod)ウィジェット
+様式：
+`$mainWindow->LabFrame( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalnotebook"></a>
 #### ノートブックウィジェット
+様式：
+`$mainWindow->NoteBook( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalrotext"></a>
 #### 読み専用テキストウィジェット
+様式：
+`$mainWindow->ROText( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormaltable"></a>
 #### テーブルウィジェット
+様式：
+`$mainWindow->Table( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormaltiler"></a>
-#### タイラーウィジェット
+#### フレームロールウィジェット
+様式：
+`$mainWindow->Scrolled( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormaltixgrid"></a>
 #### 格子テーブルウィジェット
+様式：
+`$mainWindow->TixGrid( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormaltlist"></a>
 #### 笊リストウィジェット
+様式：
+`$mainWindow->Tlist( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
