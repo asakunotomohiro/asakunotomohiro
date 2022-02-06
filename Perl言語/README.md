@@ -11688,32 +11688,13 @@ CPANでの[Perl/Qt](https://metacpan.org/release/AWIN/PerlQt-1.05)と言うの�
   * [ジオメトリ管理](#practicaluseTkgeometrymanagement)  
     かなり重要な存在。  
     現在pack・grid・placeを調べた。  
-  * 基本的なボタン  
-    下記に項目を出していないボタンのこと。  
-    (チェックボタン・ラジオボタン・メニューボタン)以外  
-  * テキスト  
-  * メニュー  
-  * フレーム  
-    目に見えないが、多数のウィジェットを区切るために用いる(配置に使う)。  
-  * ラベル  
-  * チェックボタン  
-  * ラジオボタン  
-  * エントリ  
-  * リストボックス  
-  * スクロールバー  
-  * 階層構造リスト  
-  * ダイアログ  
-  * キャンバス  
-  * スケール  
+  * [ウィジェット](#practicaluseTkwidgetscompendium)  
   * 特別なウィジェット  
     以下2種類は、他のウィジェットを内包する。  
     * メインウィンドウウィジェット  
       他のどのウィジェットよりも先に作られる。  
     * トップレベルウィジェット  
   * イベントのバインディング  
-  * 複合ウィジェット  
-  * 全てのウィジェットに共通するメソッド  
-
   * フォント関係  
 
 
@@ -15048,17 +15029,22 @@ sub guiPlace() {
     * ラジオボタン  
     * メニューボタン  
   * ラベル  
-  * エントリ  
+  * キャンバス  
   * スクロールバー  
   * リストボックス  
+  * エントリ  
   * テキスト  
-  * キャンバス  
   * スケール  
-  * トップレベル  
+  * フレーム  
+    目に見えないが、多数のウィジェットを区切るために用いる(配置に使う)。  
+  * メニュー  
+  * ダイアログ  
 
   * 複合ウィジェット  
 
   * 全てのウィジェット用共通メソッド  
+    * [設定](#practicaluseTkwidgetscompendiumnormalbuttonconfiguration)  
+      現在、説明が無いどころか、ボタンウィジェトに記載している。  
     * 階層構造  
     * 色関連  
     * オプションデータベース  
@@ -16054,22 +16040,16 @@ sub generalButtonWidget() {
 自作のビットマップを利用する場合は、Pathの先頭に@記号を付ける必要があり(`'@/usr/name/bitmap.bmp'`)、文字列をダブルクォートで囲む場合は@記号の先頭をバックスラッシュでエスケープする必要がある(`"\@/usr/name/bitmap.bmp"`)。  
 
 * 組み込みビットマップ一覧  
-  * error  
-    エラー。  
+  * error：エラー。  
   * gray12  
   * gray25  
   * gray50  
   * gray75  
-  * hourglass  
-    砂時計。  
-  * info  
-    **i**文字。  
-  * questhead  
-    頭部に？記号。  
-  * question  
-    疑問符(**?**記号)。
-  * warning  
-    感嘆符(**!**記号)。  
+  * hourglass：砂時計。  
+  * info：**i**文字。  
+  * questhead：頭部に？記号。  
+  * question：疑問符(**?** 記号)。  
+  * warning：感嘆符(**!** 記号)。  
 
 以下、プログラム。
 ```perl
@@ -16389,24 +16369,24 @@ sub generalButtonWidget() {
 
 	# 以下、ウィジェット生成。
 	my @list = qw( X_cursor arrow based_arrow_down based_arrow_up
-					boat bogosity
-					bottom_left_corner bottom_right_corner bottom_side bottom_tee
-					box_spiral center_ptr circle clock coffee_mug
-					cross cross_reverse crosshair diamond_cross
-					dot dotbox
-					double_arrow draft_large draft_small draped_box
-					exchange fleur gobbler gumby
-					hand1 hand2
-					heart icon iron_cross
-					left_ptr left_side left_tee leftbutton
-					ll_angle lr_angle man
-					middlebutton mouse pencil pirate plus
-					question_arrow
-					right_ptr right_side right_tee rightbutton
-					rtl_logo sailboat sb_down_arrow sb_h_double_arrow sb_left_arrow sb_right_arrow sb_up_arrow sb_v_double_arrow
-					shuttle sizing spider spraycan star target tcross
-					top_left_arrow top_left_corner top_right_corner top_side top_tee
-					trek ul_angle umbrella ur_angle watch xterm );
+			boat bogosity
+			bottom_left_corner bottom_right_corner bottom_side bottom_tee
+			box_spiral center_ptr circle clock coffee_mug
+			cross cross_reverse crosshair diamond_cross
+			dot dotbox
+			double_arrow draft_large draft_small draped_box
+			exchange fleur gobbler gumby
+			hand1 hand2
+			heart icon iron_cross
+			left_ptr left_side left_tee leftbutton
+			ll_angle lr_angle man
+			middlebutton mouse pencil pirate plus
+			question_arrow
+			right_ptr right_side right_tee rightbutton
+			rtl_logo sailboat sb_down_arrow sb_h_double_arrow sb_left_arrow sb_right_arrow sb_up_arrow sb_v_double_arrow
+			shuttle sizing spider spraycan star target tcross
+			top_left_arrow top_left_corner top_right_corner top_side top_tee
+			trek ul_angle umbrella ur_angle watch xterm );
 	while( my($index, $value) = each @list ){
 		$mw->Button(
 				-textvariable => \$value,
@@ -16439,7 +16419,7 @@ todo:
 ```
 キーボードのTabキー押下時に、ボタンへのフォーカスを持たせるかどうかを決める設定。  
 フォーカスを持たせない場合は、0を設定する。  
-また、[state(押下可能可否設定)](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)にて、**disabled(ボタン無効化)**の場合は、フォーカスが移ることがない。  
+また、[state(押下可能可否設定)](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)にて、**disabled(ボタン無効化)** の場合は、フォーカスが移ることがない。  
 1を設定する場合は、常にフォーカスを持つことになる。  
 
 * 設定  
