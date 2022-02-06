@@ -16668,7 +16668,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormaltable"></a>
 #### テーブルウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->Table( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
