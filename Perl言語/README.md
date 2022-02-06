@@ -16607,7 +16607,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormalbrowseentry"></a>
 #### ブラウズエントリウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->BrowseEntry(-label => ラベル内容, -variable => 変数ポインタ, オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
