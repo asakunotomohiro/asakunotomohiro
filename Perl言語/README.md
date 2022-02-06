@@ -15110,7 +15110,6 @@ sub guiPlace() {
   * highlightthickness
   * padx
   * pady
-  * state
   * takefocus
   * width
   * ボタンの見映え設定。  
@@ -15157,6 +15156,9 @@ sub guiPlace() {
       * 無名関数での呼び出し方法(即興用・簡便用)。  
       * 関数ポインタからの呼び出し方法(引数なし)。  
       * 無名リストからの呼び出し方法(引数あり)。  
+  * ボタンの有効無効化切り替え設定。  
+    * [state](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)  
+      反応状態の設定(押下可能かどうかを決める)。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground"></a>
@@ -16005,6 +16007,54 @@ sub generalButtonWidget() {
 }
 &generalButtonWidget();
 ```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionstate"></a>
+###### ボタン押下可能可否状態の設定(-state)
+オプション：
+```perl
+-state =>
+        'normal'   |	←☆デフォルト値。
+        'disabled' |
+        'active'   |
+```
+デフォルトでは、マウスオーバ時にボタンの色が変わったり、クリック時に[コールバック](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommand)が行われる。  
+
+* その他の設定値  
+  * 'disabled'  
+    ボタンが灰色になり、押せない(クリックできない)状態になる。  
+  * 'active'  
+    マウスオーバされた状態が維持されている(他はデフォルト値と一緒)。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my @list = qw( normal disabled active );
+	while( my($index, $value) = each @list ){
+		$mw->Button(
+				-textvariable => \$value,
+				-state => $value,	←☆ボタン押下可能可否状態の設定
+				-activeforeground => 'blue',	# マウスオーバー用文字色設定
+				-command => sub { $mw->destroy },
+			)->pack();
+	}
+	MainLoop;
+}
+&generalButtonWidget();
+```
+今回、**active**の確認をするために、マウスオーバ用文字色設定をした。  
+意図した通りに、マウスオーバせずとも文字色が設定色になっていた。  
+しかし、一度マウスオーバさせた後、フォーカスを移動させたときには文字色がデフォルト値に戻っている(再びマウスオーバすれば色は変わるが、そういうことではない)。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
