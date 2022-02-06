@@ -16567,7 +16567,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormalframe"></a>
 #### フレームウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->Frame( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
