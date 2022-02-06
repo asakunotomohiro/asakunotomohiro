@@ -15104,7 +15104,6 @@ sub guiPlace() {
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
-  * cursor
   * height
   * highlightbackground
   * highlightthickness
@@ -15117,6 +15116,9 @@ sub guiPlace() {
       ボタン周りの枠の種類設定  
     * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
       ボタン周りの枠の太さ設定  
+    * [cursor](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+      ボタンの見映えというのもどうかと思うが・・・。  
   * テキスト表示設定。  
     * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
       ボタン表示の文字列フォント設定  
@@ -16055,6 +16057,63 @@ sub generalButtonWidget() {
 今回、**active**の確認をするために、マウスオーバ用文字色設定をした。  
 意図した通りに、マウスオーバせずとも文字色が設定色になっていた。  
 しかし、一度マウスオーバさせた後、フォーカスを移動させたときには文字色がデフォルト値に戻っている(再びマウスオーバすれば色は変わるが、そういうことではない)。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptioncursor"></a>
+###### マウスオーバ時のマウスカーソル形状変更設定(-cursor)
+オプション：
+`-cursor => カーソル名`  
+マウスがボタンの上に来たときに、マウスカーソルの形状を変更する。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my @list = qw( X_cursor arrow based_arrow_down based_arrow_up
+					boat bogosity
+					bottom_left_corner bottom_right_corner bottom_side bottom_tee
+					box_spiral center_ptr circle clock coffee_mug
+					cross cross_reverse crosshair diamond_cross
+					dot dotbox
+					double_arrow draft_large draft_small draped_box
+					exchange fleur gobbler gumby
+					hand1 hand2
+					heart icon iron_cross
+					left_ptr left_side left_tee leftbutton
+					ll_angle lr_angle man
+					middlebutton mouse pencil pirate plus
+					question_arrow
+					right_ptr right_side right_tee rightbutton
+					rtl_logo sailboat sb_down_arrow sb_h_double_arrow sb_left_arrow sb_right_arrow sb_up_arrow sb_v_double_arrow
+					shuttle sizing spider spraycan star target tcross
+					top_left_arrow top_left_corner top_right_corner top_side top_tee
+					trek ul_angle umbrella ur_angle watch xterm );
+	while( my($index, $value) = each @list ){
+		$mw->Button(
+				-textvariable => \$value,
+				-cursor => $value,#マウスオーバ時のマウスカーソル形状変更設定
+				-command => sub { $mw->destroy },
+			)->pack();
+	}
+
+	MainLoop;
+}
+&generalButtonWidget();
+```
+1列になっているため、全てを表示させることが出来なくなってしまった。  
+大変悲しい。  
+
+todo:
+プログラムを書き換え、縦と横で並べ、ディスプレイ内に収まるように頑張ること。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
