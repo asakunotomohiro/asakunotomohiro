@@ -15139,7 +15139,8 @@ sub guiPlace() {
   * ボタンの大きさ変更設定。  
     * [height](#practicaluseTkwidgetscompendiumnormalbuttonoptionheight)  
       文字列の場合は文字単位または画像の場合は画面上の距離単位での高さ設定  
-    * width  
+    * [width](#practicaluseTkwidgetscompendiumnormalbuttonoptionwidth)  
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
   * 色設定。  
     * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
       表示テキストの色設定  
@@ -15385,7 +15386,7 @@ sub generalButtonWidget() {
 	my $button = $mw->Button(
 			-textvariable => \$text,
 			-highlightthickness => 30,	# 強調表示用枠の太さ設定
-			-highlightbackground => 'red',	# 強調表示用枠の非フォーカス時の色設定
+			-highlightbackground => 'red',	←☆強調表示用枠の非フォーカス時の色設定
 			-command => sub { $mw->destroy },
 		)->pack();
 	MainLoop;
@@ -15418,7 +15419,7 @@ sub generalButtonWidget() {
 	my $text = decode('utf8', $string);
 	my $button = $mw->Button(
 			-textvariable => \$text,
-			-highlightthickness => 30,	# 強調表示用枠の太さ設定
+			-highlightthickness => 30,	←☆強調表示用枠の太さ設定
 			#-highlightcolor => 'blue',	# その部分に色を付ける。
 			-command => sub { $mw->destroy },
 		)->pack();
@@ -15456,7 +15457,7 @@ sub generalButtonWidget() {
 	my $text = decode('utf8', $string);
 	my $button = $mw->Button(
 			-textvariable => \$text,
-			-height => 20,	# 文字列の場合は文字単位そして画像の場合は画面上の距離単位での高さ設定
+			-height => 20,	←☆文字列の場合は文字単位そして画像の場合は画面上の距離単位での高さ設定
 			-command => sub { $mw->destroy },
 		)->pack();
 	MainLoop;
@@ -15467,6 +15468,42 @@ sub generalButtonWidget() {
 それにしても20文字文の長さよりも長いように思うのだが・・・文字単位というのはどういう意味？  
 それとも渡しの見間違いというか勘違い？  
 正しく数えれば20文字文になる？  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionwidth"></a>
+###### 文字列(画像・ビットマップ)として文字単位(画面上での距離単位)の幅設定(-width)
+オプション：
+`-width => ボタンの幅`  
+文字列の場合は、文字単位でボタンの幅設定を行う。  
+画像(もしくはビットマップ)の場合は、画面上の距離単位でボタンの幅設定を行う。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-width => 20,	←☆文字列の場合は文字単位そして画像の場合は画面上の距離単位での幅設定
+			-command => sub { $mw->destroy },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+当たり前だが、横に長くなる。  
+高さ設定に比べて、こちらは正しく20文字文の横幅に見える。  
+ディスプレイによるのだろうか。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
