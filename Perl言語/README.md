@@ -15105,7 +15105,6 @@ sub guiPlace() {
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * height
-  * highlightbackground
   * padx
   * pady
   * width
@@ -15152,6 +15151,8 @@ sub guiPlace() {
       ボタン無効時の表示テキスト色設定  
     * [highlightcolor](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor)  
       強調表示用枠の背景となる領域の色設定(フォーカスを持たせる)  
+    * [highlightbackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightbackground)  
+      強調表示用枠の非フォーカス時の色設定(フォーカスが無いとき)  
   * 関数呼び出し(コールバック)設定。  
     * [command](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommand)  
       左クリック時に呼び出す関数ポインタ設定。  
@@ -15353,6 +15354,44 @@ sub generalButtonWidget() {
 ```
 フォーカスを持たせることで、今回の設定が反映される。  
 要は、キーボードのTabキー押下でボタンにフォーカスを移動させる必要がある。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightbackground"></a>
+###### 強調表示用枠の非フォーカス時の色設定(-highlightbackground)
+オプション：
+`-highlightbackground => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+ボタン周りにフォーカスが当てられていないときに設定色が出てくる。  
+そして、この指定できる色一覧がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-highlightthickness => 30,	# 強調表示用枠の太さ設定
+			-highlightbackground => 'red',	# 強調表示用枠の非フォーカス時の色設定
+			-command => sub { $mw->destroy },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+太くしていなければ気づかないだろう。  
+そもそも押す気も無いボタンの周りの色を付けておく必要は何だろうか。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
