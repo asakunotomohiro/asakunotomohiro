@@ -16485,6 +16485,9 @@ sub generalButtonWidget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalcheckbutton"></a>
 #### チェックボタンウィジェット
+様式：
+`$mainWindow->Checkbutton( オプションなど )->packなど;`  
+
 ウィジェットの説明。  
 
 
