@@ -16686,7 +16686,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormaltixgrid"></a>
 #### 格子テーブルウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->TixGrid( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
