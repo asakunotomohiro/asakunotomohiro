@@ -16583,7 +16583,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormaldialog"></a>
 #### ダイアログウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->Dialog( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
