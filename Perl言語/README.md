@@ -16694,7 +16694,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormaltlist"></a>
 #### 笊リストウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->Tlist( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
