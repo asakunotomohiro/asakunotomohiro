@@ -16623,7 +16623,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormalfileselect"></a>
 #### ファイルセレクトウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->FileSelect( -directory => ディレクトリ )->packなど;`  
 
 ウィジェットの説明。  
 
