@@ -16551,7 +16551,7 @@ sub generalButtonWidget() {
 <a name="practicaluseTkwidgetscompendiumnormaltext"></a>
 #### テキストウィジェット
 様式：
-`$mainWindow->`  
+`$mainWindow->Text( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
 
