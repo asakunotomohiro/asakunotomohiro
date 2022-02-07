@@ -16305,10 +16305,18 @@ sub generalButtonWidget() {
 use v5.24;
 use Tk;
 use Encode qw(decode);
+use Tk::Tiler;	# タイルフレームロール
 
 sub generalButtonWidget() {
 	my $mw = MainWindow->new;
 	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、タイルフレームロールウィジェット生成。
+	my $tileFrame = $mw->Scrolled('Tiler', -columns => 5, -rows => 10)
+		->pack(
+				-expand => 1,	# 空き領域まで広げる。
+				-fill => 'both',	# x,y方向に広げる。
+			);
 
 	# 以下、ウィジェット生成。
 	my @list = qw( X_cursor arrow based_arrow_down based_arrow_up
@@ -16330,23 +16338,22 @@ sub generalButtonWidget() {
 			shuttle sizing spider spraycan star target tcross
 			top_left_arrow top_left_corner top_right_corner top_side top_tee
 			trek ul_angle umbrella ur_angle watch xterm );
+	my @buttonList; # ボタンを格納する。
 	while( my($index, $value) = each @list ){
-		$mw->Button(
+		push @buttonList, $tileFrame->Button(   # フレームにボタンを紐付けている。
 				-textvariable => \$value,
 				-cursor => $value,	←☆マウスオーバ時のマウスカーソル形状変更設定
 				-command => sub { $mw->destroy },
-			)->pack();
+			#)->pack(); # フレームに格納するため、ボタンにはジオメトリマネージャを付けない。
+			);
 	}
+	$tileFrame->Manage(@buttonList);	# フレームにボタンを表示させる。
 
 	MainLoop;
 }
 &generalButtonWidget();
 ```
-1列になっているため、全てを表示させることが出来なくなってしまった。  
-大変悲しい。  
-
-todo:
-プログラムを書き換え、縦と横で並べ、ディスプレイ内に収まるように頑張ること。  
+全てを表示させるために、[タイルフレームタイルロールウィジェット](#practicaluseTkwidgetscompendiumnormaltiler)を利用している。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -16891,7 +16898,20 @@ sub generalButtonWidget() {
 * メソッド名  
   * Manage(引数1, 引数2, ・・・)  
     引数に渡されたウィジェットを行の左から順に列配置し、表示可能限界に到達次第、次の行に移動する。  
-    ※説明あっているか？(具体的には、行と列への配置順はあっている？)  
+    表示順）**-columns => 3, -rows => 2**  
+    1. [1-1]  
+    1. [1-1][2-1]  
+    1. [1-1][2-1][3-1]  
+    1. [1-1][2-1][3-1]  
+       [1-2]  
+    1. [1-1][2-1][3-1]  
+       [1-2][2-2]  
+    1. [1-1][2-1][3-1]  
+       [1-2][2-2][3-2]  
+
+具体的なプログラムは、[ボタン](#practicaluseTkwidgetscompendiumnormalbutton)のマウスカーソルに記載してる。  
+[マウスオーバ時のマウスカーソル形状変更設定(-cursor)](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
+※現在は、[共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)扱いの場所に移動済み。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
