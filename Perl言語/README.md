@@ -15052,7 +15052,7 @@ sub guiPlace() {
   * [ノートブック](#practicaluseTkwidgetscompendiumnormalnotebook)  
   * [読み専用テキスト](#practicaluseTkwidgetscompendiumnormalrotext)  
   * [テーブル](#practicaluseTkwidgetscompendiumnormaltable)  
-  * [フレームロール](#practicaluseTkwidgetscompendiumnormaltiler)  
+  * [タイルフレームロール](#practicaluseTkwidgetscompendiumnormaltiler)  
   * [格子テーブル](#practicaluseTkwidgetscompendiumnormaltixgrid)  
   * [笊リスト](#practicaluseTkwidgetscompendiumnormaltlist)  
   * その他  
@@ -16876,9 +16876,10 @@ sub generalButtonWidget() {
 
 
 <a name="practicaluseTkwidgetscompendiumnormaltiler"></a>
-#### フレームロールウィジェット
+#### タイルフレームタイルロールウィジェット
 様式：
-`$mainWindow->Scrolled( オプションなど )->packなど;`  
+`my $tiles = $mainWindow->Scrolled('Tiler', -columns => 列数, -rows => 行数 )->packなど;`  
+`$tiles->Manage(ウィジェットを多数備えた配列を指定する);`  
 
 ウィジェットの説明。  
 
@@ -16886,7 +16887,7 @@ sub generalButtonWidget() {
 
 
 <a name="practicaluseTkwidgetscompendiumnormaltileroption"></a>
-##### フレームロールウィジェット-オプション
+##### タイルフレームロールウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
