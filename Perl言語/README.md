@@ -15052,7 +15052,7 @@ sub guiPlace() {
   * [ノートブック](#practicaluseTkwidgetscompendiumnormalnotebook)  
   * [読み専用テキスト](#practicaluseTkwidgetscompendiumnormalrotext)  
   * [テーブル](#practicaluseTkwidgetscompendiumnormaltable)  
-  * [フレームロール](#practicaluseTkwidgetscompendiumnormaltiler)  
+  * [タイルフレームロール](#practicaluseTkwidgetscompendiumnormaltiler)  
   * [格子テーブル](#practicaluseTkwidgetscompendiumnormaltixgrid)  
   * [笊リスト](#practicaluseTkwidgetscompendiumnormaltlist)  
   * その他  
@@ -16305,10 +16305,18 @@ sub generalButtonWidget() {
 use v5.24;
 use Tk;
 use Encode qw(decode);
+use Tk::Tiler;	# タイルフレームロール
 
 sub generalButtonWidget() {
 	my $mw = MainWindow->new;
 	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、タイルフレームロールウィジェット生成。
+	my $tileFrame = $mw->Scrolled('Tiler', -columns => 5, -rows => 10)
+		->pack(
+				-expand => 1,	# 空き領域まで広げる。
+				-fill => 'both',	# x,y方向に広げる。
+			);
 
 	# 以下、ウィジェット生成。
 	my @list = qw( X_cursor arrow based_arrow_down based_arrow_up
@@ -16330,23 +16338,22 @@ sub generalButtonWidget() {
 			shuttle sizing spider spraycan star target tcross
 			top_left_arrow top_left_corner top_right_corner top_side top_tee
 			trek ul_angle umbrella ur_angle watch xterm );
+	my @buttonList; # ボタンを格納する。
 	while( my($index, $value) = each @list ){
-		$mw->Button(
+		push @buttonList, $tileFrame->Button(   # フレームにボタンを紐付けている。
 				-textvariable => \$value,
 				-cursor => $value,	←☆マウスオーバ時のマウスカーソル形状変更設定
 				-command => sub { $mw->destroy },
-			)->pack();
+			#)->pack(); # フレームに格納するため、ボタンにはジオメトリマネージャを付けない。
+			);
 	}
+	$tileFrame->Manage(@buttonList);	# フレームにボタンを表示させる。
 
 	MainLoop;
 }
 &generalButtonWidget();
 ```
-1列になっているため、全てを表示させることが出来なくなってしまった。  
-大変悲しい。  
-
-todo:
-プログラムを書き換え、縦と横で並べ、ディスプレイ内に収まるように頑張ること。  
+全てを表示させるために、[タイルフレームロールウィジェット](#practicaluseTkwidgetscompendiumnormaltiler)を利用している。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -16876,21 +16883,44 @@ sub generalButtonWidget() {
 
 
 <a name="practicaluseTkwidgetscompendiumnormaltiler"></a>
-#### フレームロールウィジェット
+#### タイルフレームロールウィジェット
 様式：
-`$mainWindow->Scrolled( オプションなど )->packなど;`  
+`my $tiles = $mainWindow->Scrolled('Tiler', -columns => 列数, -rows => 行数 )->packなど;`  
+`$tiles->Manage(ウィジェットを多数備えた配列を指定する);`  
 
-ウィジェットの説明。  
-
-[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
-
-
-<a name="practicaluseTkwidgetscompendiumnormaltileroption"></a>
-##### フレームロールウィジェット-オプション
+基本的には、今回のウィジェットをウィンドウの大きさに合わせた方が使いやすいように思う。  
+その理由は、列と行を指定した場合、起動時にのみ適用するだけで、ウィンドウに大きさを合わせることにより、その列と行が都度変化する。  
+固定したい場合は、ウィンドウの大きさに追随しないため、列と行の指定が意味のある物になる。  
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
-  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * columns  
+    Manageメソッドに指定するウィジェットの配置列数を指定する。  
+  * rows  
+    Manageメソッドに指定するウィジェットの配置行数を指定する。  
+
+* メソッド名  
+  * Manage(引数1, 引数2, ・・・)  
+    引数に渡されたウィジェットを行の左から順に列配置し、表示可能限界に到達次第、次の行に移動する。  
+    表示順）**-columns => 3, -rows => 2**  
+    1. [1-1]  
+    1. [1-1][2-1]  
+    1. [1-1][2-1][3-1]  
+    1. [1-1][2-1][3-1]  
+       [1-2]  
+    1. [1-1][2-1][3-1]  
+       [1-2][2-2]  
+    1. [1-1][2-1][3-1]  
+       [1-2][2-2][3-2]  
+    * ウィンドウの自動リサイズにより、変化する。  
+      * [1-1][2-1][3-1][1-2][2-2][3-2]  
+      * [1-1][2-1]  
+        [3-1][1-2]  
+        [2-2][3-2]  
+
+具体的なプログラムは、[ボタン](#practicaluseTkwidgetscompendiumnormalbutton)のマウスカーソルに記載してる。  
+[マウスオーバ時のマウスカーソル形状変更設定(-cursor)](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
+※現在は、[共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)扱いの場所に移動済み。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
