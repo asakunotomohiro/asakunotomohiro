@@ -16881,17 +16881,17 @@ sub generalButtonWidget() {
 `my $tiles = $mainWindow->Scrolled('Tiler', -columns => 列数, -rows => 行数 )->packなど;`  
 `$tiles->Manage(ウィジェットを多数備えた配列を指定する);`  
 
-ウィジェットの説明。  
-
-[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
-
-
-<a name="practicaluseTkwidgetscompendiumnormaltileroption"></a>
-##### タイルフレームロールウィジェット-オプション
-
 * オプション一覧  
   ※以下、ハイフン記号省略。  
-  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * columns  
+    Manageメソッドに指定するウィジェットの配置列数を指定する。  
+  * rows  
+    Manageメソッドに指定するウィジェットの配置行数を指定する。  
+
+* メソッド名  
+  * Manage(引数1, 引数2, ・・・)  
+    引数に渡されたウィジェットを行の左から順に列配置し、表示可能限界に到達次第、次の行に移動する。  
+    ※説明あっているか？(具体的には、行と列への配置順はあっている？)  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
