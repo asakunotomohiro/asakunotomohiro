@@ -16888,6 +16888,10 @@ sub generalButtonWidget() {
 `my $tiles = $mainWindow->Scrolled('Tiler', -columns => 列数, -rows => 行数 )->packなど;`  
 `$tiles->Manage(ウィジェットを多数備えた配列を指定する);`  
 
+基本的には、今回のウィジェットをウィンドウの大きさに合わせた方が使いやすいように思う。  
+その理由は、列と行を指定した場合、起動時にのみ適用するだけで、ウィンドウに大きさを合わせることにより、その列と行が都度変化する。  
+固定したい場合は、ウィンドウの大きさに追随しないため、列と行の指定が意味のある物になる。  
+
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * columns  
@@ -16908,6 +16912,11 @@ sub generalButtonWidget() {
        [1-2][2-2]  
     1. [1-1][2-1][3-1]  
        [1-2][2-2][3-2]  
+    * ウィンドウの自動リサイズにより、変化する。  
+      * [1-1][2-1][3-1][1-2][2-2][3-2]  
+      * [1-1][2-1]  
+        [3-1][1-2]  
+        [2-2][3-2]  
 
 具体的なプログラムは、[ボタン](#practicaluseTkwidgetscompendiumnormalbutton)のマウスカーソルに記載してる。  
 [マウスオーバ時のマウスカーソル形状変更設定(-cursor)](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
