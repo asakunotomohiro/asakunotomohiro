@@ -15082,7 +15082,7 @@ sub guiPlace() {
 
 
 <a name="practicaluseTkwidgetscompendiumnormalbuttonflickering"></a>
-##### ボタン明滅
+##### ボタン明滅(点滅)
 メソッド名：
 `$ボタン名->flash()`  
 
@@ -15125,58 +15125,13 @@ todo:
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
   * テキスト表示設定。  
-    * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
-      ボタン表示の文字列フォント設定  
-    * [text](#practicaluseTkwidgetscompendiumnormalbuttonoptiontext)  
-      通常のテキスト表示設定  
-    * [textvariable](#practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable)  
-      再描画用テキスト表示設定  
-    * [justify](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)  
-      段落書式属性設定。  
-    * [wraplength](#practicaluseTkwidgetscompendiumnormalbuttonoptionwraplength)  
-      1行分の表示可能最大文字数の設定。  
-    * [anchor](#practicaluseTkwidgetscompendiumnormalbuttonoptionanchor)  
-      文字列の表示位置の指定設定。  
-    * [padx](#practicaluseTkwidgetscompendiumnormalbuttonoptionpadx)  
-      ボタン内の左右に余白を設ける設定  
-    * [pady](#practicaluseTkwidgetscompendiumnormalbuttonoptionpady)  
-      ボタン内の上下に余白を設ける設定  
     * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
       ショートカットキー設定(キーボードからの入力でボタン押下が可能)  
-  * 画像表示設定。  
-    * [image](#practicaluseTkwidgetscompendiumnormalbuttonoptionimage)  
-      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
-    * [bitmap](#practicaluseTkwidgetscompendiumnormalbuttonoptionbitmap)  
-      ビットマップ表示設定(文字列の代わりに画像を使う)。  
-  * ボタンの見映え設定。  
-    * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
-      ボタン周りの枠の種類設定  
-    * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
-      ボタン周りの枠の太さ設定  
-    * [highlightthickness](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightthickness)  
-      ボタン周りの強調表示枠の太さ設定。  
-    * [cursor](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
-      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
-      ボタンの見映えというのもどうかと思うが・・・。  
-  * ボタンの大きさ変更設定。  
-    * [height](#practicaluseTkwidgetscompendiumnormalbuttonoptionheight)  
-      文字列の場合は文字単位または画像の場合は画面上の距離単位での高さ設定  
-    * [width](#practicaluseTkwidgetscompendiumnormalbuttonoptionwidth)  
-      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
   * 色設定。  
-    * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
-      表示テキストの色設定  
-    * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
-      ボタンの背景色設定  
-    * [activeforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground)  
-      マウスオーバー用文字色設定  
-    * [activebackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground)  
-      マウスオーバー用背景色設定  
     * [disabledforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptiondisabledforeground)  
       ボタン無効時の表示テキスト色設定  
-    * [highlightcolor](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor)  
-      強調表示用枠の背景となる領域の色設定(フォーカスを持たせる)  
     * [highlightbackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightbackground)  
       強調表示用枠の非フォーカス時の色設定(フォーカスが無いとき)  
   * 関数呼び出し(コールバック)設定。  
@@ -16461,6 +16416,17 @@ sub generalButtonWidget() {
 `$mainWindow->Checkbutton( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalradiobutton"></a>
@@ -16470,6 +16436,18 @@ sub generalButtonWidget() {
 
 ウィジェットの説明。  
 
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
 
 <a name="practicaluseTkwidgetscompendiumnormalmenubutton"></a>
 #### メニューボタンウィジェット
@@ -16477,6 +16455,18 @@ sub generalButtonWidget() {
 `$mainWindow->Menubutton( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormallabel"></a>
@@ -16486,6 +16476,18 @@ sub generalButtonWidget() {
 
 ウィジェットの説明。  
 
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
 
 <a name="practicaluseTkwidgetscompendiumnormalentry"></a>
 #### エントリウィジェット
@@ -16493,6 +16495,18 @@ sub generalButtonWidget() {
 `$mainWindow->Entry( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvas"></a>
@@ -16503,6 +16517,18 @@ sub generalButtonWidget() {
 
 ウィジェットの説明。  
 
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
 
 <a name="practicaluseTkwidgetscompendiumnormalscrolled"></a>
 #### スクロールバーウィジェット
@@ -16510,6 +16536,18 @@ sub generalButtonWidget() {
 `$mainWindow->Scrolled(ウィジェット, -scrollbars => 座標位置, オプションなど );`  
 
 ウィジェットの説明。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormallistbox"></a>
@@ -16519,6 +16557,18 @@ sub generalButtonWidget() {
 
 ウィジェットの説明。  
 
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
 
 <a name="practicaluseTkwidgetscompendiumnormaltext"></a>
 #### テキストウィジェット
@@ -16526,6 +16576,18 @@ sub generalButtonWidget() {
 `$mainWindow->Text( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
@@ -16535,6 +16597,18 @@ sub generalButtonWidget() {
 
 ウィジェットの説明。  
 
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
 
 <a name="practicaluseTkwidgetscompendiumnormalframe"></a>
 #### フレームウィジェット
@@ -16542,6 +16616,18 @@ sub generalButtonWidget() {
 `$mainWindow->Frame( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalmessage"></a>
@@ -16551,6 +16637,18 @@ sub generalButtonWidget() {
 
 ウィジェットの説明。  
 
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
 
 <a name="practicaluseTkwidgetscompendiumnormaldialog"></a>
 #### ダイアログウィジェット
@@ -16558,6 +16656,18 @@ sub generalButtonWidget() {
 `$mainWindow->Dialog( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormaladjuster"></a>
@@ -16567,6 +16677,18 @@ sub generalButtonWidget() {
 
 ウィジェットの説明。  
 
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
 
 <a name="practicaluseTkwidgetscompendiumnormalballoon"></a>
 #### バルーンウィジェット
@@ -16574,6 +16696,18 @@ sub generalButtonWidget() {
 `$mainWindow->Balloon(-statusbar => ウィジェット, オプションなど )->packなど;`  
 
 ウィジェットの説明。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalbrowseentry"></a>
@@ -16583,6 +16717,18 @@ sub generalButtonWidget() {
 
 ウィジェットの説明。  
 
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
 
 <a name="practicaluseTkwidgetscompendiumnormalcoloreditor"></a>
 #### カラーエディタウィジェット
@@ -16591,6 +16737,18 @@ sub generalButtonWidget() {
 
 ウィジェットの説明。  
 
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
 
 <a name="practicaluseTkwidgetscompendiumnormalfileselect"></a>
 #### ファイルセレクトウィジェット
@@ -16598,6 +16756,18 @@ sub generalButtonWidget() {
 `$mainWindow->FileSelect( -directory => ディレクトリ )->packなど;`  
 
 ウィジェットの説明。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalhierarchicalstructure"></a>
@@ -16612,6 +16782,18 @@ sub generalButtonWidget() {
   * ディレクトリツリー  
     様式：`$mainWindow->DirTree( オプションなど )->packなど;`  
 
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
 
 <a name="practicaluseTkwidgetscompendiumnormallabframe"></a>
 #### [フレームラベル](https://metacpan.org/dist/Tk/view/pod/LabFrame.pod)ウィジェット
@@ -16619,6 +16801,18 @@ sub generalButtonWidget() {
 `$mainWindow->LabFrame( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalnotebook"></a>
@@ -16628,6 +16822,18 @@ sub generalButtonWidget() {
 
 ウィジェットの説明。  
 
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
 
 <a name="practicaluseTkwidgetscompendiumnormalrotext"></a>
 #### 読み専用テキストウィジェット
@@ -16635,6 +16841,18 @@ sub generalButtonWidget() {
 `$mainWindow->ROText( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormaltable"></a>
@@ -16644,6 +16862,18 @@ sub generalButtonWidget() {
 
 ウィジェットの説明。  
 
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
 
 <a name="practicaluseTkwidgetscompendiumnormaltiler"></a>
 #### フレームロールウィジェット
@@ -16651,6 +16881,18 @@ sub generalButtonWidget() {
 `$mainWindow->Scrolled( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormaltixgrid"></a>
@@ -16660,6 +16902,18 @@ sub generalButtonWidget() {
 
 ウィジェットの説明。  
 
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
 
 <a name="practicaluseTkwidgetscompendiumnormaltlist"></a>
 #### 笊リストウィジェット
@@ -16667,6 +16921,18 @@ sub generalButtonWidget() {
 `$mainWindow->Tlist( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
+##### オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalisaconstruct"></a>
@@ -16687,6 +16953,55 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormalcommonoption"></a>
 ### ウィジェットの共通オプション
+
+* 共通オプション一覧(説明は、ボタンウィジェットにある)  
+  * ウィジェットへのテキスト表示設定。  
+    * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
+      ウィジェットへの表示文字列フォント設定  
+    * [wraplength](#practicaluseTkwidgetscompendiumnormalbuttonoptionwraplength)  
+      1行分の表示可能最大文字数の設定。  
+    * [anchor](#practicaluseTkwidgetscompendiumnormalbuttonoptionanchor)  
+      文字列の表示位置の指定設定。  
+    * [justify](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)  
+      段落書式属性設定。  
+    * [padx](#practicaluseTkwidgetscompendiumnormalbuttonoptionpadx)  
+      ウィジェット内の左右に余白を設ける設定  
+    * [pady](#practicaluseTkwidgetscompendiumnormalbuttonoptionpady)  
+      ウィジェット内の上下に余白を設ける設定  
+    * [text](#practicaluseTkwidgetscompendiumnormalbuttonoptiontext)  
+      通常のテキスト表示設定  
+    * [textvariable](#practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable)  
+      再描画用テキスト表示設定  
+  * ウィジェットへの画像表示設定。  
+    * [image](#practicaluseTkwidgetscompendiumnormalbuttonoptionimage)  
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * [bitmap](#practicaluseTkwidgetscompendiumnormalbuttonoptionbitmap)  
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+  * ウィジェットの見映え設定。  
+    * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
+      ウィジェット周りの枠の種類設定  
+    * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
+      ウィジェット周りの枠の太さ設定  
+    * [highlightthickness](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightthickness)  
+      ウィジェット周りの強調表示枠の太さ設定。  
+    * [cursor](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+  * ウィジェットの大きさ変更設定。  
+    * [height](#practicaluseTkwidgetscompendiumnormalbuttonoptionheight)  
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での高さ設定  
+    * [width](#practicaluseTkwidgetscompendiumnormalbuttonoptionwidth)  
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
+  * ウィジェットの色設定。  
+    * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
+      表示テキストの色設定  
+    * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
+      ボタンの背景色設定  
+    * [highlightcolor](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor)  
+      強調表示用枠の背景となる領域の色設定(フォーカスを持たせる)  
+    * [activeforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground)  
+      マウスオーバー用文字色設定  
+    * [activebackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground)  
+      マウスオーバー用背景色設定  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
