@@ -16419,8 +16419,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormalcheckbuttonoption"></a>
+##### チェックボタンウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16439,8 +16439,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormalradiobuttonoption"></a>
+##### ラジオボタンウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16459,8 +16459,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormalmenubuttonoption"></a>
+##### メニューボタンウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16479,8 +16479,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormallabeloption"></a>
+##### ラベルウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16499,8 +16499,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormalentryoption"></a>
+##### エントリウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16520,8 +16520,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormalcanvasoption"></a>
+##### キャンバスウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16540,8 +16540,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormalscrolledoption"></a>
+##### スクロールバーウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16560,8 +16560,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormallistboxoption"></a>
+##### リストボックスウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16580,8 +16580,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormaltextoption"></a>
+##### テキストウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16600,8 +16600,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormalscaleoption"></a>
+##### スケールウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16620,8 +16620,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormalframeoption"></a>
+##### フレームウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16640,8 +16640,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormalmessageoption"></a>
+##### メッセージウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16660,8 +16660,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormaldialogoption"></a>
+##### ダイアログウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16680,8 +16680,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormaladjusteroption"></a>
+##### アジャスタウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16700,8 +16700,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormalballoonoption"></a>
+##### バルーンウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16720,8 +16720,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormalbrowseentryoption"></a>
+##### ブラウズエントリウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16740,8 +16740,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormalcoloreditoroption"></a>
+##### カラーエディタウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16760,8 +16760,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormalfileselectoption"></a>
+##### ファイルセレクトウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16785,8 +16785,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormalhierarchicalstructureoption"></a>
+##### 階層構造ウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16805,8 +16805,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormallabframeoption"></a>
+##### フレームラベル](https://metacpan.org/dist/Tk/view/pod/LabFrame.pod)ウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16825,8 +16825,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormalnotebookoption"></a>
+##### ノートブックウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16845,8 +16845,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormalrotextoption"></a>
+##### 読み専用テキストウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16865,8 +16865,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormaltableoption"></a>
+##### テーブルウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16885,8 +16885,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormaltileroption"></a>
+##### フレームロールウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16905,8 +16905,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormaltixgridoption"></a>
+##### 格子テーブルウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
@@ -16925,8 +16925,8 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormal XXXX option"></a>
-##### オプション
+<a name="practicaluseTkwidgetscompendiumnormaltlistoption"></a>
+##### 笊リストウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
