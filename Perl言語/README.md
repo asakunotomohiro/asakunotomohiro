@@ -16353,7 +16353,7 @@ sub generalButtonWidget() {
 }
 &generalButtonWidget();
 ```
-全てを表示させるために、[タイルフレームタイルロールウィジェット](#practicaluseTkwidgetscompendiumnormaltiler)を利用している。  
+全てを表示させるために、[タイルフレームロールウィジェット](#practicaluseTkwidgetscompendiumnormaltiler)を利用している。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -16883,7 +16883,7 @@ sub generalButtonWidget() {
 
 
 <a name="practicaluseTkwidgetscompendiumnormaltiler"></a>
-#### タイルフレームタイルロールウィジェット
+#### タイルフレームロールウィジェット
 様式：
 `my $tiles = $mainWindow->Scrolled('Tiler', -columns => 列数, -rows => 行数 )->packなど;`  
 `$tiles->Manage(ウィジェットを多数備えた配列を指定する);`  
