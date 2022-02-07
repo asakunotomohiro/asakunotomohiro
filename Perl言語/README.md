@@ -12507,7 +12507,7 @@ $
 ```perl
 use v5.24;
 
-package succession;
+package succession;	# クラス定義
 sub main() {
 	say "succession Package main関数";
 	my $pkg = shift;	# 第1引数：パッケージ名
@@ -12522,9 +12522,10 @@ sub output() {
 	return "\U$self->{created}";	# ブレス内容を大文字化して呼び出す。
 }
 
-package accession;	#	←☆どうやら、このクラス内に同名の関数を作成した場合、上位の関数を呼ぶことになってしまう。
-					#	その理由は、blessの第2引数を省略していたのが原因だった。
-					#	そのため、第2引数にパッケージ名を指定することで、問題が解決した。
+package accession;	#	クラス定義
+		#	どうやら、このクラス内に同名の関数を作成した場合、上位の関数を呼ぶことになってしまう。
+		#	その理由は、blessの第2引数を省略していたのが原因だった。
+		#	そのため、第2引数にパッケージ名を指定することで、問題が解決した。
 our @ISA = qw( succession );	# 継承作業。
 
 sub output() {
@@ -12535,7 +12536,7 @@ sub accession_output() {
 	return "accession_output関数";
 }
 
-package inheritance;
+package inheritance;	# クラス定義。
 our @ISA = qw( accession );	# 継承作業。
 
 sub output() {
@@ -12545,22 +12546,22 @@ sub output() {
 package main;
 sub main() {
 	my $objectFirst = main succession( qw(helloWorld.) );	# succession Package main関数
-	say $objectFirst->output();	# HELLOWORLD.	←☆自身の関数。
+	say $objectFirst->output();	# HELLOWORLD.	←☆mainクラスの関数。
 
 say "-" x 30;
-	my $objectSecond = main accession( 20220130 );	# succession Package main関数
-	say $objectSecond->output();	# accession--->output	←☆自身の関数。
+	my $objectSecond = main accession( 20220130 );	# accession Package main関数
+	say $objectSecond->output();	# accession--->output	←☆accessionクラスの関数。
 
 say "-" x 30;
-	my $objectThird = main inheritance( qw(third) );	# succession Package main関数
-	say $objectThird->output();	# third_third	←☆自身の関数。
+	my $objectThird = main inheritance( qw(third) );	# inheritance Package main関数
+	say $objectThird->output();	# third_third	←☆inheritanceクラスの関数。
 say "-" x 30;
 	say $objectThird->accession_output();	# accession_output関数	←☆上位クラスの関数を呼び出せている。
 }
 
 main();
 ```
-
+**@ISA**は、「イズア(〜is a)」と呼ぶ。  
 
 以下、出力結果。
 ```terminal
@@ -12569,6 +12570,11 @@ HELLOWORLD.
 accessionパッケージ	←☆パッケージ(クラス)が分けられている。
 20220130
 ```
+
+また、**our @ISA = qw( XXX );**は、
+**use base qw( XXX );**に書き換えることができる。  
+書き換える利点は、コンパイル時に実行されるため、@ISAが引き起こすエラーを以前に知ることができる。  
+
 
 別名：
 サブクラス化・クラスの特殊化・導出  
