@@ -15055,33 +15055,13 @@ sub guiPlace() {
   * [フレームロール](#practicaluseTkwidgetscompendiumnormaltiler)  
   * [格子テーブル](#practicaluseTkwidgetscompendiumnormaltixgrid)  
   * [笊リスト](#practicaluseTkwidgetscompendiumnormaltlist)  
-
-  * 複合ウィジェット  
-
-  * 全てのウィジェット用共通メソッド  
-    * [設定](#practicaluseTkwidgetscompendiumnormalbuttonconfiguration)  
+  * その他  
+    * [複合ウィジェット](#practicaluseTkwidgetscompendiumnormalisaconstruct)  
+      既存のウィジェットを継承して、新しいウィジェットを作ることのようだ。  
+    * [ウィジェットの共通設定](#practicaluseTkwidgetscompendiumnormalcommonconfig)  
       現在、説明が無いどころか、ボタンウィジェトに記載している。  
-    * 階層構造  
-    * 色関連  
-    * オプションデータベース  
-    * アプリケーションの名前  
-    * ウィジェットの存在  
-    * ウィジェットのマップ確認  
-    * 画面上の距離の換算  
-    * ウィジェットの大きさ  
-    * ウィジェットの位置  
-    * スクリーン情報  
-    * アトム関連  
-    * ベル(鳴らす)  
-    * クリップボード  
-    * セレクション関連  
-    * ウィジェット削除  
-    * フォーカス関連  
-    * グラブ関連  
-    * アプリケーション間通信  
-    * イベント発生待ち  
-    * コマンド行オプション解析  
-    * 実行遅延  
+    * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * [ウィジェットの共通メソッド](#practicaluseTkwidgetscompendiumnormalcommonmethod)  
 
 [目次に戻る。](#practicaluseGUIPerlTkcontents)  
 
@@ -15099,14 +15079,6 @@ sub guiPlace() {
 例）
 `my $button = $mainWindow->Button( オプション=>'値', ・・・ ); $button->pack;`  
 `my $button = $mainWindow->Button( オプション=>'値', ・・・ )->pack;`  
-
-
-<a name="practicaluseTkwidgetscompendiumnormalbuttonconfiguration"></a>
-##### ボタン設定
-todo:
-ここに記載するのではなく、ウィジェット全般に関する設定として調査する。  
-
-設定情報の取得には、**configure**・**cget**の2種類がある。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalbuttonflickering"></a>
@@ -16695,6 +16667,57 @@ sub generalButtonWidget() {
 `$mainWindow->Tlist( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalisaconstruct"></a>
+### 複合ウィジェット
+既存のウィジェットを継承して、新しいウィジェットを作ることのようだ。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcommonconfig"></a>
+### ウィジェットの共通設定
+todo:
+ウィジェット全般に関する設定として調査する。  
+設定情報の取得には、**configure**・**cget**の2種類がある。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcommonoption"></a>
+### ウィジェットの共通オプション
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcommonmethod"></a>
+### ウィジェットの共通メソッド
+
+* 共通メソッド一覧  
+  * 階層構造  
+  * 色関連  
+  * オプションデータベース  
+  * アプリケーションの名前  
+  * ウィジェットの存在  
+  * ウィジェットのマップ確認  
+  * 画面上の距離の換算  
+  * ウィジェットの大きさ  
+  * ウィジェットの位置  
+  * スクリーン情報  
+  * アトム関連  
+  * ベル(鳴らす)  
+  * クリップボード  
+  * セレクション関連  
+  * ウィジェット削除  
+  * フォーカス関連  
+  * グラブ関連  
+  * アプリケーション間通信  
+  * イベント発生待ち  
+  * コマンド行オプション解析  
+  * 実行遅延  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 </details>
