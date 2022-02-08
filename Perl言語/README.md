@@ -16422,7 +16422,8 @@ sub generalButtonWidget() {
 様式：
 `$mainWindow->Checkbutton( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+チェック欄のクリックなどにより、紐付けている値のOn/Offを切り替える。  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
