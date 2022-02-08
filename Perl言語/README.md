@@ -15305,22 +15305,26 @@ sub generalButtonWidget() {
 ```perl
 use v5.24;
 use Tk;
+use Encode qw(decode);
 
-sub generalButtonWidget() {
+sub commonOptionWidget() {
 	my $mw = MainWindow->new;
-	$mw->title("Basis-Butto(usePack)");
+	$mw->title(decode('utf8', "共通ウィジェット(usePack)"));
 
 	# 以下、ウィジェット生成。
+	$mw->Label(
+			-text => decode('utf8', '赤色部分が今回の確認オプション'),	# フォーカスをもたせること。
+		)->pack;
 	$mw->Button(
 			-highlightcolor => 'red',	←☆強調表示用枠の背景となる領域の色設定
-			-highlightthickness => 10,
-			-text => "exit",
+			-highlightthickness => 10,	# 強調表示用枠の太さ設定
+			-text => decode('utf8', '終了ボタン'),
 			-takefocus => 1,	# フォーカス所持可否設定(今回意味が無い)
-			-command => sub { exit }
+			-command => sub { $mw->destroy },
 		)->pack();
 	MainLoop;
 }
-&generalButtonWidget();
+&commonOptionWidget();
 ```
 フォーカスを持たせることで、今回の設定が反映される。  
 要は、キーボードのTabキー押下でボタンにフォーカスを移動させる必要がある。  
@@ -15343,11 +15347,14 @@ use v5.24;
 use Tk;
 use Encode qw(decode);
 
-sub generalButtonWidget() {
+sub commonOptionWidget() {
 	my $mw = MainWindow->new;
-	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+	$mw->title(decode('utf8', "共通ウィジェット(usePack)"));
 
 	# 以下、ウィジェット生成。
+	$mw->Label(
+			-text => decode('utf8', '赤色部分が今回の確認オプション'),	# フォーカスを持たせないこと。
+		)->pack;
 	my $string = "終了";
 	my $text = decode('utf8', $string);
 	my $button = $mw->Button(
@@ -15358,7 +15365,7 @@ sub generalButtonWidget() {
 		)->pack();
 	MainLoop;
 }
-&generalButtonWidget();
+&commonOptionWidget();
 ```
 太くしていなければ気づかないだろう。  
 そもそも押す気も無いボタンの周りの色を付けておく必要は何だろうか。  
@@ -15379,22 +15386,23 @@ use Encode qw(decode);
 
 sub commonOptionWidget() {
 	my $mw = MainWindow->new;
-	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+	$mw->title(decode('utf8', "共通ウィジェット(usePack)"));
 
 	# 以下、ウィジェット生成。
-	my $string = "終了";
-	my $text = decode('utf8', $string);
+	$mw->Label(
+			-text => decode('utf8', '色つきの部分が今回の確認オプション'),	# 色が付いていることではなく、幅のこと。
+		)->pack;
 	my @button;
 	my @focusColor = qw( red green blue );
 	my @backfColor = qw( yellow cyan magenta );
 	foreach my $num (1..3) {
-		$string = "終了" . (10*$num);
+		my $string = "終了" . (10*$num);
+		my $text = decode('utf8', $string);
 		$text = decode('utf8', $string);
-		#$text = decode('utf8', $string);
 		push @button, $mw->Button(
-			#-textvariable => \$text,
+			-textvariable => \$text,
 			-text => $text,
-			-highlightthickness => ($num * 10),#	←☆強調表示用枠の太さ設定
+			-highlightthickness => ($num * 10),	←☆強調表示用枠の太さ設定
 			-highlightbackground => $backfColor[$num-1],	# その部分に色を付ける(非フォーカス時に有効)。
 			-highlightcolor => $focusColor[$num-1],	# その部分に色を付ける(フォーカス時のみ有効)。
 			-command => sub { $mw->destroy },
