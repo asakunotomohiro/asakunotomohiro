@@ -15023,45 +15023,45 @@ sub guiPlace() {
 ### ウィジェット一覧
 
 * ウィジェット群  
-  * [基本ボタン](#practicaluseTkwidgetscompendiumnormalbutton)  
+  * [x] [基本ボタン](#practicaluseTkwidgetscompendiumnormalbutton)  
   * 基本ボタン以外。  
-    * [チェックボタン](#practicaluseTkwidgetscompendiumnormalcheckbutton)  
-    * [ラジオボタン](#practicaluseTkwidgetscompendiumnormalradiobutton)  
-    * [メニューボタン](#practicaluseTkwidgetscompendiumnormalmenubutton)  
-  * [ラベル](#practicaluseTkwidgetscompendiumnormallabel)  
-  * [エントリ](#practicaluseTkwidgetscompendiumnormalentry)  
-  * [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)  
-  * [スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)  
-  * [リストボックス](#practicaluseTkwidgetscompendiumnormallistbox)  
-  * [テキスト](#practicaluseTkwidgetscompendiumnormaltext)  
-  * [スケール](#practicaluseTkwidgetscompendiumnormalscale)  
-  * [フレーム](#practicaluseTkwidgetscompendiumnormalframe)  
+    * [ ] [チェックボタン](#practicaluseTkwidgetscompendiumnormalcheckbutton)  
+    * [ ] [ラジオボタン](#practicaluseTkwidgetscompendiumnormalradiobutton)  
+    * [ ] [メニューボタン](#practicaluseTkwidgetscompendiumnormalmenubutton)  
+  * [ ] [ラベル](#practicaluseTkwidgetscompendiumnormallabel)  
+  * [ ] [エントリ](#practicaluseTkwidgetscompendiumnormalentry)  
+  * [ ] [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)  
+  * [ ] [スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)  
+  * [ ] [リストボックス](#practicaluseTkwidgetscompendiumnormallistbox)  
+  * [ ] [テキスト](#practicaluseTkwidgetscompendiumnormaltext)  
+  * [ ] [スケール](#practicaluseTkwidgetscompendiumnormalscale)  
+  * [ ] [フレーム](#practicaluseTkwidgetscompendiumnormalframe)  
     目に見えないが、多数のウィジェットを区切るために用いる(配置に使う)。  
-  * [メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)  
-  * [ダイアログ](#practicaluseTkwidgetscompendiumnormaldialog)  
-  * [アジャスタ](#practicaluseTkwidgetscompendiumnormaladjuster)  
-  * [バルーン](#practicaluseTkwidgetscompendiumnormalballoon)  
-  * [ブラウズエントリ](#practicaluseTkwidgetscompendiumnormalbrowseentry)  
-  * [カラーエディタ](#practicaluseTkwidgetscompendiumnormalcoloreditor)  
-  * [ファイルセレクト](#practicaluseTkwidgetscompendiumnormalfileselect)  
-  * [階層構造ウィジェット](#practicaluseTkwidgetscompendiumnormalhierarchicalstructure)  
-    * 列リストツリー
-    * ツリー
-    * ディレクトリツリー
-  * [フレームラベル](#practicaluseTkwidgetscompendiumnormallabframe)  
-  * [ノートブック](#practicaluseTkwidgetscompendiumnormalnotebook)  
-  * [読み専用テキスト](#practicaluseTkwidgetscompendiumnormalrotext)  
-  * [テーブル](#practicaluseTkwidgetscompendiumnormaltable)  
-  * [タイルフレームロール](#practicaluseTkwidgetscompendiumnormaltiler)  
-  * [格子テーブル](#practicaluseTkwidgetscompendiumnormaltixgrid)  
-  * [笊リスト](#practicaluseTkwidgetscompendiumnormaltlist)  
+  * [ ] [メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)  
+  * [ ] [ダイアログ](#practicaluseTkwidgetscompendiumnormaldialog)  
+  * [ ] [アジャスタ](#practicaluseTkwidgetscompendiumnormaladjuster)  
+  * [ ] [バルーン](#practicaluseTkwidgetscompendiumnormalballoon)  
+  * [ ] [ブラウズエントリ](#practicaluseTkwidgetscompendiumnormalbrowseentry)  
+  * [ ] [カラーエディタ](#practicaluseTkwidgetscompendiumnormalcoloreditor)  
+  * [ ] [ファイルセレクト](#practicaluseTkwidgetscompendiumnormalfileselect)  
+  * [ ] [階層構造ウィジェット](#practicaluseTkwidgetscompendiumnormalhierarchicalstructure)  
+    * [ ] 列リストツリー
+    * [ ] ツリー
+    * [ ] ディレクトリツリー
+  * [ ] [フレームラベル](#practicaluseTkwidgetscompendiumnormallabframe)  
+  * [ ] [ノートブック](#practicaluseTkwidgetscompendiumnormalnotebook)  
+  * [ ] [読み専用テキスト](#practicaluseTkwidgetscompendiumnormalrotext)  
+  * [ ] [テーブル](#practicaluseTkwidgetscompendiumnormaltable)  
+  * [x] [タイルフレームロール](#practicaluseTkwidgetscompendiumnormaltiler)  
+  * [ ] [格子テーブル](#practicaluseTkwidgetscompendiumnormaltixgrid)  
+  * [ ] [笊リスト](#practicaluseTkwidgetscompendiumnormaltlist)  
   * その他  
-    * [複合ウィジェット](#practicaluseTkwidgetscompendiumnormalisaconstruct)  
+    * [ ] [複合ウィジェット](#practicaluseTkwidgetscompendiumnormalisaconstruct)  
       既存のウィジェットを継承して、新しいウィジェットを作ることのようだ。  
-    * [ウィジェットの共通設定](#practicaluseTkwidgetscompendiumnormalcommonconfig)  
+    * [ ] [ウィジェットの共通設定](#practicaluseTkwidgetscompendiumnormalcommonconfig)  
       現在、説明が無いどころか、ボタンウィジェトに記載している。  
-    * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
-    * [ウィジェットの共通メソッド](#practicaluseTkwidgetscompendiumnormalcommonmethod)  
+    * [x] [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * [ ] [ウィジェットの共通メソッド](#practicaluseTkwidgetscompendiumnormalcommonmethod)  
 
 [目次に戻る。](#practicaluseGUIPerlTkcontents)  
 
