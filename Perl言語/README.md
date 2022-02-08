@@ -16445,10 +16445,11 @@ sub widget() {
       文字列の表示位置の指定設定。  
     * justify
       段落書式属性設定。  
+      デフォルト値center。  
     * padx
-      ウィジェット内の左右に余白を設ける設定  
+      テキストとインジケータの間、およびウィジェット枠の左右の余白を設ける設定。  
     * pady
-      ウィジェット内の上下に余白を設ける設定  
+      テキストとインジケータの間、およびウィジェット枠の上下の余白を設ける設定。  
     * text
       通常のテキスト表示設定  
     * textvariable
@@ -16459,37 +16460,41 @@ sub widget() {
       GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
     * bitmap
       ビットマップ表示設定(文字列の代わりに画像を使う)。  
-    * relief
-      ウィジェット周りの枠の種類設定  
-    * borderwidth
-      ウィジェット周りの枠の太さ設定  
-    * highlightthickness
-      ウィジェット周りの強調表示枠の太さ設定。  
     * cursor
       マウスオーバ時に、マウスカーソルの形状を変更する設定。  
     * height
       ボタンの高さ設定。  
     * width
-      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
+      ボタンの幅設定。  
     * foreground
       表示テキストの色設定  
     * background
-      ボタンの背景色設定  
+      チェックボタンの色設定(テキストの背景色)  
+    * relief
+      ウィジェット枠の種類設定  
+      デフォルト値flat。  
+    * borderwidth
+      ウィジェット枠の太さ設定(インジケータの太さも連動)  
+      デフォルト値2。  
+    * highlightthickness
+      ウィジェット周りの強調表示枠の太さ設定。  
     * highlightcolor
-      強調表示用枠の背景となる領域の色設定(フォーカスを持たせる)  
+      強調表示枠のフォーカス用色設定(フォーカス有)。  
     * highlightbackground
-      強調表示用枠の非フォーカス時の色設定(フォーカスが無いとき)  
+      強調表示枠の非フォーカス用色設定(フォーカス無)。  
     * activeforeground
       マウスオーバー用文字色設定  
     * activebackground
       マウスオーバー用背景色設定  
     * disabledforeground
-      ボタン無効時の表示テキスト色設定  
+      チェックボタン無効(disabled)時の表示テキスト色設定  
     * state
       チェックボタンウィジェット全般に影響する設定をする。  
       ※disabledの場合は、入力受付不可。  
+      デフォルト値normal。  
     * takefocus
       フォーカス所持可否設定。  
+      デフォルト値undef。  
   * command  
     ボタンに関数を割り当てる。  
   * selectimage  
@@ -16504,6 +16509,7 @@ sub widget() {
       ボタンオフ時の値設定(スカラー利用必須・デフォルト値は0)。  
     * indicatoron  
       インジケータ表示有無設定。  
+      デフォルト値1。  
     * variable  
       インジケータのon/offを変数に紐付ける。  
 
@@ -17078,7 +17084,7 @@ todo:
 * 共通オプション一覧(説明は、ボタンウィジェットにある)  
   * ウィジェットへのテキスト表示設定。  
     * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
-      ウィジェットへの表示文字列フォント設定  
+      ウィジェットへの表示文字列フォント設定。  
     * [wraplength](#practicaluseTkwidgetscompendiumnormalbuttonoptionwraplength)  
       1行分の表示可能最大文字数の設定。  
     * [anchor](#practicaluseTkwidgetscompendiumnormalbuttonoptionanchor)  
@@ -17086,15 +17092,15 @@ todo:
     * [justify](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)  
       段落書式属性設定。  
     * [padx](#practicaluseTkwidgetscompendiumnormalbuttonoptionpadx)  
-      ウィジェット内の左右に余白を設ける設定  
+      ウィジェット内の左右に余白を設ける設定。  
     * [pady](#practicaluseTkwidgetscompendiumnormalbuttonoptionpady)  
-      ウィジェット内の上下に余白を設ける設定  
+      ウィジェット内の上下に余白を設ける設定。  
     * [text](#practicaluseTkwidgetscompendiumnormalbuttonoptiontext)  
-      通常のテキスト表示設定  
+      通常のテキスト表示設定。  
     * [textvariable](#practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable)  
-      再描画用テキスト表示設定  
+      再描画用テキスト表示設定。  
     * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
-      ショートカットキー設定(キーボードからの入力でボタン押下が可能)  
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
   * ウィジェットへの画像表示設定。  
     * [image](#practicaluseTkwidgetscompendiumnormalbuttonoptionimage)  
       GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
@@ -17102,11 +17108,11 @@ todo:
       ビットマップ表示設定(文字列の代わりに画像を使う)。  
   * ウィジェットの見映え設定。  
     * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
-      ウィジェット周りの枠の種類設定  
+      ウィジェット枠の種類設定。  
     * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
-      ウィジェット周りの枠の太さ設定  
+      ウィジェット枠の太さ設定。  
     * [highlightthickness](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightthickness)  
-      ウィジェット周りの強調表示枠の太さ設定。  
+      ウィジェット枠の強調表示用太さ設定。  
     * [cursor](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
       マウスオーバ時に、マウスカーソルの形状を変更する設定。  
   * ウィジェットの大きさ変更設定。  
@@ -17116,19 +17122,19 @@ todo:
       文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
   * ウィジェットの色設定。  
     * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
-      表示テキストの色設定  
+      表示テキストの色設定。  
     * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
-      ボタンの背景色設定  
+      ウィジェットの背景色設定。  
     * [highlightcolor](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor)  
-      強調表示用枠の背景となる領域の色設定(フォーカスを持たせる)  
+      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
     * [highlightbackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightbackground)  
-      強調表示用枠の非フォーカス時の色設定(フォーカスが無いとき)  
+      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
     * [activeforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground)  
-      マウスオーバー用文字色設定  
+      マウスオーバー用文字色設定。  
     * [activebackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground)  
-      マウスオーバー用背景色設定  
+      マウスオーバー用背景色設定。  
     * [disabledforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptiondisabledforeground)  
-      ボタン無効時の表示テキスト色設定  
+      ウィジェット無効時の表示テキスト色設定。  
   * ボタンの反応切り替え設定。  
     * [state](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)  
       反応状態の設定(押下可能かどうかを決める)。  
