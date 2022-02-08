@@ -15126,14 +15126,6 @@ todo:
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
-  * テキスト表示設定。  
-    * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
-      ショートカットキー設定(キーボードからの入力でボタン押下が可能)  
-  * 色設定。  
-    * [disabledforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptiondisabledforeground)  
-      ボタン無効時の表示テキスト色設定  
-    * [highlightbackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightbackground)  
-      強調表示用枠の非フォーカス時の色設定(フォーカスが無いとき)  
   * 関数呼び出し(コールバック)設定。  
     * [command](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommand)  
       左クリック時に呼び出す関数ポインタ設定。  
@@ -15142,11 +15134,6 @@ todo:
       * 無名リストからの呼び出し方法(引数あり)。  
     * [invokeメソッド](#practicaluseTkwidgetscompendiumnormalbuttoninvoke)  
       ボタンに紐付けた関数を任意に呼び出すメソッド(ボタンオプションではない)。  
-  * ボタンの反応切り替え設定。  
-    * [state](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)  
-      反応状態の設定(押下可能かどうかを決める)。  
-    * [takefocus](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)  
-      フォーカス所持可否設定。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground"></a>
@@ -16450,16 +16437,75 @@ sub widget() {
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
-  * state  
-    ※チェックボタンウィジェット全般に影響する。  
+    * font
+      ウィジェットへの表示文字列フォント設定  
+    * wraplength
+      1行分の表示可能最大文字数の設定。  
+    * anchor
+      文字列の表示位置の指定設定。  
+    * justify
+      段落書式属性設定。  
+    * padx
+      ウィジェット内の左右に余白を設ける設定  
+    * pady
+      ウィジェット内の上下に余白を設ける設定  
+    * text
+      通常のテキスト表示設定  
+    * textvariable
+      再描画用テキスト表示設定  
+    * underline
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)  
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * bitmap
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+    * relief
+      ウィジェット周りの枠の種類設定  
+    * borderwidth
+      ウィジェット周りの枠の太さ設定  
+    * highlightthickness
+      ウィジェット周りの強調表示枠の太さ設定。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      ボタンの高さ設定。  
+    * width
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
+    * foreground
+      表示テキストの色設定  
+    * background
+      ボタンの背景色設定  
+    * highlightcolor
+      強調表示用枠の背景となる領域の色設定(フォーカスを持たせる)  
+    * highlightbackground
+      強調表示用枠の非フォーカス時の色設定(フォーカスが無いとき)  
+    * activeforeground
+      マウスオーバー用文字色設定  
+    * activebackground
+      マウスオーバー用背景色設定  
+    * disabledforeground
+      ボタン無効時の表示テキスト色設定  
+    * state
+      チェックボタンウィジェット全般に影響する設定をする。  
+      ※disabledの場合は、入力受付不可。  
+    * takefocus
+      フォーカス所持可否設定。  
+  * command  
+    ボタンに関数を割り当てる。  
   * selectimage  
+    ボタンオン時に、テキスト部分を画像に差し替える設定(imageオプション併用必須)。  
     ※インジケータのみ対象。  
   * selectcolor  
+    ボタンオン時のインジケータ色設定。  
   * インジケータの状態管理  
     * onvalue  
+      ボタンオン時の値設定(スカラー利用必須・デフォルト値は0)。  
     * offvalue  
+      ボタンオフ時の値設定(スカラー利用必須・デフォルト値は0)。  
     * indicatoron  
+      インジケータ表示有無設定。  
     * variable  
+      インジケータのon/offを変数に紐付ける。  
 
 * メソッド一覧  
   * select  
@@ -17047,6 +17093,8 @@ todo:
       通常のテキスト表示設定  
     * [textvariable](#practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable)  
       再描画用テキスト表示設定  
+    * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)  
   * ウィジェットへの画像表示設定。  
     * [image](#practicaluseTkwidgetscompendiumnormalbuttonoptionimage)  
       GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
@@ -17073,10 +17121,19 @@ todo:
       ボタンの背景色設定  
     * [highlightcolor](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor)  
       強調表示用枠の背景となる領域の色設定(フォーカスを持たせる)  
+    * [highlightbackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightbackground)  
+      強調表示用枠の非フォーカス時の色設定(フォーカスが無いとき)  
     * [activeforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground)  
       マウスオーバー用文字色設定  
     * [activebackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground)  
       マウスオーバー用背景色設定  
+    * [disabledforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptiondisabledforeground)  
+      ボタン無効時の表示テキスト色設定  
+  * ボタンの反応切り替え設定。  
+    * [state](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)  
+      反応状態の設定(押下可能かどうかを決める)。  
+    * [takefocus](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)  
+      フォーカス所持可否設定。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
