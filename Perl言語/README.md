@@ -15025,7 +15025,7 @@ sub guiPlace() {
 * ウィジェット群  
   * [x] [基本ボタン](#practicaluseTkwidgetscompendiumnormalbutton)  
   * 基本ボタン以外。  
-    * [ ] [チェックボタン](#practicaluseTkwidgetscompendiumnormalcheckbutton)  
+    * [x] [チェックボタン](#practicaluseTkwidgetscompendiumnormalcheckbutton)2022/02/08  
     * [ ] [ラジオボタン](#practicaluseTkwidgetscompendiumnormalradiobutton)  
     * [ ] [メニューボタン](#practicaluseTkwidgetscompendiumnormalmenubutton)  
   * [ ] [ラベル](#practicaluseTkwidgetscompendiumnormallabel)  
@@ -15126,14 +15126,6 @@ todo:
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
-  * テキスト表示設定。  
-    * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
-      ショートカットキー設定(キーボードからの入力でボタン押下が可能)  
-  * 色設定。  
-    * [disabledforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptiondisabledforeground)  
-      ボタン無効時の表示テキスト色設定  
-    * [highlightbackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightbackground)  
-      強調表示用枠の非フォーカス時の色設定(フォーカスが無いとき)  
   * 関数呼び出し(コールバック)設定。  
     * [command](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommand)  
       左クリック時に呼び出す関数ポインタ設定。  
@@ -15142,11 +15134,6 @@ todo:
       * 無名リストからの呼び出し方法(引数あり)。  
     * [invokeメソッド](#practicaluseTkwidgetscompendiumnormalbuttoninvoke)  
       ボタンに紐付けた関数を任意に呼び出すメソッド(ボタンオプションではない)。  
-  * ボタンの反応切り替え設定。  
-    * [state](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)  
-      反応状態の設定(押下可能かどうかを決める)。  
-    * [takefocus](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)  
-      フォーカス所持可否設定。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground"></a>
@@ -15318,22 +15305,26 @@ sub generalButtonWidget() {
 ```perl
 use v5.24;
 use Tk;
+use Encode qw(decode);
 
-sub generalButtonWidget() {
+sub commonOptionWidget() {
 	my $mw = MainWindow->new;
-	$mw->title("Basis-Butto(usePack)");
+	$mw->title(decode('utf8', "共通ウィジェット(usePack)"));
 
 	# 以下、ウィジェット生成。
+	$mw->Label(
+			-text => decode('utf8', '赤色部分が今回の確認オプション'),	# フォーカスをもたせること。
+		)->pack;
 	$mw->Button(
 			-highlightcolor => 'red',	←☆強調表示用枠の背景となる領域の色設定
-			-highlightthickness => 10,
-			-text => "exit",
+			-highlightthickness => 10,	# 強調表示用枠の太さ設定
+			-text => decode('utf8', '終了ボタン'),
 			-takefocus => 1,	# フォーカス所持可否設定(今回意味が無い)
-			-command => sub { exit }
+			-command => sub { $mw->destroy },
 		)->pack();
 	MainLoop;
 }
-&generalButtonWidget();
+&commonOptionWidget();
 ```
 フォーカスを持たせることで、今回の設定が反映される。  
 要は、キーボードのTabキー押下でボタンにフォーカスを移動させる必要がある。  
@@ -15356,11 +15347,14 @@ use v5.24;
 use Tk;
 use Encode qw(decode);
 
-sub generalButtonWidget() {
+sub commonOptionWidget() {
 	my $mw = MainWindow->new;
-	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+	$mw->title(decode('utf8', "共通ウィジェット(usePack)"));
 
 	# 以下、ウィジェット生成。
+	$mw->Label(
+			-text => decode('utf8', '赤色部分が今回の確認オプション'),	# フォーカスを持たせないこと。
+		)->pack;
 	my $string = "終了";
 	my $text = decode('utf8', $string);
 	my $button = $mw->Button(
@@ -15371,7 +15365,7 @@ sub generalButtonWidget() {
 		)->pack();
 	MainLoop;
 }
-&generalButtonWidget();
+&commonOptionWidget();
 ```
 太くしていなければ気づかないだろう。  
 そもそも押す気も無いボタンの周りの色を付けておく必要は何だろうか。  
@@ -15390,22 +15384,33 @@ use v5.24;
 use Tk;
 use Encode qw(decode);
 
-sub generalButtonWidget() {
+sub commonOptionWidget() {
 	my $mw = MainWindow->new;
-	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+	$mw->title(decode('utf8', "共通ウィジェット(usePack)"));
 
 	# 以下、ウィジェット生成。
-	my $string = "終了";
-	my $text = decode('utf8', $string);
-	my $button = $mw->Button(
+	$mw->Label(
+			-text => decode('utf8', '色つきの部分が今回の確認オプション'),	# 色が付いていることではなく、幅のこと。
+		)->pack;
+	my @button;
+	my @focusColor = qw( red green blue );
+	my @backfColor = qw( yellow cyan magenta );
+	foreach my $num (1..3) {
+		my $string = "終了" . (10*$num);
+		my $text = decode('utf8', $string);
+		$text = decode('utf8', $string);
+		push @button, $mw->Button(
 			-textvariable => \$text,
-			-highlightthickness => 30,	←☆強調表示用枠の太さ設定
-			#-highlightcolor => 'blue',	# その部分に色を付ける。
+			-text => $text,
+			-highlightthickness => ($num * 10),	←☆強調表示用枠の太さ設定
+			-highlightbackground => $backfColor[$num-1],	# その部分に色を付ける(非フォーカス時に有効)。
+			-highlightcolor => $focusColor[$num-1],	# その部分に色を付ける(フォーカス時のみ有効)。
 			-command => sub { $mw->destroy },
 		)->pack();
+	}
 	MainLoop;
 }
-&generalButtonWidget();
+&commonOptionWidget();
 ```
 この太さ部分もボタンの一部のようで、ここをクリックするだけでもボタン押下になる。  
 また、[フォーカス設定(takefocus)](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)の設定値を0(フォーカス不可)にしていなければ、今回の太さを0にすべきではない。  
@@ -16416,22 +16421,128 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-
 <a name="practicaluseTkwidgetscompendiumnormalcheckbutton"></a>
 #### チェックボタンウィジェット
 様式：
 `$mainWindow->Checkbutton( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+チェック欄のクリックなどにより、紐付けている値のOn/Offを切り替える。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "チェックボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	$mw->Checkbutton(
+		-text => decode('utf8', 'チェックボタン'),
+		-command => sub {
+				say '終了ボタン押下確認。';
+				$mw->destroy;
+			},
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+
+* メソッド一覧  
+  * select  
+  * deselect  
+  * toggle
+  * flash  
+  * invoke  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcheckbuttonoption"></a>
 ##### チェックボタンウィジェット-オプション
+ここにも共通オプションを付けるのは重複にしかならず、利点はないように思う。  
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+      ウィジェットへの表示文字列フォント設定  
+    * wraplength
+      1行分の表示可能最大文字数の設定。  
+    * anchor
+      文字列の表示位置の指定設定。  
+    * justify
+      段落書式属性設定。  
+      デフォルト値center。  
+    * padx
+      テキストとインジケータの間、およびウィジェット枠の左右の余白を設ける設定。  
+    * pady
+      テキストとインジケータの間、およびウィジェット枠の上下の余白を設ける設定。  
+    * text
+      通常のテキスト表示設定  
+    * textvariable
+      再描画用テキスト表示設定  
+    * underline
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)  
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * bitmap
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      ボタンの高さ設定。  
+    * width
+      ボタンの幅設定。  
+    * foreground
+      表示テキストの色設定  
+    * background
+      チェックボタンの色設定(テキストの背景色)  
+    * relief
+      ウィジェット枠の種類設定  
+      デフォルト値flat。  
+    * borderwidth
+      ウィジェット枠の太さ設定(インジケータの太さも連動)  
+      デフォルト値2。  
+    * highlightthickness
+      ウィジェット周りの強調表示枠の太さ設定。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカス有)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカス無)。  
+    * activeforeground
+      マウスオーバー用文字色設定  
+    * activebackground
+      マウスオーバー用背景色設定  
+    * disabledforeground
+      チェックボタン無効(disabled)時の表示テキスト色設定  
+    * state
+      チェックボタンウィジェット全般に影響する設定をする。  
+      ※disabledの場合は、入力受付不可。  
+      デフォルト値normal。  
+    * takefocus
+      フォーカス所持可否設定。  
+      デフォルト値undef。  
+  * command  
+    ボタンに関数を割り当てる。  
+  * selectimage  
+    ボタンオン時に、テキスト部分を画像に差し替える設定(imageオプション併用必須)。  
+    ※インジケータのみ対象。  
+  * selectcolor  
+    ボタンオン時のインジケータ色設定。  
+  * インジケータの状態管理  
+    * onvalue  
+      ボタンオン時の値設定(スカラー利用必須・デフォルト値は0)。  
+    * offvalue  
+      ボタンオフ時の値設定(スカラー利用必須・デフォルト値は0)。  
+    * indicatoron  
+      インジケータ表示有無設定。  
+      デフォルト値1。  
+    * variable  
+      インジケータのon/offを変数に紐付ける。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -16987,7 +17098,7 @@ todo:
 * 共通オプション一覧(説明は、ボタンウィジェットにある)  
   * ウィジェットへのテキスト表示設定。  
     * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
-      ウィジェットへの表示文字列フォント設定  
+      ウィジェットへの表示文字列フォント設定。  
     * [wraplength](#practicaluseTkwidgetscompendiumnormalbuttonoptionwraplength)  
       1行分の表示可能最大文字数の設定。  
     * [anchor](#practicaluseTkwidgetscompendiumnormalbuttonoptionanchor)  
@@ -16995,13 +17106,15 @@ todo:
     * [justify](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)  
       段落書式属性設定。  
     * [padx](#practicaluseTkwidgetscompendiumnormalbuttonoptionpadx)  
-      ウィジェット内の左右に余白を設ける設定  
+      ウィジェット内の左右に余白を設ける設定。  
     * [pady](#practicaluseTkwidgetscompendiumnormalbuttonoptionpady)  
-      ウィジェット内の上下に余白を設ける設定  
+      ウィジェット内の上下に余白を設ける設定。  
     * [text](#practicaluseTkwidgetscompendiumnormalbuttonoptiontext)  
-      通常のテキスト表示設定  
+      通常のテキスト表示設定。  
     * [textvariable](#practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable)  
-      再描画用テキスト表示設定  
+      再描画用テキスト表示設定。  
+    * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
   * ウィジェットへの画像表示設定。  
     * [image](#practicaluseTkwidgetscompendiumnormalbuttonoptionimage)  
       GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
@@ -17009,11 +17122,11 @@ todo:
       ビットマップ表示設定(文字列の代わりに画像を使う)。  
   * ウィジェットの見映え設定。  
     * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
-      ウィジェット周りの枠の種類設定  
+      ウィジェット枠の種類設定。  
     * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
-      ウィジェット周りの枠の太さ設定  
+      ウィジェット枠の太さ設定。  
     * [highlightthickness](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightthickness)  
-      ウィジェット周りの強調表示枠の太さ設定。  
+      ウィジェット枠の強調表示用太さ設定。  
     * [cursor](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
       マウスオーバ時に、マウスカーソルの形状を変更する設定。  
   * ウィジェットの大きさ変更設定。  
@@ -17023,15 +17136,24 @@ todo:
       文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
   * ウィジェットの色設定。  
     * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
-      表示テキストの色設定  
+      表示テキストの色設定。  
     * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
-      ボタンの背景色設定  
+      ウィジェットの背景色設定。  
     * [highlightcolor](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor)  
-      強調表示用枠の背景となる領域の色設定(フォーカスを持たせる)  
+      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
+    * [highlightbackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightbackground)  
+      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
     * [activeforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground)  
-      マウスオーバー用文字色設定  
+      マウスオーバー用文字色設定。  
     * [activebackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground)  
-      マウスオーバー用背景色設定  
+      マウスオーバー用背景色設定。  
+    * [disabledforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptiondisabledforeground)  
+      ウィジェット無効時の表示テキスト色設定。  
+  * ボタンの反応切り替え設定。  
+    * [state](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)  
+      反応状態の設定(押下可能かどうかを決める)。  
+    * [takefocus](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)  
+      フォーカス所持可否設定。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
