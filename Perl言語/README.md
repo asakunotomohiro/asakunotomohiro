@@ -16557,6 +16557,51 @@ sub widget() {
 チェックボタンのように、インジケータへの項目にチェックを入れる。  
 複数の中から1つの項目だけにチェックが可能。  
 
+以下、プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+my $globalColor = 'green';
+sub radioButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "ラジオボタン(usePack)"));
+	my $textButton = decode('utf8', '終了');
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(	# 終了ボタン
+				-textvariable => \$textButton,
+				-command => sub { exit },
+			)->pack();
+
+	my @color = qw( yellow cyan magenta );
+	my @title = qw( 黄色 シアン マゼンタ );	# なぜにデコードが必要ない？
+	my @radio;
+	foreach my $num (1..3) {
+		push @radio, $mw->Radiobutton(
+				-text => decode('utf8', $color[$num-1]),	# チェック欄への文字列記載処理。
+				-value => $color[$num-1],	# このラジオボタンに保持する値の設定。
+				-variable => \$globalColor,	# このラジオボタンが選択された場合に、保持している値をこの変数に代入する。
+				#-command => [\&colorChange, $radio, ],	# 左クリック時に呼び出す関数ポインタ設定(無名関数)
+				-command => [\&colorChange, $mw, ],	# 左クリック時に呼び出す関数ポインタ設定(無名関数)
+			)->pack();
+	}
+	$radio[1]->invoke();	# シアンのラジオボタンを有効化(ゆえに、その関数を実行しているため、色が変わる)。
+	MainLoop;
+}
+&radioButtonWidget();
+
+sub colorChange() {
+	my $mw = shift;
+	#my $color = shift;
+	#$widget->foreground( $color );
+	#$mw->configure( -foreground => $color );
+	#$mw->configure( -background => $color );
+	$mw->configure( -background => $globalColor );
+}
+```
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
