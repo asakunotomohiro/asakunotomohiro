@@ -15377,22 +15377,32 @@ use v5.24;
 use Tk;
 use Encode qw(decode);
 
-sub generalButtonWidget() {
+sub commonOptionWidget() {
 	my $mw = MainWindow->new;
 	$mw->title(decode('utf8', "基本ボタン(usePack)"));
 
 	# 以下、ウィジェット生成。
 	my $string = "終了";
 	my $text = decode('utf8', $string);
-	my $button = $mw->Button(
-			-textvariable => \$text,
-			-highlightthickness => 30,	←☆強調表示用枠の太さ設定
-			#-highlightcolor => 'blue',	# その部分に色を付ける。
+	my @button;
+	my @focusColor = qw( red green blue );
+	my @backfColor = qw( yellow cyan magenta );
+	foreach my $num (1..3) {
+		$string = "終了" . (10*$num);
+		$text = decode('utf8', $string);
+		#$text = decode('utf8', $string);
+		push @button, $mw->Button(
+			#-textvariable => \$text,
+			-text => $text,
+			-highlightthickness => ($num * 10),#	←☆強調表示用枠の太さ設定
+			-highlightbackground => $backfColor[$num-1],	# その部分に色を付ける(非フォーカス時に有効)。
+			-highlightcolor => $focusColor[$num-1],	# その部分に色を付ける(フォーカス時のみ有効)。
 			-command => sub { $mw->destroy },
 		)->pack();
+	}
 	MainLoop;
 }
-&generalButtonWidget();
+&commonOptionWidget();
 ```
 この太さ部分もボタンの一部のようで、ここをクリックするだけでもボタン押下になる。  
 また、[フォーカス設定(takefocus)](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)の設定値を0(フォーカス不可)にしていなければ、今回の太さを0にすべきではない。  
