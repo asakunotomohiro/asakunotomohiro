@@ -16447,6 +16447,20 @@ sub widget() {
 &widget();
 ```
 
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * state  
+    ※チェックボタンウィジェット全般に影響する。  
+  * selectimage  
+    ※インジケータのみ対象。  
+  * selectcolor  
+  * インジケータの状態管理  
+    * onvalue  
+    * offvalue  
+    * indicatoron  
+    * variable  
+
 * メソッド一覧  
   * select  
   * deselect  
