@@ -16447,6 +16447,13 @@ sub widget() {
 &widget();
 ```
 
+* メソッド一覧  
+  * select  
+  * deselect  
+  * toggle
+  * flash  
+  * invoke  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
