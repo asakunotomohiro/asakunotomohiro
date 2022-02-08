@@ -16426,7 +16426,9 @@ sub generalButtonWidget() {
 様式：
 `$mainWindow->Checkbutton( オプションなど )->packなど;`  
 
-チェック欄のクリックなどにより、紐付けている値のOn/Offを切り替える。  
+インジケータへの項目にチェックを入れることで、On/Offを切り替える。  
+そこに紐付けている変数値が切り替わる。  
+複数の項目にチェックが可能。  
 
 以下プログラム例）
 ```perl
@@ -16552,7 +16554,8 @@ sub widget() {
 様式：
 `$mainWindow->Radiobutton( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+チェックボタンのように、インジケータへの項目にチェックを入れる。  
+複数の中から1つの項目だけにチェックが可能。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
