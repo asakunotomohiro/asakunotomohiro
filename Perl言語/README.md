@@ -16424,6 +16424,29 @@ sub generalButtonWidget() {
 
 チェック欄のクリックなどにより、紐付けている値のOn/Offを切り替える。  
 
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	$mw->Checkbutton(
+		-text => decode('utf8', 'チェックボタン'),
+		-command => sub {
+				say '終了ボタン押下確認。';
+				$mw->destroy;
+			},
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
