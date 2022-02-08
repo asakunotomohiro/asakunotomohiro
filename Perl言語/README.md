@@ -16694,6 +16694,12 @@ sub colorChange() {
     * variable  
       ラジオボタンが選択されたときに紐付ける変数の設定。  
 
+* メソッド一覧  
+  * select  
+  * deselect  
+  * flash  
+  * invoke  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
