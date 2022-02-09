@@ -16805,6 +16805,26 @@ sub colorChange() {
   * **-state**オプションなし。  
   * **-command**オプションなし。  
 
+以下、プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "ラベルウィジェット(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $check = $mw->Label(
+			-text => decode('utf8', 'ラベルウィジェット'),
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+ラベルしか配置していないという・・・。  
+
 * オプション一覧  
   * 共通オプション  
     * font
