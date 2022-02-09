@@ -15027,7 +15027,8 @@ sub guiPlace() {
   * 基本ボタン以外。  
     * [x] [チェックボタン](#practicaluseTkwidgetscompendiumnormalcheckbutton)2022/02/08  
     * [x] [ラジオボタン](#practicaluseTkwidgetscompendiumnormalradiobutton)2022/02/09  
-    * [ ] [メニューボタン](#practicaluseTkwidgetscompendiumnormalmenubutton)  
+  * [ ] [メニュー](#practicaluseTkwidgetscompendiumnormalmenubutton)  
+    * [ ] メニューボタン  
   * [ ] [ラベル](#practicaluseTkwidgetscompendiumnormallabel)  
   * [ ] [エントリ](#practicaluseTkwidgetscompendiumnormalentry)  
   * [ ] [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)  
@@ -16706,11 +16707,22 @@ sub colorChange() {
 
 
 <a name="practicaluseTkwidgetscompendiumnormalmenubutton"></a>
-#### メニューボタンウィジェット
-様式：
-`$mainWindow->Menubutton( オプションなど )->packなど;`  
+#### メニューウィジェット
+※勘違いしていたが、メニューウィジェットに、メニューボタンウィジェットがある。  
 
-ウィジェットの説明。  
+項目を一覧にまとめたウィジェット群であり、1項目1行の間隔で積み上げる。  
+言語化するのは辛いが、プログラマーであり、パソコン使いであれば普通に理解している内容を作成できる。  
+また、作成できる種類は以下がある。  
+
+* 作成可能メニュー例）  
+  * アプリケーションの上段に、ファイル・編集・ヘルプなどの各メニュー作成が可能。  
+  * 右クリックからメニューを表示し、その中に利用可能な項目一覧を作成できる。  
+
+メニューに表示する各項目には、関数ポインタを紐付けられる。  
+
+今までジオメトリマネージャを使ってきたが、今回のメニューには付けられない。  
+その代わりに、postと呼ばれるメソッドを使う。  
+
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
