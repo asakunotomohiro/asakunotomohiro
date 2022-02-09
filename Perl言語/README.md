@@ -16871,6 +16871,8 @@ sub colorChange() {
 
 <a name="practicaluseTkwidgetscompendiumnormallabeloption"></a>
 ##### ラベルウィジェット-オプション
+ラベルウィジェットには独自のオプションがない。  
+むしろ、通常オプションすら一部ない。  
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
