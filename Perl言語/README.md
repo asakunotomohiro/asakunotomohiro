@@ -15030,7 +15030,7 @@ sub guiPlace() {
   * [ ] [メニュー](#practicaluseTkwidgetscompendiumnormalmenu)  
     * [ ] [メニューボタン](#practicaluseTkwidgetscompendiumnormalmenubutton)  
     * [ ] [オプションメニュー](#practicaluseTkwidgetscompendiumnormalmenuwidgetoption)  
-  * [ ] [ラベル](#practicaluseTkwidgetscompendiumnormallabel)  
+  * [x] [ラベル](#practicaluseTkwidgetscompendiumnormallabel)2022/02/09  
   * [ ] [エントリ](#practicaluseTkwidgetscompendiumnormalentry)  
   * [ ] [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)  
   * [ ] [スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)  
@@ -16793,17 +16793,116 @@ sub colorChange() {
 様式：
 `$mainWindow->Label( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+一般的には、他のウィジェトヘの説明促し用に使う。  
+そのため、見かけをフラットにしたボタンウィジェットに似てはいるが、フォーカスが移ることも無ければ、クリックしたところで動きがあるわけでもない。  
+何もせず、ただただ文字列もしくは画像を表示するだけに留めるウィジェットである。  
+
+さらに具体的な何も出来なさを説明する。  
+
+* できないこと一覧。  
+  * 強調表示枠なし(任意付け可)
+    highlightXXX
+  * フォーカス移動なし
+    takefocus
+  * 具体的なオプション無し一覧。  
+    * state
+      状態設定  
+      disabledforeground(状態無効時用設定)  
+    * command
+      関数ポインタ呼び出し。  
+    * マウスオーバ設定
+      activeforeground
+      activebackground  
+
+以下、プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "ラベルウィジェット(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $check = $mw->Label(
+			-text => decode('utf8', 'ラベルウィジェット'),
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+ラベルしか配置していないという・・・。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormallabeloption"></a>
 ##### ラベルウィジェット-オプション
+ラベルウィジェットには独自のオプションがない。  
+むしろ、通常オプションすら一部ない。  
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+      ウィジェットへの表示文字列フォント設定。  
+    * wraplength
+      1行分の表示可能最大文字数の設定。  
+    * anchor
+      文字列の表示位置の指定設定。  
+      デフォルト値center。  
+    * justify
+      段落書式属性設定。  
+      デフォルト値center。  
+    * padx
+      ウィジェット内の左右に余白を設ける設定。  
+    * pady
+      ウィジェット内の上下に余白を設ける設定。  
+    * text
+      通常のテキスト表示設定。  
+    * textvariable
+      再描画用テキスト表示設定。  
+    * underline
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
+      デフォルト値-1(無効)。  
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * bitmap
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+    * relief
+      ウィジェット枠の種類設定。  
+      デフォルト値flat。  
+    * borderwidth
+      ウィジェット枠の太さ設定。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での高さ設定  
+    * width
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
+    * foreground
+      表示テキストの色設定。  
+    * background
+      ウィジェットの背景色設定。  
+    * highlightthickness
+      ウィジェット枠の強調表示用太さ設定。  
+      デフォルト値0(太さなし)。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカス有)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカス無)。  
+    * activeforeground
+      項目なし。  
+    * activebackground
+      項目なし。  
+    * disabledforeground
+      項目なし。  
+    * state
+      項目なし。  
+    * takefocus
+      フォーカス所持可否設定。  
+      デフォルト値0(フォーカスなし)。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
