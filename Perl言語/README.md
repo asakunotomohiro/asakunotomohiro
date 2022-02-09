@@ -12891,6 +12891,15 @@ Perlでは、オーバーローディング可能であり、**overload**プラ�
 別名：？  
 
 
+<a name="objectorientedPerl4894713004oneOverride"></a>
+##### オーバーライドとは
+同名のメソッド(関数)を定義すること。  
+親クラスのメソッドを子クラスで定義した場合、子クラスのメソッドが使われ、親クラスの同名メソッドは呼び出されない。  
+もし、呼び出す場合は、親クラスの同名クラスだという明示した呼び出し方が必要になる。  
+
+別名：？  
+
+
 <a name="objectorientedPerl4894713004oneInterface"></a>
 ##### インタフェイスとは
 残念なことに、基本的には、[tie変数](#practicalusetiemagically)の[ハッシュ](#practicalusetiemagicallytiemishmash)を用いて実装するそうだ。  
