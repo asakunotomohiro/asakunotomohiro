@@ -38,7 +38,8 @@ sub tomohiro() {
 	my $pkgname = ref $pkg;
 
 	#&package::asakunotomohiro::tomohiro($pkg);	# 親クラスのメソッドを呼び出している(間違った呼び出し方法)。
-	$pkg->package::asakunotomohiro::tomohiro(@_);	# 親クラスのメソッドを呼び出している(改善した呼び出し方法ではあるが、改善余地はまだある)。
+	#$pkg->package::asakunotomohiro::tomohiro(@_);	# 親クラスのメソッドを呼び出している(改善した呼び出し方法ではあるが、改善余地はまだある)。
+	$pkg->SUPER::tomohiro;	# 親クラスのメソッドを呼び出している(本来のオーバーライドプログラム)。
 	say "$pkgnameでの実行(オーバーライド)";		# 親クラスのメソッドにない処理を追加している。
 }
 
