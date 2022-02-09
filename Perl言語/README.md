@@ -15027,8 +15027,9 @@ sub guiPlace() {
   * 基本ボタン以外。  
     * [x] [チェックボタン](#practicaluseTkwidgetscompendiumnormalcheckbutton)2022/02/08  
     * [x] [ラジオボタン](#practicaluseTkwidgetscompendiumnormalradiobutton)2022/02/09  
-  * [ ] [メニュー](#practicaluseTkwidgetscompendiumnormalmenubutton)  
-    * [ ] メニューボタン  
+  * [ ] [メニュー](#practicaluseTkwidgetscompendiumnormalmenu)  
+    * [ ] [メニューボタン](#practicaluseTkwidgetscompendiumnormalmenubutton)  
+    * [ ] [オプションメニュー](#practicaluseTkwidgetscompendiumnormalmenuoption)  
   * [ ] [ラベル](#practicaluseTkwidgetscompendiumnormallabel)  
   * [ ] [エントリ](#practicaluseTkwidgetscompendiumnormalentry)  
   * [ ] [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)  
@@ -16706,7 +16707,7 @@ sub colorChange() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormalmenubutton"></a>
+<a name="practicaluseTkwidgetscompendiumnormalmenu"></a>
 #### メニューウィジェット
 ※勘違いしていたが、メニューウィジェットに、メニューボタンウィジェットがある。  
 
@@ -16727,8 +16728,30 @@ sub colorChange() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
+<a name="practicaluseTkwidgetscompendiumnormalmenubutton"></a>
+##### メニューボタンウィジェット
+様式：
+`$mainWindow->Menubutton( オプションなど )->packなど;`  
+
+
 <a name="practicaluseTkwidgetscompendiumnormalmenubuttonoption"></a>
-##### メニューボタンウィジェット-オプション
+###### メニューボタンウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmenuoption"></a>
+##### オプションメニューウィジェット
+様式：
+``  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmenuoptionoption"></a>
+###### オプションメニューウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
