@@ -12899,6 +12899,70 @@ Perlでは、オーバーローディング可能であり、**overload**プラ�
 
 別名：？  
 
+以下、プログラム例）
+```perl
+use v5.24;
+
+package parent;
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+
+	# 以下、無名関数リファレンスを指定パッケージにブレスする。
+	bless [@_], $pkg;	# 第2引数必須。
+}
+
+sub speak() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+	my $pkgname = ref $pkg;
+
+	say "\L\u$pkgname\E：配列内容出力。";
+	for my $value ( @$pkg ) {
+		say "\t$value";
+	}
+}
+
+package child;
+our @ISA = qw( parent );	# 継承作業。
+
+sub speak() {
+	# オーバーライド
+	my $pkg = shift;	# 第1引数：パッケージ名
+	my $pkgname = ref $pkg;
+
+	$pkg->SUPER::speak(@_);	# 親クラスのメソッドを呼び出している(引数渡し)。	←☆@_を付けない場合も出力結果は変わらなかった。
+	# 以下、親クラスのメソッドにない処理を追加している。
+	say "\l\U$pkgname\Eでの実行(オーバーライド)終了。";
+}
+
+package main;
+sub main() {
+	# 親クラスを直接呼ぶ。
+	my $objectParent = new parent( qw(本日は 晴天なり。 転職活動日なり。) );
+	$objectParent->speak();
+	#	以下、出力結果。
+			#Parent：配列内容出力。
+			#	本日は
+			#	晴天なり。
+			#	転職活動日なり。
+
+	# 子クラスのメソッドを呼ぶ。
+	my $objectChild = new child( qw(履歴書 送付 実施 未実施) );
+	$objectChild->speak();
+	#	以下、出力結果。
+			#Child：配列内容出力。
+			#	履歴書
+			#	送付
+			#	実施
+			#	未実施
+			#cHILDでの実行(オーバーライド)終了。
+}
+main();
+```
+引数の渡し方に問題があるのか、継承方法に問題があるのか分からないが、小さいプログラムでは引数を渡さない方法が分からない。  
+
+todo:
+@_なしの場合の引数を渡さない方法を調べる。  
+
 
 <a name="objectorientedPerl4894713004oneInterface"></a>
 ##### インタフェイスとは
