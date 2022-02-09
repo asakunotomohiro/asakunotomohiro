@@ -15029,7 +15029,7 @@ sub guiPlace() {
     * [x] [ラジオボタン](#practicaluseTkwidgetscompendiumnormalradiobutton)2022/02/09  
   * [ ] [メニュー](#practicaluseTkwidgetscompendiumnormalmenu)  
     * [ ] [メニューボタン](#practicaluseTkwidgetscompendiumnormalmenubutton)  
-    * [ ] [オプションメニュー](#practicaluseTkwidgetscompendiumnormalmenuoption)  
+    * [ ] [オプションメニュー](#practicaluseTkwidgetscompendiumnormalmenuwidgetoption)  
   * [ ] [ラベル](#practicaluseTkwidgetscompendiumnormallabel)  
   * [ ] [エントリ](#practicaluseTkwidgetscompendiumnormalentry)  
   * [ ] [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)  
@@ -16728,14 +16728,42 @@ sub colorChange() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
+<a name="practicaluseTkwidgetscompendiumnormalmenuwidgetoption"></a>
+###### メニューウィジェット-オプション
+基本的には、[メニューボタンウィジェット](#practicaluseTkwidgetscompendiumnormalmenubutton)の[オプション](#practicaluseTkwidgetscompendiumnormalmenubuttonoption)と同じだが、違う箇所ももちろんある。  
+その相違をここでまとめる。  
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
 <a name="practicaluseTkwidgetscompendiumnormalmenubutton"></a>
 ##### メニューボタンウィジェット
 様式：
 `$mainWindow->Menubutton( オプションなど )->packなど;`  
 
+メニューボタンには、  
+　チェックボタンを付けられる。  
+　ラジオボタンを付けられる。  
+　子メニューを付けられる。
+特徴がある(それぞれ関数ポインタを付けられる・・・はず)。  
+
 
 <a name="practicaluseTkwidgetscompendiumnormalmenubuttonoption"></a>
 ###### メニューボタンウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmenubuttonoptionbutton"></a>
+###### メニューボタンウィジェットのボタン-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
