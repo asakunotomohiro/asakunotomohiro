@@ -17119,6 +17119,17 @@ sub widget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
+<a name="practicaluseTkwidgetscompendiumnormalcanvascoordinate"></a>
+##### キャンバスウィジェット-座標
+キャンバスの座標は、左上が(0, 0)の起点になる。  
+x座標の場合は、右に大きくなる場合は正値を使い、左に大きくなる場合は負値を使う。  
+y座標の場合は、下に移動することになるため、負値を使うことになる。  
+
+また、座標の移動[単位](#practicaluseTksummarydenomination)を指定することもできる。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
 <a name="practicaluseTkwidgetscompendiumnormalcanvasoption"></a>
 ##### キャンバスウィジェット-オプション
 
