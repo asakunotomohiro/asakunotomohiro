@@ -17117,6 +17117,8 @@ sub widget() {
 そのため、理由がない場合は、[スクロールウィジェット](#practicaluseTkwidgetscompendiumnormalscrolled)からの生成をするのがいい。  
 しかし、その場合は、[バインディング](#practicaluseTkwidgetscompendiumnormalcanvasbind)方法に一手間かかる。  
 
+キャンバス内部に作成する部品類には、円弧・ビットマップ・イメージ・線・矩形・楕円・多角形・文字列があり、これらを[図形](#practicaluseTkwidgetscompendiumnormalcanvasfigurecontent)と称する。  
+
 * **キャンバス**ウィジェットオプション一覧  
   * 共通ウィジェット  
     * font
@@ -17175,7 +17177,7 @@ sub widget() {
       フォーカス所持可否設定。  
       デフォルト値undef。  
   * closeenough  
-    カーソルが図形アイテム内部への判定最大距離設定。  
+    カーソルが図形内部への干渉判定に対する最大距離設定。  
   * confine  
     設定値が1の場合、キャンバスの表示可能領域は**-scrollregion**指定の領域に制限される。  
     デフォルト値1。  
@@ -17205,6 +17207,17 @@ sub widget() {
     垂直方向へのスクロール時に呼ばれる関数ポインタ設定。  
   * yscrollincrement
     垂直方向の矢印クリック時のキャンバス移動距離設定。  
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurecontent"></a>
+* 図形一覧  
+  * 円弧(arc)  
+  * ビットマップ(bitmap)  
+  * イメージ(image)  
+  * 線(line)  
+  * 矩形(rectangle)  
+  * 楕円(oval)  
+  * 多角形(polygon)  
+  * 文字列(text)  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
