@@ -17317,6 +17317,26 @@ $realCanvas->canvasBind("<Button-1>", sub { print "bind\n"; });
 <a name="practicaluseTkwidgetscompendiumnormalcanvasfigurebitmap"></a>
 ##### キャンバスウィジェット-図形-ビットマップ
 図形生成様式：
+`$item = $canvas->createBitmap( x, y, -bitmap =>ビットマップ画像 ,オプション, );`  
+
+ビットマップ表示用メソッド。  
+**-bitmap**オプションは任意だが、付けない場合何も表示されないため、何のために生成したのか分からなくなるだろう。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * anchor  
+    辺の中心もしくは中央を指定xy座標に配置する。  
+    デフォルト値center。  
+  * bitmap  
+    組み込みビットマップもしくは自前のビットマップを指定する。  
+  * foreground  
+    ピクセル値が1の場所で使用される前景色の設定。  
+    デフォルト値黒色。  
+  * background  
+    ピクセル値が0の場所で使用される背景色の設定。  
+    デフォルト値透明。  
+  * tags  
+    タグ名の割り当て設定。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
