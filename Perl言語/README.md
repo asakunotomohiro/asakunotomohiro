@@ -17006,6 +17006,34 @@ sub widget() {
   * xscrollcommand  
     左右へのスクロール時に呼び出す関数ポインタ設定。  
 
+* メソッド一覧。  
+  * get()  
+    textvariableオプションと同じだが、今回の場合は、必ず取得できる。  
+  * insert()  
+    文字列の挿入。  
+    以下、その添え字の指定(第1引数に指定)。  
+    * n(任意の整数)  
+    * insert  
+    * sel.first  
+    * sel.last  
+    * end  
+    * anchor  
+    * @x  
+  * delete  
+  * icursor  
+  * index  
+  * scanMark  
+  * scanDragto  
+  * selectionAdjust  
+  * selectionClear  
+  * selectionFrom  
+  * selectionPresent  
+  * selectionRange  
+  * selectionTo  
+  * xview  
+  * xviewMoveto  
+  * xviewScroll  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
