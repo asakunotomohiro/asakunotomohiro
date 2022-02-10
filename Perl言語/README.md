@@ -15031,7 +15031,7 @@ sub guiPlace() {
     * [ ] [メニューボタン](#practicaluseTkwidgetscompendiumnormalmenubutton)  
     * [ ] [オプションメニュー](#practicaluseTkwidgetscompendiumnormalmenuwidgetoption)  
   * [x] [ラベル](#practicaluseTkwidgetscompendiumnormallabel)2022/02/09  
-  * [ ] [エントリ](#practicaluseTkwidgetscompendiumnormalentry)  
+  * [x] [エントリ](#practicaluseTkwidgetscompendiumnormalentry)2022/02/10  
   * [ ] [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)  
   * [ ] [スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)  
   * [ ] [リストボックス](#practicaluseTkwidgetscompendiumnormallistbox)  
@@ -16912,7 +16912,84 @@ sub widget() {
 様式：
 `$mainWindow->Entry( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+キーボードから入力受け付け用ウィジェットのひとつ。  
+そして、入力後に、ボタン押下を起爆剤として入力後の文字列などを処理する。  
+入力できない文字が無いため、処理内容で文字列内容を捌く必要が出てくる。  
+入力中を検知して処理することもできるが、その対処は莫大な労力になるため、おすすめしない。  
+
+ボタンなどのクリックによって処理が走るウィジェットに比べれば複雑な処理が要求される。  
+しかし、テキストウィジェットやキャンバスウィジェットよりは単純でもある。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "エントリ(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '空';
+
+	# 以下、ウィジェット生成。
+		# エントリウィジェット。
+	my $entry = $mw->Entry(
+					-takefocus => 1,
+					-justify => 'right',	# 入力文字列を右揃え。
+			)->pack();
+
+		# ボタン。
+	my $button = $mw->Button(
+				-textvariable => \$textButton,
+				-command => sub {
+								my $string = $entry->get();
+								$output = $string;
+							},
+			)->pack();
+
+		# ラベル(エントリへの入力文字列をボタン押下によりここに表示する)。
+	$output = decode('utf8', $output);
+	my $label = $mw->Label(
+			-textvariable => \$output,
+		)->pack();
+
+	MainLoop;
+	say "終了。";
+}
+&widget();
+```
+残念なのは、日本語入力できないこと。  
+[Go言語](https://go.dev)の[fyne](https://github.com/fyne-io/fyne)と同等のゴミ・・・もとい、ゴミ・・・もとい・・・役立たず。  
+私が理解していないだけだろうけど。  
+
+* メソッド一覧。  
+  * get()  
+    textvariableオプションと同じだが、今回の場合は、必ず取得できる。  
+  * insert()  
+    文字列の挿入。  
+    以下、その添え字の指定(第1引数に指定)。  
+    * n(任意の整数)  
+    * insert  
+    * sel.first  
+    * sel.last  
+    * end  
+    * anchor  
+    * @x  
+  * delete  
+  * icursor  
+  * index  
+  * scanMark  
+  * scanDragto  
+  * selectionAdjust  
+  * selectionClear  
+  * selectionFrom  
+  * selectionPresent  
+  * selectionRange  
+  * selectionTo  
+  * xview  
+  * xviewMoveto  
+  * xviewScroll  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -16923,6 +17000,88 @@ sub widget() {
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+      ウィジェットへの表示文字列フォント設定。  
+    * wraplength
+      項目なし。  
+    * anchor
+      項目なし。  
+    * justify
+      段落書式属性設定。  
+      デフォルト値left。  
+    * padx
+      項目なし。  
+    * pady
+      項目なし。  
+    * text
+      項目なし。  
+    * textvariable
+      再描画用テキスト表示設定。  
+    * underline
+      項目なし。  
+    * image
+      項目なし。  
+    * bitmap
+      項目なし。  
+    * relief
+      ウィジェット枠の種類設定。  
+      デフォルト値sunken。  
+    * borderwidth
+      ウィジェット枠の太さ設定。  
+      デフォルト値2。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      項目なし。  
+    * width
+      文字列の場合は文字単位での幅設定  
+    * foreground
+      表示テキストの色設定。  
+    * background
+      ウィジェットの背景色設定。  
+    * highlightthickness
+      ウィジェット枠の強調表示用太さ設定。  
+      デフォルト値2。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
+    * activeforeground
+      項目なし。  
+    * activebackground
+      項目なし。  
+    * disabledforeground
+      項目なし。  
+    * state
+      反応状態の設定(押下可能かどうかを決める)。  
+      デフォルト値normal。  
+    * takefocus
+      フォーカス所持可否設定。  
+      デフォルト値undef。  
+  * exportselection  
+    真の場合、選択文字列がウィンドウシステムのクリップボードに書き出す。  
+    デフォルト値1。  
+  * insertbackground  
+    入力カーソルの色設定。  
+  * insertborderwidth  
+    入力カーソル枠の太さ設定。  
+  * insertwidth  
+    入力カーソル幅の設定。  
+    デフォルト値2。  
+  * insertontime  
+    入力カーソル点滅時の点時間設定。  
+  * insertofftime  
+    入力カーソル点滅時の滅時間設定。  
+  * selectforeground  
+    選択テキストの色設定。  
+  * selectbackground  
+    選択テキストの背景色設定。  
+  * selectborderwidth  
+    強調表示枠の太さ設定。  
+  * show  
+    入力文字に置き換える文字設定。  
+  * xscrollcommand  
+    左右へのスクロール時に呼び出す関数ポインタ設定。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
