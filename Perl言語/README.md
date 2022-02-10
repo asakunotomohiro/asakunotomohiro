@@ -17130,6 +17130,21 @@ y座標の場合は、下に移動することになるため、負値を使う�
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
+<a name="practicaluseTkwidgetscompendiumnormalcanvasscroll"></a>
+##### キャンバスウィジェット-スクロール可能領域
+スクロール可能領域とは、ユーザの可視化可能領域のこと・・・ってこと？  
+設定をしない場合、キャンバス外にも移動が可能になる・・・ということ？  
+それはさすがにないだろう。  
+キャンバスを無限の大きさで使えるほど移動できるというということであり、作成した図形などの場所を行方不明になるほどの移動も可能になると言うこと？  
+
+方法不明だが、見えていない場所に図形も作成できる。  
+そして、その図形を見るために、スクロール可能領域を広げる必要があると・・・。  
+その広げる方法は、bboxメソッドを使う。  
+`$canvas->configure( -scrollregion => [ $canvas->bbox("all") ]);`  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
 <a name="practicaluseTkwidgetscompendiumnormalcanvasoption"></a>
 ##### キャンバスウィジェット-オプション
 
