@@ -17115,6 +17115,7 @@ sub widget() {
 画家用に用意されたウィジェットのようだが、キャンバスの大きさは端末性能に依存する。  
 逆に言えば、無限の大きさを潜在している。  
 そのため、理由がない場合は、[スクロールウィジェット](#practicaluseTkwidgetscompendiumnormalscrolled)からの生成をするのがいい。  
+しかし、その場合は、[バインディング](#practicaluseTkwidgetscompendiumnormalcanvasbind)方法に一手間かかる。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -17141,6 +17142,24 @@ y座標の場合は、下に移動することになるため、負値を使う�
 そして、その図形を見るために、スクロール可能領域を広げる必要があると・・・。  
 その広げる方法は、bboxメソッドを使う。  
 `$canvas->configure( -scrollregion => [ $canvas->bbox("all") ]);`  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasbind"></a>
+##### キャンバスウィジェット-バインディング
+通常のbindメソッドでは不具合が発生する可能性がある。  
+そのため、**Tk::bind**を明示的に呼び出し、使う必要がある(古い呼び出し方法)。  
+`$canvas->Tk::bind("<Button-1>", sub { print "bind\n"; });`  
+また、Tk::bindの代わりに、**SUPER::bind**を使うこともできる。  
+現在(Tk8.0)のバインディングでは、**canvasBind**を使う必要がある。  
+
+そして、キャンバスウィジェットからではなく、スクロールウィジェットからキャンバスを生成した場合は、**Subwidget**メソッドをかます必要がある。  
+```perl
+$canvas = $mainWindow->Scrolled("Canvas");
+$realCanvas = $canvas->Subwidget("canvas");
+$realCanvas->canvasBind("<Button-1>", sub { print "bind\n"; });
+```
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
