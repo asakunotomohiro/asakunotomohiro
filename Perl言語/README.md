@@ -17174,6 +17174,37 @@ sub widget() {
     * takefocus
       フォーカス所持可否設定。  
       デフォルト値undef。  
+  * closeenough  
+    カーソルが図形アイテム内部への判定最大距離設定。  
+  * confine  
+    設定値が1の場合、キャンバスの表示可能領域は**-scrollregion**指定の領域に制限される。  
+    デフォルト値1。  
+  * insertbackground  
+    文字列入力カーソルの背後領域の色設定。  
+  * insertborderwidth  
+    入力カーソル枠の太さ設定。  
+  * insertontime  
+    入力カーソル点滅時の点時間設定。  
+  * insertofftime  
+    入力カーソル点滅時の滅時間設定。  
+  * insertwidth  
+    入力カーソル幅の設定。  
+  * scrollregion  
+    ユーザによるスクロール可能領域設定。  
+  * selectborderwidth  
+    選択領域枠の太さ設定。  
+  * selectforeground  
+    選択文字列の色設定。  
+  * selectbackground  
+  * 選択文字列の背景色設定。  
+  * xscrollcommand  
+    水平方向へのスクロール時に呼ばれる関数ポインタ設定。  
+  * xscrollincrement  
+    水平方向の矢印クリック時のキャンバス移動距離設定。  
+  * yscrollcommand  
+    垂直方向へのスクロール時に呼ばれる関数ポインタ設定。  
+  * yscrollincrement
+    垂直方向の矢印クリック時のキャンバス移動距離設定。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
