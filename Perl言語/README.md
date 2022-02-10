@@ -15032,8 +15032,8 @@ sub guiPlace() {
     * [ ] [オプションメニュー](#practicaluseTkwidgetscompendiumnormalmenuwidgetoption)  
   * [x] [ラベル](#practicaluseTkwidgetscompendiumnormallabel)2022/02/09  
   * [x] [エントリ](#practicaluseTkwidgetscompendiumnormalentry)2022/02/10  
-  * [ ] [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)  
   * [ ] [スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)  
+  * [ ] [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)  
   * [ ] [リストボックス](#practicaluseTkwidgetscompendiumnormallistbox)  
   * [ ] [テキスト](#practicaluseTkwidgetscompendiumnormaltext)  
   * [ ] [スケール](#practicaluseTkwidgetscompendiumnormalscale)  
@@ -17086,27 +17086,6 @@ sub widget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormalcanvas"></a>
-#### キャンバスウィジェット
-様式：
-`$mainWindow->Canvas( オプションなど )->packなど;`  
-`$mainWindow->Scrolled('Canvas', オプションなど )->packなど;`  
-
-ウィジェットの説明。  
-
-[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
-
-
-<a name="practicaluseTkwidgetscompendiumnormalcanvasoption"></a>
-##### キャンバスウィジェット-オプション
-
-* オプション一覧  
-  ※以下、ハイフン記号省略。  
-  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
-
-[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
-
-
 <a name="practicaluseTkwidgetscompendiumnormalscrolled"></a>
 #### スクロールバーウィジェット
 様式：
@@ -17119,6 +17098,29 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalscrolledoption"></a>
 ##### スクロールバーウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvas"></a>
+#### キャンバスウィジェット
+様式：
+`$mainWindow->Canvas( オプションなど )->packなど;`  
+`$mainWindow->Scrolled('Canvas', オプションなど )->packなど;`  
+
+画家用に用意されたウィジェットのようだが、キャンバスの大きさは端末性能に依存する。  
+逆に言えば、無限の大きさを潜在している。  
+そのため、理由がない場合は、[スクロールウィジェット](#practicaluseTkwidgetscompendiumnormalscrolled)からの生成をするのがいい。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasoption"></a>
+##### キャンバスウィジェット-オプション
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
