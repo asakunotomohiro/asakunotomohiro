@@ -17344,6 +17344,20 @@ $realCanvas->canvasBind("<Button-1>", sub { print "bind\n"; });
 <a name="practicaluseTkwidgetscompendiumnormalcanvasfigureimage"></a>
 ##### キャンバスウィジェット-図形-イメージ
 図形生成様式：
+`$item = $canvas->createImage(x, y, -image => イメージ画像, オプション, );`  
+
+ビットマップと同じようにイメージ画像を利用することができる。  
+**-image**オプションを付けない場合も何も表示されない挙動は同じ。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * image  
+    イメージ画像のリファレンスを指定する([共通オプション参照](#practicaluseTkwidgetscompendiumnormalbuttonoptionimage))。  
+  * anchor  
+    辺の中心もしくは中央を指定xy座標に配置する。  
+    デフォルト値center。  
+  * tags  
+    タグ名の割り当て設定。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
