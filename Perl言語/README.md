@@ -17210,14 +17210,15 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasfigurecontent"></a>
 * 図形一覧  
-  * 円弧(arc)  
-  * ビットマップ(bitmap)  
-  * イメージ(image)  
-  * 線(line)  
-  * 矩形(rectangle)  
-  * 楕円(oval)  
-  * 多角形(polygon)  
-  * 文字列(text)  
+  キャンバスに、以下の図形を利用(生成)する(生成名は、**createXXX**となる)。  
+  * [円弧(arc)](#practicaluseTkwidgetscompendiumnormalcanvasfigurearc)  
+  * [ビットマップ(bitmap)](#practicaluseTkwidgetscompendiumnormalcanvasfigurebitmap)  
+  * [イメージ(image)](#practicaluseTkwidgetscompendiumnormalcanvasfigureimage)  
+  * [線(line)](#practicaluseTkwidgetscompendiumnormalcanvasfigureline)  
+  * [矩形(rectangle)](#practicaluseTkwidgetscompendiumnormalcanvasfigurerectangle)  
+  * [楕円(oval)](#practicaluseTkwidgetscompendiumnormalcanvasfigureoval)  
+  * [多角形(polygon)](#practicaluseTkwidgetscompendiumnormalcanvasfigurepolygon)  
+  * [文字列(text)](#practicaluseTkwidgetscompendiumnormalcanvasfiguretext)  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -17272,6 +17273,92 @@ $realCanvas->canvasBind("<Button-1>", sub { print "bind\n"; });
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurearc"></a>
+##### キャンバスウィジェット-図形-円弧
+図形生成様式：
+`$item = $canvas->createArc(x1, y1, x2, y2, オプション)`  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * extent  
+    円弧の長さを角度で指定する。  
+    デフォルト値90°。  
+  * fill  
+    指定色の塗りつぶし設定。  
+    デフォルト値塗りつぶし色無し。  
+  * outline  
+    円弧の輪郭線色変更設定。  
+    デフォルト値黒色。  
+  * outlinestipple  
+    輪郭線をビットマップにするための設定。  
+    デフォルト値実線。  
+  * start  
+    開始点の指定設定。  
+    デフォルト値3時の位置(0°)。  
+  * stipple  
+    指定ビットマップの塗りつぶし設定。  
+    fillオプションの指定必須。  
+  * style  
+    円弧の描画方式設定。  
+    デフォルト値pieslice。  
+  * tags  
+    タグ名の割り当て設定。  
+  * width  
+    輪郭線の太さ設定。  
+    デフォルト値1。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurebitmap"></a>
+##### キャンバスウィジェット-図形-ビットマップ
+図形生成様式：
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigureimage"></a>
+##### キャンバスウィジェット-図形-イメージ
+図形生成様式：
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigureline"></a>
+##### キャンバスウィジェット-図形-線
+図形生成様式：
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurerectangle"></a>
+##### キャンバスウィジェット-図形-矩形
+図形生成様式：
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigureoval"></a>
+##### キャンバスウィジェット-図形-楕円
+図形生成様式：
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurepolygon"></a>
+##### キャンバスウィジェット-図形-多角形
+図形生成様式：
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfiguretext"></a>
+##### キャンバスウィジェット-図形-文字列
+図形生成様式：
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
