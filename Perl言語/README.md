@@ -16981,6 +16981,30 @@ sub widget() {
     * takefocus
       フォーカス所持可否設定。  
       デフォルト値undef。  
+  * exportselection  
+    真の場合、選択文字列がウィンドウシステムのクリップボードに書き出す。  
+    デフォルト値1。  
+  * insertbackground  
+    入力カーソルの色設定。  
+  * insertborderwidth  
+    入力カーソル枠の太さ設定。  
+  * insertwidth  
+    入力カーソル幅の設定。  
+    デフォルト値2。  
+  * insertontime  
+    入力カーソル点滅時の点時間設定。  
+  * insertofftime  
+    入力カーソル点滅時の滅時間設定。  
+  * selectforeground  
+    選択テキストの色設定。  
+  * selectbackground  
+    選択テキストの背景色設定。  
+  * selectborderwidth  
+    強調表示枠の太さ設定。  
+  * show  
+    入力文字に置き換える文字設定。  
+  * xscrollcommand  
+    左右へのスクロール時に呼び出す関数ポインタ設定。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
