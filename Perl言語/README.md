@@ -16920,6 +16920,68 @@ sub widget() {
 ボタンなどのクリックによって処理が走るウィジェットに比べれば複雑な処理が要求される。  
 しかし、テキストウィジェットやキャンバスウィジェットよりは単純でもある。  
 
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * 共通オプション  
+    * font
+      ウィジェットへの表示文字列フォント設定。  
+    * wraplength
+      項目なし。  
+    * anchor
+      項目なし。  
+    * justify
+      段落書式属性設定。  
+      デフォルト値left。  
+    * padx
+      項目なし。  
+    * pady
+      項目なし。  
+    * text
+      項目なし。  
+    * textvariable
+      再描画用テキスト表示設定。  
+    * underline
+      項目なし。  
+    * image
+      項目なし。  
+    * bitmap
+      項目なし。  
+    * relief
+      ウィジェット枠の種類設定。  
+      デフォルト値sunken。  
+    * borderwidth
+      ウィジェット枠の太さ設定。  
+      デフォルト値2。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      項目なし。  
+    * width
+      文字列の場合は文字単位での幅設定  
+    * foreground
+      表示テキストの色設定。  
+    * background
+      ウィジェットの背景色設定。  
+    * highlightthickness
+      ウィジェット枠の強調表示用太さ設定。  
+      デフォルト値2。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
+    * activeforeground
+      項目なし。  
+    * activebackground
+      項目なし。  
+    * disabledforeground
+      項目なし。  
+    * state
+      反応状態の設定(押下可能かどうかを決める)。  
+      デフォルト値normal。  
+    * takefocus
+      フォーカス所持可否設定。  
+      デフォルト値undef。  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
