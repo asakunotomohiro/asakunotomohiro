@@ -17034,6 +17034,51 @@ sub widget() {
   * xviewMoveto  
   * xviewScroll  
 
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "エントリ(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '空';
+
+	# 以下、ウィジェット生成。
+		# エントリウィジェット。
+	my $entry = $mw->Entry(
+					-takefocus => 1,
+					-justify => 'right',	# 入力文字列を右揃え。
+			)->pack(
+				);
+
+		# ボタン。
+	my $button = $mw->Button(
+				-textvariable => \$textButton,
+				#-command => sub { $mw->destroy },
+				-command => sub {
+								my $string = $entry->get();
+								$output = $string;
+							},
+			)->pack();
+
+		# ラベル(エントリへの入力文字列をボタン押下によりここに表示する)。
+	$output = decode('utf8', $output);
+	my $label = $mw->Label(
+			-textvariable => \$output,
+			-justify => 'left',	# 文字列を左揃え。	←☆中央配置になってしまう。
+		)->pack(
+				-fill => 'both',	# x,y方向に広げる。
+			);
+
+	MainLoop;
+	say "終了。";
+}
+&widget();
+```
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
