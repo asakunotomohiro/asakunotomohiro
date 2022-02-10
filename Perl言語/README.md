@@ -17365,6 +17365,40 @@ $realCanvas->canvasBind("<Button-1>", sub { print "bind\n"; });
 <a name="practicaluseTkwidgetscompendiumnormalcanvasfigureline"></a>
 ##### キャンバスウィジェット-図形-線
 図形生成様式：
+`$item = $canvas->createLine(x1, y1, x2, y2, オプション, );`  
+
+1本の線ではなく、複数の線から成り立っているようだが、よく分からない。  
+todo:
+調べる。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * arrow  
+    線の片方もしくは両方を矢印にできる設定。  
+    デフォルト値none。  
+  * arrowshape  
+    **arrow**オプションで表示する矢印の大きさ設定。  
+  * capstyle  
+    線の両端の姿変更設定。  
+    デフォルト値butt。  
+  * joinstyle  
+    線分どうしの結合部分の形状設定。  
+    デフォルト値miter。  
+  * fill  
+    色設定。  
+    デフォルト値黒色。  
+  * smooth  
+    値が1の場合、ベジェスプラインを用いた指定線を曲線として描画する設定。  
+    デフォルト値0。  
+  * splinesteps  
+    **smooth**オプション利用時の曲線をなめらかにする設定。  
+  * stipple  
+    線にビットマップを用いる設定(線が太いほど視認性は上がる)。  
+  * width  
+    線を太くする設定。  
+    デフォルト値1ピクセル。  
+  * tags  
+    タグ名の割り当て設定。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
