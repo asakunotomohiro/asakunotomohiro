@@ -17215,7 +17215,7 @@ sub widget() {
   * [ビットマップ(bitmap)](#practicaluseTkwidgetscompendiumnormalcanvasfigurebitmap)  
   * [イメージ(image)](#practicaluseTkwidgetscompendiumnormalcanvasfigureimage)  
   * [線(line)](#practicaluseTkwidgetscompendiumnormalcanvasfigureline)  
-  * [矩形(rectangle)](#practicaluseTkwidgetscompendiumnormalcanvasfigurerectangle)  
+  * [矩形・長方形(rectangle)](#practicaluseTkwidgetscompendiumnormalcanvasfigurerectangle)  
   * [楕円(oval)](#practicaluseTkwidgetscompendiumnormalcanvasfigureoval)  
   * [多角形(polygon)](#practicaluseTkwidgetscompendiumnormalcanvasfigurepolygon)  
   * [文字列(text)](#practicaluseTkwidgetscompendiumnormalcanvasfiguretext)  
@@ -17404,8 +17404,25 @@ todo:
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasfigurerectangle"></a>
-##### キャンバスウィジェット-図形-矩形
+##### キャンバスウィジェット-図形-矩形(長方形)
 図形生成様式：
+`$item = $canvas->createRectangle(x1, y1, x2, y2, オプション, );`  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * fill  
+    指定色の塗りつぶし設定。  
+    デフォルト値塗りつぶし色無し。  
+  * outline  
+    円弧の輪郭線色変更設定。  
+    デフォルト値黒色。  
+  * stipple  
+    線にビットマップを用いる設定(線が太いほど視認性は上がる)。  
+  * width  
+    線を太くする設定。  
+    デフォルト値1ピクセル。  
+  * tags  
+    タグ名の割り当て設定。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
