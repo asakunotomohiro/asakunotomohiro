@@ -17225,6 +17225,23 @@ sub widget() {
   * [多角形(polygon)](#practicaluseTkwidgetscompendiumnormalcanvasfigurepolygon)  
   * [文字列(text)](#practicaluseTkwidgetscompendiumnormalcanvasfiguretext)  
 
+* キャンバスへの造詣(ゾウケイ)を深める。  
+  * [キャンバスへのウィジェット追加](#practicaluseTkwidgetscompendiumnormalcanvaswidgetinsert)  
+  * [キャンバスウィジェット設定](#practicaluseTkwidgetscompendiumnormalcanvaswidgetoption)  
+  * [キャンバスウィジェットの図形設定](#practicaluseTkwidgetscompendiumnormalcanvaswidgetitemoption)  
+  * [タグ](#practicaluseTkwidgetscompendiumnormalcanvastag)  
+  * [タグ削除](#practicaluseTkwidgetscompendiumnormalcanvastagdel)  
+  * [バウンディングボックスの座標取得](#practicaluseTkwidgetscompendiumnormalcanvasbboxget)  
+  * [座標変換](#practicaluseTkwidgetscompendiumnormalcanvascoordinatetrans)  
+  * [図形の型判定](#practicaluseTkwidgetscompendiumnormalcanvasitemtypejudgment)  
+  * [図形移動](#practicaluseTkwidgetscompendiumnormalcanvasitemmove)  
+  * [図形表示順序](#practicaluseTkwidgetscompendiumnormalcanvasitemorderdisplay)  
+  * [図形削除](#practicaluseTkwidgetscompendiumnormalcanvasitemdel)  
+  * [入力フォーカス設定](#practicaluseTkwidgetscompendiumnormalcanvasiteminputfocus)  
+  * [キャンバスのポストスクリプト出力](#practicaluseTkwidgetscompendiumnormalcanvaspostscript)  
+  * [キャンバスの拡大縮小](#practicaluseTkwidgetscompendiumnormalcanvasexpansionshrink)  
+  * [走査](#practicaluseTkwidgetscompendiumnormalcanvasscanning)  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
@@ -17596,6 +17613,69 @@ $itemId = $canvas->createWindow(x, y, -window => $button);	←☆x,y座標を指
 `$canvas->itemconfigure(tag/$itemId, 設定したいオプション名 => 設定値, );`  
 
 ※オプション名を間違えないこと。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastag"></a>
+##### タグ
+利用可能なメソッド多数。  
+todo:
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastagdel"></a>
+##### タグ削除
+todo:
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasbboxget"></a>
+##### バウンディングボックスの座標取得
+また、出てきた。  
+バウンディングボックス。  
+todo:
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasitemtypejudgment"></a>
+##### 図形の型判定
+todo:
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvascoordinatetrans"></a>
+##### 座標変換
+todo:
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasitemmove"></a>
+##### 図形移動
+todo:
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasitemdel"></a>
+##### 図形削除
+todo:
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasitemorderdisplay"></a>
+##### 図形表示順序
+todo:
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasiteminputfocus"></a>
+##### 入力フォーカス設定
+todo:
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvaspostscript"></a>
+##### キャンバスのポストスクリプト出力
+todo:
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasexpansionshrink"></a>
+##### キャンバスの拡大縮小
+todo:
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasscanning"></a>
+##### 走査
+todo:
 
 
 <a name="practicaluseTkwidgetscompendiumnormallistbox"></a>
