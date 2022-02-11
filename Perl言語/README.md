@@ -17209,10 +17209,13 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalmessage"></a>
 #### メッセージウィジェット
-様式：
+[様式](https://metacpan.org/dist/Tk/view/pod/Message.pod)：
 `$mainWindow->Message( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+[ラベル](#practicaluseTkwidgetscompendiumnormallabel)は、1行表示に特化したウィジェットだった。  
+複数行に渡る場合を想定した作りになっていないため、改行には**\n**記号を用いる必要があった。  
+
+今回のウィジェットでは、通常の文章をそのままウィジェットに表示させることができる。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
