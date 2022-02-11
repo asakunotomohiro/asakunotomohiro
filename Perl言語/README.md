@@ -17525,6 +17525,9 @@ createLineと同じだが、最初と最後の点を結び、枠になってい�
   `$canvas->(tag/$item, 削除の開始位置, [削除の終了位置]);`  
   終了位置を省略した場合、開始位置の文字だけを削除する。  
 
+* カーソル位置の設定。  
+  `$canvas->icursor(tag/$item, 位置 );`  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
