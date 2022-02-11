@@ -37,7 +37,10 @@ sub tomohiro() {
 	my $pkg = shift;	# 第1引数：パッケージ名
 	my $pkgname = ref $pkg;
 
-	&package::asakunotomohiro::tomohiro($pkg);	# 親クラスのメソッドを呼び出している(間違った呼び出し方法)。
+	#&package::asakunotomohiro::tomohiro($pkg);	# 親クラスのメソッドを呼び出している(間違った呼び出し方法)。
+	#$pkg->package::asakunotomohiro::tomohiro(@_);	# 親クラスのメソッドを呼び出している(改善した呼び出し方法ではあるが、改善余地はまだある)。
+	#$pkg->SUPER::tomohiro;	# 親クラスのメソッドを呼び出している(本来のオーバーライドプログラム)引数なし。
+	$pkg->SUPER::tomohiro(@_);	# 親クラスのメソッドを呼び出している(本来のオーバーライドプログラム)shiftで引かれた残りの引数を渡す。
 	say "$pkgnameでの実行(オーバーライド)";		# 親クラスのメソッドにない処理を追加している。
 }
 

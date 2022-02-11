@@ -12337,6 +12337,7 @@ main();
     個々のオブジェクトに属するクラスに応じて、同じメッセージに対して異なった応答を行うことが可能な手段の提供。  
     プログラミング言語によっては、かなりしんどい定義方法になる。  
   * **[オーバーロードとは](#objectorientedPerl4894713004oneOverloading)**  
+  * **[オーバーライドとは](#objectorientedPerl4894713004oneOverride)**  
   * **[インタフェイスとは](#objectorientedPerl4894713004oneInterface)**  
 
 
@@ -12898,6 +12899,70 @@ Perlでは、オーバーローディング可能であり、**overload**プラ�
 もし、呼び出す場合は、親クラスの同名クラスだという明示した呼び出し方が必要になる。  
 
 別名：？  
+
+以下、プログラム例）
+```perl
+use v5.24;
+
+package parent;
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+
+	# 以下、無名配列リファレンスを指定パッケージにブレスする。
+	bless [@_], $pkg;	# blessへの第2引数必須。
+}
+
+sub speak() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+	my $pkgname = ref $pkg;
+
+	say "\L\u$pkgname\E：配列内容出力。";
+	for my $value ( @$pkg ) {
+		say "\t$value";
+	}
+}
+
+package child;
+our @ISA = qw( parent );	# 継承作業。
+
+sub speak() {
+	# オーバーライド
+	my $pkg = shift;	# 第1引数：パッケージ名
+	my $pkgname = ref $pkg;
+
+	$pkg->SUPER::speak(@_);	# 親クラスのメソッドを呼び出している(引数渡し)。	←☆@_を付けない場合も出力結果は変わらなかった(todo: 調べる)。
+	# 以下、親クラスのメソッドに存在しない処理を追加している(ゆえに、オーバーライドする価値がある)。
+	say "\l\U$pkgname\Eでの実行(オーバーライド)終了。";
+}
+
+package main;
+sub main() {
+	# 親クラスを直接呼ぶ。
+	my $objectParent = new parent( qw(本日は 晴天なり。 転職活動日なり。) );
+	$objectParent->speak();
+	#	以下、出力結果。
+			#Parent：配列内容出力。
+			#	本日は
+			#	晴天なり。
+			#	転職活動日なり。
+
+	# 子クラス(オーバーライド済み)メソッドを呼ぶ。
+	my $objectChild = new child( qw(履歴書 送付 実施 未実施) );
+	$objectChild->speak();
+	#	以下、出力結果。
+			#Child：配列内容出力。
+			#	履歴書
+			#	送付
+			#	実施
+			#	未実施
+			#cHILDでの実行(オーバーライド)終了。
+}
+main();
+```
+引数の渡し方に問題があるのか、継承方法に問題があるのか分からないが、小さいプログラムでは引数を渡さない方法が分からない。  
+
+todo:
+@_なしの場合の引数を渡さない方法を調べる。  
 
 
 <a name="objectorientedPerl4894713004oneInterface"></a>
