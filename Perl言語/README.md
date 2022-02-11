@@ -17513,7 +17513,7 @@ createLineと同じだが、最初と最後の点を結び、枠になってい�
   * tags  
     タグ名の割り当て設定。  
 
-* 文字列のインデックス  
+* 文字列の添え字  
   * n(任意の整数)  
   * insert  
   * sel.first  
@@ -17527,6 +17527,9 @@ createLineと同じだが、最初と最後の点を結び、枠になってい�
 
 * カーソル位置の設定。  
   `$canvas->icursor(tag/$item, 位置 );`  
+
+* インデックス情報  
+  `$canvas->index(tag/$item, 添え字 );`  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
