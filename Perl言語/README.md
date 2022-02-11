@@ -17242,6 +17242,31 @@ sub widget() {
   * [キャンバスの拡大縮小](#practicaluseTkwidgetscompendiumnormalcanvasexpansionshrink)  
   * [走査](#practicaluseTkwidgetscompendiumnormalcanvasscanning)  
 
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	$canvas->createLine(
+			10,
+			20,
+			170,
+			190,
+			-arrow => 'last',	# 終点に矢印を付ける(今回の描写では、左上から右下に向かっているように見える)。
+		);
+	MainLoop;
+}
+&widget();
+```
+※線のみ用いる。  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
