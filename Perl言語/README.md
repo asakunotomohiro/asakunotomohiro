@@ -17284,7 +17284,7 @@ sub widget() {
 <a name="practicaluseTkwidgetscompendiumnormaldialog"></a>
 #### ダイアログウィジェット
 様式：
-`$mainWindow->Dialog( オプションなど )->packなど;`  
+`$mainWindow->Dialog( オプションなど );`  
 
 メッセージボックスウィジェットに類似している。  
 そして、違いは、今回ボタンに表示する文字列やビットマップを任意に設定できるところ。  
@@ -17353,6 +17353,44 @@ sub widget() {
     ボタンに表示する文字列設定(無名配列リファレンスを用いること)。  
   * default_button  
     標準でフォーカスするボタンの設定。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::Dialog;	←☆今回これを呼び出す必要があるのは、なぜ？
+use Encode qw(decode);	←☆デコード作業が非常に面倒くさい。
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "ダイアログ(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub {
+				my $ret = $mw->Dialog(	←☆ダイアログウィジェット。
+						-title => decode('utf8', '選択'),	# ダイアログのタイトル。
+						-text => decode('utf8', 'どれを選ぶ？'),	# ダイアログのメッセージ部分。
+						-buttons => [qw(Y N M O end)],	# ボタン(今回5個分)
+					);
+				$ret = $ret->Show;
+				if('Y' eq $ret){	# Yボタン押下の処理。
+					say "$ret：終了";
+					exit;	# ウィンドウ終了。
+				} elsif( 'end' eq $ret ) {	# endボタン押下の処理。
+					say "$ret：終わり";
+					$mw->destroy;	# ウィンドウ終了。
+				} else{	# その他のボタン押下。
+					say $ret;
+				}
+			},
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
