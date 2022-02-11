@@ -17274,6 +17274,25 @@ sub widget() {
   * aspect  
     文字列表示の高さに対する幅の比率を100倍した正整数で指定する。  
 
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "メッセージ(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $message = $mw->Message(
+			-text => decode('utf8', 'テストメッセージ。'),
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
