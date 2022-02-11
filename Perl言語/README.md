@@ -17551,6 +17551,38 @@ createLineと同じだが、最初と最後の点を結び、枠になってい�
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
+<a name="practicaluseTkwidgetscompendiumnormalcanvaswidgetinsert"></a>
+##### キャンバスへのウィジェット追加
+キャンバスに、任意のウィジェットを追加できる。  
+そのためには、キャンバスにウィジェットを追加し、その追加結果を元にしてキャンバスに描く指示を出すことで、キャンバスへの描写が完成する。  
+
+以下、実際の手順例）
+```perl
+$button = $canvas->Button(
+                    -text => "追加ボタン",
+                    -command => sub { $mw->destroy },
+                    );	←☆ジオメトリマネージャへの追加はない。
+$itemId = $canvas->createWindow(x, y, -window => $button);	←☆x,y座標を指定する。
+```
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * window  
+    キャンバスへの配置に必要なオプションになるため、必須。  
+  * anchor  
+    辺の中心もしくは中央を指定xy座標に配置する。  
+    デフォルト値center。  
+  * height
+    キャンバスの高さ設定  
+  * width
+    キャンバスの幅設定  
+  * tags  
+    タグ名の割り当て設定。  
+
+上記の作成を1行にまとめることもできる。  
+`$canvas->createWindow(x, y, -window => $canvas->Button(-text=>'ボタン', -command=>sub{exit;}));`  
+
+
 <a name="practicaluseTkwidgetscompendiumnormallistbox"></a>
 #### リストボックスウィジェット
 様式：
