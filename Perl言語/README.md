@@ -17347,6 +17347,12 @@ sub widget() {
       反応状態の設定(押下可能かどうかを決める)。  
     * takefocus
       フォーカス所持可否設定。  
+  * title  
+    ダイアログのウィンドウタイトル設定。  
+  * buttons  
+    ボタンに表示する文字列設定(無名配列リファレンスを用いること)。  
+  * default_button  
+    標準でフォーカスするボタンの設定。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
