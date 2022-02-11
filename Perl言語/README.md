@@ -15039,7 +15039,7 @@ sub guiPlace() {
   * [ ] [スケール](#practicaluseTkwidgetscompendiumnormalscale)  
   * [ ] [フレーム](#practicaluseTkwidgetscompendiumnormalframe)  
     目に見えないが、多数のウィジェットを区切るために用いる(配置に使う)。  
-  * [ ] [メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)  
+  * [x] [メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)2022/02/11  
   * [ ] [ダイアログ](#practicaluseTkwidgetscompendiumnormaldialog)  
   * [ ] [アジャスタ](#practicaluseTkwidgetscompendiumnormaladjuster)  
   * [ ] [バルーン](#practicaluseTkwidgetscompendiumnormalballoon)  
@@ -17209,10 +17209,32 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalmessage"></a>
 #### メッセージウィジェット
-様式：
+[様式](https://metacpan.org/dist/Tk/view/pod/Message.pod)：
 `$mainWindow->Message( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+[ラベル](#practicaluseTkwidgetscompendiumnormallabel)は、1行表示に特化したウィジェットだった。  
+複数行に渡る場合を想定した作りになっていないため、改行には **\n** 記号を用いる必要があった。  
+
+今回のウィジェットでは、通常の文章をそのままウィジェットに表示させることができる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "メッセージ(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $message = $mw->Message(
+			-text => decode('utf8', 'テストメッセージ。'),
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -17223,6 +17245,38 @@ sub widget() {
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+      段落書式属性設定。  
+    * padx
+    * pady
+    * text
+      必須？  
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+      文字単位での幅設定  
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
+  * aspect  
+    文字列表示の高さに対する幅の比率を100倍した正整数で指定する。  
+
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
