@@ -17531,6 +17531,9 @@ createLineと同じだが、最初と最後の点を結び、枠になってい�
 * インデックス情報  
   `$canvas->index(tag/$item, 添え字 );`  
 
+* 文字列の追加。  
+  `$canvas->insert(tag/$item, 添え字, 文字列 );`  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
