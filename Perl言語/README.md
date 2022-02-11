@@ -17454,6 +17454,30 @@ todo:
 <a name="practicaluseTkwidgetscompendiumnormalcanvasfigurepolygon"></a>
 ##### キャンバスウィジェット-図形-多角形
 図形生成様式：
+`$item = $canvas->createPolygon(x1, y1, x2, y2, x3, y3, オプション, );`  
+
+createLineと同じだが、最初と最後の点を結び、枠になっていることが必要条件になる。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * fill  
+    指定色の塗りつぶし設定。  
+    デフォルト値黒色。  
+  * outline  
+    円弧の輪郭線色変更設定。  
+    デフォルト値黒色。  
+  * smooth  
+    値が1の場合、ベジェスプラインを用いた指定線を曲線として描画する設定。  
+    デフォルト値0。  
+  * splinesteps  
+    **smooth**オプション利用時の曲線をなめらかにする設定。  
+  * stipple  
+    線にビットマップを用いる設定(線が太いほど視認性は上がる)。  
+  * width  
+    線を太くする設定。  
+    デフォルト値1ピクセル。  
+  * tags  
+    タグ名の割り当て設定。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
