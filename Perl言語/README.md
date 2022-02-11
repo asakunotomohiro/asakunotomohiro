@@ -17513,6 +17513,14 @@ createLineと同じだが、最初と最後の点を結び、枠になってい�
   * tags  
     タグ名の割り当て設定。  
 
+* 文字列のインデックス  
+  * n(任意の整数)  
+  * insert  
+  * sel.first  
+  * sel.last  
+  * end  
+  * @x,y  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
