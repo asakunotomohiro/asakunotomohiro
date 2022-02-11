@@ -17118,6 +17118,10 @@ sub widget() {
 しかし、その場合は、[バインディング](#practicaluseTkwidgetscompendiumnormalcanvasbind)方法に一手間かかる。  
 
 キャンバス内部に作成する部品類には、円弧・ビットマップ・イメージ・線・矩形・楕円・多角形・文字列があり、これらを[図形](#practicaluseTkwidgetscompendiumnormalcanvasfigurecontent)と称する。  
+個々の図形のIDを用いて細かい指定をすることが可能になる。  
+そのIDを個別に取得するには、
+`my $id = $canvas->selectItem();`
+を使う。  
 
 * **キャンバス**ウィジェットオプション一覧  
   * 共通ウィジェット  
@@ -17280,7 +17284,7 @@ $realCanvas->canvasBind("<Button-1>", sub { print "bind\n"; });
 <a name="practicaluseTkwidgetscompendiumnormalcanvasfigurearc"></a>
 ##### キャンバスウィジェット-図形-円弧
 図形生成様式：
-`$item = $canvas->createArc(x1, y1, x2, y2, オプション)`  
+`$itemId = $canvas->createArc(x1, y1, x2, y2, オプション)`  
 
 * オプション一覧(省略可能)  
   ※以下、ハイフン記号省略。  
@@ -17317,7 +17321,7 @@ $realCanvas->canvasBind("<Button-1>", sub { print "bind\n"; });
 <a name="practicaluseTkwidgetscompendiumnormalcanvasfigurebitmap"></a>
 ##### キャンバスウィジェット-図形-ビットマップ
 図形生成様式：
-`$item = $canvas->createBitmap( x, y, -bitmap =>ビットマップ画像 ,オプション, );`  
+`$itemId = $canvas->createBitmap( x, y, -bitmap =>ビットマップ画像 ,オプション, );`  
 
 ビットマップ表示用メソッド。  
 **-bitmap**オプションは任意だが、付けない場合何も表示されないため、何のために生成したのか分からなくなるだろう。  
@@ -17344,7 +17348,7 @@ $realCanvas->canvasBind("<Button-1>", sub { print "bind\n"; });
 <a name="practicaluseTkwidgetscompendiumnormalcanvasfigureimage"></a>
 ##### キャンバスウィジェット-図形-イメージ
 図形生成様式：
-`$item = $canvas->createImage(x, y, -image => イメージ画像, オプション, );`  
+`$itemId = $canvas->createImage(x, y, -image => イメージ画像, オプション, );`  
 
 ビットマップと同じようにイメージ画像を利用することができる。  
 **-image**オプションを付けない場合も何も表示されない挙動は同じ。  
@@ -17365,7 +17369,7 @@ $realCanvas->canvasBind("<Button-1>", sub { print "bind\n"; });
 <a name="practicaluseTkwidgetscompendiumnormalcanvasfigureline"></a>
 ##### キャンバスウィジェット-図形-線
 図形生成様式：
-`$item = $canvas->createLine(x1, y1, x2, y2, オプション, );`  
+`$itemId = $canvas->createLine(x1, y1, x2, y2, オプション, );`  
 
 1本の線ではなく、複数の線から成り立っているようだが、よく分からない。  
 todo:
@@ -17406,7 +17410,7 @@ todo:
 <a name="practicaluseTkwidgetscompendiumnormalcanvasfigurerectangle"></a>
 ##### キャンバスウィジェット-図形-矩形(長方形)
 図形生成様式：
-`$item = $canvas->createRectangle(x1, y1, x2, y2, オプション, );`  
+`$itemId = $canvas->createRectangle(x1, y1, x2, y2, オプション, );`  
 
 * オプション一覧(省略可能)  
   ※以下、ハイフン記号省略。  
@@ -17430,7 +17434,7 @@ todo:
 <a name="practicaluseTkwidgetscompendiumnormalcanvasfigureoval"></a>
 ##### キャンバスウィジェット-図形-楕円
 図形生成様式：
-`$item = $canvas->createOval(x1, y1, x2, y2, オプション, );`  
+`$itemId = $canvas->createOval(x1, y1, x2, y2, オプション, );`  
 
 * オプション一覧(省略可能)  
   ※以下、ハイフン記号省略。  
@@ -17454,7 +17458,7 @@ todo:
 <a name="practicaluseTkwidgetscompendiumnormalcanvasfigurepolygon"></a>
 ##### キャンバスウィジェット-図形-多角形
 図形生成様式：
-`$item = $canvas->createPolygon(x1, y1, x2, y2, x3, y3, オプション, );`  
+`$itemId = $canvas->createPolygon(x1, y1, x2, y2, x3, y3, オプション, );`  
 
 createLineと同じだが、最初と最後の点を結び、枠になっていることが必要条件になる。  
 
@@ -17485,6 +17489,64 @@ createLineと同じだが、最初と最後の点を結び、枠になってい�
 <a name="practicaluseTkwidgetscompendiumnormalcanvasfiguretext"></a>
 ##### キャンバスウィジェット-図形-文字列
 図形生成様式：
+`$itemId = $canvas->createText(x, y, -text => 文字列, オプション, );`  
+
+文字列表示用のキャンバスメソッドになる。  
+ビットマップやイメージと同じく、**-text**オプションは任意だが、付けなければ何も表示されないため、暗黙的に必須になっている。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * text  
+    通常のテキスト表示設定。  
+  * font  
+    ウィジェットへの表示文字列フォント設定。  
+  * fill  
+    文字色設定。  
+    デフォルト値黒色。  
+  * anchor  
+    辺の中心もしくは中央を指定xy座標に配置する。  
+    デフォルト値center。  
+  * justify
+    段落書式属性設定。  
+    デフォルト値left。  
+  * width  
+    個々の文字幅ではなく、1行に収める長さを設定する。  
+    デフォルト値0ピクセル。  
+  * stipple  
+    文字の代わりにビットマップを用いる設定(文字が隠れるだろう)。  
+  * tags  
+    タグ名の割り当て設定。  
+
+* 文字列の添え字  
+  * n(任意の整数)  
+  * insert  
+  * sel.first  
+  * sel.last  
+  * end  
+  * @x,y  
+
+* 文字の削除  
+  `$canvas->(tag/$itemId, 削除の開始位置, [削除の終了位置]);`  
+  終了位置を省略した場合、開始位置の文字だけを削除する。  
+
+* カーソル位置の設定。  
+  `$canvas->icursor(tag/$itemId, 位置 );`  
+
+* インデックス情報  
+  `$canvas->index(tag/$itemId, 添え字 );`  
+
+* 文字列の追加。  
+  `$canvas->insert(tag/$itemId, 添え字, 文字列 );`  
+
+* 文字列の選択。  
+  * 選択開始。  
+    `$canvas->selectFrom(tag/$itemId, 選択開始位置 );`  
+  * 選択終了。  
+    `$canvas->selectTo(tag/$itemId, 選択終了位置 );`  
+  * 選択範囲変更。  
+    `$canvas->selectAdjust(tag/$itemId, 添え字 );`  
+  * 選択解除。  
+    `$canvas->selectClear();`  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
