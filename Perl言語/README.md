@@ -17122,6 +17122,7 @@ sub widget() {
 そのIDを個別に取得するには、
 `my $id = $canvas->selectItem();`
 を使う。  
+いわゆる図形IDと言う・・・かな。  
 
 * **キャンバス**ウィジェットオプション一覧  
   * 共通ウィジェット  
@@ -17587,6 +17588,14 @@ $itemId = $canvas->createWindow(x, y, -window => $button);	←☆x,y座標を指
 ##### キャンバスウィジェット設定
 [ウィジェットの共通設定](#practicaluseTkwidgetscompendiumnormalcommonconfig)にて、説明済み。  
 ※実際は、説明していない(記述枠があるだけ)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvaswidgetitemoption"></a>
+##### キャンバスウィジェットの図形設定
+`my $itemOption = $canvas->itemcget(tag/$itemId, 取得したいオプション名);`  
+`$canvas->itemconfigure(tag/$itemId, 設定したいオプション名 => 設定値, );`  
+
+※オプション名を間違えないこと。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormallistbox"></a>
