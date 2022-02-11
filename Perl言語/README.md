@@ -17583,6 +17583,12 @@ $itemId = $canvas->createWindow(x, y, -window => $button);	←☆x,y座標を指
 `$canvas->createWindow(x, y, -window => $canvas->Button(-text=>'ボタン', -command=>sub{exit;}));`  
 
 
+<a name="practicaluseTkwidgetscompendiumnormalcanvaswidgetoption"></a>
+##### キャンバスウィジェット設定
+[ウィジェットの共通設定](#practicaluseTkwidgetscompendiumnormalcommonconfig)にて、説明済み。  
+※実際は、説明していない(記述枠があるだけ)。  
+
+
 <a name="practicaluseTkwidgetscompendiumnormallistbox"></a>
 #### リストボックスウィジェット
 様式：
