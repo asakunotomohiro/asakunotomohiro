@@ -15040,6 +15040,7 @@ sub guiPlace() {
   * [ ] [フレーム](#practicaluseTkwidgetscompendiumnormalframe)  
     目に見えないが、多数のウィジェットを区切るために用いる(配置に使う)。  
   * [x] [メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)2022/02/11  
+  * [ ] [メッセージボックス](#practicaluseTkwidgetscompendiumnormalmessagebox)  
   * [x] [ダイアログ](#practicaluseTkwidgetscompendiumnormaldialog)2022/02/11  
   * [ ] [ダイアログボックス](#practicaluseTkwidgetscompendiumnormaldialogbox)  
   * [ ] [アジャスタ](#practicaluseTkwidgetscompendiumnormaladjuster)  
@@ -17384,7 +17385,9 @@ sub widget() {
 様式：
 `$mainWindow->DialogBox( オプションなど );`  
 
-ウィジェットの説明。  
+[ダイアログ](#practicaluseTkwidgetscompendiumnormaldialog)の上位版が今回のウィジェットになる。  
+今回のは、ダイアログウィジェットに比べ、メッセージ部分に任意のウィジェットを追加できるため、応用範囲が広く、複雑なことをしたいときに使うウィジェットになるだろう。  
+他にも[メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)・[メッセージボックス](#practicaluseTkwidgetscompendiumnormalmessagebox)に比べても自由度が高い。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
