@@ -17493,6 +17493,12 @@ sub widget() {
   * focus  
   * showcommand  
 
+* メソッド  
+  * add  
+    ダイアログボックスに付与するウィジェットを第1引数に指定し、第2引数以降にそのウィジェットのオプションを付ける。  
+  * Show  
+    選択されたボタンの文字列を取得する。  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
