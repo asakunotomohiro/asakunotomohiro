@@ -12364,14 +12364,21 @@ use v5.24;
 
 package Package::object;
 sub instance() {
-	my $pkg = shift;	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $pkg = shift;#	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 
 	# スカラーリファレンス
 	my $scalar = 'スカラーオブジェクト';
-	my $instanceScalar = \$scalar;
+	#my $instanceScalar = \$scalar;
 
 	# インスタンス生成。
-	bless $instanceScalar, $pkg;
+	bless \$scalar, $pkg;
+}
+
+sub className() {	←☆この関数で、パッケージ名を取得するようにした。そのため、A::B::shoutのように呼び出すことが出来ない。
+	my $pkg = shift;
+	my $ret = ref $pkg
+		? $$pkg	# インスタンス認定。
+		: 'クラス認定';
 }
 
 sub speak() {
@@ -12384,21 +12391,19 @@ sub speak() {
 sub shout() {
 	my $pkg = shift;
 	my $data = shift;
-	my $ret = ref $pkg	←☆インスタンス生成時の変数を呼び出すために必要？
-				? $$pkg	# インスタンス認定。
-				: 'クラス認定';
 
-	return "引数：$data。及び($ret)。"
+	my $name = $pkg->className();
+	return "引数：$data。及び($name)。"
 }	←☆クラス内からこのメソッドを個別に呼び出すだけでもエラーになる。
 		# say shout('テスト呼び出し。');	Too many arguments for Package::object::shout at オブジェクト(インスタンス).pl line 31, near "'テスト呼び出し。')"
 
 package main;
 sub main() {
 	my $object = instance Package::object;
-	say $object;	# Package::object=SCALAR(0x7f9fe500a8c8)
+	say $object;	# Package::object=SCALAR(0x7fe4b300a8c8)
 	say $$object;	# スカラーオブジェクト	←☆こんな呼び出し方をしてはならない(インスタンス生成したのが無駄になる)。
 
-	say $object->speak();		# (Package::object=SCALAR(0x7f9fe500a8c8))引数：。
+	say $object->speak();		# (Package::object=SCALAR(0x7fe4b300a8c8))引数：。
 	say Package::object::speak;	# ()引数：。	←☆こうなるのは分かる。
 	#say Package::object::speak('本日は晴天なり。');	←☆なぜエラーになる？
 				# Too many arguments for Package::object::speak at オブジェクト(インスタンス).pl line 41, near "'本日は晴天なり。')"
@@ -12409,8 +12414,8 @@ sub main() {
 	say "-" x 30;
 	say $object->shout();							# 引数：。及び(スカラーオブジェクト)。
 	say $object->shout('我思う故に我あり');			# 引数：我思う故に我あり。及び(スカラーオブジェクト)。
-	say Package::object::shout;						# 引数：。及び(クラス認定)。
-	#say Package::object::shout('吾輩は猫である');	 Too many arguments for Package::object::shout at オブジェクト(インスタンス)
+	#say Package::object::shout;					Can't call method "className" on an undefined value at オブジェクト(インスタンス).pl line 33.	←☆speakメソッドのように呼べなくなった。
+	#say Package::object::shout('吾輩は猫である');	Too many arguments for Package::object::shout at オブジェクト(インスタンス)
 	say Package::object->shout;						# 引数：。及び(クラス認定)。
 	say Package::object->shout('本日は晴天なり。');	# 引数：本日は晴天なり。。及び(クラス認定)。
 }

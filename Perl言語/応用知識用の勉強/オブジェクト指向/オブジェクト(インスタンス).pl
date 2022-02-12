@@ -35,30 +35,34 @@ sub asakunotomohiro() {
 	my $pkg = shift;
 	my $data = shift;
 
+	my $name = $pkg->classname();
+	return "asakunotomohiroメソッド($name, $data)";
+}
+
+sub classname() {
+	my $pkg = shift;
 	my $ret = ref $pkg
 		? $$pkg
 		: 'リファレンスではない($pkg)。';
-
-	return "asakunotomohiroメソッド($ret, $data)";
 }
 
 package perlStudyObjectOrientedProgramming::main;
 say "クラス利用";
 sub main() {
 	my $objectAsakuno = asakuno instancePackage::asakuno;
-	say $objectAsakuno;	# instancePackage::asakuno=SCALAR(0x7f7f1b018a48)
+	say $objectAsakuno;	# instancePackage::asakuno=SCALAR(0x7f9fb281be48)
 	say $$objectAsakuno;	# 朝来野智博
 
-	say $objectAsakuno->tomohiro();	# [instancePackage::asakuno=SCALAR(0x7fb40c806448)パッケージの]tomohiroメソッド
-	say instancePackage::asakuno::tomohiro();	# [パッケージの]tomohiroメソッド
+	say $objectAsakuno->tomohiro();	# [instancePackage::asakuno=SCALAR(0x7f9fb281be48)パッケージの]tomohiroメソッド(引数：)
+	say instancePackage::asakuno::tomohiro();	# [パッケージの]tomohiroメソッド(引数：)
 	#say instancePackage::asakuno::tomohiro('朝来野智博');	# Too many arguments for instancePackage::asakuno::tomohiro at オブジェクト(インスタンス).pl line 42, near "'朝来野智博')"
 	
 	say "-" x 30;
 
 	my $objectTomohiro = asakuno instancePackage::asakuno('我思う故に我あり');
-	say $objectTomohiro;	# instancePackage::asakuno=SCALAR(0x7f848a0159a0)
-	say $objectTomohiro->tomohiro();	# [instancePackage::asakuno=SCALAR(0x7f848a0159a0)パッケージの]tomohiroメソッド(引数：)	←☆当たり前だった。
-	say $objectTomohiro->tomohiro('我思う故に我あり');	# [instancePackage::asakuno=SCALAR(0x7f96a7006ba0)パッケージの]tomohiroメソッド(引数：我思う故に我あり)
+	say $objectTomohiro;	# instancePackage::asakuno=SCALAR(0x7f9fb2817fa0)
+	say $objectTomohiro->tomohiro();	# [instancePackage::asakuno=SCALAR(0x7f9fb2817fa0)パッケージの]tomohiroメソッド(引数：)
+	say $objectTomohiro->tomohiro('我思う故に我あり');	# [instancePackage::asakuno=SCALAR(0x7f9fb2817fa0)パッケージの]tomohiroメソッド(引数：我思う故に我あり)
 
 	say "-" x 30;
 
@@ -67,7 +71,7 @@ sub main() {
 	say $objectTomohiro->asakunotomohiro();	# asakunotomohiroメソッド(朝来野智博, )
 	say $objectTomohiro->asakunotomohiro('無職は辛い');	# asakunotomohiroメソッド(朝来野智博, 無職は辛い)
 	#say instancePackage::asakuno::asakunotomohiro('引数');	# Too many arguments for instancePackage::asakuno::asakunotomohiro at オブジェクト(インスタンス).pl line 69, near "'引数')"
-	say instancePackage::asakuno::asakunotomohiro();	# asakunotomohiroメソッド(リファレンスではない($pkg)。, )
+	#say instancePackage::asakuno::asakunotomohiro();	# Can't call method "classname" on an undefined value at オブジェクト(インスタンス).pl line 38.	←☆speakメソッドのように呼べなくなった。
 	say instancePackage::asakuno->asakunotomohiro('引数');	# asakunotomohiroメソッド(リファレンスではない($pkg)。, 引数)
 }
 
