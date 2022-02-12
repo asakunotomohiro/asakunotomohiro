@@ -17405,12 +17405,16 @@ sub widget() {
 	my $button = $mw->Button(
 			-textvariable => \$text,
 			-command => sub {
-				my $ret = $mw->DialogBox(
+				my $box = $mw->DialogBox(
 						-title => decode('utf8', '選択'),	# ダイアログのタイトル。
 						-buttons => [qw(Y N M O end)],	# ボタン(今回5個分)
 						-default_button => 'O',	# デフォルトボタンの設定。
 					);
-				$ret = $ret->Show;
+				my $addbox = $box->add('Label',	←☆ここでウィジェット追加することにより、拡張性の高さを証明できる結果を出せる。
+						-text => decode('utf8', 'ダイアログボックスウィジェットにラベルを付けて、そこに表示している。'),
+						-foreground => 'blue',
+					)->pack();
+				my $ret = $box->Show;	←☆これがなければ、ダイアログボックスウィジェットを表示させることが出来ない。
 				if('Y' eq $ret){	# Yボタン押下の処理。
 					say "$ret：終了";
 					exit;	# ウィンドウ終了。
@@ -17497,7 +17501,7 @@ sub widget() {
   * add  
     ダイアログボックスに付与するウィジェットを第1引数に指定し、第2引数以降にそのウィジェットのオプションを付ける。  
   * Show  
-    選択されたボタンの文字列を取得する。  
+    ダイアログボックスウィジェットを表示する(戻り値として選択したボタンの文字列が返る)。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 

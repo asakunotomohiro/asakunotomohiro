@@ -46,12 +46,38 @@ sub asakuno() {
 			'asakuno',
 		);
 	say "-" x 30;
-	my $dialog = $mw->DialogBox(	# ダイアログボックスウィジェット呼び出し。
+	my $dialogbox = $mw->DialogBox(	# ダイアログボックスウィジェット呼び出し。
 			-title => decode('utf8', 'ダイアログボックス'),
 			-buttons => \@asakuno,
 			-default_button => decode('utf8', '朝来野'),
 		);
-	my $ret = $dialog->Show();
+	my $addbox = $dialogbox->add('Frame',
+		)->pack(
+			);
+	$addbox->Label(
+				-bitmap => 'error',
+				-foreground => 'red',
+				-cursor => 'target',
+			)->pack(
+					-side => 'left',
+					-fill => 'both',
+				);
+	$addbox->Button(
+				-text => decode('utf8', '特に意味は無いボタン'),
+				-foreground => 'yellow',
+			)->pack(
+					-side => 'left',
+					-fill => 'both',
+				);
+	$addbox->Label(
+				-bitmap => 'question',
+				-foreground => 'blue',
+				-cursor => 'question_arrow',
+			)->pack(
+					-side => 'left',
+					-fill => 'both',
+				);
+	my $ret = $dialogbox->Show();
 	say "-" x 30 . "[$ret]";
 	return $ret;
 }
