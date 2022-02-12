@@ -12319,7 +12319,7 @@ main();
 
 * オブジェクト指向理論5種類。  
   この5種類を把握することで、オブジェクト指向の大半を理解したと言い切れる(残りの少しを会得しづらいのだろう)。  
-  * **[オブジェクトとは](#objectorientedPerl4894713004oneObject)**  
+  * **[オブジェクト(インスタンス)とは](#objectorientedPerl4894713004oneObject)**  
     データの特定・アクセス・修正・保護を行う手段の提供。  
   * **[クラスとは](#objectorientedPerl4894713004oneClass)**  
     特定オブジェクトからのアクセス可能なデータ種類及びアクセス方法を記述したものの提供。  
@@ -12355,10 +12355,39 @@ todo: 後日読み直す。
 
 <a name="objectorientedPerl4894713004oneObject"></a>
 ##### オブジェクトとは
-Perlでは、ハッシュや配列などの通常データ型がパッケージに"**bless**"されたもの。  
+Perlでは、ハッシュ・配列・スカラー変数などの通常データ型がパッケージに[**bless**](#practicaluseblessoperator)されたもの。  
+一般的にはスカラーは用いない(ほぼ使い道がないが、着想によっては素晴らしいものになるが・・・)。  
+
+以下、スカラーリファレンスからのオブジェクト(インスタンス)生成。
+```perl
+use v5.24;
+
+package Package::object;
+sub instance() {
+	my $pkg = shift;
+
+	# スカラーリファレンス
+	my $scalar = 'スカラーオブジェクト';
+	my $instanceScalar = \$scalar;
+
+	# インスタンス生成。
+	bless $instanceScalar, $pkg;
+        # blessは、$instanceScalar変数リファレンスをたぐり寄せ、実体の$scalar変数を見つけ出し、この実体変数を$pkgにオブジェクトとして紐付ける。
+        # $instanceScalarは、$pkgに紐付けられたことになり、$pkgに包括されたと考える？
+}
+
+package main;
+sub main() {
+	my $object = instance Package::object;
+	say $object;	# Package::object=SCALAR(0x7fd8dc0028c8)
+	say $$object;	# スカラーオブジェクト
+}
+main();
+```
+
 
 別名：
-クラスインスタンス・インスタンス変数  
+クラスインスタンス・インスタンス変数・(Perlではメンバ変数とは言わない)  
 
 
 <a name="objectorientedPerl4894713004oneClass"></a>
