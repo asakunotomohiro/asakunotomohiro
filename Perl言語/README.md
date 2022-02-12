@@ -12372,18 +12372,33 @@ sub instance() {
 
 	# インスタンス生成。
 	bless $instanceScalar, $pkg;
-        # blessは、$instanceScalar変数リファレンスをたぐり寄せ、実体の$scalar変数を見つけ出し、この実体変数を$pkgにオブジェクトとして紐付ける。
-        # $instanceScalarは、$pkgに紐付けられたことになり、$pkgに包括されたと考える？
 }
+
+sub speak() {
+	my $pkg = shift;
+	return "($pkg)。"
+}
+    エラー呼び出しになった⇒ say speak('テスト呼び出し');	←☆なぜ？
+		# Too many arguments for Package::object::speak at オブジェクト(インスタンス).pl line 19, near "'テスト呼び出し')"
+		# Execution of オブジェクト(インスタンス).pl aborted due to compilation errors.
 
 package main;
 sub main() {
 	my $object = instance Package::object;
 	say $object;	# Package::object=SCALAR(0x7fd8dc0028c8)
-	say $$object;	# スカラーオブジェクト
+	say $$object;	# スカラーオブジェクト	←☆こんな呼び出し方をしてはならない(インスタンス生成したのが無駄になる)。
+
+	say $object->speak();		# (Package::object=SCALAR(0x7fa9db0058c8))。
+	say Package::object::speak;	# ()。	←☆こうなるのは分かる。
+	#say Package::object::speak('本日は晴天なり。');	←☆なぜエラーになる？
+				# Too many arguments for Package::object::speak at オブジェクト(インスタンス).pl line 31, near "'本日は晴天なり。')"
+				# Execution of オブジェクト(インスタンス).pl aborted due to compilation errors.
+	say Package::object->speak;	# (Package::object)。
+	say Package::object->speak('本日は晴天なり。');	# (Package::object)。
 }
 main();
 ```
+上記**$object->speak();**の呼び出しは、Perlから見た場合、**main::speak();**で呼び出したこととして解釈して処理が行われる。  
 
 
 別名：

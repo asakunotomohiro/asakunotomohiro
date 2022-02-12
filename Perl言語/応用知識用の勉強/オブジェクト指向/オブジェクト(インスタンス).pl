@@ -20,12 +20,26 @@ sub asakuno() {
 	bless $asakunop, $pkg;
 }
 
+sub tomohiro() {
+	my $pkg = shift;
+
+	return "[$pkgパッケージの]tomohiroメソッド";
+	#return "パッケージのtomohiroメソッド";	←☆この場合は、この文字列だけが出力される。
+}
+#say tomohiro('テスト呼び出し');
+	# Too many arguments for instancePackage::asakuno::tomohiro at オブジェクト(インスタンス).pl line 29, near "'テスト呼び出し')"
+	# Execution of オブジェクト(インスタンス).pl aborted due to compilation errors.
+
 package perlStudyObjectOrientedProgramming::main;
 say "クラス利用";
 sub main() {
 	my $objectAsakuno = asakuno instancePackage::asakuno;
 	say $objectAsakuno;	# instancePackage::asakuno=SCALAR(0x7f7f1b018a48)
 	say $$objectAsakuno;	# 朝来野智博
+
+	say $objectAsakuno->tomohiro();	# [instancePackage::asakuno=SCALAR(0x7fb40c806448)パッケージの]tomohiroメソッド
+	say instancePackage::asakuno::tomohiro();	# [パッケージの]tomohiroメソッド
+	#say instancePackage::asakuno::tomohiro('朝来野智博');	# Too many arguments for instancePackage::asakuno::tomohiro at オブジェクト(インスタンス).pl line 42, near "'朝来野智博')"
 }
 
 main();
