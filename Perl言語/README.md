@@ -17389,6 +17389,46 @@ sub widget() {
 今回のは、ダイアログウィジェットに比べ、メッセージ部分に任意のウィジェットを追加できるため、応用範囲が広く、複雑なことをしたいときに使うウィジェットになるだろう。  
 他にも[メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)・[メッセージボックス](#practicaluseTkwidgetscompendiumnormalmessagebox)に比べても自由度が高い。  
 
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::Dialog;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "ダイアログボックス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub {
+				my $ret = $mw->DialogBox(
+						-title => decode('utf8', '選択'),	# ダイアログのタイトル。
+						-buttons => [qw(Y N M O end)],	# ボタン(今回5個分)
+						-default_button => 'O',	# デフォルトボタンの設定。
+					);
+				$ret = $ret->Show;
+				if('Y' eq $ret){	# Yボタン押下の処理。
+					say "$ret：終了";
+					exit;	# ウィンドウ終了。
+				} elsif( 'end' eq $ret ) {	# endボタン押下の処理。
+					say "$ret：終わり";
+					$mw->destroy;	# ウィンドウ終了。
+				} else{	# その他のボタン押下。
+					say $ret;
+				}
+			},
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+ダイアログウィジェットとほぼ変わらない。  
+しかし、メッセージ部分がないため、今のままでは何もメッセージを出さずにボタンだけがある状態で、使い物にならない(ダイアログウィジェットより劣る)。  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
