@@ -22,8 +22,9 @@ sub asakuno() {
 
 sub tomohiro() {
 	my $pkg = shift;
+	my $data = shift;
 
-	return "[$pkgパッケージの]tomohiroメソッド";
+	return "[$pkgパッケージの]tomohiroメソッド(引数：$data)";
 	#return "パッケージのtomohiroメソッド";	←☆この場合は、この文字列だけが出力される。
 }
 #say tomohiro('テスト呼び出し');
@@ -40,6 +41,13 @@ sub main() {
 	say $objectAsakuno->tomohiro();	# [instancePackage::asakuno=SCALAR(0x7fb40c806448)パッケージの]tomohiroメソッド
 	say instancePackage::asakuno::tomohiro();	# [パッケージの]tomohiroメソッド
 	#say instancePackage::asakuno::tomohiro('朝来野智博');	# Too many arguments for instancePackage::asakuno::tomohiro at オブジェクト(インスタンス).pl line 42, near "'朝来野智博')"
+	
+	say "-" x 30;
+
+	my $objectTomohiro = asakuno instancePackage::asakuno('我思う故に我あり');
+	say $objectTomohiro;	# instancePackage::asakuno=SCALAR(0x7f848a0159a0)
+	say $objectTomohiro->tomohiro();	# [instancePackage::asakuno=SCALAR(0x7f848a0159a0)パッケージの]tomohiroメソッド(引数：)	←☆当たり前だった。
+	say $objectTomohiro->tomohiro('我思う故に我あり');	# [instancePackage::asakuno=SCALAR(0x7f96a7006ba0)パッケージの]tomohiroメソッド(引数：我思う故に我あり)
 }
 
 main();

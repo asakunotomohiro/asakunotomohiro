@@ -12376,29 +12376,28 @@ sub instance() {
 
 sub speak() {
 	my $pkg = shift;
-	return "($pkg)。"
-}
-    エラー呼び出しになった⇒ say speak('テスト呼び出し');	←☆なぜ？
-		# Too many arguments for Package::object::speak at オブジェクト(インスタンス).pl line 19, near "'テスト呼び出し')"
-		# Execution of オブジェクト(インスタンス).pl aborted due to compilation errors.
+	my $data = shift;
+	return "($pkg)引数：$data。"
+}#	←☆クラス内からこのメソッドを個別に呼び出すだけでもエラーになる。
+		# say speak('テスト呼び出し');	Too many arguments for Package::object::speak at オブジェクト(インスタンス).pl line 20, near "'テスト呼び出し')"
 
 package main;
 sub main() {
 	my $object = instance Package::object;
-	say $object;	# Package::object=SCALAR(0x7fd8dc0028c8)
+	say $object;	# Package::object=SCALAR(0x7f9fe500a8c8)
 	say $$object;	# スカラーオブジェクト	←☆こんな呼び出し方をしてはならない(インスタンス生成したのが無駄になる)。
 
-	say $object->speak();		# (Package::object=SCALAR(0x7fa9db0058c8))。
-	say Package::object::speak;	# ()。	←☆こうなるのは分かる。
+	say $object->speak();		# (Package::object=SCALAR(0x7f9fe500a8c8))引数：。
+	say Package::object::speak;	# ()引数：。	←☆こうなるのは分かる。
 	#say Package::object::speak('本日は晴天なり。');	←☆なぜエラーになる？
-				# Too many arguments for Package::object::speak at オブジェクト(インスタンス).pl line 31, near "'本日は晴天なり。')"
+				# Too many arguments for Package::object::speak at オブジェクト(インスタンス).pl line 30, near "'本日は晴天なり。')"
 				# Execution of オブジェクト(インスタンス).pl aborted due to compilation errors.
-	say Package::object->speak;	# (Package::object)。
-	say Package::object->speak('本日は晴天なり。');	# (Package::object)。
+	say Package::object->speak;	# (Package::object)引数：。
+	say Package::object->speak('本日は晴天なり。');	# (Package::object)引数：本日は晴天なり。。
 }
 main();
 ```
-上記**$object->speak();**の呼び出しは、Perlから見た場合、**main::speak();**で呼び出したこととして解釈して処理が行われる。  
+上記 **$object->speak();** の呼び出しは、Perlから見た場合、**main::speak();** で呼び出したこととして解釈して処理が行われる。  
 
 
 別名：
