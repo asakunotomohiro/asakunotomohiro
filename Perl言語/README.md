@@ -4296,7 +4296,7 @@ sub dereferenceHash() {
 	say "以下、ハッシュ用のデリファレンス";
 	say '通常のハッシュ%hoge                    ：' . "%hoge";
 					# 出力結果：通常のハッシュ%hoge                    ：%hoge
-	while( my ($key, $value) = each %$refhoge ) {
+	while( my ($key, $value) = each %hoge ) {
 		say '通常のハッシュ%hoge(%key, $value)      ：' . "$key -> $value";
 					# 出力結果：通常のハッシュ%hoge(%key, $value)      ：本日は晴天なり。 -> bar
 	}
@@ -12358,6 +12358,39 @@ todo: 後日読み直す。
 Perlでは、ハッシュ・配列・スカラー変数などの通常データ型がパッケージに[**bless**](#practicaluseblessoperator)されたもの。  
 一般的にはスカラーは用いない(ほぼ使い道がないが、着想によっては素晴らしいものになるが・・・)。  
 
+* オブジェクト生成。  
+  * [スカラーリファレンス](#objectorientedPerl4894713004oneObjectscalarreference)  
+  * [ハッシュリファレンス](#objectorientedPerl4894713004oneObjecthashreference)  
+    詳細⇒[無名ハッシュリファレンス](#practicaluseArrangementArrayStructurehashreference)  
+
+<a name="objectorientedPerl4894713004oneObjecthashreference"></a>
+以下、ハッシュリファレンスからのオブジェクト(インスタンス)生成。
+```perl
+use v5.24;
+
+package Package::object;
+sub instance() {
+	my $self = shift;#	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+
+	# ハッシュリファレンス
+	#my $scalar = {object=>'ハッシュオブジェクト'};
+
+	# インスタンス生成。
+	bless { instance=>'インスタンス', package=>'パッケージ', }, $self;
+}
+
+package main;
+sub main() {
+	my $object = instance Package::object;
+	say $object;	# Package::object=HASH(0x7fb79d003448)
+	say %$object;	# packageパッケージinstanceインスタンス
+	say "@{$object}{qw(instance package)}";	# インスタンス パッケージ	←☆この呼び出し方は面倒くさい(スライス)。
+			# どうにかして、ハッシュの中身を半角スペース区切りで簡単に呼び出せないかな・・・困ったぞ。
+}
+main();
+```
+
+<a name="objectorientedPerl4894713004oneObjectscalarreference"></a>
 以下、スカラーリファレンスからのオブジェクト(インスタンス)生成。
 ```perl
 use v5.24;
