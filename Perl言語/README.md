@@ -17457,8 +17457,6 @@ sub widget() {
       ウィジェット枠の種類設定。  
     * borderwidth
       ウィジェット枠の太さ設定。  
-    * highlightthickness
-      ウィジェット枠の強調表示用太さ設定。  
     * cursor
       マウスオーバ時に、マウスカーソルの形状を変更する設定。  
     * height
@@ -17469,6 +17467,8 @@ sub widget() {
       表示テキストの色設定。  
     * background
       ウィジェットの背景色設定。  
+    * highlightthickness
+      ウィジェット枠の強調表示用太さ設定。  
     * highlightcolor
       強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
     * highlightbackground
@@ -17483,6 +17483,15 @@ sub widget() {
       反応状態の設定(押下可能かどうかを決める)。  
     * takefocus
       フォーカス所持可否設定。  
+  * title  
+    ダイアログのウィンドウタイトル設定。  
+  * buttons  
+    ボタンに表示する文字列設定(無名配列リファレンスを用いること)。  
+  * default\_button  
+    標準でフォーカスするボタンの設定。  
+  * cancel\_button  
+  * focus  
+  * showcommand  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
