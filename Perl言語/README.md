@@ -12319,7 +12319,7 @@ main();
 
 * オブジェクト指向理論5種類。  
   この5種類を把握することで、オブジェクト指向の大半を理解したと言い切れる(残りの少しを会得しづらいのだろう)。  
-  * **[オブジェクトとは](#objectorientedPerl4894713004oneObject)**  
+  * **[オブジェクト(インスタンス)とは](#objectorientedPerl4894713004oneObject)**  
     データの特定・アクセス・修正・保護を行う手段の提供。  
   * **[クラスとは](#objectorientedPerl4894713004oneClass)**  
     特定オブジェクトからのアクセス可能なデータ種類及びアクセス方法を記述したものの提供。  
@@ -12355,10 +12355,77 @@ todo: 後日読み直す。
 
 <a name="objectorientedPerl4894713004oneObject"></a>
 ##### オブジェクトとは
-Perlでは、ハッシュや配列などの通常データ型がパッケージに"**bless**"されたもの。  
+Perlでは、ハッシュ・配列・スカラー変数などの通常データ型がパッケージに[**bless**](#practicaluseblessoperator)されたもの。  
+一般的にはスカラーは用いない(ほぼ使い道がないが、着想によっては素晴らしいものになるが・・・)。  
+
+以下、スカラーリファレンスからのオブジェクト(インスタンス)生成。
+```perl
+use v5.24;
+
+package Package::object;
+sub instance() {
+	my $pkg = shift;#	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+
+	# スカラーリファレンス
+	my $scalar = 'スカラーオブジェクト';
+	#my $instanceScalar = \$scalar;
+
+	# インスタンス生成。
+	bless \$scalar, $pkg;
+}
+
+sub className() {	←☆この関数で、パッケージ名を取得するようにした。そのため、A::B::shoutのように呼び出すことが出来ない。
+	my $pkg = shift;
+	my $ret = ref $pkg
+		? $$pkg	# インスタンス認定。
+		: 'クラス認定';
+}
+
+sub speak() {
+	my $pkg = shift;
+	my $data = shift;
+	return "($pkg)引数：$data。"
+}	←☆クラス内からこのメソッドを個別に呼び出すだけでもエラーになる。
+		# say speak('テスト呼び出し');	Too many arguments for Package::object::speak at オブジェクト(インスタンス).pl line 20, near "'テスト呼び出し')"
+
+sub shout() {
+	my $pkg = shift;
+	my $data = shift;
+
+	my $name = $pkg->className();
+	return "引数：$data。及び($name)。"
+}	←☆クラス内からこのメソッドを個別に呼び出すだけでもエラーになる。
+		# say shout('テスト呼び出し。');	Too many arguments for Package::object::shout at オブジェクト(インスタンス).pl line 31, near "'テスト呼び出し。')"
+
+package main;
+sub main() {
+	my $object = instance Package::object;
+	say $object;	# Package::object=SCALAR(0x7fe4b300a8c8)
+	say $$object;	# スカラーオブジェクト	←☆こんな呼び出し方をしてはならない(インスタンス生成したのが無駄になる)。
+
+	say $object->speak();		# (Package::object=SCALAR(0x7fe4b300a8c8))引数：。
+	say Package::object::speak;	# ()引数：。	←☆こうなるのは分かる。
+	#say Package::object::speak('本日は晴天なり。');	←☆なぜエラーになる？
+				# Too many arguments for Package::object::speak at オブジェクト(インスタンス).pl line 41, near "'本日は晴天なり。')"
+				# Execution of オブジェクト(インスタンス).pl aborted due to compilation errors.
+	say Package::object->speak;	# (Package::object)引数：。
+	say Package::object->speak('本日は晴天なり。');	# (Package::object)引数：本日は晴天なり。。
+
+	say "-" x 30;
+	say $object->shout();							# 引数：。及び(スカラーオブジェクト)。
+	say $object->shout('我思う故に我あり');			# 引数：我思う故に我あり。及び(スカラーオブジェクト)。
+	#say Package::object::shout;					Can't call method "className" on an undefined value at オブジェクト(インスタンス).pl line 33.	←☆speakメソッドのように呼べなくなった。
+	#say Package::object::shout('吾輩は猫である');	Too many arguments for Package::object::shout at オブジェクト(インスタンス)
+	say Package::object->shout;						# 引数：。及び(クラス認定)。
+	say Package::object->shout('本日は晴天なり。');	# 引数：本日は晴天なり。。及び(クラス認定)。
+}
+main();
+```
+上記 **$object->speak();** の呼び出しは、Perlから見た場合、**main::speak();** で呼び出したこととして解釈して処理が行われる。  
+
 
 別名：
-クラスインスタンス・インスタンス変数  
+クラスインスタンス・インスタンス変数・(Perlではメンバ変数とは言わない)  
 
 
 <a name="objectorientedPerl4894713004oneClass"></a>
