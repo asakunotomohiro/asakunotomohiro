@@ -17675,7 +17675,7 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasitemdel"></a>
 ##### 図形削除
-todo:
+図形アイテムの削除には、**delete**メソッドを用いる。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasitemorderdisplay"></a>
