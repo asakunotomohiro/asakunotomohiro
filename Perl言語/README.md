@@ -15041,6 +15041,7 @@ sub guiPlace() {
     目に見えないが、多数のウィジェットを区切るために用いる(配置に使う)。  
   * [x] [メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)2022/02/11  
   * [x] [ダイアログ](#practicaluseTkwidgetscompendiumnormaldialog)2022/02/11  
+  * [ ] [ダイアログボックス](#practicaluseTkwidgetscompendiumnormaldialogbox)  
   * [ ] [アジャスタ](#practicaluseTkwidgetscompendiumnormaladjuster)  
   * [ ] [バルーン](#practicaluseTkwidgetscompendiumnormalballoon)  
   * [ ] [ブラウズエントリ](#practicaluseTkwidgetscompendiumnormalbrowseentry)  
@@ -17374,6 +17375,26 @@ sub widget() {
     ボタンに表示する文字列設定(無名配列リファレンスを用いること)。  
   * default\_button  
     標準でフォーカスするボタンの設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaldialogbox"></a>
+#### ダイアログボックス
+様式：
+`$mainWindow->DialogBox( オプションなど );`  
+
+ウィジェットの説明。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaldialogboxoption"></a>
+##### ダイアログボックス-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
