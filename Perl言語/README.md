@@ -17675,7 +17675,38 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasitemdel"></a>
 ##### 図形削除
-todo:
+様式：
+`$canvas->delete( tag/$itemId, ・・・, );`  
+
+図形アイテムの削除には、**delete**メソッドを用いる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $line = $canvas->createLine(
+			# 線
+			10, 20, 170, 190,
+			-arrow => 'last',
+		);
+	my $arc = $canvas->createArc(
+			# 円弧
+			30, 15, 130, 110,
+		);
+	$canvas->delete( $line );	# 線アイテムだけが消え、円弧アイテムは残った。
+	MainLoop;
+}
+&widget();
+```
+また、ここの引数には、複数指定が可能になっているため、削除対象外の図形を指定しないように気をつける必要がある。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasitemorderdisplay"></a>
