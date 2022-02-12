@@ -31,6 +31,17 @@ sub tomohiro() {
 	# Too many arguments for instancePackage::asakuno::tomohiro at オブジェクト(インスタンス).pl line 29, near "'テスト呼び出し')"
 	# Execution of オブジェクト(インスタンス).pl aborted due to compilation errors.
 
+sub asakunotomohiro() {
+	my $pkg = shift;
+	my $data = shift;
+
+	my $ret = ref $pkg
+		? $$pkg
+		: 'リファレンスではない($pkg)。';
+
+	return "asakunotomohiroメソッド($ret, $data)";
+}
+
 package perlStudyObjectOrientedProgramming::main;
 say "クラス利用";
 sub main() {
@@ -48,6 +59,16 @@ sub main() {
 	say $objectTomohiro;	# instancePackage::asakuno=SCALAR(0x7f848a0159a0)
 	say $objectTomohiro->tomohiro();	# [instancePackage::asakuno=SCALAR(0x7f848a0159a0)パッケージの]tomohiroメソッド(引数：)	←☆当たり前だった。
 	say $objectTomohiro->tomohiro('我思う故に我あり');	# [instancePackage::asakuno=SCALAR(0x7f96a7006ba0)パッケージの]tomohiroメソッド(引数：我思う故に我あり)
+
+	say "-" x 30;
+
+	my $objectAsakunoTomohiro = asakuno instancePackage::asakuno('我思う故に我あり');
+	say $objectTomohiro;					# instancePackage::asakuno=SCALAR(0x7fccc50061a0)
+	say $objectTomohiro->asakunotomohiro();	# asakunotomohiroメソッド(朝来野智博, )
+	say $objectTomohiro->asakunotomohiro('無職は辛い');	# asakunotomohiroメソッド(朝来野智博, 無職は辛い)
+	#say instancePackage::asakuno::asakunotomohiro('引数');	# Too many arguments for instancePackage::asakuno::asakunotomohiro at オブジェクト(インスタンス).pl line 69, near "'引数')"
+	say instancePackage::asakuno::asakunotomohiro();	# asakunotomohiroメソッド(リファレンスではない($pkg)。, )
+	say instancePackage::asakuno->asakunotomohiro('引数');	# asakunotomohiroメソッド(リファレンスではない($pkg)。, 引数)
 }
 
 main();
