@@ -17332,6 +17332,44 @@ sub widget() {
   * default  
     標準でフォーカスするボタンの設定。  
 
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "メッセージボックス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub {
+				my $box = $mw->messageBox(
+						-title => decode('utf8', '選択'),	# ダイアログのタイトル。
+						-type => 'OkCancel',	# 2種類のボタン(Ok・Cancel)。
+						-message => decode('utf8', 'ボタン押下でウィンドウ終了。'),
+						-icon => 'hourglass',
+						-default => 'cancel',	# 標準選択(先頭小文字で反応した)。
+					);
+				if('Ok' eq $box){
+					say "$box：終了";
+					exit;	# ウィンドウ終了。
+				} elsif( 'Cancel' eq $box ) {
+					say "$box：終わり";
+					$mw->destroy;	# ウィンドウ終了。
+				} else{	# その他のボタン押下。
+					say $box;
+				}
+			},
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
