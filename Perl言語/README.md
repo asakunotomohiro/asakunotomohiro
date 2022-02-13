@@ -12476,10 +12476,14 @@ todo: 後日読み直す。
 Perlでは、ハッシュ・配列・スカラー変数などの通常データ型がパッケージに[**bless**](#practicaluseblessoperator)されたもの。  
 一般的にはスカラーは用いない(ほぼ使い道がないが、着想によっては素晴らしいものになるが・・・)。  
 
+別名：
+クラスインスタンス・インスタンス変数・(Perlではメンバ変数とは言わない)  
+
 * オブジェクト生成。  
   * [スカラーリファレンス](#objectorientedPerl4894713004oneObjectscalarreference)  
   * [ハッシュリファレンス](#objectorientedPerl4894713004oneObjecthashreference)  
     詳細⇒[無名ハッシュリファレンス](#practicaluseArrangementArrayStructurehashreference)  
+  * [クラス専用・メソッド専用切り分け方法](#objectorientedPerl4894713004oneObjectclassmethod)  
 
 <a name="objectorientedPerl4894713004oneObjecthashreference"></a>
 以下、ハッシュリファレンスからのオブジェクト(インスタンス)生成。
@@ -12636,9 +12640,65 @@ main();
 ```
 上記 **$object->speak();** の呼び出しは、Perlから見た場合、**main::speak();** で呼び出したこととして解釈して処理が行われる。  
 
+<a name="objectorientedPerl4894713004oneObjectclassmethod"></a>
+以下、クラスとして呼ばれたのか、インスタントして呼ばれたのか区別するプログラム。
+```perl
+use v5.24;
+use Carp qw(croak);
 
-別名：
-クラスインスタンス・インスタンス変数・(Perlではメンバ変数とは言わない)  
+package Package::instance::object;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $self = shift;
+
+	# 配列リファレンスのインスタンス生成。
+	bless ['初期値instance', ], $self;
+}
+
+sub speak() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	#ref(my $self = shift) or croak "インスタンス限定のメソッド。";	←☆croakがエラーになる。
+	ref(my $self = shift) or warn "インスタンス限定のメソッド。";	←☆ここで区別している？
+
+	return "$self->[0]";
+}
+
+package Package::class::object;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $class = shift;
+
+	# 配列リファレンスのインスタンス生成。
+	bless ['初期値class', ], $class;
+}
+
+sub speak() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	#ref(my $class = shift) and croak "クラス限定のメソッド。";	←☆croakがエラーになる。
+	ref(my $class = shift) and warn "クラス限定のメソッド。";	←☆ここで区別している？
+
+	return "$class->[0]";
+}
+
+package main;
+sub main() {
+	my $instance = new Package::instance::object;
+	my $class = new Package::class::object;
+
+	say $instance->speak();	# 初期値instance
+	say $class->speak();	# クラス限定のメソッド。 at XXXX.pl line XX.	←☆インスタンス限定とどう違うの？
+							# 初期値class
+	#say Package::class::object->speak();	# Can't use string ("Package::class::object") as an ARRAY ref while "strict refs" in use at XXXX.pl line XX.
+	say Package::class::object::speak();	# 空文字列(undef)
+	say Package::instance::object::speak();	# インスタンス限定のメソッド。 at XXXX.pl line 22.
+	#say Package::instance::object->speak();	# インスタンス限定のメソッド。 at XXXX.pl line 22.
+					# Can't use string ("Package::instance::object") as an ARRAY ref while "strict refs" in use at XXXX.pl line XX.
+}
+main();
+```
+違いが全く分からない。  
+そのため、このプログラムは間違えているだろう。  
+クラスで呼び出すとはどういうこと？  
 
 
 <a name="objectorientedPerl4894713004oneClass"></a>
@@ -12681,6 +12741,8 @@ main();
 そして、この前者での関数定義をすることにより、これをメソッドコールの構文と解釈され、特別な呼び出し方法として扱われる。  
 故に、呼び出した先の関数内(第1引数)に、パッケージ名が渡されることになる。  
 後者での呼び出しでは、わざわざパッケージ名を渡す必要がある。  
+
+今回クラスとして作成しているのだが、[クラス限定](#objectorientedPerl4894713004oneObjectclassmethod)になっているのか分からない。  
 
 
 <a name="objectorientedPerl4894713004oneConstructor"></a>
