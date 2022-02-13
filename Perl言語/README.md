@@ -17305,6 +17305,7 @@ sub widget() {
     * underline
     * image
     * bitmap
+      オプション名が変わり、**icon**になる(変更理由は、組み込みのみに限定されているため)。  
     * relief
     * borderwidth
     * cursor
@@ -17320,6 +17321,16 @@ sub widget() {
     * disabledforeground
     * state
     * takefocus
+  * title  
+    ダイアログのウィンドウタイトル設定。  
+  * type  
+    表示可能ボタンへの文字列指定設定。  
+  * message  
+    ダイアログのメッセージ部分のテキスト表示設定。  
+  * icon  
+    Tkへの[**組み込み**ビットマップ](#practicaluseTkwidgetscompendiumnormalbuttonoptionbitmap)表示設定。  
+  * default  
+    標準でフォーカスするボタンの設定。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
