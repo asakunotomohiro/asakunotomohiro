@@ -17286,9 +17286,11 @@ sub widget() {
 <a name="practicaluseTkwidgetscompendiumnormalmessagebox"></a>
 #### メッセージボックスウィジェット
 様式：
-`$widget->messageBox( オプションなど )->packなど;`  
+`$mainWindow->messageBox( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+[メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)ウィジェットとは全く別ものと思えるほど価値観の異なったウィジェットになっている。  
+今回のは、複数のボタンからユーザに選ばせる、もしくは注意喚起に近しい促しのために用いる。  
+そのため、機能はだいぶ制限されており、ボタンに表示する文字列も選択肢が限られている。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
