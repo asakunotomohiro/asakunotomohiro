@@ -27,10 +27,15 @@ sub set_tomohiro() {
 #	$$pkg{tomohiro} = $tomohiro;	この使い方が間違い。
 	#my $name = $pkg->classname;
 	#$pkg->{$name} = $data;	失敗。
-	my $old = $pkg->{tomohiro};	# 書き換え前の値を保存。
-	$pkg->{tomohiro} = $tomohiro;	# 本当にこのやり方で合っているのか？
-									# あっているようだ。
-	$old;	# 書き換え前を返却する。
+	if( defined wantarray ) {
+		my $old = $pkg->{tomohiro};	# 書き換え前の値を保存。
+		$pkg->{tomohiro} = $tomohiro;	# 本当にこのやり方で合っているのか？
+										# あっているようだ。
+		$old;	# 書き換え前を返却する。
+	}
+	else{
+		$pkg->{tomohiro} = $tomohiro;	# 受取手がいない場合、ここの処理が走る。
+	}
 }
 
 sub classname() {

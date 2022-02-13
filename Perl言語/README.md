@@ -3547,7 +3547,7 @@ say "ハッシュ：" . %hash;	# 1
 
 </details>
 
-以下、プログラム。
+以下、上記のプログラムを詳細に説明したプログラム。  
 ```perl
 use v5.24;
 
@@ -3620,6 +3620,29 @@ my ($retpack, $retFile, $retLine) = hoge();
 say $retpack;	# main	←☆呼び出し元のパッケージ。
 say $retFile;	# 関数の呼び出し元.pl	←☆呼び出し元のコードを含んでいるファイルの名前。
 say $retLine;	# 11	←☆呼び出し元のファイル内の行。
+```
+
+以下、関数呼び出し後の結果を受け取るかどうか判定するプログラム。
+```perl
+use v5.24;
+
+sub func() {
+	my $scalar = 'スカラー変数';
+	my @array = qw(配列1 配列2);
+
+	#if( wantarray ) {	←☆これの場合は、リストで受け取る場合は真になり、スカラーで受け取る場合は偽になる。
+	if( defined wantarray ) {	←☆defined関数により、引数にundefが渡された場合偽を返す。
+		say '受取手がいる。';	←☆受取手がいる場合、defined関数により、真を返す。
+	}
+	else{
+		say '受取手がいない。';	←☆受取手がいない場合、defined関数により、偽を返す。
+	}
+}
+&func();					# 受取手がいない。
+my $scalar = &func();		# 受取手がいる。
+my @array = &func();		# 受取手がいる。
+my ($one, $two) = &func();	# 受取手がいる。
+my %hash = &func();			# 受取手がいる。
 ```
 
 </details>
@@ -12484,12 +12507,18 @@ sub set_package() {
 	my $pkg = shift;
 	my $data = shift;
 
-	my $old = $pkg->{package};
-	my $name = $pkg->classname;
-	unless( $name eq 'パッケージ' ) {
+	if( defined wantarray ) {
+		my $old = $pkg->{package};
+		my $name = $pkg->classname;
+		unless( $name eq 'パッケージ' ) {
+			$pkg->{package} = $data;
+		}
+		$old;
+	}
+	else{
+		# 受取手がいない場合、ここの処理が走る。
 		$pkg->{package} = $data;
 	}
-	$old;
 }
 
 sub classname() {
@@ -12529,7 +12558,10 @@ sub main() {
 			# instance->インスタンス
 	}
 	say "書き換え前の値：$old";
-			# 書き換え前の値：mainパッケージ
+	# 書き換え前の値：mainパッケージ
+
+	say '-' x 30;
+	$object->set_package('変数テスト');	# 戻り値を受け取らない呼び出し(値書き換えのみ実施)。
 
 	say '-' x 30;
 	#Package::object->set_package('間違った呼び出し。');
