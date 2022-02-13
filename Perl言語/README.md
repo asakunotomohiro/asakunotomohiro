@@ -3456,6 +3456,30 @@ say $hoge	if $hoge;	# 出力なし。
 
 呼び出し側による戻り値の期待に沿った型で戻せる。  
 
+以下、簡易的なプログラム。
+```perl
+use v5.24;
+
+sub func() {
+	my $scalar = 'スカラー変数';
+	my @array = qw(配列1 配列2);
+	if( wantarray ) {	←☆ここの記述方法を間違えた場合、間違った結果を返す(当たり前)。
+		say '配列で返す必要がある。';
+		return @array;
+	}
+	else{
+		say 'スカラーで返す必要がある。';
+		return $scalar;
+	}
+}
+&func();				# スカラーで返す必要がある。
+my @array = &func();	# 配列で返す必要がある。
+my $scalar = &func();	# スカラーで返す必要がある。
+
+say "配列：@array";		# 配列：配列1 配列2
+say "変数：$scalar";	# 変数：スカラー変数
+```
+
 以下、プログラム。
 ```perl
 use v5.24;
