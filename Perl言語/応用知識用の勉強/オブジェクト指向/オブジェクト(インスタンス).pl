@@ -103,6 +103,11 @@ sub hash_main() {
 	$objectAsakuno->speak();
 #			key{tomohiro}=>value{智博}
 #			key{asakuno}=>value{朝来野}
+
+	$$objectAsakuno{tomohiro} = '本日3連休最終日。';
+	$objectAsakuno->speak();
+#			key{tomohiro}=>value{本日3連休最終日。}
+#			key{asakuno}=>value{朝来野}
 }
 hash_main();
 

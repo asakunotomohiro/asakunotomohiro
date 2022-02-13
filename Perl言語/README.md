@@ -12390,14 +12390,18 @@ sub main() {
 	say %$object;	# packageパッケージinstanceインスタンス
 	while( my( $key, $value ) = each %$object ){
 		say "$key->$value";
-				# instance->インスタンス
 				# package->パッケージ
+				# instance->インスタンス
+	}
+	$$object{package} = 'mainパッケージ';	←☆ここで初期値を書き換えている。
+	while( my( $key, $value ) = each %$object ){
+		say "$key->$value";
+				# package->mainパッケージ
+				# instance->インスタンス
 	}
 
 	say "以下、おまけ。";
-	say keys %{$object};	# instancepackage
-	say values %{$object};	# インスタンスパッケージ
-	say "@{$object}{qw(instance package)}";	# インスタンス パッケージ	←☆この呼び出し方は面倒くさい(スライス)。
+	say "@{$object}{qw(instance package)}";	# インスタンス mainパッケージ	←☆この呼び出し方は面倒くさい(スライス)。
 			# どうにかして、ハッシュの中身を半角スペース区切りで簡単に呼び出せないかな・・・困ったぞ。
 }
 main();
