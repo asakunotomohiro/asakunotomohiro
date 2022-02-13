@@ -12456,6 +12456,7 @@ main();
   * **[オーバーロードとは](#objectorientedPerl4894713004oneOverloading)**  
   * **[オーバーライドとは](#objectorientedPerl4894713004oneOverride)**  
   * **[インタフェイスとは](#objectorientedPerl4894713004oneInterface)**  
+  * **[カプセル化とは](#objectorientedPerl4894713004oneEncapsulation)**  
 
 
 余談：
@@ -12496,7 +12497,7 @@ sub instance() {
 		};
 
 	# インスタンス生成。
-	bless $hash, $self;
+	bless $hash, $self;	←☆処理速度に懸念がある場合は、$selfではなく、$_[0]にする(目に見えて高速にはならないが)。
 }
 
 sub defaultPackage() {
@@ -12512,7 +12513,7 @@ sub set_package() {
 		my $old = $pkg->{package};
 		my $name = $pkg->classname;
 		unless( $name eq 'パッケージ' ) {
-			$pkg->{package} = $data;
+			$pkg->{package} = $data;	←☆処理速度に懸念がある場合は、$dataではなく、$_[1]にする(目に見えて高速にはならないが)。
 		}
 		$old;
 	}
@@ -12552,7 +12553,7 @@ sub main() {
 
 	say '-' x 30;
 	say $object->classname;	# Package::object
-	my $old = $object->set_package('メインパッケージ');
+	my $old = $object->set_package('メインパッケージ');	←☆カプセル化に貢献している。
 	while( my( $key, $value ) = each %$object ){
 		say "$key->$value";
 			# package->メインパッケージ
@@ -13253,6 +13254,57 @@ todo:
 しかし、タイ変数をどのようにインタフェイス作成に紐付けるのかが分からないため、実装断念。  
 
 別名：？  
+
+
+<a name="objectorientedPerl4894713004oneEncapsulation"></a>
+##### カプセル化とは
+クラス内で値を設定・取得するメソッドを作成するが、Perlの場合は、その値を直接書き換えできる。  
+要は、メソッドを経由せずに書き換えることが出来るため、オブジェクト指向プログラミングの概念から逸脱している。  
+そのため、それを避けるためにもgetter/setterメソッドを作成する。  
+※今の時代は、遺物と言われているようだが・・・どうなんだろう。  
+
+別名：？  
+
+以下、1つのメソッドでセッターとゲッターを担うプログラム。
+```perl
+use v5.24;
+
+package Package::hashObject;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $self = shift;
+
+	# ハッシュ向けのインスタンス生成。
+	bless {}, $self;
+}
+
+sub package() {	←☆セッター・ゲッター
+	my $pkg = shift;
+
+	if( @_ ) {
+		# 引数がある場合、値を代入する。
+		$pkg->{package} = shift;	←☆セッター処理。
+	}
+	else{
+		# 引数が無いため、値を取り出す。
+		$pkg->{package};	←☆ゲッター処理。
+	}
+}
+
+package main;
+sub main() {
+	my $object = new Package::hashObject;
+	say $object->package();	# 空文字列(undef)	←☆値の取り出し。
+	$object->package('メインパッケージ');	←☆値の代入。
+	while( my( $key, $value ) = each %$object ){
+		say "$key->$value";	# package->メインパッケージ
+	}
+	say $object->package();	# メインパッケージ	←☆値の取り出し。
+}
+main();
+```
+欠点は、処理が複雑化すること。  
+そのため、このやり方は採用してはならないとのこと。  
 
 
 <a name="objectorientedPerl4894713004two"></a>
