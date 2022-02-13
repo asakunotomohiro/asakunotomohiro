@@ -12496,7 +12496,7 @@ sub instance() {
 		};
 
 	# インスタンス生成。
-	bless $hash, $self;
+	bless $hash, $self;	←☆処理速度に懸念がある場合は、$selfではなく、$_[0]にする(目に見えて高速にはならないが)。
 }
 
 sub defaultPackage() {
@@ -12512,7 +12512,7 @@ sub set_package() {
 		my $old = $pkg->{package};
 		my $name = $pkg->classname;
 		unless( $name eq 'パッケージ' ) {
-			$pkg->{package} = $data;
+			$pkg->{package} = $data;	←☆処理速度に懸念がある場合は、$dataではなく、$_[1]にする(目に見えて高速にはならないが)。
 		}
 		$old;
 	}
@@ -12552,7 +12552,7 @@ sub main() {
 
 	say '-' x 30;
 	say $object->classname;	# Package::object
-	my $old = $object->set_package('メインパッケージ');
+	my $old = $object->set_package('メインパッケージ');	←☆カプセル化に貢献している。
 	while( my( $key, $value ) = each %$object ){
 		say "$key->$value";
 			# package->メインパッケージ
