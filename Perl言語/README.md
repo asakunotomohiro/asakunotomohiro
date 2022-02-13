@@ -15040,7 +15040,7 @@ sub guiPlace() {
   * [ ] [フレーム](#practicaluseTkwidgetscompendiumnormalframe)  
     目に見えないが、多数のウィジェットを区切るために用いる(配置に使う)。  
   * [x] [メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)2022/02/11  
-  * [ ] [メッセージボックス](#practicaluseTkwidgetscompendiumnormalmessagebox)  
+  * [x] [メッセージボックス](#practicaluseTkwidgetscompendiumnormalmessagebox)2022/02/13  
   * [x] [ダイアログ](#practicaluseTkwidgetscompendiumnormaldialog)2022/02/11  
   * [x] [ダイアログボックス](#practicaluseTkwidgetscompendiumnormaldialogbox)2022/02/13  
   * [ ] [アジャスタ](#practicaluseTkwidgetscompendiumnormaladjuster)  
@@ -17279,6 +17279,104 @@ sub widget() {
   * aspect  
     文字列表示の高さに対する幅の比率を100倍した正整数で指定する。  
 
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmessagebox"></a>
+#### メッセージボックスウィジェット
+様式：
+`$mainWindow->messageBox( オプションなど )->packなど;`  
+
+[メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)ウィジェットとは全く別ものと思えるほど価値観の異なったウィジェットになっている。  
+今回のは、複数のボタンからユーザに選ばせる、もしくは注意喚起に近しい促しのために用いる。  
+そのため、機能はだいぶ制限されており、ボタンに表示する文字列も選択肢が限られている。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "メッセージボックス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub {
+				my $box = $mw->messageBox(
+						-title => decode('utf8', '選択'),	# ダイアログのタイトル。
+						-type => 'OkCancel',	# 2種類のボタン(Ok・Cancel)。
+						-message => decode('utf8', 'ボタン押下でウィンドウ終了。'),
+						-icon => 'hourglass',
+						-default => 'cancel',	# 標準選択(先頭小文字で反応した)。
+					);
+				if('Ok' eq $box){
+					say "$box：終了";
+					exit;	# ウィンドウ終了。
+				} elsif( 'Cancel' eq $box ) {
+					say "$box：終わり";
+					$mw->destroy;	# ウィンドウ終了。
+				} else{	# その他のボタン押下。
+					say $box;
+				}
+			},
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmessageboxoption"></a>
+##### メッセージボックスウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    現時点では、使えないと思われるオプションも含んでいる。  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+      オプション名が変わり、**icon**になる(変更理由は、組み込みのみに限定されているため)。  
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
+  * title  
+    ダイアログのウィンドウタイトル設定。  
+  * type  
+    表示可能ボタンへの文字列指定設定。  
+  * message  
+    ダイアログのメッセージ部分のテキスト表示設定。  
+  * icon  
+    Tkへの[**組み込み**ビットマップ](#practicaluseTkwidgetscompendiumnormalbuttonoptionbitmap)表示設定。  
+  * default  
+    標準でフォーカスするボタンの設定。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
