@@ -3475,9 +3475,32 @@ sub func() {
 &func();				# スカラーで返す必要がある。
 my @array = &func();	# 配列で返す必要がある。
 my $scalar = &func();	# スカラーで返す必要がある。
+my %hash = &func();		# 配列で返す必要がある。	←☆バグの基になりそう。
 
 say "配列：@array";		# 配列：配列1 配列2
 say "変数：$scalar";	# 変数：スカラー変数
+say "ハッシュ：" . %hash;	# 1	←☆何でだよ。
+```
+ハッシュで受け取る場合は、結果がやばいな。  
+
+以下、上記を短くした書き方。
+```perl
+use v5.24;
+
+sub func() {
+	my $scalar = 'スカラー変数';
+	my @array = qw(配列1 配列2);
+
+	return @array  if wantarray();
+	return $scalar if defined(wantarray());
+}
+my @array = &func();	# 配列で返ってくることを期待する。
+my $scalar = &func();	# スカラーで返ってくることを期待する。
+my ($one, $two) = &func();	# リストで返ってくることを期待する。
+
+say "配列：@array";		# 配列：配列1 配列2
+say "変数：$scalar";	# 変数：スカラー変数
+say "変数：$one, $two";	# 変数：配列1, 配列2	←☆バグの基になりそう。
 ```
 
 以下、プログラム。
