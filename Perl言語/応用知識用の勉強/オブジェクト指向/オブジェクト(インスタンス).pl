@@ -27,10 +27,10 @@ sub set_tomohiro() {
 #	$$pkg{tomohiro} = $tomohiro;	この使い方が間違い。
 	#my $name = $pkg->classname;
 	#$pkg->{$name} = $data;	失敗。
-	my $old = $pkg->{tomohiro};
+	my $old = $pkg->{tomohiro};	# 書き換え前の値を保存。
 	$pkg->{tomohiro} = $tomohiro;	# 本当にこのやり方で合っているのか？
 									# あっているようだ。
-	$old;
+	$old;	# 書き換え前を返却する。
 }
 
 sub classname() {
@@ -134,7 +134,7 @@ sub hash_main() {
 	$objectAsakuno->speak();
 #			key{asakuno}=>value{朝来野}
 #			key{tomohiro}=>value{来週から就活再開。}
-	say "書き換え前の値：$old";
+	say "書き換え前の値：$old";	# 書き換え前の値を出力しているが、そもそも書き換え時に値を取得する必要はないため、このプログラムが成立する。
 	# 書き換え前の値：本日3連休最終日。
 
 	say '-' x 30;
