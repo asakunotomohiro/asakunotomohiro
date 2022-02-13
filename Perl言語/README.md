@@ -13265,6 +13265,47 @@ todo:
 
 別名：？  
 
+以下、1つのメソッドでセッターとゲッターを担うプログラム。
+```perl
+use v5.24;
+
+package Package::hashObject;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $self = shift;
+
+	# ハッシュ向けのインスタンス生成。
+	bless {}, $self;
+}
+
+sub package() {	←☆セッター・ゲッター
+	my $pkg = shift;
+
+	if( @_ ) {
+		# 引数がある場合、値を代入する。
+		$pkg->{package} = shift;	←☆セッター処理。
+	}
+	else{
+		# 引数が無いため、値を取り出す。
+		$pkg->{package};	←☆ゲッター処理。
+	}
+}
+
+package main;
+sub main() {
+	my $object = new Package::hashObject;
+	say $object->package();	# 空文字列(undef)	←☆値の取り出し。
+	$object->package('メインパッケージ');	←☆値の代入。
+	while( my( $key, $value ) = each %$object ){
+		say "$key->$value";	# package->メインパッケージ
+	}
+	say $object->package();	# メインパッケージ	←☆値の取り出し。
+}
+main();
+```
+欠点は、処理が複雑化すること。  
+そのため、このやり方は採用してはならないとのこと。  
+
 
 <a name="objectorientedPerl4894713004two"></a>
 #### 第2章 Perl入門
