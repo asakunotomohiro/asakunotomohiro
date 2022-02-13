@@ -13,7 +13,11 @@ sub asakuno() {
 	my $self = shift;
 
 	# インスタンス生成。
-	bless {asakuno=>'朝来野', tomohiro=>'智博', }, $self;
+	bless {asakuno=>'朝来野', tomohiro=>$self->defaultTomohiro, }, $self;
+}
+
+sub defaultTomohiro() {
+	'智博'
 }
 
 sub speak() {

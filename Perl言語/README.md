@@ -12373,10 +12373,14 @@ sub instance() {
 	my $self = shift;#	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 
 	# ハッシュリファレンス
-	#my $scalar = {object=>'ハッシュオブジェクト'};
+	#my $hash = {object=>'ハッシュオブジェクト'};
 
 	# インスタンス生成。
-	bless { instance=>'インスタンス', package=>'パッケージ', }, $self;
+	bless { instance=>'インスタンス', package=>$self->defaultPackage, }, $self;	←☆packageキーにデフォルト値を設定する。
+}
+
+sub defaultPackage() {	←☆デフォルト値。
+	'パッケージ'
 }
 
 package main;
@@ -12384,6 +12388,15 @@ sub main() {
 	my $object = instance Package::object;
 	say $object;	# Package::object=HASH(0x7fb79d003448)
 	say %$object;	# packageパッケージinstanceインスタンス
+	while( my( $key, $value ) = each %$object ){
+		say "$key->$value";
+				# instance->インスタンス
+				# package->パッケージ
+	}
+
+	say "以下、おまけ。";
+	say keys %{$object};	# instancepackage
+	say values %{$object};	# インスタンスパッケージ
 	say "@{$object}{qw(instance package)}";	# インスタンス パッケージ	←☆この呼び出し方は面倒くさい(スライス)。
 			# どうにかして、ハッシュの中身を半角スペース区切りで簡単に呼び出せないかな・・・困ったぞ。
 }
