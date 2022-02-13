@@ -17283,6 +17283,26 @@ sub widget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
+<a name="practicaluseTkwidgetscompendiumnormalmessagebox"></a>
+#### メッセージボックスウィジェット
+様式：
+`$widget->messageBox( オプションなど )->packなど;`  
+
+ウィジェットの説明。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmessageboxoption"></a>
+##### メッセージボックスウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
 <a name="practicaluseTkwidgetscompendiumnormaldialog"></a>
 #### ダイアログウィジェット
 様式：
