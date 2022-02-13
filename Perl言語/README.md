@@ -3503,6 +3503,27 @@ say "変数：$scalar";	# 変数：スカラー変数
 say "変数：$one, $two";	# 変数：配列1, 配列2	←☆バグの基になりそう。
 ```
 
+<details><summary>通常の変数での受け取り。</summary>
+
+```perl
+use v5.24;
+
+sub func() {
+	my $scalar = 'スカラー変数';
+}
+my $scalar = &func();	# スカラーで返す必要がある。
+my @array = &func();	# 配列で返す必要がある。
+my ($one, $two) = &func();	# 配列で返す必要がある。
+my %hash = &func();	# 配列で返す必要がある。
+
+say "変数：$scalar";	# 変数：スカラー変数
+say "配列：@array";		# 配列：スカラー変数
+say "変数：$one,$two";	# 変数：スカラー変数,
+say "ハッシュ：" . %hash;	# 1
+```
+
+</details>
+
 <details><summary>通常の配列での受け取り。</summary>
 
 ```perl
