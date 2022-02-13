@@ -144,6 +144,7 @@ $
     * [x] [if修飾子](#practicaluseConditionalifmodifier)  
   * [ ] [繰り返し](#practicaluseRepetition繰り返し)  
   * [ ] [関数](#practicaluseFunction関数)  
+    [x] [wantarray関数での戻り値判定(スカラー・リスト)](#practicaluseFunctionReturnScalarList)  
     [x] [ライブラリ作成(`require`)](#practicaluseFunctionLibrequire)  
     [x] [モジュール作成(`use`)](#practicaluseFunctionLibuse)  
     **todo**あり。  
@@ -1533,88 +1534,6 @@ print( hoge($test) );		# 戻り値がリストコンテクスト。
     偽だが定義済みであるため、スカラを返す。  
   * `1`  
     真であり定義済みである、リストを返す。  
-
-<a name="functionReturnScalarList"></a>
-<details><summary>関数からの戻り値の挙動確認(wantarray関数)</summary>
-
-呼び出し側による戻り値の期待に沿った型で戻せる。  
-
-以下、プログラム。
-```perl
-use v5.24;
-
-sub func
-{
-	# ここは、サブルーチン
-	my $boo = "本日は晴天なり。";
-	my @bar = ("boo", "bar",);
-
-	say "関数内部処理。";
-
-	return @bar if wantarray();				# 呼び出し側が配列を期待する場合は配列で戻す。
-	return $boo if defined(wantarray());	# 呼び出し側が変数を期待する場合は変数で戻す。
-}
-
-func();	# 戻り値を受け取らないため、何も返されない。
-		#		関数内部処理。
-		# は、出力された。
-
-my $scalar = func();	# 戻り値の種類がスカラコンテクスト。
-say $scalar;	# 本日は晴天なり。
-
-my @list = func();	# 戻り値の種類がリストコンテクスト。
-say "@list";	# boo bar
-say $list[0];	# boo
-say $list[1];	# bar
-```
-
-また、戻り値を常に受け取ってもらう前提のサブルーチンの場合、以下のように警告を出せる。
-```perl
-use v5.24;
-use Carp;	# ←☆警告表示にはこれが必要。
-
-sub function
-{
-	# ここは、サブルーチン。
-	say "戻り値受け取り警告。";
-	carp "戻り値は使うため、受け取るようにしましょう。";
-}
-
-function();
-	# 以下、出力結果。
-	#	戻り値は使うため、受け取るようにしましょう。 at 関数戻り値の種類.pl line 8.
-	#	main::function() called at 関数戻り値の種類.pl line 11
-	#	戻り値受け取り警告。	←☆警告後に処理が走る(上から順番に処理が動くわけではないって事)。
-```
-
-※警告を出すための関数呼び込み(要は、インクルード)が必須。  
-付け忘れた場合、エラーが出る。  
-```terminal
-String found where operator expected at 関数戻り値の種類.pl line 7, near "carp "戻り値は使うため、受け取るようにしましょう。""
-	(Do you need to predeclare carp?)
-syntax error at 関数戻り値の種類.pl line 7, near "carp "戻り値は使うため、受け取るようにしましょう。""
-Execution of 関数戻り値の種類.pl aborted due to compilation errors.
-```
-
-以下、関数の呼び出し元の特定関数利用プログラム。
-```perl
-use v5.24;
-
-sub hoge {
-	say "関数内";
-
-	my ($package, $file, $line) = caller();
-
-	return ($package, $file, $line);
-}
-
-my ($retpack, $retFile, $retLine) = hoge();
-say $retpack;	# main	←☆呼び出し元のパッケージ。
-say $retFile;	# 関数の呼び出し元.pl	←☆呼び出し元のコードを含んでいるファイルの名前。
-say $retLine;	# 11	←☆呼び出し元のファイル内の行。
-```
-
-</details>
 
 * スカラーコンテキスト(長音記号不要？)。  
   これは、普通に変数1つを戻り値扱いするため、気にすることはないだろう。  
@@ -3530,6 +3449,204 @@ say $hoge	if $hoge;	# 出力なし。
 </details>
 
 <a name="practicaluseFunction関数"></a>
+<a name="practicaluseFunctionReturnScalarList"></a>
+<details><summary>応用知識-関数からの戻り値の挙動確認(wantarray関数)</summary>
+
+この関数の命名は[失敗](https://perldoc.jp/func/wantarray)だったそうだ。  
+
+呼び出し側による戻り値の期待に沿った型で戻せる。  
+
+以下、簡易的なプログラム。
+```perl
+use v5.24;
+
+sub func() {
+	my $scalar = 'スカラー変数';
+	my @array = qw(配列1 配列2);
+	if( wantarray ) {	←☆ここの記述方法を間違えた場合、間違った結果を返す(当たり前)。
+		say '配列で返す必要がある。';
+		return @array;
+	}
+	else{
+		say 'スカラーで返す必要がある。';
+		return $scalar;
+	}
+}
+&func();				# スカラーで返す必要がある。
+my @array = &func();	# 配列で返す必要がある。
+my $scalar = &func();	# スカラーで返す必要がある。
+my %hash = &func();		# 配列で返す必要がある。
+
+say "配列：@array";		# 配列：配列1 配列2
+say "変数：$scalar";	# 変数：スカラー変数
+say "ハッシュ：" . %hash;	# 1
+```
+
+以下、上記を短くした書き方。
+```perl
+use v5.24;
+
+sub func() {
+	my $scalar = 'スカラー変数';
+	my @array = qw(配列1 配列2);
+
+	return @array  if wantarray();
+	return $scalar if defined(wantarray());
+}
+my @array = &func();	# 配列で返ってくることを期待する。
+my $scalar = &func();	# スカラーで返ってくることを期待する。
+my ($one, $two) = &func();	# リストで返ってくることを期待する。
+
+say "配列：@array";		# 配列：配列1 配列2
+say "変数：$scalar";	# 変数：スカラー変数
+say "変数：$one, $two";	# 変数：配列1, 配列2
+say "ハッシュ：" . %hash;			# 1
+say "ハッシュ：" . values %hash;	# 1
+say "ハッシュ：" . keys %hash;		# 1
+```
+
+<details><summary>通常の変数での受け取り。</summary>
+
+```perl
+use v5.24;
+
+sub func() {
+	my $scalar = 'スカラー変数';
+}
+my $scalar = &func();	# スカラーで受ける。
+my @array = &func();	# スカラーで受けるべき結果を配列で受け取ってしまう。
+my ($one, $two) = &func();	# スカラーで受けるべき結果をリストで受け取ってしまう。
+my %hash = &func();	# スカラーで受けるべき結果をハッシュで受け取ってしまう。
+
+say "変数：$scalar";	# 変数：スカラー変数
+say "配列：@array";		# 配列：スカラー変数	←☆問題なさそうに見えるだけだが・・・(これが本来の挙動だからな)。
+say "変数：$one,$two";	# 変数：スカラー変数,
+say "ハッシュ：" . %hash;	# 1
+```
+
+</details>
+
+<details><summary>通常の配列での受け取り。</summary>
+
+```perl
+use v5.24;
+
+sub func() {
+	my @array = qw(配列1 配列2);
+}
+my $scalar = &func();	# 配列で受けるべき結果をスカラーで受け取ってしまう。
+my @array = &func();	# 配列で受け取る。
+my ($one, $two) = &func();	# 配列で受けるべき結果をリストで受け取ってしまう。
+my %hash = &func();	# 配列で受けるべき結果をハッシュで受け取ってしまう。
+
+say "変数：$scalar";	# 変数：2	←☆この結果は結構恐ろしいが、これが本来の挙動。
+say "配列：@array";		# 配列：配列1 配列2
+say "変数：$one, $two";	# 変数：配列1, 配列2
+say "ハッシュ：" . %hash;	# 1
+```
+
+</details>
+
+以下、上記のプログラムを詳細に説明したプログラム。  
+```perl
+use v5.24;
+
+sub func
+{
+	# ここは、サブルーチン
+	my $boo = "本日は晴天なり。";
+	my @bar = ("boo", "bar",);
+
+	say "関数内部処理。";
+
+	return @bar if wantarray();				# 呼び出し側が配列を期待する場合は配列で戻す。
+	return $boo if defined(wantarray());	# 呼び出し側が変数を期待する場合は変数で戻す。
+}
+
+func();	# 戻り値を受け取らないため、何も返されない。
+		#		関数内部処理。
+		# は、出力された。
+
+my $scalar = func();	# 戻り値の種類がスカラコンテクスト。
+say $scalar;	# 本日は晴天なり。
+
+my @list = func();	# 戻り値の種類がリストコンテクスト。
+say "@list";	# boo bar
+say $list[0];	# boo
+say $list[1];	# bar
+```
+
+また、戻り値を常に受け取ってもらう前提のサブルーチンの場合、以下のように警告を出せる。
+```perl
+use v5.24;
+use Carp;	# ←☆警告表示にはこれが必要。
+
+sub function
+{
+	# ここは、サブルーチン。
+	say "戻り値受け取り警告。";
+	carp "戻り値は使うため、受け取るようにしましょう。";
+}
+
+function();
+	# 以下、出力結果。
+	#	戻り値は使うため、受け取るようにしましょう。 at 関数戻り値の種類.pl line 8.
+	#	main::function() called at 関数戻り値の種類.pl line 11
+	#	戻り値受け取り警告。	←☆警告後に処理が走る(上から順番に処理が動くわけではないって事)。
+```
+
+※警告を出すための関数呼び込み(要は、インクルード)が必須。  
+付け忘れた場合、エラーが出る。  
+```terminal
+String found where operator expected at 関数戻り値の種類.pl line 7, near "carp "戻り値は使うため、受け取るようにしましょう。""
+	(Do you need to predeclare carp?)
+syntax error at 関数戻り値の種類.pl line 7, near "carp "戻り値は使うため、受け取るようにしましょう。""
+Execution of 関数戻り値の種類.pl aborted due to compilation errors.
+```
+
+以下、関数の呼び出し元の特定関数利用プログラム。
+```perl
+use v5.24;
+
+sub hoge {
+	say "関数内";
+
+	my ($package, $file, $line) = caller();
+
+	return ($package, $file, $line);
+}
+
+my ($retpack, $retFile, $retLine) = hoge();
+say $retpack;	# main	←☆呼び出し元のパッケージ。
+say $retFile;	# 関数の呼び出し元.pl	←☆呼び出し元のコードを含んでいるファイルの名前。
+say $retLine;	# 11	←☆呼び出し元のファイル内の行。
+```
+
+以下、関数呼び出し後の結果を受け取るかどうか判定するプログラム。
+```perl
+use v5.24;
+
+sub func() {
+	my $scalar = 'スカラー変数';
+	my @array = qw(配列1 配列2);
+
+	#if( wantarray ) {	←☆これの場合は、リストで受け取る場合は真になり、スカラーで受け取る場合は偽になる。
+	if( defined wantarray ) {	←☆defined関数により、引数にundefが渡された場合偽を返す。
+		say '受取手がいる。';	←☆受取手がいる場合、defined関数により、真を返す。
+	}
+	else{
+		say '受取手がいない。';	←☆受取手がいない場合、defined関数により、偽を返す。
+	}
+}
+&func();					# 受取手がいない。
+my $scalar = &func();		# 受取手がいる。
+my @array = &func();		# 受取手がいる。
+my ($one, $two) = &func();	# 受取手がいる。
+my %hash = &func();			# 受取手がいる。
+```
+
+</details>
+
 <a name="practicaluseFunctionLibrequire"></a>
 <details><summary>応用知識-関数(ライブラリ作成require)</summary>
 
@@ -4296,7 +4413,7 @@ sub dereferenceHash() {
 	say "以下、ハッシュ用のデリファレンス";
 	say '通常のハッシュ%hoge                    ：' . "%hoge";
 					# 出力結果：通常のハッシュ%hoge                    ：%hoge
-	while( my ($key, $value) = each %$refhoge ) {
+	while( my ($key, $value) = each %hoge ) {
 		say '通常のハッシュ%hoge(%key, $value)      ：' . "$key -> $value";
 					# 出力結果：通常のハッシュ%hoge(%key, $value)      ：本日は晴天なり。 -> bar
 	}
@@ -10430,7 +10547,7 @@ tie関数を利用し、変数(スカラー)・配列・ハッシュ・ファイ
 
 * 種類  
   * [スカラー(変数)](#practicalusetiemagicallytievariableparlance)  
-    **$!**のようなマジック変数を自作できる。  
+    **$!** のようなマジック変数を自作できる。  
   * [配列](#practicalusetiemagicallytiearrangementTie)  
   * [ハッシュ](#practicalusetiemagicallytiemishmash)  
   * [ファイルハンドル](#practicalusetiemagicallytienamegivenconnection)  
@@ -12358,6 +12475,101 @@ todo: 後日読み直す。
 Perlでは、ハッシュ・配列・スカラー変数などの通常データ型がパッケージに[**bless**](#practicaluseblessoperator)されたもの。  
 一般的にはスカラーは用いない(ほぼ使い道がないが、着想によっては素晴らしいものになるが・・・)。  
 
+* オブジェクト生成。  
+  * [スカラーリファレンス](#objectorientedPerl4894713004oneObjectscalarreference)  
+  * [ハッシュリファレンス](#objectorientedPerl4894713004oneObjecthashreference)  
+    詳細⇒[無名ハッシュリファレンス](#practicaluseArrangementArrayStructurehashreference)  
+
+<a name="objectorientedPerl4894713004oneObjecthashreference"></a>
+以下、ハッシュリファレンスからのオブジェクト(インスタンス)生成。
+```perl
+use v5.24;
+
+package Package::object;
+sub instance() {
+	my $self = shift;#	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+
+	# ハッシュリファレンス
+	my $hash = {
+			instance=>'インスタンス',
+			package=>$self->defaultPackage,	# ここでデフォルト値を設定している。
+		};
+
+	# インスタンス生成。
+	bless $hash, $self;
+}
+
+sub defaultPackage() {
+	# デフォルト値(オブジェクト指向なのでパッケージはクラス扱い)。
+	'クラス'
+}
+
+sub set_package() {
+	my $pkg = shift;
+	my $data = shift;
+
+	if( defined wantarray ) {
+		my $old = $pkg->{package};
+		my $name = $pkg->classname;
+		unless( $name eq 'パッケージ' ) {
+			$pkg->{package} = $data;
+		}
+		$old;
+	}
+	else{
+		# 受取手がいない場合、ここの処理が走る。
+		$pkg->{package} = $data;
+	}
+}
+
+sub classname() {
+	# パッケージ名を返す関数。
+	my $pkg = shift;
+	my $class = ref $pkg
+		? ref $pkg
+		: 'パッケージ';
+}
+
+package main;
+sub main() {
+	my $object = instance Package::object;
+	say $object;	# Package::object=HASH(0x7fb79d003448)
+	say %$object;	# packageパッケージinstanceインスタンス
+	say '-' x 30;
+	while( my( $key, $value ) = each %$object ){
+		say "$key->$value";
+			# package->パッケージ
+			# instance->インスタンス
+	}
+	say '-' x 30;
+	$$object{package} = 'mainパッケージ';	# デフォルト値の書き換え。
+					# この書き換えは、オブジェクト指向プログラミングに反している。
+	while( my( $key, $value ) = each %$object ){
+		say "$key->$value";
+			# package->mainパッケージ
+			# instance->インスタンス
+	}
+
+	say '-' x 30;
+	say $object->classname;	# Package::object
+	my $old = $object->set_package('メインパッケージ');
+	while( my( $key, $value ) = each %$object ){
+		say "$key->$value";
+			# package->メインパッケージ
+			# instance->インスタンス
+	}
+	say "書き換え前の値：$old";
+	# 書き換え前の値：mainパッケージ
+
+	$object->set_package('変数テスト');	# 戻り値を受け取らない呼び出し(値書き換えのみ実施)。
+
+	#Package::object->set_package('間違った呼び出し。');	←☆現時点のプログラムでは、そもそも呼び出せない。
+	# Can't use string ("Package::object") as a HASH ref while "strict refs" in use at オブジェクト(インスタンス).pl line 25.
+}
+main();
+```
+
+<a name="objectorientedPerl4894713004oneObjectscalarreference"></a>
 以下、スカラーリファレンスからのオブジェクト(インスタンス)生成。
 ```perl
 use v5.24;
