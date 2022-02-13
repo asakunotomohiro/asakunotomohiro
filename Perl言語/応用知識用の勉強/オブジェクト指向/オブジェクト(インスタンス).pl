@@ -20,6 +20,24 @@ sub defaultTomohiro() {
 	'智博'
 }
 
+sub tomohiro() {
+	my $pkg = shift;
+	my $tomohiro = shift;
+
+#	$$pkg{tomohiro} = $tomohiro;	この使い方が間違い。
+	my $name = $pkg->classname;
+	#$pkg->{$name} = $data;	失敗。
+	$pkg->{tomohiro} = $tomohiro;	# 本当にこのやり方で合っているのか？
+									# あっているようだ。
+}
+
+sub classname() {
+	my $pkg = shift;
+	my $ret = ref $pkg
+		? ref $pkg
+		: 'リファレンスではない($pkg)。';
+}
+
 sub speak() {
 	my $pkg = shift;
 
@@ -104,10 +122,16 @@ sub hash_main() {
 #			key{tomohiro}=>value{智博}
 #			key{asakuno}=>value{朝来野}
 
-	$$objectAsakuno{tomohiro} = '本日3連休最終日。';
+	$$objectAsakuno{tomohiro} = '本日3連休最終日。';	# そもそものこの書き換え方法ではオブジェクト指向プログラミングに反している。
 	$objectAsakuno->speak();
 #			key{tomohiro}=>value{本日3連休最終日。}
 #			key{asakuno}=>value{朝来野}
+
+	say '-' x 30;
+	$objectAsakuno->tomohiro('来週から就活再開。');	# オブジェクト指向プログラミングとしての値の書き換え。
+	$objectAsakuno->speak();
+#			key{asakuno}=>value{朝来野}
+#			key{tomohiro}=>value{来週から就活再開。}
 }
 hash_main();
 

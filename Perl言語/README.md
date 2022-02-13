@@ -12373,14 +12373,35 @@ sub instance() {
 	my $self = shift;#	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 
 	# ハッシュリファレンス
-	#my $hash = {object=>'ハッシュオブジェクト'};
+	my $hash = {
+			instance=>'インスタンス',
+			package=>$self->defaultPackage,	# ここでデフォルト値を設定している。
+		};
 
 	# インスタンス生成。
-	bless { instance=>'インスタンス', package=>$self->defaultPackage, }, $self;	←☆packageキーにデフォルト値を設定する。
+	bless $hash, $self;
 }
 
-sub defaultPackage() {	←☆デフォルト値。
-	'パッケージ'
+sub defaultPackage() {
+	'クラス'	# デフォルト値(オブジェクト指向なのでパッケージはクラス扱い)。
+}
+
+sub package() {
+	my $pkg = shift;
+	my $data = shift;
+
+	my $name = $pkg->classname;
+	#$pkg->{$name} = $data;	失敗(Package::objectが得られる)。
+	unless( $name eq 'パッケージ' ) {
+		$pkg->{package} = $data;
+	}
+}
+
+sub classname() {
+	my $pkg = shift;
+	my $class = ref $pkg
+		? ref $pkg
+		: 'パッケージ';
 }
 
 package main;
@@ -12388,18 +12409,34 @@ sub main() {
 	my $object = instance Package::object;
 	say $object;	# Package::object=HASH(0x7fb79d003448)
 	say %$object;	# packageパッケージinstanceインスタンス
+	say '-' x 30;
 	while( my( $key, $value ) = each %$object ){
 		say "$key->$value";
 				# package->パッケージ
 				# instance->インスタンス
 	}
-	$$object{package} = 'mainパッケージ';	←☆ここで初期値を書き換えている。
+	say '-' x 30;
+	$$object{package} = 'mainパッケージ';	# デフォルト値の書き換え。
+											# この書き換えは、オブジェクト指向プログラミングに反している。
 	while( my( $key, $value ) = each %$object ){
 		say "$key->$value";
 				# package->mainパッケージ
 				# instance->インスタンス
 	}
 
+	say '-' x 30;
+	$object->package('メインパッケージ');
+	while( my( $key, $value ) = each %$object ){
+		say "$key->$value";
+				# package->メインパッケージ
+				# instance->インスタンス
+	}
+
+	say '-' x 30;
+	Package::object->package('間違った呼び出し。');
+	# そして、それを検証することが出来ない。
+
+	say '-' x 30;
 	say "以下、おまけ。";
 	say "@{$object}{qw(instance package)}";	# インスタンス mainパッケージ	←☆この呼び出し方は面倒くさい(スライス)。
 			# どうにかして、ハッシュの中身を半角スペース区切りで簡単に呼び出せないかな・・・困ったぞ。
