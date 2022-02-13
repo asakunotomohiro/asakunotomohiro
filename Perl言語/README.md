@@ -144,6 +144,7 @@ $
     * [x] [if修飾子](#practicaluseConditionalifmodifier)  
   * [ ] [繰り返し](#practicaluseRepetition繰り返し)  
   * [ ] [関数](#practicaluseFunction関数)  
+    [x] [wantarray関数での戻り値判定(スカラー・リスト)](#functionReturnScalarList)  
     [x] [ライブラリ作成(`require`)](#practicaluseFunctionLibrequire)  
     [x] [モジュール作成(`use`)](#practicaluseFunctionLibuse)  
     **todo**あり。  
@@ -1533,88 +1534,6 @@ print( hoge($test) );		# 戻り値がリストコンテクスト。
     偽だが定義済みであるため、スカラを返す。  
   * `1`  
     真であり定義済みである、リストを返す。  
-
-<a name="functionReturnScalarList"></a>
-<details><summary>関数からの戻り値の挙動確認(wantarray関数)</summary>
-
-呼び出し側による戻り値の期待に沿った型で戻せる。  
-
-以下、プログラム。
-```perl
-use v5.24;
-
-sub func
-{
-	# ここは、サブルーチン
-	my $boo = "本日は晴天なり。";
-	my @bar = ("boo", "bar",);
-
-	say "関数内部処理。";
-
-	return @bar if wantarray();				# 呼び出し側が配列を期待する場合は配列で戻す。
-	return $boo if defined(wantarray());	# 呼び出し側が変数を期待する場合は変数で戻す。
-}
-
-func();	# 戻り値を受け取らないため、何も返されない。
-		#		関数内部処理。
-		# は、出力された。
-
-my $scalar = func();	# 戻り値の種類がスカラコンテクスト。
-say $scalar;	# 本日は晴天なり。
-
-my @list = func();	# 戻り値の種類がリストコンテクスト。
-say "@list";	# boo bar
-say $list[0];	# boo
-say $list[1];	# bar
-```
-
-また、戻り値を常に受け取ってもらう前提のサブルーチンの場合、以下のように警告を出せる。
-```perl
-use v5.24;
-use Carp;	# ←☆警告表示にはこれが必要。
-
-sub function
-{
-	# ここは、サブルーチン。
-	say "戻り値受け取り警告。";
-	carp "戻り値は使うため、受け取るようにしましょう。";
-}
-
-function();
-	# 以下、出力結果。
-	#	戻り値は使うため、受け取るようにしましょう。 at 関数戻り値の種類.pl line 8.
-	#	main::function() called at 関数戻り値の種類.pl line 11
-	#	戻り値受け取り警告。	←☆警告後に処理が走る(上から順番に処理が動くわけではないって事)。
-```
-
-※警告を出すための関数呼び込み(要は、インクルード)が必須。  
-付け忘れた場合、エラーが出る。  
-```terminal
-String found where operator expected at 関数戻り値の種類.pl line 7, near "carp "戻り値は使うため、受け取るようにしましょう。""
-	(Do you need to predeclare carp?)
-syntax error at 関数戻り値の種類.pl line 7, near "carp "戻り値は使うため、受け取るようにしましょう。""
-Execution of 関数戻り値の種類.pl aborted due to compilation errors.
-```
-
-以下、関数の呼び出し元の特定関数利用プログラム。
-```perl
-use v5.24;
-
-sub hoge {
-	say "関数内";
-
-	my ($package, $file, $line) = caller();
-
-	return ($package, $file, $line);
-}
-
-my ($retpack, $retFile, $retLine) = hoge();
-say $retpack;	# main	←☆呼び出し元のパッケージ。
-say $retFile;	# 関数の呼び出し元.pl	←☆呼び出し元のコードを含んでいるファイルの名前。
-say $retLine;	# 11	←☆呼び出し元のファイル内の行。
-```
-
-</details>
 
 * スカラーコンテキスト(長音記号不要？)。  
   これは、普通に変数1つを戻り値扱いするため、気にすることはないだろう。  
@@ -3530,6 +3449,90 @@ say $hoge	if $hoge;	# 出力なし。
 </details>
 
 <a name="practicaluseFunction関数"></a>
+<a name="functionReturnScalarList"></a>
+<details><summary>応用知識-関数からの戻り値の挙動確認(wantarray関数)</summary>
+
+この関数の命名は[失敗](https://perldoc.jp/func/wantarray)だったそうだ。  
+
+呼び出し側による戻り値の期待に沿った型で戻せる。  
+
+以下、プログラム。
+```perl
+use v5.24;
+
+sub func
+{
+	# ここは、サブルーチン
+	my $boo = "本日は晴天なり。";
+	my @bar = ("boo", "bar",);
+
+	say "関数内部処理。";
+
+	return @bar if wantarray();				# 呼び出し側が配列を期待する場合は配列で戻す。
+	return $boo if defined(wantarray());	# 呼び出し側が変数を期待する場合は変数で戻す。
+}
+
+func();	# 戻り値を受け取らないため、何も返されない。
+		#		関数内部処理。
+		# は、出力された。
+
+my $scalar = func();	# 戻り値の種類がスカラコンテクスト。
+say $scalar;	# 本日は晴天なり。
+
+my @list = func();	# 戻り値の種類がリストコンテクスト。
+say "@list";	# boo bar
+say $list[0];	# boo
+say $list[1];	# bar
+```
+
+また、戻り値を常に受け取ってもらう前提のサブルーチンの場合、以下のように警告を出せる。
+```perl
+use v5.24;
+use Carp;	# ←☆警告表示にはこれが必要。
+
+sub function
+{
+	# ここは、サブルーチン。
+	say "戻り値受け取り警告。";
+	carp "戻り値は使うため、受け取るようにしましょう。";
+}
+
+function();
+	# 以下、出力結果。
+	#	戻り値は使うため、受け取るようにしましょう。 at 関数戻り値の種類.pl line 8.
+	#	main::function() called at 関数戻り値の種類.pl line 11
+	#	戻り値受け取り警告。	←☆警告後に処理が走る(上から順番に処理が動くわけではないって事)。
+```
+
+※警告を出すための関数呼び込み(要は、インクルード)が必須。  
+付け忘れた場合、エラーが出る。  
+```terminal
+String found where operator expected at 関数戻り値の種類.pl line 7, near "carp "戻り値は使うため、受け取るようにしましょう。""
+	(Do you need to predeclare carp?)
+syntax error at 関数戻り値の種類.pl line 7, near "carp "戻り値は使うため、受け取るようにしましょう。""
+Execution of 関数戻り値の種類.pl aborted due to compilation errors.
+```
+
+以下、関数の呼び出し元の特定関数利用プログラム。
+```perl
+use v5.24;
+
+sub hoge {
+	say "関数内";
+
+	my ($package, $file, $line) = caller();
+
+	return ($package, $file, $line);
+}
+
+my ($retpack, $retFile, $retLine) = hoge();
+say $retpack;	# main	←☆呼び出し元のパッケージ。
+say $retFile;	# 関数の呼び出し元.pl	←☆呼び出し元のコードを含んでいるファイルの名前。
+say $retLine;	# 11	←☆呼び出し元のファイル内の行。
+```
+
+</details>
+
 <a name="practicaluseFunctionLibrequire"></a>
 <details><summary>応用知識-関数(ライブラリ作成require)</summary>
 
@@ -10430,7 +10433,7 @@ tie関数を利用し、変数(スカラー)・配列・ハッシュ・ファイ
 
 * 種類  
   * [スカラー(変数)](#practicalusetiemagicallytievariableparlance)  
-    **$!**のようなマジック変数を自作できる。  
+    **$!** のようなマジック変数を自作できる。  
   * [配列](#practicalusetiemagicallytiearrangementTie)  
   * [ハッシュ](#practicalusetiemagicallytiemishmash)  
   * [ファイルハンドル](#practicalusetiemagicallytienamegivenconnection)  
