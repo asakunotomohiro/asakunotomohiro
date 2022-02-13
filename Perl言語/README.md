@@ -17292,6 +17292,35 @@ sub widget() {
 今回のは、複数のボタンからユーザに選ばせる、もしくは注意喚起に近しい促しのために用いる。  
 そのため、機能はだいぶ制限されており、ボタンに表示する文字列も選択肢が限られている。  
 
+* オプション一覧  
+  * 共通オプション。  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
