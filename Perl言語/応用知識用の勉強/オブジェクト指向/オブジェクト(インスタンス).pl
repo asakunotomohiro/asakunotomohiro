@@ -20,15 +20,17 @@ sub defaultTomohiro() {
 	'智博'
 }
 
-sub tomohiro() {
+sub set_tomohiro() {
 	my $pkg = shift;
 	my $tomohiro = shift;
 
 #	$$pkg{tomohiro} = $tomohiro;	この使い方が間違い。
-	my $name = $pkg->classname;
+	#my $name = $pkg->classname;
 	#$pkg->{$name} = $data;	失敗。
+	my $old = $pkg->{tomohiro};
 	$pkg->{tomohiro} = $tomohiro;	# 本当にこのやり方で合っているのか？
 									# あっているようだ。
+	$old;
 }
 
 sub classname() {
@@ -128,12 +130,18 @@ sub hash_main() {
 #			key{asakuno}=>value{朝来野}
 
 	say '-' x 30;
-	$objectAsakuno->tomohiro('来週から就活再開。');	# オブジェクト指向プログラミングとしての値の書き換え。
+	my $old = $objectAsakuno->set_tomohiro('来週から就活再開。');	# オブジェクト指向プログラミングとしての値の書き換え。
 	$objectAsakuno->speak();
 #			key{asakuno}=>value{朝来野}
 #			key{tomohiro}=>value{来週から就活再開。}
+	say "書き換え前の値：$old";
+	# 書き換え前の値：本日3連休最終日。
+
+	say '-' x 30;
+	say $objectAsakuno->classname();	# instancePackage::hash::asakuno
 }
 hash_main();
 
+say;
 say "以上。"
 # vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=perl noexpandtab:

@@ -12386,18 +12386,20 @@ sub defaultPackage() {
 	'クラス'	# デフォルト値(オブジェクト指向なのでパッケージはクラス扱い)。
 }
 
-sub package() {
+sub set_package() {
 	my $pkg = shift;
 	my $data = shift;
 
+	my $old = $pkg->{package};
 	my $name = $pkg->classname;
-	#$pkg->{$name} = $data;	失敗(Package::objectが得られる)。
 	unless( $name eq 'パッケージ' ) {
 		$pkg->{package} = $data;
 	}
+	$old;
 }
 
 sub classname() {
+	# パッケージ名を返す関数。
 	my $pkg = shift;
 	my $class = ref $pkg
 		? ref $pkg
@@ -12412,29 +12414,32 @@ sub main() {
 	say '-' x 30;
 	while( my( $key, $value ) = each %$object ){
 		say "$key->$value";
-				# package->パッケージ
-				# instance->インスタンス
+			# package->パッケージ
+			# instance->インスタンス
 	}
 	say '-' x 30;
 	$$object{package} = 'mainパッケージ';	# デフォルト値の書き換え。
 											# この書き換えは、オブジェクト指向プログラミングに反している。
 	while( my( $key, $value ) = each %$object ){
 		say "$key->$value";
-				# package->mainパッケージ
-				# instance->インスタンス
+			# package->mainパッケージ
+			# instance->インスタンス
 	}
 
 	say '-' x 30;
-	$object->package('メインパッケージ');
+	say $object->classname;	# Package::object
+	my $old = $object->set_package('メインパッケージ');
 	while( my( $key, $value ) = each %$object ){
 		say "$key->$value";
-				# package->メインパッケージ
-				# instance->インスタンス
+			# package->メインパッケージ
+			# instance->インスタンス
 	}
+	say "書き換え前の値：$old";
+			# 書き換え前の値：mainパッケージ
 
 	say '-' x 30;
-	Package::object->package('間違った呼び出し。');
-	# そして、それを検証することが出来ない。
+	#Package::object->set_package('間違った呼び出し。');
+	# Can't use string ("Package::object") as a HASH ref while "strict refs" in use at オブジェクト(インスタンス).pl line 25.
 
 	say '-' x 30;
 	say "以下、おまけ。";
