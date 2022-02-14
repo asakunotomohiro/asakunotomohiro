@@ -15052,7 +15052,7 @@ sub guiPlace() {
     * [ ] 列リストツリー
     * [ ] ツリー
     * [ ] ディレクトリツリー
-  * [ ] [フレームラベル](#practicaluseTkwidgetscompendiumnormallabframe)  
+  * [ ] [枠フレーム](#practicaluseTkwidgetscompendiumnormallabframe)  
   * [ ] [ノートブック](#practicaluseTkwidgetscompendiumnormalnotebook)  
   * [ ] [読み専用テキスト](#practicaluseTkwidgetscompendiumnormalrotext)  
   * [ ] [テーブル](#practicaluseTkwidgetscompendiumnormaltable)  
@@ -17797,11 +17797,15 @@ sub widget() {
 
 
 <a name="practicaluseTkwidgetscompendiumnormallabframe"></a>
-#### [フレームラベル](https://metacpan.org/dist/Tk/view/pod/LabFrame.pod)ウィジェット
+#### [枠フレーム](https://metacpan.org/dist/Tk/view/pod/LabFrame.pod)ウィジェット
+前提：`use Tk::LabFrame;`  
 様式：
 `$mainWindow->LabFrame( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+フレームウィジェットにラベルと枠を追加したウィジェットになる。  
+フレームが枠を意味するように思うが、そのフレームに枠を追加したらワクワク・・・。  
+フレームの周りにフレームがあるような感じかな・・・その一部にラベルが付いている。  
+
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
