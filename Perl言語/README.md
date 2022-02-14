@@ -15044,7 +15044,7 @@ sub guiPlace() {
   * [x] [ダイアログ](#practicaluseTkwidgetscompendiumnormaldialog)2022/02/11  
   * [x] [ダイアログボックス](#practicaluseTkwidgetscompendiumnormaldialogbox)2022/02/13  
   * [ ] [アジャスタ](#practicaluseTkwidgetscompendiumnormaladjuster)  
-  * [ ] [バルーン](#practicaluseTkwidgetscompendiumnormalballoon)  
+  * [x] [バルーン](#practicaluseTkwidgetscompendiumnormalballoon)2022/02/14  
   * [ ] [ブラウズエントリ](#practicaluseTkwidgetscompendiumnormalbrowseentry)  
   * [ ] [カラーエディタ](#practicaluseTkwidgetscompendiumnormalcoloreditor)  
   * [ ] [ファイルセレクト](#practicaluseTkwidgetscompendiumnormalfileselect)  
@@ -17611,9 +17611,55 @@ sub widget() {
 <a name="practicaluseTkwidgetscompendiumnormalballoon"></a>
 #### バルーンウィジェット
 様式：
-`$mainWindow->Balloon(-statusbar => ウィジェット, オプションなど )->packなど;`  
+`$balloon = $mainWindow->Balloon( オプションなど );`  
+`$balloon->attach(ウィジェット, オプションなど );`  
+`$balloon->detach( ウィジェット );`  
 
-ウィジェットの説明。  
+ウィジェットにマウスオーバした場合、文字列をポップアップさせるウィジェットになる。  
+また、ポップアップさせる先をラベルなどに変更も可能。  
+もしくは、今回のウィジェットを使わず、**$mainWindow**の**overrideredirect**と**after**メソッドの応用でも代用できる(そこまでする必要があるとは思えないが)。  
+
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::Balloon;	←☆ダイアログウィジェット同様に、今回のウィジェットでも個別呼び出しが必要。
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "ダイアログ(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub {
+					$mw->destroy;
+				},
+		)->pack();
+	my $balloon = $mw->Balloon();	←☆バルーン生成。
+	$balloon->attach( $button,	←☆終了ボタンに紐付けている。
+					-balloonmsg => decode('utf8', 'バルーン'),
+				);
+	MainLoop;
+}
+&widget();
+```
+
+* メソッド一覧。  
+  * attach  
+    バルーンウィジェットを利用するウィジェット指定。  
+    以下、オプション一覧。  
+    * statusmsg  
+      メッセージ表示文字列設定。  
+    * balloonmsg  
+      バルーン表示文字列設定。  
+    * msg  
+      メッセージ及びバルーンへの共通文字列設定。  
+  * detach  
+    バルーンウィジェットの適用解除。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -17624,6 +17670,43 @@ sub widget() {
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
+  * initwait  
+    ポップアップ表示までの待機時間設定。  
+    デフォルト値350ミリ秒(1ミリ秒==1秒の1000分の1(0.001秒))。  
+  * state  
+    バルーンの表示方法設定。  
+    デフォルト値both。  
+  * statusbar  
+    メッセージの表示先ウィジェット設定。  
+  * balloonposition  
+    バルーンの表示位置設定。  
+    デフォルト値widget。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
