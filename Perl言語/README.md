@@ -17865,6 +17865,34 @@ sub widget() {
   * labelside  
     フレームに表示する文字列の配置設定。
 
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "ラベルフレーム(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $lf = $mw->LabFrame(
+			-label => decode('utf8', '枠フレーム。'),
+			-labelside => 'bottom',
+		)->pack();
+	$lf->Button(	←☆今回のウィジェットの中にボタンを配置している。
+			-textvariable => \$text,
+			-command => sub { $mw->destroy },
+		)->pack();
+
+	MainLoop;
+}
+&widget();
+```
+もう少し名前を考えたい。  
+ラブフレームは可笑しいから・・・ラベルフレームか？  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
