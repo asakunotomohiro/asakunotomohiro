@@ -17685,6 +17685,39 @@ sub widget() {
     バルーンの表示位置設定。  
     デフォルト値widget。  
 
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::Balloon;	←☆ダイアログウィジェット同様に、今回のウィジェットでも個別呼び出しが必要。
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "ダイアログ(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub {
+					$mw->destroy;
+				},
+		)->pack();
+	my $balloon = $mw->Balloon();	←☆バルーン生成。
+	$balloon->attach( $button,	←☆終了ボタンに紐付けている。
+					-balloonmsg => decode('utf8', 'バルーン'),
+				);
+	MainLoop;
+}
+&widget();
+```
+今回は、バルーン表示のみだったが、ラベルに表示させた場合、対象ウィジェット(例えば終了ボタン)にもラベルに表示させる文字列が表示されてしまい、対処方法が分からないままだった。  
+困る。  
+
+todo:
+表示先の調査。  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
