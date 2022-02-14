@@ -28,13 +28,14 @@ sub asakunoGUIWidget() {
 		)->pack(
 			);
 	my $label = $mw->Label(
-			-textvariable => \$asakuno,
+			#-textvariable => \$asakuno,	←☆ボタンへの文字列表示と同じ値を設定していたよ。
+			-text => decode('utf8', 'ラベル'),
 		)->pack(
 			);
 	my $balloon = $mw->Balloon(
-			#-state => 'both',	# バルーンヘルプ及びメッセージ表示の両方を出力先にする。
+			-state => 'both',	# バルーンヘルプ及びメッセージ表示の両方を出力先にする。
 			-statusbar => $label,	# メッセージの表示先。	←☆ボタンにまで表示するのだが、どうすればいい？
-			#-balloonposition => 'mouse',	# バルーンヘルプ表示先をマウスのポインタ位置に設定。
+			-balloonposition => 'mouse',	# バルーンヘルプ表示先をマウスのポインタ位置に設定。
 		);
 	$balloon->attach(
 			$button,
