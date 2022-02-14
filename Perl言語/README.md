@@ -15052,7 +15052,7 @@ sub guiPlace() {
     * [ ] 列リストツリー
     * [ ] ツリー
     * [ ] ディレクトリツリー
-  * [ ] [フレームラベル](#practicaluseTkwidgetscompendiumnormallabframe)  
+  * [x] [枠フレーム](#practicaluseTkwidgetscompendiumnormallabframe)2022/02/14  
   * [ ] [ノートブック](#practicaluseTkwidgetscompendiumnormalnotebook)  
   * [ ] [読み専用テキスト](#practicaluseTkwidgetscompendiumnormalrotext)  
   * [ ] [テーブル](#practicaluseTkwidgetscompendiumnormaltable)  
@@ -17797,11 +17797,39 @@ sub widget() {
 
 
 <a name="practicaluseTkwidgetscompendiumnormallabframe"></a>
-#### [フレームラベル](https://metacpan.org/dist/Tk/view/pod/LabFrame.pod)ウィジェット
+#### [枠フレーム](https://metacpan.org/dist/Tk/view/pod/LabFrame.pod)ウィジェット
 様式：
 `$mainWindow->LabFrame( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+フレームウィジェットにラベルと枠を追加したウィジェットになる。  
+とりあえず、適切な名前が欲しい。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "ラベルフレーム(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $lf = $mw->LabFrame(
+			-label => decode('utf8', '枠フレーム。'),
+			-labelside => 'bottom',
+		)->pack();
+	$lf->Button(	←☆今回のウィジェットの中にボタンを配置している。
+			-textvariable => \$text,
+			-command => sub { $mw->destroy },
+		)->pack();
+
+	MainLoop;
+}
+&widget();
+```
+今回**use**で読み込むものは無かった。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -17812,6 +17840,37 @@ sub widget() {
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
+  * label  
+    フレームに表示する文字列設定。  
+  * labelside  
+    フレームに表示する文字列の配置設定。
+
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
