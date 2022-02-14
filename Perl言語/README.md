@@ -17673,6 +17673,17 @@ sub widget() {
       反応状態の設定(押下可能かどうかを決める)。  
     * takefocus
       フォーカス所持可否設定。  
+  * initwait  
+    ポップアップ表示までの待機時間設定。  
+    デフォルト値350ミリ秒(1ミリ秒==1秒の1000分の1(0.001秒))。  
+  * state  
+    バルーンの表示方法設定。  
+    デフォルト値both。  
+  * statusbar  
+    メッセージの表示先ウィジェット設定。  
+  * balloonposition  
+    バルーンの表示位置設定。  
+    デフォルト値widget。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
