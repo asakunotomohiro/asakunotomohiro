@@ -17611,9 +17611,13 @@ sub widget() {
 <a name="practicaluseTkwidgetscompendiumnormalballoon"></a>
 #### バルーンウィジェット
 様式：
-`$mainWindow->Balloon(-statusbar => ウィジェット, オプションなど )->packなど;`  
+`$balloon = $mainWindow->Balloon( オプションなど );`  
+`$balloon->attach(ウィジェット, オプションなど );`  
+`$balloon->detach( ウィジェット );`  
 
-ウィジェットの説明。  
+ウィジェットにマウスオーバした場合、文字列をポップアップさせるウィジェットになる。  
+また、ポップアップさせる先をラベルなどに変更も可能。  
+もしくは、今回のウィジェットを使わず、**$mainWindow**の**overrideredirect**と**after**メソッドの応用でも代用できる(そこまでする必要があるとは思えないが)。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
