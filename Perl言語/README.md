@@ -17860,6 +17860,10 @@ sub widget() {
       反応状態の設定(押下可能かどうかを決める)。  
     * takefocus
       フォーカス所持可否設定。  
+  * label  
+    フレームに表示する文字列設定。  
+  * labelside  
+    フレームに表示する文字列の配置設定。
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
