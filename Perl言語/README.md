@@ -17657,16 +17657,34 @@ $itemId = $canvas->createWindow(x, y, -window => $button);	←☆x,y座標を指
 
 * キャンバス用メソッド一覧。  
   * addtag  
-    タグの追加。  
+    タグ追加。  
   * bind  
-    タグを用いた各図形へのイベントシーケンスをバインドすることにより、コールバックを発生させることができる。  
+    タグを用いた各図形へのイベントシーケンスをバインドすることにより、コールバックを発生させる。  
     バインディングとやらは、GUI開発にしか出てこない用語か？ネットワークプログラミングにも使う？  
     今回のバインドは通常利用時と同じものを指している。  
     本来は、キャンバス用のバインドは、**canvasBind**(Tk::bind)を用いる。  
   * find  
-    タグから検索をする。  
+    タグ検索。  
   * gettags  
     特定図形のタグ取得。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastagadd"></a>
+###### タグの追加。
+図形へのタグ追加方法は複数存在する。  
+
+* addtagメソッドの引数。  
+  基本様式：(追加用タグ名, タグ付与条件, オプションなど, );  
+  * (追加用タグ名, 'all');  
+  * (追加用タグ名, 'above', tag/$itemId);  
+  * (追加用タグ名, 'below', tag/$itemId);  
+  * (追加用タグ名, 'closest', x, y);  
+  * (追加用タグ名, 'closest', x, y, 領域展開);  
+  * (追加用タグ名, 'closest', x, y, 領域展開, tag/$itemId);  
+  * (追加用タグ名, 'enclosed', x1, y1, x2, y2);  
+  * (追加用タグ名, 'overlapping', x1, y1, x2, y2);  
+  * (追加用タグ名, 'withtag', tag/$itemId);  
+
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvastagdel"></a>
 ##### タグ削除
