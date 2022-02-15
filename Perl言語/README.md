@@ -17655,6 +17655,18 @@ $itemId = $canvas->createWindow(x, y, -window => $button);	←☆x,y座標を指
 
 タグを付けることにより、複数の図形を一斉に設定変更可能になる。  
 
+* キャンバス用メソッド一覧。  
+  * addtag  
+    タグの追加。  
+  * bind  
+    タグを用いた各図形へのイベントシーケンスをバインドすることにより、コールバックを発生させることができる。  
+    バインディングとやらは、GUI開発にしか出てこない用語か？ネットワークプログラミングにも使う？  
+    今回のバインドは通常利用時と同じものを指している。  
+    本来は、キャンバス用のバインドは、**canvasBind**(Tk::bind)を用いる。  
+  * find  
+    タグから検索をする。  
+  * gettags  
+    特定図形のタグ取得。  
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvastagdel"></a>
 ##### タグ削除
