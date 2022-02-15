@@ -17931,7 +17931,7 @@ sub widget() {
       マウスオーバー用文字色設定。  
     * activebackground
       マウスオーバー用背景色設定。  
-    * disabledforeground
+    * disabledforeground  
       ウィジェット無効時の表示テキスト色設定。  
     * state
       反応状態の設定(押下可能かどうかを決める)。  
@@ -17944,6 +17944,11 @@ sub widget() {
     ノートブックのページとウィジェットの間のx方向への余白を指定する。  
   * ipady  
     ノートブックのページとウィジェットの間のy方向への余白を指定する。  
+  * backpagecolor  
+  * focuscolor  
+  * inactivebackground  
+  * tabpadx  
+  * tabpady  
 
 * メソッド一覧。  
   * add  
@@ -17970,6 +17975,49 @@ sub widget() {
     指定ページの表示。  
   * raised  
     表示ページのリファレンスを取得。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+use Tk::NoteBook;
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "ノートブック(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub { $mw->destroy; },
+		)->pack();
+	my $note = $mw->NoteBook(
+		)->pack(
+				-expand => 1,		# 空き領域まで広げる。
+				-fill => 'both',	# x,y方向に広げる。
+			);
+	my $tab1 = $note->add(
+			'tabA',	# ここの名前がかぶることは許されない(タブ識別名)。
+			-label => decode('utf8', 'タブ1'),	# タブ名。
+		);
+	$tab1->Button(
+			-text => decode('utf8', 'ラベル表示A'),
+			-activeforeground => 'blue',
+			-command => sub { exit },
+		)->pack();
+	my $tab2 = $note->add(
+			'tabB',	# ここの名前がかぶることは許されない(タブ識別名)。
+			-label => decode('utf8', 'タブ2'),	# タブ名。
+		);
+	$tab2->Label(
+			-text => decode('utf8', 'ラベル表示B'),
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
