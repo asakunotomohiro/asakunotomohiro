@@ -17697,6 +17697,7 @@ $itemId = $canvas->createWindow(x, y, -window => $button);	←☆x,y座標を指
   * (追加用タグ名, 'enclosed', x1, y1, x2, y2);  
     指定座標(x1<=x2 and y2<=y2)の範囲にきれいに収まっている図形に新しいタグを付与する(その範囲からはみ出していないこと)。  
   * (追加用タグ名, 'overlapping', x1, y1, x2, y2);  
+    指定座標(x1<=x2 and y2<=y2)の範囲に掛かっている図形に新しいタグを付与する(その範囲に1ピクセルでも掛かっている図形が対象)。  
   * (追加用タグ名, 'withtag', tag/$itemId);  
 
 
