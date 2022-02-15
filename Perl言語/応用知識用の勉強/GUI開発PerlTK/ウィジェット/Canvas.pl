@@ -24,22 +24,52 @@ sub asakunoGUIWidget() {
 				-command => sub { exit },
 			)->pack();
 
-		# 言わずもがなのエントリウィジェット(今回の本命)。
+		# 言わずもがなのキャンバスウィジェット(今回の本命)。
 	my $canvas = $mw->Canvas(
 			)->pack(
 				);
 			# 楕円
-	my $itemId = $canvas->createOval(
+	my $ovalId = $canvas->createOval(
 					10,
 					20,
 					170,
 					190,
-					-outline => 'blue'
+					-outline => 'blue',
+				);
+			# 線
+	my $lineId = $canvas->createLine(
+					80,
+					60,
+					120,
+					110,
+					-fill => 'yellow',
+					-tag => 'tagYellow',
 				);
 
-	# 以下、図形アイテムの型取得。
-	my $itemType = $canvas->type($itemId);
+	# 以下、図形の型取得。
+	my $itemType = $canvas->type('tagYellow');
+	say $itemType;	# line
+	$itemType = $canvas->type('tagOval');
+	say $itemType;	# 空文字列(undef)
+
+	# 以下、楕円図形へのタグ付与。
+#	$canvas->addtag('tagOval', 'above', $ovalId, );
+#	my $itemType = $canvas->type('tagOval');
+#	say $itemType;	# line	←☆あり得ない結果が出てきた。
+#	my $itemType = $canvas->type('tagYellow');
+#	say $itemType;	# line
+
+#	$canvas->addtag('tagOval', 'below', $ovalId, );
+#	my $itemType = $canvas->type('tagOval');
+#	say $itemType;	# 空文字列(undef)	←☆あり得ない結果が出てきた。
+#	my $itemType = $canvas->type('tagYellow');
+#	say $itemType;	# line
+
+	$canvas->addtag('tagOval', 'withtag', $ovalId, );	# 第2引数は、これを使うのが当たり前？
+	my $itemType = $canvas->type('tagOval');
 	say $itemType;	# oval
+	my $itemType = $canvas->type('tagYellow');
+	say $itemType;	# line
 
 	MainLoop;
 	say "終了。";	# exit終了になるため、出力されない。

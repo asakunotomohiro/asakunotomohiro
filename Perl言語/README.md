@@ -17702,6 +17702,43 @@ $itemId = $canvas->createWindow(x, y, -window => $button);	←☆x,y座標を指
     指定タグもしくは指定図形IDがある図形全てに新しいタグを付与する。  
     この第2引数がよく使われる？  
 
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $itemtype = $canvas->type( 'tagLine' );
+	say $itemtype;	# 空文字列(undef)	←☆タグが存在しないのが分かる。
+	my $arc = $canvas->createLine(
+			115, 125, 50, 30,
+			-tag => 'tagLine',	# タグ付け。
+		);
+	my $itemtype = $canvas->type( 'tagLine' );
+	say $itemtype;	# line	←☆タグ指定だが、型取得に成功した。
+	MainLoop;
+}
+&widget();
+```
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastagbind"></a>
+###### タグから図形へのバインド設定。
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastagfind"></a>
+###### タグの検索。
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastaggettags"></a>
+###### タグの取得。
+
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvastagdel"></a>
 ##### タグ削除
