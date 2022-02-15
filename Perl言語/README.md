@@ -17877,10 +17877,11 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalnotebook"></a>
 #### ノートブックウィジェット
+前提：`use Tk::NoteBook`  
 様式：
 `$mainWindow->NoteBook( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+タブ付きテキストエディタを構築できるウィジェットになる。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
