@@ -17693,16 +17693,16 @@ $itemId = $canvas->createWindow(x, y, -window => $button);	←☆x,y座標を指
 タグを付けることにより、複数の図形を一斉に設定変更可能になる。  
 
 * キャンバス用メソッド一覧。  
-  * addtag  
+  * [addtag](#practicaluseTkwidgetscompendiumnormalcanvastagadd)  
     タグ追加。  
-  * bind  
+  * [bind](#practicaluseTkwidgetscompendiumnormalcanvastagbind)  
     タグを用いた各図形へのイベントシーケンスをバインドすることにより、コールバックを発生させる。  
     バインディングとやらは、GUI開発にしか出てこない用語か？ネットワークプログラミングにも使う？  
     今回のバインドは通常利用時と同じものを指している。  
     本来は、キャンバス用のバインドは、**canvasBind**(Tk::bind)を用いる。  
-  * find  
+  * [find](#practicaluseTkwidgetscompendiumnormalcanvastagfind)  
     タグ検索。  
-  * gettags  
+  * [gettags](#practicaluseTkwidgetscompendiumnormalcanvastaggettags)  
     特定図形のタグ取得。  
 
 
@@ -17767,6 +17767,54 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvastagbind"></a>
 ###### タグから図形へのバインド設定。
+様式：
+`$canvas->bind(tag/$itemId, シーケンス, コマンド);`  
+
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createOval(	# 楕円
+			150, 150, 230, 80,
+			-tag => 'itemTag',	# このタグを今回使う。
+			-outline => 'red',	# 線の色を赤にする。
+			-width => 40,		# 線の太さを40ピクセルにする。
+		);
+	$canvas->bind(	←☆これ。
+			'itemTag',	←☆タグ指定。
+			#'<FocusIn>',	# Tabキーによるフォーカスがあたるときに動く。
+			'<Enter>',	# マウスオーバ時に動く。
+			sub {
+				$canvas->itemconfigure(
+						'itemTag',	# このタグが付いている図形に対して変更する。
+						#-width => 10,	# 線の太さを変更する。	←☆この設定を有効化した場合、XQuartzが固まる。
+						-outline => 'black',
+					),
+			},
+		);
+	$canvas->bind(	←☆これ。
+			'itemTag',	←☆タグ指定。
+			#'<FocusOut>',	# Tabキーによるフォーカスが外れるときに動く。
+			'<Leave>',	# マウスオーバから外れたときに動く。
+			sub {
+				$canvas->itemconfigure(
+						'itemTag',	# このタグが付いている図形に対して変更する。
+						-width => 25,	# 線の太さを変更する。
+						-outline => 'blue',
+					),
+			},
+		);
+	MainLoop;
+}
+&widget();
+```
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvastagfind"></a>

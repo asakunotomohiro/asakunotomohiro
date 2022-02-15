@@ -71,6 +71,30 @@ sub asakunoGUIWidget() {
 	my $itemType = $canvas->type('tagYellow');
 	say $itemType;	# line
 
+	# 以下、バインド設定。
+	$canvas->bind(
+				$lineId,
+				'<Enter>',	# マウスオーバしたとに反応するのであって、キーボード操作は無関係。
+				sub{
+					$textButton = decode('utf8', $asakuno[1]);	# ボタンの文字列変更。
+					$canvas->itemconfigure(
+						'tagYellow',	# このタグが付いている図形に対して変更する。
+						-width => 30,	# 線を太くする。
+					),
+				},
+		);
+	$canvas->bind(
+				'tagOval',
+				'<Enter>',	# マウスオーバしたとに反応するのであって、キーボード操作は無関係。
+				sub{
+					$textButton = decode('utf8', $asakuno[2]);	# ボタンの文字列変更。
+					$canvas->itemconfigure(
+							$ovalId,	# このタグが付いている図形に対して変更する。
+							-outline => 'green',	# 輪郭線色変更。
+						),
+				},
+		);
+
 	MainLoop;
 	say "終了。";	# exit終了になるため、出力されない。
 }
