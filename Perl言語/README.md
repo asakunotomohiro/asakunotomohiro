@@ -17945,6 +17945,32 @@ sub widget() {
   * ipady  
     ノートブックのページとウィジェットの間のy方向への余白を指定する。  
 
+* メソッド一覧。  
+  * add  
+    ノートブックにページ追加。  
+    戻り値：リファレンス。  
+    * オプション一覧。  
+      * anchor  
+      * bitmap  
+      * image  
+      * label  
+      * justify  
+      * createcmd  
+      * raisecmd  
+      * state  
+      * underline  
+      * wraplength  
+  * delete  
+    指定ページの削除。  
+  * pagecget  
+    指定ページのオプション設定取得。  
+  * pageconfigure  
+    指定ページのオプション設定。  
+  * raise  
+    指定ページの表示。  
+  * raised  
+    表示ページのリファレンスを取得。  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
