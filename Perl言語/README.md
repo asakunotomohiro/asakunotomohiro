@@ -17691,6 +17691,7 @@ $itemId = $canvas->createWindow(x, y, -window => $button);	←☆x,y座標を指
     複数ある場合は、最後に見つかった図形に今回のタグを付ける。  
     todo: よく分からないため、詳しく調べる必要がある(最後？先頭？)。  
   * (追加用タグ名, 'closest', x, y, 領域展開);  
+    上記の指定座標の範囲を広げる場合は、5番目の引数に半径(?)を指定する。  
   * (追加用タグ名, 'closest', x, y, 領域展開, tag/$itemId);  
   * (追加用タグ名, 'enclosed', x1, y1, x2, y2);  
   * (追加用タグ名, 'overlapping', x1, y1, x2, y2);  
