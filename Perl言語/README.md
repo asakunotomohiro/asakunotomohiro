@@ -15017,6 +15017,43 @@ sub guiPlace() {
 
 <a name="practicaluseTkeventbind"></a>
 ### イベントのバインディング
+バインディングとは、イベントシーケンスとウィジェットとの対応関係を指す。  
+イベントシーケンスとは、ボタン押下・マウス操作・キーボード入力などを言う。  
+通常では、例えば、ボタンにマウスオーバしたときに色を変えるなどができる。  
+これは、デフォルトバインディングにあたる。  
+そして、任意のイベントシーケンスに関数ポインタ(コールバック)を結びつけることもできる。  
+その方法が以下になる。  
+
+様式：
+`$widget->bind(シーケンス, コールバック);`  
+
+
+<a name="practicaluseTkeventbindbindmethod"></a>
+#### イベントのバインディング
+
+
+<a name="practicaluseTkeventbindfuncargument"></a>
+#### コールバックへの引数
+
+
+<a name="practicaluseTkeventbindfuncescape"></a>
+#### コールバックからの脱出
+
+
+<a name="practicaluseTkeventbindDefinitioneventsequence"></a>
+#### イベントシーケンスの定義
+
+
+<a name="practicaluseTkeventbindeventinformation"></a>
+#### イベント情報
+
+
+<a name="practicaluseTkeventbindbindtagsmethod"></a>
+#### bindtagsメソッド
+
+
+<a name="practicaluseTkeventbindUse"></a>
+#### bindの用途
 
 
 <a name="practicaluseTkwidgetscompendium"></a>
