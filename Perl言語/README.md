@@ -17113,9 +17113,9 @@ sub widget() {
 `$mainWindow->Scrolled('Canvas', オプションなど )->packなど;`  
 
 画家用に用意されたウィジェットのようだが、キャンバスの大きさは端末性能に依存する。  
-逆に言えば、無限の大きさを潜在している。  
+(画家では対応できない大きさ・・・画家に限らないだろうけど)。  
 そのため、理由がない場合は、[スクロールウィジェット](#practicaluseTkwidgetscompendiumnormalscrolled)からの生成をするのがいい。  
-しかし、その場合は、[バインディング](#practicaluseTkwidgetscompendiumnormalcanvasbind)方法に一手間かかる。  
+そして、その場合は、[バインディング](#practicaluseTkwidgetscompendiumnormalcanvasbind)方法に一手間かかる。  
 
 キャンバス内部に作成する部品類には、円弧・ビットマップ・イメージ・線・矩形・楕円・多角形・文字列があり、これらを[図形](#practicaluseTkwidgetscompendiumnormalcanvasfigurecontent)と称する。  
 個々の図形のIDを用いて細かい指定をすることが可能になる。  
@@ -17642,8 +17642,18 @@ $itemId = $canvas->createWindow(x, y, -window => $button);	←☆x,y座標を指
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvastag"></a>
 ##### タグ
-利用可能なメソッド多数。  
-todo:
+各図形アイテムにはタグを付けることができる。  
+そして、キャンバスも例外ではなく付けることができる。  
+そして、キャンバスの場合は、特別に用意されたタグが存在する。  
+
+* 特別なタグ名  
+  * current  
+    マウスオーバ時のもっとも上にある図形を指す。  
+    そのため、マウスポインタがキャンバス内の図形にない場合、もしくはキャンバスウィジェットから外れている場合は、このタグは存在しない。  
+  * all  
+    キャンバス内の全ての図形を指す。  
+
+タグを付けることにより、複数の図形を一斉に設定変更可能になる。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvastagdel"></a>
