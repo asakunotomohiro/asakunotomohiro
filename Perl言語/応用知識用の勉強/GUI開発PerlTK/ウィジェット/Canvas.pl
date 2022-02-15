@@ -37,6 +37,10 @@ sub asakunoGUIWidget() {
 					-outline => 'blue'
 				);
 
+	# 以下、図形アイテムの型取得。
+	my $itemType = $canvas->type($itemId);
+	say $itemType;	# oval
+
 	MainLoop;
 	say "終了。";	# exit終了になるため、出力されない。
 }

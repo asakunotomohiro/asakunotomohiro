@@ -17660,7 +17660,34 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasitemtypejudgment"></a>
 ##### 図形の型判定
-todo:
+様式：
+`my $itemType = $canvas->type( tag/$itemId );`  
+
+型の判定には**type**メソッドを使う。  
+複数の図形を含む場合は、最初の図形の型のみが取得できる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $arc = $canvas->createArc(
+			# 円弧
+			30, 15, 130, 110,
+		);
+	my $itemtype = $canvas->type( $arc );	# 円弧の型取得により、円弧であることが分かる。
+	say $itemtype;	# arc
+	MainLoop;
+}
+&widget();
+```
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvascoordinatetrans"></a>
