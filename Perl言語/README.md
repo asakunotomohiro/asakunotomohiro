@@ -17693,6 +17693,7 @@ $itemId = $canvas->createWindow(x, y, -window => $button);	←☆x,y座標を指
   * (追加用タグ名, 'closest', x, y, 領域展開);  
     上記の指定座標の範囲を広げる場合は、5番目の引数に半径(?)を指定する。  
   * (追加用タグ名, 'closest', x, y, 領域展開, tag/$itemId);  
+    上記の指定座標の範囲を広げた状態及び図形指定には第6引数をにタグか図形IDを指定する。  
   * (追加用タグ名, 'enclosed', x1, y1, x2, y2);  
   * (追加用タグ名, 'overlapping', x1, y1, x2, y2);  
   * (追加用タグ名, 'withtag', tag/$itemId);  
