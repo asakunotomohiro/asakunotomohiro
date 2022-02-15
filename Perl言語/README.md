@@ -15053,7 +15053,7 @@ sub guiPlace() {
     * [ ] ツリー
     * [ ] ディレクトリツリー
   * [x] [枠フレーム](#practicaluseTkwidgetscompendiumnormallabframe)2022/02/14  
-  * [ ] [ノートブック](#practicaluseTkwidgetscompendiumnormalnotebook)  
+  * [x] [ノートブック](#practicaluseTkwidgetscompendiumnormalnotebook)2022/02/15  
   * [ ] [読み専用テキスト](#practicaluseTkwidgetscompendiumnormalrotext)  
   * [ ] [テーブル](#practicaluseTkwidgetscompendiumnormaltable)  
   * [x] [タイルフレームロール](#practicaluseTkwidgetscompendiumnormaltiler)  
@@ -17877,10 +17877,80 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalnotebook"></a>
 #### ノートブックウィジェット
+前提：`use Tk::NoteBook`  
 様式：
 `$mainWindow->NoteBook( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+タブ付きテキストエディタを構築できるウィジェットになる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+use Tk::NoteBook;
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "ノートブック(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub { $mw->destroy; },
+		)->pack();
+	my $note = $mw->NoteBook(
+		)->pack(
+				-expand => 1,		# 空き領域まで広げる。
+				-fill => 'both',	# x,y方向に広げる。
+			);
+	my $tab1 = $note->add(
+			'tabA',	# ここの名前がかぶることは許されない(タブ識別名)。
+			-label => decode('utf8', 'タブ1'),	# タブ名。
+		);
+	$tab1->Button(
+			-text => decode('utf8', 'ラベル表示A'),
+			-activeforeground => 'blue',
+			-command => sub { exit },
+		)->pack();
+	my $tab2 = $note->add(
+			'tabB',	# ここの名前がかぶることは許されない(タブ識別名)。
+			-label => decode('utf8', 'タブ2'),	# タブ名。
+		);
+	$tab2->Label(
+			-text => decode('utf8', 'ラベル表示B'),
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+
+* メソッド一覧。  
+  * add  
+    ノートブックにページ追加。  
+    戻り値：リファレンス。  
+    * オプション一覧。  
+      * anchor  
+      * bitmap  
+      * image  
+      * label  
+      * justify  
+      * createcmd  
+      * raisecmd  
+      * state  
+      * underline  
+      * wraplength  
+  * delete  
+    指定ページの削除。  
+  * pagecget  
+    指定ページのオプション設定取得。  
+  * pageconfigure  
+    指定ページのオプション設定。  
+  * raise  
+    指定ページの表示。  
+  * raised  
+    表示ページのリファレンスを取得。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -17891,6 +17961,46 @@ sub widget() {
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font  
+      ウィジェットへの表示文字列フォント設定。  
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground  
+      ウィジェット無効時の表示テキスト色設定。  
+    * state
+    * takefocus
+  * dynamicgeometry  
+    false：ノートブックの大きさは一番大きいのに合わせて固定される。  
+    true：ウィジェットの大きさに合わせてノートブックの大きさが変化する。  
+  * ipadx  
+    ノートブックのページとウィジェットの間のx方向への余白を指定する。  
+  * ipady  
+    ノートブックのページとウィジェットの間のy方向への余白を指定する。  
+  * backpagecolor  
+  * focuscolor  
+  * inactivebackground  
+  * tabpadx  
+  * tabpady  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
