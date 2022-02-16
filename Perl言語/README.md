@@ -17155,6 +17155,7 @@ sub widget() {
 `$mainWindow->Text( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
+見映えの種類には、[ファイルセレクトウィジェット](#practicaluseTkwidgetscompendiumnormalfileselect)がある。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -17753,10 +17754,13 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalfileselect"></a>
 #### ファイルセレクトウィジェット
+前提：`use Tk::FileSelect;`  
 様式：
-`$mainWindow->FileSelect( -directory => ディレクトリ )->packなど;`  
+`my $fileselect = $mainWindow->FileSelect( -directory => ディレクトリ );`  
+`$file = $fileselect->Show;`  
 
-ウィジェットの説明。  
+[テキストウィジェット](#practicaluseTkwidgetscompendiumnormaltext)の**getOpenFile**・**getSaveFile**と同じ機能だが、見た目が異なる。  
+
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
