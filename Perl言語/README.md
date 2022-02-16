@@ -11716,6 +11716,30 @@ CPANでの[Perl/Qt](https://metacpan.org/release/AWIN/PerlQt-1.05)と言うの�
 深掘りすることはない。  
 また、基本的なGUI開発にはPackジオメトリマネージャを主に使っていくため、何かあれば、そこに書き込んでいくことにする。  
 
+そして、簡易的な動作確認だけならば、事前準備はほぼ不要。  
+ターミナル上で、`ptksh`を打ち込むだけで完了する。  
+そうすることにより、XQuartzのコンソール画面が起動する。  
+そこに、ウィジェットなどを追加することで、画面が起動する。  
+※すでに、**MainWindow -> $mw**が定義済みであるため。  
+
+以下、ボタン追加例）
+```terminal
+ptksh V2.03 perl V5.034000 Tk V804.036  MainWindow -> $mw
+
+	@INC:
+	  perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level
+	  perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0
+	  perl5/perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level
+	  perl5/perlbrew/perls/perl-5.34.0/lib/5.34.0
+Type 'h<Return>' at the prompt for help
+Reading history ...
+ptksh> $mw->Button(-text=>'testButton',)->pack()	←☆今回、これを追加した。
+# Tk::Button=HASH(0x7fc925b95d68)
+ptksh>
+```
+上記で追加した1行入力後にEnterキー押下により、ボタン付きのウィンドウが起動する。  
+※終了は、コンソール画面で**exit**を打ち込む。  
+
 <a name="practicaluseGUIPerlTkcontents"></a>
 * 目次  
   * [Perl/Tkの概要](#practicaluseTksummary)  
