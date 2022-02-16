@@ -17730,7 +17730,7 @@ $itemId = $canvas->createWindow(x, y, -window => $button);	←☆x,y座標を指
   * (追加用タグ名, 'closest', x, y, 領域展開);  
     上記の指定座標の範囲を広げる場合は、5番目の引数に半径(?)を指定する。  
   * (追加用タグ名, 'closest', x, y, 領域展開, tag/$itemId);  
-    上記の指定座標の範囲を広げた状態及び図形指定には第6引数をにタグか図形IDを指定する。  
+    上記の指定座標の範囲を広げた状態及び図形指定には第6引数にタグか図形IDを指定する。  
   * (追加用タグ名, 'enclosed', x1, y1, x2, y2);  
     指定座標(x1<=x2 and y2<=y2)の範囲にきれいに収まっている図形に新しいタグを付与する(その範囲からはみ出していないこと)。  
   * (追加用タグ名, 'overlapping', x1, y1, x2, y2);  
@@ -17819,6 +17819,59 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvastagfind"></a>
 ###### タグの検索。
+タグ追加した方法が複数あるように、検索方法も複数ある。  
+
+* findメソッドの引数。  
+  基本様式：(タグ検索条件, オプションなど, );  
+  * ('all');  
+    キャンバス内にある全ての図形を対象とした特別なタグを用いて、タグを検索する。  
+  * ('above', tag/$itemId);  
+    指定タグもしくは指定図形のタグを検索する。  
+    指定タグに複数の図形が含まれる場合は、最後に見つかった(表示リストの先頭)図形のタグを検索する。  
+    todo: よく分からないため、詳しく調べる必要がある(先頭？最後？)。  
+  * ('below', tag/$itemId);  
+    指定タグもしくは指定図形のタグを検索する。  
+    指定タグに複数の図形が含まれる場合は、最初に見つかった(表示リストの後尾)図形のタグを検索する。  
+    todo: よく分からないため、詳しく調べる必要がある(最後？先頭？)。  
+  * ('closest', x, y);  
+    指定座標に近い図形のタグを検索する。  
+    複数ある場合は、最後に見つかった図形のタグを検索する。  
+    todo: よく分からないため、詳しく調べる必要がある(最後？先頭？)。  
+  * ('closest', x, y, 領域展開);  
+    上記の指定座標の範囲を広げる場合は、5番目の引数に半径(?)を指定する。  
+  * ('closest', x, y, 領域展開, tag/$itemId);  
+    上記の指定座標の範囲を広げた状態及び図形指定には第6引数にタグか図形IDを指定する。  
+  * ('enclosed', x1, y1, x2, y2);  
+    指定座標(x1<=x2 and y2<=y2)の範囲にきれいに収まっている図形のタグを検索する(その範囲からはみ出していないこと)。  
+  * ('overlapping', x1, y1, x2, y2);  
+    指定座標(x1<=x2 and y2<=y2)の範囲に掛かっている図形のタグを検索する(その範囲に1ピクセルでも掛かっている図形が対象)。  
+  * ('withtag', tag/$itemId);  
+    指定タグもしくは指定図形IDがある図形全てに
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createPolygon(	# 多角形
+			130, 210, 70, 160, 240, 90,
+			-tag => 'itemTag',
+		);
+	my @tagfind = $canvas->find('all');
+	say "@tagfind";	# 1	←☆タグの検索結果が1って何？
+	MainLoop;
+}
+&widget();
+```
+todo:
+何を検索しているのかよく分からないため、再調査が必要。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvastaggettags"></a>

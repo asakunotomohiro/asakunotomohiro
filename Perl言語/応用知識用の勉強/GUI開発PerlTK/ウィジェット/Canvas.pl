@@ -95,6 +95,36 @@ sub asakunoGUIWidget() {
 				},
 		);
 
+	say "-" x 30;
+	# 以下、タグ検索。
+	my @tagfindOval = $canvas->find(
+			'above',
+			'tagOval',
+		);
+	say "@tagfindOval";	# 2
+	say "$tagfindOval[0]";	# 2
+	say "$tagfindOval[1]";	# 空文字列(undef)
+	my $scalarfindOval = $canvas->find(
+			'above',
+			$ovalId,
+		);
+	say "$scalarfindOval";	# ARRAY(0x7f9e08100ce8)
+	say "$scalarfindOval->[0]";	# 2
+	say "$scalarfindOval->[1]";	# 空文字列(undef)
+
+	say "-" x 30;
+	my @tagfindOval = $canvas->find(
+			'below',
+			'tagOval',
+		);
+	say "@tagfindOval";	# 空文字列(undef)
+
+	say "-" x 30;
+	my @tagfindAll = $canvas->find(
+			'all',
+		);
+	say "@tagfindAll";	# 1 2
+
 	MainLoop;
 	say "終了。";	# exit終了になるため、出力されない。
 }
