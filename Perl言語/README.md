@@ -15047,7 +15047,7 @@ sub guiPlace() {
   * [x] [バルーン](#practicaluseTkwidgetscompendiumnormalballoon)2022/02/14  
   * [ ] [ブラウズエントリ](#practicaluseTkwidgetscompendiumnormalbrowseentry)  
   * [ ] [カラーエディタ](#practicaluseTkwidgetscompendiumnormalcoloreditor)  
-  * [ ] [ファイルセレクト](#practicaluseTkwidgetscompendiumnormalfileselect)  
+  * [x] [ファイルセレクト](#practicaluseTkwidgetscompendiumnormalfileselect)2022/02/16  
   * [ ] [階層構造ウィジェット](#practicaluseTkwidgetscompendiumnormalhierarchicalstructure)  
     * [ ] 列リストツリー
     * [ ] ツリー
@@ -17155,6 +17155,7 @@ sub widget() {
 `$mainWindow->Text( オプションなど )->packなど;`  
 
 ウィジェットの説明。  
+見映えの種類には、[ファイルセレクトウィジェット](#practicaluseTkwidgetscompendiumnormalfileselect)がある。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -17753,10 +17754,44 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalfileselect"></a>
 #### ファイルセレクトウィジェット
+前提：`use Tk::FileSelect;`  
 様式：
-`$mainWindow->FileSelect( -directory => ディレクトリ )->packなど;`  
+`my $fileselect = $mainWindow->FileSelect( -directory => ディレクトリ );`  
+`$file = $fileselect->Show;`  
 
-ウィジェットの説明。  
+[テキストウィジェット](#practicaluseTkwidgetscompendiumnormaltext)の**getOpenFile**・**getSaveFile**と同じ機能だが、見た目が異なる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+use Tk::FileSelect;
+use Cwd;
+
+sub widget() {
+	my $currentDir = getcwd();
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "ファイルセレクト(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $filename = decode('utf8', '選択ファイル名');
+	my $label = $mw->Label(
+			-textvariable => \$filename,
+		)->pack();
+	my $fileselect = $mw->FileSelect(
+			-directory => $currentDir,	# カレントディレクトリを指定。
+		);
+	$filename = $fileselect->Show();	# 選んだファイルのPathとファイル名を上記ラベルに表示する(今のままでは多バイト文字が文字化けする)。
+
+	MainLoop;
+}
+&widget();
+```
+
+* メソッド一覧。  
+  * Show  
+    選択したディレクトリを画面に出す。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -17767,6 +17802,8 @@ sub widget() {
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * directory  
+    開きたいディレクトリを指定する。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
