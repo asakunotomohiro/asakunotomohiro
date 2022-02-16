@@ -17771,6 +17771,8 @@ sub widget() {
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * directory  
+    開きたいディレクトリを指定する。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
