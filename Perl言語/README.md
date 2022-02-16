@@ -17761,6 +17761,34 @@ sub widget() {
 
 [テキストウィジェット](#practicaluseTkwidgetscompendiumnormaltext)の**getOpenFile**・**getSaveFile**と同じ機能だが、見た目が異なる。  
 
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+use Tk::FileSelect;
+use Cwd;
+
+sub widget() {
+	my $currentDir = getcwd();
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "ファイルセレクト(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $filename = decode('utf8', '選択ファイル名');
+	my $label = $mw->Label(
+			-textvariable => \$filename,
+		)->pack();
+	my $fileselect = $mw->FileSelect(
+			-directory => $currentDir,	# カレントディレクトリを指定。
+		);
+	$filename = $fileselect->Show();	# 選んだファイルのPathとファイル名を上記ラベルに表示する(今のままでは多バイト文字が文字化けする)。
+
+	MainLoop;
+}
+&widget();
+```
+
 * メソッド一覧。  
   * Show  
     選択したディレクトリを画面に出す。  
