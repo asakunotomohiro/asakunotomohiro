@@ -17876,6 +17876,33 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvastaggettags"></a>
 ###### タグの取得。
+様式：
+`my @tags = $canvas->gettags( tag/$itemId );`  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(	# 矩形	←☆四角形のことだよね。
+			80, 110, 200, 30,
+			-tag => 'itemTag',
+		);
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# itemTag
+	MainLoop;
+}
+&widget();
+```
+よくよく考えたらタグの名前を知ったところでどうしようもないよね。  
+タグの名前を知ることができるのであれば、その図形を特定する方法を既に知っていると言うことに思うのだが？  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvastagdel"></a>

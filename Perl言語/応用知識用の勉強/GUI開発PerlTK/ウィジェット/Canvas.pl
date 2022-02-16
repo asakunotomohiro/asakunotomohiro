@@ -111,19 +111,26 @@ sub asakunoGUIWidget() {
 	say "$scalarfindOval";	# ARRAY(0x7f9e08100ce8)
 	say "$scalarfindOval->[0]";	# 2
 	say "$scalarfindOval->[1]";	# 空文字列(undef)
-
-	say "-" x 30;
 	my @tagfindOval = $canvas->find(
 			'below',
 			'tagOval',
 		);
 	say "@tagfindOval";	# 空文字列(undef)
-
-	say "-" x 30;
 	my @tagfindAll = $canvas->find(
 			'all',
 		);
 	say "@tagfindAll";	# 1 2
+
+	say "-" x 30;
+	# 以下、タグ取得。
+	my @tags = $canvas->gettags(
+			'tagOval',
+		);
+	say "@tags";	# tagOval	←☆タグ検索がこの結果かと思っていたよ。
+	my @tags = $canvas->gettags(
+			$ovalId,
+		);
+	say "@tags";	# tagOval	←☆タグ検索がこの結果かと思っていたよ。
 
 	MainLoop;
 	say "終了。";	# exit終了になるため、出力されない。
