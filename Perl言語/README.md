@@ -17907,7 +17907,40 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvastagdel"></a>
 ##### タグ削除
-todo:
+タグの削除もしくは、一部のタグの削除を行う。  
+
+様式：
+`$canvas->dtag(タグ名);`  
+`$canvas->dtag(tag/$itemId, 削除したいタグ名);`  
+1つ目の削除方法は、タグそのものを削除する。  
+2つ目の削除方法は、図形に付いているタグの中から指定したタグだけを削除する。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(
+			80, 110, 200, 30,
+			-tag => 'itemTag',
+		);
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# itemTag	←☆これが消える。
+	#$canvas->dtag('itemTag');
+	$canvas->dtag($tags[0]);	←☆タグ削除実施。
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# 空文字列(undef)	←☆消えた。
+	MainLoop;
+}
+&widget();
+```
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasbboxget"></a>

@@ -132,6 +132,26 @@ sub asakunoGUIWidget() {
 		);
 	say "@tags";	# tagOval	←☆タグ検索がこの結果かと思っていたよ。
 
+	say "-" x 30;
+	# 以下、タグ削除。
+	my @tags = $canvas->find(
+			'all',
+		);
+	say "@tags";	# 1 2
+	my @tags = $canvas->gettags(
+			'tagOval',
+		);
+	say "@tags";	# tagOval
+	$canvas->dtag('tagOval');
+	my @tags = $canvas->gettags(
+			'tagOval',
+		);
+	say "@tags";	# 空文字列(undef)
+	my @tags = $canvas->find(
+			'all',
+		);
+	say "@tags";	# 1 2
+
 	MainLoop;
 	say "終了。";	# exit終了になるため、出力されない。
 }
