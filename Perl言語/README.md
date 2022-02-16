@@ -17761,6 +17761,9 @@ sub widget() {
 
 [テキストウィジェット](#practicaluseTkwidgetscompendiumnormaltext)の**getOpenFile**・**getSaveFile**と同じ機能だが、見た目が異なる。  
 
+* メソッド一覧。  
+  * Show  
+    選択したディレクトリを画面に出す。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
