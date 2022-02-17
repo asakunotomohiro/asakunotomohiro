@@ -15017,6 +15017,43 @@ sub guiPlace() {
 
 <a name="practicaluseTkeventbind"></a>
 ### イベントのバインディング
+バインディングとは、イベントシーケンスとウィジェットとの対応関係を指す。  
+イベントシーケンスとは、ボタン押下・マウス操作・キーボード入力などを言う。  
+通常では、例えば、ボタンにマウスオーバしたときに色を変えるなどができる。  
+これは、デフォルトバインディングにあたる。  
+そして、任意のイベントシーケンスに関数ポインタ(コールバック)を結びつけることもできる。  
+その方法が以下になる。  
+
+様式：
+`$widget->bind(シーケンス, コールバック);`  
+
+
+<a name="practicaluseTkeventbindbindmethod"></a>
+#### イベントのバインディング
+
+
+<a name="practicaluseTkeventbindfuncargument"></a>
+#### コールバックへの引数
+
+
+<a name="practicaluseTkeventbindfuncescape"></a>
+#### コールバックからの脱出
+
+
+<a name="practicaluseTkeventbindDefinitioneventsequence"></a>
+#### イベントシーケンスの定義
+
+
+<a name="practicaluseTkeventbindeventinformation"></a>
+#### イベント情報
+
+
+<a name="practicaluseTkeventbindbindtagsmethod"></a>
+#### bindtagsメソッド
+
+
+<a name="practicaluseTkeventbindUse"></a>
+#### bindの用途
 
 
 <a name="practicaluseTkwidgetscompendium"></a>
@@ -17113,9 +17150,9 @@ sub widget() {
 `$mainWindow->Scrolled('Canvas', オプションなど )->packなど;`  
 
 画家用に用意されたウィジェットのようだが、キャンバスの大きさは端末性能に依存する。  
-逆に言えば、無限の大きさを潜在している。  
+(画家では対応できない大きさ・・・画家に限らないだろうけど)。  
 そのため、理由がない場合は、[スクロールウィジェット](#practicaluseTkwidgetscompendiumnormalscrolled)からの生成をするのがいい。  
-しかし、その場合は、[バインディング](#practicaluseTkwidgetscompendiumnormalcanvasbind)方法に一手間かかる。  
+そして、その場合は、[バインディング](#practicaluseTkwidgetscompendiumnormalcanvasbind)方法に一手間かかる。  
 
 キャンバス内部に作成する部品類には、円弧・ビットマップ・イメージ・線・矩形・楕円・多角形・文字列があり、これらを[図形](#practicaluseTkwidgetscompendiumnormalcanvasfigurecontent)と称する。  
 個々の図形のIDを用いて細かい指定をすることが可能になる。  
@@ -17650,20 +17687,303 @@ $itemId = $canvas->createWindow(x, y, -window => $button);	←☆x,y座標を指
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvastag"></a>
 ##### タグ
-利用可能なメソッド多数。  
+各図形アイテムにはタグを付けることができる。  
+そして、キャンバスも例外ではなく付けることができる。  
+そして、キャンバスの場合は、特別に用意されたタグが存在する。  
+
+* 特別なタグ名  
+  * current  
+    マウスオーバ時のもっとも上にある図形を指す。  
+    そのため、マウスポインタがキャンバス内の図形にない場合、もしくはキャンバスウィジェットから外れている場合は、このタグは存在しない。  
+  * all  
+    キャンバス内の全ての図形を指す。  
+
+タグを付けることにより、複数の図形を一斉に設定変更可能になる。  
+
+* キャンバス用メソッド一覧。  
+  * [addtag](#practicaluseTkwidgetscompendiumnormalcanvastagadd)  
+    タグ追加。  
+  * [bind](#practicaluseTkwidgetscompendiumnormalcanvastagbind)  
+    タグを用いた各図形へのイベントシーケンスをバインドすることにより、コールバックを発生させる。  
+    バインディングとやらは、GUI開発にしか出てこない用語か？ネットワークプログラミングにも使う？  
+    今回のバインドは通常利用時と同じものを指している。  
+    本来は、キャンバス用のバインドは、**canvasBind**(Tk::bind)を用いる。  
+  * [find](#practicaluseTkwidgetscompendiumnormalcanvastagfind)  
+    タグ検索。  
+  * [gettags](#practicaluseTkwidgetscompendiumnormalcanvastaggettags)  
+    特定図形のタグ取得。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastagadd"></a>
+###### タグの追加。
+図形へのタグ追加方法は複数存在する。  
+
+* addtagメソッドの引数。  
+  基本様式：(追加用タグ名, タグ付与条件, オプションなど, );  
+  * (追加用タグ名, 'all');  
+    キャンバス内にある全ての図形を対象とした特別なタグを用いて、タグを付与する。  
+    そして、このメソッド以降に追加される図形には、このタグは付かない(当たり前だが)。  
+  * (追加用タグ名, 'above', tag/$itemId);  
+    指定タグもしくは指定図形に新しいタグを付与する。  
+    指定タグに複数の図形が含まれる場合は、最後に見つかった(表示リストの先頭)図形に今回のタグを付ける。  
+    todo: よく分からないため、詳しく調べる必要がある(先頭？最後？)。  
+  * (追加用タグ名, 'below', tag/$itemId);  
+    指定タグもしくは指定図形に新しいタグを付与する。  
+    指定タグに複数の図形が含まれる場合は、最初に見つかった(表示リストの後尾)図形に今回のタグを付ける。  
+    todo: よく分からないため、詳しく調べる必要がある(最後？先頭？)。  
+  * (追加用タグ名, 'closest', x, y);  
+    指定座標に近い図形に新しいタグを付与する。  
+    複数ある場合は、最後に見つかった図形に今回のタグを付ける。  
+    todo: よく分からないため、詳しく調べる必要がある(最後？先頭？)。  
+  * (追加用タグ名, 'closest', x, y, 領域展開);  
+    上記の指定座標の範囲を広げる場合は、5番目の引数に半径(?)を指定する。  
+  * (追加用タグ名, 'closest', x, y, 領域展開, tag/$itemId);  
+    上記の指定座標の範囲を広げた状態及び図形指定には第6引数にタグか図形IDを指定する。  
+  * (追加用タグ名, 'enclosed', x1, y1, x2, y2);  
+    指定座標(x1<=x2 and y2<=y2)の範囲にきれいに収まっている図形に新しいタグを付与する(その範囲からはみ出していないこと)。  
+  * (追加用タグ名, 'overlapping', x1, y1, x2, y2);  
+    指定座標(x1<=x2 and y2<=y2)の範囲に掛かっている図形に新しいタグを付与する(その範囲に1ピクセルでも掛かっている図形が対象)。  
+  * (追加用タグ名, 'withtag', tag/$itemId);  
+    指定タグもしくは指定図形IDがある図形全てに新しいタグを付与する。  
+    この第2引数がよく使われる？  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $itemtype = $canvas->type( 'tagLine' );
+	say $itemtype;	# 空文字列(undef)	←☆タグが存在しないのが分かる。
+	my $arc = $canvas->createLine(
+			115, 125, 50, 30,
+			-tag => 'tagLine',	# タグ付け。
+		);
+	my $itemtype = $canvas->type( 'tagLine' );
+	say $itemtype;	# line	←☆タグ指定だが、型取得に成功した。
+	MainLoop;
+}
+&widget();
+```
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastagbind"></a>
+###### タグから図形へのバインド設定。
+様式：
+`$canvas->bind(tag/$itemId, シーケンス, コマンド);`  
+
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createOval(	# 楕円
+			150, 150, 230, 80,
+			-tag => 'itemTag',	# このタグを今回使う。
+			-outline => 'red',	# 線の色を赤にする。
+			-width => 40,		# 線の太さを40ピクセルにする。
+		);
+	$canvas->bind(	←☆これ。
+			'itemTag',	←☆タグ指定。
+			#'<FocusIn>',	# Tabキーによるフォーカスがあたるときに動く。
+			'<Enter>',	# マウスオーバ時に動く。
+			sub {
+				$canvas->itemconfigure(
+						'itemTag',	# このタグが付いている図形に対して変更する。
+						#-width => 10,	# 線の太さを変更する。	←☆この設定を有効化した場合、XQuartzが固まる。
+						-outline => 'black',
+					),
+			},
+		);
+	$canvas->bind(	←☆これ。
+			'itemTag',	←☆タグ指定。
+			#'<FocusOut>',	# Tabキーによるフォーカスが外れるときに動く。
+			'<Leave>',	# マウスオーバから外れたときに動く。
+			sub {
+				$canvas->itemconfigure(
+						'itemTag',	# このタグが付いている図形に対して変更する。
+						-width => 25,	# 線の太さを変更する。
+						-outline => 'blue',
+					),
+			},
+		);
+	MainLoop;
+}
+&widget();
+```
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastagfind"></a>
+###### タグの検索。
+タグ追加した方法が複数あるように、検索方法も複数ある。  
+
+* findメソッドの引数。  
+  基本様式：(タグ検索条件, オプションなど, );  
+  * ('all');  
+    キャンバス内にある全ての図形を対象とした特別なタグを用いて、タグを検索する。  
+  * ('above', tag/$itemId);  
+    指定タグもしくは指定図形のタグを検索する。  
+    指定タグに複数の図形が含まれる場合は、最後に見つかった(表示リストの先頭)図形のタグを検索する。  
+    todo: よく分からないため、詳しく調べる必要がある(先頭？最後？)。  
+  * ('below', tag/$itemId);  
+    指定タグもしくは指定図形のタグを検索する。  
+    指定タグに複数の図形が含まれる場合は、最初に見つかった(表示リストの後尾)図形のタグを検索する。  
+    todo: よく分からないため、詳しく調べる必要がある(最後？先頭？)。  
+  * ('closest', x, y);  
+    指定座標に近い図形のタグを検索する。  
+    複数ある場合は、最後に見つかった図形のタグを検索する。  
+    todo: よく分からないため、詳しく調べる必要がある(最後？先頭？)。  
+  * ('closest', x, y, 領域展開);  
+    上記の指定座標の範囲を広げる場合は、5番目の引数に半径(?)を指定する。  
+  * ('closest', x, y, 領域展開, tag/$itemId);  
+    上記の指定座標の範囲を広げた状態及び図形指定には第6引数にタグか図形IDを指定する。  
+  * ('enclosed', x1, y1, x2, y2);  
+    指定座標(x1<=x2 and y2<=y2)の範囲にきれいに収まっている図形のタグを検索する(その範囲からはみ出していないこと)。  
+  * ('overlapping', x1, y1, x2, y2);  
+    指定座標(x1<=x2 and y2<=y2)の範囲に掛かっている図形のタグを検索する(その範囲に1ピクセルでも掛かっている図形が対象)。  
+  * ('withtag', tag/$itemId);  
+    指定タグもしくは指定図形IDがある図形全てに
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createPolygon(	# 多角形
+			130, 210, 70, 160, 240, 90,
+			-tag => 'itemTag',
+		);
+	my @tagfind = $canvas->find('all');
+	say "@tagfind";	# 1	←☆タグの検索結果が1って何？
+	MainLoop;
+}
+&widget();
+```
 todo:
+何を検索しているのかよく分からないため、再調査が必要。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastaggettags"></a>
+###### タグの取得。
+様式：
+`my @tags = $canvas->gettags( tag/$itemId );`  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(	# 矩形	←☆四角形のことだよね。
+			80, 110, 200, 30,
+			-tag => 'itemTag',
+		);
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# itemTag
+	MainLoop;
+}
+&widget();
+```
+よくよく考えたらタグの名前を知ったところでどうしようもないよね。  
+タグの名前を知ることができるのであれば、その図形を特定する方法を既に知っていると言うことに思うのだが？  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvastagdel"></a>
 ##### タグ削除
-todo:
+タグの削除もしくは、一部のタグの削除を行う。  
+
+様式：
+`$canvas->dtag(タグ名);`  
+`$canvas->dtag(tag/$itemId, 削除したいタグ名);`  
+1つ目の削除方法は、タグそのものを削除する。  
+2つ目の削除方法は、図形に付いているタグの中から指定したタグだけを削除する。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(
+			80, 110, 200, 30,
+			-tag => 'itemTag',
+		);
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# itemTag	←☆これが消える。
+	#$canvas->dtag('itemTag');
+	$canvas->dtag($tags[0]);	←☆タグ削除実施。
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# 空文字列(undef)	←☆消えた。
+	MainLoop;
+}
+&widget();
+```
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasbboxget"></a>
 ##### バウンディングボックスの座標取得
-また、出てきた。  
-バウンディングボックス。  
+[スクロール領域](#practicaluseTkwidgetscompendiumnormalcanvasscroll)の時と同じだ。  
+今回は、引数にタグか図形IDを指定する(複数可)。  
+様式：
+`my ($x, $y, $width, $height) = $canvas->bbox( tag/$itemId );`  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(
+			80, 110, 200, 30,
+			-tag => 'itemTag',	# このタグを今回使う。
+		);
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# itemTag
+	my ($x, $y, $width, $height) = $canvas->bbox( $tags[0] );
+	say "x=>$x, y=>$y, width=>$width, height=>$height";	# x=>79, y=>29, width=>201, height=>111	←☆設定値と違うが？
+	MainLoop;
+}
+&widget();
+```
 todo:
+何を取得するって？  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasitemtypejudgment"></a>
@@ -17701,11 +18021,59 @@ sub widget() {
 <a name="practicaluseTkwidgetscompendiumnormalcanvascoordinatetrans"></a>
 ##### 座標変換
 todo:
+やり方を調べる。  
+オプションの意味も調べる。  
+
+`$x = $canvas->canvasx(座標x, オプション);`
+`$y = $canvas->canvasy(座標y, オプション);`
+
+ここで言う座標xyは、Ev('x')・Ev('y')らしい。  
+そして、これらは、関数の引数に指定する必要があるため、サブ関数で今回のメソッドを利用する必要があるだろう・・・きっと。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasitemmove"></a>
 ##### 図形移動
-todo:
+2種類の移動方法が存在する。  
+それぞれにメソッドが用意されている。  
+
+* 移動メソッド。  
+  * move(tag/$itemId, 座標x, 座標y )  
+    移動量を引数に指定する。  
+    座標x：指定量分xに向かって移動する。  
+    座標y：指定量分yに向かって移動する。  
+  * coords(tag/$itemId, 座標x1, 座標y1, [座標x2, 座標y2, ・・・] )  
+    移動先を引数に指定する(図形が複数の座標を持つ場合はそれに応じて引数が増えるようだ)。  
+    座標x：指定先xに向かって移動する。  
+    座標y：指定先yに向かって移動する。  
+    ※図形そのものの形・大きさ・場所を変更する。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(	# 四角形
+			80, 110, 200, 30,
+			-tag => 'itemTag',	# このタグを今回使う。
+		);
+	$canvas->bind(
+			'itemTag',
+			'<Enter>',	# マウスオーバ時に動く。
+			sub {
+				$canvas->move('itemTag', 3, 8);	# 現在地から右下方向に移動する。
+			},
+		);
+	MainLoop;
+}
+&widget();
+```
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasitemdel"></a>
