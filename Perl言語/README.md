@@ -18142,7 +18142,17 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvaspostscript"></a>
 ##### キャンバスのポストスクリプト出力
+キャンバスのコピーを作成するのに使用するメソッドだが、ファイルに出力させることもできる。  
+
+様式：
+`my $postscript = $canvas->postscript( 設定したいオプション名 => 設定値, );`  
+
+ファイル出力する場合は、
+`$canvas->postscript( -file => 'canvas.prn' );`
+を行う。  
+
 todo:
+オプションなどを調べる。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasexpansionshrink"></a>
