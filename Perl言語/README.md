@@ -18176,7 +18176,14 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasscanning"></a>
 ##### 走査
+調べたが言葉の意味が分からない。  
+
 todo:
+実際にプログラムを作成して試した方が良いのだろう。  
+
+* 走査用メソッド  
+  * scanMark(x, y)  
+  * scanDragto(x, y)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormallistbox"></a>
