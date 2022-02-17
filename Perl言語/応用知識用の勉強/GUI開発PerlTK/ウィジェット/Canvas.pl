@@ -97,6 +97,19 @@ sub asakunoGUIWidget() {
 					),
 				},
 		);
+	my $mouse = $canvas->bind(
+				$lineId,
+				'<ButtonPress>',	# マウスクリックしたときに反応する(左右どちらでも)。
+				#[ \&xylinemove, $canvas, \$textButton, ],
+				[ \&xylinemove, \$textButton, ],
+#				sub{
+#					$textButton = decode('utf8', $asakuno[1]);	# ボタンの文字列変更。
+#					$canvas->itemconfigure(
+#						'tagYellow',	# このタグが付いている図形に対して変更する。
+#						-width => 30,	# 線を太くする。
+#					),
+#				},
+		);
 	my $mousesmallx;
 	my $mousesmally;
 	my $mousebigx;
@@ -220,7 +233,7 @@ sub asakunoGUIWidget() {
 
 sub xyCoordinate() {
 	say "関数内部";
-	my ($smallx, $smally, $bigx, $bigy, $num, $canvas, $textButton, ) = @_;
+	my ($smallx, $smally, $bigx, $bigy, $num, $canvas, $textButton, ) = @_;	# ズレている？
 
 	say "[$num]";			# [95]	←☆これ何？
 	say "[$canvas]";		# [Tk::Canvas=HASH(0x7ffb3491c4e8)]
@@ -249,11 +262,29 @@ sub xyCoordinate() {
 	}
 	say "bigX：$bigx";	# bigX：152
 	say "bigY：$bigy";	# bigY：161
-	#my $xx = $canvas->canvasx($smallx);	Tk::Error: bad screen distance ".canvas" at perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/Tk.pm line 251.	←☆この使い方であっていると思うが？
+	my $xx = $canvas->canvasx($smally);#	Tk::Error: bad screen distance ".canvas" at perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/Tk.pm line 251.	←☆この使い方であっていると思うが？
 	#my $yy = $canvas->canvasy($smally);	同様のエラー。
-	#say "xxx：$xx";	# 
+	say "xxx：$xx";	# 
 	#say "yyy：$yy";	# 
 
+}
+
+sub xylinemove() {
+	say "線図形押下により、楕円図形が動く。";
+	my ($canvas, $textButton, $tmp, ) = @_;	# なぜズレている？
+
+	say "[$canvas]";		# [Tk::Canvas=HASH(0x7fce450e0818)]
+	#say "[$textButton]";	# [Tk::Canvas=HASH(0x7fce450e0818)]
+	say "[$textButton]";	# [SCALAR(0x7fee2e8b4e40)]
+	#say "[$tmp]";	# [SCALAR(0x7fe9201060e8)]
+	$$textButton = decode('utf8', '楕円図形移動');	# ボタンの文字列変更。
+	$canvas->itemconfigure(
+		'tagYellow',	# このタグが付いている図形に対して変更する。
+		-width => 30,	# 線を太くする。
+	);
+	#$canvas->move('tagOval', 100, 80, 100, 90, );	←☆エラーになる(引数が多いのだろう)。
+	#$canvas->move('tagOval', 100, 80, );	←☆動くことが確認できた。
+	$canvas->coords( 'tagOval', 10, 12, 19, 21, );	# なぜ引数が4つ必要なの？楕円の大きさも変更しているから？既存の図形を使った新規作成？
 }
 
 

@@ -18025,7 +18025,47 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasitemmove"></a>
 ##### 図形移動
-todo:
+2種類の移動方法が存在する。  
+それぞれにメソッドが用意されている。  
+
+* 移動メソッド。  
+  * move(tag/$itemId, 座標x, 座標y )  
+    移動量を引数に指定する。  
+    座標x：指定量分xに向かって移動する。  
+    座標y：指定量分yに向かって移動する。  
+  * coords(tag/$itemId, 座標x1, 座標y1, [座標x2, 座標y2, ・・・] )  
+    移動先を引数に指定する(図形が複数の座標を持つ場合はそれに応じて引数が増えるようだ)。  
+    座標x：指定先xに向かって移動する。  
+    座標y：指定先yに向かって移動する。  
+    ※図形そのものの形・大きさ・場所を変更する。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(	# 四角形
+			80, 110, 200, 30,
+			-tag => 'itemTag',	# このタグを今回使う。
+		);
+	$canvas->bind(
+			'itemTag',
+			'<Enter>',	# マウスオーバ時に動く。
+			sub {
+				$canvas->move('itemTag', 3, 8);	# 現在地から右下方向に移動する。
+			},
+		);
+	MainLoop;
+}
+&widget();
+```
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasitemdel"></a>
