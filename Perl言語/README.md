@@ -18013,6 +18013,14 @@ sub widget() {
 <a name="practicaluseTkwidgetscompendiumnormalcanvascoordinatetrans"></a>
 ##### 座標変換
 todo:
+やり方を調べる。  
+オプションの意味も調べる。  
+
+`$x = $canvas->canvasx(座標x, オプション);`
+`$y = $canvas->canvasy(座標y, オプション);`
+
+ここで言う座標xyは、Ev('x')・Ev('y')らしい。  
+そして、これらは、関数の引数に指定する必要があるため、サブ関数で今回のメソッドを利用する必要があるだろう・・・きっと。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasitemmove"></a>

@@ -3,6 +3,7 @@ $VERSION = "0.003";
 use v5.24;
 #use utf8;	←☆sayなどで、通常の文字列を扱えなくなってしまう。
 use Tk;
+#use Tk::EV;
 #use Encode;
 use Encode qw(decode);
 
@@ -35,6 +36,7 @@ sub asakunoGUIWidget() {
 					170,
 					190,
 					-outline => 'blue',
+					-width => 10,	# 線を太くする。
 				);
 			# 線
 	my $lineId = $canvas->createLine(
@@ -83,16 +85,51 @@ sub asakunoGUIWidget() {
 					),
 				},
 		);
-	$canvas->bind(
+	my $over = $canvas->bind(
 				'tagOval',
 				'<Enter>',	# マウスオーバしたとに反応するのであって、キーボード操作は無関係。
 				sub{
 					$textButton = decode('utf8', $asakuno[2]);	# ボタンの文字列変更。
 					$canvas->itemconfigure(
-							$ovalId,	# このタグが付いている図形に対して変更する。
-							-outline => 'green',	# 輪郭線色変更。
-						),
+						$ovalId,	# このタグが付いている図形に対して変更する。
+						-width => 15,	# 線を太くする。
+						-outline => 'green',	# 輪郭線色変更。
+					),
 				},
+		);
+	my $mousesmallx;
+	my $mousesmally;
+	my $mousebigx;
+	my $mousebigy;
+	my $mouse = $canvas->bind(
+				'tagOval',
+				'<ButtonPress>',	# マウスクリックしたときに反応する(左右どちらでも)。
+				[ \&xyCoordinate, Ev('x'), Ev('y'), Ev('X'), Ev('Y'), $canvas, \$textButton, ],
+#				sub{
+#					$textButton = decode('utf8', 'マウスボタンクリック');	# ボタンの文字列変更。
+#					$canvas->itemconfigure(
+#							$ovalId,	# このタグが付いている図形に対して変更する。
+#							-outline => 'purple',	# 輪郭線色変更。
+#						),
+#					#say Ev('x') . Ev('y');
+#					#say Ev('x');
+#					#say Ev('y');
+#					$mousesmallx = Ev('x');
+#					$mousesmally = Ev('y');
+#					$mousebigx = Ev('X');
+#					$mousebigy = Ev('Y');
+#					say "mousesmallx=>$mousesmallx, mousesmally=>$mousesmally, mousebigx=>$mousebigx, mousebigy=>$mousebigy,";
+#					# mousesmallx=>Tk::Ev=SCALAR(0x7fd98b0aa4c8),
+#					# mousesmally=>Tk::Ev=SCALAR(0x7fd98a0d6908),
+#					# mousebigx=>Tk::Ev=SCALAR(0x7fd98a0d67d0),
+#					# mousebigy=>Tk::Ev=SCALAR(0x7fd989953428),
+#					#say "mousesmallx=>$mousesmallx->[0],\nmousesmally=>$mousesmally->[0],\nmousebigx=>$mousebigx->[0],\nmousebigy=>$mousebigy->[0],";
+#					say "mousesmallx=>$$mousesmallx,\nmousesmally=>$$mousesmally,\nmousebigx=>$$mousebigx,\nmousebigy=>$$mousebigy,";
+#					# mousesmallx=>x,
+#					# mousesmally=>y,
+#					# mousebigx=>X,
+#					# mousebigy=>Y,
+#				},
 		);
 
 	say "-" x 30;
@@ -158,11 +195,66 @@ sub asakunoGUIWidget() {
 	my ($x, $y, $width, $height) = $canvas->bbox( 'tagOval' );
 	say "x=>$x, y=>$y, width=>$width, height=>$height";	# x=>9, y=>19, width=>171, height=>191
 
+	say "-" x 30;
+	# 以下、座標変換
+	say ">" x 30;
+	$mousesmallx = Ev('x');
+	say "mousesmallx=>$mousesmallx";	# mousesmallx=>Tk::Ev=SCALAR(0x7f943926e478)
+	say "mousesmallx--->$$mousesmallx";	# mousesmallx--->x
+	$mousesmally = Ev('y');
+	say "mousesmally=>$mousesmally";	# mousesmally=>Tk::Ev=SCALAR(0x7f943a061198)
+	say "mousesmally--->$$mousesmally";	# mousesmally--->y
+	$mousebigx = Ev('X');
+	say "mousebigx=>$mousebigx";	# mousebigx=>Tk::Ev=SCALAR(0x7f943a0611c8)
+	say "mousebigx--->$$mousebigx";	# mousebigx--->X
+	$mousebigy = Ev('Y');
+	say "mousebigy=>$mousebigy";	# mousebigy=>Tk::Ev=SCALAR(0x7f943a0611b0)
+	say "mousebigy--->$$mousebigy";	# mousebigy--->Y
+	say "<" x 30;
+	say "mousesmallx=>$mousesmallx, mousesmally=>$mousesmally, mousebigx=>$mousebigx, mousebigy=>$mousebigy";	# 空文字列
 
 	MainLoop;
 	say "終了。";	# exit終了になるため、出力されない。
 }
 &asakunoGUIWidget(@ARGV);
+
+sub xyCoordinate() {
+	say "関数内部";
+	my ($smallx, $smally, $bigx, $bigy, $num, $canvas, $textButton, ) = @_;
+
+	say "[$num]";			# [95]	←☆これ何？
+	say "[$canvas]";		# [Tk::Canvas=HASH(0x7ffb3491c4e8)]
+	#say "[$textButton]";	# [朝来野]
+	$canvas->itemconfigure(
+		'tagOval',	# このタグが付いている図形に対して変更する。
+		-outline => 'purple',	# 輪郭線色変更。
+	);
+	$$textButton = decode('utf8', 'マウスボタンクリック');	# ボタンの文字列変更。
+
+	say "smallx：$smallx";	# smallx：Tk::Canvas=HASH(0x7f8d6b9fc968)
+	say "smally：$smallx";	# smally：Tk::Canvas=HASH(0x7f8d6b9fc968)
+	while( my( $key, $value ) = each %$smallx ) {
+		say "key($key)=>value($value)";
+			# key(_XEvent_)=>value(XEvent=SCALAR(0x7f8d6a881158))
+			# key(_TkValue_)=>value(.canvas)
+	}
+	while( my( $key, $value ) = each %$smallx ) {
+		say "key($key)=>value($value)";
+			# key(_XEvent_)=>value(XEvent=SCALAR(0x7f8d6a881158))
+			# key(_TkValue_)=>value(.canvas)
+			#my $xx = $canvas->canvasx($value);	err
+			#my $yy = $canvas->canvasy($value);
+			#say "xxx：$xx";	# 
+			#say "yyy：$yy";	# 
+	}
+	say "bigX：$bigx";	# bigX：152
+	say "bigY：$bigy";	# bigY：161
+	#my $xx = $canvas->canvasx($smallx);	Tk::Error: bad screen distance ".canvas" at perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/Tk.pm line 251.	←☆この使い方であっていると思うが？
+	#my $yy = $canvas->canvasy($smally);	同様のエラー。
+	#say "xxx：$xx";	# 
+	#say "yyy：$yy";	# 
+
+}
 
 
 say "以上。"
