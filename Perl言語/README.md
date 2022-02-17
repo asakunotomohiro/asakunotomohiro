@@ -18106,6 +18106,46 @@ sub widget() {
     * takefocus
       フォーカス所持可否設定。  
 
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+"使わない。"	#use Encode qw(decode);
+use Tk::ROText;
+use Cwd;
+use utf8;
+
+sub widget() {
+	my $currentDir = getcwd();
+	my $mw = MainWindow->new();
+	#$mw->title(decode('utf8', "読み取り専用テキスト(usePack)"));
+	#$mw->title('utf8', "読み取り専用テキスト(usePack)");
+	#$mw->title("Read Only Text(usePack)");
+	$mw->title("読み取り専用テキスト(usePack)");
+
+	# 以下、ウィジェット生成。
+	my @files = glob "$currentDir/*md";
+	my $readonly = $mw->ROText(
+		)->pack(
+				-fill => 'both', # x,y方向に広げる。
+				-expand => 1,    # 空き領域まで広げる。
+			);
+	#open my $filefh, '<:encoding(utf8)', $files[0] or die "$files[0]のファイルオープン失敗($!)";
+	#open my $filefh, '<', $files[0] or die "$files[0]のファイルオープン失敗($!)";
+	open my $filefh, '<:utf8', $files[0] or die "$files[0]のファイルオープン失敗($!)";
+	while( <$filefh> ) {
+		chomp;
+		$readonly->insert('end', $_ . "\n");
+	}
+	close $filefh;
+
+	MainLoop;
+}
+&widget();
+```
+どうしても文字化けするのを何とかしたい。  
+そもそもawkやsedより優れたプログラム言語を目指しているはずなのに、多バイト文化圏への配慮がないと言うのがな・・・だからGo言語を極めたいというのに、、、
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
