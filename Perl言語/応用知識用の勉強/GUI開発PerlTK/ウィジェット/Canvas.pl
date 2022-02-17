@@ -242,9 +242,17 @@ sub xyCoordinate() {
 		say "key($key)=>value($value)";
 			# key(_XEvent_)=>value(XEvent=SCALAR(0x7f8d6a881158))
 			# key(_TkValue_)=>value(.canvas)
+			#my $xx = $canvas->canvasx($value);	err
+			#my $yy = $canvas->canvasy($value);
+			#say "xxx：$xx";	# 
+			#say "yyy：$yy";	# 
 	}
 	say "bigX：$bigx";	# bigX：152
 	say "bigY：$bigy";	# bigY：161
+	#my $xx = $canvas->canvasx($smallx);	Tk::Error: bad screen distance ".canvas" at perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/Tk.pm line 251.	←☆この使い方であっていると思うが？
+	#my $yy = $canvas->canvasy($smally);	同様のエラー。
+	#say "xxx：$xx";	# 
+	#say "yyy：$yy";	# 
 
 }
 
