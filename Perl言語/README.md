@@ -17945,9 +17945,37 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasbboxget"></a>
 ##### バウンディングボックスの座標取得
-また、出てきた。  
-バウンディングボックス。  
+[スクロール領域](#practicaluseTkwidgetscompendiumnormalcanvasscroll)の時と同じだ。  
+今回は、引数にタグか図形IDを指定する(複数可)。  
+様式：
+`my ($x, $y, $width, $height) = $canvas->bbox( tag/$itemId );`  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(
+			80, 110, 200, 30,
+			-tag => 'itemTag',	# このタグを今回使う。
+		);
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# itemTag
+	my ($x, $y, $width, $height) = $canvas->bbox( $tags[0] );
+	say "x=>$x, y=>$y, width=>$width, height=>$height";	# x=>79, y=>29, width=>201, height=>111	←☆設定値と違うが？
+	MainLoop;
+}
+&widget();
+```
 todo:
+何を取得するって？  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasitemtypejudgment"></a>

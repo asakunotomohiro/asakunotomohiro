@@ -134,23 +134,30 @@ sub asakunoGUIWidget() {
 
 	say "-" x 30;
 	# 以下、タグ削除。
-	my @tags = $canvas->find(
-			'all',
-		);
-	say "@tags";	# 1 2
-	my @tags = $canvas->gettags(
-			'tagOval',
-		);
-	say "@tags";	# tagOval
-	$canvas->dtag('tagOval');
-	my @tags = $canvas->gettags(
-			'tagOval',
-		);
-	say "@tags";	# 空文字列(undef)
-	my @tags = $canvas->find(
-			'all',
-		);
-	say "@tags";	# 1 2
+#	my @tags = $canvas->find(
+#			'all',
+#		);
+#	say "@tags";	# 1 2
+#	my @tags = $canvas->gettags(
+#			'tagOval',
+#		);
+#	say "@tags";	# tagOval
+#	$canvas->dtag('tagOval');	タグ削除
+#	my @tags = $canvas->gettags(
+#			'tagOval',
+#		);
+#	say "@tags";	# 空文字列(undef)
+#	my @tags = $canvas->find(
+#			'all',
+#		);
+#	say "@tags";	# 1 2
+
+
+	say "-" x 30;
+	# 以下、bbox
+	my ($x, $y, $width, $height) = $canvas->bbox( 'tagOval' );
+	say "x=>$x, y=>$y, width=>$width, height=>$height";	# x=>9, y=>19, width=>171, height=>191
+
 
 	MainLoop;
 	say "終了。";	# exit終了になるため、出力されない。
