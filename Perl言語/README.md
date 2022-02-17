@@ -18044,10 +18044,12 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalrotext"></a>
 #### 読み専用テキストウィジェット
+前提：`use Tk::ROText;`  
 様式：
 `$mainWindow->ROText( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+編集できない以外は、[テキスト](#practicaluseTkwidgetscompendiumnormaltext)ウィジェットと同じ。  
+悪く言えば、[メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)ウィジェットの上位版かな。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
