@@ -15017,6 +15017,43 @@ sub guiPlace() {
 
 <a name="practicaluseTkeventbind"></a>
 ### イベントのバインディング
+バインディングとは、イベントシーケンスとウィジェットとの対応関係を指す。  
+イベントシーケンスとは、ボタン押下・マウス操作・キーボード入力などを言う。  
+通常では、例えば、ボタンにマウスオーバしたときに色を変えるなどができる。  
+これは、デフォルトバインディングにあたる。  
+そして、任意のイベントシーケンスに関数ポインタ(コールバック)を結びつけることもできる。  
+その方法が以下になる。  
+
+様式：
+`$widget->bind(シーケンス, コールバック);`  
+
+
+<a name="practicaluseTkeventbindbindmethod"></a>
+#### イベントのバインディング
+
+
+<a name="practicaluseTkeventbindfuncargument"></a>
+#### コールバックへの引数
+
+
+<a name="practicaluseTkeventbindfuncescape"></a>
+#### コールバックからの脱出
+
+
+<a name="practicaluseTkeventbindDefinitioneventsequence"></a>
+#### イベントシーケンスの定義
+
+
+<a name="practicaluseTkeventbindeventinformation"></a>
+#### イベント情報
+
+
+<a name="practicaluseTkeventbindbindtagsmethod"></a>
+#### bindtagsメソッド
+
+
+<a name="practicaluseTkeventbindUse"></a>
+#### bindの用途
 
 
 <a name="practicaluseTkwidgetscompendium"></a>
@@ -15032,8 +15069,8 @@ sub guiPlace() {
     * [ ] [オプションメニュー](#practicaluseTkwidgetscompendiumnormalmenuwidgetoption)  
   * [x] [ラベル](#practicaluseTkwidgetscompendiumnormallabel)2022/02/09  
   * [x] [エントリ](#practicaluseTkwidgetscompendiumnormalentry)2022/02/10  
-  * [ ] [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)  
   * [ ] [スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)  
+  * [x] [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)2022/02/17  
   * [ ] [リストボックス](#practicaluseTkwidgetscompendiumnormallistbox)  
   * [ ] [テキスト](#practicaluseTkwidgetscompendiumnormaltext)  
   * [ ] [スケール](#practicaluseTkwidgetscompendiumnormalscale)  
@@ -17088,27 +17125,6 @@ sub widget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
-<a name="practicaluseTkwidgetscompendiumnormalcanvas"></a>
-#### キャンバスウィジェット
-様式：
-`$mainWindow->Canvas( オプションなど )->packなど;`  
-`$mainWindow->Scrolled('Canvas', オプションなど )->packなど;`  
-
-ウィジェットの説明。  
-
-[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
-
-
-<a name="practicaluseTkwidgetscompendiumnormalcanvasoption"></a>
-##### キャンバスウィジェット-オプション
-
-* オプション一覧  
-  ※以下、ハイフン記号省略。  
-  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
-
-[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
-
-
 <a name="practicaluseTkwidgetscompendiumnormalscrolled"></a>
 #### スクロールバーウィジェット
 様式：
@@ -17127,6 +17143,1056 @@ sub widget() {
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvas"></a>
+#### キャンバスウィジェット
+様式：
+`$mainWindow->Canvas( オプションなど )->packなど;`  
+`$mainWindow->Scrolled('Canvas', オプションなど )->packなど;`  
+
+画家用に用意されたウィジェットのようだが、キャンバスの大きさは端末性能に依存する。  
+(画家では対応できない大きさ・・・画家に限らないだろうけど)。  
+そのため、理由がない場合は、[スクロールウィジェット](#practicaluseTkwidgetscompendiumnormalscrolled)からの生成をするのがいい。  
+そして、その場合は、[バインディング](#practicaluseTkwidgetscompendiumnormalcanvasbind)方法に一手間かかる。  
+他にもキャンバスの[拡大縮小](#practicaluseTkwidgetscompendiumnormalcanvasexpansionshrink)は気をつける必要がある。  
+
+キャンバス内部に作成する部品類には、円弧・ビットマップ・イメージ・線・矩形・楕円・多角形・文字列があり、これらを[図形](#practicaluseTkwidgetscompendiumnormalcanvasfigurecontent)と称する。  
+個々の図形のIDを用いて細かい指定をすることが可能になる(いわゆる、図形ID)。  
+そのIDを個別に取得するには、
+`my $id = $canvas->selectItem();`
+を使う(フォーカスを当てている必要がある？)。  
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurecontent"></a>
+* 図形一覧  
+  キャンバスに、以下の図形を利用(生成)する(生成名は、**createXXX**となる)。  
+  * [円弧(arc)](#practicaluseTkwidgetscompendiumnormalcanvasfigurearc)  
+  * [ビットマップ(bitmap)](#practicaluseTkwidgetscompendiumnormalcanvasfigurebitmap)  
+  * [イメージ(image)](#practicaluseTkwidgetscompendiumnormalcanvasfigureimage)  
+  * [線(line)](#practicaluseTkwidgetscompendiumnormalcanvasfigureline)  
+  * [矩形・長方形(rectangle)](#practicaluseTkwidgetscompendiumnormalcanvasfigurerectangle)  
+  * [楕円(oval)](#practicaluseTkwidgetscompendiumnormalcanvasfigureoval)  
+  * [多角形(polygon)](#practicaluseTkwidgetscompendiumnormalcanvasfigurepolygon)  
+  * [文字列(text)](#practicaluseTkwidgetscompendiumnormalcanvasfiguretext)  
+  * [ウィンドウ(window)](#practicaluseTkwidgetscompendiumnormalcanvasfigurewindow)  
+
+* キャンバスへの造詣(ゾウケイ)を深める。  
+  * [キャンバスへのウィジェット追加](#practicaluseTkwidgetscompendiumnormalcanvaswidgetinsert)  
+  * [キャンバスウィジェット設定](#practicaluseTkwidgetscompendiumnormalcanvaswidgetoption)  
+  * [キャンバスウィジェットの図形設定](#practicaluseTkwidgetscompendiumnormalcanvaswidgetitemoption)  
+  * [タグ](#practicaluseTkwidgetscompendiumnormalcanvastag)  
+  * [バウンディングボックスの座標取得](#practicaluseTkwidgetscompendiumnormalcanvasbboxget)  
+  * [座標変換](#practicaluseTkwidgetscompendiumnormalcanvascoordinatetrans)  
+  * [図形の型判定](#practicaluseTkwidgetscompendiumnormalcanvasitemtypejudgment)  
+  * [図形移動](#practicaluseTkwidgetscompendiumnormalcanvasitemmove)  
+  * [図形表示順序](#practicaluseTkwidgetscompendiumnormalcanvasitemorderdisplay)  
+  * [図形削除](#practicaluseTkwidgetscompendiumnormalcanvasitemdel)  
+  * [入力フォーカス設定](#practicaluseTkwidgetscompendiumnormalcanvasiteminputfocus)  
+  * [キャンバスのポストスクリプト出力](#practicaluseTkwidgetscompendiumnormalcanvaspostscript)  
+  * [キャンバスの拡大縮小](#practicaluseTkwidgetscompendiumnormalcanvasexpansionshrink)  
+  * [走査](#practicaluseTkwidgetscompendiumnormalcanvasscanning)  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	$canvas->createLine(
+			10, 20, 170, 190,
+			-arrow => 'last',	# 終点に矢印を付ける(今回の描写では、左上から右下に向かっているように見える)。
+		);
+	MainLoop;
+}
+&widget();
+```
+※今回の例は線図形のみ。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvascoordinate"></a>
+##### キャンバスウィジェット-座標
+キャンバスの座標は、左上が(0, 0)の起点になる。  
+x座標の場合は、右に大きくなる場合は正値を使い、左に大きくなる場合は負値を使う。  
+y座標の場合は、下に移動することになるため、負値を使うことになる。  
+
+また、座標の移動[単位](#practicaluseTksummarydenomination)を指定することもできる。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasscroll"></a>
+##### キャンバスウィジェット-スクロール可能領域
+スクロール可能領域とは、ユーザの可視化可能領域のこと・・・ってこと？  
+設定をしない場合、キャンバス外にも移動が可能になる・・・ということ？  
+キャンバスを無限の大きさで使えるほど移動できるというということであり、作成した図形などの場所を行方不明になるほどの移動も可能になると言うこと？  
+
+見えていない場所に図形も作成できる。  
+そして、その図形を見るために、スクロール可能領域を広げる必要があると・・・。  
+その広げる方法は、bboxメソッドを使う。  
+`$canvas->configure( -scrollregion => [ $canvas->bbox("all") ]);`  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasbind"></a>
+##### キャンバスウィジェット-バインディング
+通常のbindメソッドでは不具合が発生する可能性がある。  
+そのため、**Tk::bind**を明示的に呼び出し、使う必要がある(古い呼び出し方法)。  
+`$canvas->Tk::bind("<Button-1>", sub { print "bind\n"; });`  
+また、Tk::bindの代わりに、**SUPER::bind**を使うこともできる。  
+現在(Tk8.0)のバインディングでは、**canvasBind**を使う必要がある。  
+
+そして、キャンバスウィジェットからではなく、スクロールウィジェットからキャンバスを生成した場合は、**Subwidget**メソッドをかます必要がある。  
+```perl
+$canvas = $mainWindow->Scrolled("Canvas");
+$realCanvas = $canvas->Subwidget("canvas");
+$realCanvas->canvasBind("<Button-1>", sub { print "bind\n"; });
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasoption"></a>
+##### キャンバスウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+      項目なし。  
+    * wraplength
+      項目なし。  
+    * anchor
+      項目なし。  
+    * justify
+      項目なし。  
+    * padx
+      項目なし。  
+    * pady
+      項目なし。  
+    * text
+      項目なし。  
+    * textvariable
+      項目なし。  
+    * underline
+      項目なし。  
+    * image
+      項目なし。  
+    * bitmap
+      項目なし。  
+    * relief
+      ウィジェット枠の種類設定。  
+      デフォルト値flat。  
+    * borderwidth
+      ウィジェット枠の太さ設定。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      キャンバスの高さ設定  
+    * width
+      キャンバスの幅設定  
+    * foreground
+      項目なし。  
+    * background
+      ウィジェットの背景色設定。  
+    * highlightthickness
+      ウィジェット枠の強調表示用太さ設定。  
+      デフォルト値2。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカス有)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカス無)。  
+    * activeforeground
+      項目なし。  
+    * activebackground
+      項目なし。  
+    * disabledforeground
+      項目なし。  
+    * state
+      項目なし。  
+    * takefocus
+      フォーカス所持可否設定。  
+      デフォルト値undef。  
+  * closeenough  
+    カーソルが図形内部への干渉判定に対する最大距離設定。  
+  * confine  
+    設定値が1の場合、キャンバスの表示可能領域は**-scrollregion**指定の領域に制限される。  
+    デフォルト値1。  
+  * insertbackground  
+    文字列入力カーソルの背後領域の色設定。  
+  * insertborderwidth  
+    入力カーソル枠の太さ設定。  
+  * insertontime  
+    入力カーソル点滅時の点時間設定。  
+  * insertofftime  
+    入力カーソル点滅時の滅時間設定。  
+  * insertwidth  
+    入力カーソル幅の設定。  
+  * scrollregion  
+    ユーザによるスクロール可能領域設定。  
+  * selectborderwidth  
+    選択領域枠の太さ設定。  
+  * selectforeground  
+    選択文字列の色設定。  
+  * selectbackground  
+  * 選択文字列の背景色設定。  
+  * xscrollcommand  
+    水平方向へのスクロール時に呼ばれる関数ポインタ設定。  
+  * xscrollincrement  
+    水平方向の矢印クリック時のキャンバス移動距離設定。  
+  * yscrollcommand  
+    垂直方向へのスクロール時に呼ばれる関数ポインタ設定。  
+  * yscrollincrement
+    垂直方向の矢印クリック時のキャンバス移動距離設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurearc"></a>
+##### キャンバスウィジェット-図形-円弧
+図形生成様式：
+`$itemId = $canvas->createArc(x1, y1, x2, y2, オプション)`  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * extent  
+    円弧の長さを角度で指定する。  
+    デフォルト値90°。  
+  * fill  
+    指定色の塗りつぶし設定。  
+    デフォルト値塗りつぶし色無し。  
+  * outline  
+    円弧の輪郭線色変更設定。  
+    デフォルト値黒色。  
+  * outlinestipple  
+    輪郭線をビットマップにするための設定。  
+    デフォルト値実線。  
+  * start  
+    開始点の指定設定。  
+    デフォルト値3時の位置(0°)。  
+  * stipple  
+    指定ビットマップの塗りつぶし設定。  
+    fillオプションの指定必須。  
+  * style  
+    円弧の描画方式設定。  
+    デフォルト値pieslice。  
+  * tags  
+    タグ名の割り当て設定。  
+  * width  
+    輪郭線の太さ設定。  
+    デフォルト値1。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurebitmap"></a>
+##### キャンバスウィジェット-図形-ビットマップ
+図形生成様式：
+`$itemId = $canvas->createBitmap( x, y, -bitmap => ビットマップ画像 ,オプション, );`  
+
+ビットマップ表示用メソッド。  
+**-bitmap**オプションは任意だが、付けない場合何も表示されないため、何のために生成したのか分からなくなるだろう。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * anchor  
+    辺の中心もしくは中央を指定xy座標に配置する。  
+    デフォルト値center。  
+  * bitmap  
+    組み込みビットマップもしくは自前のビットマップを指定する。  
+  * foreground  
+    ピクセル値が1の場所で使用される前景色の設定。  
+    デフォルト値黒色。  
+  * background  
+    ピクセル値が0の場所で使用される背景色の設定。  
+    デフォルト値透明。  
+  * tags  
+    タグ名の割り当て設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigureimage"></a>
+##### キャンバスウィジェット-図形-イメージ
+図形生成様式：
+`$itemId = $canvas->createImage(x, y, -image => イメージ画像, オプション, );`  
+
+ビットマップと同じようにイメージ画像を利用することができる。  
+**-image**オプションを付けない場合も何も表示されない挙動は同じ。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * image  
+    イメージ画像のリファレンスを指定する([共通オプション参照](#practicaluseTkwidgetscompendiumnormalbuttonoptionimage))。  
+  * anchor  
+    辺の中心もしくは中央を指定xy座標に配置する。  
+    デフォルト値center。  
+  * tags  
+    タグ名の割り当て設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigureline"></a>
+##### キャンバスウィジェット-図形-線
+図形生成様式：
+`$itemId = $canvas->createLine(x1, y1, x2, y2, オプション, );`  
+
+1本の線ではなく、複数の線から成り立っているようだが、よく分からない。  
+todo:
+調べる。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * arrow  
+    線の片方もしくは両方を矢印にできる設定。  
+    デフォルト値none。  
+  * arrowshape  
+    **arrow**オプションで表示する矢印の大きさ設定。  
+  * capstyle  
+    線の両端の姿変更設定。  
+    デフォルト値butt。  
+  * joinstyle  
+    線分どうしの結合部分の形状設定。  
+    デフォルト値miter。  
+  * fill  
+    色設定。  
+    デフォルト値黒色。  
+  * smooth  
+    値が1の場合、ベジェスプラインを用いた指定線を曲線として描画する設定。  
+    デフォルト値0。  
+  * splinesteps  
+    **smooth**オプション利用時の曲線をなめらかにする設定。  
+  * stipple  
+    線にビットマップを用いる設定(線が太いほど視認性は上がる)。  
+  * width  
+    線を太くする設定。  
+    デフォルト値1ピクセル。  
+  * tags  
+    タグ名の割り当て設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurerectangle"></a>
+##### キャンバスウィジェット-図形-矩形(長方形)
+図形生成様式：
+`$itemId = $canvas->createRectangle(x1, y1, x2, y2, オプション, );`  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * fill  
+    指定色の塗りつぶし設定。  
+    デフォルト値塗りつぶし色無し。  
+  * outline  
+    円弧の輪郭線色変更設定。  
+    デフォルト値黒色。  
+  * stipple  
+    線にビットマップを用いる設定(線が太いほど視認性は上がる)。  
+  * width  
+    線を太くする設定。  
+    デフォルト値1ピクセル。  
+  * tags  
+    タグ名の割り当て設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigureoval"></a>
+##### キャンバスウィジェット-図形-楕円
+図形生成様式：
+`$itemId = $canvas->createOval(x1, y1, x2, y2, オプション, );`  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * fill  
+    指定色の塗りつぶし設定。  
+    デフォルト値塗りつぶし色無し。  
+  * outline  
+    円弧の輪郭線色変更設定。  
+    デフォルト値黒色。  
+  * stipple  
+    線にビットマップを用いる設定(線が太いほど視認性は上がる)。  
+  * width  
+    線を太くする設定。  
+    デフォルト値1ピクセル。  
+  * tags  
+    タグ名の割り当て設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurepolygon"></a>
+##### キャンバスウィジェット-図形-多角形
+図形生成様式：
+`$itemId = $canvas->createPolygon(x1, y1, x2, y2, x3, y3, オプション, );`  
+
+createLineと同じだが、最初と最後の点を結び、枠になっていることが必要条件になる。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * fill  
+    指定色の塗りつぶし設定。  
+    デフォルト値黒色。  
+  * outline  
+    円弧の輪郭線色変更設定。  
+    デフォルト値黒色。  
+  * smooth  
+    値が1の場合、ベジェスプラインを用いた指定線を曲線として描画する設定。  
+    デフォルト値0。  
+  * splinesteps  
+    **smooth**オプション利用時の曲線をなめらかにする設定。  
+  * stipple  
+    線にビットマップを用いる設定(線が太いほど視認性は上がる)。  
+  * width  
+    線を太くする設定。  
+    デフォルト値1ピクセル。  
+  * tags  
+    タグ名の割り当て設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfiguretext"></a>
+##### キャンバスウィジェット-図形-文字列
+図形生成様式：
+`$itemId = $canvas->createText(x, y, -text => 文字列, オプション, );`  
+
+文字列表示用のキャンバスメソッドになる。  
+**-text**オプションは任意だが、付けなければ何も表示されないため、必須として付ける(使う)必要がある。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * text  
+    通常のテキスト表示設定。  
+  * font  
+    ウィジェットへの表示文字列フォント設定。  
+  * fill  
+    文字色設定。  
+    デフォルト値黒色。  
+  * anchor  
+    辺の中心もしくは中央を指定xy座標に配置する。  
+    デフォルト値center。  
+  * justify
+    段落書式属性設定。  
+    デフォルト値left。  
+  * width  
+    個々の文字幅ではなく、1行に収める長さを設定する。  
+    デフォルト値0ピクセル。  
+  * stipple  
+    文字の代わりにビットマップを用いる設定(文字が隠れるだろう)。  
+  * tags  
+    タグ名の割り当て設定。  
+
+* 文字列の添え字  
+  * n(任意の整数)  
+  * insert  
+  * sel.first  
+  * sel.last  
+  * end  
+  * @x,y  
+
+* 文字の削除  
+  `$canvas->(tag/$itemId, 削除の開始位置, [削除の終了位置]);`  
+  終了位置を省略した場合、開始位置の文字だけを削除する。  
+
+* カーソル位置の設定。  
+  `$canvas->icursor(tag/$itemId, 位置 );`  
+
+* インデックス情報  
+  `$canvas->index(tag/$itemId, 添え字 );`  
+
+* 文字列の追加。  
+  `$canvas->insert(tag/$itemId, 添え字, 文字列 );`  
+
+* 文字列の選択。  
+  * 選択開始。  
+    `$canvas->selectFrom(tag/$itemId, 選択開始位置 );`  
+  * 選択終了。  
+    `$canvas->selectTo(tag/$itemId, 選択終了位置 );`  
+  * 選択範囲変更。  
+    `$canvas->selectAdjust(tag/$itemId, 添え字 );`  
+  * 選択解除。  
+    `$canvas->selectClear();`  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasiteminputfocus"></a>
+##### 入力フォーカス設定
+基本的に、入力フォーカスを持つことのできる図形に限り有効に働く。  
+そうでない場合、何も起こらない。  
+様式：
+`$canvas->focus( tag/$itemId );`  
+
+[文字列](#practicaluseTkwidgetscompendiumnormalcanvasfiguretext)図形以外は役に立たないはず。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurewindow"></a>
+##### キャンバスウィジェット-図形-ウィンドウ
+`$canvas->createWindow(〜);`  
+
+今回の説明は、[下記に譲る](#practicaluseTkwidgetscompendiumnormalcanvaswidgetinsert)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvaswidgetinsert"></a>
+##### キャンバスへのウィジェット追加
+キャンバスに、任意のウィジェットを追加できる。  
+そのためには、キャンバスにウィジェットを追加し、その追加結果を元にしてキャンバスに描く指示を出すことで、キャンバスへの描写が完成する。  
+
+以下、実際の手順例）
+```perl
+$button = $canvas->Button(
+			-text => "追加ボタン",
+			--command => sub { $mw->destroy },
+		-);	←☆ジオメトリマネージャへの追加はない。
+$itemId = $canvas->createWindow( x, y, -window => $button, );	←☆x,y座標を指定する。
+```
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * window  
+    キャンバスへの配置に必要なオプションになるため、必須。  
+  * anchor  
+    辺の中心もしくは中央を指定xy座標に配置する。  
+    デフォルト値center。  
+  * height
+    キャンバスの高さ設定  
+  * width
+    キャンバスの幅設定  
+  * tags  
+    タグ名の割り当て設定。  
+
+上記の作成を1行にまとめることもできる。  
+```perl
+$canvas->createWindow(
+			x,
+			y,
+			-window => $canvas->Button(
+					-text=>'ボタン',
+					-command=>sub{exit;}
+				)
+		);
+```
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvaswidgetoption"></a>
+##### キャンバスウィジェット設定
+[ウィジェットの共通設定](#practicaluseTkwidgetscompendiumnormalcommonconfig)にて、説明済み。  
+※実際は、説明していない(記述枠があるだけ)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvaswidgetitemoption"></a>
+##### キャンバスウィジェットの図形設定
+`my $itemOption = $canvas->itemcget(tag/$itemId, 取得したいオプション名);`  
+`$canvas->itemconfigure(tag/$itemId, 設定したいオプション名 => 設定値, );`  
+
+※オプション名を間違えないこと。  
+
+todo:
+プログラム例が必要。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastag"></a>
+##### タグ
+各図形アイテムにはタグを付けることができる。  
+そして、キャンバス自体も例外なく付けることができる。  
+なにより、キャンバスの場合は、特別に用意されたタグが存在する。  
+タグを付けることにより、複数の図形を一斉に設定変更可能になる。  
+
+* 特別なタグ名  
+  * current  
+    マウスオーバ時のもっとも上にある図形を指す。  
+    そのため、マウスポインタがキャンバス内の図形にない場合、もしくはキャンバスウィジェットから外れている場合は、このタグは存在しない。  
+  * all  
+    キャンバス内の全ての図形を指す。  
+
+* キャンバス用メソッド一覧。  
+  * [addtag](#practicaluseTkwidgetscompendiumnormalcanvastagadd)  
+    タグ追加。  
+  * [bind](#practicaluseTkwidgetscompendiumnormalcanvastagbind)  
+    タグを用いた各図形へのイベントシーケンスをバインドすることにより、コールバックを発生させる。  
+    今回のバインドは通常利用時と同じものを指している。  
+    本来のキャンバス用バインドは、[**canvasBind**](#practicaluseTkwidgetscompendiumnormalcanvasbind)を用いる。  
+  * [dtag](#practicaluseTkwidgetscompendiumnormalcanvastagdel)  
+    タグ削除。  
+  * [find](#practicaluseTkwidgetscompendiumnormalcanvastagfind)  
+    タグ検索。  
+  * [gettags](#practicaluseTkwidgetscompendiumnormalcanvastaggettags)  
+    特定図形のタグ取得。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastagadd"></a>
+###### タグの追加。
+図形へのタグ追加方法は複数存在する。  
+
+* addtagメソッドの引数。  
+  基本様式：(追加用タグ名, タグ付与条件, オプションなど, );  
+  * (追加用タグ名, 'all');  
+    キャンバス内にある全ての図形を対象とした特別なタグを用いて、タグを付与する。  
+    そして、このメソッド以降に追加される図形には、このタグは付かない(当たり前だが)。  
+  * (追加用タグ名, 'above', tag/$itemId);  
+    指定タグもしくは指定図形に新しいタグを付与する。  
+    指定タグに複数の図形が含まれる場合は、最後に見つかった(表示リストの先頭)図形に今回のタグを付ける。  
+    todo: よく分からないため、詳しく調べる必要がある(先頭？最後？)。  
+  * (追加用タグ名, 'below', tag/$itemId);  
+    指定タグもしくは指定図形に新しいタグを付与する。  
+    指定タグに複数の図形が含まれる場合は、最初に見つかった(表示リストの後尾)図形に今回のタグを付ける。  
+    todo: よく分からないため、詳しく調べる必要がある(最後？先頭？)。  
+  * (追加用タグ名, 'closest', x, y);  
+    指定座標に近い図形に新しいタグを付与する。  
+    複数ある場合は、最後に見つかった図形に今回のタグを付ける。  
+    todo: よく分からないため、詳しく調べる必要がある(最後？先頭？)。  
+  * (追加用タグ名, 'closest', x, y, 領域展開);  
+    上記の指定座標の範囲を広げる場合は、5番目の引数に半径(?)を指定する。  
+  * (追加用タグ名, 'closest', x, y, 領域展開, tag/$itemId);  
+    上記の指定座標の範囲を広げた状態及び図形指定には第6引数にタグか図形IDを指定する。  
+  * (追加用タグ名, 'enclosed', x1, y1, x2, y2);  
+    指定座標(x1<=x2 and y2<=y2)の範囲にきれいに収まっている図形に新しいタグを付与する(その範囲からはみ出していないこと)。  
+  * (追加用タグ名, 'overlapping', x1, y1, x2, y2);  
+    指定座標(x1<=x2 and y2<=y2)の範囲に掛かっている図形に新しいタグを付与する(その範囲に1ピクセルでも掛かっている図形が対象)。  
+  * (追加用タグ名, 'withtag', tag/$itemId);  
+    指定タグもしくは指定図形IDがある図形全てに新しいタグを付与する。  
+    この第2引数がよく使われる？  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $itemtype = $canvas->type( 'tagLine' );
+	say $itemtype;	# 空文字列(undef)	←☆タグが存在しないのが分かる。
+	my $arc = $canvas->createLine(
+			115, 125, 50, 30,
+			-tag => 'tagLine',	# タグ付け。
+		);
+	my $itemtype = $canvas->type( 'tagLine' );
+	say $itemtype;	# line	←☆タグ指定での型取得に成功した。
+	MainLoop;
+}
+&widget();
+```
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastagbind"></a>
+###### タグから図形へのバインド設定。
+様式：
+`$canvas->bind(tag/$itemId, シーケンス, コマンド);`  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createOval(	# 楕円
+			150, 150, 230, 80,
+			-tag => 'itemTag',	# このタグを今回使う。
+			-outline => 'red',	# 線の色を赤にする。
+			-width => 40,		# 線の太さを40ピクセルにする。
+		);
+	$canvas->bind(	←☆これ。
+			'itemTag',	←☆タグ指定。
+			'<Enter>',	# マウスオーバ時に動く。
+			sub {
+				$canvas->itemconfigure(
+						'itemTag',	# このタグが付いている図形に対して変更する。
+						#-width => 10,	# 線の太さを変更する。	←☆この設定を有効化した場合、XQuartzが固まる。
+						-outline => 'black',
+					),
+			},
+		);
+	$canvas->bind(	←☆これ。
+			'itemTag',	←☆タグ指定。
+			'<Leave>',	# マウスオーバから外れたときに動く。
+			sub {
+				$canvas->itemconfigure(
+						'itemTag',	# このタグが付いている図形に対して変更する。
+						-width => 25,	# 線の太さを変更する。
+						-outline => 'blue',
+					),
+			},
+		);
+	MainLoop;
+}
+&widget();
+```
+todo:
+異常挙動を調べる。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastagfind"></a>
+###### タグの検索。
+タグ追加した方法が複数あるように、検索方法も複数ある。  
+
+* findメソッドの引数。  
+  基本様式：(タグ検索条件, オプションなど, );  
+  * ('all');  
+    キャンバス内にある全ての図形を対象とした特別なタグを用いて、タグを検索する。  
+  * ('above', tag/$itemId);  
+    指定タグもしくは指定図形のタグを検索する。  
+    指定タグに複数の図形が含まれる場合は、最後に見つかった(表示リストの先頭)図形のタグを検索する。  
+    todo: よく分からないため、詳しく調べる必要がある(先頭？最後？)。  
+  * ('below', tag/$itemId);  
+    指定タグもしくは指定図形のタグを検索する。  
+    指定タグに複数の図形が含まれる場合は、最初に見つかった(表示リストの後尾)図形のタグを検索する。  
+    todo: よく分からないため、詳しく調べる必要がある(最後？先頭？)。  
+  * ('closest', x, y);  
+    指定座標に近い図形のタグを検索する。  
+    複数ある場合は、最後に見つかった図形のタグを検索する。  
+    todo: よく分からないため、詳しく調べる必要がある(最後？先頭？)。  
+  * ('closest', x, y, 領域展開);  
+    上記の指定座標の範囲を広げる場合は、5番目の引数に半径(?)を指定する。  
+  * ('closest', x, y, 領域展開, tag/$itemId);  
+    上記の指定座標の範囲を広げた状態及び図形指定には第6引数にタグか図形IDを指定する。  
+  * ('enclosed', x1, y1, x2, y2);  
+    指定座標(x1<=x2 and y2<=y2)の範囲にきれいに収まっている図形のタグを検索する(その範囲からはみ出していないこと)。  
+  * ('overlapping', x1, y1, x2, y2);  
+    指定座標(x1<=x2 and y2<=y2)の範囲に掛かっている図形のタグを検索する(その範囲に1ピクセルでも掛かっている図形が対象)。  
+  * ('withtag', tag/$itemId);  
+    指定タグもしくは指定図形IDがある図形全てに
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createPolygon(	# 多角形
+			130, 210, 70, 160, 240, 90,
+			-tag => 'itemTag',
+		);
+	my @tagfind = $canvas->find('all');
+	say "@tagfind";	# 1	←☆タグの検索結果が1って何？
+	MainLoop;
+}
+&widget();
+```
+todo:
+何を検索しているのかよく分からないため、再調査が必要。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastaggettags"></a>
+###### タグの取得。
+様式：
+`my @tags = $canvas->gettags( tag/$itemId );`  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(	# 矩形	←☆四角形のことだよね。
+			80, 110, 200, 30,
+			-tag => 'itemTag',
+		);
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# itemTag
+	MainLoop;
+}
+&widget();
+```
+よくよく考えたらタグの名前を知ったところでどうしようもないよね。  
+タグの名前を知ることができるのであれば、その図形を特定する方法を既に知っていると言うことに思うのだが？  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastagdel"></a>
+##### タグ削除
+タグの削除もしくは、一部のタグの削除を行う。  
+
+様式：
+`$canvas->dtag(タグ名);`  
+`$canvas->dtag(tag/$itemId, 削除したいタグ名);`  
+1つ目の削除方法は、タグそのものを削除する。  
+2つ目の削除方法は、図形に付いているタグの中から指定したタグだけを削除する。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(
+			80, 110, 200, 30,
+			-tag => 'itemTag',
+		);
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# itemTag	←☆これが消える。
+	$canvas->dtag($tags[0]);	←☆タグ削除実施。
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# 空文字列(undef)	←☆消えた。
+	MainLoop;
+}
+&widget();
+```
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasbboxget"></a>
+##### バウンディングボックスの座標取得
+[スクロール領域](#practicaluseTkwidgetscompendiumnormalcanvasscroll)の時と同じ。  
+今回は、引数にタグか図形IDを指定する(複数可)。  
+
+様式：
+`my ($x, $y, $width, $height) = $canvas->bbox( tag/$itemId );`  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(
+			80, 110, 200, 30,
+			-tag => 'itemTag',	# このタグを今回使う。
+		);
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# itemTag
+	my ($x, $y, $width, $height) = $canvas->bbox( $tags[0] );
+	say "x=>$x, y=>$y, width=>$width, height=>$height";	# x=>79, y=>29, width=>201, height=>111	←☆設定値と違うが？
+	MainLoop;
+}
+&widget();
+```
+todo:
+取得内容を調べる。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasitemtypejudgment"></a>
+##### 図形の型判定
+様式：
+`my $itemType = $canvas->type( tag/$itemId );`  
+
+型の判定には**type**メソッドを使う。  
+複数の図形を含む場合は、最初の図形の型のみが取得できる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $arc = $canvas->createArc(
+			# 円弧
+			30, 15, 130, 110,
+		);
+	my $itemtype = $canvas->type( $arc );	# 円弧の型取得により、円弧であることが分かる。
+	say $itemtype;	# arc
+	MainLoop;
+}
+&widget();
+```
+todo:
+使い道を調べたい。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvascoordinatetrans"></a>
+##### 座標変換
+todo:
+やり方を調べる。  
+オプションの意味も調べる。  
+
+`$x = $canvas->canvasx(座標x, オプション);`
+`$y = $canvas->canvasy(座標y, オプション);`
+
+ここで言う座標xyは、Ev('x')・Ev('y')らしい。  
+そして、これらは、関数の引数に指定する必要があるため、サブ関数で今回のメソッドを利用する必要があるだろう・・・きっと。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasitemmove"></a>
+##### 図形移動
+2種類の移動方法が存在する。  
+それぞれにメソッドが用意されている。  
+
+* 移動メソッド。  
+  * move(tag/$itemId, 座標x, 座標y )  
+    移動量を引数に指定する。  
+    座標x：指定量分xに向かって移動する。  
+    座標y：指定量分yに向かって移動する。  
+  * coords(tag/$itemId, 座標x1, 座標y1, [座標x2, 座標y2, ・・・] )  
+    移動先を引数に指定する(図形が複数の座標を持つ場合はそれに応じて引数が増えるようだ)。  
+    座標x：指定先xに向かって移動する。  
+    座標y：指定先yに向かって移動する。  
+    ※図形そのものの形・大きさ・場所を変更する。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(	# 四角形
+			80, 110, 200, 30,
+			-tag => 'itemTag',	# このタグを今回使う。
+		);
+	$canvas->bind(
+			'itemTag',
+			'<Enter>',	# マウスオーバ時に動く。
+			sub {
+				$canvas->move('itemTag', 3, 8);	# 現在地から右下方向に移動する。
+			},
+		);
+	MainLoop;
+}
+&widget();
+```
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasitemdel"></a>
+##### 図形削除
+様式：
+`$canvas->delete( tag/$itemId, ・・・, );`  
+
+図形アイテムの削除には、**delete**メソッドを用いる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $line = $canvas->createLine(
+			# 線
+			10, 20, 170, 190,
+			-arrow => 'last',
+		);
+	my $arc = $canvas->createArc(
+			# 円弧
+			30, 15, 130, 110,
+		);
+	$canvas->delete( $line );	# 線アイテムだけが消え、円弧アイテムは残った。
+	MainLoop;
+}
+&widget();
+```
+また、ここの引数には、複数指定が可能になっているため、削除対象外の図形を指定しないように気をつける必要がある。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasitemorderdisplay"></a>
+##### 図形表示順序の変更
+図形を追加するたびにリストに追加される。  
+作成順に追加されるため、見た目の図形は、上に重ねていくように見える。  
+その順序を変更するめそっどがある。  
+
+様式：
+`$canvas->raise( tag/$itemId, tag/$itemIdの直後に移動 );`
+`$canvas->lower( tag/$itemId, tag/$itemIdの直前に移動 );`
+
+検証方法を思いつかないため、作業後回し。  
+それとは別に、今回のメソッドは、個別にキャンバス追加した図形のみであり、[スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)ウィジェットから生成した場合は使えない。  
+※**subwidget**からキャンバスへのリファレンス生成することにより、使えるようにはなる。  
+
+todo:
+色々検証する。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvaspostscript"></a>
+##### キャンバスのポストスクリプト出力
+キャンバスのコピーを作成するのに使用するメソッドだが、ファイルに出力させることもできる。  
+
+様式：
+`my $postscript = $canvas->postscript( 設定したいオプション名 => 設定値, );`  
+
+ファイル出力する場合は、
+`$canvas->postscript( -file => 'canvas.prn' );`
+を行う。  
+
+todo:
+オプションなどを調べる。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasexpansionshrink"></a>
+##### キャンバスの拡大縮小
+キャンバスそのものを小さくしたり、大きくしたりできる。  
+
+様式：
+`$canvas->scale( tag/$itemId, 原点x座標, 原点y座標, 拡大率x, 拡大率y );`
+
+基本の原点xy座標は(0, 0)にしたままがいい。  
+要は、
+`$canvas->scale( tag/$itemId, 0, 0, 拡大率x, 拡大率y );`
+として、拡大率xyを変更した方が良い。  
+
+気をつけることは、キャンバスを小さくした状態を忘れ、図形を配置したとき、その図形が異様な大きさになっている可能性があること。  
+そのため、図形を配置するときは、拡大率を考慮した状態で配置した方が良いだろう。  
+
+todo:
+参考プログラムを作成すること。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasscanning"></a>
+##### 走査
+調べたが言葉の意味が分からない。  
+
+todo:
+実際にプログラムを作成して試した方が良いのだろう。  
+
+* 走査用メソッド  
+  * scanMark(x, y)  
+  * scanDragto(x, y)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormallistbox"></a>
