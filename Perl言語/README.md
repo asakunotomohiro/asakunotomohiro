@@ -17632,6 +17632,16 @@ createLineと同じだが、最初と最後の点を結び、枠になってい�
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
+<a name="practicaluseTkwidgetscompendiumnormalcanvasiteminputfocus"></a>
+##### 入力フォーカス設定
+基本的に、入力フォーカスを持つことのできる図形に限り有効に働く。  
+そうでない場合、何も起こらない。  
+様式：
+`$canvas->focus( tag/$itemId );`  
+
+[文字列](#practicaluseTkwidgetscompendiumnormalcanvasfiguretext)図形以外は役に立たないはず。  
+
+
 <a name="practicaluseTkwidgetscompendiumnormalcanvasfigurewindow"></a>
 ##### キャンバスウィジェット-図形-ウィンドウ
 `$canvas->createWindow(〜);`  
@@ -18128,11 +18138,6 @@ sub widget() {
 
 todo:
 色々検証する。  
-
-
-<a name="practicaluseTkwidgetscompendiumnormalcanvasiteminputfocus"></a>
-##### 入力フォーカス設定
-todo:
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvaspostscript"></a>
