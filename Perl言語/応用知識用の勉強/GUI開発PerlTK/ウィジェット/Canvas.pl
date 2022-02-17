@@ -3,6 +3,7 @@ $VERSION = "0.003";
 use v5.24;
 #use utf8;	←☆sayなどで、通常の文字列を扱えなくなってしまう。
 use Tk;
+#use Tk::EV;
 #use Encode;
 use Encode qw(decode);
 
@@ -83,7 +84,7 @@ sub asakunoGUIWidget() {
 					),
 				},
 		);
-	$canvas->bind(
+	my $over = $canvas->bind(
 				'tagOval',
 				'<Enter>',	# マウスオーバしたとに反応するのであって、キーボード操作は無関係。
 				sub{
@@ -92,6 +93,39 @@ sub asakunoGUIWidget() {
 							$ovalId,	# このタグが付いている図形に対して変更する。
 							-outline => 'green',	# 輪郭線色変更。
 						),
+				},
+		);
+	my $mousesmallx;
+	my $mousesmally;
+	my $mousebigx;
+	my $mousebigy;
+	my $mouse = $canvas->bind(
+				'tagOval',
+				'<ButtonPress>',	# マウスクリックしたときに反応する(左右どちらでも)。
+				sub{
+					$textButton = decode('utf8', 'マウスボタンクリック');	# ボタンの文字列変更。
+					$canvas->itemconfigure(
+							$ovalId,	# このタグが付いている図形に対して変更する。
+							-outline => 'purple',	# 輪郭線色変更。
+						),
+					#say Ev('x') . Ev('y');
+					#say Ev('x');
+					#say Ev('y');
+					$mousesmallx = Ev('x');
+					$mousesmally = Ev('y');
+					$mousebigx = Ev('X');
+					$mousebigy = Ev('Y');
+					say "mousesmallx=>$mousesmallx, mousesmally=>$mousesmally, mousebigx=>$mousebigx, mousebigy=>$mousebigy,";
+					# mousesmallx=>Tk::Ev=SCALAR(0x7fd98b0aa4c8),
+					# mousesmally=>Tk::Ev=SCALAR(0x7fd98a0d6908),
+					# mousebigx=>Tk::Ev=SCALAR(0x7fd98a0d67d0),
+					# mousebigy=>Tk::Ev=SCALAR(0x7fd989953428),
+					#say "mousesmallx=>$mousesmallx->[0],\nmousesmally=>$mousesmally->[0],\nmousebigx=>$mousebigx->[0],\nmousebigy=>$mousebigy->[0],";
+					say "mousesmallx=>$$mousesmallx,\nmousesmally=>$$mousesmally,\nmousebigx=>$$mousebigx,\nmousebigy=>$$mousebigy,";
+					# mousesmallx=>x,
+					# mousesmally=>y,
+					# mousebigx=>X,
+					# mousebigy=>Y,
 				},
 		);
 
@@ -158,6 +192,9 @@ sub asakunoGUIWidget() {
 	my ($x, $y, $width, $height) = $canvas->bbox( 'tagOval' );
 	say "x=>$x, y=>$y, width=>$width, height=>$height";	# x=>9, y=>19, width=>171, height=>191
 
+	say "-" x 30;
+	# 以下、座標変換
+	say "mousesmallx=>$mousesmallx, mousesmally=>$mousesmally, mousebigx=>$mousebigx, mousebigy=>$mousebigy";	# 空文字列
 
 	MainLoop;
 	say "終了。";	# exit終了になるため、出力されない。

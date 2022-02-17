@@ -18013,6 +18013,11 @@ sub widget() {
 <a name="practicaluseTkwidgetscompendiumnormalcanvascoordinatetrans"></a>
 ##### 座標変換
 todo:
+やり方を調べる。  
+オプションの意味も調べる。  
+
+`$x = $canvas->canvasx(座標x, オプション);`
+`$y = $canvas->canvasy(座標y, オプション);`
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasitemmove"></a>
