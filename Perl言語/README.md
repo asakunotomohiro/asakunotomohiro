@@ -15054,7 +15054,7 @@ sub guiPlace() {
     * [ ] ディレクトリツリー
   * [x] [枠フレーム](#practicaluseTkwidgetscompendiumnormallabframe)2022/02/14  
   * [x] [ノートブック](#practicaluseTkwidgetscompendiumnormalnotebook)2022/02/15  
-  * [ ] [読み専用テキスト](#practicaluseTkwidgetscompendiumnormalrotext)  
+  * [x] [読み専用テキスト](#practicaluseTkwidgetscompendiumnormalrotext)2022/02/17  
   * [ ] [テーブル](#practicaluseTkwidgetscompendiumnormaltable)  
   * [x] [タイルフレームロール](#practicaluseTkwidgetscompendiumnormaltiler)  
   * [ ] [格子テーブル](#practicaluseTkwidgetscompendiumnormaltixgrid)  
@@ -18044,10 +18044,103 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalrotext"></a>
 #### 読み専用テキストウィジェット
+前提：`use Tk::ROText;`  
 様式：
 `$mainWindow->ROText( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+編集できない以外は、[テキスト](#practicaluseTkwidgetscompendiumnormaltext)ウィジェットと同じ。  
+悪く言えば、[メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)ウィジェットの上位版かな。  
+
+* オプション一覧  
+  * 共通オプション。  
+    * font
+      ウィジェットへの表示文字列フォント設定。  
+    * wraplength
+      1行分の表示可能最大文字数の設定。  
+    * anchor
+      文字列の表示位置の指定設定。  
+    * justify
+      段落書式属性設定。  
+    * padx
+      ウィジェット内の左右に余白を設ける設定。  
+    * pady
+      ウィジェット内の上下に余白を設ける設定。  
+    * text
+      通常のテキスト表示設定。  
+    * textvariable
+      再描画用テキスト表示設定。  
+    * underline
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * bitmap
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+    * relief
+      ウィジェット枠の種類設定。  
+    * borderwidth
+      ウィジェット枠の太さ設定。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での高さ設定  
+    * width
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
+    * foreground
+      表示テキストの色設定。  
+    * background
+      ウィジェットの背景色設定。  
+    * highlightthickness
+      ウィジェット枠の強調表示用太さ設定。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
+    * activeforeground
+      マウスオーバー用文字色設定。  
+    * activebackground
+      マウスオーバー用背景色設定。  
+    * disabledforeground
+      ウィジェット無効時の表示テキスト色設定。  
+    * state
+      反応状態の設定(押下可能かどうかを決める)。  
+    * takefocus
+      フォーカス所持可否設定。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::ROText;
+use Cwd;
+use utf8;	←☆扱いが難しい。
+
+sub widget() {
+	my $currentDir = getcwd();
+	my $mw = MainWindow->new();
+	$mw->title("読み取り専用テキスト(usePack)");
+
+	# 以下、ウィジェット生成。
+	my @files = glob "$currentDir/*md";
+	my $readonly = $mw->ROText(	←☆読み取り専用テキストウィジェット。
+		)->pack(
+				-fill => 'both', # x,y方向に広げる。
+				-expand => 1,    # 空き領域まで広げる。
+			);
+	open my $filefh, '<:utf8', $files[0] or die "$files[0]のファイルオープン失敗($!)";
+	while( <$filefh> ) {
+		chomp;
+		$readonly->insert('end', $_ . "\n");	←☆今回のウィジェットに文字列を末尾から押し込む。
+	}
+	close $filefh;
+
+	MainLoop;
+}
+&widget();
+```
+どうしても文字化けするのを何とかしたい。  
+そもそもawkやsedより優れたプログラム言語を目指しているはずなのに、多バイト文化圏への対応が後付けなのが困る。  
+todo:
+[utf8プラグマ](https://perldoc.jp/docs/perl/5.8.1/utf8.pod)を調べる。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
