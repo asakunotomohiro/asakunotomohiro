@@ -104,31 +104,32 @@ sub asakunoGUIWidget() {
 	my $mouse = $canvas->bind(
 				'tagOval',
 				'<ButtonPress>',	# マウスクリックしたときに反応する(左右どちらでも)。
-				sub{
-					$textButton = decode('utf8', 'マウスボタンクリック');	# ボタンの文字列変更。
-					$canvas->itemconfigure(
-							$ovalId,	# このタグが付いている図形に対して変更する。
-							-outline => 'purple',	# 輪郭線色変更。
-						),
-					#say Ev('x') . Ev('y');
-					#say Ev('x');
-					#say Ev('y');
-					$mousesmallx = Ev('x');
-					$mousesmally = Ev('y');
-					$mousebigx = Ev('X');
-					$mousebigy = Ev('Y');
-					say "mousesmallx=>$mousesmallx, mousesmally=>$mousesmally, mousebigx=>$mousebigx, mousebigy=>$mousebigy,";
-					# mousesmallx=>Tk::Ev=SCALAR(0x7fd98b0aa4c8),
-					# mousesmally=>Tk::Ev=SCALAR(0x7fd98a0d6908),
-					# mousebigx=>Tk::Ev=SCALAR(0x7fd98a0d67d0),
-					# mousebigy=>Tk::Ev=SCALAR(0x7fd989953428),
-					#say "mousesmallx=>$mousesmallx->[0],\nmousesmally=>$mousesmally->[0],\nmousebigx=>$mousebigx->[0],\nmousebigy=>$mousebigy->[0],";
-					say "mousesmallx=>$$mousesmallx,\nmousesmally=>$$mousesmally,\nmousebigx=>$$mousebigx,\nmousebigy=>$$mousebigy,";
-					# mousesmallx=>x,
-					# mousesmally=>y,
-					# mousebigx=>X,
-					# mousebigy=>Y,
-				},
+				[ \&xyCoordinate, Ev('x'), Ev('y'), Ev('X'), Ev('Y'), $canvas, \$textButton, ],
+#				sub{
+#					$textButton = decode('utf8', 'マウスボタンクリック');	# ボタンの文字列変更。
+#					$canvas->itemconfigure(
+#							$ovalId,	# このタグが付いている図形に対して変更する。
+#							-outline => 'purple',	# 輪郭線色変更。
+#						),
+#					#say Ev('x') . Ev('y');
+#					#say Ev('x');
+#					#say Ev('y');
+#					$mousesmallx = Ev('x');
+#					$mousesmally = Ev('y');
+#					$mousebigx = Ev('X');
+#					$mousebigy = Ev('Y');
+#					say "mousesmallx=>$mousesmallx, mousesmally=>$mousesmally, mousebigx=>$mousebigx, mousebigy=>$mousebigy,";
+#					# mousesmallx=>Tk::Ev=SCALAR(0x7fd98b0aa4c8),
+#					# mousesmally=>Tk::Ev=SCALAR(0x7fd98a0d6908),
+#					# mousebigx=>Tk::Ev=SCALAR(0x7fd98a0d67d0),
+#					# mousebigy=>Tk::Ev=SCALAR(0x7fd989953428),
+#					#say "mousesmallx=>$mousesmallx->[0],\nmousesmally=>$mousesmally->[0],\nmousebigx=>$mousebigx->[0],\nmousebigy=>$mousebigy->[0],";
+#					say "mousesmallx=>$$mousesmallx,\nmousesmally=>$$mousesmally,\nmousebigx=>$$mousebigx,\nmousebigy=>$$mousebigy,";
+#					# mousesmallx=>x,
+#					# mousesmally=>y,
+#					# mousebigx=>X,
+#					# mousebigy=>Y,
+#				},
 		);
 
 	say "-" x 30;
@@ -216,6 +217,36 @@ sub asakunoGUIWidget() {
 	say "終了。";	# exit終了になるため、出力されない。
 }
 &asakunoGUIWidget(@ARGV);
+
+sub xyCoordinate() {
+	say "関数内部";
+	my ($smallx, $smally, $bigx, $bigy, $num, $canvas, $textButton, ) = @_;
+
+	say "[$num]";			# [95]	←☆これ何？
+	say "[$canvas]";		# [Tk::Canvas=HASH(0x7ffb3491c4e8)]
+	#say "[$textButton]";	# [朝来野]
+	$canvas->itemconfigure(
+		'tagOval',	# このタグが付いている図形に対して変更する。
+		-outline => 'purple',	# 輪郭線色変更。
+	);
+	$$textButton = decode('utf8', 'マウスボタンクリック');	# ボタンの文字列変更。
+
+	say "smallx：$smallx";	# smallx：Tk::Canvas=HASH(0x7f8d6b9fc968)
+	say "smally：$smallx";	# smally：Tk::Canvas=HASH(0x7f8d6b9fc968)
+	while( my( $key, $value ) = each %$smallx ) {
+		say "key($key)=>value($value)";
+			# key(_XEvent_)=>value(XEvent=SCALAR(0x7f8d6a881158))
+			# key(_TkValue_)=>value(.canvas)
+	}
+	while( my( $key, $value ) = each %$smallx ) {
+		say "key($key)=>value($value)";
+			# key(_XEvent_)=>value(XEvent=SCALAR(0x7f8d6a881158))
+			# key(_TkValue_)=>value(.canvas)
+	}
+	say "bigX：$bigx";	# bigX：152
+	say "bigY：$bigy";	# bigY：161
+
+}
 
 
 say "以上。"
