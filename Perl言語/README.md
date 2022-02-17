@@ -17224,6 +17224,7 @@ sub widget() {
   * [楕円(oval)](#practicaluseTkwidgetscompendiumnormalcanvasfigureoval)  
   * [多角形(polygon)](#practicaluseTkwidgetscompendiumnormalcanvasfigurepolygon)  
   * [文字列(text)](#practicaluseTkwidgetscompendiumnormalcanvasfiguretext)  
+  * [ウィンドウ(window)](#practicaluseTkwidgetscompendiumnormalcanvasfigurewindow)  
 
 * キャンバスへの造詣(ゾウケイ)を深める。  
   * [キャンバスへのウィジェット追加](#practicaluseTkwidgetscompendiumnormalcanvaswidgetinsert)  
@@ -17592,6 +17593,13 @@ createLineと同じだが、最初と最後の点を結び、枠になってい�
     `$canvas->selectClear();`  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurewindow"></a>
+##### キャンバスウィジェット-図形-ウィンドウ
+`$canvas->createWindow(〜);`  
+
+今回の説明は、[下記に譲る](#practicaluseTkwidgetscompendiumnormalcanvaswidgetinsert)。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvaswidgetinsert"></a>
