@@ -18157,7 +18157,21 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasexpansionshrink"></a>
 ##### キャンバスの拡大縮小
+キャンバスそのものを小さくしたり、大きくしたりできる。  
+
+様式：
+`$canvas->scale( tag/$itemId, 原点x座標, 原点y座標, 拡大率x, 拡大率y );`
+
+基本の原点xy座標は(0, 0)にしたままがいい。  
+要は、
+`$canvas->scale( tag/$itemId, 0, 0, 拡大率x, 拡大率y );`
+として、拡大率xyを変更した方が良い。  
+
+気をつけることは、キャンバスを小さくした状態を忘れ、図形を配置したとき、その図形が異様な大きさになっている可能性があること。  
+そのため、図形を配置するときは、拡大率を考慮した状態で配置した方が良いだろう。  
+
 todo:
+参考プログラムを作成すること。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasscanning"></a>
