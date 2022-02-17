@@ -18113,8 +18113,21 @@ sub widget() {
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasitemorderdisplay"></a>
-##### 図形表示順序
+##### 図形表示順序の変更
+図形を追加するたびにリストに追加される。  
+作成順に追加されるため、見た目の図形は、上に重ねていくように見える。  
+その順序を変更するめそっどがある。  
+
+様式：
+`$canvas->raise( tag/$itemId, tag/$itemIdの直後に移動 );`
+`$canvas->lower( tag/$itemId, tag/$itemIdの直前に移動 );`
+
+検証方法を思いつかないため、作業後回し。  
+それとは別に、今回のメソッドは、個別にキャンバス追加した図形のみであり、[スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)ウィジェットから生成した場合は使えない。  
+※**subwidget**からキャンバスへのリファレンス生成することにより、使えるようにはなる。  
+
 todo:
+色々検証する。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvasiteminputfocus"></a>
