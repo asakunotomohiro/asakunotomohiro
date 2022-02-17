@@ -36,6 +36,7 @@ sub asakunoGUIWidget() {
 					170,
 					190,
 					-outline => 'blue',
+					-width => 10,	# 線を太くする。
 				);
 			# 線
 	my $lineId = $canvas->createLine(
@@ -90,9 +91,10 @@ sub asakunoGUIWidget() {
 				sub{
 					$textButton = decode('utf8', $asakuno[2]);	# ボタンの文字列変更。
 					$canvas->itemconfigure(
-							$ovalId,	# このタグが付いている図形に対して変更する。
-							-outline => 'green',	# 輪郭線色変更。
-						),
+						$ovalId,	# このタグが付いている図形に対して変更する。
+						-width => 15,	# 線を太くする。
+						-outline => 'green',	# 輪郭線色変更。
+					),
 				},
 		);
 	my $mousesmallx;
@@ -194,6 +196,20 @@ sub asakunoGUIWidget() {
 
 	say "-" x 30;
 	# 以下、座標変換
+	say ">" x 30;
+	$mousesmallx = Ev('x');
+	say "mousesmallx=>$mousesmallx";	# mousesmallx=>Tk::Ev=SCALAR(0x7f943926e478)
+	say "mousesmallx--->$$mousesmallx";	# mousesmallx--->x
+	$mousesmally = Ev('y');
+	say "mousesmally=>$mousesmally";	# mousesmally=>Tk::Ev=SCALAR(0x7f943a061198)
+	say "mousesmally--->$$mousesmally";	# mousesmally--->y
+	$mousebigx = Ev('X');
+	say "mousebigx=>$mousebigx";	# mousebigx=>Tk::Ev=SCALAR(0x7f943a0611c8)
+	say "mousebigx--->$$mousebigx";	# mousebigx--->X
+	$mousebigy = Ev('Y');
+	say "mousebigy=>$mousebigy";	# mousebigy=>Tk::Ev=SCALAR(0x7f943a0611b0)
+	say "mousebigy--->$$mousebigy";	# mousebigy--->Y
+	say "<" x 30;
 	say "mousesmallx=>$mousesmallx, mousesmally=>$mousesmally, mousebigx=>$mousebigx, mousebigy=>$mousebigy";	# 空文字列
 
 	MainLoop;
