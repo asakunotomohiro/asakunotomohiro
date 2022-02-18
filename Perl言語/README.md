@@ -13099,6 +13099,8 @@ sub main() {
 }
 main();
 ```
+ユニバーサルクラスは、他のメソッドと衝突を起こす可能性があるため、普段使わない方が良いようだ。  
+定義するならば、普遍的な誰でも気兼ねなく使えるようなメソッドにしておく必要がある。
 
 
 <a name="objectorientedPerl4894713004oneInheritanceExplicitdata"></a>
