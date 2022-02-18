@@ -12784,6 +12784,8 @@ sub DESTROY {
 	# 処理が終了するときに破棄されるが、その前に呼び出される。
 	my $self = shift;
 	say "破棄$self->{created}";
+
+	$self->SUPER::DESTROY;	# 上位クラスを呼ぶ(例え呼び出す親がなくとも？)。
 }
 
 package main;
