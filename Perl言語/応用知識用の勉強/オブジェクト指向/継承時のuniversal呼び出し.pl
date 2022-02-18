@@ -53,6 +53,10 @@ our @ISA = qw( package::asakunotomohiro );	# 継承作業。
 
 sub tomohiro() {
 	my $self = shift;
+	if( package::tomohiro->isa('package::asakunotomohiro') ) {
+		say 'package::tomohiroは、package::asakunotomohiroから継承している。';
+	}
+
 	return "$selfパッケージのtomohiro関数";
 }
 
@@ -60,13 +64,21 @@ package perlStudyObjectOrientedProgramming::main;
 say "クラス利用";
 sub main() {
 	my $objectMsg = asakuno package::asakunotomohiro( qw(asakuno) );
+	if( perlStudyObjectOrientedProgramming::main->isa('package::asakunotomohiro') ) {
+		say 'perlStudyObjectOrientedProgramming::mainは、package::asakunotomohiroから継承している。';	# 当たり前だが呼ばれない。
+	}
 
 	my $object = asakuno package::tomohiro( 20220129 );
-	say $object->tomohiro();	# package::tomohiro=HASH(0x7fc1cd81a6a8)パッケージのtomohiro関数
+	say $object->tomohiro();	# package::tomohiroは、package::asakunotomohiroから継承している。
+								# package::tomohiro=HASH(0x7fc1cd81a6a8)パッケージのtomohiro関数
 	say $object->asakunotomohiro();	# package::tomohiroパッケージのasakunotomohiroが呼ばれた。
 	say $object->tomohiroasakuno();	# package::tomohiroパッケージのAUTOLOADが呼ばれた。
 
 	say package::tomohiro::tomohiro();	# パッケージのtomohiro関数
+
+	#
+	# objectが破棄される直前に、以下が呼ばれる。
+	# package::tomohiroパッケージのDESTROYが呼ばれた。
 }
 
 main();

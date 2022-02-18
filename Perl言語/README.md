@@ -13089,13 +13089,24 @@ sub output() {
 package second;
 our @ISA = qw( first );	# 継承作業。
 
+sub output() {
+	my $pkg = shift;
+	if( second->isa('first') ) {
+		say 'secondは、firstから継承している。';	←☆継承元の確認をしている。
+		# secondは、firstから継承している。	←☆出力された。
+	}
+
+	$pkg->SUPER::output();	# ここで親クラスのメソッドを呼んでいる。
+	return 'second';
+}
+
 package main;
 say "クラス利用";
 sub main() {
 	my $object = new second();
-	say $object->output();	# first
-	say $object->third();	# secondパッケージのAUTOLOADが呼ばれた。
-	say $object->speak();	# secondパッケージのspeakが呼ばれた。
+	say $object->output();	# second
+	say $object->third();	# secondパッケージのAUTOLOADが呼ばれた。	←☆メソッドが存在しないため。
+	say $object->speak();	# secondパッケージのspeakが呼ばれた。	←☆UNIVERSALのメソッドを呼ぶ。
 }
 main();
 ```
