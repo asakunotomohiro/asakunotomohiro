@@ -15080,7 +15080,8 @@ sub guiPlace() {
   * [x] [メッセージボックス](#practicaluseTkwidgetscompendiumnormalmessagebox)2022/02/13  
   * [x] [ダイアログ](#practicaluseTkwidgetscompendiumnormaldialog)2022/02/11  
   * [x] [ダイアログボックス](#practicaluseTkwidgetscompendiumnormaldialogbox)2022/02/13  
-  * [ ] [アジャスタ](#practicaluseTkwidgetscompendiumnormaladjuster)  
+  * [x] [アジャスタ](#practicaluseTkwidgetscompendiumnormaladjuster)2022/02/18  
+    todo: プログラムなし。  
   * [x] [バルーン](#practicaluseTkwidgetscompendiumnormalballoon)2022/02/14  
   * [ ] [ブラウズエントリ](#practicaluseTkwidgetscompendiumnormalbrowseentry)  
   * [ ] [カラーエディタ](#practicaluseTkwidgetscompendiumnormalcoloreditor)  
@@ -18241,7 +18242,8 @@ todo:
 様式：
 `$mainWindow->Scale( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+ユーザによるスライダ移動を行うことで任意の数字を設定することができる。  
+そして、この数字を元にウィジェットなどに反映する。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -18665,61 +18667,6 @@ sub widget() {
 
 packされたウィジェットの大きさをユーザが任意に変更可能にするためのウィジェットになる。  
 
-* オプション一覧  
-  * 共通オプション。  
-    * font
-      ウィジェットへの表示文字列フォント設定。  
-    * wraplength
-      1行分の表示可能最大文字数の設定。  
-    * anchor
-      文字列の表示位置の指定設定。  
-    * justify
-      段落書式属性設定。  
-    * padx
-      ウィジェット内の左右に余白を設ける設定。  
-    * pady
-      ウィジェット内の上下に余白を設ける設定。  
-    * text
-      通常のテキスト表示設定。  
-    * textvariable
-      再描画用テキスト表示設定。  
-    * underline
-      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
-    * image
-      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
-    * bitmap
-      ビットマップ表示設定(文字列の代わりに画像を使う)。  
-    * relief
-      ウィジェット枠の種類設定。  
-    * borderwidth
-      ウィジェット枠の太さ設定。  
-    * cursor
-      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
-    * height
-      文字列の場合は文字単位または画像の場合は画面上の距離単位での高さ設定  
-    * width
-      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
-    * foreground
-      表示テキストの色設定。  
-    * background
-      ウィジェットの背景色設定。  
-    * highlightthickness
-      ウィジェット枠の強調表示用太さ設定。  
-    * highlightcolor
-      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
-    * highlightbackground
-      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
-    * activeforeground
-      マウスオーバー用文字色設定。  
-    * activebackground
-      マウスオーバー用背景色設定。  
-    * disabledforeground
-      ウィジェット無効時の表示テキスト色設定。  
-    * state
-      反応状態の設定(押下可能かどうかを決める)。  
-    * takefocus
-      フォーカス所持可否設定。  
-
 プログラム例を提示できない。  
 予想に反した挙動をしてしまう。  
 
@@ -18732,6 +18679,32 @@ packされたウィジェットの大きさをユーザが任意に変更可能�
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
