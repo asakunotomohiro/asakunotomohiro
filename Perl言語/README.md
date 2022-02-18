@@ -15073,14 +15073,15 @@ sub guiPlace() {
   * [x] [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)2022/02/17  
   * [ ] [リストボックス](#practicaluseTkwidgetscompendiumnormallistbox)  
   * [ ] [テキスト](#practicaluseTkwidgetscompendiumnormaltext)  
-  * [ ] [スケール](#practicaluseTkwidgetscompendiumnormalscale)  
+  * [x] [スケール](#practicaluseTkwidgetscompendiumnormalscale)2022/02/18  
   * [ ] [フレーム](#practicaluseTkwidgetscompendiumnormalframe)  
     目に見えないが、多数のウィジェットを区切るために用いる(配置に使う)。  
   * [x] [メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)2022/02/11  
   * [x] [メッセージボックス](#practicaluseTkwidgetscompendiumnormalmessagebox)2022/02/13  
   * [x] [ダイアログ](#practicaluseTkwidgetscompendiumnormaldialog)2022/02/11  
   * [x] [ダイアログボックス](#practicaluseTkwidgetscompendiumnormaldialogbox)2022/02/13  
-  * [ ] [アジャスタ](#practicaluseTkwidgetscompendiumnormaladjuster)  
+  * [x] [アジャスタ](#practicaluseTkwidgetscompendiumnormaladjuster)2022/02/18  
+    todo: プログラムなし。  
   * [x] [バルーン](#practicaluseTkwidgetscompendiumnormalballoon)2022/02/14  
   * [ ] [ブラウズエントリ](#practicaluseTkwidgetscompendiumnormalbrowseentry)  
   * [ ] [カラーエディタ](#practicaluseTkwidgetscompendiumnormalcoloreditor)  
@@ -18241,7 +18242,32 @@ todo:
 様式：
 `$mainWindow->Scale( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+ユーザによるスライダ移動を行うことで任意の数字を設定することができる。  
+そして、この数字を元にウィジェットなどに反映する。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title("スケール(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $scale = 'スケール';
+	my $label = $mw->Label(	←☆スケールを動かすたびにここに値が表示される。
+			-textvariable => \$scale,
+		)->pack();
+	my $scale = $mw->Scale(
+			-variable => \$scale,
+		)->pack();
+
+	MainLoop;
+}
+&widget();
+```
+変更途中にも関係なく、値を取得する挙動になるため、扱いには気をつけること。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -18252,6 +18278,60 @@ todo:
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width  
+      スライダ幅をスクリーンのピクセル数で指定する。  
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state  
+      反応設定。  
+      **'normal'**・**'active'**・**'disable'**のいずれかの状態に設定する。  
+    * takefocus
+  * label  
+    スケールラベルの文字列を指定する。  
+  * orient  
+    スケールの向きを指定する。  
+    **'horizontal'**(水平)・**'vertical'**(垂直)。  
+  * digits  
+    目盛りに表示される数字の有効桁数を指定する。  
+  * from  
+    スケールの始点を実数で指定する。  
+  * to  
+    スケールの終点を実数で指定する。  
+  * sliderlenght  
+    スライダの長さをスクリーンのピクセル数で指定する。  
+  * bigincrement  
+    大きくずらすときのズレ量をスケールの目盛り単位で指定する。  
+  * length  
+    スケールの長さをスクリーンのピクセル数で指定する。  
+  * resolution  
+    スケールをスライドするときのズレ精度を実数で指定する。  
+  * showvalue  
+    スケールの値を表示するか指定する。  
+  * tickinterval  
+    スケールの目盛り間隔を実数で指定する。  
+  * variable  
+    スケールの値を格納する変数を設定する。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -18665,61 +18745,6 @@ sub widget() {
 
 packされたウィジェットの大きさをユーザが任意に変更可能にするためのウィジェットになる。  
 
-* オプション一覧  
-  * 共通オプション。  
-    * font
-      ウィジェットへの表示文字列フォント設定。  
-    * wraplength
-      1行分の表示可能最大文字数の設定。  
-    * anchor
-      文字列の表示位置の指定設定。  
-    * justify
-      段落書式属性設定。  
-    * padx
-      ウィジェット内の左右に余白を設ける設定。  
-    * pady
-      ウィジェット内の上下に余白を設ける設定。  
-    * text
-      通常のテキスト表示設定。  
-    * textvariable
-      再描画用テキスト表示設定。  
-    * underline
-      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
-    * image
-      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
-    * bitmap
-      ビットマップ表示設定(文字列の代わりに画像を使う)。  
-    * relief
-      ウィジェット枠の種類設定。  
-    * borderwidth
-      ウィジェット枠の太さ設定。  
-    * cursor
-      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
-    * height
-      文字列の場合は文字単位または画像の場合は画面上の距離単位での高さ設定  
-    * width
-      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
-    * foreground
-      表示テキストの色設定。  
-    * background
-      ウィジェットの背景色設定。  
-    * highlightthickness
-      ウィジェット枠の強調表示用太さ設定。  
-    * highlightcolor
-      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
-    * highlightbackground
-      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
-    * activeforeground
-      マウスオーバー用文字色設定。  
-    * activebackground
-      マウスオーバー用背景色設定。  
-    * disabledforeground
-      ウィジェット無効時の表示テキスト色設定。  
-    * state
-      反応状態の設定(押下可能かどうかを決める)。  
-    * takefocus
-      フォーカス所持可否設定。  
-
 プログラム例を提示できない。  
 予想に反した挙動をしてしまう。  
 
@@ -18732,6 +18757,32 @@ packされたウィジェットの大きさをユーザが任意に変更可能�
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
