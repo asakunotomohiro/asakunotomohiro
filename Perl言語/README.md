@@ -18326,6 +18326,30 @@ todo:
   * variable  
     スケールの値を格納する変数を設定する。  
 
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title("スケール(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $scale = 'スケール';
+	my $label = $mw->Label(
+			-textvariable => \$scale,
+		)->pack();
+	my $scale = $mw->Scale(
+			-variable => \$scale,
+		)->pack();
+
+	MainLoop;
+}
+&widget();
+```
+変更途中にも関係なく、値を取得する挙動になるため、扱いには気をつけること。  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
