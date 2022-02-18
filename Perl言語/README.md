@@ -18656,7 +18656,7 @@ sub widget() {
 
 
 <a name="practicaluseTkwidgetscompendiumnormaladjuster"></a>
-#### アジャスタウィジェット
+#### [アジャスタウィジェット](https://metacpan.org/dist/Tk/view/pod/Adjuster.pod)
 前提：`use Tk::Adjuster;`  
 様式：
 `my $adjuster = $mainWindow->Adjuster( オプションなど );`  
@@ -18719,6 +18719,9 @@ packされたウィジェットの大きさをユーザが任意に変更可能�
       反応状態の設定(押下可能かどうかを決める)。  
     * takefocus
       フォーカス所持可否設定。  
+
+プログラム例を提示できない。  
+予想に反した挙動をしてしまう。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
