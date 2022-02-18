@@ -18300,6 +18300,31 @@ todo:
       **'normal'**・**'active'**・**'disable'**のいずれかの状態に設定する。  
     * takefocus
       フォーカス所持可否設定。  
+  * label  
+    スケールラベルの文字列を指定する。  
+  * orient  
+    スケールの向きを指定する。  
+    **'horizontal'**(水平)・**'vertical'**(垂直)。  
+  * digits  
+    目盛りに表示される数字の有効桁数を指定する。  
+  * from  
+    スケールの始点を実数で指定する。  
+  * to  
+    スケールの終点を実数で指定する。  
+  * sliderlenght  
+    スライダの長さをスクリーンのピクセル数で指定する。  
+  * bigincrement  
+    大きくずらすときのズレ量をスケールの目盛り単位で指定する。  
+  * length  
+    スケールの長さをスクリーンのピクセル数で指定する。  
+  * resolution  
+    スケールをスライドするときのズレ精度を実数で指定する。  
+  * showvalue  
+    スケールの値を表示するか指定する。  
+  * tickinterval  
+    スケールの目盛り間隔を実数で指定する。  
+  * variable  
+    スケールの値を格納する変数を設定する。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
