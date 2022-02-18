@@ -4315,14 +4315,14 @@ my $subfunc = sub {
 			say "引数：" . $_[0];	# 引数：関数内から関数外の無名関数を呼ぶ。
 
 			return $boo;
-	};#	←☆最後の;記号を付け忘れないこと。
+	};	←☆最後の;記号を付け忘れないこと。
 
 sub funcReference() {
 	my $bar = $subfunc->("関数内から関数外の無名関数を呼ぶ。");
 	say $bar;	# boo
 	$bar = sub {
 			$boo . "関数内の無名サブルーチンからの表記" . $boo[0];
-		};#	←☆最後の;記号を付け忘れないこと。
+		};	←☆最後の;記号を付け忘れないこと。
 	say $bar->();	# boo関数内の無名サブルーチンからの表記本日は
 }
 my $hoge = \&funcReference;
@@ -12585,7 +12585,7 @@ use v5.24;
 
 package Package::object;
 sub instance() {
-	my $pkg = shift;#	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $pkg = shift;	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 
 	# スカラーリファレンス
 	my $scalar = 'スカラーオブジェクト';
@@ -13374,6 +13374,76 @@ main();
 ```
 欠点は、処理が複雑化すること。  
 そのため、このやり方は採用してはならないとのこと。  
+
+下位クラスのメソッド処理にも独自処理を入れられるが、その前に親クラスのメソッドを呼ぶ。
+```perl
+use v5.24;
+
+package Package::parent;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $self = shift;
+
+	# 無名配列リファレンスのインスタンス生成。
+	bless [], $self;
+}
+
+sub get_package() {
+	my $pkg = shift;
+	my $index = shift;
+
+	# 値を取り出す。
+	#pop @$pkg;	←☆ゲッター処理。
+	#my($index, $value) = each @$pkg;
+	#$value
+	return $$pkg[0] if "$index" eq '';
+	return $$pkg[$index] unless "$index" eq '';
+}
+
+sub set_package() {
+	my $pkg = shift;
+	#my $data =shift;
+
+	# 値を代入する。
+	push @$pkg, shift;	←☆セッター処理。
+}
+
+package Package::hashObject;
+our @ISA = qw( Package::parent );	# 継承作業。
+
+sub set_package() {	←☆セッターではなく、インスタンス生成メソッドにすべきだったようだ。
+	my $pkg = shift;
+
+	# 値を代入する。
+	$pkg->SUPER::set_package(@_);	# 下位専用の処理をする前に、親クラスのメソッドを呼び出す。
+	push @$pkg, $_ for qw(one two three);	←☆値を代入するたびにこの処理も走るため、バグになっている。
+}
+
+package main;
+sub main() {
+	my $object = new Package::hashObject;
+	say $object->get_package();	# 空文字列(undef)
+	say $object->get_package(1);	# 空文字列(undef)	←☆セッターが動いていないため、何も取り出せない。
+	$object->set_package('1つ目追加');	# この時点で、下位クラスのメソッドを呼び出しているため、3つの値も代入されている。
+	my $get =  $object->get_package();
+	say "$get";	# 1つ目追加
+	say $object->get_package();	# 1つ目追加
+	say $object->get_package(1);	# one
+	say $object->get_package(2);	# two
+	say $object->get_package(3);	# three
+	say '-' x 30;
+	$object->set_package('2つ目追加');
+	say $object->get_package();		# 1つ目追加
+	say $object->get_package(1);	# one
+	say $object->get_package(2);	# two
+	say $object->get_package(3);	# three
+	say $object->get_package(4);	# 2つ目追加
+	say $object->get_package(5);	# one	←☆本来は空文字列になって欲しい。
+	say $object->get_package();		# 1つ目追加
+}
+main();
+```
+一部バグはあるが、やりたいことは分かるだろう。
 
 
 <a name="objectorientedPerl4894713004two"></a>
