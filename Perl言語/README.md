@@ -12472,7 +12472,7 @@ todo: 後日読み直す。
 
 
 <a name="objectorientedPerl4894713004oneObject"></a>
-##### オブジェクトとは
+##### [オブジェクト](https://perldoc.jp/docs/perl/5.8.8/perlobj.pod)とは
 Perlでは、ハッシュ・配列・スカラー変数などの通常データ型がパッケージに[**bless**](#practicaluseblessoperator)されたもの。  
 一般的にはスカラーは用いない(ほぼ使い道がないが、着想によっては素晴らしいものになるが・・・)。  
 
@@ -12492,7 +12492,7 @@ use v5.24;
 
 package Package::object;
 sub instance() {
-	my $self = shift;#	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $self = shift;	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 
 	# ハッシュリファレンス
 	my $hash = {
@@ -12537,7 +12537,7 @@ sub classname() {
 
 package main;
 sub main() {
-	my $object = instance Package::object;
+	my $object = instance Package::object;	←☆この呼び出し方法を間接オブジェクト構文という(悪手)。
 	say $object;	# Package::object=HASH(0x7fb79d003448)
 	say %$object;	# packageパッケージinstanceインスタンス
 	say '-' x 30;
@@ -12573,6 +12573,10 @@ sub main() {
 }
 main();
 ```
+基本的に、直接オブジェクト構文を使うべきであり、間接オブジェクト構文での呼び出しはしないほうがいい。  
+間接オブジェクト構文の呼び出しがメソッドコール構文となり、特別な呼び出し方法で扱われるため、間接オブジェクト構文も使う必要がある？  
+todo:
+違いを調べる必要がある。  
 
 <a name="objectorientedPerl4894713004oneObjectscalarreference"></a>
 以下、スカラーリファレンスからのオブジェクト(インスタンス)生成。
@@ -12638,7 +12642,7 @@ sub main() {
 }
 main();
 ```
-上記 **$object->speak();** の呼び出しは、Perlから見た場合、**main::speak();** で呼び出したこととして解釈して処理が行われる。  
+上記 **$object->speak();** の呼び出しは、Perlから見た場合、**main::speak();** で呼び出した前提の解釈で処理が行われる。  
 
 <a name="objectorientedPerl4894713004oneObjectclassmethod"></a>
 以下、クラスとして呼ばれたのか、インスタントして呼ばれたのか区別するプログラム。
@@ -12685,14 +12689,15 @@ sub main() {
 	my $instance = new Package::instance::object;
 	my $class = new Package::class::object;
 
-	say $instance->speak();	# 初期値instance
+	say $instance->speak();	# 初期値instance	←☆これを直接オブジェクト構文という。
 	say $class->speak();	# クラス限定のメソッド。 at XXXX.pl line XX.	←☆インスタンス限定とどう違うの？
 							# 初期値class
 	#say Package::class::object->speak();	# Can't use string ("Package::class::object") as an ARRAY ref while "strict refs" in use at XXXX.pl line XX.
 	say Package::class::object::speak();	# 空文字列(undef)
 	say Package::instance::object::speak();	# インスタンス限定のメソッド。 at XXXX.pl line 22.
-	#say Package::instance::object->speak();	# インスタンス限定のメソッド。 at XXXX.pl line 22.
-					# Can't use string ("Package::instance::object") as an ARRAY ref while "strict refs" in use at XXXX.pl line XX.
+	#say Package::instance::object->speak();	# インスタンス限定のメソッド。 at XXXX.pl line 16.
+				# Can't use string ("Package::instance::object") as an ARRAY ref while "strict refs" in use at XXXX.pl line XX.
+                # よく考えたらエラーになるのは当然だった。この関数を単発で呼び出しているため、存在しない配列を参照してエラーになっている(エラーはそんな意味だと思う)。
 }
 main();
 ```
@@ -12737,7 +12742,7 @@ sub main() {
 }
 main();
 ```
-`$object = new package::string( qw(today) );`の場合、`$object = package::string::new ( qw(package::string today) );`と等価になる。  
+`$object = new package::string( qw(today) );`の場合、`$object = package::string::new ( qw(package::string today) );`と等価になる(インスタンス生成？)。  
 そして、この前者での関数定義をすることにより、これをメソッドコールの構文と解釈され、特別な呼び出し方法として扱われる。  
 故に、呼び出した先の関数内(第1引数)に、パッケージ名が渡されることになる。  
 後者での呼び出しでは、わざわざパッケージ名を渡す必要がある。  
@@ -12826,7 +12831,7 @@ Perlでは、通常の関数を特別な呼び出し方にしたもの。
 
 このとき**$object**は、クラス(パッケージ)を探すところから始めるが、通常はblessにより紐付けられているため、その作業は省略される？  
 その次に、クラス内から必要な関数を探すことになる。  
-呼び出された関数内では、第1引数として、左側から呼ばれた(**$object**)オブジェクト(クラス)名が設定される。  
+呼び出された関数内では、第1引数として、左側から呼ばれた( **$object** )オブジェクト(クラス)名が設定される。  
 もし、必要な関数を探し出せない場合、[継承](#objectorientedPerl4894713004oneInheritance)問題が発生し、親クラスを探し始めることになる。  
 
 パッケージから呼び出されたメソッドの別名：静的メソッド・クラスメソッド・パッケージメソッド  
@@ -12917,8 +12922,7 @@ accessionパッケージ	←☆パッケージ(クラス)が分けられてい�
 20220130
 ```
 
-また、**our @ISA = qw( XXX );**は、
-**use base qw( XXX );**に書き換えることができる。  
+また、**our @ISA = qw( XXX );** は、**use base qw( XXX );** に書き換えることができる。  
 書き換える利点は、コンパイル時に実行されるため、@ISAが引き起こすエラーを以前に知ることができる。  
 
 
