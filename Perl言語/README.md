@@ -18657,10 +18657,13 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormaladjuster"></a>
 #### アジャスタウィジェット
+前提：`use Tk::Adjuster;`  
 様式：
-`$mainWindow->Adjuster()->packAfter(ウィジェット, オプションなど )->packなど;`  
+`my $adjuster = $mainWindow->Adjuster( オプションなど );`  
+`$adjuster->packAfter(ウィジェット, オプションなど );`  
+※packジオメトリマネージャは使わず、**packAfter**を使う(Grid・Placeの場合はどうなるのだろう)。  
 
-ウィジェットの説明。  
+packされたウィジェットの大きさをユーザが任意に変更可能にするためのウィジェットになる。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
