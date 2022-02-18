@@ -13445,6 +13445,76 @@ main();
 ```
 一部バグはあるが、やりたいことは分かるだろう。
 
+親クラスと子クラスに関係なく、代入した配列内容を一度に取得する場合は、カプセル化とは真逆の価値観として、対象の配列をグローバルとして扱う必要がある。  
+以下、それっぽいプログラム。
+```perl
+use v5.24;
+
+our %ABSURDITY;	# どのようなパッケージだろうが、全ての配列リファレンスを格納するハッシュ変数。
+
+package Package::parent;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $self = shift;
+
+	# 無名配列リファレンスのインスタンス生成。
+	bless [], $self;
+}
+
+sub get_package() {
+	my $pkg = shift;
+	my $index = shift;
+
+	# 値を取り出す。
+	return @$pkg if "$index" eq '';
+	return $$pkg[$index] unless "$index" eq '';
+}
+
+sub set_package() {
+	my $pkg = shift;
+
+	# 値を代入する。
+	push @$pkg, shift;	←☆セッター処理。
+	my $hash = ref $pkg;
+	$ABSURDITY{$hash} = $pkg;
+}
+
+package Package::hashObject;
+our @ISA = qw( Package::parent );	# 継承作業。
+
+sub set_package() {
+	my $pkg = shift;
+
+	# 値を代入する。
+	foreach (@_){
+		$pkg->SUPER::set_package(">$_<");	# 親クラスのメソッドを呼び出す前に加工する。
+	}
+}
+
+package main;
+sub main() {
+	my $object = new Package::hashObject;
+	say $object->get_package();		# 空文字列(undef)
+	$object->set_package('1つ目追加');
+	my ($get) =  $object->get_package();
+	say "$get";						# >1つ目追加<
+	$object->set_package(qw(2つ目追加 3つ目追加 4つ目追加));
+	say $object->get_package();		# >1つ目追加<>2つ目追加<>3つ目追加<>4つ目追加<
+	say $object->get_package(2);	# >3つ目追加<
+	say "-" x 30;
+	say $ABSURDITY{'Package::hashObject'};	# Package::hashObject=ARRAY(0x7fb9bb806320)
+	say $ABSURDITY{'Package::parent'};		# 空文字列(undef)
+	say "-" x 30;
+	my $array = $ABSURDITY{'Package::hashObject'};
+	say "$array";	# Package::hashObject=ARRAY(0x7fb9bb806320)
+	say "@$array";	# >1つ目追加< >2つ目追加< >3つ目追加< >4つ目追加<
+}
+main();
+```
+要は、今回ハッシュにしたことにより、パッケージごとに個別に取り出せるハッシュグローバル変数を使った。  
+配列ならば、パッケージにかかわらず、全ての値を1つのグローバル配列に格納できると言うこと・・・だろう。  
+このプログラムのどこにオブジェクト指向プログラミング要素が詰まっているのだろう・・・唾棄すべきプログラムを作ってしまったと思うべきだよね。  
+
 
 <a name="objectorientedPerl4894713004two"></a>
 #### 第2章 Perl入門
