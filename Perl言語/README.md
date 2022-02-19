@@ -13070,6 +13070,11 @@ sub main() {
 }
 main();
 ```
+これ以降にも出来ることはあるが、理解の範疇を超えているため、後日調べる。  
+
+todo:
+grep・ucfirst・strictなど。  
+[strict](#practicalusePointerAnonymoussymbolicreference)は調べたことあるのだが・・・結局なんだっけ？  
 
 
 <a name="objectorientedPerl4894713004oneInheritanceautoloaduniversaluniversal"></a>
