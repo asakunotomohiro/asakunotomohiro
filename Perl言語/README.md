@@ -13117,6 +13117,14 @@ sub main() {
 	say second::output();	# second
 							# eval対応がない場合、以下のエラーが発生する。
 							# Can't call method "isa" on an undefined value at 継承時のuniversal呼び出し.pl line 36.
+
+	if( $object->can('input') ) {
+		say 'inputメソッド存在する。';
+	}
+	elsif( $object->can('output') ) {
+		say 'outputメソッド存在する。';
+	}
+	# 出力結果：outputメソッド存在する。
 }
 main();
 ```

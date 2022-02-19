@@ -83,6 +83,14 @@ sub main() {
 
 	# objectが破棄される直前に、以下が呼ばれる。
 	# package::tomohiroパッケージのDESTROYが呼ばれた。
+
+	if( $object->can('tomohiroasakuno') ) {
+		say 'tomohiroasakunoメソッド存在する。';
+	}
+	elsif( $object->can('asakunotomohiro') ) {
+		say 'asakunotomohiroメソッド存在する。';
+	}
+	# 出力結果：asakunotomohiroメソッド存在する。
 }
 
 main();
