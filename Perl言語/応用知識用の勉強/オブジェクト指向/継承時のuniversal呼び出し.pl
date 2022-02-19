@@ -55,7 +55,8 @@ sub tomohiro() {
 	my $self = shift;
 	#my $ref = ref $self;	←☆不要。
 	#if( $ref->isa('package::asakunotomohiro') ) {	←☆不要。
-	if( $self->isa('package::asakunotomohiro') ) {
+	#if( $self->isa('package::asakunotomohiro') ) {
+	if( eval {$self->isa('package::asakunotomohiro') } ) {
 		say 'package::tomohiroは、package::asakunotomohiroから継承している。';
 	}
 

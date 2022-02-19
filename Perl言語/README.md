@@ -13072,6 +13072,7 @@ sub AUTOLOAD {
 sub speak {
 	my $self = shift;
 	$self = ref $self;
+
 	return "$selfパッケージのspeakが呼ばれた。";
 }
 
@@ -13091,14 +13092,17 @@ our @ISA = qw( first );	# 継承作業。
 
 sub output() {
 	my $pkg = shift;
-	# my $ref = ref $pkg;	←☆不要だった。
-	# if( $ref->isa('first') ) {	←☆不要だった。
-	if( $pkg->isa('first') ) {
-		say 'secondは、firstから継承している。';	←☆継承元の確認をしている。
+#	my $ref = ref $pkg;
+#	if( $ref->isa('first') ) {
+	#if( second->isa('first') ) {
+	#if( $pkg->isa('first') ) {
+	if( eval { $pkg->isa('first') } ) {	←☆pkgリファレンスではない場合エラーになるため、その対処。
+		say 'secondは、firstから継承している。';
 		# secondは、firstから継承している。	←☆出力された。
 	}
 
-	$pkg->SUPER::output();	# ここで親クラスのメソッドを呼んでいる。
+	#$pkg->SUPER::output();	# ここで親クラスのメソッドを呼んでいる。
+	eval {$pkg->SUPER::output()};	# ここで親クラスのメソッドを呼んでいる。
 	return 'second';
 }
 
@@ -13109,11 +13113,18 @@ sub main() {
 	say $object->output();	# second
 	say $object->third();	# secondパッケージのAUTOLOADが呼ばれた。	←☆メソッドが存在しないため。
 	say $object->speak();	# secondパッケージのspeakが呼ばれた。	←☆UNIVERSALのメソッドを呼ぶ。
+
+	say second::output();	# second
+							# eval対応がない場合、以下のエラーが発生する。
+							# Can't call method "isa" on an undefined value at 継承時のuniversal呼び出し.pl line 36.
 }
 main();
 ```
 ユニバーサルクラスは、他のメソッドと衝突を起こす可能性があるため、普段使わない方が良いようだ。  
 定義するならば、普遍的な誰でも気兼ねなく使えるようなメソッドにしておく必要がある。
+
+todo:
+evalを調べる。  
 
 
 <a name="objectorientedPerl4894713004oneInheritanceExplicitdata"></a>
