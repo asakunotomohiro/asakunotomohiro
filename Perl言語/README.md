@@ -13027,8 +13027,23 @@ sub new() {
 	bless {}, $pkg;	# 第2引数必須。
 }
 sub AUTOLOAD {	←☆下記の"$object->theThird();"時に、この関数が呼ばれる。
+	our $AUTOLOAD;
 	my $self = shift;
 	$self = ref $self;
+
+	my $method = $AUTOLOAD =~ s/.*:://sr;	# パッケージ名除去。
+	if( $method eq "four" ) {
+		# 文字列の羅列(呼び出されて初めて関数が作成される)。
+		eval q{
+			# 関数定義(現時点では関数ではない)。
+			sub four() {
+				return '4つ目の関数。';
+			}
+		};
+		die $@ if $@;	# 入力漏れがある場合強制終了。
+		goto &four;	# 上記で作成した関数にジャンプ。
+	}
+
 	return "$selfパッケージのAUTOLOADが呼ばれた。";
 }
 
@@ -13044,17 +13059,17 @@ sub secondFunc() {
 package main;
 say "クラス利用";
 sub main() {
-	my $object = new first();
-
 	my $object = new second();
+		#	パッケージ名が引数に使われるため、出力内容にsecondパッケージ名が使われる。
 	say $object->secondFunc();	# secondパッケージのsecondFunc関数
-	say $object->theThird();	# secondパッケージのAUTOLOADが呼ばれた。	←☆firstパッケージにあるが、secondパッケージとして呼んでいるようだ(なぜ？)。
+	say $object->theThird();	# secondパッケージのAUTOLOADが呼ばれた。
 
 	say second::secondFunc();	# パッケージのsecondFunc関数
+
+	say $object->four();	# 4つ目の関数。	←☆文字列としてだけ存在していた関数を実際に呼び出したため、関数として定義され、そこで処理が行われた。
 }
 main();
 ```
-よく分かっていない状態になっているため、再調査が必要。  
 
 
 <a name="objectorientedPerl4894713004oneInheritanceautoloaduniversaluniversal"></a>
