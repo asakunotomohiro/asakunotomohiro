@@ -13027,8 +13027,23 @@ sub new() {
 	bless {}, $pkg;	# 第2引数必須。
 }
 sub AUTOLOAD {	←☆下記の"$object->theThird();"時に、この関数が呼ばれる。
+	our $AUTOLOAD;
 	my $self = shift;
 	$self = ref $self;
+
+	my $method = $AUTOLOAD =~ s/.*:://sr;	# パッケージ名除去。
+	if( $method eq "four" ) {
+		# 文字列の羅列(呼び出されて初めて関数が作成される)。
+		eval q{
+			# 関数定義(現時点では関数ではない)。
+			sub four() {
+				return '4つ目の関数。';
+			}
+		};
+		die $@ if $@;	# 入力漏れがある場合強制終了。
+		goto &four;	# 上記で作成した関数にジャンプ。
+	}
+
 	return "$selfパッケージのAUTOLOADが呼ばれた。";
 }
 
@@ -13044,17 +13059,22 @@ sub secondFunc() {
 package main;
 say "クラス利用";
 sub main() {
-	my $object = new first();
-
 	my $object = new second();
+		#	パッケージ名が引数に使われるため、出力内容にsecondパッケージ名が使われる。
 	say $object->secondFunc();	# secondパッケージのsecondFunc関数
-	say $object->theThird();	# secondパッケージのAUTOLOADが呼ばれた。	←☆firstパッケージにあるが、secondパッケージとして呼んでいるようだ(なぜ？)。
+	say $object->theThird();	# secondパッケージのAUTOLOADが呼ばれた。
 
 	say second::secondFunc();	# パッケージのsecondFunc関数
+
+	say $object->four();	# 4つ目の関数。	←☆文字列としてだけ存在していた関数を実際に呼び出したため、関数として定義され、そこで処理が行われた。
 }
 main();
 ```
-よく分かっていない状態になっているため、再調査が必要。  
+これ以降にも出来ることはあるが、理解の範疇を超えているため、後日調べる。  
+
+todo:
+grep・ucfirst・strictなど。  
+[strict](#practicalusePointerAnonymoussymbolicreference)は調べたことあるのだが・・・結局なんだっけ？  
 
 
 <a name="objectorientedPerl4894713004oneInheritanceautoloaduniversaluniversal"></a>
@@ -13072,6 +13092,7 @@ sub AUTOLOAD {
 sub speak {
 	my $self = shift;
 	$self = ref $self;
+
 	return "$selfパッケージのspeakが呼ばれた。";
 }
 
@@ -13089,16 +13110,52 @@ sub output() {
 package second;
 our @ISA = qw( first );	# 継承作業。
 
+sub output() {
+	my $pkg = shift;
+	#if( $pkg->can('output') ) {
+	if( eval { $pkg->can('output') } ) {
+		say 'outputメソッドは継承先にある。';	←☆継承元が正しい？
+		# outputメソッドは継承先にある。	←☆出力された。
+	}
+	elsif( eval { $pkg->isa('first') } ) {
+		say 'secondは、firstから継承している。';
+		# secondは、firstから継承している。	←☆出力された。
+	}
+
+	eval {$pkg->SUPER::output()};	# ここで親クラスのメソッドを呼んでいる。
+	return 'second';
+}
+
 package main;
 say "クラス利用";
 sub main() {
 	my $object = new second();
-	say $object->output();	# first
-	say $object->third();	# secondパッケージのAUTOLOADが呼ばれた。
-	say $object->speak();	# secondパッケージのspeakが呼ばれた。
+	say $object->output();	# second
+	say $object->third();	# secondパッケージのAUTOLOADが呼ばれた。	←☆メソッドが存在しないため。
+	say $object->speak();	# secondパッケージのspeakが呼ばれた。	←☆UNIVERSALのメソッドを呼ぶ。
+
+	say second::output();	# second
+							# eval対応がない場合、以下のエラーが発生する。
+							# Can't call method "isa" on an undefined value at 継承時のuniversal呼び出し.pl line 36.
+
+	if( $object->can('input') ) {
+		say 'inputメソッド存在する。';
+	}
+	elsif( $object->can('output') ) {
+		say 'outputメソッド存在する。';
+	}
+	# 出力結果：outputメソッド存在する。
 }
 main();
 ```
+ユニバーサルクラスは、他のメソッドと衝突を起こす可能性があるため、普段使わない方が良いようだ。  
+定義するならば、普遍的な誰でも気兼ねなく使えるようなメソッドにしておく必要がある。
+
+canメソッドにより、親クラス以降に使いたいメソッドがあるかどうかを調べることができる。  
+当たり前だが、isaメソッドと同じくリファレンス利用が必須になるため、その対処も必須になる。  
+
+todo:
+evalを調べる。  
 
 
 <a name="objectorientedPerl4894713004oneInheritanceExplicitdata"></a>
