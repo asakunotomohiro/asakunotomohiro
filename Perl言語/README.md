@@ -13092,16 +13092,16 @@ our @ISA = qw( first );	# 継承作業。
 
 sub output() {
 	my $pkg = shift;
-#	my $ref = ref $pkg;
-#	if( $ref->isa('first') ) {
-	#if( second->isa('first') ) {
-	#if( $pkg->isa('first') ) {
-	if( eval { $pkg->isa('first') } ) {	←☆pkgリファレンスではない場合エラーになるため、その対処。
+	#if( $pkg->can('output') ) {
+	if( eval { $pkg->can('output') } ) {
+		say 'outputメソッドは継承先にある。';	←☆継承元が正しい？
+		# outputメソッドは継承先にある。	←☆出力された。
+	}
+	elsif( eval { $pkg->isa('first') } ) {
 		say 'secondは、firstから継承している。';
 		# secondは、firstから継承している。	←☆出力された。
 	}
 
-	#$pkg->SUPER::output();	# ここで親クラスのメソッドを呼んでいる。
 	eval {$pkg->SUPER::output()};	# ここで親クラスのメソッドを呼んでいる。
 	return 'second';
 }
@@ -13130,6 +13130,9 @@ main();
 ```
 ユニバーサルクラスは、他のメソッドと衝突を起こす可能性があるため、普段使わない方が良いようだ。  
 定義するならば、普遍的な誰でも気兼ねなく使えるようなメソッドにしておく必要がある。
+
+canメソッドにより、親クラス以降に使いたいメソッドがあるかどうかを調べることができる。  
+当たり前だが、isaメソッドと同じくリファレンス利用が必須になるため、その対処も必須になる。  
 
 todo:
 evalを調べる。  
