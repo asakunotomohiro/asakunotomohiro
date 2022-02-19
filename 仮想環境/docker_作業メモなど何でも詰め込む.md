@@ -35,12 +35,10 @@ $
 We're updating and extending our product subscriptions! New subscription tiers include Personal, Pro, Team, and Business. Details here: https://buff.ly/2Y4bHNM #Docker #Subscriptions
 ```
 250名以上であり、年間売り上げ1千万ドル以上の組織の場合は、有料になるそうだ。  
-今日(令和4年1月31日(月))までは無料枠でつかるようだ。  
+令和4年1月31日(月)までは無料枠でつかるようだ。  
 もちろん、私は[個人利用(Personal)](https://www.docker.com/blog/updating-product-subscriptions/)です。  
-誰からも利用されないのは当然だが、誰のも利用していない状態で・・・。  
-そろそろ、勉強を再開しなければならぬが・・・。  
-明日(2022/02/01)から有料に移行する組織があるのだろう・・・個人でも年間売り上げを満たしている人は有料なのだろう。  
-1円どころか、そもそも働いてもない・・・やばいぞ。  
+誰からも利用されないのは当然だと思ったが、何回かダウンロードされているようだ？  
+私がダウンロードしたのも回数に含まれる？  
 
 
 <!-- 目次部分(リンクになるところ) -->
@@ -6025,6 +6023,21 @@ Linuxが存在しないOSでは動かせないが、**Docker Desktop**の導入�
 また、古いWindowsの場合は、**Docker Toolbox**のみサポートしている(Hyper-Vが必要なため、Docker Desktopが動かない)。  
 この問題は、時間が解決するようだ(Windows側が対応する)。  
 
+最近はどうか知らないが、前はDockerDesktopソフトウェアそのもののアップデートをしなければ使えない状態になった。  
+今もそうだろうと思い、アップデートしたのだが、起動しなくなった。  
+仕方ないため、アンインストール・インストールを行ったが、駄目だった。
+その後、端末の再起動により難なく起動したのだが、警告が出てきた。
+```text
+Docker Desktop needs privileged access.
+
+Docker Desktop needs privileged access to install its networking components and links to the Docker apps.
+
+You will be asked for your password.
+```
+らしきもの。  
+要は、root権限が必要なので許可を出すようにとのお達しメッセージが出てくる。  
+問題なく承諾。  
+
 
 <a id="memo1999"></a>
 ### 個人メモ
@@ -6049,7 +6062,7 @@ DockerHubに登録する場合、公開と非公開を選べる。
 <a id=""></a>
 ### 目次
 
-<a id="memo1999"></a>
+<a id="memo2999"></a>
 ### 個人メモ
 
 
