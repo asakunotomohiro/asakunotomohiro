@@ -53,7 +53,9 @@ our @ISA = qw( package::asakunotomohiro );	# 継承作業。
 
 sub tomohiro() {
 	my $self = shift;
-	if( package::tomohiro->isa('package::asakunotomohiro') ) {
+	#my $ref = ref $self;	←☆不要。
+	#if( $ref->isa('package::asakunotomohiro') ) {	←☆不要。
+	if( $self->isa('package::asakunotomohiro') ) {
 		say 'package::tomohiroは、package::asakunotomohiroから継承している。';
 	}
 
@@ -75,8 +77,9 @@ sub main() {
 	say $object->tomohiroasakuno();	# package::tomohiroパッケージのAUTOLOADが呼ばれた。
 
 	say package::tomohiro::tomohiro();	# パッケージのtomohiro関数
+										# Can't call method "isa" without a package or object reference at 継承時のuniversal呼び出し.pl line 57.
 
-	#
+
 	# objectが破棄される直前に、以下が呼ばれる。
 	# package::tomohiroパッケージのDESTROYが呼ばれた。
 }

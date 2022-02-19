@@ -13091,7 +13091,9 @@ our @ISA = qw( first );	# 継承作業。
 
 sub output() {
 	my $pkg = shift;
-	if( second->isa('first') ) {
+	# my $ref = ref $pkg;	←☆不要だった。
+	# if( $ref->isa('first') ) {	←☆不要だった。
+	if( $pkg->isa('first') ) {
 		say 'secondは、firstから継承している。';	←☆継承元の確認をしている。
 		# secondは、firstから継承している。	←☆出力された。
 	}
