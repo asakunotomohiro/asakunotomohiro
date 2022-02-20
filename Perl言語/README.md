@@ -19501,6 +19501,18 @@ Listboxウィジェットの2次元配列版。
   * sizecmd  
     ウィンドウの大きさ変更時に実行する関数ポインタ設定(ユーザによる変更時に呼び出される？)。  
 
+* リスト用添え字  
+  ※[リストボックス](#practicaluseTkwidgetscompendiumnormallistbox)ウィジェットと同様。  
+  * n(任意の整数)  
+    項目の位置を指す。  
+    ※項目の先頭(一番上)を0とした整数値を使う。  
+  * anchor  
+    錨を降ろす位置を指す。  
+  * end  
+    最後尾の次の位置を指す。  
+  * @x,y  
+    リストボックスのxy座標上にある項目を指す。  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
