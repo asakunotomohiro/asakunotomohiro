@@ -19418,10 +19418,15 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormaltlist"></a>
 #### 笊リストウィジェット
+前提：`use Tk::TList`  
 様式：
-`$mainWindow->Tlist( オプションなど )->packなど;`  
+`$mainWindow->TList( オプションなど )->packなど;`  
+`my $tiles = $mainWindow->Scrolled('TList', オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+Listboxウィジェットの2次元配列版。  
+[タイルフレームロール](#practicaluseTkwidgetscompendiumnormaltiler)ウィジェットのように、ウィンドウの大きさに合わせてリストの並びが変化する。  
+逆に、[格子テーブル](#practicaluseTkwidgetscompendiumnormaltixgrid)ウィジェットのように、列と行で位置を管理するわけではない。  
+それらを踏まえれば笊(ザル・細かく裂いた竹で編んだ入れ物)は不適切な名前だったか？  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
