@@ -19482,6 +19482,24 @@ Listboxウィジェットの2次元配列版。
       反応状態の設定(押下可能かどうかを決める)。  
     * takefocus
       フォーカス所持可否設定。  
+  * browsecmd  
+    リスト項目から選んだときに実行する関数ポインタ設定。  
+  * command  
+    リスト項目をダブルクリックしたときに実行する関数ポインタ設定。  
+  * itemtype  
+    見映えの設定。  
+    **image**・**imagetext**・**text**・**window**  
+  * orient  
+    リスト項目の並ぶ方向設定。  
+    * vertical(垂直方向)  
+      上から下へ順番に並べる。  
+    * horizontal(水平方向)  
+      左から右へ順番に並べる。  
+  * selectmode  
+    マウス選択時の挙動設定。  
+    **single**(デフォルト値)・**browse**・**multiple**・**extended**  
+  * sizecmd  
+    ウィンドウの大きさ変更時に実行する関数ポインタ設定(ユーザによる変更時に呼び出される？)。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
