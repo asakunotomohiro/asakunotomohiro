@@ -8,8 +8,36 @@ my @asakuno = qw( 朝来野 智博 朝来野智博 );
 
 say "オブジェクト指向プログラミング-デストラクタ";
 
-package package::asakunotomohiro;
-say "asakunotomohiroクラス作成";
+package package::tomohiro;
+say "tomohiroクラス作成";
+sub asakuno(){
+	my $pkg = shift;	# 第1引数：パッケージ名
+	my $name = shift;	# 第2引数：ブレス内容。
+
+	# 以下、無名配列リファレンスを指定パッケージにブレスする。
+	bless [], $pkg;
+}
+
+sub DESTROY {
+	my $self = shift;
+
+	#my $ref = ref $self;
+	my $ref = $self;
+#	say 'ハッシュ' if $ref =~ /HASH/;
+#	say '配列' if $ref =~ /ARRAY/;
+#	say 'package::tomohiro内の破棄関数';
+	return if $ref =~ /HASH/;	# ハッシュだった場合何もせずに戻る。
+	foreach my $value ( @$self ) {
+		say "破棄-->$value";
+	}
+
+	$self->SUPER::DESTROY;	# 上位クラスを呼ぶ(これを呼ぶことで、呼び出し元に戻らなくなる。バグだと思うが？)。
+}
+
+package package::asakuno;
+our @ISA = qw( package::tomohiro );	# 継承作業。
+
+say "asakunoクラス作成";
 sub asakuno() {
 	my $pkg = shift;	# 第1引数：パッケージ名
 	my $name = shift;	# 第2引数：ブレス内容。
@@ -22,14 +50,18 @@ sub tomohiro() {
 	my $self = shift;
 	return "\U$self->{created}";
 }
-sub DESTROY {
+
+sub DESTROY() {
 	my $self = shift;
-	say "破棄$self->{created}";
+	say 'package::asakuno内の破棄関数';
+	$self->SUPER::DESTROY;	# 上位クラスを呼ぶ(呼び出しは最後のほうがいいらしい。今回先頭だが)。
+
+	say "ハッシュ破棄$self->{created}";
 }
 
 package perlStudyObjectOrientedProgramming::main;
 sub main() {
-	my $object = asakuno package::asakunotomohiro( qw(asakuno tomohiro) );
+	my $object = asakuno package::asakuno( qw(asakuno tomohiro) );
 	say $object->tomohiro();	# ASAKUNO
 	say '変数に代入';
 	$object = '代入';
