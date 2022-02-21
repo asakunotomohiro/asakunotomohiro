@@ -1179,9 +1179,9 @@ if ( defined $boo[2] ) {	←☆変数に値は入っていない。
 	# 出力結果：	←☆出力されない。
 
 unless ( defined $boo[2] ) {	←☆変数に値は入っていない。
-	say "出力されるため、成功。";
+	say "出力されるため、成功($boo[2])。";
 }
-	# 出力結果：	←☆出力されない。
+	# 出力結果：出力されるため、成功()。	←☆出力される。
 ```
 **undef**との比較は、`==`だろうが、`eq`だろうが、気にしなくて良いようだな。  
 
@@ -12484,6 +12484,7 @@ Perlでは、ハッシュ・配列・スカラー変数などの通常データ�
   * [ハッシュリファレンス](#objectorientedPerl4894713004oneObjecthashreference)  
     詳細⇒[無名ハッシュリファレンス](#practicaluseArrangementArrayStructurehashreference)  
   * [クラス専用・メソッド専用切り分け方法](#objectorientedPerl4894713004oneObjectclassmethod)  
+  * [配列リファレンス](#objectorientedPerl4894713004oneObjectarrayreference)  
 
 <a name="objectorientedPerl4894713004oneObjecthashreference"></a>
 以下、ハッシュリファレンスからのオブジェクト(インスタンス)生成。
@@ -12585,6 +12586,107 @@ main();
 実際に試したところでは、結果が同じになった。  
 そして、この好手版は、[DBI](#practicalusesqlDBI)を勉強したときに気づいた(このときは、newではなく**connect**だったが)。  
 
+
+<a name="objectorientedPerl4894713004oneObjectarrayreference"></a>
+以下、配列リファレンスからのオブジェクト(インスタンス)生成。
+```perl
+use v5.24;
+
+package Package::object;
+sub instance() {
+	my $pkg = shift;#	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+
+	# 配列リファレンス
+	my $array = [];
+
+	# インスタンス生成。
+	bless $array, $pkg;
+}
+
+sub className() {
+	my $pkg = shift;
+	my $ret = ref $pkg
+		? @$pkg	# インスタンス認定。
+		: 'クラス認定';
+}
+
+sub speak() {
+	my $pkg = shift;
+	my $data = shift;
+
+	return "($pkg)引数：$data。"
+}
+
+sub shout() {
+	my $pkg = shift;
+	my $data = shift;
+
+	my $name = 'class';
+	unless( &className($pkg) eq 'クラス認定' ) {
+		$name = $pkg->className();
+	}
+	return "引数：$data。及び($name)。"
+}
+
+sub set(){
+	my $pkg = shift;
+	my @data = @_;
+
+	if( scalar(@_) > 0 ) {
+		push @$pkg, @data;
+	}
+}
+
+sub get() {
+	my $pkg = shift;
+	my $index = shift;
+
+	if( defined $index ) {
+		if( scalar(@$pkg) >= $index and $index =~ /[0-9]+/ ) {
+			# 引数値が配列数より小さい場合、かつ引数が数字の場合。
+			$index = $pkg->[$index];	# 第2引数($index)の数値を元に要素を取り出す。
+		}
+		elsif( scalar( @$pkg ) < $index and $index =~ /[0-9]+/ ) {
+			# 引き数値の数字が配列数より大きい場合、全ての配列内容をリファレンスで返す。
+			$index = [@$pkg];
+		}
+	}
+	else{
+		$index = "<$pkg->[0]>";	# 第2引数($index)が空のため、先頭要素を取り出す。
+	}
+
+	return $index;
+}
+
+package main;
+sub main() {
+	my $object = instance Package::object;	# 悪手なインスタンス生成。
+	$object = Package::object->instance;	# 好手なインスタンス生成。
+
+	say $object->shout();			# 引数：。及び(0)。
+	say Package::object::shout();	# 引数：。及び(class)。
+
+	$object->set('test');
+	say $object->get();				# <test>	←☆先頭要素を無条件に取り出す。
+	say $object->get('hoge');		# hoge	←☆数字以外を引数にしたため、引き数値がそのまま返ってきた。
+	$object->set('本日は晴天なり。');
+	$object->set( qw(本日は晴天なり。 明日も就職活動 ) );
+	say $object->get('就職活動');	# 就職活動	←☆数字以外を引数にしたため、引き数値がそのまま返ってきた。
+	say $object->get(2);			# 本日は晴天なり。
+	say $object->get();				# <test>	←☆先頭要素を無条件に取り出す。
+	my $array = $object->get(100);
+	say "$array";	# ARRAY(0x7fb727801d38)	←☆あり得ない添え字の場合は、配列リファレンスで全要素が返ってくる。
+	say "@$array";	# test 本日は晴天なり。 本日は晴天なり。 明日も就職活動
+	say $object->get(3);			# 明日も就職活動
+	@$array[2] = 'ハローワーク';
+	say $object->get(2);			# 本日は晴天なり。	←☆上記の配列リファレンスとは別物のようだ(リファレンスカウントは生きているだろうから、この返却方法はバグを生む？メモリリークを生む？)。
+	say "@$array[2]";				# ハローワーク
+}
+main();
+```
+プログラムを無駄に長くしてしまった。  
+いずれ縮めよう。  
+
 <a name="objectorientedPerl4894713004oneObjectscalarreference"></a>
 以下、スカラーリファレンスからのオブジェクト(インスタンス)生成。
 ```perl
@@ -12615,6 +12717,7 @@ sub speak() {
 	return "($pkg)引数：$data。"
 }	←☆クラス内からこのメソッドを個別に呼び出すだけでもエラーになる。
 	# say speak('テスト呼び出し');	Too many arguments for Package::object::speak at オブジェクト(インスタンス).pl line 20, near "'テスト呼び出し')"
+	# 関数として任意期されていないのが原因だろう(関数先頭にアンパサンド記号を付け、&speak('テスト呼び出し')であれば、問題なく呼び出せる)。
 
 sub shout() {
 	my $pkg = shift;
@@ -12624,6 +12727,9 @@ sub shout() {
 	return "引数：$data。及び($name)。"
 }	←☆クラス内からこのメソッドを個別に呼び出すだけでもエラーになる。
 	# say shout('テスト呼び出し。');	Too many arguments for Package::object::shout at オブジェクト(インスタンス).pl line 31, near "'テスト呼び出し。')"
+	#	エラー内容が変わったぞ。
+	# Can't call method "className" on an undefined value at オブジェクト(インスタンス).pl line 33.
+	# (テスト呼び出し)引数：。
 
 package main;
 sub main() {
