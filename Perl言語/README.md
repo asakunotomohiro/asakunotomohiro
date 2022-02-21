@@ -19527,6 +19527,44 @@ Listboxウィジェットの2次元配列版。
   * selectionIncludes  
   * selectionSet  
 
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "笊リスト(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $Bamboo = 'Bamboo';
+	my $label = $mw->Label(
+			-textvariable => \$Bamboo,
+		)->pack(
+			);
+	my $tlist = $mw->TList(
+		)->pack(
+				-fill => 'both',	# x,y方向に広げる。
+				-expand => 1,		# 空き領域まで広げる。
+			);
+	while( <*> ) {	# ここでカレントディレクトリ配下のマークダウンファイルを表示する。
+		chomp;
+		if( -f $_ ) {
+			$tlist->insert(
+					'end',
+					-text => decode('utf8', "$_"),
+				);
+		}
+	}
+
+	MainLoop;
+}
+&widget();
+```
+todo:
+使い方が全く分からないため、調べる。  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
