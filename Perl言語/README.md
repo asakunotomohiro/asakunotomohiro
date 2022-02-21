@@ -12594,7 +12594,7 @@ use v5.24;
 
 package Package::object;
 sub instance() {
-	my $pkg = shift;#	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $pkg = shift;	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 
 	# 配列リファレンス
 	my $array = [];
@@ -12603,36 +12603,12 @@ sub instance() {
 	bless $array, $pkg;
 }
 
-sub className() {
-	my $pkg = shift;
-	my $ret = ref $pkg
-		? @$pkg	# インスタンス認定。
-		: 'クラス認定';
-}
-
-sub speak() {
-	my $pkg = shift;
-	my $data = shift;
-
-	return "($pkg)引数：$data。"
-}
-
-sub shout() {
-	my $pkg = shift;
-	my $data = shift;
-
-	my $name = 'class';
-	unless( &className($pkg) eq 'クラス認定' ) {
-		$name = $pkg->className();
-	}
-	return "引数：$data。及び($name)。"
-}
-
 sub set(){
 	my $pkg = shift;
 	my @data = @_;
 
 	if( scalar(@_) > 0 ) {
+		# 引数がある場合、配列の末尾に追加。
 		push @$pkg, @data;
 	}
 }
@@ -12642,13 +12618,9 @@ sub get() {
 	my $index = shift;
 
 	if( defined $index ) {
-		if( scalar(@$pkg) >= $index and $index =~ /[0-9]+/ ) {
+		if( scalar(@$pkg) > $index and $index =~ /[0-9]+/ ) {
 			# 引数値が配列数より小さい場合、かつ引数が数字の場合。
 			$index = $pkg->[$index];	# 第2引数($index)の数値を元に要素を取り出す。
-		}
-		elsif( scalar( @$pkg ) < $index and $index =~ /[0-9]+/ ) {
-			# 引き数値の数字が配列数より大きい場合、全ての配列内容をリファレンスで返す。
-			$index = [@$pkg];
 		}
 	}
 	else{
@@ -12663,29 +12635,20 @@ sub main() {
 	my $object = instance Package::object;	# 悪手なインスタンス生成。
 	$object = Package::object->instance;	# 好手なインスタンス生成。
 
-	say $object->shout();			# 引数：。及び(0)。
-	say Package::object::shout();	# 引数：。及び(class)。
-
-	$object->set('test');
-	say $object->get();				# <test>	←☆先頭要素を無条件に取り出す。
-	say $object->get('hoge');		# hoge	←☆数字以外を引数にしたため、引き数値がそのまま返ってきた。
-	$object->set('本日は晴天なり。');
+	say $object->get();				# <>	←☆先頭要素を無条件に取り出す。
 	$object->set( qw(本日は晴天なり。 明日も就職活動 ) );
-	say $object->get('就職活動');	# 就職活動	←☆数字以外を引数にしたため、引き数値がそのまま返ってきた。
-	say $object->get(2);			# 本日は晴天なり。
-	say $object->get();				# <test>	←☆先頭要素を無条件に取り出す。
-	my $array = $object->get(100);
-	say "$array";	# ARRAY(0x7fb727801d38)	←☆あり得ない添え字の場合は、配列リファレンスで全要素が返ってくる。
-	say "@$array";	# test 本日は晴天なり。 本日は晴天なり。 明日も就職活動
-	say $object->get(3);			# 明日も就職活動
-	@$array[2] = 'ハローワーク';
-	say $object->get(2);			# 本日は晴天なり。	←☆上記の配列リファレンスとは別物のようだ(リファレンスカウントは生きているだろうから、この返却方法はバグを生む？メモリリークを生む？)。
-	say "@$array[2]";				# ハローワーク
+	say $object->get(1);			# 明日も就職活動
+	say $object->get(0);			# 本日は晴天なり。
+	say '-' x 30;
+	my $instance = Package::object->instance;	# 好手なインスタンス生成。
+	$instance->set('採用求む');
+	say $instance->get();	# <採用求む>
+	say $instance->get(0);	# 採用求む
+	say $object->get(0);	# 本日は晴天なり。
 }
 main();
 ```
-プログラムを無駄に長くしてしまった。  
-いずれ縮めよう。  
+配列リファレンスを祝福(bless)したプログラム結果。  
 
 <a name="objectorientedPerl4894713004oneObjectscalarreference"></a>
 以下、スカラーリファレンスからのオブジェクト(インスタンス)生成。

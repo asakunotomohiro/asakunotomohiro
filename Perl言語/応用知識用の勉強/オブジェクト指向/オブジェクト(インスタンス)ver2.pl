@@ -96,6 +96,20 @@ sub main() {
 	$object->set_asakuno('朝来野智博');
 	say $object->get_asakuno();	# 朝来野智博
 	say $object->get_tomohiro();	# [<朝来野智博>]
+
+	say '<' . '-' x 28 . '>';
+		# 新しく作成した場合、当然だが上記とは別物になる。
+	my $asakuno = instancePackage::tomohiro->asakuno;	# 好手のインスタンス生成方法。
+	say $asakuno->get_asakuno();	# 空文字列(undef)
+	$asakuno->set_asakuno( qw( 朝来野 智博) );
+	say $asakuno->get_asakuno();	# 朝来野
+	say $asakuno->get_tomohiro();	# [<朝来野>]
+	say $asakuno->get_asakuno(1);	# 智博
+	say $asakuno->get_tomohiro(1);	# [<智博>]
+
+	say '-' x 30;
+	say $object->get_asakuno();		# 朝来野智博
+	say $object->get_tomohiro();	# [<朝来野智博>]
 }
 main();
 
