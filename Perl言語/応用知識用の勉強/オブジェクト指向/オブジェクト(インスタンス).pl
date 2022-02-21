@@ -121,7 +121,8 @@ sub scalar_main() {
 #scalar_main();
 
 sub hash_main() {
-	my $objectAsakuno = asakuno instancePackage::hash::asakuno;
+	my $objectAsakuno = asakuno instancePackage::hash::asakuno;	# 悪手な書き方。
+	$objectAsakuno = instancePackage::hash::asakuno->asakuno();	# 好手な書き方。
 	say $objectAsakuno;		# instancePackage::hash::asakuno=HASH(0x7fa8ae8037a8)
 	say %$objectAsakuno;	# tomohiro智博asakuno朝来野
 

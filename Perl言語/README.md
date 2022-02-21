@@ -12542,9 +12542,16 @@ sub main() {
 	say %$object;	# packageパッケージinstanceインスタンス
 	say '-' x 30;
 	while( my( $key, $value ) = each %$object ){
-		say "$key->$value";
-			# package->パッケージ
-			# instance->インスタンス
+		say "悪手：$key->$value";
+			# 悪手：package->クラス
+			# 悪手：instance->インスタンス
+	}
+	say '-' x 30;
+	my $instance = Package::object->instance();	←☆この呼び出し方法を直接オブジェクト構文という(好手)。
+	while( my( $key, $value ) = each %$instance ){
+		say "好手：$key->$value";
+			# 好手：package->クラス
+			# 好手：instance->インスタンス
 	}
 	say '-' x 30;
 	$$object{package} = 'mainパッケージ';	# デフォルト値の書き換え。
@@ -12568,15 +12575,15 @@ sub main() {
 
 	$object->set_package('変数テスト');	# 戻り値を受け取らない呼び出し(値書き換えのみ実施)。
 
-	#Package::object->set_package('間違った呼び出し。');	←☆現時点のプログラムでは、そもそも呼び出せない。
+	#Package::object->set_package('間違った呼び出し。');	←☆現時点のプログラムでは、そもそも呼び出せない(blessされたオブジェクトが無いため)。
 	# Can't use string ("Package::object") as a HASH ref while "strict refs" in use at オブジェクト(インスタンス).pl line 25.
 }
 main();
 ```
 基本的に、**直接オブジェクト構文**を使うべきであり、**間接オブジェクト構文**での呼び出しはしないほうがいいようだ。  
-間接オブジェクト構文の呼び出しがメソッドコール構文となり、特別な呼び出し方法で扱われるため、間接オブジェクト構文も使う必要があるはずだが？  
-todo:
-違いを調べる必要がある。  
+間接オブジェクト構文の呼び出しがメソッドコール構文となり、特別な呼び出し方法で扱われる ~~ため、間接オブジェクト構文も使う必要があるはずだが？~~  
+実際に試したところでは、結果が同じになった。  
+そして、この好手版は、[DBI](#practicalusesqlDBI)を勉強したときに気づいた(このときは、newではなく**connect**だったが)。  
 
 <a name="objectorientedPerl4894713004oneObjectscalarreference"></a>
 以下、スカラーリファレンスからのオブジェクト(インスタンス)生成。
