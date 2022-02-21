@@ -15096,7 +15096,7 @@ sub guiPlace() {
   * [ ] [テーブル](#practicaluseTkwidgetscompendiumnormaltable)  
   * [x] [タイルフレームロール](#practicaluseTkwidgetscompendiumnormaltiler)  
   * [ ] [格子テーブル](#practicaluseTkwidgetscompendiumnormaltixgrid)  
-  * [ ] [笊リスト](#practicaluseTkwidgetscompendiumnormaltlist)  
+  * [x] [笊リスト](#practicaluseTkwidgetscompendiumnormaltlist)2022/02/21  
   * その他  
     * [ ] [複合ウィジェット](#practicaluseTkwidgetscompendiumnormalisaconstruct)  
       既存のウィジェットを継承して、新しいウィジェットを作ることのようだ。  
@@ -19418,10 +19418,79 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormaltlist"></a>
 #### 笊リストウィジェット
+前提：`use Tk::TList`  
 様式：
-`$mainWindow->Tlist( オプションなど )->packなど;`  
+`$mainWindow->TList( オプションなど )->packなど;`  
+`my $tiles = $mainWindow->Scrolled('TList', オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+Listboxウィジェットの2次元配列版。  
+[タイルフレームロール](#practicaluseTkwidgetscompendiumnormaltiler)ウィジェットのように、ウィンドウの大きさに合わせてリストの並びが変化する。  
+逆に、[格子テーブル](#practicaluseTkwidgetscompendiumnormaltixgrid)ウィジェットのように、列と行で位置を管理するわけではない。  
+それらを踏まえれば笊(ザル・細かく裂いた竹で編んだ入れ物)は不適切な名前だったか？  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "笊リスト(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $Bamboo = 'Bamboo';
+	my $label = $mw->Label(
+			-textvariable => \$Bamboo,
+		)->pack(
+			);
+	my $tlist = $mw->TList(
+		)->pack(
+				-fill => 'both',	# x,y方向に広げる。
+				-expand => 1,		# 空き領域まで広げる。
+			);
+	while( <*> ) {	# ここでカレントディレクトリ配下のマークダウンファイルを表示する。
+		chomp;
+		if( -f $_ ) {
+			$tlist->insert(
+					'end',
+					-text => decode('utf8', "$_"),
+				);
+		}
+	}
+
+	MainLoop;
+}
+&widget();
+```
+todo:
+使い方が全く分からないため、調べる。  
+
+* リスト用添え字一覧。  
+  ※[リストボックス](#practicaluseTkwidgetscompendiumnormallistbox)ウィジェットと同様。  
+  * n(任意の整数)  
+    項目の位置を指す。  
+    ※項目の先頭(一番上)を0とした整数値を使う。  
+  * anchor  
+    錨を降ろす位置を指す。  
+  * end  
+    最後尾の次の位置を指す。  
+  * @x,y  
+    リストボックスのxy座標上にある項目を指す。  
+
+* メソッド一覧。  
+  * anchorSet  
+  * anchorClear  
+  * delete  
+  * entrycget  
+  * entryconfigure  
+  * insert  
+  * infoAnchor  
+  * infoSelection  
+  * nearest  
+  * selectionClear  
+  * selectionIncludes  
+  * selectionSet  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -19432,6 +19501,77 @@ todo:
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+      ウィジェットへの表示文字列フォント設定。  
+    * wraplength
+      1行分の表示可能最大文字数の設定。  
+    * anchor
+      文字列の表示位置の指定設定。  
+    * justify
+      段落書式属性設定。  
+    * padx
+      ウィジェット内の左右に余白を設ける設定。  
+    * pady
+      ウィジェット内の上下に余白を設ける設定。  
+    * text
+      通常のテキスト表示設定。  
+    * textvariable
+      再描画用テキスト表示設定。  
+    * underline
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * bitmap
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+    * relief
+      ウィジェット枠の種類設定。  
+    * borderwidth
+      ウィジェット枠の太さ設定。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での高さ設定  
+    * width
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
+    * foreground
+      表示テキストの色設定。  
+    * background
+      ウィジェットの背景色設定。  
+    * highlightthickness
+      ウィジェット枠の強調表示用太さ設定。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
+    * activeforeground
+      マウスオーバー用文字色設定。  
+    * activebackground
+      マウスオーバー用背景色設定。  
+    * disabledforeground
+      ウィジェット無効時の表示テキスト色設定。  
+    * state
+      反応状態の設定(押下可能かどうかを決める)。  
+    * takefocus
+      フォーカス所持可否設定。  
+  * browsecmd  
+    リスト項目から選んだときに実行する関数ポインタ設定。  
+  * command  
+    リスト項目をダブルクリックしたときに実行する関数ポインタ設定。  
+  * itemtype  
+    見映えの設定。  
+    **image**・**imagetext**・**text**・**window**  
+  * orient  
+    リスト項目の並ぶ方向設定。  
+    * vertical(垂直方向)  
+      上から下へ順番に並べる。  
+    * horizontal(水平方向)  
+      左から右へ順番に並べる。  
+  * selectmode  
+    マウス選択時の挙動設定。  
+    **single**(デフォルト値)・**browse**・**multiple**・**extended**  
+  * sizecmd  
+    ウィンドウの大きさ変更時に実行する関数ポインタ設定(ユーザによる変更時に呼び出される？)。  
+
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
