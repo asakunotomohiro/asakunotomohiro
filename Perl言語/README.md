@@ -12779,6 +12779,80 @@ main();
 そのため、このプログラムは間違えているだろう。  
 クラスで呼び出すとはどういうこと？  
 
+補足：
+インスタンスとは、blessによってデータ構造化されたリファレンスのこと。  
+クラスで呼び出すとは、その名の通りクラス名から関数を呼び出すこと。  
+
+以下、改良版？
+```perl
+use v5.24;
+use Carp qw(croak);
+
+package Package::instance::object;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $class = shift;
+
+	# 配列リファレンスのインスタンス生成。
+	bless ['初期値instance', ], $class;
+}
+
+sub speak() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	ref(my $self = shift) or warn "インスタンス限定のメソッド。";	←☆ここで区別している？
+
+	return "$self->[0]";
+}
+
+package Package::class::object;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $class = shift;
+
+	# 配列リファレンスのインスタンス生成。
+	#bless ['初期値class', ], $class;	←☆クラス呼び出し用クラス(パッケージ)のため、bless処理不要。
+	['初期値class', ]
+}
+
+sub speak() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	ref(my $class = shift) and warn "クラス限定のメソッド。";	←☆ここで区別している？
+
+	#return "$class->[0]";
+	say "Package::class::object::speak($class)";
+	new();	# newでの文字列を取り出す(無駄)。
+}
+
+package main;
+sub main() {
+	my $instance = Package::instance::object->new;
+	my $class = Package::class::object->new;	←☆無駄。
+	say $instance;			# Package::instance::object=ARRAY(0x7fc6ed003448)
+	say $class;											# ARRAY(0x7fc6ed003610)
+	say "$class";										# ARRAY(0x7fc6ed003610)
+	say "@$class";			# 初期値class
+	say Package::class::object->speak();				# ARRAY(0x7fc6ed801bd0)
+	my $classSpeak = Package::class::object->speak();	# Package::class::object::speak(Package::class::object)
+	say $classSpeak;									# ARRAY(0x7fc6ed801c90)
+	say @$classSpeak;		# 初期値class	←☆予想外の出力結果(なぜ警告が出ない？)。
+	say '-' x 30;
+	my $instance = new Package::instance::object;
+	my $class = new Package::class::object;	←☆無駄。
+	say $instance;	# Package::instance::object=ARRAY(0x7fc6ed801c78)
+	say $class;		# ARRAY(0x7fc6ed801d38)
+	say '-' x 30;
+	say Package::class::object::new;	# ARRAY(0x7fb4cc0056a0)
+	say Package::class::object::speak;	# Package::class::object::speak()
+										# ARRAY(0x7f8c2501c248)
+	my $instance = new Package::instance::object;
+	say $instance->speak();				# 初期値instance
+	say '-' x 30;
+	say Package::instance::object::speak;	# インスタンス限定のメソッド。 at XXXX.pl line XX.
+}
+main();
+```
+これもまだ違うように思う。  
+
 
 <a name="objectorientedPerl4894713004oneClass"></a>
 ##### クラスとは
