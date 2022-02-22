@@ -12799,7 +12799,10 @@ sub new() {
 
 sub speak() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
-	ref(my $self = shift) or warn "インスタンス限定のメソッド。";	←☆ここで区別している？
+	#ref(my $self = shift) or warn "インスタンス限定のメソッド。";	←☆ここで区別している？
+	defined(my $self = shift) or warn "インスタンス限定のメソッド。";	←☆ここで区別している？
+		# インスタンス呼び出しの場合は、ref関数により真になるため警告は出ない。
+		# クラス呼び出しの場合は、ref関数により偽になるため、警告が出る。
 
 	return "$self->[0]";
 }
@@ -12816,42 +12819,45 @@ sub new() {
 
 sub speak() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
-	ref(my $class = shift) and warn "クラス限定のメソッド。";	←☆ここで区別している？
+	#ref(my $class = shift) and warn "クラス限定のメソッド。";	←☆ここで区別している？
+	#defined(my $class = shift) or warn "クラス限定のメソッド。";	処理失敗。
+	#defined(my $class = shift) and warn "クラス限定のメソッド。";	←☆ここで区別している？
+		# クラス呼び出しの場合は、偽になるため警告が出る。
+		# インスタンス呼び出しの場合は、真になるがand演算子により同じく警告が出る。
+	ref(my $class = shift) or warn "クラス限定のメソッド。";	←☆ここで区別している？
 
-	#return "$class->[0]";
 	say "Package::class::object::speak($class)";
-	new();	# newでの文字列を取り出す(無駄)。
+	new();	# newでの文字列を取り出す。
 }
 
 package main;
 sub main() {
-	my $instance = Package::instance::object->new;
-	my $class = Package::class::object->new;	←☆無駄。
-	say $instance;			# Package::instance::object=ARRAY(0x7fc6ed003448)
-	say $class;											# ARRAY(0x7fc6ed003610)
-	say "$class";										# ARRAY(0x7fc6ed003610)
-	say "@$class";			# 初期値class
-	say Package::class::object->speak();				# ARRAY(0x7fc6ed801bd0)
-	my $classSpeak = Package::class::object->speak();	# Package::class::object::speak(Package::class::object)
-	say $classSpeak;									# ARRAY(0x7fc6ed801c90)
-	say @$classSpeak;		# 初期値class	←☆予想外の出力結果(なぜ警告が出ない？)。
 	say '-' x 30;
-	my $instance = new Package::instance::object;
-	my $class = new Package::class::object;	←☆無駄。
-	say $instance;	# Package::instance::object=ARRAY(0x7fc6ed801c78)
-	say $class;		# ARRAY(0x7fc6ed801d38)
-	say '-' x 30;
-	say Package::class::object::new;	# ARRAY(0x7fb4cc0056a0)
-	say Package::class::object::speak;	# Package::class::object::speak()
-										# ARRAY(0x7f8c2501c248)
 	my $instance = new Package::instance::object;
 	say $instance->speak();				# 初期値instance
-	say '-' x 30;
 	say Package::instance::object::speak;	# インスタンス限定のメソッド。 at XXXX.pl line XX.
+				# インスタンス生成していないため、空文字列が出力される。
+	say '-' x 30;
+	my $class = Package::class::object->new;	←☆無駄。
+	say "$class";										# ARRAY(0x7fc6ed003610)
+	say "@$class";			# 初期値class
+	#say $class->speak();	Can't call method "speak" on unblessed reference at XXXX.pl line XX.
+	say '-' x 30;
+	my $classSpeak = Package::class::object->speak();	# クラス限定のメソッド。 at XXXX.pl line XX.
+				# Package::class::object::speak(Package::class::object)
+	say $classSpeak;									# ARRAY(0x7fc6ed801c90)
+	say @$classSpeak;		# 初期値class
+	say '-' x 30;
+	my $classSpeak = Package::class::object::speak();	# クラス限定のメソッド。 at XXXX.pl line XX.
+						# Package::class::object::speak()
+	my $instance = speak Package::class::object;	# クラス限定のメソッド。 at XXXX.pl line XX.
+						# Package::class::object::speak(Package::class::object)
+	my $instance = Package::class::object->speak();	# クラス限定のメソッド。 at XXXX.pl line XX.
+						# Package::class::object::speak(Package::class::object)
 }
 main();
 ```
-これもまだ違うように思う。  
+ようやく理解したように思うが、どうだろう。  
 
 
 <a name="objectorientedPerl4894713004oneClass"></a>
