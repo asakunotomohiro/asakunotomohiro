@@ -12486,6 +12486,40 @@ Perlでは、ハッシュ・配列・スカラー変数などの通常データ�
   * [クラス専用・メソッド専用切り分け方法](#objectorientedPerl4894713004oneObjectclassmethod)  
   * [配列リファレンス](#objectorientedPerl4894713004oneObjectarrayreference)  
 
+以下、簡易なインスタンス生成プログラム例）
+```perl
+use v5.24;
+
+package Package::object;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $self = shift;
+
+	# ハッシュリファレンス
+	my $hash = {
+			instance=>'インスタンス',
+			data=>shift,
+		};
+
+	# インスタンス生成。
+	bless $hash, $self;
+}
+
+sub output() {
+	my $pkg = shift;
+	my $key = shift;
+	return $pkg->{$key};
+}
+
+package main;
+sub main() {
+	my $object = Package::object->new('追加データ');
+	say $object->output('instance');	# インスタンス
+	say $object->output('data');		# 追加データ
+}
+main();
+```
+
 <a name="objectorientedPerl4894713004oneObjecthashreference"></a>
 以下、ハッシュリファレンスからのオブジェクト(インスタンス)生成。
 ```perl
@@ -12680,7 +12714,7 @@ sub speak() {
 	return "($pkg)引数：$data。"
 }	←☆クラス内からこのメソッドを個別に呼び出すだけでもエラーになる。
 	# say speak('テスト呼び出し');	Too many arguments for Package::object::speak at オブジェクト(インスタンス).pl line 20, near "'テスト呼び出し')"
-	# 関数として任意期されていないのが原因だろう(関数先頭にアンパサンド記号を付け、&speak('テスト呼び出し')であれば、問題なく呼び出せる)。
+	# 関数として認識されていないのが原因だろう(関数先頭にアンパサンド記号を付け、&speak('テスト呼び出し')であれば、問題なく呼び出せる)。
 
 sub shout() {
 	my $pkg = shift;

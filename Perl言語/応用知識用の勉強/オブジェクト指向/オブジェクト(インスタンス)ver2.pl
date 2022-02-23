@@ -15,7 +15,7 @@ sub asakuno() {
 	my $data = {};
 
 	$data->{name} = undef;	# ハッシュ-名前キー設定
-	$data->{position} = [];	# ハッシュ-立場キー設定
+	$data->{position} = [];	# ハッシュ-立場キー設定(値の部分を無名配列リファレンスにしている)
 
 	# インスタンス生成。
 	bless $data, $self;
