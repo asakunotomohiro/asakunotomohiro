@@ -12874,9 +12874,9 @@ Perlでは、パッケージがクラスである。
 use v5.24;
 
 package package::string;
-say "クラス作成";
 sub new() {
 	my $pkg = shift;	# 第1引数：パッケージ名	package::string	←☆関数名の後ろにパッケージ名が来るため、こうなる。
+	$pkg = ref($pkg) || $pkg;	# 汎用性を高くする対応。
 	my $name = shift;	# 第2引数：ブレス内容。	today	←☆その次に渡される引数に、直接渡した値が続く。
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
@@ -12889,10 +12889,17 @@ sub uppercaseletter() {
 }
 
 package main;
-say "クラス利用";
 sub main() {
+	say '-' x 30;
 	my $object = new package::string( qw(today) );	←☆new関数の後ろにパッケージ名が来るため、new関数内の第1引数はそのパッケージ名が渡される(todayは、第2引数値になる)。
 	say $object->uppercaseletter();	# TODAY
+	say '-' x 30;
+	my $new = package::string->new( qw(today) );	# 上記と同じ意味であり、この宣言方法が正しい。
+	say $new->uppercaseletter();	# TODAY
+	say '-' x 30;
+	my $twoNew = $new->new( qw(20220223) );
+	say $twoNew->uppercaseletter();	# 汎用性が高い対応が成されているため、新規にインスタンス生成が可能になっている。
+			# 出力結果：20220223
 }
 main();
 ```
