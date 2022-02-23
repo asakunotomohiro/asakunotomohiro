@@ -12539,6 +12539,19 @@ main();
 ```
 エラー理由を突き止めたと思ったが、甘かった。  
 
+以下、かろうじてインスタンス生成だけは成功した。
+```perl
+package main;
+sub main() {
+	my $object = &Package::object::new('引数');	←☆これだけならばエラーは出ない。
+	say $object->output('data');	←☆メソッドを呼び出すことでエラーになる。
+	#	Can't locate object method "output" via package "引数" at XXXX.pl line XX.
+}
+main();
+```
+関数呼び出しを関数として認識させることでエラーなく呼び出せた。  
+当然オブジェクト指向呼び出しでは無いため、メソッドという概念はない。  
+
 </details>
 
 <a name="objectorientedPerl4894713004oneObjecthashreference"></a>
