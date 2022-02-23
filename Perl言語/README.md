@@ -13028,7 +13028,7 @@ $
 ```perl
 use v5.24;
 
-package succession;	# クラス定義
+package succession;	# 親クラス定義
 sub main() {
 	say "succession Package main関数";
 	my $pkg = shift;	# 第1引数：パッケージ名
@@ -13047,7 +13047,7 @@ sub parent() {
 	return '本当の親クラスのメソッド。';
 }
 
-package accession;	#	クラス定義
+package accession;	#	子クラス定義
 our @ISA = qw( succession );	# 継承作業。
 		#	blessの第2引数を省略した場合、このクラス内に上位関数と同名の関数を作成に関わらず、上位の関数を呼ぶ(日本語が可笑しい)。
 
@@ -13061,11 +13061,14 @@ sub accession_output() {
 	return "accession_output関数";
 }
 
-package inheritance;	# クラス定義。
+package inheritance;	# 孫クラス定義。
 our @ISA = qw( accession );	# 継承作業。
 
 sub output() {
-	return "third_third";
+	my $pkg = shift;
+	#my $data = $pkg->SUPER::output();	# 子クラスのメソッドを呼び出す。
+	my $data = $pkg->succession::output();	# 親クラスのメソッドを呼び出す。
+	return "third_third($data)";
 }
 
 package main;
@@ -13077,10 +13080,11 @@ sub main() {
 	say $objectSecond->output();	# accession--->output(20220ONE130)	←☆子クラスの関数(大文字化されている)。
 
 	my $objectThird = inheritance->main( qw(third) );	# inheritance Package main関数
-	say $objectThird->output();	# third_third	←☆孫クラスの関数。
+	say $objectThird->output();	# third_third(THIRD)	←☆孫クラスの関数(大本の親クラスを利用している)。
+						# もし、1つ上の子クラスを呼び出す場合は、処理が変わってくる。
+						#	third_third(accession--->output(THIRD))
 	say $objectThird->accession_output();	# accession_output関数	←☆孫から子(1つ上)クラスの関数を呼び出せている。
 	say $objectThird->parent();	# 本当の親クラスのメソッド。	←☆子クラスに無いため、親クラスから探し出す。
-		# 気になったのは、孫クラスのoutputでは、大文字化だけするために親クラスのメソッドを呼べないと言うことだろう。
 }
 main();
 ```
@@ -13088,10 +13092,14 @@ main();
 
 以下、出力結果。
 ```terminal
-succession Package	←☆パッケージ(クラス)が分けられている。
+succession Package main関数
 HELLOWORLD.
-accessionパッケージ	←☆パッケージ(クラス)が分けられている。
-20220130
+succession Package main関数
+accession--->output(20220ONE130)
+succession Package main関数
+third_third(THIRD)
+accession_output関数
+本当の親クラスのメソッド。
 ```
 
 また、**our @ISA = qw( XXX );** は、**use base qw( XXX );** に書き換えることができる。  
