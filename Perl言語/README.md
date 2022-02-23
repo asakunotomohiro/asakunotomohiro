@@ -13028,6 +13028,7 @@ package succession;	# クラス定義
 sub main() {
 	say "succession Package main関数";
 	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref($pkg) || $pkg;
 	my $name = shift;	# 第2引数：ブレス内容。
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
@@ -13037,13 +13038,19 @@ sub output() {
 	my $self = shift;
 	return "\U$self->{created}";	# ブレス内容を大文字化して呼び出す。
 }
+sub parent() {
+	my $self = shift;
+	return '本当の親クラスのメソッド。';
+}
 
 package accession;	#	クラス定義
 our @ISA = qw( succession );	# 継承作業。
 		#	blessの第2引数を省略した場合、このクラス内に上位関数と同名の関数を作成に関わらず、上位の関数を呼ぶ(日本語が可笑しい)。
 
 sub output() {
-	return 'accession--->output';
+	my $pkg = shift;
+	my $data = $pkg->SUPER::output();	# 親クラスのメソッドを呼び出す。
+	return "accession--->output($data)";
 }
 
 sub accession_output() {
@@ -13059,17 +13066,18 @@ sub output() {
 
 package main;
 sub main() {
-	my $objectFirst = main succession( qw(helloWorld.) );	# succession Package main関数
-	say $objectFirst->output();	# HELLOWORLD.	←☆mainクラスの関数。
+	my $objectFirst = succession->main( qw(helloWorld.) );	# succession Package main関数
+	say $objectFirst->output();	# HELLOWORLD.	←☆親クラスの関数。
 
-	my $objectSecond = main accession( 20220130 );	# accession Package main関数
-	say $objectSecond->output();	# accession--->output	←☆accessionクラスの関数。
+	my $objectSecond = accession->main( '20220one130' );	# accession Package main関数
+	say $objectSecond->output();	# accession--->output(20220ONE130)	←☆子クラスの関数(大文字化されている)。
 
-	my $objectThird = main inheritance( qw(third) );	# inheritance Package main関数
-	say $objectThird->output();	# third_third	←☆inheritanceクラスの関数。
-	say $objectThird->accession_output();	# accession_output関数	←☆上位クラスの関数を呼び出せている。
+	my $objectThird = inheritance->main( qw(third) );	# inheritance Package main関数
+	say $objectThird->output();	# third_third	←☆孫クラスの関数。
+	say $objectThird->accession_output();	# accession_output関数	←☆孫から子(1つ上)クラスの関数を呼び出せている。
+	say $objectThird->parent();	# 本当の親クラスのメソッド。	←☆子クラスに無いため、親クラスから探し出す。
+		# 気になったのは、孫クラスのoutputでは、大文字化だけするために親クラスのメソッドを呼べないと言うことだろう。
 }
-
 main();
 ```
 **@ISA**は、「イズア(〜is a)」と呼ぶ。  
@@ -13084,6 +13092,19 @@ accessionパッケージ	←☆パッケージ(クラス)が分けられてい�
 
 また、**our @ISA = qw( XXX );** は、**use base qw( XXX );** に書き換えることができる。  
 書き換える利点は、コンパイル時に実行されるため、@ISAが引き起こすエラーを以前に知ることができる。  
+
+以下、クラス図を作成したが、失敗した。
+```mermaid
+classDiagram
+Class01 <|-- accession : isa
+Class01 : succession
+Class02 <|-- inheritance : isa
+Class02 : accession
+Class03 : inheritance
+Class04 : main
+```
+todo:
+見直す。  
 
 
 <a name="objectorientedPerl4894713004oneInheritanceMultipleinheritance"></a>
