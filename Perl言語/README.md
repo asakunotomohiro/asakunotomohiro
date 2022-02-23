@@ -12552,6 +12552,21 @@ main();
 関数呼び出しを関数として認識させることでエラーなく呼び出せた。  
 当然オブジェクト指向呼び出しでは無いため、メソッドという概念はない。  
 
+以下、関数呼び出し成功。
+```perl
+package main;
+sub main() {
+	my $object = &Package::object::new('Package::object');
+	say "<$object>";	# <Package::object=HASH(0x7ffba2003448)>
+	say $object->output('data');	# 空文字列(undef)	←☆値を入れていないのだから当たり前だ。
+	say $object->output('instance');	# インスタンス
+}
+main();
+```
+普通に関数として呼び出しているが、インスタンス生成扱いされている。  
+むしろ、内部処理で行われているのが、今回の呼び出し方法。  
+要は、new関数内の第1引数に**Package::object**が渡される。  
+
 </details>
 
 <a name="objectorientedPerl4894713004oneObjecthashreference"></a>
