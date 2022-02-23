@@ -12520,6 +12520,27 @@ sub main() {
 main();
 ```
 
+<details><summary>甘いプログラム。</summary>
+
+以下、呼び出し方を変更するが、エラーになる。
+```perl
+package main;
+sub main() {
+	# Package::object::new('引数');	これがエラーになる原因がようやく分かった(分かっていなかった)。
+	#	Too many arguments for Package::object::new at XXXX.pl line XX, near "'引数')"
+	# Package::object::new('引数');	Too many arguments for Package::object::new at XXXX.pl line XX, near "'引数')"
+		#	なぜにエラーになる？
+	# Package::object::output( qw(Package::object 引数) );	Too many arguments for Package::object::output at XXXX.pl line XX, near "qw(Package::object 引数) )"
+	my $object = Package::object::new();
+	#say $object->output('data');	# Can't locate object method "output" via package "main" at XXXX.pl line XX.
+	#say $object->output('instance');	# Can't locate object method "output" via package "main" at XXXX.pl line XX.
+}
+main();
+```
+エラー理由を突き止めたと思ったが、甘かった。  
+
+</details>
+
 <a name="objectorientedPerl4894713004oneObjecthashreference"></a>
 以下、ハッシュリファレンスからのオブジェクト(インスタンス)生成。
 ```perl
