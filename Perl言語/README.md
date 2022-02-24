@@ -12494,6 +12494,7 @@ package Package::object;
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $self = shift;
+	$self = ref($self) || $self;	# 既存オブジェクトからインスタンス生成可能にする処理。
 
 	# ハッシュリファレンス
 	my $hash = {
@@ -12516,11 +12517,18 @@ sub main() {
 	my $object = Package::object->new('追加データ');
 	say $object->output('instance');	# インスタンス
 	say $object->output('data');		# 追加データ
+
+    # 以下、上記の呼び出しを内部では以下のように置き換えて呼び出している。
+	my $object = &Package::object::new( qw(Package::object 文字列 2つ目) );	←☆"2つ目"の引数は格納処理が無いため呼び出せず捨てられている。
+	say $object->output('instance');	# インスタンス
+	say $object->output('data');	# 文字列	←☆無事に呼び出せた。
 }
 main();
 ```
 
-<details><summary>甘いプログラム。</summary>
+<details><summary>呼び出し方を変えたプログラム。</summary>
+
+※意識せずに、ただ呼ぶだけの呼び出し方ではエラーになる。  
 
 以下、呼び出し方を変更するが、エラーになる。
 ```perl
@@ -12539,11 +12547,11 @@ main();
 ```
 エラー理由を突き止めたと思ったが、甘かった。  
 
-以下、かろうじてインスタンス生成だけは成功した。
+以下、かろうじてインスタンス生成だけは成功した(要は失敗)。
 ```perl
 package main;
 sub main() {
-	my $object = &Package::object::new('引数');	←☆これだけならばエラーは出ない。
+	my $object = &Package::object::new('引数');	←☆これだけならばエラーは出ない(第1引数にはパッケージ名が必須)。
 	say $object->output('data');	←☆メソッドを呼び出すことでエラーになる。
 	#	Can't locate object method "output" via package "引数" at XXXX.pl line XX.
 }
