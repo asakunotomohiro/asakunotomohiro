@@ -18232,25 +18232,25 @@ todo:
   * 共通オプション一覧。  
     * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
       テキストへのフォント設定。  
-    * [wraplength](#practicaluseTkwidgetscompendiumnormalbuttonoptionwraplength)  
+    * wraplength
       1行分の表示可能最大文字数の設定。  
-    * [anchor](#practicaluseTkwidgetscompendiumnormalbuttonoptionanchor)  
+    * anchor
       文字列の表示位置の指定設定。  
-    * [justify](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)  
+    * justify
       段落書式属性設定。  
     * [padx](#practicaluseTkwidgetscompendiumnormalbuttonoptionpadx)  
       テキストとウィジェット枠の左右に余白を設ける設定。  
     * [pady](#practicaluseTkwidgetscompendiumnormalbuttonoptionpady)  
       テキストとウィジェット枠の上下に余白を設ける設定。  
-    * [text](#practicaluseTkwidgetscompendiumnormalbuttonoptiontext)  
+    * text
       通常のテキスト表示設定。  
-    * [textvariable](#practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable)  
+    * textvariable
       再描画用テキスト表示設定。  
-    * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
+    * underline
       ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
-    * [image](#practicaluseTkwidgetscompendiumnormalbuttonoptionimage)  
+    * image
       GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
-    * [bitmap](#practicaluseTkwidgetscompendiumnormalbuttonoptionbitmap)  
+    * bitmap
       ビットマップ表示設定(文字列の代わりに画像を使う)。  
     * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
       ウィジェット枠の種類設定。  
@@ -18276,11 +18276,11 @@ todo:
       強調表示枠のフォーカス用色設定(フォーカス有り)。  
     * [highlightbackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightbackground)  
       強調表示枠の非フォーカス用色設定(フォーカス無し)。  
-    * [activeforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground)  
+    * activeforeground
       マウスオーバー用文字色設定。  
-    * [activebackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground)  
+    * activebackground
       マウスオーバー用背景色設定。  
-    * [disabledforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptiondisabledforeground)  
+    * disabledforeground
       ウィジェット無効時の表示テキスト色設定。  
     * [state](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)  
       反応状態の設定(操作可能かどうかを決める。不可の場合insertメソッドも利用不可)。  
