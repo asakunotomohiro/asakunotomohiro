@@ -18228,6 +18228,67 @@ todo:
 そして、[スクロールウィジェット](#practicaluseTkwidgetscompendiumnormalscrolled)との組み合わせにより、小さいウィンドウのまま大量の文字列を格納することができる(目的の場所に移動するにはスクロールが必要)。  
 スクロールウィジェットから生成したテキストウィジェットへの文字列挿入は、`$text->insert('end', '文字列');`などになる(**end**部分は任意の場所にできる)。  
 
+* オプション一覧  
+  * 共通オプション一覧。  
+    * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
+      テキストへのフォント設定。  
+    * [wraplength](#practicaluseTkwidgetscompendiumnormalbuttonoptionwraplength)  
+      1行分の表示可能最大文字数の設定。  
+    * [anchor](#practicaluseTkwidgetscompendiumnormalbuttonoptionanchor)  
+      文字列の表示位置の指定設定。  
+    * [justify](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)  
+      段落書式属性設定。  
+    * [padx](#practicaluseTkwidgetscompendiumnormalbuttonoptionpadx)  
+      テキストとウィジェット枠の左右に余白を設ける設定。  
+    * [pady](#practicaluseTkwidgetscompendiumnormalbuttonoptionpady)  
+      テキストとウィジェット枠の上下に余白を設ける設定。  
+    * [text](#practicaluseTkwidgetscompendiumnormalbuttonoptiontext)  
+      通常のテキスト表示設定。  
+    * [textvariable](#practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable)  
+      再描画用テキスト表示設定。  
+    * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
+    * [image](#practicaluseTkwidgetscompendiumnormalbuttonoptionimage)  
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * [bitmap](#practicaluseTkwidgetscompendiumnormalbuttonoptionbitmap)  
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+    * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
+      ウィジェット枠の種類設定。  
+      デフォルト値sunken。  
+    * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
+      ウィジェット枠の太さ設定。  
+    * [cursor](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * [height](#practicaluseTkwidgetscompendiumnormalbuttonoptionheight)  
+      ウィジェットの高さ設定。  
+      デフォルト値24。  
+    * [width](#practicaluseTkwidgetscompendiumnormalbuttonoptionwidth)  
+      ウィジェットの幅設定(文字単位で決める)。  
+      デフォルト値80。  
+    * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
+      表示テキストの色設定。  
+    * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
+      テキストの背景色設定。  
+    * [highlightthickness](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightthickness)  
+      ウィジェット枠の強調表示用太さ設定。  
+      デフォルト値2。  
+    * [highlightcolor](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor)  
+      強調表示枠のフォーカス用色設定(フォーカス有り)。  
+    * [highlightbackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightbackground)  
+      強調表示枠の非フォーカス用色設定(フォーカス無し)。  
+    * [activeforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground)  
+      マウスオーバー用文字色設定。  
+    * [activebackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground)  
+      マウスオーバー用背景色設定。  
+    * [disabledforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptiondisabledforeground)  
+      ウィジェット無効時の表示テキスト色設定。  
+    * [state](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)  
+      反応状態の設定(操作可能かどうかを決める。不可の場合insertメソッドも利用不可)。  
+      デフォルト値normal。  
+    * [takefocus](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)  
+      フォーカス所持可否設定。  
+      デフォルト値undef。  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
