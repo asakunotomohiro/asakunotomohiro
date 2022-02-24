@@ -18288,6 +18288,49 @@ todo:
     * [takefocus](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)  
       フォーカス所持可否設定。  
       デフォルト値undef。  
+  * exportselection  
+    選択文字列がウィンドウシステムのクリップボードに書き出す設定。  
+    デフォルト値1。  
+  * insertbackground  
+    入力カーソルの色設定。  
+  * insertborderwidth  
+    入力カーソル枠の太さ設定。  
+  * insertwidth  
+    入力カーソル幅の設定。  
+  * insertontime  
+    入力カーソル点滅時の点時間設定。  
+    デフォルト値600。  
+  * insertofftime  
+    入力カーソル点滅時の滅時間設定。  
+    デフォルト値300。  
+  * selectforeground  
+    選択テキストの色設定。  
+  * selectbackground  
+    選択テキストの背景色設定。  
+  * selectborderwidth  
+    選択テキスト枠の太さ設定。  
+  * setgrid  
+    テキストウィジェットのグリッド機能設定。  
+    デフォルト値0。  
+  * spacing1  
+    テキスト行の表示上の先頭行(折り返される前の部分)上部に追加する余白量設定。  
+    デフォルト値0。  
+  * spacing2  
+    テキスト行の表示上の継続行(折り返された後の部分)上部に追加する余白量設定。  
+    デフォルト値0。  
+  * spacing3  
+    テキスト行の表示上の最終行(改行コードで終わっている行)上部に追加する余白量設定。  
+    デフォルト値0。  
+  * tabs  
+    タブ位置のリスト設定。  
+    デフォルト値タブ位置は8文字だが、未定義とのこと・・・どういう意味？  
+  * wrap  
+    行の自動折り返し設定。  
+    デフォルト値char。  
+  * xscrollcommand  
+    水平方向(左右)のスクロール時に呼び出す関数ポインタ設定。  
+  * yscrollcommand  
+    垂直方向(上下)のスクロール時に呼び出す関数ポインタ設定。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
