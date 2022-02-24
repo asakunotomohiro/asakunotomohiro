@@ -12499,7 +12499,7 @@ sub new() {
 	# ハッシュリファレンス
 	my $hash = {
 			instance=>'インスタンス',
-			data=>shift,
+			@_,
 		};
 
 	# インスタンス生成。
@@ -12514,14 +12514,16 @@ sub output() {
 
 package main;
 sub main() {
-	my $object = Package::object->new('追加データ');
+	my $object = Package::object->new(data=>'文字列', value=>'2つ目' );
 	say $object->output('instance');	# インスタンス
-	say $object->output('data');		# 追加データ
+	say $object->output('data');		# 文字列
+	say $object->output('value');		# 2つ目
 
     # 以下、上記の呼び出しを内部では以下のように置き換えて呼び出している。
-	my $object = &Package::object::new( qw(Package::object 文字列 2つ目) );	←☆"2つ目"の引数は格納処理が無いため呼び出せず捨てられている。
+	my $object = &Package::object::new( 'Package::object', new=>'新規追加', );
+	#my $object = &Package::object::new( qw(Package::object new 新規追加) );	←☆こちらの書き方でも可能(同じ結果になる)。
 	say $object->output('instance');	# インスタンス
-	say $object->output('data');	# 文字列	←☆無事に呼び出せた。
+	say $object->output('new');	# 新規追加	←☆無事に呼び出せた。
 }
 main();
 ```
