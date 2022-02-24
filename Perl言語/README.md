@@ -18220,9 +18220,13 @@ todo:
 #### テキストウィジェット
 様式：
 `$mainWindow->Text( オプションなど )->packなど;`  
+`my $text = $mainWindow->Scrolled('Text')->packなど;`  
 
-ウィジェットの説明。  
 見映えの種類には、[ファイルセレクトウィジェット](#practicaluseTkwidgetscompendiumnormalfileselect)がある。  
+今回のウィジェットには、他のウィジェットを付けることもできる。  
+要は、テキスト表示のためのウィジェットだけに収まらず、予想以上に幅広い用途への応用力を持っている。  
+そして、[スクロールウィジェット](#practicaluseTkwidgetscompendiumnormalscrolled)との組み合わせにより、小さいウィンドウのまま大量の文字列を格納することができる(目的の場所に移動するにはスクロールが必要)。  
+スクロールウィジェットから生成したテキストウィジェットへの文字列挿入は、`$text->insert('end', '文字列');`などになる(**end**部分は任意の場所にできる)。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
