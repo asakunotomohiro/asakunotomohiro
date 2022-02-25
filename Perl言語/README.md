@@ -13368,6 +13368,10 @@ todo:
 grep・ucfirst・strictなど。  
 [strict](#practicalusePointerAnonymoussymbolicreference)は調べたことあるのだが・・・結局なんだっけ？  
 
+todo:
+デストロイではない同名のデストロイを呼び出したときにオートロードメソッドが呼ばれるようだ。  
+その呼び出し契機を調べる(対策できるかも確認する)。  
+
 
 <a name="objectorientedPerl4894713004oneInheritanceautoloaduniversaluniversal"></a>
 以下、UNIVERSALパッケージ内関数呼び出し用プログラム。
