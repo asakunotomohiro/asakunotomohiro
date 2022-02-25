@@ -13126,12 +13126,12 @@ sub AUTOLOAD {
 package child;
 our @ISA = qw( parent );	# 継承作業。
 
-my $set = sub {
+my $set = sub {	←☆関数を変数に代入。
 	my $pkg = shift;
 	push @{$pkg}, @_;
 };
 
-my $get = sub {
+my $get = sub {	←☆関数を変数に代入。
 	my $pkg = shift;
 	shift @{$pkg};
 };
@@ -13140,19 +13140,19 @@ sub setget() {
 	my $pkg = shift;
 	my $arg = shift;
 
-	if( "$arg" eq 'set' ) {
+	if( "$arg" eq 'set' ) {	←☆セッター。
 		return $pkg->$set(@_);
 	}
-	elsif( "$arg" eq 'get' ) {
-		return $pkg->$get;
+	elsif( "$arg" eq 'get' ) {	←☆ゲッター。
+		return $pkg->$get;	←☆shiftで取り出しているため、配列からなくなる。
 	}
 }
 
 package main;
 sub main() {
 	my $object = child->new();
-	$object->setget(qw(set 値1 値2));
-	my $data = $object->setget('get');
+	$object->setget(qw(set 値1 値2));	←☆第1引数で指定するのがめんどくさい。
+	my $data = $object->setget('get');	←☆第1引数で指定するのがめんどくさい。
 	say "$data";	# 値1
 	$data = $object->setget('get');
 	say "$data";	# 値2
@@ -13161,6 +13161,7 @@ sub main() {
 }
 main();
 ```
+要は、[カプセル化](#objectorientedPerl4894713004oneEncapsulation)で行ったことの別版と言えるだろう。  
 
 
 <a name="objectorientedPerl4894713004oneInheritance"></a>
