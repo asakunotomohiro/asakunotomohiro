@@ -13101,6 +13101,67 @@ Perlでは、通常の関数を特別な呼び出し方にしたもの。
 [変数](#variable変数)のひとつに、[レキシカル変数](#subVariable2lexical)がある。  
 これを用いることで、隔絶されたメソッドを作ることができる。  
 
+以下、プログラム。
+```perl
+use v5.24;
+
+package parent;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $self = shift;
+	my $data = [];
+
+	# インスタンス生成。
+	bless $data, $self;
+}
+
+sub AUTOLOAD {
+	return if our $AUTOLOAD =~ /::DESTROY$/;
+
+	my $self = shift;
+	$self = ref($self) || $self;
+	return "$selfパッケージのAUTOLOADが呼ばれた。";
+}
+
+package child;
+our @ISA = qw( parent );	# 継承作業。
+
+my $set = sub {
+	my $pkg = shift;
+	push @{$pkg}, @_;
+};
+
+my $get = sub {
+	my $pkg = shift;
+	shift @{$pkg};
+};
+
+sub setget() {
+	my $pkg = shift;
+	my $arg = shift;
+
+	if( "$arg" eq 'set' ) {
+		return $pkg->$set(@_);
+	}
+	elsif( "$arg" eq 'get' ) {
+		return $pkg->$get;
+	}
+}
+
+package main;
+sub main() {
+	my $object = child->new();
+	$object->setget(qw(set 値1 値2));
+	my $data = $object->setget('get');
+	say "$data";	# 値1
+	$data = $object->setget('get');
+	say "$data";	# 値2
+	$data = $object->get();
+	say "$data";	# childパッケージのAUTOLOADが呼ばれた。
+}
+main();
+```
+
 
 <a name="objectorientedPerl4894713004oneInheritance"></a>
 ##### 継承とは
