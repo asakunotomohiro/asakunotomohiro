@@ -13096,6 +13096,74 @@ Perlでは、通常の関数を特別な呼び出し方にしたもの。
 別の言い方をするならば、メソッドはインボカントと共に起動される。  
 
 
+<a name="objectorientedPerl4894713004oneMethodprivate"></a>
+###### プライベートメソッド
+[変数](#variable変数)のひとつに、[レキシカル変数](#subVariable2lexical)がある。  
+これを用いることで、隔絶されたメソッドを作ることができる。  
+
+以下、プログラム。
+```perl
+use v5.24;
+
+package parent;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $self = shift;
+	my $data = [];
+
+	# インスタンス生成。
+	bless $data, $self;
+}
+
+sub AUTOLOAD {
+	return if our $AUTOLOAD =~ /::DESTROY$/;
+
+	my $self = shift;
+	$self = ref($self) || $self;
+	return "$selfパッケージのAUTOLOADが呼ばれた。";
+}
+
+package child;
+our @ISA = qw( parent );	# 継承作業。
+
+my $set = sub {	←☆関数を変数に代入。
+	my $pkg = shift;
+	push @{$pkg}, @_;
+};
+
+my $get = sub {	←☆関数を変数に代入。
+	my $pkg = shift;
+	shift @{$pkg};
+};
+
+sub setget() {
+	my $pkg = shift;
+	my $arg = shift;
+
+	if( "$arg" eq 'set' ) {	←☆セッター。
+		return $pkg->$set(@_);
+	}
+	elsif( "$arg" eq 'get' ) {	←☆ゲッター。
+		return $pkg->$get;	←☆shiftで取り出しているため、配列からなくなる。
+	}
+}
+
+package main;
+sub main() {
+	my $object = child->new();
+	$object->setget(qw(set 値1 値2));	←☆第1引数で指定するのがめんどくさい。
+	my $data = $object->setget('get');	←☆第1引数で指定するのがめんどくさい。
+	say "$data";	# 値1
+	$data = $object->setget('get');
+	say "$data";	# 値2
+	$data = $object->get();
+	say "$data";	# childパッケージのAUTOLOADが呼ばれた。
+}
+main();
+```
+要は、[カプセル化](#objectorientedPerl4894713004oneEncapsulation)で行ったことの別版と言えるだろう。  
+
+
 <a name="objectorientedPerl4894713004oneInheritance"></a>
 ##### 継承とは
 Perlでは、データの継承はしないが、クラス(パッケージ)は継承(単一継承・多重継承)する。  
