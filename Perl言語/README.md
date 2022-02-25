@@ -13096,6 +13096,12 @@ Perlでは、通常の関数を特別な呼び出し方にしたもの。
 別の言い方をするならば、メソッドはインボカントと共に起動される。  
 
 
+<a name="objectorientedPerl4894713004oneMethodprivate"></a>
+###### プライベートメソッド
+[変数](#variable変数)のひとつに、[レキシカル変数](#subVariable2lexical)がある。  
+これを用いることで、隔絶されたメソッドを作ることができる。  
+
+
 <a name="objectorientedPerl4894713004oneInheritance"></a>
 ##### 継承とは
 Perlでは、データの継承はしないが、クラス(パッケージ)は継承(単一継承・多重継承)する。  
