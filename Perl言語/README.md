@@ -18350,6 +18350,33 @@ todo:
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
+<a name="practicaluseTkwidgetscompendiumnormaltextindex"></a>
+##### テキストウィジェット-インデックス
+基本インデックスを元に、何文字分の前後・単語の先頭などを修飾子の指定により、細かい位置取りができる。  
+基本インデックスとは、行数(**n**)と文字数(**m**)の2次元で指定する。  
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindexbaseindex"></a>
+* 基本インデックス値。  
+  * **n.m**
+    n行目のm番目の位置を示す。  
+    n：1始まり。  
+    m：0始まり。  
+  * **@x,y**
+    テキストウィジェット内のxy座標で示す位置にある文字を指す。  
+  * **end**
+    テキストの一番後の行の次の行の先頭を示すようだ。  
+  * **マーク名**
+    マーク名の次の位置を指す。  
+  * **タグ名.first**
+    タグ名の最初の文字の位置を指す。  
+  * **タグ名.last**
+    タグ名の最後の文字の次の位置を指す。  
+  * **$widget**
+    テキストウィジェットに埋め込まれた$widgetの位置を指す。  
+  * **$image**
+    テキストウィジェットに埋め込まれた$imageの位置を指す。  
+
+
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
 #### スケールウィジェット
 様式：
