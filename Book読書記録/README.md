@@ -8,6 +8,7 @@
   * [中国古典](#chineseClassicoldbook)  
   * [日本語(文書作成)](#japaneseMakingdocument)  
   * [自己啓発シリーズ](#selfEnlightenment)  
+    * チーズはどこへ消えた？  
   * [その他：シリーズ](#seriesOthers)  
 
 ※将棋などは、別途ブランチを設けようと思っている。  
@@ -35,6 +36,14 @@
 
 <a id="selfEnlightenment"></a>
 ## 自己啓発シリーズ
+
+
+<a id="selfEnlightenmentWhereDidTheCheeseDisappear"></a>
+### 自己啓発：チーズはどこへ消えた？
+「Who Moved My Chees?」の翻訳本。  
+
+感想：ひとつのことに執着するのではなく、常に変化がある前提で行動し、その変化に適応できるように日頃から備えておくべし。  
+そんな内容だった。  
 
 
 <a id="seriesOthers"></a>
