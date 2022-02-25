@@ -18228,6 +18228,10 @@ todo:
 そして、[スクロールウィジェット](#practicaluseTkwidgetscompendiumnormalscrolled)との組み合わせにより、小さいウィンドウのまま大量の文字列を格納することができる(目的の場所に移動するにはスクロールが必要)。  
 スクロールウィジェットから生成したテキストウィジェットへの文字列挿入は、`$text->insert('end', '文字列');`などになる(**end**部分は任意の場所にできる)。  
 
+* 小さい目次。  
+  * [オプション](#practicaluseTkwidgetscompendiumnormaltextoption)  
+  * [インデックス](#practicaluseTkwidgetscompendiumnormaltextindex)  
+
 * オプション一覧  
   * 共通オプション一覧。  
     * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
@@ -18352,7 +18356,7 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormaltextindex"></a>
 ##### テキストウィジェット-インデックス
-基本インデックスを元に、何文字分の前後・単語の先頭などを修飾子の指定により、細かい位置取りができる。  
+基本インデックスを元に、何文字分の前後・単語の先頭などを[修飾子](#practicaluseTkwidgetscompendiumnormaltextindex)の指定により、細かい位置取りができる。  
 基本インデックスとは、行数(**n**)と文字数(**m**)の2次元で指定する。  
 
 <a name="practicaluseTkwidgetscompendiumnormaltextindexbaseindex"></a>
@@ -18375,6 +18379,25 @@ todo:
     テキストウィジェットに埋め込まれた$widgetの位置を指す。  
   * **$image**
     テキストウィジェットに埋め込まれた$imageの位置を指す。  
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindex"></a>
+* 修飾子。  
+  todo: 実際に触ってみなければ理解できない。  
+  * **+|-**(オプション)
+    基本インデックスから行や文字の加減ができる。  
+  * linestart
+    当行の先頭文字を指し示す。  
+    例）`$text->insert('end linestart, 文字列);`
+    最終行の先頭に文字列を挿入する。  
+    例）`$text->insert('insert linestart, 文字列);`
+    先頭行の直前に文字列を挿入する。  
+  * lineend
+    当行の最後の文字を指す(通常は改行文字)。  
+    文字数が分からないときに便利に使える。  
+  * wordstart
+    基本インデックスが指す文字を含んでいる単語の先頭文字を指す。  
+  * wordend
+    基本インデックスが指す文字を含んでいる単語直後の文字を指す。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
