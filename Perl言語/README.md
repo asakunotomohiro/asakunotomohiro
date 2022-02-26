@@ -18418,6 +18418,7 @@ todo:
       テキストフォント設定。  
     * [justify](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)  
       テキスト位置設定。  
+      デフォルト値left。  
     * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
       テキストを下線にする設定。  
   * ウィジェットの色設定。  
@@ -18428,6 +18429,7 @@ todo:
   * ウィジェットの見映え設定。  
     * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
       ウィジェット枠の種類設定。  
+      デフォルト値flat。  
     * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
       テキスト枠の太さ設定。  
       todo: 要検証(既存のとは違うだろう)。  
@@ -18446,10 +18448,12 @@ todo:
       テキストとウィジェット右端との間の余白量を設定。  
     * wrap  
       テキストの折り返し設定。  
+      デフォルト値char。  
     * offset  
       テキスト描画時のベースラインからの上下方向のオフセット設定。  
     * overstrike  
       値が真の場合に、テキストに横線が表示される(打ち消し線のこと？)。  
+      デフォルト値0。  
     * spacing1  
       テキスト行の表示上の先頭行(折り返される前の部分)上部に追加する余白量設定。  
       デフォルト値0。  
