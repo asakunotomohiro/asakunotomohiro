@@ -18412,6 +18412,26 @@ todo:
 
 その中でも**sel**と言う特別なタグが有り、これはユーザがテキスト部分を選択したときに、その部分に**sel**タグが付く。  
 
+* タグとともに使われるオプション一覧  
+  * ウィジェットへのテキスト表示設定。  
+    * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
+      テキストフォント設定。  
+    * [justify](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)  
+      テキスト位置設定。  
+    * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
+      テキストを下線にする設定。  
+  * ウィジェットの色設定。  
+    * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
+      テキストの色設定。  
+    * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
+      テキストの背景色設定。  
+  * ウィジェットの見映え設定。  
+    * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
+      ウィジェット枠の種類設定。  
+    * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
+      テキスト枠の太さ設定。  
+      todo: 要検証(既存のとは違うだろう)。  
+
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
 #### スケールウィジェット
