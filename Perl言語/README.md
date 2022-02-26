@@ -12746,6 +12746,43 @@ main();
 そのため、出来ることならばハッシュリファレンスに祝福を与えた方が良いだろう。  
 そして、疑似ハッシュなるものがあり、それを用いることで、配列とは違い、ハッシュとも違う運用が可能になる。  
 
+<a name="objectorientedPerl4894713004oneObjectpseudohashreference"></a>
+以下、疑似ハッシュプログラム。
+```perl
+use v5.24;
+
+package first;
+use fields qw( name );	# パッケージの外に置くことが出来ない。
+sub new() {
+	# new(インスタンス)関数。
+	my $self = shift;
+	my first $self = fields::new( ref $self || $self);
+
+	$self->{name} = '名無し';
+
+	# インスタンス生成？
+	return $self;
+}
+
+sub name() {
+	my first $pkg = shift;
+	$pkg->{name} = shift if @_;
+
+	return $pkg->{name};
+}
+
+package main;
+sub main() {
+	my $object = first->new();
+	say $object;				# first=HASH(0x7fc97d003460)
+	say $object->name();		# 名無し
+	say $object->name('名前');	# 名前
+	say $object->name();		# 名前
+}
+main();
+```
+使いこなせていないため、これをどのように実運用させるのか分からない。  
+
 <a name="objectorientedPerl4894713004oneObjectscalarreference"></a>
 以下、スカラーリファレンスからのオブジェクト(インスタンス)生成。
 ```perl
