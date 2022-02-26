@@ -18431,6 +18431,37 @@ todo:
     * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
       テキスト枠の太さ設定。  
       todo: 要検証(既存のとは違うだろう)。  
+  * 専用オプション？  
+    * fgstipple  
+      テキストのパターン設定。  
+      todo: 要調査。  
+    * bgstipple  
+      テキストの背景パターン設定(影など設定可能)。  
+      todo: 要調査。  
+    * lmargin1  
+      先頭段落行のウィンドウ左端からのインデント量の設定。  
+    * lmargin2  
+      2段落目以降のウィンドウ左端からのインデント量の設定(折り返し字下げのこと)。  
+    * rmargin  
+      テキストとウィジェット右端との間の余白量を設定。  
+    * wrap  
+      テキストの折り返し設定。  
+    * offset  
+      テキスト描画時のベースラインからの上下方向のオフセット設定。  
+    * overstrike  
+      値が真の場合に、テキストに横線が表示される(打ち消し線のこと？)。  
+    * spacing1  
+      テキスト行の表示上の先頭行(折り返される前の部分)上部に追加する余白量設定。  
+      デフォルト値0。  
+    * spacing2  
+      テキスト行の表示上の継続行(折り返された後の部分)上部に追加する余白量設定(行間)。  
+      デフォルト値0。  
+    * spacing3  
+      テキスト行の表示上の最終行(改行コードで終わっている行)上部に追加する余白量設定。  
+      デフォルト値0。  
+    * tabs  
+      タブ位置のリスト設定。  
+      ※同ウィジェット内で既出。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
