@@ -18467,6 +18467,28 @@ todo:
       タブ位置のリスト設定。  
       ※同ウィジェット内で既出。  
 
+* メソッド一覧。  
+  * tagAdd  
+    テキストの選択用？  
+  * tagConfigure  
+    タグの生成。  
+  * tagCget  
+    特定オプション値の取得。  
+  * tagBind  
+    タグと組み合わせたバインディング用。  
+  * tagDelete  
+    タグ削除(紐付いた設定も全て消える)。  
+  * tagRemove  
+    特定のテキストからタグを外す(タグは消えない)。  
+  * tagRaise  
+    タグの優先度がもっとも高く扱われる。  
+  * tagLower  
+    タグの優先度がもっとも低く扱われる。  
+  * tagNames  
+    タグ名の取得。  
+  * tagRanges  
+    タグの適用箇所の特定。  
+
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
 #### スケールウィジェット
