@@ -18231,6 +18231,7 @@ todo:
 * 小さい目次。  
   * [オプション](#practicaluseTkwidgetscompendiumnormaltextoption)  
   * [インデックス](#practicaluseTkwidgetscompendiumnormaltextindex)  
+  * [テキストタグ](#practicaluseTkwidgetscompendiumnormaltexttag)  
 
 * オプション一覧  
   * 共通オプション一覧。  
@@ -18398,6 +18399,95 @@ todo:
     基本インデックスが指す文字を含んでいる単語の先頭文字を指す。  
   * wordend
     基本インデックスが指す文字を含んでいる単語直後の文字を指す。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltexttag"></a>
+##### テキストウィジェット-テキストタグ
+タグの使い方は複数ある。  
+
+* タグ使用の用途
+  * テキストの特定部分に対して整形のための情報を与える。  
+  * ウィジェットのテキストに対してバインディングを与える。  
+  * テキストの選択部分を管理する。  
+
+その中でも**sel**と言う特別なタグが有り、これはユーザがテキスト部分を選択したときに、その部分に**sel**タグが付く。  
+
+* タグとともに使われるオプション一覧  
+  * ウィジェットへのテキスト表示設定。  
+    * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
+      テキストフォント設定。  
+    * [justify](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)  
+      テキスト位置設定。  
+      デフォルト値left。  
+    * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
+      テキストを下線にする設定。  
+  * ウィジェットの色設定。  
+    * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
+      テキストの色設定。  
+    * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
+      テキストの背景色設定。  
+  * ウィジェットの見映え設定。  
+    * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
+      ウィジェット枠の種類設定。  
+      デフォルト値flat。  
+    * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
+      テキスト枠の太さ設定。  
+      todo: 要検証(既存のとは違うだろう)。  
+  * 専用オプション？  
+    * fgstipple  
+      テキストのパターン設定。  
+      todo: 要調査。  
+    * bgstipple  
+      テキストの背景パターン設定(影など設定可能)。  
+      todo: 要調査。  
+    * lmargin1  
+      先頭段落行のウィンドウ左端からのインデント量の設定。  
+    * lmargin2  
+      2段落目以降のウィンドウ左端からのインデント量の設定(折り返し字下げのこと)。  
+    * rmargin  
+      テキストとウィジェット右端との間の余白量を設定。  
+    * wrap  
+      テキストの折り返し設定。  
+      デフォルト値char。  
+    * offset  
+      テキスト描画時のベースラインからの上下方向のオフセット設定。  
+    * overstrike  
+      値が真の場合に、テキストに横線が表示される(打ち消し線のこと？)。  
+      デフォルト値0。  
+    * spacing1  
+      テキスト行の表示上の先頭行(折り返される前の部分)上部に追加する余白量設定。  
+      デフォルト値0。  
+    * spacing2  
+      テキスト行の表示上の継続行(折り返された後の部分)上部に追加する余白量設定(行間)。  
+      デフォルト値0。  
+    * spacing3  
+      テキスト行の表示上の最終行(改行コードで終わっている行)上部に追加する余白量設定。  
+      デフォルト値0。  
+    * tabs  
+      タブ位置のリスト設定。  
+      ※同ウィジェット内で既出。  
+
+* メソッド一覧。  
+  * tagAdd  
+    テキストの選択用？  
+  * tagConfigure  
+    タグの生成。  
+  * tagCget  
+    特定オプション値の取得。  
+  * tagBind  
+    タグと組み合わせたバインディング用。  
+  * tagDelete  
+    タグ削除(紐付いた設定も全て消える)。  
+  * tagRemove  
+    特定のテキストからタグを外す(タグは消えない)。  
+  * tagRaise  
+    タグの優先度がもっとも高く扱われる。  
+  * tagLower  
+    タグの優先度がもっとも低く扱われる。  
+  * tagNames  
+    タグ名の取得。  
+  * tagRanges  
+    タグの適用箇所の特定。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
