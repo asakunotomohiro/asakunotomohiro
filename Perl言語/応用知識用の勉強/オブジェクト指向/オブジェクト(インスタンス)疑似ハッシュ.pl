@@ -48,7 +48,8 @@ sub tmp() {
 
 
 package instancePackage::tomohiro;
-our @ISA = qw( instancePackage::asakuno );	# 継承作業。
+#our @ISA = qw( instancePackage::asakuno );	# 継承作業。
+use base qw( instancePackage::asakuno );
 use fields qw( hoge );
 
 sub hoge() {
