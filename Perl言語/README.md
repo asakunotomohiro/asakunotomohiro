@@ -18231,6 +18231,7 @@ todo:
 * 小さい目次。  
   * [オプション](#practicaluseTkwidgetscompendiumnormaltextoption)  
   * [インデックス](#practicaluseTkwidgetscompendiumnormaltextindex)  
+  * [テキストタグ](#practicaluseTkwidgetscompendiumnormaltexttag)  
 
 * オプション一覧  
   * 共通オプション一覧。  
@@ -18398,6 +18399,18 @@ todo:
     基本インデックスが指す文字を含んでいる単語の先頭文字を指す。  
   * wordend
     基本インデックスが指す文字を含んでいる単語直後の文字を指す。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltexttag"></a>
+##### テキストウィジェット-テキストタグ
+タグの使い方は複数ある。  
+
+* タグ使用の用途
+  * テキストの特定部分に対して整形のための情報を与える。  
+  * ウィジェットのテキストに対してバインディングを与える。  
+  * テキストの選択部分を管理する。  
+
+その中でも**sel**と言う特別なタグが有り、これはユーザがテキスト部分を選択したときに、その部分に**sel**タグが付く。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
