@@ -1731,7 +1731,7 @@ Perlでオブジェクト指向開発ができるだけでなく、そのやり�
 勉強内容はPythonと基本同じ。  
 それをPerl用に移植する。  
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 * ルールもPythonと同じ。  
   * 点数を配列で定義する。  
@@ -1848,7 +1848,7 @@ say &addup3(10, 20);	# 55
     * 開始の数字を任意にする。  
     * 終了の数字を任意にする。  
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 以下、実際のプログラム。
 ```Perl
@@ -1890,7 +1890,7 @@ say &AddupGauss(1, 100);	# 5050
 Pythonでやったように、九九の式を出すのではなく、九九表を出すことにする。  
 ルールはPythonと同じ。  
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 * 作業ルール。  
   * 二重ループを使う。  
@@ -1940,7 +1940,7 @@ Pythonに倣い、試す数は**2〜2分のn**までの数で割ることを調�
 そのことを利用した方法で素数を求める。  
 後日、[エラトステネスの篩](#eratosthenesSieveChapter2)を使った効率のいいアルゴリズムを勉強する。  
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 * 素数を求めるルール  
   * 二重ループを使う。  
@@ -2021,7 +2021,7 @@ sub factorial() {
 
 </details>
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 * ルール1  
   再帰関数を使わない。  
@@ -2229,7 +2229,7 @@ sub prime_eratosthenes() {
 アルゴリズムの1つとして勉強することではない。  
 普通の一般説明。  
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 ```perl
 use v5.24;
@@ -2275,7 +2275,7 @@ sub main() {
 後から入れたデータを先に取り出す。  
 入れることを"Push"と言い、取り出すことを"Pop"と言う。  
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 以下、スタックアルゴリズム用プログラム。
 ```perl
@@ -2355,7 +2355,7 @@ Perlで関数にまとめるのが馬鹿らしいほど間抜けなプログラ�
 **キュー(queue)**とは、最初に入れたデータを最初に取り出すこと。  
 それを先入れ先出し(First In First Out)と言い、**FIFO**と略す。  
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 以下、キュープログラム。
 ```perl
@@ -2429,7 +2429,7 @@ sub main() {
 例）**データ1--->データ2--->データ3--->End**  
 しかし、それでは普通のアルゴリズムになってしまうため、そんなものを用いずに、普通にPerl言語特有の機能を活用することにした。  
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 以下、プログラム。
 ```perl
@@ -2546,7 +2546,7 @@ bar削除：
 そして、その葉から枝が2種類下に伸び、それぞれ葉が付く。
 それを繰り返す。  
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 以下、プログラム。
 ```perl
@@ -12486,6 +12486,8 @@ Perlでは、ハッシュ・配列・スカラー変数などの通常データ�
   * [クラス専用・メソッド専用切り分け方法](#objectorientedPerl4894713004oneObjectclassmethod)  
   * [配列リファレンス](#objectorientedPerl4894713004oneObjectarrayreference)  
 
+<details><summary>簡易なインスタンス生成プログラム例。</summary>
+
 以下、簡易なインスタンス生成プログラム例）
 ```perl
 use v5.24;
@@ -12581,8 +12583,13 @@ main();
 
 </details>
 
+</details>
+
 <a name="objectorientedPerl4894713004oneObjecthashreference"></a>
 以下、ハッシュリファレンスからのオブジェクト(インスタンス)生成。
+
+<details><summary>展開。</summary>
+
 ```perl
 use v5.24;
 
@@ -12682,12 +12689,17 @@ main();
 実際に試したところでは、結果が同じになった。  
 そして、この好手版は、[DBI](#practicalusesqlDBI)を勉強したときに気づいた(このときは、newではなく**connect**だったが)。  
 
+</details>
+
 ※何より、余計な処理が多く、ぱっと見何をしているのか分かりづらくなっているのが残念なところ。  
 todo:
 機会を見て、余計な処理をそぎ落とすこと。  
 
 <a name="objectorientedPerl4894713004oneObjectarrayreference"></a>
 以下、配列リファレンスからのオブジェクト(インスタンス)生成。
+
+<details><summary>展開。</summary>
+
 ```perl
 use v5.24;
 
@@ -12798,8 +12810,13 @@ main();
 
 </details>
 
+</details>
+
 <a name="objectorientedPerl4894713004oneObjectscalarreference"></a>
 以下、スカラーリファレンスからのオブジェクト(インスタンス)生成。
+
+<details><summary>展開。</summary>
+
 ```perl
 use v5.24;
 
@@ -12871,8 +12888,13 @@ main();
 ```
 上記 **$object->speak();** の呼び出しは、Perlから見た場合、**main::speak();** で呼び出した前提の解釈で処理が行われる。  
 
+</details>
+
 <a name="objectorientedPerl4894713004oneObjectclassmethod"></a>
 以下、クラスとして呼ばれたのか、インスタントして呼ばれたのか区別するプログラム。
+
+<details><summary>展開。</summary>
+
 ```perl
 use v5.24;
 use Carp qw(croak);
@@ -13014,6 +13036,9 @@ sub main() {
 main();
 ```
 ようやく理解したように思うが、どうだろう。  
+
+</details>
+
 todo:
 クラスとメソッドの呼び出しが違う場合の区別方法を調べる。  
 
@@ -13028,6 +13053,9 @@ Perlでは、パッケージがクラスである。
 
 <a name="objectorientedPerl4894713004oneClassprogram"></a>
 以下、簡易的なクラスを作成し、それを呼び出すプログラム。
+
+<details><summary>展開。</summary>
+
 ```perl
 use v5.24;
 
@@ -13066,6 +13094,8 @@ main();
 故に、呼び出した先の関数内(第1引数)に、パッケージ名が渡されることになる。  
 後者での呼び出しでは、わざわざパッケージ名を渡す必要がある。  
 
+</details>
+
 今回クラスとして作成しているのだが、[クラス限定](#objectorientedPerl4894713004oneObjectclassmethod)になっているのか分からない。  
 
 
@@ -13089,6 +13119,8 @@ Perlでは、オブジェクトの有効範囲から外れるか、他のオブ�
 しかし、基本は定義する必要が無いはず。  
 
 今回のメソッドは、事前に定義がない場合の呼び出しにもエラーは発生しない(通常、定義がない場合のメソッド呼び出しはエラーになる)。  
+
+<details><summary>展開。</summary>
 
 以下、プログラム。
 ```perl
@@ -13141,6 +13173,8 @@ main抜ける。
 main関数呼び出し終了。
 ```
 
+</details>
+
 
 <a name="objectorientedPerl4894713004oneMethod"></a>
 ##### メソッドとは
@@ -13168,6 +13202,8 @@ Perlでは、通常の関数を特別な呼び出し方にしたもの。
 ###### プライベートメソッド
 [変数](#variable変数)のひとつに、[レキシカル変数](#subVariable2lexical)がある。  
 これを用いることで、隔絶されたメソッドを作ることができる。  
+
+<details><summary>展開。</summary>
 
 以下、プログラム。
 ```perl
@@ -13232,6 +13268,8 @@ main();
 ```
 要は、[カプセル化](#objectorientedPerl4894713004oneEncapsulation)で行ったことの別版と言えるだろう。  
 
+</details>
+
 
 <a name="objectorientedPerl4894713004oneInheritance"></a>
 ##### 継承とは
@@ -13274,6 +13312,9 @@ $
 
 <a name="objectorientedPerl4894713004oneInheritancesample"></a>
 以下、具体例）
+
+<details><summary>展開。</summary>
+
 ```perl
 use v5.24;
 
@@ -13351,6 +13392,8 @@ accession_output関数
 本当の親クラスのメソッド。
 ```
 
+</details>
+
 また、**our @ISA = qw( XXX );** は、**use base qw( XXX );** に書き換えることができる。  
 書き換える利点は、コンパイル時に実行されるため、@ISAが引き起こすエラーを以前に知ることができる。  
 
@@ -13363,6 +13406,9 @@ accession_output関数
 
 <a name="objectorientedPerl4894713004oneInheritanceMultipleinheritancesample"></a>
 以下、多重継承プログラム。
+
+<details><summary>展開。</summary>
+
 ```perl
 use v5.24;
 
@@ -13409,8 +13455,13 @@ main();
 AAA::output
 ```
 
+</details>
+
 <a name="objectorientedPerl4894713004oneInheritanceMultipleinheritancesampleparent"></a>
 以下、多重継承したことにより、どの親の関数を使うかを示したプログラム。
+
+<details><summary>展開。</summary>
+
 ```perl
 package main;
 sub main() {
@@ -13422,6 +13473,8 @@ sub main() {
 main();
 ```
 ※一部のみ抜粋(他の部分が同じため)。  
+
+</details>
 
 
 <a name="objectorientedPerl4894713004oneInheritanceautoloaduniversal"></a>
@@ -13445,6 +13498,9 @@ main();
 
 <a name="objectorientedPerl4894713004oneInheritanceautoloaduniversalautoload"></a>
 以下、AUTOLOAD関数呼び出し用プログラム。
+
+<details><summary>展開。</summary>
+
 ```perl
 use v5.24;
 
@@ -13502,6 +13558,8 @@ main();
 ```
 これ以降にも出来ることはあるが、理解の範疇を超えているため、後日調べる。  
 
+</details>
+
 todo:
 grep・ucfirst・strictなど。  
 [strict](#practicalusePointerAnonymoussymbolicreference)は調べたことあるのだが・・・結局なんだっけ？  
@@ -13513,6 +13571,9 @@ todo:
 
 <a name="objectorientedPerl4894713004oneInheritanceautoloaduniversaluniversal"></a>
 以下、UNIVERSALパッケージ内関数呼び出し用プログラム。
+
+<details><summary>展開。</summary>
+
 ```perl
 use v5.24;
 
@@ -13583,12 +13644,15 @@ sub main() {
 }
 main();
 ```
+
+</details>
+
 ユニバーサルクラスは、他のメソッドと衝突を起こす可能性があるため、普段使わない方が良いようだ。  
 定義するならば、普遍的な誰でも気兼ねなく使えるようなメソッドにしておく必要がある。
 
 canメソッドにより、親クラス以降に使いたいメソッドがあるかどうかを調べることができる。  
 当たり前だが、isaメソッドと同じくリファレンス利用が必須になるため、その対処も必須になる。  
-VERSIONメソッドにより、クラス内の**$VERSION**変数値を返す(使い方不明)。  
+VERSIONメソッドにより、クラス内の **$VERSION** 変数値を返す(使い方不明)。  
 
 todo:
 evalを調べる。  
@@ -13600,6 +13664,7 @@ Perlにデータ継承できない仕組みは問題ないことの説明。
 1. 基本的にPerlのオブジェクトは無名ハッシュリファレンスを使うため、キーと値の組みになり、親クラスでの変数宣言が不要である。  
 1. コンストラクタ(一般に**new**で生成)は継承可能であり、非常に**薄く**汎用的にできる(1つの親のコンストラクタだけで、他の派生関数に応じられる)。  
 
+<details><summary>展開。</summary>
 
 以下、データ継承不要を証明するプログラム・・・らしい。
 ```perl
@@ -13645,8 +13710,9 @@ sub main() {
 }
 main();
 ```
-よく考えれば、そもそものデータ継承が必要な理由を知らないのだから不要な理由を突きつけられても分からないわ。  
-悲しい。  
+よく考えれば、そもそものデータ継承が必要な理由を知らないのだから不要な理由を突きつけられても分からない。  
+
+</details>
 
 todo:
 他のプログラミング言語でオブジェクト指向を理解したときに、ここに帰ってくること。  
@@ -13655,6 +13721,8 @@ todo:
 <a name="objectorientedPerl4894713004oneInheritancedatainheritance"></a>
 ###### データ継承
 結局なんだかんだ言いながらデータ継承する方法はある。  
+
+<details><summary>展開。</summary>
 
 以下、そのプログラム。
 ```perl
@@ -13724,6 +13792,8 @@ main();
 ```
 想像と違うデータ継承なのだが、これでいいのか？  
 
+</details>
+
 
 <a name="objectorientedPerl4894713004oneDiversity"></a>
 ##### ポリモーフィズム(多態性)とは
@@ -13747,6 +13817,8 @@ Perlでは、オーバーローディング可能であり、**overload**プラ�
 同名のメソッド(関数)を定義すること。  
 親クラスのメソッドを子クラスで定義した場合、子クラスのメソッドが使われ、親クラスの同名メソッドは呼び出されない。  
 もし、呼び出す場合は、親クラスの同名クラスだという明示した呼び出し方が必要になる。  
+
+<details><summary>展開。</summary>
 
 以下、プログラム例）
 ```perl
@@ -13809,6 +13881,8 @@ main();
 ```
 引数の渡し方に問題があるのか、継承方法に問題があるのか分からないが、小さいプログラムでは引数を渡さない方法が分からない。  
 
+</details>
+
 todo:
 @_なしの場合の引数を渡さない方法を調べる。  
 
@@ -13832,6 +13906,8 @@ todo:
 要は、メソッドを経由せずに書き換えることが出来るため、オブジェクト指向プログラミングの概念から逸脱している。  
 そのため、それを避けるためにもgetter/setterメソッドを作成する。  
 ※今の時代は、遺物と言われているようだが・・・どうなんだろう。  
+
+<details><summary>展開。</summary>
 
 以下、1つのメソッドでセッターとゲッターを担うプログラム。
 ```perl
@@ -14015,6 +14091,8 @@ main();
 要は、今回ハッシュにしたことにより、パッケージごとに個別に取り出せるハッシュグローバル変数を使った。  
 配列ならば、パッケージにかかわらず、全ての値を1つのグローバル配列に格納できると言うこと・・・だろう。  
 このプログラムのどこにオブジェクト指向プログラミング要素が詰まっているのだろう・・・唾棄すべきプログラムを作ってしまったと思うべきだよね。  
+
+</details>
 
 </details>
 
