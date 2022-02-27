@@ -17,6 +17,8 @@ sub asakuno() {
 	bless { created => $name }, $pkg;	# 第2引数は必須。
 }
 sub AUTOLOAD {
+	return if our $AUTOLOAD =~ /::DESTROY$/;	# DESTROYメソッドの代わりにAUTOLOADが呼ばれた場合の対処。
+
 	my $self = shift;
 	return "$selfパッケージのAUTOLOADが呼ばれた。";
 }
@@ -40,15 +42,35 @@ sub tomohiro() {
 package perlStudyObjectOrientedProgramming::main;
 say "クラス利用";
 sub main() {
-	my $objectMsg = asakuno package::asakunotomohiro( qw(asakuno) );
+	#my $objectMsg = asakuno package::asakunotomohiro( qw(asakuno) );	古い宣言方法。
+	my $objectMsg = package::asakunotomohiro->asakuno( qw(asakuno) );
 
-	my $object = asakuno package::tomohiro( 20220129 );
+	#my $object = asakuno package::tomohiro( 20220129 );	古い宣言方法。
+	my $object = package::tomohiro->asakuno( 20220129 );
 	say $object->tomohiro();	# package::tomohiro=HASH(0x7fb34a811c78)パッケージのtomohiro関数
+	say '-' x 30;
 	say $object->asakunotomohiro();	# package::tomohiro=HASH(0x7fb34a811c78)パッケージのAUTOLOADが呼ばれた。
+	say '-' x 30;
 
 	say package::tomohiro::tomohiro();	# パッケージのtomohiro関数
 	#say package::tomohiro::asakunotomohiro();	# Use of inherited AUTOLOAD for non-method package::tomohiro::asakunotomohiro() is no longer allowed at 継承時のautoload呼び出し.pl line 44.
 	#	過去のPerlバージョンでは呼び出せていたようだが、バグ扱いされており、呼び出せなくなった。
+
+	say '-' x 30 . '以下、デストロイ。';
+	#	失敗とは言うが、実際はデストロイの呼び出しに成功しているため、問題ない(失敗ではない)。
+	#$object->DESTROY();	呼び出し失敗。
+	#$object->destroy();	呼び出し失敗。
+	#$objectMsg->DESTROY();	呼び出し失敗。
+	#$objectMsg->destroy();	呼び出し失敗。
+	$object::DESTROY;#	呼び出し失敗。	←☆これは本当に失敗している(呼び出せない)。
+	$DESTROY::object;#	呼び出し失敗。	←☆これは本当に失敗している(呼び出せない)。
+	#my $destroy = package::tomohiro::DESTROY;	err
+	#my $destroy = package::tomohiro::DESTROY();	err
+	#my $destroy = &package::tomohiro::DESTROY();	err
+	#my $destroy = &package::tomohiro->DESTROY();	err
+	my $destroy = package::tomohiro->DESTROY();	# パッケージのDESTROYが呼ばれた。	←☆これを期待したわけではない。
+				# やりたかったことは、DESTROYメソッドではないDESTROYメソッドを呼び出したときに、AUTOLOADメソッドが呼ばれるようにしたかった。
+	say '-' x 48;
 }
 
 main();

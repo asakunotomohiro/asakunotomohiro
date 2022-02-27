@@ -1179,9 +1179,9 @@ if ( defined $boo[2] ) {	←☆変数に値は入っていない。
 	# 出力結果：	←☆出力されない。
 
 unless ( defined $boo[2] ) {	←☆変数に値は入っていない。
-	say "出力されるため、成功。";
+	say "出力されるため、成功($boo[2])。";
 }
-	# 出力結果：	←☆出力されない。
+	# 出力結果：出力されるため、成功()。	←☆出力される。
 ```
 **undef**との比較は、`==`だろうが、`eq`だろうが、気にしなくて良いようだな。  
 
@@ -12293,32 +12293,31 @@ todo:
 
 <details><summary>参考文献</summary>
 
-* 1冊目  
+* 参考書籍  
   書籍名：オブジェクト指向Perlマスターコース―オブジェクト指向の概念とPerlによる実装方法  
 概要
 > Perlによるオブジェクト指向プログラミングの実践技法を紹介します。  
 > 継承、ポリモーフィズム、カプセル化などのオブジェクト指向の概念を分かりやすく解説し、それら概念をPerlで実装する具体的な方法をサンプルコードを示しながら詳説します。  
 > 保守性と再利用性に富んだPerlプログラムを構築するためのテクニックが凝縮された一冊といえるでしょう。  
 
-20年以上前の本ではあるが、最近出版されたオブジェクト指向を対象とした、かつ、Perl言語の組み合わせはない。  
+20年以上前の本ではあるが、最近出版されたオブジェクト指向を対象かつ、Perl言語の組み合わせはない。  
 残念ではあるが、そもそもがオブジェクト指向向けの言語ではないのだから当たり前と言えば当たり前ではある。  
-当然のように、今の主流は、Java言語のような最初からオブジェクト指向が組み込まれた言語を対象としたオブジェクト指向本が出版される。  
 
 * 目次  
-  1. 章 オブジェクト指向入門
-  1. 章 Perl入門
-  1. 章 オブジェクト指向Perl入門
-  1. 章 配列とスカラのbless
-  1. 章 その他のデータ型のbless
-  1. 章 継承
-  1. 章 ポリモーフィズム
-  1. 章 クラス生成の自動化
-  1. 章 統合
-  1. 章 演算子のオーバーロード
-  1. 章 カプセル化
-  1. 章 総称
-  1. 章 多重ディスパッチ
-  1. 章 永続オブジェクト
+  1. 章 [オブジェクト指向入門](#objectorientedPerl4894713004one)  
+  1. 章 [Perl入門](#objectorientedPerl4894713004two)  
+  1. 章 [オブジェクト指向Perl入門](#objectorientedPerl4894713004three)  
+  1. 章 [配列とスカラのbless](#objectorientedPerl4894713004four)  
+  1. 章 [その他のデータ型のbless](#objectorientedPerl4894713004five)  
+  1. 章 [継承](#objectorientedPerl4894713004six)  
+  1. 章 [ポリモーフィズム](#objectorientedPerl4894713004seven)  
+  1. 章 [クラス生成の自動化](#objectorientedPerl4894713004eight)  
+  1. 章 [統合](#objectorientedPerl4894713004nine)  
+  1. 章 [演算子のオーバーロード](#objectorientedPerl4894713004ten)  
+  1. 章 [カプセル化](#objectorientedPerl4894713004eleven)  
+  1. 章 [総称](#objectorientedPerl4894713004twelve)  
+  1. 章 [多重ディスパッチ](#objectorientedPerl4894713004thirteen)  
+  1. 章 [永続オブジェクト](#objectorientedPerl4894713004fourteen)  
   1. 付録
   * 付録A クイックリファレンス
   * 付録B 他の言語との比較
@@ -12340,7 +12339,7 @@ Perlとオブジェクト指向との関係は、後付けのものであり、�
 そして、オブジェクト経由でのメソッド呼び出しは、通常のPerlサブルーチン呼び出しよりも著しく遅いそうだ。  
 もっとも、今から20年以上前のことなので、今はどうなっているのか分からない。  
 
-非オブジェクト指向プログラムに比べて20〜50%の速度低下があるとは言え、20年以上前の出来事であるため、最新機種のコンピュータを使いさえすれば、瞬く間にコンパイルが終わるだろう。  
+非オブジェクト指向プログラムに比べて20〜50%の速度低下があるとは言え、20年以上前の出来事であるため、最新機種のコンピュータを使いさえすれば、瞬く間にコンパイルが終わるようだ。  
 
 
 <details><summary>非オブジェクト指向プログラミング</summary>
@@ -12389,6 +12388,7 @@ use v5.24;
 package LogMsg;
 sub message() {
 	my ($pkg, $data) = @_;
+	$pkg = ref($pkg) || $pkg;
 	bless { value => $data }, $pkg;	←☆第2引数必要。
 }
 sub output() {
@@ -12411,9 +12411,9 @@ package main;
 sub main() {
 	my $objectMsg;
 	$objectMsg = message LogMsg('正常メッセージ');	←☆関数名の後ろにパッケージ名が来る場合、渡される関数の第1引数がそのパッケージ名になる(message関数内の第1引数は"LogMsg"になっている)。
-	$objectMsg->output();
+	$objectMsg->output();	←☆正常メッセージ。
 	$objectMsg = message errMsg('異常メッセージ');
-	$objectMsg->output();
+	$objectMsg->output();	←☆異常メッセージ。
 }
 
 main();
@@ -12473,17 +12473,113 @@ todo: 後日読み直す。
 
 <a name="objectorientedPerl4894713004oneObject"></a>
 ##### [オブジェクト](https://perldoc.jp/docs/perl/5.8.8/perlobj.pod)とは
-Perlでは、ハッシュ・配列・スカラー変数などの通常データ型がパッケージに[**bless**](#practicaluseblessoperator)されたもの。  
-一般的にはスカラーは用いない(ほぼ使い道がないためだが、着想によっては素晴らしいものになる)。  
-
 別名：
 クラスインスタンス・インスタンス変数・(Perlではメンバ変数とは言わない)  
+
+Perlでは、ハッシュ・配列・スカラー変数などの通常データ型がパッケージに[**bless**](#practicaluseblessoperator)されたもの。  
+一般的にはスカラーは用いない(ほぼ使い道がないためだが、着想によっては素晴らしいものになる)。  
 
 * オブジェクト生成。  
   * [スカラーリファレンス](#objectorientedPerl4894713004oneObjectscalarreference)  
   * [ハッシュリファレンス](#objectorientedPerl4894713004oneObjecthashreference)  
     詳細⇒[無名ハッシュリファレンス](#practicaluseArrangementArrayStructurehashreference)  
   * [クラス専用・メソッド専用切り分け方法](#objectorientedPerl4894713004oneObjectclassmethod)  
+  * [配列リファレンス](#objectorientedPerl4894713004oneObjectarrayreference)  
+
+以下、簡易なインスタンス生成プログラム例）
+```perl
+use v5.24;
+
+package Package::object;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $self = shift;
+	$self = ref($self) || $self;	# 既存オブジェクトからインスタンス生成可能にする処理。
+
+	# ハッシュリファレンス
+	my $hash = {
+			instance=>'インスタンス',
+			@_,
+		};
+
+	# インスタンス生成。
+	bless $hash, $self;
+}
+
+sub output() {
+	my $pkg = shift;
+	my $key = shift;
+	return $pkg->{$key};
+}
+
+package main;
+sub main() {
+	my $object = Package::object->new(data=>'文字列', value=>'2つ目' );
+	say $object->output('instance');	# インスタンス
+	say $object->output('data');		# 文字列
+	say $object->output('value');		# 2つ目
+
+    # 以下、上記の呼び出しを内部では以下のように置き換えて呼び出している。
+	my $object = &Package::object::new( 'Package::object', new=>'新規追加', );
+	#my $object = &Package::object::new( qw(Package::object new 新規追加) );	←☆こちらの書き方でも可能(同じ結果になる)。※ハッシュへの格納方法の別記法。
+	say $object->output('instance');	# インスタンス
+	say $object->output('new');	# 新規追加	←☆無事に呼び出せた。
+}
+main();
+```
+
+<details><summary>呼び出し方を変えたプログラム。</summary>
+
+※意識せずに、ただ呼ぶだけの呼び出し方ではエラーになる。  
+
+以下、呼び出し方を変更するが、エラーになる。
+```perl
+package main;
+sub main() {
+	# Package::object::new('引数');	これがエラーになる原因がようやく分かった(分かっていなかった)。
+	#	Too many arguments for Package::object::new at XXXX.pl line XX, near "'引数')"
+	# Package::object::new('引数');	Too many arguments for Package::object::new at XXXX.pl line XX, near "'引数')"
+		#	なぜにエラーになる？
+	# Package::object::output( qw(Package::object 引数) );	Too many arguments for Package::object::output at XXXX.pl line XX, near "qw(Package::object 引数) )"
+	my $object = Package::object::new();
+	#say $object->output('data');	# Can't locate object method "output" via package "main" at XXXX.pl line XX.
+	#say $object->output('instance');	# Can't locate object method "output" via package "main" at XXXX.pl line XX.
+}
+main();
+```
+エラー理由を突き止めたと思ったが、甘かった。  
+
+以下、かろうじてインスタンス生成だけは成功した(要は失敗)。
+```perl
+package main;
+sub main() {
+	my $object = &Package::object::new('引数');	←☆これだけならばエラーは出ない(第1引数にはパッケージ名が必須)。
+	say $object->output('data');	←☆メソッドを呼び出すことでエラーになる。
+	#	Can't locate object method "output" via package "引数" at XXXX.pl line XX.
+}
+main();
+```
+関数呼び出しを関数として認識させることでエラーなく呼び出せた。  
+当然オブジェクト指向呼び出しでは無いため、メソッドという概念はない。  
+
+以下、関数呼び出し成功。
+```perl
+package main;
+sub main() {
+	# my $object = &new('Package::object');
+		# Undefined subroutine &main::new called at XXXX.pl line XX.
+	my $object = &Package::object::new('Package::object');
+	say "<$object>";	# <Package::object=HASH(0x7ffba2003448)>
+	say $object->output('data');	# 空文字列(undef)	←☆値を入れていないのだから当たり前だ。
+	say $object->output('instance');	# インスタンス
+}
+main();
+```
+普通に関数として呼び出しているが、インスタンス生成扱いされている。  
+むしろ、内部処理で行われているのが、今回の呼び出し方法。  
+要は、new関数内の第1引数に**Package::object**が渡される。  
+
+</details>
 
 <a name="objectorientedPerl4894713004oneObjecthashreference"></a>
 以下、ハッシュリファレンスからのオブジェクト(インスタンス)生成。
@@ -12493,6 +12589,7 @@ use v5.24;
 package Package::object;
 sub instance() {
 	my $self = shift;	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	$self = ref($self) || $self;
 
 	# ハッシュリファレンス
 	my $hash = {
@@ -12542,9 +12639,16 @@ sub main() {
 	say %$object;	# packageパッケージinstanceインスタンス
 	say '-' x 30;
 	while( my( $key, $value ) = each %$object ){
-		say "$key->$value";
-			# package->パッケージ
-			# instance->インスタンス
+		say "悪手：$key->$value";
+			# 悪手：package->クラス
+			# 悪手：instance->インスタンス
+	}
+	say '-' x 30;
+	my $instance = Package::object->instance();	←☆この呼び出し方法を直接オブジェクト構文という(好手)。
+	while( my( $key, $value ) = each %$instance ){
+		say "好手：$key->$value";
+			# 好手：package->クラス
+			# 好手：instance->インスタンス
 	}
 	say '-' x 30;
 	$$object{package} = 'mainパッケージ';	# デフォルト値の書き換え。
@@ -12568,15 +12672,131 @@ sub main() {
 
 	$object->set_package('変数テスト');	# 戻り値を受け取らない呼び出し(値書き換えのみ実施)。
 
-	#Package::object->set_package('間違った呼び出し。');	←☆現時点のプログラムでは、そもそも呼び出せない。
+	#Package::object->set_package('間違った呼び出し。');	←☆現時点のプログラムでは、そもそも呼び出せない(blessされたオブジェクトが無いため)。
 	# Can't use string ("Package::object") as a HASH ref while "strict refs" in use at オブジェクト(インスタンス).pl line 25.
 }
 main();
 ```
 基本的に、**直接オブジェクト構文**を使うべきであり、**間接オブジェクト構文**での呼び出しはしないほうがいいようだ。  
-間接オブジェクト構文の呼び出しがメソッドコール構文となり、特別な呼び出し方法で扱われるため、間接オブジェクト構文も使う必要があるはずだが？  
+間接オブジェクト構文の呼び出しがメソッドコール構文となり、特別な呼び出し方法で扱われる ~~ため、間接オブジェクト構文も使う必要があるはずだが？~~  
+実際に試したところでは、結果が同じになった。  
+そして、この好手版は、[DBI](#practicalusesqlDBI)を勉強したときに気づいた(このときは、newではなく**connect**だったが)。  
+
+※何より、余計な処理が多く、ぱっと見何をしているのか分かりづらくなっているのが残念なところ。  
 todo:
-違いを調べる必要がある。  
+機会を見て、余計な処理をそぎ落とすこと。  
+
+<a name="objectorientedPerl4894713004oneObjectarrayreference"></a>
+以下、配列リファレンスからのオブジェクト(インスタンス)生成。
+```perl
+use v5.24;
+
+package Package::object;
+sub instance() {
+	my $pkg = shift;	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	$pkg = ref($pkg) || $pkg;
+
+	# 配列リファレンス
+	my $array = [];
+
+	# インスタンス生成。
+	bless $array, $pkg;
+}
+
+sub set(){
+	my $pkg = shift;
+	my @data = @_;
+
+	if( scalar(@_) > 0 ) {
+		# 引数がある場合、配列の末尾に追加。
+		push @$pkg, @data;
+	}
+}
+
+sub get() {
+	my $pkg = shift;
+	my $index = shift;
+
+	if( defined $index ) {
+		if( scalar(@$pkg) > $index and $index =~ /[0-9]+/ ) {
+			# 引数値が配列数より小さい場合、かつ引数が数字の場合。
+			$index = $pkg->[$index];	# 第2引数($index)の数値を元に要素を取り出す。
+		}
+	}
+	else{
+		$index = "<$pkg->[0]>";	# 第2引数($index)が空のため、先頭要素を取り出す。
+	}
+
+	return $index;
+}
+
+package main;
+sub main() {
+	my $object = instance Package::object;	# 悪手なインスタンス生成。
+	$object = Package::object->instance;	# 好手なインスタンス生成。
+
+	say $object->get();				# <>	←☆先頭要素を無条件に取り出す。
+	$object->set( qw(本日は晴天なり。 早起きは三文の得 ) );
+	say $object->get(1);			# 早起きは三文の得
+	say $object->get(0);			# 本日は晴天なり。
+	say '-' x 30;
+	my $instance = Package::object->instance;	# 好手なインスタンス生成。
+	$instance->set('仕事');
+	say $instance->get();	# <仕事>
+	say $instance->get(0);	# 仕事
+	say $object->get(0);	# 本日は晴天なり。
+}
+main();
+```
+配列リファレンスを祝福(bless)したプログラム結果。  
+配列を利用する場合は、使い道に困り、意図していない添え字場所に格納や取り出しを行う可能性がある。  
+そのため、出来ることならばハッシュリファレンスに祝福を与えた方が良いだろう。  
+そして、疑似ハッシュなるものがあり、それを用いることで、配列とは違い、ハッシュとも違う運用が可能になる。  
+
+<details><summary>疑似ハッシュ用プログラミング途中。</summary>
+
+思った以上に難しいため、作業中断。  
+todo:
+技術力が身につき次第、作業再開。  
+
+<a name="objectorientedPerl4894713004oneObjectpseudohashreference"></a>
+以下、疑似ハッシュプログラム。
+```perl
+use v5.24;
+
+package first;
+use fields qw( name );	# パッケージの外に置くことが出来ない。
+sub new() {
+	# new(インスタンス)関数。
+	my $self = shift;
+	my first $self = fields::new( ref $self || $self);
+
+	$self->{name} = '名無し';
+
+	# インスタンス生成？
+	return $self;
+}
+
+sub name() {
+	my first $pkg = shift;
+	$pkg->{name} = shift if @_;
+
+	return $pkg->{name};
+}
+
+package main;
+sub main() {
+	my $object = first->new();
+	say $object;				# first=HASH(0x7fc97d003460)
+	say $object->name();		# 名無し
+	say $object->name('名前');	# 名前
+	say $object->name();		# 名前
+}
+main();
+```
+使いこなせていないため、これをどのように実運用させるのか分からない。  
+
+</details>
 
 <a name="objectorientedPerl4894713004oneObjectscalarreference"></a>
 以下、スカラーリファレンスからのオブジェクト(インスタンス)生成。
@@ -12586,10 +12806,10 @@ use v5.24;
 package Package::object;
 sub instance() {
 	my $pkg = shift;	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	$pkg = ref($pkg) || $pkg;
 
 	# スカラーリファレンス
 	my $scalar = 'スカラーオブジェクト';
-	#my $instanceScalar = \$scalar;
 
 	# インスタンス生成。
 	bless \$scalar, $pkg;
@@ -12608,6 +12828,7 @@ sub speak() {
 	return "($pkg)引数：$data。"
 }	←☆クラス内からこのメソッドを個別に呼び出すだけでもエラーになる。
 	# say speak('テスト呼び出し');	Too many arguments for Package::object::speak at オブジェクト(インスタンス).pl line 20, near "'テスト呼び出し')"
+	# 関数として認識されていないのが原因だろう(関数先頭にアンパサンド記号を付け、&speak('テスト呼び出し')であれば、問題なく呼び出せる)。
 
 sub shout() {
 	my $pkg = shift;
@@ -12617,6 +12838,9 @@ sub shout() {
 	return "引数：$data。及び($name)。"
 }	←☆クラス内からこのメソッドを個別に呼び出すだけでもエラーになる。
 	# say shout('テスト呼び出し。');	Too many arguments for Package::object::shout at オブジェクト(インスタンス).pl line 31, near "'テスト呼び出し。')"
+	#	エラー内容が変わったぞ。
+	# Can't call method "className" on an undefined value at オブジェクト(インスタンス).pl line 33.
+	# (テスト呼び出し)引数：。
 
 package main;
 sub main() {
@@ -12629,6 +12853,7 @@ sub main() {
 	#say Package::object::speak('本日は晴天なり。');	←☆なぜエラーになる？
 				# Too many arguments for Package::object::speak at オブジェクト(インスタンス).pl line 41, near "'本日は晴天なり。')"
 				# Execution of オブジェクト(インスタンス).pl aborted due to compilation errors.
+				# 行頭に&記号を付け、'&Package::object::speak'にすることで、正常に呼び出せる。
 	say Package::object->speak;	# (Package::object)引数：。
 	say Package::object->speak('本日は晴天なり。');	# (Package::object)引数：本日は晴天なり。。
 
@@ -12636,7 +12861,9 @@ sub main() {
 	say $object->shout();							# 引数：。及び(スカラーオブジェクト)。
 	say $object->shout('我思う故に我あり');			# 引数：我思う故に我あり。及び(スカラーオブジェクト)。
 	#say Package::object::shout;					Can't call method "className" on an undefined value at オブジェクト(インスタンス).pl line 33.	←☆speakメソッドのように呼べなくなった。
+	#say &Package::object::shout;					&記号関係なく、エラーになるのは、関数内での処理方法によるため。
 	#say Package::object::shout('吾輩は猫である');	Too many arguments for Package::object::shout at オブジェクト(インスタンス)
+	#say &Package::object::shout('吾輩は猫である');	&記号関係なく、エラーになるのは、関数内での処理方法によるため。
 	say Package::object->shout;						# 引数：。及び(クラス認定)。
 	say Package::object->shout('本日は晴天なり。');	# 引数：本日は晴天なり。。及び(クラス認定)。
 }
@@ -12654,6 +12881,7 @@ package Package::instance::object;
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $self = shift;
+	$self = ref($self) || $self;
 
 	# 配列リファレンスのインスタンス生成。
 	bless ['初期値instance', ], $self;
@@ -12670,6 +12898,7 @@ package Package::class::object;
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $class = shift;
+	#$class = ref($class) || $class;
 
 	# 配列リファレンスのインスタンス生成。
 	bless ['初期値class', ], $class;
@@ -12703,14 +12932,99 @@ main();
 そのため、このプログラムは間違えているだろう。  
 クラスで呼び出すとはどういうこと？  
 
+補足：
+インスタンスとは、blessによってデータ構造化されたリファレンスのこと。  
+クラスで呼び出すとは、その名の通りクラス名から関数を呼び出すこと。  
+
+以下、改良版？
+```perl
+use v5.24;
+use Carp qw(croak);
+
+package Package::instance::object;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $class = shift;
+	$class = ref($class) || $class;
+
+	# 配列リファレンスのインスタンス生成。
+	bless ['初期値instance', ], $class;
+}
+
+sub speak() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	#ref(my $self = shift) or warn "インスタンス限定のメソッド。";	←☆ここで区別している？
+	defined(my $self = shift) or warn "インスタンス限定のメソッド。";	←☆ここで区別している？
+		# インスタンス呼び出しの場合は、ref関数により真になるため警告は出ない。
+		# クラス呼び出しの場合は、ref関数により偽になるため、警告が出る。
+        # todo: この区別方法で本当にあっているのか調べる。
+
+	return "$self->[0]";
+}
+
+package Package::class::object;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $class = shift;
+	$class = ref($class) || $class;
+
+	# 配列リファレンスのインスタンス生成。
+	#bless ['初期値class', ], $class;	←☆クラス呼び出し用クラス(パッケージ)のため、bless処理不要。
+	['初期値class', ]
+}
+
+sub speak() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	#ref(my $class = shift) and warn "クラス限定のメソッド。";	←☆ここで区別している？
+	#defined(my $class = shift) or warn "クラス限定のメソッド。";	処理失敗。
+	#defined(my $class = shift) and warn "クラス限定のメソッド。";	←☆ここで区別している？
+		# クラス呼び出しの場合は、偽になるため警告が出る。
+		# インスタンス呼び出しの場合は、真になるがand演算子により同じく警告が出る。
+	ref(my $class = shift) or warn "クラス限定のメソッド。";	←☆ここで区別している？
+
+	say "Package::class::object::speak($class)";
+	new();	# newでの文字列を取り出す。
+}
+
+package main;
+sub main() {
+	say '-' x 30;
+	my $instance = new Package::instance::object;
+	say $instance->speak();					# 初期値instance
+	say Package::instance::object::speak;	# インスタンス限定のメソッド。 at XXXX.pl line XX.
+				# インスタンス生成していないため、空文字列が出力される。
+	say '-' x 30;
+	my $class = Package::class::object->new;	←☆無駄。
+	say "$class";								# ARRAY(0x7fc6ed003610)
+	say "@$class";								# 初期値class
+	#say $class->speak();	Can't call method "speak" on unblessed reference at XXXX.pl line XX.
+	say '-' x 30;
+	my $classSpeak = Package::class::object->speak();	# クラス限定のメソッド。 at XXXX.pl line XX.
+				# Package::class::object::speak(Package::class::object)
+	say $classSpeak;									# ARRAY(0x7fc6ed801c90)
+	say @$classSpeak;	# 初期値class
+	say '-' x 30;
+	my $classSpeak = Package::class::object::speak();	# クラス限定のメソッド。 at XXXX.pl line XX.
+						# Package::class::object::speak()
+	my $instance = speak Package::class::object;		# クラス限定のメソッド。 at XXXX.pl line XX.
+						# Package::class::object::speak(Package::class::object)
+	my $instance = Package::class::object->speak();		# クラス限定のメソッド。 at XXXX.pl line XX.
+						# Package::class::object::speak(Package::class::object)
+}
+main();
+```
+ようやく理解したように思うが、どうだろう。  
+todo:
+クラスとメソッドの呼び出しが違う場合の区別方法を調べる。  
+
 
 <a name="objectorientedPerl4894713004oneClass"></a>
 ##### クラスとは
-Perlでは、パッケージがクラスである。  
-リファレンスの実体をリファレントとし、そのリファレントにパッケージ名を紐付けることをブレス([Blessing](#practicaluseblessoperator))と言う。  
-
 別名：
 ユーザ定義型・オブジェクトテンプレート・メタオブジェクト・パッケージ・モジュール  
+
+Perlでは、パッケージがクラスである。  
+リファレンスの実体をリファレントとし、そのリファレントにパッケージ名を紐付けることをブレス([Blessing](#practicaluseblessoperator))と言う。  
 
 <a name="objectorientedPerl4894713004oneClassprogram"></a>
 以下、簡易的なクラスを作成し、それを呼び出すプログラム。
@@ -12718,9 +13032,9 @@ Perlでは、パッケージがクラスである。
 use v5.24;
 
 package package::string;
-say "クラス作成";
 sub new() {
 	my $pkg = shift;	# 第1引数：パッケージ名	package::string	←☆関数名の後ろにパッケージ名が来るため、こうなる。
+	$pkg = ref($pkg) || $pkg;	# 汎用性を高くする対応。
 	my $name = shift;	# 第2引数：ブレス内容。	today	←☆その次に渡される引数に、直接渡した値が続く。
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
@@ -12733,10 +13047,17 @@ sub uppercaseletter() {
 }
 
 package main;
-say "クラス利用";
 sub main() {
+	say '-' x 30;
 	my $object = new package::string( qw(today) );	←☆new関数の後ろにパッケージ名が来るため、new関数内の第1引数はそのパッケージ名が渡される(todayは、第2引数値になる)。
 	say $object->uppercaseletter();	# TODAY
+	say '-' x 30;
+	my $new = package::string->new( qw(today) );	# 上記と同じ意味であり、この宣言方法が正しい。
+	say $new->uppercaseletter();	# TODAY
+	say '-' x 30;
+	my $twoNew = $new->new( qw(20220223) );
+	say $twoNew->uppercaseletter();	# 汎用性が高い対応が成されているため、新規にインスタンス生成が可能になっている。
+			# 出力結果：20220223
 }
 main();
 ```
@@ -12750,18 +13071,22 @@ main();
 
 <a name="objectorientedPerl4894713004oneConstructor"></a>
 ##### コンストラクタとは
+別名：？  
+
 Perlでは、新しく作成し、初期化したオブジェクト(blessされたデータ)へのリファレンスを返す関数。  
 [クラス](#objectorientedPerl4894713004oneClass)で説明したとおり、関数名の後ろにパッケージ名を付けた場合が特別な呼び出し方法(メソッドコール構文)になり、呼び出された関数の第1引数には、パッケージ名が渡される。  
 そのプログラム例で定義している**new**や**uppercaseletter**がメソッドにあたる。  
 そして、**new**がパッケージから呼び出すのが一般的である(例：`new package::string( 'today' );`)。  
 
-別名：？  
-
 
 <a name="objectorientedPerl4894713004oneDestructor"></a>
 ##### デストラクタとは
+別名：？  
+
 Perlでは、オブジェクトの有効範囲から外れるか、他のオブジェクトから使われなくなったときに呼び出される関数。  
 また、blessされたデータの場合は、**DESTROY**メソッドが定義されている場合、それが呼び出されてから破棄(解放)される。  
+そして、一度見つけたデストラクタメソッドを使うが、それ以上継承をたどることが無いため、定義する場所はよくよく考える必要がある。  
+しかし、基本は定義する必要が無いはず。  
 
 今回のメソッドは、事前に定義がない場合の呼び出しにもエラーは発生しない(通常、定義がない場合のメソッド呼び出しはエラーになる)。  
 
@@ -12773,6 +13098,7 @@ package endofworld;
 sub hello() {
 	say "世界の終わりクラス";
 	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref($pkg) || $pkg;
 	my $name = shift;	# 第2引数：ブレス内容。
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
@@ -12815,11 +13141,12 @@ main抜ける。
 main関数呼び出し終了。
 ```
 
-別名：？  
-
 
 <a name="objectorientedPerl4894713004oneMethod"></a>
 ##### メソッドとは
+パッケージから呼び出されたメソッドの別名：静的メソッド・クラスメソッド・パッケージメソッド  
+オブジェクトから呼び出されたメソッドの別名：オブジェクトメソッド・動的メソッド  
+
 Perlでは、通常の関数を特別な呼び出し方にしたもの。  
 [クラス](#objectorientedPerl4894713004oneClass)で説明したとおり、関数名の後ろにパッケージ名を付けた場合が特別な呼び出し方法(**メソッドコール構文**)になり、呼び出された関数の第1引数には、パッケージ名が渡される。  
 上記[プログラム例](#objectorientedPerl4894713004oneClassprogram)で定義している**new**や**uppercaseletter**がメソッドにあたる。  
@@ -12827,25 +13154,95 @@ Perlでは、通常の関数を特別な呼び出し方にしたもの。
 そして、**uppercaseletter**メソッドは、**$object**から間接的(?)に呼び出すのが一般的であり、パッケージ名と関数名を連ねた呼び出し(`package::string::uppercaseletter`など)はメソッド流儀に反する。  
 例：`$object->uppercaseletter();`  
 
-このとき**$object**は、クラス(パッケージ)を探すところから始めるが、通常はblessにより紐付けられているため、その作業は省略される？  
+このとき **$object** は、クラス(パッケージ)を探すところから始めるが、通常はblessにより紐付けられているため、その作業は省略される？  
 その次に、クラス内から必要な関数を探すことになる。  
-呼び出された関数内では、第1引数として、左側から呼ばれた( **$object** )オブジェクト(クラス)名が設定される。  
+呼び出された関数内では、第1引数として、左側から呼ばれた( **$object**->メソッド )オブジェクト(クラス)名が設定される。  
+この第1引数のことをメソッドのインボカント(invocant)と呼ぶ。  
 もし、必要な関数を探し出せない場合、[継承](#objectorientedPerl4894713004oneInheritance)問題が発生し、親クラスを探し始めることになる。  
 
-パッケージから呼び出されたメソッドの別名：静的メソッド・クラスメソッド・パッケージメソッド  
-オブジェクトから呼び出されたメソッドの別名：オブジェクトメソッド・動的メソッド  
+※インボカントとは、パッケージ名のことであり、インスタントメソッドの場合のインボカントはオブジェクトを指すリファレンスとのことになる。  
+別の言い方をするならば、メソッドはインボカントと共に起動される。  
+
+
+<a name="objectorientedPerl4894713004oneMethodprivate"></a>
+###### プライベートメソッド
+[変数](#variable変数)のひとつに、[レキシカル変数](#subVariable2lexical)がある。  
+これを用いることで、隔絶されたメソッドを作ることができる。  
+
+以下、プログラム。
+```perl
+use v5.24;
+
+package parent;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $self = shift;
+	$self = ref($self) || $self;
+	my $data = [];
+
+	# インスタンス生成。
+	bless $data, $self;
+}
+
+sub AUTOLOAD {
+	return if our $AUTOLOAD =~ /::DESTROY$/;
+
+	my $self = shift;
+	$self = ref($self) || $self;
+	return "$selfパッケージのAUTOLOADが呼ばれた。";
+}
+
+package child;
+our @ISA = qw( parent );	# 継承作業。
+
+my $set = sub {	←☆関数を変数に代入。
+	my $pkg = shift;
+	push @{$pkg}, @_;
+};
+
+my $get = sub {	←☆関数を変数に代入。
+	my $pkg = shift;
+	shift @{$pkg};
+};
+
+sub setget() {
+	my $pkg = shift;
+	my $arg = shift;
+
+	if( "$arg" eq 'set' ) {	←☆セッター。
+		return $pkg->$set(@_);
+	}
+	elsif( "$arg" eq 'get' ) {	←☆ゲッター。
+		return $pkg->$get;	←☆shiftで取り出しているため、配列からなくなる。
+	}
+}
+
+package main;
+sub main() {
+	my $object = child->new();
+	$object->setget(qw(set 値1 値2));	←☆第1引数で指定するのがめんどくさい。
+	my $data = $object->setget('get');	←☆第1引数で指定するのがめんどくさい。
+	say "$data";	# 値1
+	$data = $object->setget('get');
+	say "$data";	# 値2
+	$data = $object->get();
+	say "$data";	# childパッケージのAUTOLOADが呼ばれた。
+}
+main();
+```
+要は、[カプセル化](#objectorientedPerl4894713004oneEncapsulation)で行ったことの別版と言えるだろう。  
 
 
 <a name="objectorientedPerl4894713004oneInheritance"></a>
 ##### 継承とは
+別名：
+サブクラス化・クラスの特殊化・導出  
+
 Perlでは、データの継承はしないが、クラス(パッケージ)は継承(単一継承・多重継承)する。  
 正確に言うならば、メソッド(関数)継承がある。  
 
 そもそもの継承とは、既存の関数を引き継ぐこと。  
 自分で定義(作成)していない関数をさも作成したように使えるようになる。  
-
-別名：
-サブクラス化・クラスの特殊化・導出  
 
 
 パッケージ内で、**@ISA**を使う。  
@@ -12855,16 +13252,36 @@ $ perl -E 'say @ISA';
 $
 ```
 現在は空になっているが、継承するときに、ここにクラスを持たせる。  
+様式：
+`our @ISA = qw( パッケージ名1 パッケージ名2 );`  
+※多重継承例。  
+
+* 探すメソッド優先順位。  
+  1. 自身のクラス内からメソッドを探す。  
+     ない場合、継承が行われ、次の方法で探す。  
+  1. @ISAの先頭に追加されているクラス内からメソッドを探す。  
+     ない場合、2番目・3番目と追加されたクラスを順に探し、それでも見つからない場合、次の方法に移る。  
+     ※その継承元でも継承していた場合は、その継承をたどることを優先する。  
+  1. 'UNIVERSAL::メソッド'を探す。  
+     ない場合、次の方法で探す。  
+  1. 自身のクラス内のAUTOLOADメソッドを探す(呼び出す名前で探すことを諦めた)。  
+     ない場合、継承元から探す。  
+  1. @ISAの先頭に追加されているクラス内からAUTOLOADメソッドを探す。  
+     ない場合、2番目・3番目と追加されたクラスを順に探し、それでも見つからない場合、次の方法に移る。  
+     ※その継承元でも継承していた場合は、その継承をたどることを優先する。  
+  1. UNIVERSAL::AUTOLOADメソッドを探す。  
+     ない場合、エラーが発生する。  
 
 <a name="objectorientedPerl4894713004oneInheritancesample"></a>
 以下、具体例）
 ```perl
 use v5.24;
 
-package succession;	# クラス定義
+package succession;	# 親クラス定義
 sub main() {
 	say "succession Package main関数";
 	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref($pkg) || $pkg;
 	my $name = shift;	# 第2引数：ブレス内容。
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
@@ -12874,49 +13291,64 @@ sub output() {
 	my $self = shift;
 	return "\U$self->{created}";	# ブレス内容を大文字化して呼び出す。
 }
+sub parent() {
+	my $self = shift;
+	return '本当の親クラスのメソッド。';
+}
 
-package accession;	#	クラス定義
+package accession;	#	子クラス定義
 our @ISA = qw( succession );	# 継承作業。
 		#	blessの第2引数を省略した場合、このクラス内に上位関数と同名の関数を作成に関わらず、上位の関数を呼ぶ(日本語が可笑しい)。
 
 sub output() {
-	return 'accession--->output';
+	my $pkg = shift;
+	my $data = $pkg->SUPER::output();	# 親クラスのメソッドを呼び出す。
+	return "accession--->output($data)";
 }
 
 sub accession_output() {
 	return "accession_output関数";
 }
 
-package inheritance;	# クラス定義。
+package inheritance;	# 孫クラス定義。
 our @ISA = qw( accession );	# 継承作業。
 
 sub output() {
-	return "third_third";
+	my $pkg = shift;
+	#my $data = $pkg->SUPER::output();	# 子クラスのメソッドを呼び出す。
+	my $data = $pkg->succession::output();	# 親クラスのメソッドを呼び出す。
+	return "third_third($data)";
 }
 
 package main;
 sub main() {
-	my $objectFirst = main succession( qw(helloWorld.) );	# succession Package main関数
-	say $objectFirst->output();	# HELLOWORLD.	←☆mainクラスの関数。
+	my $objectFirst = succession->main( qw(helloWorld.) );	# succession Package main関数
+	say $objectFirst->output();				# HELLOWORLD.	←☆親クラスの関数。
 
-	my $objectSecond = main accession( 20220130 );	# accession Package main関数
-	say $objectSecond->output();	# accession--->output	←☆accessionクラスの関数。
+	my $objectSecond = accession->main( '20220one130' );	# accession Package main関数
+	say $objectSecond->output();			# accession--->output(20220ONE130)	←☆子クラスの関数(大文字化されている)。
 
-	my $objectThird = main inheritance( qw(third) );	# inheritance Package main関数
-	say $objectThird->output();	# third_third	←☆inheritanceクラスの関数。
-	say $objectThird->accession_output();	# accession_output関数	←☆上位クラスの関数を呼び出せている。
+	my $objectThird = inheritance->main( qw(third) );	# inheritance Package main関数
+	say $objectThird->output();	# third_third(THIRD)	←☆孫クラスの関数(大本の親クラスを利用している)。
+						# もし、1つ上の子クラスを呼び出す場合は、処理が変わってくる。
+						#	third_third(accession--->output(THIRD))
+	say $objectThird->accession_output();	# accession_output関数	←☆孫から子(1つ上)クラスの関数を呼び出せている。
+	say $objectThird->parent();	# 本当の親クラスのメソッド。	←☆子クラスに無いため、親クラスから探し出す。
 }
-
 main();
 ```
 **@ISA**は、「イズア(〜is a)」と呼ぶ。  
 
 以下、出力結果。
 ```terminal
-succession Package	←☆パッケージ(クラス)が分けられている。
+succession Package main関数
 HELLOWORLD.
-accessionパッケージ	←☆パッケージ(クラス)が分けられている。
-20220130
+succession Package main関数
+accession--->output(20220ONE130)
+succession Package main関数
+third_third(THIRD)
+accession_output関数
+本当の親クラスのメソッド。
 ```
 
 また、**our @ISA = qw( XXX );** は、**use base qw( XXX );** に書き換えることができる。  
@@ -12959,8 +13391,8 @@ sub new {
 
 package main;
 sub main() {
-	#my $objectAAA = AAAMethod ALPHABET::AAA();	←☆下記でメソッドを呼んだ時に、エラーが出る(blessしていないのが原因)。
-	#my $objectBBB = BBBMethod ALPHABET::BBB();	←☆下記でメソッドを呼んだ時に、エラーが出る(blessしていないのが原因)。
+	#my $objectAAA = AAAMethod ALPHABET::AAA();	←☆下記のメソッド呼び出しにて、エラーが出る(blessしていないのが原因)。
+	#my $objectBBB = BBBMethod ALPHABET::BBB();	←☆下記のメソッド呼び出しにて、エラーが出る(blessしていないのが原因)。
 	my $objectABC = new HORNBOOK::ABC();
 
 	#say $objectAAA->AAAMethod();
@@ -13019,6 +13451,7 @@ use v5.24;
 package first;
 sub new() {
 	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref($pkg) || $pkg;
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
 	bless {}, $pkg;	# 第2引数必須。
@@ -13063,7 +13496,7 @@ sub main() {
 
 	say second::secondFunc();	# パッケージのsecondFunc関数
 
-	say $object->four();	# 4つ目の関数。	←☆文字列としてだけ存在していた関数を実際に呼び出したため、関数として定義され、そこで処理が行われた。
+	say $object->four();		# 4つ目の関数。	←☆文字列としてだけ存在していた関数を実際に呼び出したため、関数として定義され、そこで処理が行われた。
 }
 main();
 ```
@@ -13072,6 +13505,10 @@ main();
 todo:
 grep・ucfirst・strictなど。  
 [strict](#practicalusePointerAnonymoussymbolicreference)は調べたことあるのだが・・・結局なんだっけ？  
+
+todo:
+デストロイではない同名のデストロイを呼び出したときにオートロードメソッドが呼ばれるようだ。  
+その呼び出し契機を調べる(対策できるかも確認する)。  
 
 
 <a name="objectorientedPerl4894713004oneInheritanceautoloaduniversaluniversal"></a>
@@ -13096,6 +13533,7 @@ sub speak {
 package first;
 sub new() {
 	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref($pkg) || $pkg;
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
 	bless {}, $pkg;	# 第2引数必須。
@@ -13112,11 +13550,11 @@ sub output() {
 	#if( $pkg->can('output') ) {
 	if( eval { $pkg->can('output') } ) {
 		say 'outputメソッドは継承先にある。';	←☆継承元が正しい？
-		# outputメソッドは継承先にある。	←☆出力された。
+			# outputメソッドは継承先にある。	←☆出力された。
 	}
 	elsif( eval { $pkg->isa('first') } ) {
 		say 'secondは、firstから継承している。';
-		# secondは、firstから継承している。	←☆出力された。
+			# secondは、firstから継承している。	←☆出力された。
 	}
 
 	eval {$pkg->SUPER::output()};	# ここで親クラスのメソッドを呼んでいる。
@@ -13150,6 +13588,7 @@ main();
 
 canメソッドにより、親クラス以降に使いたいメソッドがあるかどうかを調べることができる。  
 当たり前だが、isaメソッドと同じくリファレンス利用が必須になるため、その対処も必須になる。  
+VERSIONメソッドにより、クラス内の**$VERSION**変数値を返す(使い方不明)。  
 
 todo:
 evalを調べる。  
@@ -13169,6 +13608,7 @@ use v5.24;
 package first;
 sub new() {
 	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref $pkg || $pkg;
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
 	bless { @_ }, $pkg;	# 第2引数必須。
@@ -13188,17 +13628,17 @@ our @ISA = qw( first );	# 継承作業。
 package main;
 sub main() {
 	my $objectA = new first(
-							first=>'1番',
-							'ファースト'=>'First',
-						);
+				first=>'1番',
+				'ファースト'=>'First',
+			);
 	$objectA->output();
 				# ファースト -> First
 				# first -> 1番
 
 	my $objectB = new second(
-							second=>'2番',
-							'セコンド'=>'Second',
-						);
+				second=>'2番',
+				'セコンド'=>'Second',
+			);
 	$objectB->output();
 				# セコンド -> Second
 				# second -> 2番
@@ -13223,9 +13663,11 @@ use v5.24;
 package first;
 sub new() {
 	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref $pkg || $pkg;
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
-	bless { first=>'1番',
+	bless {
+			first=>'1番',
 			@_,
 		}, $pkg;	# 第2引数必須。
 }
@@ -13237,11 +13679,13 @@ sub output() {
 		say "$key -> $value";
 	}
 }
+
 package second;
 our @ISA = qw( first );	# 継承作業。
 
 sub new() {
 	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref($pkg) || $pkg;
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
 	SUPER::new $pkg (	# ここで、親の初期値を取り込む(親データの継承)。
@@ -13253,24 +13697,24 @@ sub new() {
 package main;
 sub main() {
 	my $objectA = new first(
-							'ファースト'=>'First',
-						);
+				'ファースト'=>'First',
+			);
 	$objectA->output();
 			# ファースト -> First
 			# first -> 1番	←☆デフォルト値。
 
 	my $objectB = new second(
-							'セコンド'=>'Second',
-						);
+				'セコンド'=>'Second',
+			);
 	$objectB->output();
 			# セコンド -> Second
 			# first -> 1番	←☆デフォルト値。
 			# second -> 2番	←☆デフォルト値。
 
 	my $object = new second(
-							'子'=>'child',
-							first=>'ファースト',
-						);
+				'子'=>'child',
+				first=>'ファースト',
+			);
 	$object->output();
 			# 子 -> child
 			# second -> 2番	←☆デフォルト値。
@@ -13283,25 +13727,26 @@ main();
 
 <a name="objectorientedPerl4894713004oneDiversity"></a>
 ##### ポリモーフィズム(多態性)とは
-
-
 別名：？  
+
+子クラスが親クラスのプロパティとメソッドを引き継いだ上で、それらを変更できるというもの。  
+プロパティとは、クラスが定義するデータのこと。  
 
 
 <a name="objectorientedPerl4894713004oneOverloading"></a>
 ##### オーバーロードとは
-Perlでは、オーバーローディング可能であり、**overload**プラグマモジュールを使う場合は、さらに演算子のオーバーロードも(C++のように)可能になる。  
-
 別名：？  
+
+Perlでは、オーバーローディング可能であり、**overload**プラグマモジュールを使う場合は、さらに演算子のオーバーロードも(C++のように)可能になる。  
 
 
 <a name="objectorientedPerl4894713004oneOverride"></a>
 ##### オーバーライドとは
+別名：？  
+
 同名のメソッド(関数)を定義すること。  
 親クラスのメソッドを子クラスで定義した場合、子クラスのメソッドが使われ、親クラスの同名メソッドは呼び出されない。  
 もし、呼び出す場合は、親クラスの同名クラスだという明示した呼び出し方が必要になる。  
-
-別名：？  
 
 以下、プログラム例）
 ```perl
@@ -13310,6 +13755,7 @@ use v5.24;
 package parent;
 sub new() {
 	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref($pkg) || $pkg;
 
 	# 以下、無名配列リファレンスを指定パッケージにブレスする。
 	bless [@_], $pkg;	# blessへの第2引数必須。
@@ -13341,24 +13787,23 @@ sub speak() {
 package main;
 sub main() {
 	# 親クラスを直接呼ぶ。
-	my $objectParent = new parent( qw(本日は 晴天なり。 転職活動日なり。) );
+	my $objectParent = new parent( qw(本日は 晴天なり。 我思う故に我あり。) );
 	$objectParent->speak();
 	#	以下、出力結果。
-			#Parent：配列内容出力。
-			#	本日は
-			#	晴天なり。
-			#	転職活動日なり。
+		#Parent：配列内容出力。
+		#	本日は
+		#	晴天なり。
+		#	我思う故に我あり。
 
 	# 子クラス(オーバーライド済み)メソッドを呼ぶ。
-	my $objectChild = new child( qw(履歴書 送付 実施 未実施) );
+	my $objectChild = new child( qw( 就職 天職 蜀魏呉) );
 	$objectChild->speak();
 	#	以下、出力結果。
-			#Child：配列内容出力。
-			#	履歴書
-			#	送付
-			#	実施
-			#	未実施
-			#cHILDでの実行(オーバーライド)終了。
+		#Child：配列内容出力。
+		#	就職
+		#	天職
+		#	蜀魏呉
+		#cHILDでの実行(オーバーライド)終了。
 }
 main();
 ```
@@ -13370,23 +13815,23 @@ todo:
 
 <a name="objectorientedPerl4894713004oneInterface"></a>
 ##### インタフェイスとは
+別名：？  
+
 残念なことに、基本的には、[tie変数](#practicalusetiemagically)の[ハッシュ](#practicalusetiemagicallytiemishmash)を用いて実装するそうだ。  
 あぁさすがに、そこまで不要だと思った矢先に、こんな結果になってしまった。  
 余談だが、タイ変数のなかで最初に作られたのがハッシュとのこと(配列版が最後なのだろう)。  
 
 しかし、タイ変数をどのようにインタフェイス作成に紐付けるのかが分からないため、実装断念。  
 
-別名：？  
-
 
 <a name="objectorientedPerl4894713004oneEncapsulation"></a>
 ##### カプセル化とは
+別名：？  
+
 クラス内で値を設定・取得するメソッドを作成するが、Perlの場合は、その値を直接書き換えできる。  
 要は、メソッドを経由せずに書き換えることが出来るため、オブジェクト指向プログラミングの概念から逸脱している。  
 そのため、それを避けるためにもgetter/setterメソッドを作成する。  
 ※今の時代は、遺物と言われているようだが・・・どうなんだろう。  
-
-別名：？  
 
 以下、1つのメソッドでセッターとゲッターを担うプログラム。
 ```perl
@@ -13396,6 +13841,7 @@ package Package::hashObject;
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $self = shift;
+	$self = ref $self || $self;
 
 	# ハッシュ向けのインスタンス生成。
 	bless {}, $self;
@@ -13437,6 +13883,7 @@ package Package::parent;
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $self = shift;
+	$self = ref $self || $self;
 
 	# 無名配列リファレンスのインスタンス生成。
 	bless [], $self;
@@ -13509,6 +13956,7 @@ package Package::parent;
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $self = shift;
+	$self = ref $self || $self;
 
 	# 無名配列リファレンスのインスタンス生成。
 	bless [], $self;
@@ -13575,7 +14023,7 @@ main();
 を使うことで解決できる。  
 呼び出し：`use WeakRef qw(weaken);`  
 しかし、私の環境では、呼び出せず、エラーになった。  
-※[CPANモジュール](https://metacpan.org/pod/WeakRef)として導入が必須のようだ。  
+※[CPANモジュール](https://metacpan.org/pod/WeakRef)の導入が必須のようだ。  
 
 
 <a name="objectorientedPerl4894713004two"></a>

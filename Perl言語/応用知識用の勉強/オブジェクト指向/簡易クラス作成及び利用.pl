@@ -7,6 +7,7 @@ my $asakuno = "朝来野智博";
 my @asakuno = qw( 朝来野 智博 朝来野智博 );
 
 say "オブジェクト指向プログラミング-クラス作成後に使う";
+		# オブジェクト(インスタンス)ver2.pl	に、今回よりも分かりやすい簡易オブジェクト指向プログラミングを実装した。
 
 package package::asakunotomohiro;
 say "asakunotomohiroクラス作成";
