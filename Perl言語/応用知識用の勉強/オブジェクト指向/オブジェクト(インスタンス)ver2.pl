@@ -15,7 +15,7 @@ sub asakuno() {
 	my $data = {};
 
 	$data->{name} = undef;	# ハッシュ-名前キー設定
-	$data->{position} = [];	# ハッシュ-立場キー設定
+	$data->{position} = [];	# ハッシュ-立場キー設定(値の部分を無名配列リファレンスにしている)
 
 	# インスタンス生成。
 	bless $data, $self;
@@ -110,6 +110,9 @@ sub main() {
 	say '-' x 30;
 	say $object->get_asakuno();		# 朝来野智博
 	say $object->get_tomohiro();	# [<朝来野智博>]
+	say '-' x 30;
+	$object->{'hash'} = 'ハッシュ';	# 御法度処理(オブジェクト指向プログラミングから逸脱している)。
+	say $object->{'hash'};	# ハッシュ
 }
 main();
 
