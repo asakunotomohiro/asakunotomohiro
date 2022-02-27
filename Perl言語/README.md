@@ -12305,20 +12305,20 @@ todo:
 当然のように、今の主流は、Java言語のような最初からオブジェクト指向が組み込まれた言語を対象としたオブジェクト指向本が出版される。  
 
 * 目次  
-  1. 章 オブジェクト指向入門
-  1. 章 Perl入門
-  1. 章 オブジェクト指向Perl入門
-  1. 章 配列とスカラのbless
-  1. 章 その他のデータ型のbless
-  1. 章 継承
-  1. 章 ポリモーフィズム
-  1. 章 クラス生成の自動化
-  1. 章 統合
-  1. 章 演算子のオーバーロード
-  1. 章 カプセル化
-  1. 章 総称
-  1. 章 多重ディスパッチ
-  1. 章 永続オブジェクト
+  1. 章 [オブジェクト指向入門](#objectorientedPerl4894713004one)  
+  1. 章 [Perl入門](#objectorientedPerl4894713004two)  
+  1. 章 [オブジェクト指向Perl入門](#objectorientedPerl4894713004three)  
+  1. 章 [配列とスカラのbless](#objectorientedPerl4894713004four)  
+  1. 章 [その他のデータ型のbless](#objectorientedPerl4894713004five)  
+  1. 章 [継承](#objectorientedPerl4894713004six)  
+  1. 章 [ポリモーフィズム](#objectorientedPerl4894713004seven)  
+  1. 章 [クラス生成の自動化](#objectorientedPerl4894713004eight)  
+  1. 章 [統合](#objectorientedPerl4894713004nine)  
+  1. 章 [演算子のオーバーロード](#objectorientedPerl4894713004ten)  
+  1. 章 [カプセル化](#objectorientedPerl4894713004eleven)  
+  1. 章 [総称](#objectorientedPerl4894713004twelve)  
+  1. 章 [多重ディスパッチ](#objectorientedPerl4894713004thirteen)  
+  1. 章 [永続オブジェクト](#objectorientedPerl4894713004fourteen)  
   1. 付録
   * 付録A クイックリファレンス
   * 付録B 他の言語との比較
@@ -12521,7 +12521,7 @@ sub main() {
 
     # 以下、上記の呼び出しを内部では以下のように置き換えて呼び出している。
 	my $object = &Package::object::new( 'Package::object', new=>'新規追加', );
-	#my $object = &Package::object::new( qw(Package::object new 新規追加) );	←☆こちらの書き方でも可能(同じ結果になる)。
+	#my $object = &Package::object::new( qw(Package::object new 新規追加) );	←☆こちらの書き方でも可能(同じ結果になる)。※ハッシュへの格納方法の別記法。
 	say $object->output('instance');	# インスタンス
 	say $object->output('new');	# 新規追加	←☆無事に呼び出せた。
 }
@@ -12566,6 +12566,8 @@ main();
 ```perl
 package main;
 sub main() {
+	# my $object = &new('Package::object');
+		# Undefined subroutine &main::new called at XXXX.pl line XX.
 	my $object = &Package::object::new('Package::object');
 	say "<$object>";	# <Package::object=HASH(0x7ffba2003448)>
 	say $object->output('data');	# 空文字列(undef)	←☆値を入れていないのだから当たり前だ。
@@ -12587,6 +12589,7 @@ use v5.24;
 package Package::object;
 sub instance() {
 	my $self = shift;	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	$self = ref($self) || $self;
 
 	# ハッシュリファレンス
 	my $hash = {
@@ -12679,6 +12682,9 @@ main();
 実際に試したところでは、結果が同じになった。  
 そして、この好手版は、[DBI](#practicalusesqlDBI)を勉強したときに気づいた(このときは、newではなく**connect**だったが)。  
 
+※何より、余計な処理が多く、ぱっと見何をしているのか分かりづらくなっているのが残念なところ。  
+todo:
+機会を見て、余計な処理をそぎ落とすこと。  
 
 <a name="objectorientedPerl4894713004oneObjectarrayreference"></a>
 以下、配列リファレンスからのオブジェクト(インスタンス)生成。
@@ -12688,6 +12694,7 @@ use v5.24;
 package Package::object;
 sub instance() {
 	my $pkg = shift;	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	$pkg = ref($pkg) || $pkg;
 
 	# 配列リファレンス
 	my $array = [];
@@ -12729,14 +12736,14 @@ sub main() {
 	$object = Package::object->instance;	# 好手なインスタンス生成。
 
 	say $object->get();				# <>	←☆先頭要素を無条件に取り出す。
-	$object->set( qw(本日は晴天なり。 明日も就職活動 ) );
-	say $object->get(1);			# 明日も就職活動
+	$object->set( qw(本日は晴天なり。 早起きは三文の得 ) );
+	say $object->get(1);			# 早起きは三文の得
 	say $object->get(0);			# 本日は晴天なり。
 	say '-' x 30;
 	my $instance = Package::object->instance;	# 好手なインスタンス生成。
-	$instance->set('採用求む');
-	say $instance->get();	# <採用求む>
-	say $instance->get(0);	# 採用求む
+	$instance->set('仕事');
+	say $instance->get();	# <仕事>
+	say $instance->get(0);	# 仕事
 	say $object->get(0);	# 本日は晴天なり。
 }
 main();
@@ -12799,10 +12806,10 @@ use v5.24;
 package Package::object;
 sub instance() {
 	my $pkg = shift;	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	$pkg = ref($pkg) || $pkg;
 
 	# スカラーリファレンス
 	my $scalar = 'スカラーオブジェクト';
-	#my $instanceScalar = \$scalar;
 
 	# インスタンス生成。
 	bless \$scalar, $pkg;
@@ -12846,6 +12853,7 @@ sub main() {
 	#say Package::object::speak('本日は晴天なり。');	←☆なぜエラーになる？
 				# Too many arguments for Package::object::speak at オブジェクト(インスタンス).pl line 41, near "'本日は晴天なり。')"
 				# Execution of オブジェクト(インスタンス).pl aborted due to compilation errors.
+				# 行頭に&記号を付け、'&Package::object::speak'にすることで、正常に呼び出せる。
 	say Package::object->speak;	# (Package::object)引数：。
 	say Package::object->speak('本日は晴天なり。');	# (Package::object)引数：本日は晴天なり。。
 
@@ -12853,7 +12861,9 @@ sub main() {
 	say $object->shout();							# 引数：。及び(スカラーオブジェクト)。
 	say $object->shout('我思う故に我あり');			# 引数：我思う故に我あり。及び(スカラーオブジェクト)。
 	#say Package::object::shout;					Can't call method "className" on an undefined value at オブジェクト(インスタンス).pl line 33.	←☆speakメソッドのように呼べなくなった。
+	#say &Package::object::shout;					&記号関係なく、エラーになるのは、関数内での処理方法によるため。
 	#say Package::object::shout('吾輩は猫である');	Too many arguments for Package::object::shout at オブジェクト(インスタンス)
+	#say &Package::object::shout('吾輩は猫である');	&記号関係なく、エラーになるのは、関数内での処理方法によるため。
 	say Package::object->shout;						# 引数：。及び(クラス認定)。
 	say Package::object->shout('本日は晴天なり。');	# 引数：本日は晴天なり。。及び(クラス認定)。
 }
@@ -12871,6 +12881,7 @@ package Package::instance::object;
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $self = shift;
+	$self = ref($self) || $self;
 
 	# 配列リファレンスのインスタンス生成。
 	bless ['初期値instance', ], $self;
@@ -12887,6 +12898,7 @@ package Package::class::object;
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $class = shift;
+	#$class = ref($class) || $class;
 
 	# 配列リファレンスのインスタンス生成。
 	bless ['初期値class', ], $class;
@@ -12933,6 +12945,7 @@ package Package::instance::object;
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $class = shift;
+	$class = ref($class) || $class;
 
 	# 配列リファレンスのインスタンス生成。
 	bless ['初期値instance', ], $class;
@@ -12944,6 +12957,7 @@ sub speak() {
 	defined(my $self = shift) or warn "インスタンス限定のメソッド。";	←☆ここで区別している？
 		# インスタンス呼び出しの場合は、ref関数により真になるため警告は出ない。
 		# クラス呼び出しの場合は、ref関数により偽になるため、警告が出る。
+        # todo: この区別方法で本当にあっているのか調べる。
 
 	return "$self->[0]";
 }
@@ -12952,6 +12966,7 @@ package Package::class::object;
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $class = shift;
+	$class = ref($class) || $class;
 
 	# 配列リファレンスのインスタンス生成。
 	#bless ['初期値class', ], $class;	←☆クラス呼び出し用クラス(パッケージ)のため、bless処理不要。
@@ -12975,30 +12990,32 @@ package main;
 sub main() {
 	say '-' x 30;
 	my $instance = new Package::instance::object;
-	say $instance->speak();				# 初期値instance
+	say $instance->speak();					# 初期値instance
 	say Package::instance::object::speak;	# インスタンス限定のメソッド。 at XXXX.pl line XX.
 				# インスタンス生成していないため、空文字列が出力される。
 	say '-' x 30;
 	my $class = Package::class::object->new;	←☆無駄。
-	say "$class";										# ARRAY(0x7fc6ed003610)
-	say "@$class";			# 初期値class
+	say "$class";								# ARRAY(0x7fc6ed003610)
+	say "@$class";								# 初期値class
 	#say $class->speak();	Can't call method "speak" on unblessed reference at XXXX.pl line XX.
 	say '-' x 30;
 	my $classSpeak = Package::class::object->speak();	# クラス限定のメソッド。 at XXXX.pl line XX.
 				# Package::class::object::speak(Package::class::object)
 	say $classSpeak;									# ARRAY(0x7fc6ed801c90)
-	say @$classSpeak;		# 初期値class
+	say @$classSpeak;	# 初期値class
 	say '-' x 30;
 	my $classSpeak = Package::class::object::speak();	# クラス限定のメソッド。 at XXXX.pl line XX.
 						# Package::class::object::speak()
-	my $instance = speak Package::class::object;	# クラス限定のメソッド。 at XXXX.pl line XX.
+	my $instance = speak Package::class::object;		# クラス限定のメソッド。 at XXXX.pl line XX.
 						# Package::class::object::speak(Package::class::object)
-	my $instance = Package::class::object->speak();	# クラス限定のメソッド。 at XXXX.pl line XX.
+	my $instance = Package::class::object->speak();		# クラス限定のメソッド。 at XXXX.pl line XX.
 						# Package::class::object::speak(Package::class::object)
 }
 main();
 ```
 ようやく理解したように思うが、どうだろう。  
+todo:
+クラスとメソッドの呼び出しが違う場合の区別方法を調べる。  
 
 
 <a name="objectorientedPerl4894713004oneClass"></a>
@@ -13071,6 +13088,8 @@ Perlでは、オブジェクトの有効範囲から外れるか、他のオブ�
 
 今回のメソッドは、事前に定義がない場合の呼び出しにもエラーは発生しない(通常、定義がない場合のメソッド呼び出しはエラーになる)。  
 
+別名：？  
+
 以下、プログラム。
 ```perl
 use v5.24;
@@ -13079,6 +13098,7 @@ package endofworld;
 sub hello() {
 	say "世界の終わりクラス";
 	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref($pkg) || $pkg;
 	my $name = shift;	# 第2引数：ブレス内容。
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
@@ -13121,8 +13141,6 @@ main抜ける。
 main関数呼び出し終了。
 ```
 
-別名：？  
-
 
 <a name="objectorientedPerl4894713004oneMethod"></a>
 ##### メソッドとは
@@ -13159,6 +13177,7 @@ package parent;
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $self = shift;
+	$self = ref($self) || $self;
 	my $data = [];
 
 	# インスタンス生成。
@@ -13304,10 +13323,10 @@ sub output() {
 package main;
 sub main() {
 	my $objectFirst = succession->main( qw(helloWorld.) );	# succession Package main関数
-	say $objectFirst->output();	# HELLOWORLD.	←☆親クラスの関数。
+	say $objectFirst->output();				# HELLOWORLD.	←☆親クラスの関数。
 
 	my $objectSecond = accession->main( '20220one130' );	# accession Package main関数
-	say $objectSecond->output();	# accession--->output(20220ONE130)	←☆子クラスの関数(大文字化されている)。
+	say $objectSecond->output();			# accession--->output(20220ONE130)	←☆子クラスの関数(大文字化されている)。
 
 	my $objectThird = inheritance->main( qw(third) );	# inheritance Package main関数
 	say $objectThird->output();	# third_third(THIRD)	←☆孫クラスの関数(大本の親クラスを利用している)。
@@ -13372,8 +13391,8 @@ sub new {
 
 package main;
 sub main() {
-	#my $objectAAA = AAAMethod ALPHABET::AAA();	←☆下記でメソッドを呼んだ時に、エラーが出る(blessしていないのが原因)。
-	#my $objectBBB = BBBMethod ALPHABET::BBB();	←☆下記でメソッドを呼んだ時に、エラーが出る(blessしていないのが原因)。
+	#my $objectAAA = AAAMethod ALPHABET::AAA();	←☆下記のメソッド呼び出しにて、エラーが出る(blessしていないのが原因)。
+	#my $objectBBB = BBBMethod ALPHABET::BBB();	←☆下記のメソッド呼び出しにて、エラーが出る(blessしていないのが原因)。
 	my $objectABC = new HORNBOOK::ABC();
 
 	#say $objectAAA->AAAMethod();
@@ -13432,6 +13451,7 @@ use v5.24;
 package first;
 sub new() {
 	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref($pkg) || $pkg;
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
 	bless {}, $pkg;	# 第2引数必須。
@@ -13476,7 +13496,7 @@ sub main() {
 
 	say second::secondFunc();	# パッケージのsecondFunc関数
 
-	say $object->four();	# 4つ目の関数。	←☆文字列としてだけ存在していた関数を実際に呼び出したため、関数として定義され、そこで処理が行われた。
+	say $object->four();		# 4つ目の関数。	←☆文字列としてだけ存在していた関数を実際に呼び出したため、関数として定義され、そこで処理が行われた。
 }
 main();
 ```
@@ -13513,6 +13533,7 @@ sub speak {
 package first;
 sub new() {
 	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref($pkg) || $pkg;
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
 	bless {}, $pkg;	# 第2引数必須。
@@ -13529,11 +13550,11 @@ sub output() {
 	#if( $pkg->can('output') ) {
 	if( eval { $pkg->can('output') } ) {
 		say 'outputメソッドは継承先にある。';	←☆継承元が正しい？
-		# outputメソッドは継承先にある。	←☆出力された。
+			# outputメソッドは継承先にある。	←☆出力された。
 	}
 	elsif( eval { $pkg->isa('first') } ) {
 		say 'secondは、firstから継承している。';
-		# secondは、firstから継承している。	←☆出力された。
+			# secondは、firstから継承している。	←☆出力された。
 	}
 
 	eval {$pkg->SUPER::output()};	# ここで親クラスのメソッドを呼んでいる。
@@ -13587,6 +13608,7 @@ use v5.24;
 package first;
 sub new() {
 	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref $pkg || $pkg;
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
 	bless { @_ }, $pkg;	# 第2引数必須。
@@ -13606,17 +13628,17 @@ our @ISA = qw( first );	# 継承作業。
 package main;
 sub main() {
 	my $objectA = new first(
-							first=>'1番',
-							'ファースト'=>'First',
-						);
+				first=>'1番',
+				'ファースト'=>'First',
+			);
 	$objectA->output();
 				# ファースト -> First
 				# first -> 1番
 
 	my $objectB = new second(
-							second=>'2番',
-							'セコンド'=>'Second',
-						);
+				second=>'2番',
+				'セコンド'=>'Second',
+			);
 	$objectB->output();
 				# セコンド -> Second
 				# second -> 2番
@@ -13641,9 +13663,11 @@ use v5.24;
 package first;
 sub new() {
 	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref $pkg || $pkg;
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
-	bless { first=>'1番',
+	bless {
+			first=>'1番',
 			@_,
 		}, $pkg;	# 第2引数必須。
 }
@@ -13655,11 +13679,13 @@ sub output() {
 		say "$key -> $value";
 	}
 }
+
 package second;
 our @ISA = qw( first );	# 継承作業。
 
 sub new() {
 	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref($pkg) || $pkg;
 
 	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
 	SUPER::new $pkg (	# ここで、親の初期値を取り込む(親データの継承)。
@@ -13671,24 +13697,24 @@ sub new() {
 package main;
 sub main() {
 	my $objectA = new first(
-							'ファースト'=>'First',
-						);
+				'ファースト'=>'First',
+			);
 	$objectA->output();
 			# ファースト -> First
 			# first -> 1番	←☆デフォルト値。
 
 	my $objectB = new second(
-							'セコンド'=>'Second',
-						);
+				'セコンド'=>'Second',
+			);
 	$objectB->output();
 			# セコンド -> Second
 			# first -> 1番	←☆デフォルト値。
 			# second -> 2番	←☆デフォルト値。
 
 	my $object = new second(
-							'子'=>'child',
-							first=>'ファースト',
-						);
+				'子'=>'child',
+				first=>'ファースト',
+			);
 	$object->output();
 			# 子 -> child
 			# second -> 2番	←☆デフォルト値。
@@ -13729,6 +13755,7 @@ use v5.24;
 package parent;
 sub new() {
 	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref($pkg) || $pkg;
 
 	# 以下、無名配列リファレンスを指定パッケージにブレスする。
 	bless [@_], $pkg;	# blessへの第2引数必須。
@@ -13760,24 +13787,23 @@ sub speak() {
 package main;
 sub main() {
 	# 親クラスを直接呼ぶ。
-	my $objectParent = new parent( qw(本日は 晴天なり。 転職活動日なり。) );
+	my $objectParent = new parent( qw(本日は 晴天なり。 我思う故に我あり。) );
 	$objectParent->speak();
 	#	以下、出力結果。
-			#Parent：配列内容出力。
-			#	本日は
-			#	晴天なり。
-			#	転職活動日なり。
+		#Parent：配列内容出力。
+		#	本日は
+		#	晴天なり。
+		#	我思う故に我あり。
 
 	# 子クラス(オーバーライド済み)メソッドを呼ぶ。
-	my $objectChild = new child( qw(履歴書 送付 実施 未実施) );
+	my $objectChild = new child( qw( 就職 天職 蜀魏呉) );
 	$objectChild->speak();
 	#	以下、出力結果。
-			#Child：配列内容出力。
-			#	履歴書
-			#	送付
-			#	実施
-			#	未実施
-			#cHILDでの実行(オーバーライド)終了。
+		#Child：配列内容出力。
+		#	就職
+		#	天職
+		#	蜀魏呉
+		#cHILDでの実行(オーバーライド)終了。
 }
 main();
 ```
@@ -13815,6 +13841,7 @@ package Package::hashObject;
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $self = shift;
+	$self = ref $self || $self;
 
 	# ハッシュ向けのインスタンス生成。
 	bless {}, $self;
@@ -13856,6 +13883,7 @@ package Package::parent;
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $self = shift;
+	$self = ref $self || $self;
 
 	# 無名配列リファレンスのインスタンス生成。
 	bless [], $self;
@@ -13928,6 +13956,7 @@ package Package::parent;
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $self = shift;
+	$self = ref $self || $self;
 
 	# 無名配列リファレンスのインスタンス生成。
 	bless [], $self;
@@ -13994,7 +14023,7 @@ main();
 を使うことで解決できる。  
 呼び出し：`use WeakRef qw(weaken);`  
 しかし、私の環境では、呼び出せず、エラーになった。  
-※[CPANモジュール](https://metacpan.org/pod/WeakRef)として導入が必須のようだ。  
+※[CPANモジュール](https://metacpan.org/pod/WeakRef)の導入が必須のようだ。  
 
 
 <a name="objectorientedPerl4894713004two"></a>
