@@ -18232,6 +18232,7 @@ todo:
   * [オプション](#practicaluseTkwidgetscompendiumnormaltextoption)  
   * [インデックス](#practicaluseTkwidgetscompendiumnormaltextindex)  
   * [テキストタグ](#practicaluseTkwidgetscompendiumnormaltexttag)  
+  * [テキストへの挿入](#practicaluseTkwidgetscompendiumnormaltextinsert)  
 
 * オプション一覧  
   * 共通オプション一覧。  
@@ -18488,6 +18489,22 @@ todo:
     タグ名の取得。  
   * tagRanges  
     タグの適用箇所の特定。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextinsert"></a>
+##### テキストウィジェット-テキストへの挿入
+様式：
+`$text->insert(挿入場所, 挿入文字列, オプション, );`  
+
+* オプション一覧。  
+  * テキストに付加するタグ名。  
+  * もしくは、タグ名リスト。  
+  * など。  
+
+第2引数以降幾つでも追加可能だが、文字列とオプションを使う場合は常に対になっている必要がある。  
+
+存在しないタグを付けた場合、意味の無いことにはなるが、それでもタグ自体は付与されている。  
+有効にする場合は、tagConfigureで定義すること。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
