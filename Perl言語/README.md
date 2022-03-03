@@ -18233,6 +18233,7 @@ todo:
   * [インデックス](#practicaluseTkwidgetscompendiumnormaltextindex)  
   * [テキストタグ](#practicaluseTkwidgetscompendiumnormaltexttag)  
   * [テキストへの挿入](#practicaluseTkwidgetscompendiumnormaltextinsert)  
+  * [テキストからの削除](#practicaluseTkwidgetscompendiumnormaltextdelete)  
 
 * オプション一覧  
   * 共通オプション一覧。  
@@ -18505,6 +18506,14 @@ todo:
 
 存在しないタグを付けた場合、意味の無いことにはなるが、それでもタグ自体は付与されている。  
 有効にする場合は、tagConfigureで定義すること。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextdelete"></a>
+##### テキストウィジェット-テキストからの削除
+様式：
+`$text->delete( 削除開始場所, [削除終了場所], );`  
+
+削除場所の指定には、[インデックス](#practicaluseTkwidgetscompendiumnormaltextindex)を使う。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
