@@ -12903,9 +12903,9 @@ main();
 
 ```perl
 use v5.24;
-use Carp qw(croak);
 
 package Package::instance::object;
+use Carp qw(croak);
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $self = shift;
@@ -12917,12 +12917,13 @@ sub new() {
 
 sub speak() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
-	ref(my $self = shift) or warn "インスタンス限定のメソッド。";	←☆ここで区別している？
+	ref(my $self = shift) or croak "インスタンス限定のメソッド。";	←☆ここで区別している？
 
 	return "$self->[0]";
 }
 
 package Package::class::object;
+use Carp qw(croak);
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $class = shift;
@@ -12934,7 +12935,7 @@ sub new() {
 
 sub speak() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
-	ref(my $class = shift) and warn "クラス限定のメソッド。";	←☆ここで区別している？
+	ref(my $class = shift) and croak "クラス限定のメソッド。";	←☆ここで区別している？
 
 	return "$class->[0]";
 }
@@ -12948,21 +12949,15 @@ sub main() {
 
 	say $instance->speak();	# 初期値instance	←☆これを直接オブジェクト構文というようだ。
 	say $class->speak();	# クラス限定のメソッド。 at XXXX.pl line 33.	←☆インスタンス限定とどう違うの？
-							# 初期値class
-	#say Package::class::object->speak();	# Can't use string ("Package::class::object") as an ARRAY ref while "strict refs" in use at XXXX.pl line 35.
+   #say Package::class::object->speak();	# Can't use string ("Package::class::object") as an ARRAY ref while "strict refs" in use at XXXX.pl line 36.
 	say Package::class::object::speak();	# 空文字列(undef)
-	say Package::instance::object::speak();	# インスタンス限定のメソッド。 at XXXX.pl line 16.
-	#say Package::instance::object->speak();
-		# インスタンス限定のメソッド。 at XXXX.pl line 16.
-		# Can't use string ("Package::instance::object") as an ARRAY ref while "strict refs" in use at XXXX.pl line 18.
-		# よく考えたらエラーになるのは当然だった。
-		# この関数を単発で呼び出しているため、存在しない配列を参照してエラーになっている。
-		# より正確に表現するならば、リファレンス配列を利用しようとしているため、そんなものはないと怒られている。
+	say Package::instance::object::speak();	# インスタンス限定のメソッド。 at XXXX.pl line 50.
+	say Package::instance::object->speak();	# インスタンス限定のメソッド。 at XXXX.pl line 51.
 	my $new = $instance->new();
 	say $new->speak();	# 初期値instance
 	my $new = $class->new();
-	say $new->speak();	# 初期値class
-	#say Package::instance::object->speak( qw(Package::instance::object) );
+	say $new->speak();	# クラス限定のメソッド。 at XXXX.pl line 61.
+	say Package::instance::object->speak( qw(Package::instance::object) );	# 何も出力されない。
 }
 main();
 ```
@@ -12977,9 +12972,9 @@ main();
 以下、改良版？
 ```perl
 use v5.24;
-use Carp qw(croak);
 
 package Package::instance::object;
+use Carp qw(croak);
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $class = shift;
@@ -12991,8 +12986,8 @@ sub new() {
 
 sub speak() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
-	#ref(my $self = shift) or warn "インスタンス限定のメソッド。";	←☆ここで区別している？
-	defined(my $self = shift) or warn "インスタンス限定のメソッド。";#	←☆ここで区別している？
+	ref(my $self = shift) or croak "インスタンス限定のメソッド。";	←☆ここで区別している？
+	#defined(my $self = shift) or croak "インスタンス限定のメソッド。";	←☆warnにしていたのが原因だろう。
 		# インスタンス呼び出しの場合は、ref関数により真になるため警告は出ない。
 		# クラス呼び出しの場合は、ref関数により偽になるため、警告が出る。
         # todo: この区別方法で本当にあっているのか調べる。
@@ -13001,6 +12996,7 @@ sub speak() {
 }
 
 package Package::class::object;
+use Carp qw(croak);
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $class = shift;
@@ -13014,12 +13010,7 @@ sub new() {
 
 sub speak() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
-	#ref(my $class = shift) and warn "クラス限定のメソッド。";	←☆ここで区別している？
-	#defined(my $class = shift) or warn "クラス限定のメソッド。";	処理失敗。
-	#defined(my $class = shift) and warn "クラス限定のメソッド。";	←☆ここで区別している？
-		# クラス呼び出しの場合は、偽になるため警告が出る。
-		# インスタンス呼び出しの場合は、真になるがand演算子により同じく警告が出る。
-	ref(my $class = shift) or warn "クラス限定のメソッド。";#	←☆ここで区別している？
+	ref(my $class = shift) or croak "クラス限定のメソッド。";	←☆ここで区別している？
 
 	say "Package::class::object::speak($class)";
 	new();	# newでの文字列を取り出す。
@@ -13028,39 +13019,36 @@ sub speak() {
 package main;
 sub mainInstance() {
 	say '-' x 30;
-	my $instance = new Package::instance::object;
+	my $instance = new Package::instance::object;	# 古い呼び出し方。
 	say $instance->speak();		# 初期値instance
 	say Package::instance::object::speak;
-								# インスタンス限定のメソッド。 at XXXX.pl line 17.
-								# ※インスタンス生成していないため、空文字列が出力される。
+								# インスタンス限定のメソッド。 at XXXX.pl line 51.
 }
 &mainInstance();
 sub mainClassNew() {
 	say '-' x 30;
-	my $class = Package::class::object->new;#	←☆文字列を返してくるだけなので無駄な作業。
+	my $class = Package::class::object->new;	←☆文字列を返してくるだけなので無駄な作業。
 	say "$class";		# ARRAY(0x7fc6ed003610)
 	say "@$class";		# 初期値class
 	say "${$class}[0]";	# 初期値class
-	#say $class->speak();	Can't call method "speak" on unblessed reference at XXXX.pl line 16.
+	#say $class->speak();	Can't call method "speak" on unblessed reference at XXXX.pl line 61.
 }
 &mainClassNew();
 sub mainClassSpeak() {
 	say '-' x 30;
-	my $classSpeak = Package::class::object->speak();	# クラス限定のメソッド。 at XXXX.pl line 44.
-				# Package::class::object::speak(Package::class::object)
-	say $classSpeak;		# ARRAY(0x7fab7c003448)
-	say @$classSpeak;		# 初期値class
-	say ${$classSpeak}[0];	# 初期値class
+	my $classSpeak = Package::class::object->speak();	# クラス限定のメソッド。 at XXXX.pl line 66.
+	say $classSpeak;		# 出力なし(ここまで処理が来ていない)。
+	say @$classSpeak;		# 出力なし(ここまで処理が来ていない)。
+	say ${$classSpeak}[0];	# 出力なし(ここまで処理が来ていない)。
 }
 &mainClassSpeak();
 sub maincClassclass() {
 	say '-' x 30;
-	my $class = Package::class::object::speak();	# クラス限定のメソッド。 at XXXX.pl line 44.
-						# Package::class::object::speak()
-	my $instance = speak Package::class::object;	# クラス限定のメソッド。 at XXXX.pl line 44.
-						# Package::class::object::speak(Package::class::object)
-	my $instance = Package::class::object->speak();	# クラス限定のメソッド。 at XXXX.pl line 44.
-						# Package::class::object::speak(Package::class::object)
+	my $class = Package::class::object::speak();	# クラス限定のメソッド。 at XXXX.pl line 74.
+	my $instance = speak Package::class::object;	# クラス限定のメソッド。 at XXXX.pl line 75.
+						# 最初の1行目でこけているため、ここまでは本来来ない。
+	my $instance = Package::class::object->speak();	# クラス限定のメソッド。 at XXXX.pl line 77.
+						# 最初の1行目でこけているため、ここまでは本来来ない。
 }
 &maincClassclass();
 ```
@@ -13653,7 +13641,7 @@ sub output() {
 		# evalブロック内でエラーが発生した場合、if文に入ってくる。
 		# しかし、今回の判定方法であれば、エラーが発生しない場合に、if文に入ってくる。
 		# 上記の比較だけではメソッドの存在確認だけで、実際にメソッドを呼んだわけではない。
-		say "outputメソッドは継承先にある。";#	←☆継承元と言う表現が正しい？
+		say "outputメソッドは継承先にある。";	←☆継承元と言う表現が正しい？
 			# outputメソッドは継承先にある。	←☆出力された。
 			#say $pkg->SUPER::output();	←☆これで親クラスのメソッドを呼ぶ(自身を呼んでは無限ループに陥る)。
 	}
@@ -14031,7 +14019,7 @@ package main;
 sub main() {
 	my $object = Package::hashObject->new();
 	say $object->package();	# 空文字列(undef)	←☆値の取り出し。
-	$object->package('メインパッケージ');#	←☆値の代入(カプセル化により、直接渡さずに代入している)。
+	$object->package('メインパッケージ');	←☆値の代入(カプセル化により、直接渡さずに代入している)。
 	while( my( $key, $value ) = each %$object ){
 		say "$key->$value";	# package->メインパッケージ
 	}
