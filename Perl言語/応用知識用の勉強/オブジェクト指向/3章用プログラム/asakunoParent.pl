@@ -12,16 +12,24 @@ say "オブジェクト指向プログラミング-3章用(親)";
 package parent::asakuno;
 use Carp;	# パッケージ外に出した場合、利用できなくなる。
 
-sub new() {
-	my $self = shift;
-	$self = ref($self) || $self;
-
-	# インスタンス生成。
-	bless {
+{
+	my %hash = (
 		_name => undef,
 		_editor => 'vi',
 		@_,
-	}, $self;
+	);
+	sub instanceHash() {
+		return \%hash;
+	}
+}
+
+sub new() {
+	my $self = shift;
+	$self = ref($self) || $self;
+	my $instance = instanceHash();
+
+	# インスタンス生成。
+	bless $instance, $self;
 }
 
 sub readOnly() {
