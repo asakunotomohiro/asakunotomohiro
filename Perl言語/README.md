@@ -14257,6 +14257,19 @@ sub set_editor() {
 ```
 逆に、**get**とメソッド名に付けることで、設定値を呼び出すメソッドだと理解してもらえる。  
 
+<a name="objectorientedPerl4894713004threenotencapsulation"></a>
+以下、オブジェクト指向プログラミングに反したデータ取得。
+```perl
+sub main() {
+	my $object = child::tomohiro->new();
+
+	say $object->{_editor};	# vi	←☆データを直接触れるのはオブジェクト指向プログラミングに反している。
+}
+&main();
+```
+なぜか、データが裸になった状態なので、かなり危険なプログラムになっている。  
+
+
 <a name="objectorientedPerl4894713004four"></a>
 #### 第4章 配列とスカラのbless
 
