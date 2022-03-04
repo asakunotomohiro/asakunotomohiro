@@ -32,7 +32,7 @@ sub readOnly() {
 
 sub showEditor() {
 	my ($self, @tmp) = @_;
-	&readOnly;
+	&readOnly;	# この呼び出し方をすることで、引数も自動的に渡る？
 
 	return $self->{_editor};
 }
