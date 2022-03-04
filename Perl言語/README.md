@@ -14076,7 +14076,7 @@ sub set_package() {
 package Package::hashObject;
 our @ISA = qw( Package::parent );	# 継承作業。
 
-sub set_package() {#	←☆セッターではなく、インスタンス生成メソッドにすべきだったようだ。
+sub set_package() {	←☆セッターではなく、インスタンス生成メソッドにすべきだったようだ。
 	my $pkg = shift;
 
 	# 値を代入する。
