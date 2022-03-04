@@ -14244,6 +14244,18 @@ sub showEditor() {
 このやり方でも構わないが、使わない限り判断できないと言うことであり、スムースにコーディングが出来ない。  
 そのため、やり方のひとつではあるが、お勧めではない。  
 
+<a name="objectorientedPerl4894713004threesetterreadonly"></a>
+読み取り専用メソッドだと判明するのは呼び出してから判明するのは煩わしいため、最初からメソッド名で示しておけば良い。  
+と言うことで、以下のように、**set**と言う文字を付けることで、設定することがわかる。  
+```perl
+sub set_editor() {
+	my ($self, $editor, @option) = @_;
+	$self->{_editor} = $editor if $editor;
+
+	return ($self->{_editor}, );
+}
+```
+逆に、**get**とメソッド名に付けることで、設定値を呼び出すメソッドだと理解してもらえる。  
 
 <a name="objectorientedPerl4894713004four"></a>
 #### 第4章 配列とスカラのbless

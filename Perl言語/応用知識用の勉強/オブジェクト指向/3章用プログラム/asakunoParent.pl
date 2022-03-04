@@ -37,7 +37,7 @@ sub showEditor() {
 	return $self->{_editor};
 }
 
-sub editor() {
+sub set_editor() {
 	my ($self, $editor, @option) = @_;
 	$self->{_editor} = $editor if $editor;
 

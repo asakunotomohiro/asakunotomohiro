@@ -19,9 +19,9 @@ sub main() {
 	my $object = child::tomohiro->new();
 
 	say $object->showEditor();	# vi
-	$object->editor();			# 引数値が無いため、既存の設定値は変わらない。
+	$object->set_editor();			# 引数値が無いため、既存の設定値は変わらない。
 	say $object->showEditor();	# vi
-	$object->editor('秀丸エディタ');	# 引数に変更値を与える。
+	$object->set_editor('秀丸エディタ');	# 引数に変更値を与える。
 	say $object->showEditor();	# 秀丸エディタ
 	#say $object->showEditor('arg');	読み取り専用-引数不要(arg) at main.pl line 26.	←☆呼び出し元を提示する。
 }
