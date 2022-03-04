@@ -13,11 +13,6 @@ package parent::asakuno;
 sub new() {
 	my $self = shift;
 	$self = ref($self) || $self;
-#	my $data = {};	 # ハッシュ変数の準備
-
-#	$data->{_name} = undef;	# ハッシュ-名前キー設定
-#	$data->{_position} = [];	# ハッシュ-立場キー設定(値の部分を無名配列リファレンスにしている)
-#	$data->
 
 	# インスタンス生成。
 	bless {
@@ -27,6 +22,18 @@ sub new() {
 	}, $self;
 }
 
+sub showEditor() {
+	my ($self, @tmp) = @_;
+
+	return $self->{_editor};
+}
+
+sub editor() {
+	my ($self, $editor, @option) = @_;
+	$self->{_editor} = $editor if $editor;
+
+	return ($self->{_editor}, );
+}
 
 say "以上(親)。"
 # vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=perl noexpandtab:

@@ -17,15 +17,14 @@ require 'tomohiroChild.pl';
 
 sub main() {
 	my $object = child::tomohiro->new();
+
+	say $object->showEditor();	# 空文字列(undef)
+	$object->editor();
+	say $object->showEditor();	# 空文字列(undef)
+	$object->editor('秀丸エディタ');
+	say $object->showEditor();	# 秀丸エディタ
 }
 &main();
-#			オブジェクト指向プログラミング-3章用(main)
-#			オブジェクト指向プログラミング-3章用(子)
-#			オブジェクト指向プログラミング-3章用(親)
-#			以上(親)。
-#			以上(子)。
-#			以上(main)。
-
 
 
 say "以上(main)。"
