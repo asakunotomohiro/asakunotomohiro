@@ -26,6 +26,11 @@ sub main() {
 #	#say $object->showEditor('arg');	読み取り専用-引数不要(arg) at main.pl line 26.	←☆呼び出し元を提示する。
 
 	say $object->{_editor};	# vi	←☆データを直接触れるのはオブジェクト指向プログラミングに反している。
+	#say get_count();	Undefined subroutine &main::get_count called at XXXX.pl line 29.
+	#say main->get_count;	Can't locate object method "get_count" via package "main" at XXXX.pl line 30.
+	say child::tomohiro->get_count;	# 1
+	say parent::asakuno->get_count;	# 1
+	#say $object->_count;	 Can't locate object method "_count" via package "child::tomohiro" at XXXX.pl line 30.
 }
 &main();
 

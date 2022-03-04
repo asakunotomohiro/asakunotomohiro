@@ -13,23 +13,39 @@ package parent::asakuno;
 use Carp;	# パッケージ外に出した場合、利用できなくなる。
 
 {
-	my %hash = (
+	my %hash = (	# ここでの宣言はほぼ無駄。
 		_name => undef,
 		_editor => 'vi',
 		@_,
 	);
 	sub instanceHash() {
+		# ボツ関数
 		return \%hash;
 	}
-}
 
-sub new() {
-	my $self = shift;
-	$self = ref($self) || $self;
-	my $instance = instanceHash();
+	my $_count = 0;
+	sub get_count() {
+		$_count
+	}
+	my $_incrementCount = sub {
+		# クロージャにより、関数の存在を隠蔽している。
+		++$_count
+	};
 
-	# インスタンス生成。
-	bless $instance, $self;
+	sub new() {
+		my $self = shift;
+		$self = ref($self) || $self;
+#		my $instance = instanceHash();
+		$_incrementCount->();
+
+		# インスタンス生成。
+#		bless {
+#			_name => undef,
+#			_editor => 'vi',
+#			@_,
+#		}, $self;
+		bless \%hash, $self;
+	}
 }
 
 sub readOnly() {
