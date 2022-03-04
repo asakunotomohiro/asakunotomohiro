@@ -10,6 +10,8 @@ my @asakuno = qw( 朝来野 智博 朝来野智博 );
 say "オブジェクト指向プログラミング-3章用(親)";
 
 package parent::asakuno;
+use Carp;	# パッケージ外に出した場合、利用できなくなる。
+
 sub new() {
 	my $self = shift;
 	$self = ref($self) || $self;
@@ -17,13 +19,20 @@ sub new() {
 	# インスタンス生成。
 	bless {
 		_name => undef,
-		_editor => undef,
+		_editor => 'vi',
 		@_,
 	}, $self;
 }
 
+sub readOnly() {
+	my ($self, @tmp) = @_;
+
+	croak "読み取り専用-引数不要(@tmp)" if @tmp > 0;
+}
+
 sub showEditor() {
 	my ($self, @tmp) = @_;
+	&readOnly;
 
 	return $self->{_editor};
 }

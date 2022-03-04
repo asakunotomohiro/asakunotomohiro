@@ -9,6 +9,7 @@ my @asakuno = qw( 朝来野 智博 朝来野智博 );
 say "オブジェクト指向プログラミング-3章用(子)";
 
 package child::tomohiro;
+use Carp;
 BEGIN { push @INC, "."; };
 require 'asakunoParent.pl';
 our @ISA = qw( parent::asakuno );	# 継承作業。
