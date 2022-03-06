@@ -11,8 +11,9 @@ say "オブジェクト指向プログラミング-3章用(main)";
 
 package main;
 #use child::tomohiro;
+use tomohiroChild;
 #use 'tomohiroChild.pl';
-require 'tomohiroChild.pl';
+#require 'tomohiroChild.pm';
 #require "tomohiroChild.pl";
 
 sub main() {

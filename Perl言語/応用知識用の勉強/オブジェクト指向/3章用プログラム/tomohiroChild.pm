@@ -11,7 +11,9 @@ say "オブジェクト指向プログラミング-3章用(子)";
 package child::tomohiro;
 use Carp;
 BEGIN { push @INC, "."; };
-require 'asakunoParent.pl';
+#require 'asakunoParent.pl';
+#require 'asakunoParent.pm';
+use asakunoParent;
 our @ISA = qw( parent::asakuno );	# 継承作業。
 
 #sub new() {

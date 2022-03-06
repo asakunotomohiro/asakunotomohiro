@@ -3714,9 +3714,20 @@ sub hoge {
 汎用性を高める場合、限度を超える場合は使い勝手が低下してしまうため、設計をしっかり行い、役割と目的をしっかり認識して作成に取り組むこと。  
 **use**ステートメントにより、標準ディレクトリから探し出し、一致ファイルの内部コードを使えるようにする。  
 
+* 簡易目次  
+  * [ヘルプ利用方法](#practicaluseFunctionLibusehelp)  
+  * [Perlのプログラム実行順序](#practicaluseFunctionLibuseexecutionorder)  
+  * [OSごとにPathの読み替え](#practicaluseFunctionLibuseoscolonpath)  
+  * [モジュールの作成手順](#practicaluseFunctionLibusemodulecreation)  
+  * [グローバル配列変数](#practicaluseFunctionLibuseglobalarray)  
+  * [モジュール内のバージョン制御](#practicaluseFunctionLibuseversioninmodule)  
+
+
+<a name="practicaluseFunctionLibusehelp"></a>
 * モジュール  
   利用のためのヘルプ利用例）`perldoc File::Basename`  
 
+<a name="practicaluseFunctionLibuseexecutionorder"></a>
 * Perlのプログラム実行順序  
   ※以下、useでのファイル読み込み前提説明。  
   1. コンパイル  
@@ -3752,8 +3763,8 @@ sub hoge {
     催眠術だとか超スピードだとか、そんなチャチなもんじゃあ断じてねえ。
     もっと恐ろしいものの片鱗を味わったぜ・・・。
 
+<a name="practicaluseFunctionLibuseoscolonpath"></a>
 * OSごとに、**::** を適切なPathに置き換える。  
-  利用している最中の出来事に関係するため、開発に影響ない？  
   利用例）`use Database::Access::Control;`  
   以下のように書き換わる。  
   * Unix・Linux・OS/2  
@@ -3765,6 +3776,7 @@ sub hoge {
   * VMS  
     `[Database:Access]Control.pm`  
 
+<a name="practicaluseFunctionLibusemodulecreation"></a>
 * モジュールの作成手順  
   1. モジュールの配置場所の決定。  
      `~/Hoge/`など？  
@@ -3787,6 +3799,7 @@ sub hoge {
      `1;`  
      ※真になれば何でも構わないが、慣例的に**1**を使う(固定文字列と思うべし)。  
 
+<a name="practicaluseFunctionLibuseglobalarray"></a>
 * グローバル配列変数  
   * **@INC**  
     以下を変更もしくは、追加できる。  
@@ -3795,6 +3808,7 @@ sub hoge {
   * import文  
     **import**と言うサブルーチンから探し出し、使う。  
 
+<a name="practicaluseFunctionLibuseversioninmodule"></a>
 * モジュール内のバージョン制御  
   * 使うモジュールのバージョン指定。  
     `use Database::Access::Control 1.20;`  
@@ -3850,6 +3864,18 @@ sub xxxyyyzzz {
 呼び出し側のプログラムからパッケージを呼び出すことで使えるようになる？(`import パッケージ名;`)  
 しかし、それではパッケージ名を知っておく必要が出てくるため、オブジェクト指向の考え方から遠ざかる。  
 どうやって回避する？  
+
+作成例）  
+abc.pm  
+　　package def::ghi;  
+　　sub jkl() {};  
+
+呼び出し例）  
+main.pl  
+　　use abc;	←☆ファイル名を指定する。  
+　　def::ghi->jkl();	←☆パッケージ名及び関数名の組み合わせで使う。  
+
+※通常は、上記のように、ファイル名・パッケージ名を分けない。  
 
 
 #### useモジュールの実体
