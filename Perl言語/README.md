@@ -18234,6 +18234,7 @@ todo:
   * [テキストタグ](#practicaluseTkwidgetscompendiumnormaltexttag)  
   * [テキストへの挿入](#practicaluseTkwidgetscompendiumnormaltextinsert)  
   * [テキストからの削除](#practicaluseTkwidgetscompendiumnormaltextdelete)  
+  * [テキストからの取り出し](#practicaluseTkwidgetscompendiumnormaltextget)  
 
 * オプション一覧  
   * 共通オプション一覧。  
@@ -18514,6 +18515,14 @@ todo:
 `$text->delete( 削除開始場所, [削除終了場所], );`  
 
 削除場所の指定には、[インデックス](#practicaluseTkwidgetscompendiumnormaltextindex)を使う。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextget"></a>
+##### テキストウィジェット-テキストからの取り出し
+様式：
+`$string = $text->get( 取り出し開始位置, [取り出し終了位置], );`  
+
+※取り出し開始位置は、取り出し終了位置より小さい値を指定する必要がある。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
