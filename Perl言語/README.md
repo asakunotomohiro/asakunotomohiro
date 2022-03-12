@@ -18235,6 +18235,7 @@ todo:
   * [テキストへの挿入](#practicaluseTkwidgetscompendiumnormaltextinsert)  
   * [テキストからの削除](#practicaluseTkwidgetscompendiumnormaltextdelete)  
   * [テキストからの取り出し](#practicaluseTkwidgetscompendiumnormaltextget)  
+  * [インデックス値の変換](#practicaluseTkwidgetscompendiumnormaltextindexconversion)  
 
 * オプション一覧  
   * 共通オプション一覧。  
@@ -18523,6 +18524,13 @@ todo:
 `$string = $text->get( 取り出し開始位置, [取り出し終了位置], );`  
 
 ※取り出し開始位置は、取り出し終了位置より小さい値を指定する必要がある。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindexconversion"></a>
+##### テキストウィジェット-インデックス値の変換
+様式：
+`$newvalue = $text->index( インデックス );`  
+戻り値：n行目のm番目の位置を戻す(n.m)。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
