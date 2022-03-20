@@ -11,9 +11,10 @@ say "オブジェクト指向プログラミング-3章用(親)";
 
 package parent::asakuno;
 use Carp;	# パッケージ外に出した場合、利用できなくなる。
+use vars '$AUTOLOAD';	# strictの検査対象外。
 
 {
-	my %hash = (	# ここでの宣言はほぼ無駄。
+	my %hash = (	# ここでの宣言はほぼ無駄(機能していない？)。
 		_name => undef,
 		_editor => 'vi',
 		@_,
@@ -21,6 +22,20 @@ use Carp;	# パッケージ外に出した場合、利用できなくなる。
 	sub instanceHash() {
 		# ボツ関数
 		return \%hash;
+	}
+
+	sub AUTOLOAD() {
+		# ここでゲッターメソッドを定義する。
+		#my $self = @_;	# 引数1つを渡すのでは失敗する。	←☆そんなことなかったどころか、@_では失敗する。
+		my $self = shift;
+
+		#say "呼び出しメソッド名：$AUTOLOAD";
+		$AUTOLOAD =~ /.*::get(_\w+)/	# 属性名取りだし。
+			or croak "メソッドが存在しない：$AUTOLOAD";
+		exists $self->{$1}	# 属性を探す。
+			or croak "属性が存在しない：$1";
+
+		return $self->{$1};	# 属性を返す。
 	}
 
 	my $_count = 0;

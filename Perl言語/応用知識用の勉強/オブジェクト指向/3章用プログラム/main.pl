@@ -32,6 +32,12 @@ sub main() {
 	say child::tomohiro->get_count;	# 1
 	say parent::asakuno->get_count;	# 1
 	#say $object->_count;	 Can't locate object method "_count" via package "child::tomohiro" at XXXX.pl line 30.
+
+	say '-' x 30;
+	#say $object->get_name();
+			# メソッドが存在しない：child::tomohiro::exist at main.pl line 37.
+			#	このメッセージが出力されるのは、AUTOLOADメソッドが走っているからであり、気にする必要は無い。
+	say $object->get_editor();	# vi	←☆こんなメソッドは存在しない(AUTOLOADメソッドで自動生成されている)。
 }
 &main();
 

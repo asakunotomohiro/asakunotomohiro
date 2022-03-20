@@ -16,6 +16,10 @@ BEGIN { push @INC, "."; };
 use asakunoParent;
 our @ISA = qw( parent::asakuno );	# 継承作業。
 
+sub DESTROY() {
+	'プログラム終了。';
+}
+
 #sub new() {
 #	my $self = shift;
 #	$self = ref($self) || $self;
