@@ -18237,6 +18237,8 @@ todo:
   * [テキストからの取り出し](#practicaluseTkwidgetscompendiumnormaltextget)  
   * [インデックス値の変換](#practicaluseTkwidgetscompendiumnormaltextindexconversion)  
   * [インデックス値の比較](#practicaluseTkwidgetscompendiumnormaltextindexcomparison)  
+  * [インデックス値の比較](#practicaluseTkwidgetscompendiumnormaltextindexcomparison)  
+  * [インデックス箇所の表示](#practicaluseTkwidgetscompendiumnormaltextindexexpression)  
 
 * オプション一覧  
   * 共通オプション一覧。  
@@ -18539,9 +18541,6 @@ todo:
 様式：
 `$text->compare( インデックス1, 演算子, インデックス2 );`  
 
-条件が成立する場合は1を返す。  
-条件不成立の場合は0を返す。  
-
 |演算子|意味|
 |------|----|
 |**<**|
@@ -18549,6 +18548,17 @@ todo:
 |**==**|
 |**>=**|
 |**!=**|
+
+条件が成立する場合は1を返す。  
+条件不成立の場合は0を返す。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindexexpression"></a>
+##### テキストウィジェット-インデックス箇所の表示
+様式：
+`$text->see( インデックス );`  
+
+インデックスを含むテキスト部分をテキストウィジェットに表示させることができる。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
