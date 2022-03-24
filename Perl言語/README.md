@@ -18239,6 +18239,7 @@ todo:
   * [インデックス値の比較](#practicaluseTkwidgetscompendiumnormaltextindexcomparison)  
   * [インデックス値の比較](#practicaluseTkwidgetscompendiumnormaltextindexcomparison)  
   * [インデックス箇所の表示](#practicaluseTkwidgetscompendiumnormaltextindexexpression)  
+  * [文字の大きさの取得](#practicaluseTkwidgetscompendiumnormaltextcharactersize)  
 
 * オプション一覧  
   * 共通オプション一覧。  
@@ -18559,6 +18560,16 @@ todo:
 `$text->see( インデックス );`  
 
 インデックスを含むテキスト部分をテキストウィジェットに表示させることができる。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextcharactersize"></a>
+##### テキストウィジェット-文字の大きさの取得
+様式：
+`my ( $x, $y, $w, $h ) = $text->bbox( インデックス );`  
+
+インデックスの位置にある文字を囲むボックス(バウンディングボックス)を表す4つの要素からなるリストを取得する。  
+**$x**・**$y**は、左上隅のx座標とy座標であり、**$w**・**$h**はボックスの幅と高さである。  
+また、バウンディングボックスは、表示されている文字のみを表すため、戻り(リスト)値もそれが反映された値になっている。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
