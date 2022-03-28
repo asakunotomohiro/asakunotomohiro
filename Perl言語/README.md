@@ -18240,6 +18240,7 @@ todo:
   * [インデックス値の比較](#practicaluseTkwidgetscompendiumnormaltextindexcomparison)  
   * [インデックス箇所の表示](#practicaluseTkwidgetscompendiumnormaltextindexexpression)  
   * [文字の大きさの取得](#practicaluseTkwidgetscompendiumnormaltextcharactersize)  
+  * [行情報の取得](#practicaluseTkwidgetscompendiumnormaltextrowinformation)  
 
 * オプション一覧  
   * 共通オプション一覧。  
@@ -18570,6 +18571,25 @@ todo:
 インデックスの位置にある文字を囲むボックス(バウンディングボックス)を表す4つの要素からなるリストを取得する。  
 **$x**・**$y**は、左上隅のx座標とy座標であり、**$w**・**$h**はボックスの幅と高さである。  
 また、バウンディングボックスは、表示されている文字のみを表すため、戻り(リスト)値もそれが反映された値になっている。  
+一部が隠れている部分も取得する場合は、[lineinfo](#practicaluseTkwidgetscompendiumnormaltextrowinformation)を使うこと。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextrowinformation"></a>
+##### テキストウィジェット-行情報の取得
+様式：
+`my ( $x, $y, $w, $h, $base) = $text->lineinfo( インデックス );`  
+
+行の領域を取得する。  
+
+* 取得内容は5種類。  
+  * 左上隅のx座標  
+  * 左上隅のy座標  
+  * 領域の幅  
+  * 領域の高さ  
+  * 行のベースラインの位置(y座標`$y`からの距離)  
+
+[bbox](#practicaluseTkwidgetscompendiumnormaltextcharactersize)と異なり、一部が隠れている文字も隠れていないことを前提で取得する。  
+しかし、全て隠れている場合は、空のリストが取得される。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
