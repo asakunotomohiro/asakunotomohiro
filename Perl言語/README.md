@@ -18241,6 +18241,7 @@ todo:
   * [インデックス箇所の表示](#practicaluseTkwidgetscompendiumnormaltextindexexpression)  
   * [文字の大きさの取得](#practicaluseTkwidgetscompendiumnormaltextcharactersize)  
   * [行情報の取得](#practicaluseTkwidgetscompendiumnormaltextrowinformation)  
+  * [テキストの検索](#practicaluseTkwidgetscompendiumnormaltextpatternsearch)  
 
 * オプション一覧  
   * 共通オプション一覧。  
@@ -18590,6 +18591,31 @@ todo:
 
 [bbox](#practicaluseTkwidgetscompendiumnormaltextcharactersize)と異なり、一部が隠れている文字も隠れていないことを前提で取得する。  
 しかし、全て隠れている場合は、空のリストが取得される。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextpatternsearch"></a>
+##### テキストウィジェット-テキストの検索
+様式：
+`my $index = $text->search( [強制パターン], パターン, インデックス, [ストップインデックス] );`  
+
+* 引数  
+  * 強制パターン  
+    `--`を指定することで、これ以降をパターンとし認識する。  
+    ※通常は、**-** で始まる場合、スイッチ扱いになる。  
+  * -forwards  
+    指定インデックスから順方向に検索する。  
+    デフォルトの挙動。  
+  * -backwards  
+    指定インデックスから逆順方向に検索する。  
+  * -exact  
+    テキストとパターンが完全一致する。  
+    デフォルトの挙動。  
+  * -regexp  
+    パターンを正規表現とする。  
+  * -nocase  
+    パターンとテキストを大小文字区別せずに検索する。  
+  * -count => リファレンス変数  
+    マッチした文字数がこの変数に代入される。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
