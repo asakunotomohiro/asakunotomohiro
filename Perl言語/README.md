@@ -18242,6 +18242,7 @@ todo:
   * [文字の大きさの取得](#practicaluseTkwidgetscompendiumnormaltextcharactersize)  
   * [行情報の取得](#practicaluseTkwidgetscompendiumnormaltextrowinformation)  
   * [テキストの検索](#practicaluseTkwidgetscompendiumnormaltextpatternsearch)  
+  * [スクロール](#practicaluseTkwidgetscompendiumnormaltextscroll)  
 
 * オプション一覧  
   * 共通オプション一覧。  
@@ -18616,6 +18617,17 @@ todo:
     パターンとテキストを大小文字区別せずに検索する。  
   * -count => リファレンス変数  
     マッチした文字数がこの変数に代入される。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextscroll"></a>
+##### テキストウィジェット-スクロール
+[スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)を付けることができる。  
+
+* スクロールバー  
+  * xview  
+    水平方向  
+  * yview  
+    垂直方向  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
