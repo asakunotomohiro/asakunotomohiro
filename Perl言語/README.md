@@ -18243,6 +18243,7 @@ todo:
   * [行情報の取得](#practicaluseTkwidgetscompendiumnormaltextrowinformation)  
   * [テキストの検索](#practicaluseTkwidgetscompendiumnormaltextpatternsearch)  
   * [スクロール](#practicaluseTkwidgetscompendiumnormaltextscroll)  
+  * [マーク](#practicaluseTkwidgetscompendiumnormaltextmarkseries)  
 
 * オプション一覧  
   * 共通オプション一覧。  
@@ -18368,7 +18369,7 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormaltextindex"></a>
 ##### テキストウィジェット-インデックス
-基本インデックスを元に、何文字分の前後・単語の先頭などを[修飾子](#practicaluseTkwidgetscompendiumnormaltextindex)の指定により、細かい位置取りができる。  
+基本インデックスを元に、何文字分の前後・単語の先頭などを[修飾子](#practicaluseTkwidgetscompendiumnormaltextindexqualifier)の指定により、細かい位置取りができる。  
 基本インデックスとは、行数(**n**)と文字数(**m**)の2次元で指定する。  
 
 <a name="practicaluseTkwidgetscompendiumnormaltextindexbaseindex"></a>
@@ -18392,7 +18393,7 @@ todo:
   * **$image**
     テキストウィジェットに埋め込まれた$imageの位置を指す。  
 
-<a name="practicaluseTkwidgetscompendiumnormaltextindex"></a>
+<a name="practicaluseTkwidgetscompendiumnormaltextindexqualifier"></a>
 * 修飾子。  
   todo: 実際に触ってみなければ理解できない。  
   * **+|-**(オプション)
@@ -18628,6 +18629,23 @@ todo:
     水平方向  
   * yview  
     垂直方向  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkseries"></a>
+##### テキストウィジェット-マーク
+テキストウィジェットの場所を参照する方法のひとつ。  
+
+* テキストの参照方法。  
+  * [インデックス](#practicaluseTkwidgetscompendiumnormaltextindex)※既出。  
+    文字を指す。  
+  * [テキストタグ](#practicaluseTkwidgetscompendiumnormaltexttag)※既出。  
+    特定の文字や文字列を指す。  
+    注：文字を削除した場合、それに紐付いたタグも消える。  
+  * マーク(今回の解説対象)。  
+
+マークを付けた後は、インデックスとして利用できる。  
+そして、文字の削除にかかわらず、場所に付けるのがマークになるため、そこに残る。  
+また、文字の左右のどちらを指し示すのかはグラビティによって決まる。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
