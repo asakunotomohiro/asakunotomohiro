@@ -18647,6 +18647,21 @@ todo:
 そして、文字の削除にかかわらず、場所に付けるのがマークになるため、そこに残る。  
 また、文字の左右のどちらを指し示すのかはグラビティによって決まる。  
 
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkgravity"></a>
+###### マーク-グラビティの設定と取得
+設定する場合は、左右のどちらかを指定する。  
+
+様式：
+`$text->markGravity( マーク名, 左右 );`  
+
+取得する場合は、左右の指定をしない。  
+
+* 左右名  
+  * 左  
+    left  
+  * 右  
+    right  
+
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
 #### スケールウィジェット
