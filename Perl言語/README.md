@@ -18679,6 +18679,14 @@ todo:
 `$text->markSet( マーク名, インデックス );`  
 
 
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkunset"></a>
+###### マーク-削除
+マークを削除し、インデックスとの紐付けも外すには、**markUnset**メソッドを使う。  
+
+様式：
+`$text->markUnset( マーク名, [マーク名, マーク名, ・・・, ] );`  
+
+
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
 #### スケールウィジェット
 様式：
