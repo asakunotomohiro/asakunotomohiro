@@ -18663,6 +18663,14 @@ todo:
     right  
 
 
+<a name="practicaluseTkwidgetscompendiumnormaltextmarknames"></a>
+###### マーク-マーク名の取得
+マーク一覧の取得には、**markNames**メソッドを使う。  
+
+様式：
+`my @names = $text->markNames();`  
+
+
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
 #### スケールウィジェット
 様式：
