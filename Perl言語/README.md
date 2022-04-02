@@ -18243,6 +18243,7 @@ todo:
   * [行情報の取得](#practicaluseTkwidgetscompendiumnormaltextrowinformation)  
   * [テキストの検索](#practicaluseTkwidgetscompendiumnormaltextpatternsearch)  
   * [スクロール](#practicaluseTkwidgetscompendiumnormaltextscroll)  
+  * [マーク](#practicaluseTkwidgetscompendiumnormaltextmarkseries)  
 
 * オプション一覧  
   * 共通オプション一覧。  
@@ -18368,7 +18369,7 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormaltextindex"></a>
 ##### テキストウィジェット-インデックス
-基本インデックスを元に、何文字分の前後・単語の先頭などを[修飾子](#practicaluseTkwidgetscompendiumnormaltextindex)の指定により、細かい位置取りができる。  
+基本インデックスを元に、何文字分の前後・単語の先頭などを[修飾子](#practicaluseTkwidgetscompendiumnormaltextindexqualifier)の指定により、細かい位置取りができる。  
 基本インデックスとは、行数(**n**)と文字数(**m**)の2次元で指定する。  
 
 <a name="practicaluseTkwidgetscompendiumnormaltextindexbaseindex"></a>
@@ -18392,7 +18393,7 @@ todo:
   * **$image**
     テキストウィジェットに埋め込まれた$imageの位置を指す。  
 
-<a name="practicaluseTkwidgetscompendiumnormaltextindex"></a>
+<a name="practicaluseTkwidgetscompendiumnormaltextindexqualifier"></a>
 * 修飾子。  
   todo: 実際に触ってみなければ理解できない。  
   * **+|-**(オプション)
@@ -18628,6 +18629,62 @@ todo:
     水平方向  
   * yview  
     垂直方向  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkseries"></a>
+##### テキストウィジェット-マーク
+テキストウィジェットの場所を参照する方法のひとつ。  
+
+* テキストの参照方法。  
+  * [インデックス](#practicaluseTkwidgetscompendiumnormaltextindex)※既出。  
+    文字を指す。  
+  * [テキストタグ](#practicaluseTkwidgetscompendiumnormaltexttag)※既出。  
+    特定の文字や文字列を指す。  
+    注：文字を削除した場合、それに紐付いたタグも消える。  
+  * マーク(今回の解説対象)。  
+
+マークを付けた後は、インデックスとして利用できる。  
+そして、文字の削除にかかわらず、場所に付けるのがマークになるため、そこに残る。  
+また、文字の左右のどちらを指し示すのかはグラビティによって決まる。  
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkgravity"></a>
+###### マーク-グラビティの設定と取得
+設定する場合は、左右のどちらかを指定する。  
+
+様式：
+`$text->markGravity( マーク名, 左右 );`  
+
+取得する場合は、左右の指定をしない。  
+
+* 左右名  
+  * 左  
+    left  
+  * 右  
+    right  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarknames"></a>
+###### マーク-マーク名の取得
+マーク一覧の取得には、**markNames**メソッドを使う。  
+
+様式：
+`my @names = $text->markNames();`  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkset"></a>
+###### マーク-生成
+マークの生成として、インデックスに紐付けるには、**markSet**メソッドを使う。  
+
+様式：
+`$text->markSet( マーク名, インデックス );`  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkunset"></a>
+###### マーク-削除
+マークを削除し、インデックスとの紐付けも外すには、**markUnset**メソッドを使う。  
+
+様式：
+`$text->markUnset( マーク名, [マーク名, マーク名, ・・・, ] );`  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
