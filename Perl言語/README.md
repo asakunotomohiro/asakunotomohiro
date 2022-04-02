@@ -18671,6 +18671,14 @@ todo:
 `my @names = $text->markNames();`  
 
 
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkset"></a>
+###### マーク-生成
+マークの生成として、インデックスに紐付けるには、**markSet**メソッドを使う。  
+
+様式：
+`$text->markSet( マーク名, インデックス );`  
+
+
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
 #### スケールウィジェット
 様式：
