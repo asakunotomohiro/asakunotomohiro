@@ -18695,6 +18695,23 @@ todo:
 利用様式：
 `$text->windowCreate( インデックス, -window => $widget, オプション );`  
 
+* オプション一覧。  
+  ※先頭のハイフン記号省略。  
+  * align => 場所  
+    * 場所  
+      * baseline  
+      * bottom  
+      * center  
+      * top  
+  * padx => 方向  
+    x方向に対してウィジェットの周囲に余白を追加する。  
+  * pady => 方向  
+    y方向に対してウィジェットの周囲に余白を追加する。  
+  * stretch => 0 | 1  
+    真の場合：ウィジェットは行の高さを一致するように上下方向に伸ばされる。  
+  * window => $widget  
+    ウィジェットのリファレンスを指定する。  
+
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
 #### スケールウィジェット
