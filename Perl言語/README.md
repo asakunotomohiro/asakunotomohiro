@@ -18244,6 +18244,7 @@ todo:
   * [テキストの検索](#practicaluseTkwidgetscompendiumnormaltextpatternsearch)  
   * [スクロール](#practicaluseTkwidgetscompendiumnormaltextscroll)  
   * [マーク](#practicaluseTkwidgetscompendiumnormaltextmarkseries)  
+  * [ウィジェットの埋め込み](#practicaluseTkwidgetscompendiumnormaltextembedded)  
 
 * オプション一覧  
   * 共通オプション一覧。  
@@ -18685,6 +18686,14 @@ todo:
 
 様式：
 `$text->markUnset( マーク名, [マーク名, マーク名, ・・・, ] );`  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextembedded"></a>
+##### テキストウィジェット-ウィジェットの埋め込み
+宣言様式：
+`$widget = $text->Widget();`  
+利用様式：
+`$text->windowCreate( インデックス, -window => $widget, オプション );`  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
