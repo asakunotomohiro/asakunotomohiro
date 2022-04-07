@@ -18692,8 +18692,11 @@ todo:
 ##### テキストウィジェット-ウィジェットの埋め込み
 宣言様式：
 `$widget = $text->Widget();`  
-利用様式：
+利用様式(ウィジェットの中にウィジェットを作る)：
 `$text->windowCreate( インデックス, -window => $widget, オプション );`  
+
+windowCreateメソッドで埋め込んだウィジェット型の確認様式：
+`@types = $text->windowNames();`  
 
 * オプション一覧。  
   ※先頭のハイフン記号省略。  
