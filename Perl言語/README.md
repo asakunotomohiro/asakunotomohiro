@@ -18698,6 +18698,10 @@ todo:
 windowCreateメソッドで埋め込んだウィジェット型の確認様式：
 `@types = $text->windowNames();`  
 
+windowCreateメソッドで埋め込んだウィジェットの設定値取得様式：
+`$value = $text->windowCget( インデックス, オプション );`  
+※当たり前だが、インデックスを知っておく必要がある。  
+
 * オプション一覧。  
   ※先頭のハイフン記号省略。  
   * align => 場所  
