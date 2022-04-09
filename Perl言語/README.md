@@ -18244,6 +18244,7 @@ todo:
   * [テキストの検索](#practicaluseTkwidgetscompendiumnormaltextpatternsearch)  
   * [スクロール](#practicaluseTkwidgetscompendiumnormaltextscroll)  
   * [マーク](#practicaluseTkwidgetscompendiumnormaltextmarkseries)  
+  * [ウィジェットの埋め込み](#practicaluseTkwidgetscompendiumnormaltextembedded)  
 
 * オプション一覧  
   * 共通オプション一覧。  
@@ -18685,6 +18686,42 @@ todo:
 
 様式：
 `$text->markUnset( マーク名, [マーク名, マーク名, ・・・, ] );`  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextembedded"></a>
+##### テキストウィジェット-ウィジェットの埋め込み
+宣言様式：
+`$widget = $text->Widget();`  
+利用様式(ウィジェットの中にウィジェットを作る)：
+`$text->windowCreate( インデックス, -window => $widget, オプション );`  
+
+windowCreateメソッドで埋め込んだウィジェット型の確認様式：
+`@types = $text->windowNames();`  
+
+windowCreateメソッドで埋め込んだウィジェットの設定値取得様式：
+`$value = $text->windowCget( インデックス, オプション );`  
+※当たり前だが、インデックスを知っておく必要がある。  
+
+windowCreateメソッドで埋め込んだウィジェットの設定値変更様式：
+`$text->windowConfigure( インデックス, オプション => 値, ・・・, );`  
+※オプションは、以下に限定されている(ウィジェットを直接変更する場合は`$widget->configure()`)。  
+
+* オプション一覧。  
+  ※先頭のハイフン記号省略。  
+  * align => 場所  
+    * 場所  
+      * baseline  
+      * bottom  
+      * center  
+      * top  
+  * padx => 方向  
+    x方向に対してウィジェットの周囲に余白を追加する。  
+  * pady => 方向  
+    y方向に対してウィジェットの周囲に余白を追加する。  
+  * stretch => 0 | 1  
+    真の場合：ウィジェットは行の高さを一致するように上下方向に伸ばされる。  
+  * window => $widget  
+    ウィジェットのリファレンスを指定する。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
