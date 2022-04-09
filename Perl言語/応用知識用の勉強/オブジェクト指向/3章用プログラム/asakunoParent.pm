@@ -23,6 +23,9 @@ use vars '$AUTOLOAD';	# strictの検査対象外。
 		# ボツ関数
 		return \%hash;
 	}
+	sub _accessible() {
+		exists $hash{$_[1]};
+	}
 
 	sub AUTOLOAD() {
 		# ここでゲッターメソッドを定義する。
@@ -31,9 +34,12 @@ use vars '$AUTOLOAD';	# strictの検査対象外。
 
 		#say "呼び出しメソッド名：$AUTOLOAD";
 		$AUTOLOAD =~ /.*::get(_\w+)/	# 属性名取りだし。
-			or croak "メソッドが存在しない：$AUTOLOAD";
-		exists $self->{$1}	# 属性を探す。
-			or croak "属性が存在しない：$1";
+			or croak "メソッドが存在しない：$AUTOLOAD";	# getから始まらないメソッドの場合に呼び出される(hoge)。
+#		exists $self->{$1}	# 属性を探す。
+#			or croak "属性が存在しない：$1";
+		$self->_accessible($1)	# getから始まるがそれ以降に存在しない変数の場合に呼び出される(例：get_hoge)。
+			or croak "属性発見できず($1)。";
+		$self->{_read_count}++;	# 本メソッドの呼び出し回数を数える。  
 
 		return $self->{$1};	# 属性を返す。
 	}

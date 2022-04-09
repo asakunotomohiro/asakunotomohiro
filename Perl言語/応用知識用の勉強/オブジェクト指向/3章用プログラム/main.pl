@@ -38,6 +38,10 @@ sub main() {
 			# メソッドが存在しない：child::tomohiro::exist at main.pl line 37.
 			#	このメッセージが出力されるのは、AUTOLOADメソッドが走っているからであり、気にする必要は無い。
 	say $object->get_editor();	# vi	←☆こんなメソッドは存在しない(AUTOLOADメソッドで自動生成されている)。
+	say $object->_accessible();	# 空文字列(undef)
+#	say $object->get_hoge();	# 属性発見できず(_hoge)。 at main.pl line 42.
+#	say $object->_read_count();	# メソッドが存在しない：child::tomohiro::_read_count at main.pl line 43.
+	say $object->get_read_count();	# 2
 }
 &main();
 

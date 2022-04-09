@@ -14123,6 +14123,10 @@ main();
 
 以下、ゲッターの自動生成により、値を取り出すだけならば、自動化できる。
 ```perl
+sub _accessible() {
+	exists $hash{$_[1]};
+}
+
 sub AUTOLOAD() {
 	# ここでゲッターメソッドを定義する。
 	my $self = shift;
@@ -14130,8 +14134,11 @@ sub AUTOLOAD() {
 	#say "呼び出しメソッド名：$AUTOLOAD";
 	$AUTOLOAD =~ /.*::get(_\w+)/	# 変数名取りだし。
 		or croak "メソッドが存在しない：$AUTOLOAD";
-	exists $self->{$1}	# 属性を探す(変数の存在確認)。
-		or croak "属性が存在しない：$1";
+	# exists $self->{$1}	# 属性を探す(変数の存在確認)。
+	# 	or croak "属性が存在しない：$1";
+	$self->_accessible($1)	# getから始まるがそれ以降に存在しない変数の場合に呼び出される(例：get_hoge)。
+		or croak "属性発見できず($1)。";
+	$self->{_read_count}++;	# 本メソッドの呼び出し回数を数える。  
 
 	return $self->{$1};	# 値を返す。
 }
