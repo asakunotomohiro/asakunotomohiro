@@ -15072,7 +15072,7 @@ sub guiPlace() {
   * [ ] [スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)  
   * [x] [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)2022/02/17  
   * [ ] [リストボックス](#practicaluseTkwidgetscompendiumnormallistbox)  
-  * [ ] [テキスト](#practicaluseTkwidgetscompendiumnormaltext)  
+  * [x] [テキスト](#practicaluseTkwidgetscompendiumnormaltext)2022/04/10  
   * [x] [スケール](#practicaluseTkwidgetscompendiumnormalscale)2022/02/18  
   * [ ] [フレーム](#practicaluseTkwidgetscompendiumnormalframe)  
     目に見えないが、多数のウィジェットを区切るために用いる(配置に使う)。  
@@ -18220,9 +18220,142 @@ todo:
 #### テキストウィジェット
 様式：
 `$mainWindow->Text( オプションなど )->packなど;`  
+`my $text = $mainWindow->Scrolled('Text')->packなど;`  
 
-ウィジェットの説明。  
 見映えの種類には、[ファイルセレクトウィジェット](#practicaluseTkwidgetscompendiumnormalfileselect)がある。  
+今回のウィジェットには、他のウィジェットを付けることもできる。  
+要は、テキスト表示のためのウィジェットだけに収まらず、予想以上に幅広い用途への応用力を持っている。  
+そして、[スクロールウィジェット](#practicaluseTkwidgetscompendiumnormalscrolled)との組み合わせにより、小さいウィンドウのまま大量の文字列を格納することができる(目的の場所に移動するにはスクロールが必要)。  
+スクロールウィジェットから生成したテキストウィジェットへの文字列挿入は、`$text->insert('end', '文字列');`などになる(**end**部分は任意の場所にできる)。  
+
+<a name="practicaluseTkwidgetscompendiumnormaltextsmallContents"></a>
+* 小さい目次。  
+  * [オプション](#practicaluseTkwidgetscompendiumnormaltextoption)  
+  * [インデックス](#practicaluseTkwidgetscompendiumnormaltextindex)  
+  * [テキストタグ](#practicaluseTkwidgetscompendiumnormaltexttag)  
+  * [テキストへの挿入](#practicaluseTkwidgetscompendiumnormaltextinsert)  
+  * [テキストからの削除](#practicaluseTkwidgetscompendiumnormaltextdelete)  
+  * [テキストからの取り出し](#practicaluseTkwidgetscompendiumnormaltextget)  
+  * [インデックス値の変換](#practicaluseTkwidgetscompendiumnormaltextindexconversion)  
+  * [インデックス値の比較](#practicaluseTkwidgetscompendiumnormaltextindexcomparison)  
+  * [インデックス値の比較](#practicaluseTkwidgetscompendiumnormaltextindexcomparison)  
+  * [インデックス箇所の表示](#practicaluseTkwidgetscompendiumnormaltextindexexpression)  
+  * [文字の大きさの取得](#practicaluseTkwidgetscompendiumnormaltextcharactersize)  
+  * [行情報の取得](#practicaluseTkwidgetscompendiumnormaltextrowinformation)  
+  * [テキストの検索](#practicaluseTkwidgetscompendiumnormaltextpatternsearch)  
+  * [スクロール](#practicaluseTkwidgetscompendiumnormaltextscroll)  
+  * [マーク](#practicaluseTkwidgetscompendiumnormaltextmarkseries)  
+  * [ウィジェットの埋め込み](#practicaluseTkwidgetscompendiumnormaltextembedded)  
+  * [内部デバッグフラグ](#practicaluseTkwidgetscompendiumnormaltextdebugflag)  
+
+* オプション一覧  
+  * 共通オプション一覧。  
+    * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
+      テキストへのフォント設定(テキストタグを用いない場合に適用される)。  
+    * wraplength
+      1行分の表示可能最大文字数の設定。  
+    * anchor
+      文字列の表示位置の指定設定。  
+    * justify
+      段落書式属性設定。  
+    * [padx](#practicaluseTkwidgetscompendiumnormalbuttonoptionpadx)  
+      テキストとウィジェット枠の左右に余白を設ける設定。  
+    * [pady](#practicaluseTkwidgetscompendiumnormalbuttonoptionpady)  
+      テキストとウィジェット枠の上下に余白を設ける設定。  
+    * text
+      通常のテキスト表示設定。  
+    * textvariable
+      再描画用テキスト表示設定。  
+    * underline
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * bitmap
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+    * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
+      ウィジェット枠の種類設定。  
+      デフォルト値sunken。  
+    * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
+      ウィジェット枠の太さ設定。  
+    * [cursor](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * [height](#practicaluseTkwidgetscompendiumnormalbuttonoptionheight)  
+      ウィジェットの高さ設定。  
+      デフォルト値24。  
+    * [width](#practicaluseTkwidgetscompendiumnormalbuttonoptionwidth)  
+      ウィジェットの幅設定(文字単位で決める)。  
+      デフォルト値80。  
+    * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
+      表示テキストの色設定。  
+    * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
+      テキストの背景色設定。  
+    * [highlightthickness](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightthickness)  
+      ウィジェット枠の強調表示用太さ設定。  
+      デフォルト値2。  
+    * [highlightcolor](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor)  
+      強調表示枠のフォーカス用色設定(フォーカス有り)。  
+    * [highlightbackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightbackground)  
+      強調表示枠の非フォーカス用色設定(フォーカス無し)。  
+    * activeforeground
+      マウスオーバー用文字色設定。  
+    * activebackground
+      マウスオーバー用背景色設定。  
+    * disabledforeground
+      ウィジェット無効時の表示テキスト色設定。  
+    * [state](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)  
+      反応状態の設定(操作可能かどうかを決める。不可の場合insertメソッドも利用不可)。  
+      デフォルト値normal。  
+    * [takefocus](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)  
+      フォーカス所持可否設定。  
+      デフォルト値undef。  
+  * exportselection  
+    選択文字列がウィンドウシステムのクリップボードに書き出す設定。  
+    デフォルト値1。  
+  * insertbackground  
+    入力カーソルの色設定。  
+  * insertborderwidth  
+    入力カーソル枠の太さ設定。  
+  * insertwidth  
+    入力カーソル幅の設定。  
+  * insertontime  
+    入力カーソル点滅時の点時間設定。  
+    デフォルト値600。  
+  * insertofftime  
+    入力カーソル点滅時の滅時間設定。  
+    デフォルト値300。  
+  * selectforeground  
+    選択テキストの色設定。  
+  * selectbackground  
+    選択テキストの背景色設定。  
+  * selectborderwidth  
+    選択テキスト枠の太さ設定。  
+  * setgrid  
+    テキストウィジェットのグリッド機能設定。  
+    デフォルト値0。  
+  * spacing1  
+    テキスト行の表示上の先頭行(折り返される前の部分)上部に追加する余白量設定。  
+    デフォルト値0。  
+    位置的に、spacing3と合わさった行間になる可能性が高く、その分、設定値より広がったように見えるだろう。  
+  * spacing2  
+    テキスト行の表示上の継続行(折り返された後の部分)上部に追加する余白量設定(行間)。  
+    デフォルト値0。  
+  * spacing3  
+    テキスト行の表示上の最終行(改行コードで終わっている行)上部に追加する余白量設定。  
+    デフォルト値0。  
+    位置的に、spacing1と合わさった行間になる可能性が高く、その分、設定値より広がったように見えるだろう。  
+  * tabs  
+    タブ位置のリスト設定。  
+    様式：`-tabs=>[2, "center"]`もしくは、`-tabs=>[qw(2, center)]`  
+    ※意味は、2ピクセルごとにタブを設定する。  
+    デフォルト値タブ位置は8文字だが、未定義とのこと・・・どういう意味？  
+    `$text->configure(-tabs=>[undef]);`にて、デフォルト値に戻せる。  
+  * wrap  
+    行の自動折り返し設定。  
+    デフォルト値char。  
+  * xscrollcommand  
+    水平方向(左右)のスクロール時に呼び出す関数ポインタ設定。  
+  * yscrollcommand  
+    垂直方向(上下)のスクロール時に呼び出す関数ポインタ設定。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -18234,7 +18367,432 @@ todo:
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
 
-[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindex"></a>
+##### テキストウィジェット-インデックス
+基本インデックスを元に、何文字分の前後・単語の先頭などを[修飾子](#practicaluseTkwidgetscompendiumnormaltextindexqualifier)の指定により、細かい位置取りができる。  
+基本インデックスとは、行数(**n**)と文字数(**m**)の2次元で指定する。  
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindexbaseindex"></a>
+* 基本インデックス値。  
+  * **n.m**
+    n行目のm番目の位置を示す。  
+    n：1始まり。  
+    m：0始まり。  
+  * **@x,y**
+    テキストウィジェット内のxy座標で示す位置にある文字を指す。  
+  * **end**
+    テキストの一番後の行の次の行の先頭を示すようだ。  
+  * **マーク名**
+    マーク名の次の位置を指す。  
+  * **タグ名.first**
+    タグ名の最初の文字の位置を指す。  
+  * **タグ名.last**
+    タグ名の最後の文字の次の位置を指す。  
+  * **$widget**
+    テキストウィジェットに埋め込まれた$widgetの位置を指す。  
+  * **$image**
+    テキストウィジェットに埋め込まれた$imageの位置を指す。  
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindexqualifier"></a>
+* 修飾子。  
+  todo: 実際に触ってみなければ理解できない。  
+  * **+|-**(オプション)
+    基本インデックスから行や文字の加減ができる。  
+  * linestart
+    当行の先頭文字を指し示す。  
+    例）`$text->insert('end linestart, 文字列);`
+    最終行の先頭に文字列を挿入する。  
+    例）`$text->insert('insert linestart, 文字列);`
+    先頭行の直前に文字列を挿入する。  
+  * lineend
+    当行の最後の文字を指す(通常は改行文字)。  
+    文字数が分からないときに便利に使える。  
+  * wordstart
+    基本インデックスが指す文字を含んでいる単語の先頭文字を指す。  
+  * wordend
+    基本インデックスが指す文字を含んでいる単語直後の文字を指す。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltexttag"></a>
+##### テキストウィジェット-テキストタグ
+タグの使い方は複数ある。  
+
+* タグ使用の用途
+  * テキストの特定部分に対して整形のための情報を与える。  
+  * ウィジェットのテキストに対してバインディングを与える。  
+  * テキストの選択部分を管理する。  
+
+その中でも**sel**と言う特別なタグが有り、これはユーザがテキスト部分を選択したときに、その部分に**sel**タグが付く。  
+
+* タグとともに使われるオプション一覧  
+  * ウィジェットへのテキスト表示設定。  
+    * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
+      テキストフォント設定。  
+    * [justify](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)  
+      テキスト位置設定。  
+      デフォルト値left。  
+    * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
+      テキストを下線にする設定。  
+  * ウィジェットの色設定。  
+    * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
+      テキストの色設定。  
+    * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
+      テキストの背景色設定。  
+  * ウィジェットの見映え設定。  
+    * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
+      ウィジェット枠の種類設定。  
+      デフォルト値flat。  
+    * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
+      テキスト枠の太さ設定。  
+      todo: 要検証(既存のとは違うだろう)。  
+  * 専用オプション？  
+    * fgstipple  
+      テキストのパターン設定。  
+      todo: 要調査。  
+    * bgstipple  
+      テキストの背景パターン設定(影など設定可能)。  
+      todo: 要調査。  
+    * lmargin1  
+      先頭段落行のウィンドウ左端からのインデント量の設定。  
+    * lmargin2  
+      2段落目以降のウィンドウ左端からのインデント量の設定(折り返し字下げのこと)。  
+    * rmargin  
+      テキストとウィジェット右端との間の余白量を設定。  
+    * wrap  
+      テキストの折り返し設定。  
+      デフォルト値char。  
+    * offset  
+      テキスト描画時のベースラインからの上下方向のオフセット設定。  
+    * overstrike  
+      値が真の場合に、テキストに横線が表示される(打ち消し線のこと？)。  
+      デフォルト値0。  
+    * spacing1  
+      テキスト行の表示上の先頭行(折り返される前の部分)上部に追加する余白量設定。  
+      デフォルト値0。  
+    * spacing2  
+      テキスト行の表示上の継続行(折り返された後の部分)上部に追加する余白量設定(行間)。  
+      デフォルト値0。  
+    * spacing3  
+      テキスト行の表示上の最終行(改行コードで終わっている行)上部に追加する余白量設定。  
+      デフォルト値0。  
+    * tabs  
+      タブ位置のリスト設定。  
+      ※同ウィジェット内で既出。  
+
+* メソッド一覧。  
+  * tagAdd  
+    テキストの選択用？  
+  * tagConfigure  
+    タグの生成。  
+  * tagCget  
+    特定オプション値の取得。  
+  * tagBind  
+    タグと組み合わせたバインディング用。  
+  * tagDelete  
+    タグ削除(紐付いた設定も全て消える)。  
+  * tagRemove  
+    特定のテキストからタグを外す(タグは消えない)。  
+  * tagRaise  
+    タグの優先度がもっとも高く扱われる。  
+  * tagLower  
+    タグの優先度がもっとも低く扱われる。  
+  * tagNames  
+    タグ名の取得。  
+  * tagRanges  
+    タグの適用箇所の特定。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextinsert"></a>
+##### テキストウィジェット-テキストへの挿入
+様式：
+`$text->insert(挿入場所, 挿入文字列, オプション, );`  
+
+* オプション一覧。  
+  * テキストに付加するタグ名。  
+  * もしくは、タグ名リスト。  
+  * など。  
+
+第2引数以降幾つでも追加可能だが、文字列とオプションを使う場合は常に対になっている必要がある。  
+
+存在しないタグを付けた場合、意味の無いことにはなるが、それでもタグ自体は付与されている。  
+有効にする場合は、tagConfigureで定義すること。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextdelete"></a>
+##### テキストウィジェット-テキストからの削除
+様式：
+`$text->delete( 削除開始場所, [削除終了場所], );`  
+
+削除場所の指定には、[インデックス](#practicaluseTkwidgetscompendiumnormaltextindex)を使う。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextget"></a>
+##### テキストウィジェット-テキストからの取り出し
+様式：
+`$string = $text->get( 取り出し開始位置, [取り出し終了位置], );`  
+
+※取り出し開始位置は、取り出し終了位置より小さい値を指定する必要がある。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindexconversion"></a>
+##### テキストウィジェット-インデックス値の変換
+様式：
+`$newvalue = $text->index( インデックス );`  
+戻り値：n行目のm番目の位置を戻す(n.m)。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindexcomparison"></a>
+##### テキストウィジェット-インデックス値の比較
+様式：
+`$text->compare( インデックス1, 演算子, インデックス2 );`  
+
+|演算子|意味|
+|------|----|
+|**<**|
+|**<=**|
+|**==**|
+|**>=**|
+|**!=**|
+
+条件が成立する場合は1を返す。  
+条件不成立の場合は0を返す。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindexexpression"></a>
+##### テキストウィジェット-インデックス箇所の表示
+様式：
+`$text->see( インデックス );`  
+
+インデックスを含むテキスト部分をテキストウィジェットに表示させることができる。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextcharactersize"></a>
+##### テキストウィジェット-文字の大きさの取得
+様式：
+`my ( $x, $y, $w, $h ) = $text->bbox( インデックス );`  
+
+インデックスの位置にある文字を囲むボックス(バウンディングボックス)を表す4つの要素からなるリストを取得する。  
+**$x**・**$y**は、左上隅のx座標とy座標であり、**$w**・**$h**はボックスの幅と高さである。  
+また、バウンディングボックスは、表示されている文字のみを表すため、戻り(リスト)値もそれが反映された値になっている。  
+一部が隠れている部分も取得する場合は、[lineinfo](#practicaluseTkwidgetscompendiumnormaltextrowinformation)を使うこと。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextrowinformation"></a>
+##### テキストウィジェット-行情報の取得
+様式：
+`my ( $x, $y, $w, $h, $base) = $text->lineinfo( インデックス );`  
+
+行の領域を取得する。  
+
+* 取得内容は5種類。  
+  * 左上隅のx座標  
+  * 左上隅のy座標  
+  * 領域の幅  
+  * 領域の高さ  
+  * 行のベースラインの位置(y座標`$y`からの距離)  
+
+[bbox](#practicaluseTkwidgetscompendiumnormaltextcharactersize)と異なり、一部が隠れている文字も隠れていないことを前提で取得する。  
+しかし、全て隠れている場合は、空のリストが取得される。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextpatternsearch"></a>
+##### テキストウィジェット-テキストの検索
+様式：
+`my $index = $text->search( [強制パターン], パターン, インデックス, [ストップインデックス] );`  
+
+* 引数  
+  * 強制パターン  
+    `--`を指定することで、これ以降をパターンとし認識する。  
+    ※通常は、**-** で始まる場合、スイッチ扱いになる。  
+  * -forwards  
+    指定インデックスから順方向に検索する。  
+    デフォルトの挙動。  
+  * -backwards  
+    指定インデックスから逆順方向に検索する。  
+  * -exact  
+    テキストとパターンが完全一致する。  
+    デフォルトの挙動。  
+  * -regexp  
+    パターンを正規表現とする。  
+  * -nocase  
+    パターンとテキストを大小文字区別せずに検索する。  
+  * -count => リファレンス変数  
+    マッチした文字数がこの変数に代入される。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextscroll"></a>
+##### テキストウィジェット-スクロール
+[スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)を付けることができる。  
+
+* スクロールバー  
+  * xview  
+    水平方向  
+  * yview  
+    垂直方向  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkseries"></a>
+##### テキストウィジェット-マーク
+テキストウィジェットの場所を参照する方法のひとつ。  
+
+* テキストの参照方法。  
+  * [インデックス](#practicaluseTkwidgetscompendiumnormaltextindex)※既出。  
+    文字を指す。  
+  * [テキストタグ](#practicaluseTkwidgetscompendiumnormaltexttag)※既出。  
+    特定の文字や文字列を指す。  
+    注：文字を削除した場合、それに紐付いたタグも消える。  
+  * マーク(今回の解説対象)。  
+
+マークを付けた後は、インデックスとして利用できる。  
+そして、文字の削除にかかわらず、場所に付けるのがマークになるため、そこに残る。  
+また、文字の左右のどちらを指し示すのかはグラビティによって決まる。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkgravity"></a>
+###### マーク-グラビティの設定と取得
+設定する場合は、左右のどちらかを指定する。  
+
+様式：
+`$text->markGravity( マーク名, 左右 );`  
+
+取得する場合は、左右の指定をしない。  
+
+* 左右名  
+  * 左  
+    left  
+  * 右  
+    right  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarknames"></a>
+###### マーク-マーク名の取得
+マーク一覧の取得には、**markNames**メソッドを使う。  
+
+様式：
+`my @names = $text->markNames();`  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkset"></a>
+###### マーク-生成
+マークの生成として、インデックスに紐付けるには、**markSet**メソッドを使う。  
+
+様式：
+`$text->markSet( マーク名, インデックス );`  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkunset"></a>
+###### マーク-削除
+マークを削除し、インデックスとの紐付けも外すには、**markUnset**メソッドを使う。  
+
+様式：
+`$text->markUnset( マーク名, [マーク名, マーク名, ・・・, ] );`  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextembedded"></a>
+##### テキストウィジェット-ウィジェットの埋め込み
+宣言様式：
+`$widget = $text->Widget();`  
+利用様式(ウィジェットの中にウィジェットを作る)：
+`$text->windowCreate( インデックス, -window => $widget, オプション );`  
+
+windowCreateメソッドで埋め込んだウィジェット型の確認様式：
+`@types = $text->windowNames();`  
+
+windowCreateメソッドで埋め込んだウィジェットの設定値取得様式：
+`$value = $text->windowCget( インデックス, オプション );`  
+※当たり前だが、インデックスを知っておく必要がある。  
+
+windowCreateメソッドで埋め込んだウィジェットの設定値変更様式：
+`$text->windowConfigure( インデックス, オプション => 値, ・・・, );`  
+※オプションは、以下に限定されている(ウィジェットを直接変更する場合は`$widget->configure()`)。  
+
+* オプション一覧。  
+  ※先頭のハイフン記号省略。  
+  * align => 場所  
+    * 場所  
+      * baseline  
+      * bottom  
+      * center  
+      * top  
+  * padx => 方向  
+    x方向に対してウィジェットの周囲に余白を追加する。  
+  * pady => 方向  
+    y方向に対してウィジェットの周囲に余白を追加する。  
+  * stretch => 0 | 1  
+    真の場合：ウィジェットは行の高さを一致するように上下方向に伸ばされる。  
+  * window => $widget  
+    ウィジェットのリファレンスを指定する。  
+
+todo:
+見やすくしたい。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextdebugflag"></a>
+##### テキストウィジェット-内部デバッグフラグ
+様式：
+`$text->debug( フラグ );`  
+
+* フラグ  
+  * 真の場合  
+    テキストウィジェットのB-treeコードに対して内部的な一貫性検査が行われる。  
+  * 偽の場合  
+    検査は実行されない。  
+  * フラグ無し。  
+    検査する場合の戻り値：**on**  
+    検査しない場合の戻り値：**off**  
+
+scanDragtoメソッドで利用するためのx座標とy座標の開始位置設定様式：
+`$text->scanMark( x, y );`  
+
+scanMarkメソッドでx座標とy座標の開始位置が設定されてからの終了位置取得様式：
+`$text->scanDragto( x, y );`  
+
+scanMarkメソッドからscanDragtoメソッドまでの座標間距離が10倍されてスクロールされる。  
+
+todo:
+全体的に意味が分からない。  
+調べ直すこと。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
