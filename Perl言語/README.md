@@ -18245,6 +18245,7 @@ todo:
   * [スクロール](#practicaluseTkwidgetscompendiumnormaltextscroll)  
   * [マーク](#practicaluseTkwidgetscompendiumnormaltextmarkseries)  
   * [ウィジェットの埋め込み](#practicaluseTkwidgetscompendiumnormaltextembedded)  
+  * [内部デバッグフラグ](#practicaluseTkwidgetscompendiumnormaltextdebugflag)  
 
 * オプション一覧  
   * 共通オプション一覧。  
@@ -18722,6 +18723,33 @@ windowCreateメソッドで埋め込んだウィジェットの設定値変更�
     真の場合：ウィジェットは行の高さを一致するように上下方向に伸ばされる。  
   * window => $widget  
     ウィジェットのリファレンスを指定する。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextdebugflag"></a>
+##### テキストウィジェット-内部デバッグフラグ
+様式：
+`$text->debug( フラグ );`  
+
+* フラグ  
+  * 真の場合  
+    テキストウィジェットのB-treeコードに対して内部的な一貫性検査が行われる。  
+  * 偽の場合  
+    検査は実行されない。  
+  * フラグ無し。  
+    検査する場合の戻り値：**on**  
+    検査しない場合の戻り値：**off**  
+
+scanDragtoメソッドで利用するためのx座標とy座標の開始位置設定様式：
+`$text->scanMark( x, y );`  
+
+scanMarkメソッドでx座標とy座標の開始位置が設定されてからの終了位置取得様式：
+`$text->scanDragto( x, y );`  
+
+scanMarkメソッドからscanDragtoメソッドまでの座標間距離が10倍されてスクロールされる。  
+
+todo:
+全体的に意味が分からない。  
+調べ直すこと。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
