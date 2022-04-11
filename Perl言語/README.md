@@ -242,6 +242,7 @@ $
   * [x] [パッケージ](#practicalusePackages)  
   * [ ] [SQL/DBI](#practicalusesqlDBI)  
   * [ ] [GUI/Tk](#practicaluseGUIPerlTk)  
+  * [ ] [Microsoft Excel](#practicalusemsExcel)  
   * [x] [eval(例外処理)](#practicaluseevalexceptionhandling)  
 
 </details>
@@ -3201,6 +3202,7 @@ Python限定にしたくなかったが、他のプログラミング言語に�
   * [eval(例外処理)](#practicaluseevalexceptionhandling)  
   * [SQL/DBI](#practicalusesqlDBI)  
   * [Perl/Tk(GUI)](#practicaluseGUIPerlTk)  
+  * [Microsoft-Excel](#practicalusemsExcel)  
   * 今後も機会があれば増やしていく。  
 
 
@@ -15431,6 +15433,24 @@ foreach my $row ( @$tabledata ) {
 ### DBIシェルとデータベースプロキシ。
 
 [応用知識の目次に戻る](#appliedknowledgeContents)  
+
+</details>
+
+<a name="practicalusemsExcel"></a>
+<details><summary>応用知識-Microsoft製品(Excel)</summary>
+
+今回は、マイクロソフト製品のExcelを取り扱えるようにする。  
+そして、やり方は複数ある(Perlなのだから当たり前)。  
+
+* Excelの操作種類(モジュールの種類)  
+  * [Win32::OLE](https://metacpan.org/pod/Win32::OLE)  
+    もとから導入済み？  
+  * [Spreadsheet::ParseExcel](https://metacpan.org/pod/Spreadsheet::ParseExcel)  
+    別途モジュール導入が必須。  
+    ※Excel2003まで対応可能(拡張子xlsのみ)。  
+  * [Spreadsheet::ParseXLSX](https://metacpan.org/pod/Spreadsheet::ParseXLSX)  
+    別途モジュール導入が必須。  
+    ※Excel2007以降も対応可能(拡張子xlsx)。  
 
 </details>
 
