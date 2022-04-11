@@ -17131,7 +17131,8 @@ sub widget() {
 様式：
 `$mainWindow->Scrolled(ウィジェット, -scrollbars => 座標位置, オプションなど );`  
 
-ウィジェットの説明。  
+本ウィジェットは、ウィジェットの内容を一度に表示できない場合に用いられる。  
+水平方向もしくは垂直方向に動かしながら表示できる。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
