@@ -15443,7 +15443,7 @@ foreach my $row ( @$tabledata ) {
 そして、やり方は複数ある(Perlなのだから当たり前)。  
 
 * Excelの操作種類(モジュールの種類)  
-  * [Win32::OLE](https://metacpan.org/pod/Win32::OLE)  
+  * [Win32::OLE](#practicalusemsExcelwinold)  
     もとから導入済み？  
   * [Spreadsheet::ParseExcel](https://metacpan.org/pod/Spreadsheet::ParseExcel)  
     別途モジュール導入が必須。  
@@ -15451,6 +15451,16 @@ foreach my $row ( @$tabledata ) {
   * [Spreadsheet::ParseXLSX](https://metacpan.org/pod/Spreadsheet::ParseXLSX)  
     別途モジュール導入が必須。  
     ※Excel2007以降も対応可能(拡張子xlsx)。  
+
+
+<a name="practicalusemsExcelwinold"></a>
+### Win32::OLE
+[Win32::OLE](https://metacpan.org/pod/Win32::OLE)は、長い歴史があるのか・・・10年ほど前から更新が止まっているようだ。  
+しかし、Perlプログラム本体に標準装備されていると思われるモジュールである。  
+そのため、まずは、本モジュールから説明する。  
+
+
+
 
 </details>
 
