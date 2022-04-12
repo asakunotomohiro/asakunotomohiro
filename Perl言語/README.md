@@ -15448,7 +15448,7 @@ foreach my $row ( @$tabledata ) {
   * [Spreadsheet::ParseExcel](#practicalusemsExcelparseExcel)  
     別途モジュール導入が必須。  
     ※Excel2003まで対応可能(拡張子xlsのみ)。  
-  * [Spreadsheet::ParseXLSX](https://metacpan.org/pod/Spreadsheet::ParseXLSX)  
+  * [Spreadsheet::ParseXLSX](#practicalusemsExcelparseXLSX)  
     別途モジュール導入が必須。  
     ※Excel2007以降も対応可能(拡張子xlsx)。  
 
@@ -15557,6 +15557,13 @@ $
 ```
 
 </details>
+
+
+<a name="practicalusemsExcelparseXLSX"></a>
+### [Spreadsheet::ParseXLSX](https://metacpan.org/pod/Spreadsheet::ParseXLSX)
+[CPAN](#practicalusecpan)を用いて、モジュール導入が必要になる。  
+本モジュールは、2007年版以降のExcelファイル形式(拡張子xlsx)にも対応している([Spreadsheet::ParseExcel](#practicalusemsExcelparseExcel)は2003年版まで)。  
+
 
 </details>
 
