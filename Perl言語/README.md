@@ -15503,6 +15503,15 @@ foreach my $row ( @$tabledata ) {
   * valof(OBJECT)  
   * with(OBJECT, PROPERTYNAME => VALUE, ...)  
 
+* モジュールオプション  
+  オプションと変数名の違いが分からない。  
+  * 変数名：CP  
+  * 変数名：LCID  
+  * オプション名：Variant  
+  * 変数名：Warn  
+  * オプション名：_NewEnum  
+  * オプション名：_Unique  
+
 </details>
 
 <a name="practicaluseGUIPerlTk"></a>
