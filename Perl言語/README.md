@@ -15457,6 +15457,7 @@ foreach my $row ( @$tabledata ) {
 ### Win32::OLE
 [Win32::OLE](https://metacpan.org/pod/Win32::OLE)は・・・10年ほど前から更新が止まっているようだ(最終更新日は2014年？)。  
 しかし、Perlプログラム本体に標準装備されていると思われるモジュールである。  
+[OLEオートメーション拡張](https://perldoc.jp/docs/modules/libwin32-0.26/Win32/OLE.pod)(日本語訳)。  
 
 * メソッド  
   * new(プログラムID, [終了メソッド名] )  
@@ -15496,6 +15497,11 @@ foreach my $row ( @$tabledata ) {
   * Uninitialize  
   * WithEvents( OBJECT, [HANDLER, [INTERFACE] ] )  
 
+* 関数  
+  * HRESULT(ERROR)  
+  * in(COLLECTION)  
+  * valof(OBJECT)  
+  * with(OBJECT, PROPERTYNAME => VALUE, ...)  
 
 </details>
 
