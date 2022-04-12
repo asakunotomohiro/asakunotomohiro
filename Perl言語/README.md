@@ -15523,6 +15523,601 @@ foreach my $row ( @$tabledata ) {
 本モジュールは、2003年版のExcelファイルまでの形式のみに対応する。  
 そのため、[Office Open XML形式](https://docs.microsoft.com/ja-jp/previous-versions/office-development/aa338205(v=office.12)?redirectedfrom=MSDN)の2007年版以降のExcel(xlsx)ファイルの対応は、[Spreadsheet::ParseXLSX](https://metacpan.org/pod/Spreadsheet::ParseXLSX)を利用すること。  
 
+<details><summary>モジュールのインストール。</summary>
+
+以下、インストール。
+```terminal
+$ perl -e 'use Spreadsheet::ParseExcel;'	←☆モジュール未導入確認。
+Can't locate Spreadsheet/ParseExcel.pm in @INC (you may need to install the Spreadsheet::ParseExcel module) (@INC contains: perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0 perl5/perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level perl5/perlbrew/perls/perl-5.34.0/lib/5.34.0) at -e line 1.
+BEGIN failed--compilation aborted at -e line 1.
+$ cpanm -v Spreadsheet::ParseExcel	←☆モジュールインストール。
+cpanm (App::cpanminus) 1.9018 on perl 5.034000 built for darwin-2level
+Work directory is .cpanm/work/1649769206.34168
+You have make /usr/bin/make
+You have /usr/bin/curl: curl 7.54.0 (x86_64-apple-darwin18.0) libcurl/7.54.0 LibreSSL/2.6.5 zlib/1.2.11 nghttp2/1.24.1
+You have /usr/bin/tar: bsdtar 2.8.3 - libarchive 2.8.3
+You have /usr/bin/unzip
+Searching Spreadsheet::ParseExcel () on cpanmetadb ...
+--> Working on Spreadsheet::ParseExcel
+Fetching http://www.cpan.org/authors/id/D/DO/DOUGW/Spreadsheet-ParseExcel-0.65.tar.gz ... OK
+Unpacking Spreadsheet-ParseExcel-0.65.tar.gz
+x Spreadsheet-ParseExcel-0.65/
+x Spreadsheet-ParseExcel-0.65/t/
+x Spreadsheet-ParseExcel-0.65/t/excel_files/
+x Spreadsheet-ParseExcel-0.65/t/excel_files/Test97J.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/pers-encrypted-def-pass-QwErTyUiOp.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/long_string6.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/Dates.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/long_string5.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/Test95J.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/long_string7.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/long_string1.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/Test2000J.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/TestEncoding.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/chart4.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/encrypted.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/pers-encrypted-RC4-pass-11.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/chart1.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/chart3.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/long_string2.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/Dates1904.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/chart2.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/Test95.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/long_string3.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/worksheet_01.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/pers-protected.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/long_string8.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/TestActiveSheet.xls
+x Spreadsheet-ParseExcel-0.65/t/excel_files/long_string4.xls
+x Spreadsheet-ParseExcel-0.65/t/07_cell_handler.t
+x Spreadsheet-ParseExcel-0.65/t/42_test95-97j-2.t
+x Spreadsheet-ParseExcel-0.65/t/28_int2col.t
+x Spreadsheet-ParseExcel-0.65/t/02_parse-dates.t
+x Spreadsheet-ParseExcel-0.65/t/47_hyperlinks.t
+x Spreadsheet-ParseExcel-0.65/t/30_sst_01.t
+x Spreadsheet-ParseExcel-0.65/t/29_active_sheet.t
+x Spreadsheet-ParseExcel-0.65/t/23_number_format_time.t
+x Spreadsheet-ParseExcel-0.65/t/91_minimumversion.t
+x Spreadsheet-ParseExcel-0.65/t/21_number_format_user.t
+x Spreadsheet-ParseExcel-0.65/t/92_meta.t
+x Spreadsheet-ParseExcel-0.65/t/25_decode_rk_numbers.t
+x Spreadsheet-ParseExcel-0.65/t/41_test95-97j.t
+x Spreadsheet-ParseExcel-0.65/t/43_test2000J.t
+x Spreadsheet-ParseExcel-0.65/t/46_save_parser.t
+x Spreadsheet-ParseExcel-0.65/t/11_encryption.t
+x Spreadsheet-ParseExcel-0.65/t/24_row_col_sizes.t
+x Spreadsheet-ParseExcel-0.65/t/05_regression.t
+x Spreadsheet-ParseExcel-0.65/t/06_regression.t
+x Spreadsheet-ParseExcel-0.65/t/45_oem-2.t
+x Spreadsheet-ParseExcel-0.65/t/00_basic.t
+x Spreadsheet-ParseExcel-0.65/t/22_number_format_datetime.t
+x Spreadsheet-ParseExcel-0.65/t/44_oem.t
+x Spreadsheet-ParseExcel-0.65/t/04_regression.t
+x Spreadsheet-ParseExcel-0.65/t/26_localtime2excel.t
+x Spreadsheet-ParseExcel-0.65/t/90_pod.t
+x Spreadsheet-ParseExcel-0.65/t/03_regression.t
+x Spreadsheet-ParseExcel-0.65/t/32_charts.t
+x Spreadsheet-ParseExcel-0.65/t/20_number_format_default.t
+x Spreadsheet-ParseExcel-0.65/t/27_localtime2excel.t
+x Spreadsheet-ParseExcel-0.65/t/01_parse.t
+x Spreadsheet-ParseExcel-0.65/t/10_error_codes.t
+x Spreadsheet-ParseExcel-0.65/lib/
+x Spreadsheet-ParseExcel-0.65/lib/Spreadsheet/
+x Spreadsheet-ParseExcel-0.65/lib/Spreadsheet/ParseExcel/
+x Spreadsheet-ParseExcel-0.65/lib/Spreadsheet/ParseExcel/Dump.pm
+x Spreadsheet-ParseExcel-0.65/lib/Spreadsheet/ParseExcel/Worksheet.pm
+x Spreadsheet-ParseExcel-0.65/lib/Spreadsheet/ParseExcel/Utility.pm
+x Spreadsheet-ParseExcel-0.65/lib/Spreadsheet/ParseExcel/SaveParser.pm
+x Spreadsheet-ParseExcel-0.65/lib/Spreadsheet/ParseExcel/SaveParser/
+x Spreadsheet-ParseExcel-0.65/lib/Spreadsheet/ParseExcel/SaveParser/Worksheet.pm
+x Spreadsheet-ParseExcel-0.65/lib/Spreadsheet/ParseExcel/SaveParser/Workbook.pm
+x Spreadsheet-ParseExcel-0.65/lib/Spreadsheet/ParseExcel/Workbook.pm
+x Spreadsheet-ParseExcel-0.65/lib/Spreadsheet/ParseExcel/Format.pm
+x Spreadsheet-ParseExcel-0.65/lib/Spreadsheet/ParseExcel/FmtUnicode.pm
+x Spreadsheet-ParseExcel-0.65/lib/Spreadsheet/ParseExcel/Cell.pm
+x Spreadsheet-ParseExcel-0.65/lib/Spreadsheet/ParseExcel/FmtDefault.pm
+x Spreadsheet-ParseExcel-0.65/lib/Spreadsheet/ParseExcel/FmtJapan.pm
+x Spreadsheet-ParseExcel-0.65/lib/Spreadsheet/ParseExcel/Font.pm
+x Spreadsheet-ParseExcel-0.65/lib/Spreadsheet/ParseExcel/FmtJapan2.pm
+x Spreadsheet-ParseExcel-0.65/lib/Spreadsheet/ParseExcel.pm
+x Spreadsheet-ParseExcel-0.65/sample/
+x Spreadsheet-ParseExcel-0.65/sample/Excel/
+x Spreadsheet-ParseExcel-0.65/sample/Excel/Test97J.xls
+x Spreadsheet-ParseExcel-0.65/sample/Excel/Test97.xls
+x Spreadsheet-ParseExcel-0.65/sample/Excel/Rich.xls
+x Spreadsheet-ParseExcel-0.65/sample/Excel/AuthorK95.xls
+x Spreadsheet-ParseExcel-0.65/sample/Excel/Test95J.xls
+x Spreadsheet-ParseExcel-0.65/sample/Excel/FmtTest.xls
+x Spreadsheet-ParseExcel-0.65/sample/Excel/AuthorK.xls
+x Spreadsheet-ParseExcel-0.65/sample/Excel/oem.xls
+x Spreadsheet-ParseExcel-0.65/sample/Excel/Test1904.xls
+x Spreadsheet-ParseExcel-0.65/sample/Excel/Test1904_95.xls
+x Spreadsheet-ParseExcel-0.65/sample/Excel/Test95.xls
+x Spreadsheet-ParseExcel-0.65/sample/iftest.pl
+x Spreadsheet-ParseExcel-0.65/sample/dmpExHJ.pl
+x Spreadsheet-ParseExcel-0.65/sample/sample_j.pl
+x Spreadsheet-ParseExcel-0.65/sample/dmpExH.pl
+x Spreadsheet-ParseExcel-0.65/sample/dmpExJ.pl
+x Spreadsheet-ParseExcel-0.65/sample/README
+x Spreadsheet-ParseExcel-0.65/sample/parse.pl
+x Spreadsheet-ParseExcel-0.65/sample/chkFmt.pl
+x Spreadsheet-ParseExcel-0.65/sample/sampleOEM.pl
+x Spreadsheet-ParseExcel-0.65/sample/chkInfo.pl
+x Spreadsheet-ParseExcel-0.65/sample/xls2csv.pl
+x Spreadsheet-ParseExcel-0.65/sample/sample.pl
+x Spreadsheet-ParseExcel-0.65/sample/Ilya.pl
+x Spreadsheet-ParseExcel-0.65/sample/dmpExU.pl
+x Spreadsheet-ParseExcel-0.65/sample/dmpEx.pl
+x Spreadsheet-ParseExcel-0.65/sample/iftestj.pl
+x Spreadsheet-ParseExcel-0.65/sample/dmpEx_2xml.pl
+x Spreadsheet-ParseExcel-0.65/sample/smpFile.pl
+x Spreadsheet-ParseExcel-0.65/sample/dmpExR.pl
+x Spreadsheet-ParseExcel-0.65/Changes
+x Spreadsheet-ParseExcel-0.65/MANIFEST
+x Spreadsheet-ParseExcel-0.65/examples/
+x Spreadsheet-ParseExcel-0.65/examples/a_simple_parser.pl
+x Spreadsheet-ParseExcel-0.65/examples/display_text_table.pl
+x Spreadsheet-ParseExcel-0.65/README
+x Spreadsheet-ParseExcel-0.65/META.yml
+x Spreadsheet-ParseExcel-0.65/CP932Excel.map
+x Spreadsheet-ParseExcel-0.65/README_Japan.htm
+x Spreadsheet-ParseExcel-0.65/Makefile.PL
+x Spreadsheet-ParseExcel-0.65/META.json
+Entering Spreadsheet-ParseExcel-0.65
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Running Makefile.PL
+Configuring Spreadsheet-ParseExcel-0.65 ... Checking if your kit is complete...
+Looks good
+Warning: prerequisite Crypt::RC4 0 not found.
+Warning: prerequisite Digest::Perl::MD5 0 not found.
+Warning: prerequisite IO::Scalar 0 not found.
+Warning: prerequisite OLE::Storage_Lite 0.19 not found.
+Generating a Unix-style Makefile
+Writing Makefile for Spreadsheet::ParseExcel
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have IO::File 0 ... Yes (1.48)
+Checking if you have Scalar::Util 0 ... Yes (1.55)
+Checking if you have IO::Scalar 0 ... No
+Checking if you have Crypt::RC4 0 ... No
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Checking if you have OLE::Storage_Lite 0.19 ... No
+Checking if you have Digest::Perl::MD5 0 ... No
+==> Found dependencies: IO::Scalar, Crypt::RC4, OLE::Storage_Lite, Digest::Perl::MD5
+Searching IO::Scalar (0) on cpanmetadb ...
+--> Working on IO::Scalar
+Fetching http://www.cpan.org/authors/id/C/CA/CAPOEIRAB/IO-Stringy-2.113.tar.gz ... OK
+Unpacking IO-Stringy-2.113.tar.gz
+x IO-Stringy-2.113
+x IO-Stringy-2.113/README
+x IO-Stringy-2.113/COPYING
+x IO-Stringy-2.113/Changes
+x IO-Stringy-2.113/t
+x IO-Stringy-2.113/t/two.t
+x IO-Stringy-2.113/LICENSE
+x IO-Stringy-2.113/cpanfile
+x IO-Stringy-2.113/dist.ini
+x IO-Stringy-2.113/META.yml
+x IO-Stringy-2.113/MANIFEST
+x IO-Stringy-2.113/META.json
+x IO-Stringy-2.113/t/simple.t
+x IO-Stringy-2.113/Makefile.PL
+x IO-Stringy-2.113/t/IO_Lines.t
+x IO-Stringy-2.113/t/IO_Scalar.t
+x IO-Stringy-2.113/lib/IO
+x IO-Stringy-2.113/lib/IO/Wrap.pm
+x IO-Stringy-2.113/t/IO_WrapTie.t
+x IO-Stringy-2.113/lib/IO/Lines.pm
+x IO-Stringy-2.113/lib/IO/Scalar.pm
+x IO-Stringy-2.113/t/IO_InnerFile.t
+x IO-Stringy-2.113/contrib
+x IO-Stringy-2.113/contrib/Clever.pm
+x IO-Stringy-2.113/lib/IO/Stringy.pm
+x IO-Stringy-2.113/lib/IO/WrapTie.pm
+x IO-Stringy-2.113/t/IO_ScalarArray.t
+x IO-Stringy-2.113/lib/IO/InnerFile.pm
+x IO-Stringy-2.113/lib/IO/AtomicFile.pm
+x IO-Stringy-2.113/lib/IO/ScalarArray.pm
+x IO-Stringy-2.113/t/00-report-prereqs.t
+x IO-Stringy-2.113/xt/release
+x IO-Stringy-2.113/xt/release/kwalitee.t
+x IO-Stringy-2.113/xt/author
+x IO-Stringy-2.113/xt/author/pod-spell.t
+x IO-Stringy-2.113/xt/author/pod-syntax.t
+x IO-Stringy-2.113/t/00-report-prereqs.dd
+x IO-Stringy-2.113/xt/author/00-compile.t
+x IO-Stringy-2.113/xt/author/test-version.t
+x IO-Stringy-2.113/xt/author/pod-coverage.t
+x IO-Stringy-2.113/examples
+x IO-Stringy-2.113/examples/IO_Scalar_synopsis
+x IO-Stringy-2.113/xt/release/changes_has_content.t
+Entering IO-Stringy-2.113
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Running Makefile.PL
+Configuring IO-Stringy-2.113 ... Checking if your kit is complete...
+Looks good
+Generating a Unix-style Makefile
+Writing Makefile for IO::Stringy
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Checking if you have File::Spec 0 ... Yes (3.80)
+Checking if you have strict 0 ... Yes (1.12)
+Checking if you have File::Temp 0 ... Yes (0.2311)
+Checking if you have Symbol 0 ... Yes (1.09)
+Checking if you have Test::More 0.88 ... Yes (1.302188)
+Checking if you have Carp 0 ... Yes (1.52)
+Checking if you have IO::File 0 ... Yes (1.48)
+Checking if you have parent 0 ... Yes (0.238)
+Checking if you have File::Basename 0 ... Yes (2.85)
+Checking if you have overload 0 ... Yes (1.33)
+Checking if you have Exporter 5.57 ... Yes (5.76)
+Checking if you have FileHandle 0 ... Yes (2.03)
+Checking if you have IO::Handle 0 ... Yes (1.48)
+Checking if you have warnings 0 ... Yes (1.51)
+Checking if you have Test::Tester 0 ... Yes (1.302188)
+Building and testing IO-Stringy-2.113 ... cp lib/IO/Lines.pm blib/lib/IO/Lines.pm
+cp lib/IO/Stringy.pm blib/lib/IO/Stringy.pm
+cp lib/IO/Wrap.pm blib/lib/IO/Wrap.pm
+cp lib/IO/WrapTie.pm blib/lib/IO/WrapTie.pm
+cp lib/IO/AtomicFile.pm blib/lib/IO/AtomicFile.pm
+cp lib/IO/Scalar.pm blib/lib/IO/Scalar.pm
+cp lib/IO/InnerFile.pm blib/lib/IO/InnerFile.pm
+cp lib/IO/ScalarArray.pm blib/lib/IO/ScalarArray.pm
+Manifying 8 pod documents
+PERL_DL_NONLAZY=1 "perl5/perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/00-report-prereqs.t .. #
+# Versions for all modules listed in MYMETA.json (including optional ones):
+#
+# === Configure Requires ===
+#
+#     Module              Want Have
+#     ------------------- ---- ----
+#     ExtUtils::MakeMaker  any 7.64
+#
+# === Build Requires ===
+#
+#     Module              Want Have
+#     ------------------- ---- ----
+#     ExtUtils::MakeMaker  any 7.64
+#
+# === Test Requires ===
+#
+#     Module              Want     Have
+#     ------------------- ---- --------
+#     ExtUtils::MakeMaker  any     7.64
+#     File::Basename       any     2.85
+#     File::Spec           any     3.80
+#     File::Temp           any   0.2311
+#     FileHandle           any     2.03
+#     IO::File             any     1.48
+#     IO::Handle           any     1.48
+#     Symbol               any     1.09
+#     Test::More          0.88 1.302188
+#     Test::Tester         any 1.302188
+#     strict               any     1.12
+#     warnings             any     1.51
+#
+# === Test Recommends ===
+#
+#     Module         Want     Have
+#     ---------- -------- --------
+#     CPAN::Meta 2.120900 2.150010
+#
+# === Runtime Requires ===
+#
+#     Module     Want  Have
+#     ---------- ---- -----
+#     Carp        any  1.52
+#     Exporter   5.57  5.76
+#     File::Spec  any  3.80
+#     FileHandle  any  2.03
+#     IO::File    any  1.48
+#     IO::Handle  any  1.48
+#     Symbol      any  1.09
+#     overload    any  1.33
+#     parent      any 0.238
+#     strict      any  1.12
+#     warnings    any  1.51
+#
+t/00-report-prereqs.t .. ok
+t/IO_InnerFile.t ....... ok
+t/IO_Lines.t ........... ok
+t/IO_Scalar.t .......... ok
+t/IO_ScalarArray.t ..... ok
+t/IO_WrapTie.t ......... ok
+t/simple.t ............. ok
+t/two.t ................ ok
+All tests successful.
+Files=8, Tests=127,  2 wallclock secs ( 0.05 usr  0.03 sys +  0.71 cusr  0.16 csys =  0.95 CPU)
+Result: PASS
+Manifying 8 pod documents
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/IO/WrapTie.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/IO/Scalar.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/IO/AtomicFile.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/IO/ScalarArray.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/IO/Lines.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/IO/Stringy.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/IO/InnerFile.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/IO/Wrap.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/IO::Scalar.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/IO::WrapTie.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/IO::Lines.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/IO::AtomicFile.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/IO::Wrap.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/IO::Stringy.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/IO::ScalarArray.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/IO::InnerFile.3
+Appending installation info to perl5/perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed IO-Stringy-2.113
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/IO-Stringy-2.113/MYMETA.json
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/IO-Stringy-2.113/install.json
+Searching Crypt::RC4 (0) on cpanmetadb ...
+--> Working on Crypt::RC4
+Fetching http://www.cpan.org/authors/id/S/SI/SIFUKURT/Crypt-RC4-2.02.tar.gz ... OK
+Unpacking Crypt-RC4-2.02.tar.gz
+x Crypt-RC4-2.02/
+x Crypt-RC4-2.02/RC4.pm
+x Crypt-RC4-2.02/Makefile.PL
+x Crypt-RC4-2.02/Changes
+x Crypt-RC4-2.02/MANIFEST
+x Crypt-RC4-2.02/test.pl
+Entering Crypt-RC4-2.02
+META.yml/json not found. Creating skeleton for it.
+Running Makefile.PL
+Configuring Crypt-RC4-2.02 ... Checking if your kit is complete...
+Looks good
+Generating a Unix-style Makefile
+Writing Makefile for Crypt::RC4
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Building and testing Crypt-RC4-2.02 ... cp RC4.pm blib/lib/Crypt/RC4.pm
+Manifying 1 pod document
+PERL_DL_NONLAZY=1 "perl5/perlbrew/perls/perl-5.34.0/bin/perl" "-Iblib/lib" "-Iblib/arch" test.pl
+1..9
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 8
+ok 9
+Manifying 1 pod document
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Crypt/RC4.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/Crypt::RC4.3
+Appending installation info to perl5/perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed Crypt-RC4-2.02
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Crypt-RC4-2.02/MYMETA.json
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Crypt-RC4-2.02/install.json
+Searching OLE::Storage_Lite (0.19) on cpanmetadb ...
+--> Working on OLE::Storage_Lite
+Fetching http://www.cpan.org/authors/id/J/JM/JMCNAMARA/OLE-Storage_Lite-0.20.tar.gz ... OK
+Unpacking OLE-Storage_Lite-0.20.tar.gz
+x OLE-Storage_Lite-0.20/
+x OLE-Storage_Lite-0.20/Changes
+x OLE-Storage_Lite-0.20/lib/
+x OLE-Storage_Lite-0.20/Makefile.PL
+x OLE-Storage_Lite-0.20/MANIFEST
+x OLE-Storage_Lite-0.20/META.json
+x OLE-Storage_Lite-0.20/META.yml
+x OLE-Storage_Lite-0.20/README
+x OLE-Storage_Lite-0.20/sample/
+x OLE-Storage_Lite-0.20/t/
+x OLE-Storage_Lite-0.20/t/00_load.t
+x OLE-Storage_Lite-0.20/t/01_date_conversion.t
+x OLE-Storage_Lite-0.20/sample/README
+x OLE-Storage_Lite-0.20/sample/smpadd.pl
+x OLE-Storage_Lite-0.20/sample/smpadd_a.pl
+x OLE-Storage_Lite-0.20/sample/smpaddF.pl
+x OLE-Storage_Lite-0.20/sample/smplls.pl
+x OLE-Storage_Lite-0.20/sample/smplls_a.pl
+x OLE-Storage_Lite-0.20/sample/smpsv.pl
+x OLE-Storage_Lite-0.20/sample/test.xls
+x OLE-Storage_Lite-0.20/lib/OLE/
+x OLE-Storage_Lite-0.20/lib/OLE/Storage_Lite.pm
+Entering OLE-Storage_Lite-0.20
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Running Makefile.PL
+Configuring OLE-Storage_Lite-0.20 ... Checking if your kit is complete...
+Looks good
+Generating a Unix-style Makefile
+Writing Makefile for OLE::Storage_Lite
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Building and testing OLE-Storage_Lite-0.20 ... cp lib/OLE/Storage_Lite.pm blib/lib/OLE/Storage_Lite.pm
+Manifying 1 pod document
+PERL_DL_NONLAZY=1 "perl5/perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/00_load.t ............. ok
+t/01_date_conversion.t .. ok
+All tests successful.
+Files=2, Tests=199,  1 wallclock secs ( 0.04 usr  0.02 sys +  0.14 cusr  0.03 csys =  0.23 CPU)
+Result: PASS
+Manifying 1 pod document
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/OLE/Storage_Lite.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/OLE::Storage_Lite.3
+Appending installation info to perl5/perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed OLE-Storage_Lite-0.20
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/OLE-Storage_Lite-0.20/MYMETA.json
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/OLE-Storage_Lite-0.20/install.json
+Searching Digest::Perl::MD5 (0) on cpanmetadb ...
+--> Working on Digest::Perl::MD5
+Fetching http://www.cpan.org/authors/id/D/DE/DELTA/Digest-Perl-MD5-1.9.tar.gz ... OK
+Unpacking Digest-Perl-MD5-1.9.tar.gz
+x Digest-Perl-MD5-1.9/
+x Digest-Perl-MD5-1.9/CHANGES
+x Digest-Perl-MD5-1.9/INSTALL
+x Digest-Perl-MD5-1.9/lib/
+x Digest-Perl-MD5-1.9/Makefile.PL
+x Digest-Perl-MD5-1.9/MANIFEST
+x Digest-Perl-MD5-1.9/META.json
+x Digest-Perl-MD5-1.9/META.yml
+x Digest-Perl-MD5-1.9/rand.f
+x Digest-Perl-MD5-1.9/test.pl
+x Digest-Perl-MD5-1.9/tools/
+x Digest-Perl-MD5-1.9/tools/md5
+x Digest-Perl-MD5-1.9/tools/md5-bench.pl
+x Digest-Perl-MD5-1.9/tools/md5-test.pl
+x Digest-Perl-MD5-1.9/lib/Digest/
+x Digest-Perl-MD5-1.9/lib/Digest/Perl/
+x Digest-Perl-MD5-1.9/lib/Digest/Perl/MD5.pm
+Entering Digest-Perl-MD5-1.9
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Running Makefile.PL
+Configuring Digest-Perl-MD5-1.9 ... Checking if your kit is complete...
+Warning: the following files are missing in your kit:
+	README
+Please inform the author.
+Generating a Unix-style Makefile
+Writing Makefile for Digest::Perl::MD5
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Checking if you have Exporter 0 ... Yes (5.76)
+Building and testing Digest-Perl-MD5-1.9 ... cp lib/Digest/Perl/MD5.pm blib/lib/Digest/Perl/MD5.pm
+Manifying 1 pod document
+PERL_DL_NONLAZY=1 "perl5/perlbrew/perls/perl-5.34.0/bin/perl" "-Iblib/lib" "-Iblib/arch" test.pl
+1..7
+# Running under perl version 5.034000 for darwin
+# Current time local: Tue Apr 12 22:13:53 2022
+# Current time GMT:   Tue Apr 12 13:13:53 2022
+# Using Test.pm version 1.31
+Trying md5_hex on test suite...
+ok 1
+Trying md5_base64...
+ok 2
+Running d-test
+ok 3
+Testing MD5-Object...
+ok 4
+  - reset ok 5
+  - clone ok 6
+  - add ok 7
+  - addfile ok 8
+  - add_bits ok 9
+Speed-Test (please be patient)...
+50000 blocks took 1s => 50000.00 blocks/second.
+Manifying 1 pod document
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Digest/Perl/MD5.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/Digest::Perl::MD5.3
+Appending installation info to perl5/perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed Digest-Perl-MD5-1.9
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Digest-Perl-MD5-1.9/MYMETA.json
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Digest-Perl-MD5-1.9/install.json
+Building and testing Spreadsheet-ParseExcel-0.65 ... cp lib/Spreadsheet/ParseExcel.pm blib/lib/Spreadsheet/ParseExcel.pm
+cp lib/Spreadsheet/ParseExcel/Worksheet.pm blib/lib/Spreadsheet/ParseExcel/Worksheet.pm
+cp lib/Spreadsheet/ParseExcel/Utility.pm blib/lib/Spreadsheet/ParseExcel/Utility.pm
+cp lib/Spreadsheet/ParseExcel/Cell.pm blib/lib/Spreadsheet/ParseExcel/Cell.pm
+cp lib/Spreadsheet/ParseExcel/Workbook.pm blib/lib/Spreadsheet/ParseExcel/Workbook.pm
+cp lib/Spreadsheet/ParseExcel/FmtUnicode.pm blib/lib/Spreadsheet/ParseExcel/FmtUnicode.pm
+cp lib/Spreadsheet/ParseExcel/FmtJapan2.pm blib/lib/Spreadsheet/ParseExcel/FmtJapan2.pm
+cp lib/Spreadsheet/ParseExcel/FmtDefault.pm blib/lib/Spreadsheet/ParseExcel/FmtDefault.pm
+cp lib/Spreadsheet/ParseExcel/Font.pm blib/lib/Spreadsheet/ParseExcel/Font.pm
+cp lib/Spreadsheet/ParseExcel/Format.pm blib/lib/Spreadsheet/ParseExcel/Format.pm
+cp lib/Spreadsheet/ParseExcel/SaveParser/Worksheet.pm blib/lib/Spreadsheet/ParseExcel/SaveParser/Worksheet.pm
+cp lib/Spreadsheet/ParseExcel/SaveParser/Workbook.pm blib/lib/Spreadsheet/ParseExcel/SaveParser/Workbook.pm
+cp lib/Spreadsheet/ParseExcel/SaveParser.pm blib/lib/Spreadsheet/ParseExcel/SaveParser.pm
+cp lib/Spreadsheet/ParseExcel/FmtJapan.pm blib/lib/Spreadsheet/ParseExcel/FmtJapan.pm
+cp lib/Spreadsheet/ParseExcel/Dump.pm blib/lib/Spreadsheet/ParseExcel/Dump.pm
+Manifying 15 pod documents
+PERL_DL_NONLAZY=1 "perl5/perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/00_basic.t ................... ok
+t/01_parse.t ................... ok
+t/02_parse-dates.t ............. ok
+t/03_regression.t .............. ok
+t/04_regression.t .............. ok
+t/05_regression.t .............. ok
+t/06_regression.t .............. ok
+t/07_cell_handler.t ............ ok
+t/10_error_codes.t ............. ok
+t/11_encryption.t .............. ok
+t/20_number_format_default.t ... ok
+t/21_number_format_user.t ...... ok
+t/22_number_format_datetime.t .. ok
+t/23_number_format_time.t ...... ok
+t/24_row_col_sizes.t ........... ok
+t/25_decode_rk_numbers.t ....... ok
+t/26_localtime2excel.t ......... ok
+t/27_localtime2excel.t ......... ok
+t/28_int2col.t ................. ok
+t/29_active_sheet.t ............ ok
+t/30_sst_01.t .................. ok
+t/32_charts.t .................. ok
+t/41_test95-97j.t .............. ok
+t/42_test95-97j-2.t ............ ok
+t/43_test2000J.t ............... ok
+t/44_oem.t ..................... ok
+t/45_oem-2.t ................... ok
+t/46_save_parser.t ............. skipped: Spreadsheet::ParseExcel::SaveParser requires Spreadsheet::WriteExcel
+t/47_hyperlinks.t .............. ok
+t/90_pod.t ..................... skipped: Author tests not required for installation
+t/91_minimumversion.t .......... skipped: Author tests not required for installation
+t/92_meta.t .................... skipped: Author tests not required for installation
+All tests successful.
+Files=32, Tests=1605, 11 wallclock secs ( 0.25 usr  0.11 sys +  5.48 cusr  0.69 csys =  6.53 CPU)
+Result: PASS
+Manifying 15 pod documents
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Spreadsheet/ParseExcel.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Spreadsheet/ParseExcel/SaveParser.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Spreadsheet/ParseExcel/FmtDefault.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Spreadsheet/ParseExcel/Workbook.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Spreadsheet/ParseExcel/Utility.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Spreadsheet/ParseExcel/Cell.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Spreadsheet/ParseExcel/Font.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Spreadsheet/ParseExcel/Format.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Spreadsheet/ParseExcel/Worksheet.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Spreadsheet/ParseExcel/Dump.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Spreadsheet/ParseExcel/FmtUnicode.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Spreadsheet/ParseExcel/FmtJapan.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Spreadsheet/ParseExcel/FmtJapan2.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Spreadsheet/ParseExcel/SaveParser/Workbook.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Spreadsheet/ParseExcel/SaveParser/Worksheet.pm
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/Spreadsheet::ParseExcel::FmtDefault.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/Spreadsheet::ParseExcel::FmtJapan2.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/Spreadsheet::ParseExcel::Dump.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/Spreadsheet::ParseExcel::Utility.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/Spreadsheet::ParseExcel::Cell.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/Spreadsheet::ParseExcel::SaveParser::Worksheet.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/Spreadsheet::ParseExcel::Format.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/Spreadsheet::ParseExcel::FmtUnicode.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/Spreadsheet::ParseExcel::Workbook.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/Spreadsheet::ParseExcel.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/Spreadsheet::ParseExcel::FmtJapan.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/Spreadsheet::ParseExcel::SaveParser::Workbook.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/Spreadsheet::ParseExcel::SaveParser.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/Spreadsheet::ParseExcel::Worksheet.3
+Installing perl5/perlbrew/perls/perl-5.34.0/man/man3/Spreadsheet::ParseExcel::Font.3
+Appending installation info to perl5/perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed Spreadsheet-ParseExcel-0.65
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Spreadsheet-ParseExcel-0.65/MYMETA.json
+Installing perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Spreadsheet-ParseExcel-0.65/install.json
+Expiring 56 work directories.
+cannot unlink file for .cpanm/work/1645789912.89736/build.log: Permission denied at /usr/local/bin/cpanm line 549.
+cannot restore permissions to 0100644 for .cpanm/work/1645789912.89736/build.log: Permission denied at /usr/local/bin/cpanm line 549.
+cannot remove directory for .cpanm/work/1645789912.89736: Directory not empty at /usr/local/bin/cpanm line 549.
+5 distributions installed
+$ perl -e 'use Spreadsheet::ParseExcel;'	←☆エラーが出ないため、インストールに成功したと見なす。
+$
+```
+
+</details>
 
 </details>
 
