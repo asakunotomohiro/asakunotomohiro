@@ -15443,7 +15443,7 @@ foreach my $row ( @$tabledata ) {
 そして、やり方は複数ある(Perlなのだから当たり前)。  
 
 * Excelの操作種類(モジュールの種類)  
-  * [Win32::OLE](https://metacpan.org/pod/Win32::OLE)  
+  * [Win32::OLE](#practicalusemsExcelwinold)  
     もとから導入済み？  
   * [Spreadsheet::ParseExcel](https://metacpan.org/pod/Spreadsheet::ParseExcel)  
     別途モジュール導入が必須。  
@@ -15451,6 +15451,70 @@ foreach my $row ( @$tabledata ) {
   * [Spreadsheet::ParseXLSX](https://metacpan.org/pod/Spreadsheet::ParseXLSX)  
     別途モジュール導入が必須。  
     ※Excel2007以降も対応可能(拡張子xlsx)。  
+
+
+<a name="practicalusemsExcelwinold"></a>
+### Win32::OLE
+[Win32::OLE](https://metacpan.org/pod/Win32::OLE)は・・・10年ほど前から更新が止まっているようだ(最終更新日は2014年？)。  
+しかし、Perlプログラム本体に標準装備されていると思われるモジュールである。  
+[OLEオートメーション拡張](https://perldoc.jp/docs/modules/libwin32-0.26/Win32/OLE.pod)(日本語訳)。  
+
+利用断念。  
+64ビットWindowsOSでは動かない。  
+レジストリをいじることで動くようにできるのだろうが、Perlの範疇を超えるため、一時中断する。  
+
+* メソッド一覧。  
+  * new(プログラムID, [終了メソッド名] )  
+    新しいインスタンスを開始する(失敗した場合はundefが返る)。  
+    * 引数：プログラムID  
+      アプリケーションのOLEプログラムIDもしくはクラスIDを指定する。  
+      また、リモートサーバ上でDCOMを介して作成するには、配列参照を使用する(端末名も含んでいる必要がある)。  
+      プログラムIDを指定する場合は、ローカル端末で解決を試み、可能であればリモートレジストリを参照する。  
+      安全に動かすにはクラスIDを用いること(こちらのほうが高速に動く)。  
+    * 引数：終了メソッド名  
+  * EnumAllObjects( [関数リファレンス] )  
+    利用できるOLEオブジェクト数を取得する。  
+    基本的にはデバッグツールとして用いる。  
+    todo: 全く理解できない説明。  
+  * FreeUnusedLibraries()  
+  * GetActiveObject( クラス, [終了メソッド名] )  
+  * GetObject( MONIKER, [DESTRUCTOR])  
+    todo: 全く分からない。モニカって何？  
+  * Initialize( [COINIT定数] )  
+    スレッド関係のようだ。  
+    todo: 理解できない説明(完全に後回しにする内容だろう)。  
+  * Invoke( メソッド, [引数] )  
+    メソッドを呼び出す代わりに使う(メソッド名に使えない文字列を使っている場合に用いる)。  
+  * LastError()  
+    最後のエラー値を取得する。  
+  * LetProperty( NAME, ARGS, VALUE )  
+    プロパティ割り当て。  
+  * MessageLoop()  
+    OLEイベントの待機用に使う？  
+  * QuitMessageLoop()  
+    MessageLoopメソッドの中止をするメソッド。  
+  * Option( オプション )  
+    オプションの取得？  
+  * QueryObjectType( オブジェクト )  
+  * SetProperty( NAME, ARGS, VALUE )  
+  * SpinMessageLoop  
+  * Uninitialize  
+  * WithEvents( OBJECT, [HANDLER, [INTERFACE] ] )  
+
+* 関数一覧。  
+  * HRESULT(ERROR)  
+  * in(COLLECTION)  
+  * valof(OBJECT)  
+  * with(OBJECT, PROPERTYNAME => VALUE, ...)  
+
+* モジュールオプション一覧。  
+  オプションと変数名の違いが分からない。  
+  * 変数名：CP  
+  * 変数名：LCID  
+  * オプション名：Variant  
+  * 変数名：Warn  
+  * オプション名：_NewEnum  
+  * オプション名：_Unique  
 
 </details>
 
