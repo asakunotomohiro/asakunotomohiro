@@ -15565,7 +15565,7 @@ $
 本モジュールは、2007年版以降のExcelファイル形式(拡張子xlsx)にも対応している([Spreadsheet::ParseExcel](#practicalusemsExcelparseExcel)は2003年版まで)。  
 
 
-<details><summary>モジュールのインストール。</summary>
+<details><summary>Mac側へのモジュールのインストール。</summary>
 
 以下、インストール。
 ```terminal
@@ -20122,6 +20122,100 @@ $
 ```
 
 </details>
+
+</details>
+
+<details><summary>Windows側へのモジュールのインストール失敗。</summary>
+
+以下、インストール失敗。
+```terminal
+$ perl -v
+
+This is perl 5, version 22, subversion 1 (v5.22.1) built for x86_64-linux-gnu-thread-multi
+(with 58 registered patches, see perl -V for more detail)
+
+Copyright 1987-2015, Larry Wall
+
+Perl may be copied only under the terms of either the Artistic License or the
+GNU General Public License, which may be found in the Perl 5 source kit.
+
+Complete documentation for Perl, including FAQ lists, should be found on
+this system using "man perl" or "perldoc perl".  If you have access to the
+Internet, point your browser at http://www.perl.org/, the Perl Home Page.
+
+$ cpanm Spreadsheet::ParseXLSX
+!
+! Can't write to /usr/local/share/perl/5.22.1 and /usr/local/bin: Installing modules to perl5
+! To turn off this warning, you have to do one of the following:
+!   - run me as a root or with --sudo option (to install to /usr/local/share/perl/5.22.1 and /usr/local/bin)
+!   - Configure local::lib in your existing shell to set PERL_MM_OPT etc.
+!   - Install local::lib by running the following commands
+!
+!         cpanm --local-lib=~/perl5 local::lib && eval $(perl -I ~/perl5/lib/perl5/ -Mlocal::lib)
+!
+--> Working on Spreadsheet::ParseXLSX
+Fetching http://www.cpan.org/authors/id/D/DO/DOY/Spreadsheet-ParseXLSX-0.27.tar.gz ... OK
+Configuring Spreadsheet-ParseXLSX-0.27 ... OK
+==> Found dependencies: Crypt::Mode::CBC, Graphics::ColorUtils, Archive::Zip, Spreadsheet::ParseExcel, XML::Twig, OLE::Storage_Lite, Crypt::Mode::ECB
+--> Working on Crypt::Mode::CBC
+Fetching http://www.cpan.org/authors/id/M/MI/MIK/CryptX-0.076.tar.gz ... OK
+Configuring CryptX-0.076 ... OK
+Building and testing CryptX-0.076 ... FAIL
+! Installing Crypt::Mode::CBC failed. See .cpanm/work/1649771484.25/build.log for details. Retry with --force to force install it.
+--> Working on Graphics::ColorUtils
+Fetching http://www.cpan.org/authors/id/J/JA/JANERT/Graphics-ColorUtils-0.17.tar.gz ... OK
+Configuring Graphics-ColorUtils-0.17 ... OK
+Building and testing Graphics-ColorUtils-0.17 ... OK
+Successfully installed Graphics-ColorUtils-0.17
+--> Working on Archive::Zip
+Fetching http://www.cpan.org/authors/id/P/PH/PHRED/Archive-Zip-1.68.tar.gz ... OK
+Configuring Archive-Zip-1.68 ... OK
+Building and testing Archive-Zip-1.68 ... OK
+Successfully installed Archive-Zip-1.68
+--> Working on Spreadsheet::ParseExcel
+Fetching http://www.cpan.org/authors/id/D/DO/DOUGW/Spreadsheet-ParseExcel-0.65.tar.gz ... OK
+Configuring Spreadsheet-ParseExcel-0.65 ... OK
+==> Found dependencies: IO::Scalar, Crypt::RC4, Digest::Perl::MD5, OLE::Storage_Lite
+--> Working on IO::Scalar
+Fetching http://www.cpan.org/authors/id/C/CA/CAPOEIRAB/IO-Stringy-2.113.tar.gz ... OK
+Configuring IO-Stringy-2.113 ... OK
+Building and testing IO-Stringy-2.113 ... OK
+Successfully installed IO-Stringy-2.113
+--> Working on Crypt::RC4
+Fetching http://www.cpan.org/authors/id/S/SI/SIFUKURT/Crypt-RC4-2.02.tar.gz ... OK
+Configuring Crypt-RC4-2.02 ... OK
+Building and testing Crypt-RC4-2.02 ... OK
+Successfully installed Crypt-RC4-2.02
+--> Working on Digest::Perl::MD5
+Fetching http://www.cpan.org/authors/id/D/DE/DELTA/Digest-Perl-MD5-1.9.tar.gz ... OK
+Configuring Digest-Perl-MD5-1.9 ... OK
+Building and testing Digest-Perl-MD5-1.9 ... OK
+Successfully installed Digest-Perl-MD5-1.9
+--> Working on OLE::Storage_Lite
+Fetching http://www.cpan.org/authors/id/J/JM/JMCNAMARA/OLE-Storage_Lite-0.20.tar.gz ... OK
+Configuring OLE-Storage_Lite-0.20 ... OK
+Building and testing OLE-Storage_Lite-0.20 ... OK
+Successfully installed OLE-Storage_Lite-0.20
+Building and testing Spreadsheet-ParseExcel-0.65 ... OK
+Successfully installed Spreadsheet-ParseExcel-0.65
+--> Working on XML::Twig
+Fetching http://www.cpan.org/authors/id/M/MI/MIROD/XML-Twig-3.52.tar.gz ... OK
+Configuring XML-Twig-3.52 ... OK
+==> Found dependencies: XML::Parser
+--> Working on XML::Parser
+Fetching http://www.cpan.org/authors/id/T/TO/TODDR/XML-Parser-2.46.tar.gz ... OK
+Configuring XML-Parser-2.46 ... N/A
+! Configure failed for XML-Parser-2.46. See .cpanm/work/1649771484.25/build.log for details.
+! Installing the dependencies failed: Module 'XML::Parser' is not installed
+! Bailing out the installation for XML-Twig-3.52.
+! Installing the dependencies failed: Module 'Crypt::Mode::CBC' is not installed, Module 'Crypt::Mode::ECB' is not installed, Module 'XML::Twig' is not installed
+! Bailing out the installation for Spreadsheet-ParseXLSX-0.27.
+7 distributions installed
+$ echo $?
+1
+$
+```
+なぜに失敗する？  
 
 </details>
 
