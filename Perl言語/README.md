@@ -20162,6 +20162,8 @@ $
 
 <details><summary>Windows側へのモジュールのインストール成功(ActivePerl限定方法？)。</summary>
 
+時代後れながらコマンドプロンプトから実行した。  
+
 以下、インストール。
 ```terminal
 > perl -e 'use Spreadsheet::ParseXLSX;'
@@ -20232,6 +20234,23 @@ ppm> quit
 今回、ActiveState社の[Perl](https://www.activestate.com/products/perl/)による**Perl Package Manage**を使っているため、それ以外のPerlディストリビューションでは同じ方法でインストールできないだろう。  
 
 </details>
+
+[Spreadsheet::ParseExcel](#practicalusemsExcelparseExcel)をXMLに拡張したようだ。  
+これぞ、オブジェクト指向プログラミングって感じか？  
+
+* 小さい目次。  
+  * [メソッド](#practicalusemsExcelparseXLSXMethod)  
+
+
+<a name="practicalusemsExcelparseXLSXMethod"></a>
+##### メソッド
+
+* 一覧  
+  * new( %opts )  
+  * Password  
+    どうやって使う？  
+  * parse( $file, $formatter )  
+
 
 </details>
 
