@@ -15565,6 +15565,4566 @@ $
 本モジュールは、2007年版以降のExcelファイル形式(拡張子xlsx)にも対応している([Spreadsheet::ParseExcel](#practicalusemsExcelparseExcel)は2003年版まで)。  
 
 
+<details><summary>モジュールのインストール。</summary>
+
+以下、インストール。
+```terminal
+$ perl -e 'use Spreadsheet::ParseXLSX;'	←☆モジュール未導入確認。
+Can't locate Spreadsheet/ParseXLSX.pm in @INC (you may need to install the Spreadsheet::ParseXLSX module) (@INC contains: perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0 perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level perlbrew/perls/perl-5.34.0/lib/5.34.0) at -e line 1.
+BEGIN failed--compilation aborted at -e line 1.
+$ cpanm -v Spreadsheet::ParseXLSX	←☆モジュールインストール。
+cpanm (App::cpanminus) 1.9018 on perl 5.034000 built for darwin-2level
+Work directory is .cpanm/work/1649771298.37054
+You have make /usr/bin/make
+You have /usr/bin/curl: curl 7.54.0 (x86_64-apple-darwin18.0) libcurl/7.54.0 LibreSSL/2.6.5 zlib/1.2.11 nghttp2/1.24.1
+You have /usr/bin/tar: bsdtar 2.8.3 - libarchive 2.8.3
+You have /usr/bin/unzip
+Searching Spreadsheet::ParseXLSX () on cpanmetadb ...
+--> Working on Spreadsheet::ParseXLSX
+Fetching http://www.cpan.org/authors/id/D/DO/DOY/Spreadsheet-ParseXLSX-0.27.tar.gz ... OK
+Unpacking Spreadsheet-ParseXLSX-0.27.tar.gz
+x Spreadsheet-ParseXLSX-0.27
+x Spreadsheet-ParseXLSX-0.27/README
+x Spreadsheet-ParseXLSX-0.27/Changes
+x Spreadsheet-ParseXLSX-0.27/LICENSE
+x Spreadsheet-ParseXLSX-0.27/dist.ini
+x Spreadsheet-ParseXLSX-0.27/t
+x Spreadsheet-ParseXLSX-0.27/t/rich.t
+x Spreadsheet-ParseXLSX-0.27/META.yml
+x Spreadsheet-ParseXLSX-0.27/MANIFEST
+x Spreadsheet-ParseXLSX-0.27/t/bug-8.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-4.t
+x Spreadsheet-ParseXLSX-0.27/t/basic.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-7.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-6.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-3.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-2.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-5.t
+x Spreadsheet-ParseXLSX-0.27/META.json
+x Spreadsheet-ParseXLSX-0.27/t/bug-11.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-12.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-14.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-15.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-61.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-10.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-38.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-32.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-41.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-16.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-29.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-17.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-57.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-13.t
+x Spreadsheet-ParseXLSX-0.27/t/bug-6-2.t
+x Spreadsheet-ParseXLSX-0.27/Makefile.PL
+x Spreadsheet-ParseXLSX-0.27/t/tab-color.t
+x Spreadsheet-ParseXLSX-0.27/t/encryption.t
+x Spreadsheet-ParseXLSX-0.27/t/page-Setup.t
+x Spreadsheet-ParseXLSX-0.27/t/00-compile.t
+x Spreadsheet-ParseXLSX-0.27/t/hidden-sheet.t
+x Spreadsheet-ParseXLSX-0.27/t/data
+x Spreadsheet-ParseXLSX-0.27/t/data/Test.xlsx
+x Spreadsheet-ParseXLSX-0.27/xt/release
+x Spreadsheet-ParseXLSX-0.27/xt/release/eol.t
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-4.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-2.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-7.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-8.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-6.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-3.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-5.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/target-abspath.t
+x Spreadsheet-ParseXLSX-0.27/t/column-formats.t
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-38.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-16.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-10.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-57.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-15.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-11.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-29.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-32.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-12.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-41.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-13.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-61.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-14.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/cell-to-row-col.t
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-17b.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-17a.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-6-2.xlsx
+x Spreadsheet-ParseXLSX-0.27/xt/author
+x Spreadsheet-ParseXLSX-0.27/xt/author/no-tabs.t
+x Spreadsheet-ParseXLSX-0.27/t/data/bug-32-2.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/tab-color.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/page-Setup.xlsx
+x Spreadsheet-ParseXLSX-0.27/xt/author/pod-syntax.t
+x Spreadsheet-ParseXLSX-0.27/t/data/hidden-sheet.xlsx
+x Spreadsheet-ParseXLSX-0.27/xt/author/pod-coverage.t
+x Spreadsheet-ParseXLSX-0.27/t/hidden-row-and-column.t
+x Spreadsheet-ParseXLSX-0.27/t/data/column-formats.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/target-abspath.xlsx
+x Spreadsheet-ParseXLSX-0.27/lib/Spreadsheet
+x Spreadsheet-ParseXLSX-0.27/lib/Spreadsheet/ParseXLSX.pm
+x Spreadsheet-ParseXLSX-0.27/t/data/hidden-row-and-column.xlsx
+x Spreadsheet-ParseXLSX-0.27/t/data/encryption-agile-123q.xlsx
+x Spreadsheet-ParseXLSX-0.27/lib/Spreadsheet/ParseXLSX
+x Spreadsheet-ParseXLSX-0.27/lib/Spreadsheet/ParseXLSX/Decryptor.pm
+x Spreadsheet-ParseXLSX-0.27/lib/Spreadsheet/ParseXLSX/Decryptor
+x Spreadsheet-ParseXLSX-0.27/lib/Spreadsheet/ParseXLSX/Decryptor/Agile.pm
+x Spreadsheet-ParseXLSX-0.27/lib/Spreadsheet/ParseXLSX/Decryptor/Standard.pm
+x Spreadsheet-ParseXLSX-0.27/t/data/encryption-standard-default-password.xlsx
+Entering Spreadsheet-ParseXLSX-0.27
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Running Makefile.PL
+Configuring Spreadsheet-ParseXLSX-0.27 ... Checking if your kit is complete...
+Looks good
+Warning: prerequisite Crypt::Mode::CBC 0 not found.
+Warning: prerequisite Crypt::Mode::ECB 0 not found.
+Warning: prerequisite Graphics::ColorUtils 0 not found.
+Warning: prerequisite XML::Twig 0 not found.
+Generating a Unix-style Makefile
+Writing Makefile for Spreadsheet::ParseXLSX
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have Spreadsheet::ParseExcel 0.61 ... Yes (0.65)
+Checking if you have IPC::Open3 0 ... Yes (1.21)
+Checking if you have Crypt::Mode::ECB 0 ... No
+Checking if you have File::Temp 0 ... Yes (0.2311)
+Checking if you have MIME::Base64 0 ... Yes (3.16)
+Checking if you have XML::Twig 0 ... No
+Checking if you have blib 1.01 ... Yes (1.07)
+Checking if you have Graphics::ColorUtils 0 ... No
+Checking if you have strict 0 ... Yes (1.12)
+Checking if you have Crypt::Mode::CBC 0 ... No
+Checking if you have File::Spec 0 ... Yes (3.80)
+Checking if you have base 0 ... Yes (2.27)
+Checking if you have Encode 0 ... Yes (3.08)
+Checking if you have Digest::SHA 0 ... Yes (6.02)
+Checking if you have Test::More 0.88 ... Yes (1.302188)
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Checking if you have IO::Handle 0 ... Yes (1.48)
+Checking if you have Scalar::Util 0 ... Yes (1.55)
+Checking if you have warnings 0 ... Yes (1.51)
+Checking if you have Archive::Zip 0 ... Yes (1.68)
+Checking if you have OLE::Storage_Lite 0 ... Yes (0.20)
+==> Found dependencies: Crypt::Mode::ECB, XML::Twig, Graphics::ColorUtils, Crypt::Mode::CBC
+Searching Crypt::Mode::ECB (0) on cpanmetadb ...
+--> Working on Crypt::Mode::ECB
+Fetching http://www.cpan.org/authors/id/M/MI/MIK/CryptX-0.076.tar.gz ... OK
+Unpacking CryptX-0.076.tar.gz
+x CryptX-0.076/
+x CryptX-0.076/Changes
+x CryptX-0.076/CryptX.xs
+x CryptX-0.076/inc/
+x CryptX-0.076/inc/CryptX_AuthEnc_CCM.xs.inc
+x CryptX-0.076/inc/CryptX_AuthEnc_ChaCha20Poly1305.xs.inc
+x CryptX-0.076/inc/CryptX_AuthEnc_EAX.xs.inc
+x CryptX-0.076/inc/CryptX_AuthEnc_GCM.xs.inc
+x CryptX-0.076/inc/CryptX_AuthEnc_OCB.xs.inc
+x CryptX-0.076/inc/CryptX_BigInt_LTM.xs.inc
+x CryptX-0.076/inc/CryptX_Checksum_Adler32.xs.inc
+x CryptX-0.076/inc/CryptX_Checksum_CRC32.xs.inc
+x CryptX-0.076/inc/CryptX_Cipher.xs.inc
+x CryptX-0.076/inc/CryptX_Digest.xs.inc
+x CryptX-0.076/inc/CryptX_Digest_SHAKE.xs.inc
+x CryptX-0.076/inc/CryptX_KeyDerivation.xs.inc
+x CryptX-0.076/inc/CryptX_Mac_BLAKE2b.xs.inc
+x CryptX-0.076/inc/CryptX_Mac_BLAKE2s.xs.inc
+x CryptX-0.076/inc/CryptX_Mac_F9.xs.inc
+x CryptX-0.076/inc/CryptX_Mac_HMAC.xs.inc
+x CryptX-0.076/inc/CryptX_Mac_OMAC.xs.inc
+x CryptX-0.076/inc/CryptX_Mac_Pelican.xs.inc
+x CryptX-0.076/inc/CryptX_Mac_PMAC.xs.inc
+x CryptX-0.076/inc/CryptX_Mac_Poly1305.xs.inc
+x CryptX-0.076/inc/CryptX_Mac_XCBC.xs.inc
+x CryptX-0.076/inc/CryptX_Mode_CBC.xs.inc
+x CryptX-0.076/inc/CryptX_Mode_CFB.xs.inc
+x CryptX-0.076/inc/CryptX_Mode_CTR.xs.inc
+x CryptX-0.076/inc/CryptX_Mode_ECB.xs.inc
+x CryptX-0.076/inc/CryptX_Mode_OFB.xs.inc
+x CryptX-0.076/inc/CryptX_PK_DH.xs.inc
+x CryptX-0.076/inc/CryptX_PK_DSA.xs.inc
+x CryptX-0.076/inc/CryptX_PK_ECC.xs.inc
+x CryptX-0.076/inc/CryptX_PK_Ed25519.xs.inc
+x CryptX-0.076/inc/CryptX_PK_RSA.xs.inc
+x CryptX-0.076/inc/CryptX_PK_X25519.xs.inc
+x CryptX-0.076/inc/CryptX_PRNG.xs.inc
+x CryptX-0.076/inc/CryptX_Stream_ChaCha.xs.inc
+x CryptX-0.076/inc/CryptX_Stream_Rabbit.xs.inc
+x CryptX-0.076/inc/CryptX_Stream_RC4.xs.inc
+x CryptX-0.076/inc/CryptX_Stream_Salsa20.xs.inc
+x CryptX-0.076/inc/CryptX_Stream_Sober128.xs.inc
+x CryptX-0.076/inc/CryptX_Stream_Sosemanuk.xs.inc
+x CryptX-0.076/lib/
+x CryptX-0.076/lib/Crypt/
+x CryptX-0.076/lib/Crypt/AuthEnc/
+x CryptX-0.076/lib/Crypt/AuthEnc/CCM.pm
+x CryptX-0.076/lib/Crypt/AuthEnc/ChaCha20Poly1305.pm
+x CryptX-0.076/lib/Crypt/AuthEnc/EAX.pm
+x CryptX-0.076/lib/Crypt/AuthEnc/GCM.pm
+x CryptX-0.076/lib/Crypt/AuthEnc/OCB.pm
+x CryptX-0.076/lib/Crypt/AuthEnc.pm
+x CryptX-0.076/lib/Crypt/Checksum/
+x CryptX-0.076/lib/Crypt/Checksum/Adler32.pm
+x CryptX-0.076/lib/Crypt/Checksum/CRC32.pm
+x CryptX-0.076/lib/Crypt/Checksum.pm
+x CryptX-0.076/lib/Crypt/Cipher/
+x CryptX-0.076/lib/Crypt/Cipher/AES.pm
+x CryptX-0.076/lib/Crypt/Cipher/Anubis.pm
+x CryptX-0.076/lib/Crypt/Cipher/Blowfish.pm
+x CryptX-0.076/lib/Crypt/Cipher/Camellia.pm
+x CryptX-0.076/lib/Crypt/Cipher/CAST5.pm
+x CryptX-0.076/lib/Crypt/Cipher/DES.pm
+x CryptX-0.076/lib/Crypt/Cipher/DES_EDE.pm
+x CryptX-0.076/lib/Crypt/Cipher/IDEA.pm
+x CryptX-0.076/lib/Crypt/Cipher/KASUMI.pm
+x CryptX-0.076/lib/Crypt/Cipher/Khazad.pm
+x CryptX-0.076/lib/Crypt/Cipher/MULTI2.pm
+x CryptX-0.076/lib/Crypt/Cipher/Noekeon.pm
+x CryptX-0.076/lib/Crypt/Cipher/RC2.pm
+x CryptX-0.076/lib/Crypt/Cipher/RC5.pm
+x CryptX-0.076/lib/Crypt/Cipher/RC6.pm
+x CryptX-0.076/lib/Crypt/Cipher/SAFERP.pm
+x CryptX-0.076/lib/Crypt/Cipher/SAFER_K128.pm
+x CryptX-0.076/lib/Crypt/Cipher/SAFER_K64.pm
+x CryptX-0.076/lib/Crypt/Cipher/SAFER_SK128.pm
+x CryptX-0.076/lib/Crypt/Cipher/SAFER_SK64.pm
+x CryptX-0.076/lib/Crypt/Cipher/SEED.pm
+x CryptX-0.076/lib/Crypt/Cipher/Serpent.pm
+x CryptX-0.076/lib/Crypt/Cipher/Skipjack.pm
+x CryptX-0.076/lib/Crypt/Cipher/Twofish.pm
+x CryptX-0.076/lib/Crypt/Cipher/XTEA.pm
+x CryptX-0.076/lib/Crypt/Cipher.pm
+x CryptX-0.076/lib/Crypt/Digest/
+x CryptX-0.076/lib/Crypt/Digest/BLAKE2b_160.pm
+x CryptX-0.076/lib/Crypt/Digest/BLAKE2b_256.pm
+x CryptX-0.076/lib/Crypt/Digest/BLAKE2b_384.pm
+x CryptX-0.076/lib/Crypt/Digest/BLAKE2b_512.pm
+x CryptX-0.076/lib/Crypt/Digest/BLAKE2s_128.pm
+x CryptX-0.076/lib/Crypt/Digest/BLAKE2s_160.pm
+x CryptX-0.076/lib/Crypt/Digest/BLAKE2s_224.pm
+x CryptX-0.076/lib/Crypt/Digest/BLAKE2s_256.pm
+x CryptX-0.076/lib/Crypt/Digest/CHAES.pm
+x CryptX-0.076/lib/Crypt/Digest/Keccak224.pm
+x CryptX-0.076/lib/Crypt/Digest/Keccak256.pm
+x CryptX-0.076/lib/Crypt/Digest/Keccak384.pm
+x CryptX-0.076/lib/Crypt/Digest/Keccak512.pm
+x CryptX-0.076/lib/Crypt/Digest/MD2.pm
+x CryptX-0.076/lib/Crypt/Digest/MD4.pm
+x CryptX-0.076/lib/Crypt/Digest/MD5.pm
+x CryptX-0.076/lib/Crypt/Digest/RIPEMD128.pm
+x CryptX-0.076/lib/Crypt/Digest/RIPEMD160.pm
+x CryptX-0.076/lib/Crypt/Digest/RIPEMD256.pm
+x CryptX-0.076/lib/Crypt/Digest/RIPEMD320.pm
+x CryptX-0.076/lib/Crypt/Digest/SHA1.pm
+x CryptX-0.076/lib/Crypt/Digest/SHA224.pm
+x CryptX-0.076/lib/Crypt/Digest/SHA256.pm
+x CryptX-0.076/lib/Crypt/Digest/SHA384.pm
+x CryptX-0.076/lib/Crypt/Digest/SHA3_224.pm
+x CryptX-0.076/lib/Crypt/Digest/SHA3_256.pm
+x CryptX-0.076/lib/Crypt/Digest/SHA3_384.pm
+x CryptX-0.076/lib/Crypt/Digest/SHA3_512.pm
+x CryptX-0.076/lib/Crypt/Digest/SHA512.pm
+x CryptX-0.076/lib/Crypt/Digest/SHA512_224.pm
+x CryptX-0.076/lib/Crypt/Digest/SHA512_256.pm
+x CryptX-0.076/lib/Crypt/Digest/SHAKE.pm
+x CryptX-0.076/lib/Crypt/Digest/Tiger192.pm
+x CryptX-0.076/lib/Crypt/Digest/Whirlpool.pm
+x CryptX-0.076/lib/Crypt/Digest.pm
+x CryptX-0.076/lib/Crypt/KeyDerivation.pm
+x CryptX-0.076/lib/Crypt/Mac/
+x CryptX-0.076/lib/Crypt/Mac/BLAKE2b.pm
+x CryptX-0.076/lib/Crypt/Mac/BLAKE2s.pm
+x CryptX-0.076/lib/Crypt/Mac/F9.pm
+x CryptX-0.076/lib/Crypt/Mac/HMAC.pm
+x CryptX-0.076/lib/Crypt/Mac/OMAC.pm
+x CryptX-0.076/lib/Crypt/Mac/Pelican.pm
+x CryptX-0.076/lib/Crypt/Mac/PMAC.pm
+x CryptX-0.076/lib/Crypt/Mac/Poly1305.pm
+x CryptX-0.076/lib/Crypt/Mac/XCBC.pm
+x CryptX-0.076/lib/Crypt/Mac.pm
+x CryptX-0.076/lib/Crypt/Misc.pm
+x CryptX-0.076/lib/Crypt/Mode/
+x CryptX-0.076/lib/Crypt/Mode/CBC.pm
+x CryptX-0.076/lib/Crypt/Mode/CFB.pm
+x CryptX-0.076/lib/Crypt/Mode/CTR.pm
+x CryptX-0.076/lib/Crypt/Mode/ECB.pm
+x CryptX-0.076/lib/Crypt/Mode/OFB.pm
+x CryptX-0.076/lib/Crypt/Mode.pm
+x CryptX-0.076/lib/Crypt/PK/
+x CryptX-0.076/lib/Crypt/PK/DH.pm
+x CryptX-0.076/lib/Crypt/PK/DSA.pm
+x CryptX-0.076/lib/Crypt/PK/ECC.pm
+x CryptX-0.076/lib/Crypt/PK/Ed25519.pm
+x CryptX-0.076/lib/Crypt/PK/RSA.pm
+x CryptX-0.076/lib/Crypt/PK/X25519.pm
+x CryptX-0.076/lib/Crypt/PK.pm
+x CryptX-0.076/lib/Crypt/PRNG/
+x CryptX-0.076/lib/Crypt/PRNG/ChaCha20.pm
+x CryptX-0.076/lib/Crypt/PRNG/Fortuna.pm
+x CryptX-0.076/lib/Crypt/PRNG/RC4.pm
+x CryptX-0.076/lib/Crypt/PRNG/Sober128.pm
+x CryptX-0.076/lib/Crypt/PRNG/Yarrow.pm
+x CryptX-0.076/lib/Crypt/PRNG.pm
+x CryptX-0.076/lib/Crypt/Stream/
+x CryptX-0.076/lib/Crypt/Stream/ChaCha.pm
+x CryptX-0.076/lib/Crypt/Stream/Rabbit.pm
+x CryptX-0.076/lib/Crypt/Stream/RC4.pm
+x CryptX-0.076/lib/Crypt/Stream/Salsa20.pm
+x CryptX-0.076/lib/Crypt/Stream/Sober128.pm
+x CryptX-0.076/lib/Crypt/Stream/Sosemanuk.pm
+x CryptX-0.076/lib/CryptX.pm
+x CryptX-0.076/lib/Math/
+x CryptX-0.076/lib/Math/BigInt/
+x CryptX-0.076/lib/Math/BigInt/LTM.pm
+x CryptX-0.076/LICENSE
+x CryptX-0.076/Makefile.PL
+x CryptX-0.076/MANIFEST
+x CryptX-0.076/META.json
+x CryptX-0.076/META.yml
+x CryptX-0.076/ppport.h
+x CryptX-0.076/README.md
+x CryptX-0.076/src/
+x CryptX-0.076/src/ltc/
+x CryptX-0.076/src/ltc/ciphers/
+x CryptX-0.076/src/ltc/ciphers/aes/
+x CryptX-0.076/src/ltc/ciphers/aes/aes.c
+x CryptX-0.076/src/ltc/ciphers/aes/aes_tab.c
+x CryptX-0.076/src/ltc/ciphers/anubis.c
+x CryptX-0.076/src/ltc/ciphers/blowfish.c
+x CryptX-0.076/src/ltc/ciphers/camellia.c
+x CryptX-0.076/src/ltc/ciphers/cast5.c
+x CryptX-0.076/src/ltc/ciphers/des.c
+x CryptX-0.076/src/ltc/ciphers/idea.c
+x CryptX-0.076/src/ltc/ciphers/kasumi.c
+x CryptX-0.076/src/ltc/ciphers/khazad.c
+x CryptX-0.076/src/ltc/ciphers/kseed.c
+x CryptX-0.076/src/ltc/ciphers/multi2.c
+x CryptX-0.076/src/ltc/ciphers/noekeon.c
+x CryptX-0.076/src/ltc/ciphers/rc2.c
+x CryptX-0.076/src/ltc/ciphers/rc5.c
+x CryptX-0.076/src/ltc/ciphers/rc6.c
+x CryptX-0.076/src/ltc/ciphers/safer/
+x CryptX-0.076/src/ltc/ciphers/safer/safer.c
+x CryptX-0.076/src/ltc/ciphers/safer/saferp.c
+x CryptX-0.076/src/ltc/ciphers/safer/safer_tab.c
+x CryptX-0.076/src/ltc/ciphers/serpent.c
+x CryptX-0.076/src/ltc/ciphers/skipjack.c
+x CryptX-0.076/src/ltc/ciphers/tea.c
+x CryptX-0.076/src/ltc/ciphers/twofish/
+x CryptX-0.076/src/ltc/ciphers/twofish/twofish.c
+x CryptX-0.076/src/ltc/ciphers/twofish/twofish_tab.c
+x CryptX-0.076/src/ltc/ciphers/xtea.c
+x CryptX-0.076/src/ltc/encauth/
+x CryptX-0.076/src/ltc/encauth/ccm/
+x CryptX-0.076/src/ltc/encauth/ccm/ccm_add_aad.c
+x CryptX-0.076/src/ltc/encauth/ccm/ccm_add_nonce.c
+x CryptX-0.076/src/ltc/encauth/ccm/ccm_done.c
+x CryptX-0.076/src/ltc/encauth/ccm/ccm_init.c
+x CryptX-0.076/src/ltc/encauth/ccm/ccm_memory.c
+x CryptX-0.076/src/ltc/encauth/ccm/ccm_process.c
+x CryptX-0.076/src/ltc/encauth/ccm/ccm_reset.c
+x CryptX-0.076/src/ltc/encauth/chachapoly/
+x CryptX-0.076/src/ltc/encauth/chachapoly/chacha20poly1305_add_aad.c
+x CryptX-0.076/src/ltc/encauth/chachapoly/chacha20poly1305_decrypt.c
+x CryptX-0.076/src/ltc/encauth/chachapoly/chacha20poly1305_done.c
+x CryptX-0.076/src/ltc/encauth/chachapoly/chacha20poly1305_encrypt.c
+x CryptX-0.076/src/ltc/encauth/chachapoly/chacha20poly1305_init.c
+x CryptX-0.076/src/ltc/encauth/chachapoly/chacha20poly1305_memory.c
+x CryptX-0.076/src/ltc/encauth/chachapoly/chacha20poly1305_setiv.c
+x CryptX-0.076/src/ltc/encauth/chachapoly/chacha20poly1305_setiv_rfc7905.c
+x CryptX-0.076/src/ltc/encauth/eax/
+x CryptX-0.076/src/ltc/encauth/eax/eax_addheader.c
+x CryptX-0.076/src/ltc/encauth/eax/eax_decrypt.c
+x CryptX-0.076/src/ltc/encauth/eax/eax_decrypt_verify_memory.c
+x CryptX-0.076/src/ltc/encauth/eax/eax_done.c
+x CryptX-0.076/src/ltc/encauth/eax/eax_encrypt.c
+x CryptX-0.076/src/ltc/encauth/eax/eax_encrypt_authenticate_memory.c
+x CryptX-0.076/src/ltc/encauth/eax/eax_init.c
+x CryptX-0.076/src/ltc/encauth/gcm/
+x CryptX-0.076/src/ltc/encauth/gcm/gcm_add_aad.c
+x CryptX-0.076/src/ltc/encauth/gcm/gcm_add_iv.c
+x CryptX-0.076/src/ltc/encauth/gcm/gcm_done.c
+x CryptX-0.076/src/ltc/encauth/gcm/gcm_gf_mult.c
+x CryptX-0.076/src/ltc/encauth/gcm/gcm_init.c
+x CryptX-0.076/src/ltc/encauth/gcm/gcm_memory.c
+x CryptX-0.076/src/ltc/encauth/gcm/gcm_mult_h.c
+x CryptX-0.076/src/ltc/encauth/gcm/gcm_process.c
+x CryptX-0.076/src/ltc/encauth/gcm/gcm_reset.c
+x CryptX-0.076/src/ltc/encauth/ocb3/
+x CryptX-0.076/src/ltc/encauth/ocb3/ocb3_add_aad.c
+x CryptX-0.076/src/ltc/encauth/ocb3/ocb3_decrypt.c
+x CryptX-0.076/src/ltc/encauth/ocb3/ocb3_decrypt_last.c
+x CryptX-0.076/src/ltc/encauth/ocb3/ocb3_decrypt_verify_memory.c
+x CryptX-0.076/src/ltc/encauth/ocb3/ocb3_done.c
+x CryptX-0.076/src/ltc/encauth/ocb3/ocb3_encrypt.c
+x CryptX-0.076/src/ltc/encauth/ocb3/ocb3_encrypt_authenticate_memory.c
+x CryptX-0.076/src/ltc/encauth/ocb3/ocb3_encrypt_last.c
+x CryptX-0.076/src/ltc/encauth/ocb3/ocb3_init.c
+x CryptX-0.076/src/ltc/encauth/ocb3/ocb3_int_ntz.c
+x CryptX-0.076/src/ltc/encauth/ocb3/ocb3_int_xor_blocks.c
+x CryptX-0.076/src/ltc/hashes/
+x CryptX-0.076/src/ltc/hashes/blake2b.c
+x CryptX-0.076/src/ltc/hashes/blake2s.c
+x CryptX-0.076/src/ltc/hashes/chc/
+x CryptX-0.076/src/ltc/hashes/chc/chc.c
+x CryptX-0.076/src/ltc/hashes/helper/
+x CryptX-0.076/src/ltc/hashes/helper/hash_file.c
+x CryptX-0.076/src/ltc/hashes/helper/hash_filehandle.c
+x CryptX-0.076/src/ltc/hashes/helper/hash_memory.c
+x CryptX-0.076/src/ltc/hashes/helper/hash_memory_multi.c
+x CryptX-0.076/src/ltc/hashes/md2.c
+x CryptX-0.076/src/ltc/hashes/md4.c
+x CryptX-0.076/src/ltc/hashes/md5.c
+x CryptX-0.076/src/ltc/hashes/rmd128.c
+x CryptX-0.076/src/ltc/hashes/rmd160.c
+x CryptX-0.076/src/ltc/hashes/rmd256.c
+x CryptX-0.076/src/ltc/hashes/rmd320.c
+x CryptX-0.076/src/ltc/hashes/sha1.c
+x CryptX-0.076/src/ltc/hashes/sha2/
+x CryptX-0.076/src/ltc/hashes/sha2/sha224.c
+x CryptX-0.076/src/ltc/hashes/sha2/sha256.c
+x CryptX-0.076/src/ltc/hashes/sha2/sha384.c
+x CryptX-0.076/src/ltc/hashes/sha2/sha512.c
+x CryptX-0.076/src/ltc/hashes/sha2/sha512_224.c
+x CryptX-0.076/src/ltc/hashes/sha2/sha512_256.c
+x CryptX-0.076/src/ltc/hashes/sha3.c
+x CryptX-0.076/src/ltc/hashes/sha3_test.c
+x CryptX-0.076/src/ltc/hashes/tiger.c
+x CryptX-0.076/src/ltc/hashes/whirl/
+x CryptX-0.076/src/ltc/hashes/whirl/whirl.c
+x CryptX-0.076/src/ltc/hashes/whirl/whirltab.c
+x CryptX-0.076/src/ltc/headers/
+x CryptX-0.076/src/ltc/headers/tomcrypt.h
+x CryptX-0.076/src/ltc/headers/tomcrypt_argchk.h
+x CryptX-0.076/src/ltc/headers/tomcrypt_cfg.h
+x CryptX-0.076/src/ltc/headers/tomcrypt_cipher.h
+x CryptX-0.076/src/ltc/headers/tomcrypt_custom.h
+x CryptX-0.076/src/ltc/headers/tomcrypt_hash.h
+x CryptX-0.076/src/ltc/headers/tomcrypt_mac.h
+x CryptX-0.076/src/ltc/headers/tomcrypt_macros.h
+x CryptX-0.076/src/ltc/headers/tomcrypt_math.h
+x CryptX-0.076/src/ltc/headers/tomcrypt_misc.h
+x CryptX-0.076/src/ltc/headers/tomcrypt_pk.h
+x CryptX-0.076/src/ltc/headers/tomcrypt_pkcs.h
+x CryptX-0.076/src/ltc/headers/tomcrypt_private.h
+x CryptX-0.076/src/ltc/headers/tomcrypt_prng.h
+x CryptX-0.076/src/ltc/LICENSE
+x CryptX-0.076/src/ltc/mac/
+x CryptX-0.076/src/ltc/mac/blake2/
+x CryptX-0.076/src/ltc/mac/blake2/blake2bmac.c
+x CryptX-0.076/src/ltc/mac/blake2/blake2bmac_file.c
+x CryptX-0.076/src/ltc/mac/blake2/blake2bmac_memory.c
+x CryptX-0.076/src/ltc/mac/blake2/blake2bmac_memory_multi.c
+x CryptX-0.076/src/ltc/mac/blake2/blake2smac.c
+x CryptX-0.076/src/ltc/mac/blake2/blake2smac_file.c
+x CryptX-0.076/src/ltc/mac/blake2/blake2smac_memory.c
+x CryptX-0.076/src/ltc/mac/blake2/blake2smac_memory_multi.c
+x CryptX-0.076/src/ltc/mac/f9/
+x CryptX-0.076/src/ltc/mac/f9/f9_done.c
+x CryptX-0.076/src/ltc/mac/f9/f9_file.c
+x CryptX-0.076/src/ltc/mac/f9/f9_init.c
+x CryptX-0.076/src/ltc/mac/f9/f9_memory.c
+x CryptX-0.076/src/ltc/mac/f9/f9_memory_multi.c
+x CryptX-0.076/src/ltc/mac/f9/f9_process.c
+x CryptX-0.076/src/ltc/mac/hmac/
+x CryptX-0.076/src/ltc/mac/hmac/hmac_done.c
+x CryptX-0.076/src/ltc/mac/hmac/hmac_file.c
+x CryptX-0.076/src/ltc/mac/hmac/hmac_init.c
+x CryptX-0.076/src/ltc/mac/hmac/hmac_memory.c
+x CryptX-0.076/src/ltc/mac/hmac/hmac_memory_multi.c
+x CryptX-0.076/src/ltc/mac/hmac/hmac_process.c
+x CryptX-0.076/src/ltc/mac/omac/
+x CryptX-0.076/src/ltc/mac/omac/omac_done.c
+x CryptX-0.076/src/ltc/mac/omac/omac_file.c
+x CryptX-0.076/src/ltc/mac/omac/omac_init.c
+x CryptX-0.076/src/ltc/mac/omac/omac_memory.c
+x CryptX-0.076/src/ltc/mac/omac/omac_memory_multi.c
+x CryptX-0.076/src/ltc/mac/omac/omac_process.c
+x CryptX-0.076/src/ltc/mac/pelican/
+x CryptX-0.076/src/ltc/mac/pelican/pelican.c
+x CryptX-0.076/src/ltc/mac/pelican/pelican_memory.c
+x CryptX-0.076/src/ltc/mac/pmac/
+x CryptX-0.076/src/ltc/mac/pmac/pmac_done.c
+x CryptX-0.076/src/ltc/mac/pmac/pmac_file.c
+x CryptX-0.076/src/ltc/mac/pmac/pmac_init.c
+x CryptX-0.076/src/ltc/mac/pmac/pmac_memory.c
+x CryptX-0.076/src/ltc/mac/pmac/pmac_memory_multi.c
+x CryptX-0.076/src/ltc/mac/pmac/pmac_ntz.c
+x CryptX-0.076/src/ltc/mac/pmac/pmac_process.c
+x CryptX-0.076/src/ltc/mac/pmac/pmac_shift_xor.c
+x CryptX-0.076/src/ltc/mac/poly1305/
+x CryptX-0.076/src/ltc/mac/poly1305/poly1305.c
+x CryptX-0.076/src/ltc/mac/poly1305/poly1305_file.c
+x CryptX-0.076/src/ltc/mac/poly1305/poly1305_memory.c
+x CryptX-0.076/src/ltc/mac/poly1305/poly1305_memory_multi.c
+x CryptX-0.076/src/ltc/mac/xcbc/
+x CryptX-0.076/src/ltc/mac/xcbc/xcbc_done.c
+x CryptX-0.076/src/ltc/mac/xcbc/xcbc_file.c
+x CryptX-0.076/src/ltc/mac/xcbc/xcbc_init.c
+x CryptX-0.076/src/ltc/mac/xcbc/xcbc_memory.c
+x CryptX-0.076/src/ltc/mac/xcbc/xcbc_memory_multi.c
+x CryptX-0.076/src/ltc/mac/xcbc/xcbc_process.c
+x CryptX-0.076/src/ltc/math/
+x CryptX-0.076/src/ltc/math/fp/
+x CryptX-0.076/src/ltc/math/fp/ltc_ecc_fp_mulmod.c
+x CryptX-0.076/src/ltc/math/ltm_desc.c
+x CryptX-0.076/src/ltc/math/multi.c
+x CryptX-0.076/src/ltc/math/radix_to_bin.c
+x CryptX-0.076/src/ltc/math/rand_bn.c
+x CryptX-0.076/src/ltc/math/rand_prime.c
+x CryptX-0.076/src/ltc/math/tfm_desc.c
+x CryptX-0.076/src/ltc/misc/
+x CryptX-0.076/src/ltc/misc/adler32.c
+x CryptX-0.076/src/ltc/misc/base16/
+x CryptX-0.076/src/ltc/misc/base16/base16_decode.c
+x CryptX-0.076/src/ltc/misc/base16/base16_encode.c
+x CryptX-0.076/src/ltc/misc/base32/
+x CryptX-0.076/src/ltc/misc/base32/base32_decode.c
+x CryptX-0.076/src/ltc/misc/base32/base32_encode.c
+x CryptX-0.076/src/ltc/misc/base64/
+x CryptX-0.076/src/ltc/misc/base64/base64_decode.c
+x CryptX-0.076/src/ltc/misc/base64/base64_encode.c
+x CryptX-0.076/src/ltc/misc/bcrypt/
+x CryptX-0.076/src/ltc/misc/bcrypt/bcrypt.c
+x CryptX-0.076/src/ltc/misc/burn_stack.c
+x CryptX-0.076/src/ltc/misc/compare_testvector.c
+x CryptX-0.076/src/ltc/misc/copy_or_zeromem.c
+x CryptX-0.076/src/ltc/misc/crc32.c
+x CryptX-0.076/src/ltc/misc/crypt/
+x CryptX-0.076/src/ltc/misc/crypt/crypt.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_argchk.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_cipher_descriptor.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_cipher_is_valid.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_constants.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_find_cipher.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_find_cipher_any.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_find_cipher_id.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_find_hash.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_find_hash_any.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_find_hash_id.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_find_hash_oid.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_find_prng.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_fsa.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_hash_descriptor.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_hash_is_valid.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_inits.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_ltc_mp_descriptor.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_prng_descriptor.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_prng_is_valid.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_prng_rng_descriptor.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_register_all_ciphers.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_register_all_hashes.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_register_all_prngs.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_register_cipher.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_register_hash.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_register_prng.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_sizes.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_unregister_cipher.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_unregister_hash.c
+x CryptX-0.076/src/ltc/misc/crypt/crypt_unregister_prng.c
+x CryptX-0.076/src/ltc/misc/error_to_string.c
+x CryptX-0.076/src/ltc/misc/hkdf/
+x CryptX-0.076/src/ltc/misc/hkdf/hkdf.c
+x CryptX-0.076/src/ltc/misc/mem_neq.c
+x CryptX-0.076/src/ltc/misc/padding/
+x CryptX-0.076/src/ltc/misc/padding/padding_depad.c
+x CryptX-0.076/src/ltc/misc/padding/padding_pad.c
+x CryptX-0.076/src/ltc/misc/pbes/
+x CryptX-0.076/src/ltc/misc/pbes/pbes.c
+x CryptX-0.076/src/ltc/misc/pbes/pbes1.c
+x CryptX-0.076/src/ltc/misc/pbes/pbes2.c
+x CryptX-0.076/src/ltc/misc/pkcs12/
+x CryptX-0.076/src/ltc/misc/pkcs12/pkcs12_kdf.c
+x CryptX-0.076/src/ltc/misc/pkcs12/pkcs12_utf8_to_utf16.c
+x CryptX-0.076/src/ltc/misc/pkcs5/
+x CryptX-0.076/src/ltc/misc/pkcs5/pkcs_5_1.c
+x CryptX-0.076/src/ltc/misc/pkcs5/pkcs_5_2.c
+x CryptX-0.076/src/ltc/misc/ssh/
+x CryptX-0.076/src/ltc/misc/ssh/ssh_decode_sequence_multi.c
+x CryptX-0.076/src/ltc/misc/ssh/ssh_encode_sequence_multi.c
+x CryptX-0.076/src/ltc/misc/zeromem.c
+x CryptX-0.076/src/ltc/modes/
+x CryptX-0.076/src/ltc/modes/cbc/
+x CryptX-0.076/src/ltc/modes/cbc/cbc_decrypt.c
+x CryptX-0.076/src/ltc/modes/cbc/cbc_done.c
+x CryptX-0.076/src/ltc/modes/cbc/cbc_encrypt.c
+x CryptX-0.076/src/ltc/modes/cbc/cbc_getiv.c
+x CryptX-0.076/src/ltc/modes/cbc/cbc_setiv.c
+x CryptX-0.076/src/ltc/modes/cbc/cbc_start.c
+x CryptX-0.076/src/ltc/modes/cfb/
+x CryptX-0.076/src/ltc/modes/cfb/cfb_decrypt.c
+x CryptX-0.076/src/ltc/modes/cfb/cfb_done.c
+x CryptX-0.076/src/ltc/modes/cfb/cfb_encrypt.c
+x CryptX-0.076/src/ltc/modes/cfb/cfb_getiv.c
+x CryptX-0.076/src/ltc/modes/cfb/cfb_setiv.c
+x CryptX-0.076/src/ltc/modes/cfb/cfb_start.c
+x CryptX-0.076/src/ltc/modes/ctr/
+x CryptX-0.076/src/ltc/modes/ctr/ctr_decrypt.c
+x CryptX-0.076/src/ltc/modes/ctr/ctr_done.c
+x CryptX-0.076/src/ltc/modes/ctr/ctr_encrypt.c
+x CryptX-0.076/src/ltc/modes/ctr/ctr_getiv.c
+x CryptX-0.076/src/ltc/modes/ctr/ctr_setiv.c
+x CryptX-0.076/src/ltc/modes/ctr/ctr_start.c
+x CryptX-0.076/src/ltc/modes/ecb/
+x CryptX-0.076/src/ltc/modes/ecb/ecb_decrypt.c
+x CryptX-0.076/src/ltc/modes/ecb/ecb_done.c
+x CryptX-0.076/src/ltc/modes/ecb/ecb_encrypt.c
+x CryptX-0.076/src/ltc/modes/ecb/ecb_start.c
+x CryptX-0.076/src/ltc/modes/ofb/
+x CryptX-0.076/src/ltc/modes/ofb/ofb_decrypt.c
+x CryptX-0.076/src/ltc/modes/ofb/ofb_done.c
+x CryptX-0.076/src/ltc/modes/ofb/ofb_encrypt.c
+x CryptX-0.076/src/ltc/modes/ofb/ofb_getiv.c
+x CryptX-0.076/src/ltc/modes/ofb/ofb_setiv.c
+x CryptX-0.076/src/ltc/modes/ofb/ofb_start.c
+x CryptX-0.076/src/ltc/pk/
+x CryptX-0.076/src/ltc/pk/asn1/
+x CryptX-0.076/src/ltc/pk/asn1/der/
+x CryptX-0.076/src/ltc/pk/asn1/der/bit/
+x CryptX-0.076/src/ltc/pk/asn1/der/bit/der_decode_bit_string.c
+x CryptX-0.076/src/ltc/pk/asn1/der/bit/der_decode_raw_bit_string.c
+x CryptX-0.076/src/ltc/pk/asn1/der/bit/der_encode_bit_string.c
+x CryptX-0.076/src/ltc/pk/asn1/der/bit/der_encode_raw_bit_string.c
+x CryptX-0.076/src/ltc/pk/asn1/der/bit/der_length_bit_string.c
+x CryptX-0.076/src/ltc/pk/asn1/der/boolean/
+x CryptX-0.076/src/ltc/pk/asn1/der/boolean/der_decode_boolean.c
+x CryptX-0.076/src/ltc/pk/asn1/der/boolean/der_encode_boolean.c
+x CryptX-0.076/src/ltc/pk/asn1/der/boolean/der_length_boolean.c
+x CryptX-0.076/src/ltc/pk/asn1/der/choice/
+x CryptX-0.076/src/ltc/pk/asn1/der/choice/der_decode_choice.c
+x CryptX-0.076/src/ltc/pk/asn1/der/custom_type/
+x CryptX-0.076/src/ltc/pk/asn1/der/custom_type/der_decode_custom_type.c
+x CryptX-0.076/src/ltc/pk/asn1/der/custom_type/der_encode_custom_type.c
+x CryptX-0.076/src/ltc/pk/asn1/der/custom_type/der_length_custom_type.c
+x CryptX-0.076/src/ltc/pk/asn1/der/general/
+x CryptX-0.076/src/ltc/pk/asn1/der/general/der_asn1_maps.c
+x CryptX-0.076/src/ltc/pk/asn1/der/general/der_decode_asn1_identifier.c
+x CryptX-0.076/src/ltc/pk/asn1/der/general/der_decode_asn1_length.c
+x CryptX-0.076/src/ltc/pk/asn1/der/general/der_encode_asn1_identifier.c
+x CryptX-0.076/src/ltc/pk/asn1/der/general/der_encode_asn1_length.c
+x CryptX-0.076/src/ltc/pk/asn1/der/general/der_length_asn1_identifier.c
+x CryptX-0.076/src/ltc/pk/asn1/der/general/der_length_asn1_length.c
+x CryptX-0.076/src/ltc/pk/asn1/der/generalizedtime/
+x CryptX-0.076/src/ltc/pk/asn1/der/generalizedtime/der_decode_generalizedtime.c
+x CryptX-0.076/src/ltc/pk/asn1/der/generalizedtime/der_encode_generalizedtime.c
+x CryptX-0.076/src/ltc/pk/asn1/der/generalizedtime/der_length_generalizedtime.c
+x CryptX-0.076/src/ltc/pk/asn1/der/ia5/
+x CryptX-0.076/src/ltc/pk/asn1/der/ia5/der_decode_ia5_string.c
+x CryptX-0.076/src/ltc/pk/asn1/der/ia5/der_encode_ia5_string.c
+x CryptX-0.076/src/ltc/pk/asn1/der/ia5/der_length_ia5_string.c
+x CryptX-0.076/src/ltc/pk/asn1/der/integer/
+x CryptX-0.076/src/ltc/pk/asn1/der/integer/der_decode_integer.c
+x CryptX-0.076/src/ltc/pk/asn1/der/integer/der_encode_integer.c
+x CryptX-0.076/src/ltc/pk/asn1/der/integer/der_length_integer.c
+x CryptX-0.076/src/ltc/pk/asn1/der/object_identifier/
+x CryptX-0.076/src/ltc/pk/asn1/der/object_identifier/der_decode_object_identifier.c
+x CryptX-0.076/src/ltc/pk/asn1/der/object_identifier/der_encode_object_identifier.c
+x CryptX-0.076/src/ltc/pk/asn1/der/object_identifier/der_length_object_identifier.c
+x CryptX-0.076/src/ltc/pk/asn1/der/octet/
+x CryptX-0.076/src/ltc/pk/asn1/der/octet/der_decode_octet_string.c
+x CryptX-0.076/src/ltc/pk/asn1/der/octet/der_encode_octet_string.c
+x CryptX-0.076/src/ltc/pk/asn1/der/octet/der_length_octet_string.c
+x CryptX-0.076/src/ltc/pk/asn1/der/printable_string/
+x CryptX-0.076/src/ltc/pk/asn1/der/printable_string/der_decode_printable_string.c
+x CryptX-0.076/src/ltc/pk/asn1/der/printable_string/der_encode_printable_string.c
+x CryptX-0.076/src/ltc/pk/asn1/der/printable_string/der_length_printable_string.c
+x CryptX-0.076/src/ltc/pk/asn1/der/sequence/
+x CryptX-0.076/src/ltc/pk/asn1/der/sequence/der_decode_sequence_ex.c
+x CryptX-0.076/src/ltc/pk/asn1/der/sequence/der_decode_sequence_flexi.c
+x CryptX-0.076/src/ltc/pk/asn1/der/sequence/der_decode_sequence_multi.c
+x CryptX-0.076/src/ltc/pk/asn1/der/sequence/der_encode_sequence_ex.c
+x CryptX-0.076/src/ltc/pk/asn1/der/sequence/der_encode_sequence_multi.c
+x CryptX-0.076/src/ltc/pk/asn1/der/sequence/der_length_sequence.c
+x CryptX-0.076/src/ltc/pk/asn1/der/sequence/der_sequence_free.c
+x CryptX-0.076/src/ltc/pk/asn1/der/sequence/der_sequence_shrink.c
+x CryptX-0.076/src/ltc/pk/asn1/der/set/
+x CryptX-0.076/src/ltc/pk/asn1/der/set/der_encode_set.c
+x CryptX-0.076/src/ltc/pk/asn1/der/set/der_encode_setof.c
+x CryptX-0.076/src/ltc/pk/asn1/der/short_integer/
+x CryptX-0.076/src/ltc/pk/asn1/der/short_integer/der_decode_short_integer.c
+x CryptX-0.076/src/ltc/pk/asn1/der/short_integer/der_encode_short_integer.c
+x CryptX-0.076/src/ltc/pk/asn1/der/short_integer/der_length_short_integer.c
+x CryptX-0.076/src/ltc/pk/asn1/der/teletex_string/
+x CryptX-0.076/src/ltc/pk/asn1/der/teletex_string/der_decode_teletex_string.c
+x CryptX-0.076/src/ltc/pk/asn1/der/teletex_string/der_length_teletex_string.c
+x CryptX-0.076/src/ltc/pk/asn1/der/utctime/
+x CryptX-0.076/src/ltc/pk/asn1/der/utctime/der_decode_utctime.c
+x CryptX-0.076/src/ltc/pk/asn1/der/utctime/der_encode_utctime.c
+x CryptX-0.076/src/ltc/pk/asn1/der/utctime/der_length_utctime.c
+x CryptX-0.076/src/ltc/pk/asn1/der/utf8/
+x CryptX-0.076/src/ltc/pk/asn1/der/utf8/der_decode_utf8_string.c
+x CryptX-0.076/src/ltc/pk/asn1/der/utf8/der_encode_utf8_string.c
+x CryptX-0.076/src/ltc/pk/asn1/der/utf8/der_length_utf8_string.c
+x CryptX-0.076/src/ltc/pk/asn1/oid/
+x CryptX-0.076/src/ltc/pk/asn1/oid/pk_get_oid.c
+x CryptX-0.076/src/ltc/pk/asn1/oid/pk_oid_cmp.c
+x CryptX-0.076/src/ltc/pk/asn1/oid/pk_oid_str.c
+x CryptX-0.076/src/ltc/pk/asn1/pkcs8/
+x CryptX-0.076/src/ltc/pk/asn1/pkcs8/pkcs8_decode_flexi.c
+x CryptX-0.076/src/ltc/pk/asn1/x509/
+x CryptX-0.076/src/ltc/pk/asn1/x509/x509_decode_public_key_from_certificate.c
+x CryptX-0.076/src/ltc/pk/asn1/x509/x509_decode_subject_public_key_info.c
+x CryptX-0.076/src/ltc/pk/asn1/x509/x509_encode_subject_public_key_info.c
+x CryptX-0.076/src/ltc/pk/dh/
+x CryptX-0.076/src/ltc/pk/dh/dh.c
+x CryptX-0.076/src/ltc/pk/dh/dh_check_pubkey.c
+x CryptX-0.076/src/ltc/pk/dh/dh_export.c
+x CryptX-0.076/src/ltc/pk/dh/dh_export_key.c
+x CryptX-0.076/src/ltc/pk/dh/dh_free.c
+x CryptX-0.076/src/ltc/pk/dh/dh_generate_key.c
+x CryptX-0.076/src/ltc/pk/dh/dh_import.c
+x CryptX-0.076/src/ltc/pk/dh/dh_set.c
+x CryptX-0.076/src/ltc/pk/dh/dh_set_pg_dhparam.c
+x CryptX-0.076/src/ltc/pk/dh/dh_shared_secret.c
+x CryptX-0.076/src/ltc/pk/dsa/
+x CryptX-0.076/src/ltc/pk/dsa/dsa_decrypt_key.c
+x CryptX-0.076/src/ltc/pk/dsa/dsa_encrypt_key.c
+x CryptX-0.076/src/ltc/pk/dsa/dsa_export.c
+x CryptX-0.076/src/ltc/pk/dsa/dsa_free.c
+x CryptX-0.076/src/ltc/pk/dsa/dsa_generate_key.c
+x CryptX-0.076/src/ltc/pk/dsa/dsa_generate_pqg.c
+x CryptX-0.076/src/ltc/pk/dsa/dsa_import.c
+x CryptX-0.076/src/ltc/pk/dsa/dsa_make_key.c
+x CryptX-0.076/src/ltc/pk/dsa/dsa_set.c
+x CryptX-0.076/src/ltc/pk/dsa/dsa_set_pqg_dsaparam.c
+x CryptX-0.076/src/ltc/pk/dsa/dsa_shared_secret.c
+x CryptX-0.076/src/ltc/pk/dsa/dsa_sign_hash.c
+x CryptX-0.076/src/ltc/pk/dsa/dsa_verify_hash.c
+x CryptX-0.076/src/ltc/pk/dsa/dsa_verify_key.c
+x CryptX-0.076/src/ltc/pk/ec25519/
+x CryptX-0.076/src/ltc/pk/ec25519/ec25519_export.c
+x CryptX-0.076/src/ltc/pk/ec25519/ec25519_import_pkcs8.c
+x CryptX-0.076/src/ltc/pk/ec25519/tweetnacl.c
+x CryptX-0.076/src/ltc/pk/ecc/
+x CryptX-0.076/src/ltc/pk/ecc/ecc.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_ansi_x963_export.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_ansi_x963_import.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_decrypt_key.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_encrypt_key.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_export.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_export_openssl.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_find_curve.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_free.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_get_key.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_get_oid_str.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_get_size.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_import.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_import_openssl.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_import_pkcs8.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_import_x509.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_make_key.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_recover_key.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_set_curve.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_set_curve_internal.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_set_key.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_shared_secret.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_sign_hash.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_sizes.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_ssh_ecdsa_encode_name.c
+x CryptX-0.076/src/ltc/pk/ecc/ecc_verify_hash.c
+x CryptX-0.076/src/ltc/pk/ecc/ltc_ecc_export_point.c
+x CryptX-0.076/src/ltc/pk/ecc/ltc_ecc_import_point.c
+x CryptX-0.076/src/ltc/pk/ecc/ltc_ecc_is_point.c
+x CryptX-0.076/src/ltc/pk/ecc/ltc_ecc_is_point_at_infinity.c
+x CryptX-0.076/src/ltc/pk/ecc/ltc_ecc_map.c
+x CryptX-0.076/src/ltc/pk/ecc/ltc_ecc_mul2add.c
+x CryptX-0.076/src/ltc/pk/ecc/ltc_ecc_mulmod.c
+x CryptX-0.076/src/ltc/pk/ecc/ltc_ecc_mulmod_timing.c
+x CryptX-0.076/src/ltc/pk/ecc/ltc_ecc_points.c
+x CryptX-0.076/src/ltc/pk/ecc/ltc_ecc_projective_add_point.c
+x CryptX-0.076/src/ltc/pk/ecc/ltc_ecc_projective_dbl_point.c
+x CryptX-0.076/src/ltc/pk/ecc/ltc_ecc_verify_key.c
+x CryptX-0.076/src/ltc/pk/ed25519/
+x CryptX-0.076/src/ltc/pk/ed25519/ed25519_export.c
+x CryptX-0.076/src/ltc/pk/ed25519/ed25519_import.c
+x CryptX-0.076/src/ltc/pk/ed25519/ed25519_import_pkcs8.c
+x CryptX-0.076/src/ltc/pk/ed25519/ed25519_import_raw.c
+x CryptX-0.076/src/ltc/pk/ed25519/ed25519_import_x509.c
+x CryptX-0.076/src/ltc/pk/ed25519/ed25519_make_key.c
+x CryptX-0.076/src/ltc/pk/ed25519/ed25519_sign.c
+x CryptX-0.076/src/ltc/pk/ed25519/ed25519_verify.c
+x CryptX-0.076/src/ltc/pk/pkcs1/
+x CryptX-0.076/src/ltc/pk/pkcs1/pkcs_1_i2osp.c
+x CryptX-0.076/src/ltc/pk/pkcs1/pkcs_1_mgf1.c
+x CryptX-0.076/src/ltc/pk/pkcs1/pkcs_1_oaep_decode.c
+x CryptX-0.076/src/ltc/pk/pkcs1/pkcs_1_oaep_encode.c
+x CryptX-0.076/src/ltc/pk/pkcs1/pkcs_1_os2ip.c
+x CryptX-0.076/src/ltc/pk/pkcs1/pkcs_1_pss_decode.c
+x CryptX-0.076/src/ltc/pk/pkcs1/pkcs_1_pss_encode.c
+x CryptX-0.076/src/ltc/pk/pkcs1/pkcs_1_v1_5_decode.c
+x CryptX-0.076/src/ltc/pk/pkcs1/pkcs_1_v1_5_encode.c
+x CryptX-0.076/src/ltc/pk/rsa/
+x CryptX-0.076/src/ltc/pk/rsa/rsa_decrypt_key.c
+x CryptX-0.076/src/ltc/pk/rsa/rsa_encrypt_key.c
+x CryptX-0.076/src/ltc/pk/rsa/rsa_export.c
+x CryptX-0.076/src/ltc/pk/rsa/rsa_exptmod.c
+x CryptX-0.076/src/ltc/pk/rsa/rsa_get_size.c
+x CryptX-0.076/src/ltc/pk/rsa/rsa_import.c
+x CryptX-0.076/src/ltc/pk/rsa/rsa_import_pkcs8.c
+x CryptX-0.076/src/ltc/pk/rsa/rsa_import_x509.c
+x CryptX-0.076/src/ltc/pk/rsa/rsa_key.c
+x CryptX-0.076/src/ltc/pk/rsa/rsa_make_key.c
+x CryptX-0.076/src/ltc/pk/rsa/rsa_set.c
+x CryptX-0.076/src/ltc/pk/rsa/rsa_sign_hash.c
+x CryptX-0.076/src/ltc/pk/rsa/rsa_sign_saltlen_get.c
+x CryptX-0.076/src/ltc/pk/rsa/rsa_verify_hash.c
+x CryptX-0.076/src/ltc/pk/x25519/
+x CryptX-0.076/src/ltc/pk/x25519/x25519_export.c
+x CryptX-0.076/src/ltc/pk/x25519/x25519_import.c
+x CryptX-0.076/src/ltc/pk/x25519/x25519_import_pkcs8.c
+x CryptX-0.076/src/ltc/pk/x25519/x25519_import_raw.c
+x CryptX-0.076/src/ltc/pk/x25519/x25519_import_x509.c
+x CryptX-0.076/src/ltc/pk/x25519/x25519_make_key.c
+x CryptX-0.076/src/ltc/pk/x25519/x25519_shared_secret.c
+x CryptX-0.076/src/ltc/prngs/
+x CryptX-0.076/src/ltc/prngs/chacha20.c
+x CryptX-0.076/src/ltc/prngs/fortuna.c
+x CryptX-0.076/src/ltc/prngs/rc4.c
+x CryptX-0.076/src/ltc/prngs/rng_get_bytes.c
+x CryptX-0.076/src/ltc/prngs/rng_make_prng.c
+x CryptX-0.076/src/ltc/prngs/sober128.c
+x CryptX-0.076/src/ltc/prngs/sprng.c
+x CryptX-0.076/src/ltc/prngs/yarrow.c
+x CryptX-0.076/src/ltc/stream/
+x CryptX-0.076/src/ltc/stream/chacha/
+x CryptX-0.076/src/ltc/stream/chacha/chacha_crypt.c
+x CryptX-0.076/src/ltc/stream/chacha/chacha_done.c
+x CryptX-0.076/src/ltc/stream/chacha/chacha_ivctr32.c
+x CryptX-0.076/src/ltc/stream/chacha/chacha_ivctr64.c
+x CryptX-0.076/src/ltc/stream/chacha/chacha_keystream.c
+x CryptX-0.076/src/ltc/stream/chacha/chacha_memory.c
+x CryptX-0.076/src/ltc/stream/chacha/chacha_setup.c
+x CryptX-0.076/src/ltc/stream/rabbit/
+x CryptX-0.076/src/ltc/stream/rabbit/rabbit.c
+x CryptX-0.076/src/ltc/stream/rabbit/rabbit_memory.c
+x CryptX-0.076/src/ltc/stream/rc4/
+x CryptX-0.076/src/ltc/stream/rc4/rc4_stream.c
+x CryptX-0.076/src/ltc/stream/rc4/rc4_stream_memory.c
+x CryptX-0.076/src/ltc/stream/salsa20/
+x CryptX-0.076/src/ltc/stream/salsa20/salsa20_crypt.c
+x CryptX-0.076/src/ltc/stream/salsa20/salsa20_done.c
+x CryptX-0.076/src/ltc/stream/salsa20/salsa20_ivctr64.c
+x CryptX-0.076/src/ltc/stream/salsa20/salsa20_keystream.c
+x CryptX-0.076/src/ltc/stream/salsa20/salsa20_memory.c
+x CryptX-0.076/src/ltc/stream/salsa20/salsa20_setup.c
+x CryptX-0.076/src/ltc/stream/salsa20/xsalsa20_memory.c
+x CryptX-0.076/src/ltc/stream/salsa20/xsalsa20_setup.c
+x CryptX-0.076/src/ltc/stream/sober128/
+x CryptX-0.076/src/ltc/stream/sober128/sober128tab.c
+x CryptX-0.076/src/ltc/stream/sober128/sober128_stream.c
+x CryptX-0.076/src/ltc/stream/sober128/sober128_stream_memory.c
+x CryptX-0.076/src/ltc/stream/sosemanuk/
+x CryptX-0.076/src/ltc/stream/sosemanuk/sosemanuk.c
+x CryptX-0.076/src/ltc/stream/sosemanuk/sosemanuk_memory.c
+x CryptX-0.076/src/ltm/
+x CryptX-0.076/src/ltm/bncore.c
+x CryptX-0.076/src/ltm/bn_error.c
+x CryptX-0.076/src/ltm/bn_fast_mp_invmod.c
+x CryptX-0.076/src/ltm/bn_fast_mp_montgomery_reduce.c
+x CryptX-0.076/src/ltm/bn_fast_s_mp_mul_digs.c
+x CryptX-0.076/src/ltm/bn_fast_s_mp_mul_high_digs.c
+x CryptX-0.076/src/ltm/bn_fast_s_mp_sqr.c
+x CryptX-0.076/src/ltm/bn_mp_2expt.c
+x CryptX-0.076/src/ltm/bn_mp_abs.c
+x CryptX-0.076/src/ltm/bn_mp_add.c
+x CryptX-0.076/src/ltm/bn_mp_addmod.c
+x CryptX-0.076/src/ltm/bn_mp_add_d.c
+x CryptX-0.076/src/ltm/bn_mp_and.c
+x CryptX-0.076/src/ltm/bn_mp_clamp.c
+x CryptX-0.076/src/ltm/bn_mp_clear.c
+x CryptX-0.076/src/ltm/bn_mp_clear_multi.c
+x CryptX-0.076/src/ltm/bn_mp_cmp.c
+x CryptX-0.076/src/ltm/bn_mp_cmp_d.c
+x CryptX-0.076/src/ltm/bn_mp_cmp_mag.c
+x CryptX-0.076/src/ltm/bn_mp_cnt_lsb.c
+x CryptX-0.076/src/ltm/bn_mp_complement.c
+x CryptX-0.076/src/ltm/bn_mp_copy.c
+x CryptX-0.076/src/ltm/bn_mp_count_bits.c
+x CryptX-0.076/src/ltm/bn_mp_div.c
+x CryptX-0.076/src/ltm/bn_mp_div_2.c
+x CryptX-0.076/src/ltm/bn_mp_div_2d.c
+x CryptX-0.076/src/ltm/bn_mp_div_3.c
+x CryptX-0.076/src/ltm/bn_mp_div_d.c
+x CryptX-0.076/src/ltm/bn_mp_dr_is_modulus.c
+x CryptX-0.076/src/ltm/bn_mp_dr_reduce.c
+x CryptX-0.076/src/ltm/bn_mp_dr_setup.c
+x CryptX-0.076/src/ltm/bn_mp_exch.c
+x CryptX-0.076/src/ltm/bn_mp_export.c
+x CryptX-0.076/src/ltm/bn_mp_exptmod.c
+x CryptX-0.076/src/ltm/bn_mp_exptmod_fast.c
+x CryptX-0.076/src/ltm/bn_mp_expt_d.c
+x CryptX-0.076/src/ltm/bn_mp_expt_d_ex.c
+x CryptX-0.076/src/ltm/bn_mp_exteuclid.c
+x CryptX-0.076/src/ltm/bn_mp_fread.c
+x CryptX-0.076/src/ltm/bn_mp_fwrite.c
+x CryptX-0.076/src/ltm/bn_mp_gcd.c
+x CryptX-0.076/src/ltm/bn_mp_get_bit.c
+x CryptX-0.076/src/ltm/bn_mp_get_int.c
+x CryptX-0.076/src/ltm/bn_mp_get_long.c
+x CryptX-0.076/src/ltm/bn_mp_grow.c
+x CryptX-0.076/src/ltm/bn_mp_import.c
+x CryptX-0.076/src/ltm/bn_mp_init.c
+x CryptX-0.076/src/ltm/bn_mp_init_copy.c
+x CryptX-0.076/src/ltm/bn_mp_init_multi.c
+x CryptX-0.076/src/ltm/bn_mp_init_set.c
+x CryptX-0.076/src/ltm/bn_mp_init_set_int.c
+x CryptX-0.076/src/ltm/bn_mp_init_size.c
+x CryptX-0.076/src/ltm/bn_mp_invmod.c
+x CryptX-0.076/src/ltm/bn_mp_invmod_slow.c
+x CryptX-0.076/src/ltm/bn_mp_is_square.c
+x CryptX-0.076/src/ltm/bn_mp_jacobi.c
+x CryptX-0.076/src/ltm/bn_mp_karatsuba_mul.c
+x CryptX-0.076/src/ltm/bn_mp_karatsuba_sqr.c
+x CryptX-0.076/src/ltm/bn_mp_kronecker.c
+x CryptX-0.076/src/ltm/bn_mp_lcm.c
+x CryptX-0.076/src/ltm/bn_mp_lshd.c
+x CryptX-0.076/src/ltm/bn_mp_mod.c
+x CryptX-0.076/src/ltm/bn_mp_mod_2d.c
+x CryptX-0.076/src/ltm/bn_mp_mod_d.c
+x CryptX-0.076/src/ltm/bn_mp_montgomery_calc_normalization.c
+x CryptX-0.076/src/ltm/bn_mp_montgomery_reduce.c
+x CryptX-0.076/src/ltm/bn_mp_montgomery_setup.c
+x CryptX-0.076/src/ltm/bn_mp_mul.c
+x CryptX-0.076/src/ltm/bn_mp_mulmod.c
+x CryptX-0.076/src/ltm/bn_mp_mul_2.c
+x CryptX-0.076/src/ltm/bn_mp_mul_2d.c
+x CryptX-0.076/src/ltm/bn_mp_mul_d.c
+x CryptX-0.076/src/ltm/bn_mp_neg.c
+x CryptX-0.076/src/ltm/bn_mp_n_root.c
+x CryptX-0.076/src/ltm/bn_mp_n_root_ex.c
+x CryptX-0.076/src/ltm/bn_mp_or.c
+x CryptX-0.076/src/ltm/bn_mp_prime_fermat.c
+x CryptX-0.076/src/ltm/bn_mp_prime_frobenius_underwood.c
+x CryptX-0.076/src/ltm/bn_mp_prime_is_divisible.c
+x CryptX-0.076/src/ltm/bn_mp_prime_is_prime.c
+x CryptX-0.076/src/ltm/bn_mp_prime_miller_rabin.c
+x CryptX-0.076/src/ltm/bn_mp_prime_next_prime.c
+x CryptX-0.076/src/ltm/bn_mp_prime_rabin_miller_trials.c
+x CryptX-0.076/src/ltm/bn_mp_prime_random_ex.c
+x CryptX-0.076/src/ltm/bn_mp_prime_strong_lucas_selfridge.c
+x CryptX-0.076/src/ltm/bn_mp_radix_size.c
+x CryptX-0.076/src/ltm/bn_mp_radix_smap.c
+x CryptX-0.076/src/ltm/bn_mp_rand.c
+x CryptX-0.076/src/ltm/bn_mp_read_radix.c
+x CryptX-0.076/src/ltm/bn_mp_read_signed_bin.c
+x CryptX-0.076/src/ltm/bn_mp_read_unsigned_bin.c
+x CryptX-0.076/src/ltm/bn_mp_reduce.c
+x CryptX-0.076/src/ltm/bn_mp_reduce_2k.c
+x CryptX-0.076/src/ltm/bn_mp_reduce_2k_l.c
+x CryptX-0.076/src/ltm/bn_mp_reduce_2k_setup.c
+x CryptX-0.076/src/ltm/bn_mp_reduce_2k_setup_l.c
+x CryptX-0.076/src/ltm/bn_mp_reduce_is_2k.c
+x CryptX-0.076/src/ltm/bn_mp_reduce_is_2k_l.c
+x CryptX-0.076/src/ltm/bn_mp_reduce_setup.c
+x CryptX-0.076/src/ltm/bn_mp_rshd.c
+x CryptX-0.076/src/ltm/bn_mp_set.c
+x CryptX-0.076/src/ltm/bn_mp_set_int.c
+x CryptX-0.076/src/ltm/bn_mp_set_long.c
+x CryptX-0.076/src/ltm/bn_mp_shrink.c
+x CryptX-0.076/src/ltm/bn_mp_signed_bin_size.c
+x CryptX-0.076/src/ltm/bn_mp_sqr.c
+x CryptX-0.076/src/ltm/bn_mp_sqrmod.c
+x CryptX-0.076/src/ltm/bn_mp_sqrt.c
+x CryptX-0.076/src/ltm/bn_mp_sqrtmod_prime.c
+x CryptX-0.076/src/ltm/bn_mp_sub.c
+x CryptX-0.076/src/ltm/bn_mp_submod.c
+x CryptX-0.076/src/ltm/bn_mp_sub_d.c
+x CryptX-0.076/src/ltm/bn_mp_tc_and.c
+x CryptX-0.076/src/ltm/bn_mp_tc_div_2d.c
+x CryptX-0.076/src/ltm/bn_mp_tc_or.c
+x CryptX-0.076/src/ltm/bn_mp_tc_xor.c
+x CryptX-0.076/src/ltm/bn_mp_toom_mul.c
+x CryptX-0.076/src/ltm/bn_mp_toom_sqr.c
+x CryptX-0.076/src/ltm/bn_mp_toradix.c
+x CryptX-0.076/src/ltm/bn_mp_toradix_n.c
+x CryptX-0.076/src/ltm/bn_mp_to_signed_bin.c
+x CryptX-0.076/src/ltm/bn_mp_to_signed_bin_n.c
+x CryptX-0.076/src/ltm/bn_mp_to_unsigned_bin.c
+x CryptX-0.076/src/ltm/bn_mp_to_unsigned_bin_n.c
+x CryptX-0.076/src/ltm/bn_mp_unsigned_bin_size.c
+x CryptX-0.076/src/ltm/bn_mp_xor.c
+x CryptX-0.076/src/ltm/bn_mp_zero.c
+x CryptX-0.076/src/ltm/bn_prime_tab.c
+x CryptX-0.076/src/ltm/bn_reverse.c
+x CryptX-0.076/src/ltm/bn_s_mp_add.c
+x CryptX-0.076/src/ltm/bn_s_mp_exptmod.c
+x CryptX-0.076/src/ltm/bn_s_mp_mul_digs.c
+x CryptX-0.076/src/ltm/bn_s_mp_mul_high_digs.c
+x CryptX-0.076/src/ltm/bn_s_mp_sqr.c
+x CryptX-0.076/src/ltm/bn_s_mp_sub.c
+x CryptX-0.076/src/ltm/LICENSE
+x CryptX-0.076/src/ltm/tommath.h
+x CryptX-0.076/src/ltm/tommath_class.h
+x CryptX-0.076/src/ltm/tommath_private.h
+x CryptX-0.076/src/ltm/tommath_superclass.h
+x CryptX-0.076/src/Makefile
+x CryptX-0.076/src/Makefile.nmake
+x CryptX-0.076/src/README.txt
+x CryptX-0.076/t/
+x CryptX-0.076/t/001_compile.t
+x CryptX-0.076/t/002_all_pm.t
+x CryptX-0.076/t/003_all_pm_pod.t
+x CryptX-0.076/t/004_all_pm_pod_spelling.t
+x CryptX-0.076/t/005_all_pm_pod_coverage.t
+x CryptX-0.076/t/auth_enc_ccm.t
+x CryptX-0.076/t/auth_enc_ccm_test_vector_ltc.t
+x CryptX-0.076/t/auth_enc_chacha20poly1305.t
+x CryptX-0.076/t/auth_enc_eax.t
+x CryptX-0.076/t/auth_enc_eax_test_vector_ltc.t
+x CryptX-0.076/t/auth_enc_gcm.t
+x CryptX-0.076/t/auth_enc_gcm_test_vector_ltc.t
+x CryptX-0.076/t/auth_enc_ocb.t
+x CryptX-0.076/t/auth_enc_ocb_test_vectors_ietf.t
+x CryptX-0.076/t/checksum.t
+x CryptX-0.076/t/cipher_aes.t
+x CryptX-0.076/t/cipher_aes_test_vectors_bc.t
+x CryptX-0.076/t/cipher_anubis.t
+x CryptX-0.076/t/cipher_blowfish.t
+x CryptX-0.076/t/cipher_camellia.t
+x CryptX-0.076/t/cipher_cast5.t
+x CryptX-0.076/t/cipher_des.t
+x CryptX-0.076/t/cipher_des_ede.t
+x CryptX-0.076/t/cipher_idea.t
+x CryptX-0.076/t/cipher_idea_compat.t
+x CryptX-0.076/t/cipher_kasumi.t
+x CryptX-0.076/t/cipher_khazad.t
+x CryptX-0.076/t/cipher_multi2.t
+x CryptX-0.076/t/cipher_multi2_rounds.t
+x CryptX-0.076/t/cipher_noekeon.t
+x CryptX-0.076/t/cipher_rc2.t
+x CryptX-0.076/t/cipher_rc5.t
+x CryptX-0.076/t/cipher_rc6.t
+x CryptX-0.076/t/cipher_saferp.t
+x CryptX-0.076/t/cipher_safer_k128.t
+x CryptX-0.076/t/cipher_safer_k64.t
+x CryptX-0.076/t/cipher_safer_sk128.t
+x CryptX-0.076/t/cipher_safer_sk64.t
+x CryptX-0.076/t/cipher_seed.t
+x CryptX-0.076/t/cipher_seed_test_vectors_bc.t
+x CryptX-0.076/t/cipher_serpent.t
+x CryptX-0.076/t/cipher_serpent_compat.t
+x CryptX-0.076/t/cipher_skipjack.t
+x CryptX-0.076/t/cipher_stream.t
+x CryptX-0.076/t/cipher_stream_rabbit.t
+x CryptX-0.076/t/cipher_stream_salsa20.t
+x CryptX-0.076/t/cipher_test_vectors_ltc.t
+x CryptX-0.076/t/cipher_test_vectors_openssl.t
+x CryptX-0.076/t/cipher_twofish.t
+x CryptX-0.076/t/cipher_twofish_test_vectors_bc.t
+x CryptX-0.076/t/cipher_xtea.t
+x CryptX-0.076/t/cipher_xtea_test_vectors_bc.t
+x CryptX-0.076/t/crypt-misc.t
+x CryptX-0.076/t/data/
+x CryptX-0.076/t/data/binary-test.file
+x CryptX-0.076/t/data/cryptx_priv_dh1.bin
+x CryptX-0.076/t/data/cryptx_priv_dh2.bin
+x CryptX-0.076/t/data/cryptx_priv_dh_pg1.bin
+x CryptX-0.076/t/data/cryptx_priv_dh_pg2.bin
+x CryptX-0.076/t/data/cryptx_priv_dsa1.der
+x CryptX-0.076/t/data/cryptx_priv_dsa1.pem
+x CryptX-0.076/t/data/cryptx_priv_dsa2.der
+x CryptX-0.076/t/data/cryptx_priv_dsa2.pem
+x CryptX-0.076/t/data/cryptx_priv_ecc1.der
+x CryptX-0.076/t/data/cryptx_priv_ecc1.pem
+x CryptX-0.076/t/data/cryptx_priv_ecc1_OLD.der
+x CryptX-0.076/t/data/cryptx_priv_ecc1_OLD.pem
+x CryptX-0.076/t/data/cryptx_priv_ecc2.der
+x CryptX-0.076/t/data/cryptx_priv_ecc2.pem
+x CryptX-0.076/t/data/cryptx_priv_ecc2_OLD.der
+x CryptX-0.076/t/data/cryptx_priv_ecc2_OLD.pem
+x CryptX-0.076/t/data/cryptx_priv_rsa1.der
+x CryptX-0.076/t/data/cryptx_priv_rsa1.pem
+x CryptX-0.076/t/data/cryptx_priv_rsa2.der
+x CryptX-0.076/t/data/cryptx_priv_rsa2.pem
+x CryptX-0.076/t/data/cryptx_pub_dh1.bin
+x CryptX-0.076/t/data/cryptx_pub_dh2.bin
+x CryptX-0.076/t/data/cryptx_pub_dh_pg1.bin
+x CryptX-0.076/t/data/cryptx_pub_dh_pg2.bin
+x CryptX-0.076/t/data/cryptx_pub_dsa1.der
+x CryptX-0.076/t/data/cryptx_pub_dsa1.pem
+x CryptX-0.076/t/data/cryptx_pub_dsa2.der
+x CryptX-0.076/t/data/cryptx_pub_dsa2.pem
+x CryptX-0.076/t/data/cryptx_pub_ecc1.der
+x CryptX-0.076/t/data/cryptx_pub_ecc1.pem
+x CryptX-0.076/t/data/cryptx_pub_ecc1_OLD.der
+x CryptX-0.076/t/data/cryptx_pub_ecc1_OLD.pem
+x CryptX-0.076/t/data/cryptx_pub_ecc2.der
+x CryptX-0.076/t/data/cryptx_pub_ecc2.pem
+x CryptX-0.076/t/data/cryptx_pub_ecc2_OLD.der
+x CryptX-0.076/t/data/cryptx_pub_ecc2_OLD.pem
+x CryptX-0.076/t/data/cryptx_pub_rsa1.der
+x CryptX-0.076/t/data/cryptx_pub_rsa1.pem
+x CryptX-0.076/t/data/cryptx_pub_rsa2.der
+x CryptX-0.076/t/data/cryptx_pub_rsa2.pem
+x CryptX-0.076/t/data/dsa-aes128.pem
+x CryptX-0.076/t/data/dsa-aes192.pem
+x CryptX-0.076/t/data/dsa-aes256.pem
+x CryptX-0.076/t/data/dsa-camellia128.pem
+x CryptX-0.076/t/data/dsa-camellia192.pem
+x CryptX-0.076/t/data/dsa-camellia256.pem
+x CryptX-0.076/t/data/dsa-des.pem
+x CryptX-0.076/t/data/dsa-des3.pem
+x CryptX-0.076/t/data/dsa-param.pem
+x CryptX-0.076/t/data/dsa-seed.pem
+x CryptX-0.076/t/data/ec-aes128.pem
+x CryptX-0.076/t/data/ec-aes192.pem
+x CryptX-0.076/t/data/ec-aes256.pem
+x CryptX-0.076/t/data/ec-camellia128.pem
+x CryptX-0.076/t/data/ec-camellia192.pem
+x CryptX-0.076/t/data/ec-camellia256.pem
+x CryptX-0.076/t/data/ec-des.pem
+x CryptX-0.076/t/data/ec-des3.pem
+x CryptX-0.076/t/data/ec-seed.pem
+x CryptX-0.076/t/data/info.txt
+x CryptX-0.076/t/data/jwk_ec-priv1.json
+x CryptX-0.076/t/data/jwk_ec-pub.json
+x CryptX-0.076/t/data/jwk_ec-pub1.json
+x CryptX-0.076/t/data/jwk_ed25519-priv1.json
+x CryptX-0.076/t/data/jwk_ed25519-pub1.json
+x CryptX-0.076/t/data/jwk_rsa-priv.json
+x CryptX-0.076/t/data/jwk_rsa-priv1.json
+x CryptX-0.076/t/data/jwk_rsa-pub1.json
+x CryptX-0.076/t/data/jwk_x25519-priv1.json
+x CryptX-0.076/t/data/jwk_x25519-pub1.json
+x CryptX-0.076/t/data/openssl_dsa1.der
+x CryptX-0.076/t/data/openssl_dsa1.pem
+x CryptX-0.076/t/data/openssl_dsa2.der
+x CryptX-0.076/t/data/openssl_dsa2.pem
+x CryptX-0.076/t/data/openssl_ec-short.der
+x CryptX-0.076/t/data/openssl_ec-short.pem
+x CryptX-0.076/t/data/openssl_ec-short.pub.der
+x CryptX-0.076/t/data/openssl_ec-short.pub.pem
+x CryptX-0.076/t/data/openssl_ec1.key.pem
+x CryptX-0.076/t/data/openssl_ec1.pri.der
+x CryptX-0.076/t/data/openssl_ec1.pri.pem
+x CryptX-0.076/t/data/openssl_ec1.pric.der
+x CryptX-0.076/t/data/openssl_ec1.pric.pem
+x CryptX-0.076/t/data/openssl_ec1.pub.der
+x CryptX-0.076/t/data/openssl_ec1.pub.pem
+x CryptX-0.076/t/data/openssl_ec1.pubc.der
+x CryptX-0.076/t/data/openssl_ec1.pubc.pem
+x CryptX-0.076/t/data/openssl_ed25519_pk.der
+x CryptX-0.076/t/data/openssl_ed25519_pk.pem
+x CryptX-0.076/t/data/openssl_ed25519_sk.der
+x CryptX-0.076/t/data/openssl_ed25519_sk.pem
+x CryptX-0.076/t/data/openssl_ed25519_sk.pkcs8
+x CryptX-0.076/t/data/openssl_ed25519_sk_pbes1.pkcs8
+x CryptX-0.076/t/data/openssl_ed25519_sk_pbes2.pkcs8
+x CryptX-0.076/t/data/openssl_ed25519_sk_pw.pem
+x CryptX-0.076/t/data/openssl_ed25519_sk_pw_t.pem
+x CryptX-0.076/t/data/openssl_ed25519_sk_t.pem
+x CryptX-0.076/t/data/openssl_ed25519_x509.der
+x CryptX-0.076/t/data/openssl_ed25519_x509.pem
+x CryptX-0.076/t/data/openssl_rsa-x509.der
+x CryptX-0.076/t/data/openssl_rsa-x509.pem
+x CryptX-0.076/t/data/openssl_rsa1.der
+x CryptX-0.076/t/data/openssl_rsa1.pem
+x CryptX-0.076/t/data/openssl_rsa1.pubonly.der
+x CryptX-0.076/t/data/openssl_rsa1.pubonly.pem
+x CryptX-0.076/t/data/openssl_rsa2.der
+x CryptX-0.076/t/data/openssl_rsa2.pem
+x CryptX-0.076/t/data/openssl_rsa2.pubonly.der
+x CryptX-0.076/t/data/openssl_rsa2.pubonly.pem
+x CryptX-0.076/t/data/openssl_x25519_pk.der
+x CryptX-0.076/t/data/openssl_x25519_pk.pem
+x CryptX-0.076/t/data/openssl_x25519_sk.der
+x CryptX-0.076/t/data/openssl_x25519_sk.pem
+x CryptX-0.076/t/data/openssl_x25519_sk.pkcs8
+x CryptX-0.076/t/data/openssl_x25519_sk_pbes1.pkcs8
+x CryptX-0.076/t/data/openssl_x25519_sk_pbes2.pkcs8
+x CryptX-0.076/t/data/openssl_x25519_sk_pw.pem
+x CryptX-0.076/t/data/openssl_x25519_sk_pw_t.pem
+x CryptX-0.076/t/data/openssl_x25519_sk_t.pem
+x CryptX-0.076/t/data/pkcs8.ec-priv-nopass.der
+x CryptX-0.076/t/data/pkcs8.ec-priv-nopass.pem
+x CryptX-0.076/t/data/pkcs8.ec-priv-pass.der
+x CryptX-0.076/t/data/pkcs8.ec-priv-pass.pem
+x CryptX-0.076/t/data/pkcs8.ec-short-priv-nopass.der
+x CryptX-0.076/t/data/pkcs8.ec-short-priv-nopass.pem
+x CryptX-0.076/t/data/pkcs8.ec-short-priv-pass.der
+x CryptX-0.076/t/data/pkcs8.ec-short-priv-pass.pem
+x CryptX-0.076/t/data/pkcs8.rsa-priv-nopass.der
+x CryptX-0.076/t/data/pkcs8.rsa-priv-nopass.pem
+x CryptX-0.076/t/data/pkcs8.rsa-priv-pass.der
+x CryptX-0.076/t/data/pkcs8.rsa-priv-pass.pem
+x CryptX-0.076/t/data/rsa-aes128.pem
+x CryptX-0.076/t/data/rsa-aes192.pem
+x CryptX-0.076/t/data/rsa-aes256.pem
+x CryptX-0.076/t/data/rsa-camellia128.pem
+x CryptX-0.076/t/data/rsa-camellia192.pem
+x CryptX-0.076/t/data/rsa-camellia256.pem
+x CryptX-0.076/t/data/rsa-des.pem
+x CryptX-0.076/t/data/rsa-des3.pem
+x CryptX-0.076/t/data/rsa-seed.pem
+x CryptX-0.076/t/data/ssh/
+x CryptX-0.076/t/data/ssh/ssh_dsa_1024
+x CryptX-0.076/t/data/ssh/ssh_dsa_1024.pub
+x CryptX-0.076/t/data/ssh/ssh_dsa_1024.pub.pkcs8
+x CryptX-0.076/t/data/ssh/ssh_dsa_1024.pub.rfc4716
+x CryptX-0.076/t/data/ssh/ssh_ecdsa_256
+x CryptX-0.076/t/data/ssh/ssh_ecdsa_256.pub
+x CryptX-0.076/t/data/ssh/ssh_ecdsa_256.pub.pkcs8
+x CryptX-0.076/t/data/ssh/ssh_ecdsa_256.pub.rfc4716
+x CryptX-0.076/t/data/ssh/ssh_ecdsa_384
+x CryptX-0.076/t/data/ssh/ssh_ecdsa_384.pub
+x CryptX-0.076/t/data/ssh/ssh_ecdsa_384.pub.pkcs8
+x CryptX-0.076/t/data/ssh/ssh_ecdsa_384.pub.rfc4716
+x CryptX-0.076/t/data/ssh/ssh_ecdsa_521
+x CryptX-0.076/t/data/ssh/ssh_ecdsa_521.pub
+x CryptX-0.076/t/data/ssh/ssh_ecdsa_521.pub.pkcs8
+x CryptX-0.076/t/data/ssh/ssh_ecdsa_521.pub.rfc4716
+x CryptX-0.076/t/data/ssh/ssh_ed25519.priv
+x CryptX-0.076/t/data/ssh/ssh_ed25519.pub
+x CryptX-0.076/t/data/ssh/ssh_ed25519.pub.rfc4716
+x CryptX-0.076/t/data/ssh/ssh_ed25519_pw.priv
+x CryptX-0.076/t/data/ssh/ssh_rsa_1024
+x CryptX-0.076/t/data/ssh/ssh_rsa_1024.pub
+x CryptX-0.076/t/data/ssh/ssh_rsa_1024.pub.pem
+x CryptX-0.076/t/data/ssh/ssh_rsa_1024.pub.pkcs8
+x CryptX-0.076/t/data/ssh/ssh_rsa_1024.pub.rfc4716
+x CryptX-0.076/t/data/ssh/ssh_rsa_1024_passwd
+x CryptX-0.076/t/data/ssh/ssh_rsa_1536
+x CryptX-0.076/t/data/ssh/ssh_rsa_1536.pub
+x CryptX-0.076/t/data/ssh/ssh_rsa_1536.pub.pem
+x CryptX-0.076/t/data/ssh/ssh_rsa_1536.pub.pkcs8
+x CryptX-0.076/t/data/ssh/ssh_rsa_1536.pub.rfc4716
+x CryptX-0.076/t/data/ssh/ssh_rsa_1536_passwd
+x CryptX-0.076/t/data/ssh/ssh_rsa_2048
+x CryptX-0.076/t/data/ssh/ssh_rsa_2048.pub
+x CryptX-0.076/t/data/ssh/ssh_rsa_2048.pub.pem
+x CryptX-0.076/t/data/ssh/ssh_rsa_2048.pub.pkcs8
+x CryptX-0.076/t/data/ssh/ssh_rsa_2048.pub.rfc4716
+x CryptX-0.076/t/data/ssh/ssh_rsa_2048_passwd
+x CryptX-0.076/t/data/ssh/ssh_rsa_4096
+x CryptX-0.076/t/data/ssh/ssh_rsa_4096.pub
+x CryptX-0.076/t/data/ssh/ssh_rsa_4096.pub.pem
+x CryptX-0.076/t/data/ssh/ssh_rsa_4096.pub.pkcs8
+x CryptX-0.076/t/data/ssh/ssh_rsa_4096.pub.rfc4716
+x CryptX-0.076/t/data/ssh/ssh_rsa_4096_passwd
+x CryptX-0.076/t/data/ssh/ssh_rsa_768
+x CryptX-0.076/t/data/ssh/ssh_rsa_768.pub
+x CryptX-0.076/t/data/ssh/ssh_rsa_768.pub.pem
+x CryptX-0.076/t/data/ssh/ssh_rsa_768.pub.pkcs8
+x CryptX-0.076/t/data/ssh/ssh_rsa_768.pub.rfc4716
+x CryptX-0.076/t/data/ssh/ssh_rsa_768_passwd
+x CryptX-0.076/t/data/ssh/ssh_rsa_8192
+x CryptX-0.076/t/data/ssh/ssh_rsa_8192.pub
+x CryptX-0.076/t/data/ssh/ssh_rsa_8192.pub.pem
+x CryptX-0.076/t/data/ssh/ssh_rsa_8192.pub.pkcs8
+x CryptX-0.076/t/data/ssh/ssh_rsa_8192.pub.rfc4716
+x CryptX-0.076/t/data/ssh/ssh_rsa_8192_passwd
+x CryptX-0.076/t/data/text-CR.file
+x CryptX-0.076/t/data/text-CRLF.file
+x CryptX-0.076/t/data/text-LF.file
+x CryptX-0.076/t/digest_blake2b_160.t
+x CryptX-0.076/t/digest_blake2b_256.t
+x CryptX-0.076/t/digest_blake2b_384.t
+x CryptX-0.076/t/digest_blake2b_512.t
+x CryptX-0.076/t/digest_blake2s_128.t
+x CryptX-0.076/t/digest_blake2s_160.t
+x CryptX-0.076/t/digest_blake2s_224.t
+x CryptX-0.076/t/digest_blake2s_256.t
+x CryptX-0.076/t/digest_chaes.t
+x CryptX-0.076/t/digest_keccak224.t
+x CryptX-0.076/t/digest_keccak256.t
+x CryptX-0.076/t/digest_keccak384.t
+x CryptX-0.076/t/digest_keccak512.t
+x CryptX-0.076/t/digest_md2.t
+x CryptX-0.076/t/digest_md4.t
+x CryptX-0.076/t/digest_md5.t
+x CryptX-0.076/t/digest_ripemd128.t
+x CryptX-0.076/t/digest_ripemd160.t
+x CryptX-0.076/t/digest_ripemd256.t
+x CryptX-0.076/t/digest_ripemd320.t
+x CryptX-0.076/t/digest_sha1.t
+x CryptX-0.076/t/digest_sha224.t
+x CryptX-0.076/t/digest_sha256.t
+x CryptX-0.076/t/digest_sha384.t
+x CryptX-0.076/t/digest_sha3_224.t
+x CryptX-0.076/t/digest_sha3_256.t
+x CryptX-0.076/t/digest_sha3_384.t
+x CryptX-0.076/t/digest_sha3_512.t
+x CryptX-0.076/t/digest_sha512.t
+x CryptX-0.076/t/digest_sha512_224.t
+x CryptX-0.076/t/digest_sha512_256.t
+x CryptX-0.076/t/digest_shake.t
+x CryptX-0.076/t/digest_test_vectors_ltc.t
+x CryptX-0.076/t/digest_tiger192.t
+x CryptX-0.076/t/digest_whirlpool.t
+x CryptX-0.076/t/jwk.t
+x CryptX-0.076/t/key_derivation.t
+x CryptX-0.076/t/mac_blake2b.t
+x CryptX-0.076/t/mac_blake2s.t
+x CryptX-0.076/t/mac_f9.t
+x CryptX-0.076/t/mac_hmac.t
+x CryptX-0.076/t/mac_hmac_nist.t
+x CryptX-0.076/t/mac_hmac_test_vectors_ltc.t
+x CryptX-0.076/t/mac_omac.t
+x CryptX-0.076/t/mac_omac_test_vectors_ltc.t
+x CryptX-0.076/t/mac_pelican.t
+x CryptX-0.076/t/mac_pmac.t
+x CryptX-0.076/t/mac_pmac_test_vectors_ltc.t
+x CryptX-0.076/t/mac_poly1305.t
+x CryptX-0.076/t/mac_xcbc.t
+x CryptX-0.076/t/mbi_ltm/
+x CryptX-0.076/t/mbi_ltm/bigfltpm.inc
+x CryptX-0.076/t/mbi_ltm/bigintpm.inc
+x CryptX-0.076/t/mbi_ltm_01load.t
+x CryptX-0.076/t/mbi_ltm_bigfltpm.t
+x CryptX-0.076/t/mbi_ltm_bigintg.t
+x CryptX-0.076/t/mbi_ltm_bigintpm.t
+x CryptX-0.076/t/mbi_ltm_biglog.t
+x CryptX-0.076/t/mbi_ltm_bigroot.t
+x CryptX-0.076/t/mbi_ltm_bugs.t
+x CryptX-0.076/t/mbi_ltm_mbi-from-big-scalar.t
+x CryptX-0.076/t/mbi_ltm_storable.t
+x CryptX-0.076/t/mode_cbc.t
+x CryptX-0.076/t/mode_cfb.t
+x CryptX-0.076/t/mode_ctr.t
+x CryptX-0.076/t/mode_ecb.t
+x CryptX-0.076/t/mode_ofb.t
+x CryptX-0.076/t/pkcs8.t
+x CryptX-0.076/t/pk_dh.t
+x CryptX-0.076/t/pk_dsa.t
+x CryptX-0.076/t/pk_dsa_test_vectors_openssl.t
+x CryptX-0.076/t/pk_ecc.t
+x CryptX-0.076/t/pk_ecc_test_vectors_openssl.t
+x CryptX-0.076/t/pk_ed25519.t
+x CryptX-0.076/t/pk_enc_pem.t
+x CryptX-0.076/t/pk_rsa.t
+x CryptX-0.076/t/pk_rsa_test_vectors_openssl.t
+x CryptX-0.076/t/pk_x25519.t
+x CryptX-0.076/t/prng.t
+x CryptX-0.076/t/prng_chacha20.t
+x CryptX-0.076/t/prng_fortuna.t
+x CryptX-0.076/t/prng_rc4.t
+x CryptX-0.076/t/prng_sober128.t
+x CryptX-0.076/t/prng_yarrow.t
+x CryptX-0.076/t/sshkey.t
+x CryptX-0.076/typemap
+Entering CryptX-0.076
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Running Makefile.PL
+Configuring CryptX-0.076 ... Checking if your kit is complete...
+Looks good
+Generating a Unix-style Makefile
+Writing Makefile for CryptX
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have Test::More 0 ... Yes (1.302188)
+Checking if you have Math::BigInt 0 ... Yes (1.999818)
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Building and testing CryptX-0.076 ... cp lib/CryptX.pm blib/lib/CryptX.pm
+cp lib/Crypt/Digest/SHA512.pm blib/lib/Crypt/Digest/SHA512.pm
+cp lib/Crypt/Digest/MD4.pm blib/lib/Crypt/Digest/MD4.pm
+cp lib/Crypt/Cipher/RC2.pm blib/lib/Crypt/Cipher/RC2.pm
+cp lib/Crypt/Cipher.pm blib/lib/Crypt/Cipher.pm
+cp lib/Crypt/Checksum.pm blib/lib/Crypt/Checksum.pm
+cp lib/Crypt/Cipher/XTEA.pm blib/lib/Crypt/Cipher/XTEA.pm
+cp lib/Crypt/Cipher/SAFERP.pm blib/lib/Crypt/Cipher/SAFERP.pm
+cp lib/Crypt/Cipher/RC5.pm blib/lib/Crypt/Cipher/RC5.pm
+cp lib/Crypt/Digest/BLAKE2s_256.pm blib/lib/Crypt/Digest/BLAKE2s_256.pm
+cp lib/Crypt/Digest/Keccak384.pm blib/lib/Crypt/Digest/Keccak384.pm
+cp lib/Crypt/Cipher/SAFER_K64.pm blib/lib/Crypt/Cipher/SAFER_K64.pm
+cp lib/Crypt/Digest/CHAES.pm blib/lib/Crypt/Digest/CHAES.pm
+cp lib/Crypt/Digest/SHA1.pm blib/lib/Crypt/Digest/SHA1.pm
+cp lib/Crypt/Cipher/SAFER_K128.pm blib/lib/Crypt/Cipher/SAFER_K128.pm
+cp lib/Crypt/Checksum/CRC32.pm blib/lib/Crypt/Checksum/CRC32.pm
+cp lib/Crypt/Digest/BLAKE2s_224.pm blib/lib/Crypt/Digest/BLAKE2s_224.pm
+cp lib/Crypt/AuthEnc/CCM.pm blib/lib/Crypt/AuthEnc/CCM.pm
+cp lib/Crypt/Mode/CTR.pm blib/lib/Crypt/Mode/CTR.pm
+cp lib/Crypt/AuthEnc/EAX.pm blib/lib/Crypt/AuthEnc/EAX.pm
+cp lib/Crypt/Cipher/Blowfish.pm blib/lib/Crypt/Cipher/Blowfish.pm
+cp lib/Crypt/Cipher/SEED.pm blib/lib/Crypt/Cipher/SEED.pm
+cp lib/Crypt/Digest/SHA3_224.pm blib/lib/Crypt/Digest/SHA3_224.pm
+cp lib/Crypt/Mac/F9.pm blib/lib/Crypt/Mac/F9.pm
+cp lib/Crypt/Digest/Keccak224.pm blib/lib/Crypt/Digest/Keccak224.pm
+cp lib/Crypt/Cipher/DES.pm blib/lib/Crypt/Cipher/DES.pm
+cp lib/Crypt/Stream/Sober128.pm blib/lib/Crypt/Stream/Sober128.pm
+cp lib/Crypt/Digest/RIPEMD320.pm blib/lib/Crypt/Digest/RIPEMD320.pm
+cp lib/Crypt/Cipher/Serpent.pm blib/lib/Crypt/Cipher/Serpent.pm
+cp lib/Crypt/Digest/RIPEMD256.pm blib/lib/Crypt/Digest/RIPEMD256.pm
+cp lib/Crypt/Digest/RIPEMD160.pm blib/lib/Crypt/Digest/RIPEMD160.pm
+cp lib/Crypt/Digest/SHA512_256.pm blib/lib/Crypt/Digest/SHA512_256.pm
+cp lib/Crypt/Digest/BLAKE2s_160.pm blib/lib/Crypt/Digest/BLAKE2s_160.pm
+cp lib/Crypt/PRNG/Fortuna.pm blib/lib/Crypt/PRNG/Fortuna.pm
+cp lib/Crypt/Cipher/MULTI2.pm blib/lib/Crypt/Cipher/MULTI2.pm
+cp lib/Crypt/Mode/ECB.pm blib/lib/Crypt/Mode/ECB.pm
+cp lib/Crypt/Mode/CFB.pm blib/lib/Crypt/Mode/CFB.pm
+cp lib/Crypt/Cipher/SAFER_SK64.pm blib/lib/Crypt/Cipher/SAFER_SK64.pm
+cp lib/Crypt/PK/Ed25519.pm blib/lib/Crypt/PK/Ed25519.pm
+cp lib/Crypt/PRNG.pm blib/lib/Crypt/PRNG.pm
+cp lib/Crypt/Digest.pm blib/lib/Crypt/Digest.pm
+cp lib/Crypt/Mode/CBC.pm blib/lib/Crypt/Mode/CBC.pm
+cp lib/Crypt/AuthEnc/ChaCha20Poly1305.pm blib/lib/Crypt/AuthEnc/ChaCha20Poly1305.pm
+cp lib/Crypt/Stream/ChaCha.pm blib/lib/Crypt/Stream/ChaCha.pm
+cp lib/Crypt/Digest/SHA512_224.pm blib/lib/Crypt/Digest/SHA512_224.pm
+cp lib/Crypt/Mac/BLAKE2s.pm blib/lib/Crypt/Mac/BLAKE2s.pm
+cp lib/Crypt/Mac/OMAC.pm blib/lib/Crypt/Mac/OMAC.pm
+cp lib/Crypt/Mode/OFB.pm blib/lib/Crypt/Mode/OFB.pm
+cp lib/Crypt/Cipher/SAFER_SK128.pm blib/lib/Crypt/Cipher/SAFER_SK128.pm
+cp lib/Crypt/Stream/Rabbit.pm blib/lib/Crypt/Stream/Rabbit.pm
+cp lib/Crypt/Mac/Pelican.pm blib/lib/Crypt/Mac/Pelican.pm
+cp lib/Crypt/Cipher/RC6.pm blib/lib/Crypt/Cipher/RC6.pm
+cp lib/Crypt/PK/DSA.pm blib/lib/Crypt/PK/DSA.pm
+cp lib/Crypt/PRNG/RC4.pm blib/lib/Crypt/PRNG/RC4.pm
+cp lib/Crypt/Mode.pm blib/lib/Crypt/Mode.pm
+cp lib/Crypt/Cipher/AES.pm blib/lib/Crypt/Cipher/AES.pm
+cp lib/Crypt/PK/DH.pm blib/lib/Crypt/PK/DH.pm
+cp lib/Crypt/Checksum/Adler32.pm blib/lib/Crypt/Checksum/Adler32.pm
+cp lib/Crypt/Cipher/Noekeon.pm blib/lib/Crypt/Cipher/Noekeon.pm
+cp lib/Crypt/Cipher/DES_EDE.pm blib/lib/Crypt/Cipher/DES_EDE.pm
+cp lib/Crypt/PRNG/ChaCha20.pm blib/lib/Crypt/PRNG/ChaCha20.pm
+cp lib/Crypt/Mac/Poly1305.pm blib/lib/Crypt/Mac/Poly1305.pm
+cp lib/Crypt/Cipher/Skipjack.pm blib/lib/Crypt/Cipher/Skipjack.pm
+cp lib/Crypt/Stream/Salsa20.pm blib/lib/Crypt/Stream/Salsa20.pm
+cp lib/Crypt/AuthEnc/GCM.pm blib/lib/Crypt/AuthEnc/GCM.pm
+cp lib/Crypt/Mac/HMAC.pm blib/lib/Crypt/Mac/HMAC.pm
+cp lib/Crypt/Cipher/Anubis.pm blib/lib/Crypt/Cipher/Anubis.pm
+cp lib/Math/BigInt/LTM.pm blib/lib/Math/BigInt/LTM.pm
+cp lib/Crypt/AuthEnc/OCB.pm blib/lib/Crypt/AuthEnc/OCB.pm
+cp lib/Crypt/Digest/SHA256.pm blib/lib/Crypt/Digest/SHA256.pm
+cp lib/Crypt/Mac/BLAKE2b.pm blib/lib/Crypt/Mac/BLAKE2b.pm
+cp lib/Crypt/Digest/Tiger192.pm blib/lib/Crypt/Digest/Tiger192.pm
+cp lib/Crypt/Digest/BLAKE2b_384.pm blib/lib/Crypt/Digest/BLAKE2b_384.pm
+cp lib/Crypt/PK.pm blib/lib/Crypt/PK.pm
+cp lib/Crypt/PK/RSA.pm blib/lib/Crypt/PK/RSA.pm
+cp lib/Crypt/Digest/SHA3_384.pm blib/lib/Crypt/Digest/SHA3_384.pm
+cp lib/Crypt/Cipher/Khazad.pm blib/lib/Crypt/Cipher/Khazad.pm
+cp lib/Crypt/KeyDerivation.pm blib/lib/Crypt/KeyDerivation.pm
+cp lib/Crypt/PK/ECC.pm blib/lib/Crypt/PK/ECC.pm
+cp lib/Crypt/PK/X25519.pm blib/lib/Crypt/PK/X25519.pm
+cp lib/Crypt/Cipher/KASUMI.pm blib/lib/Crypt/Cipher/KASUMI.pm
+cp lib/Crypt/Misc.pm blib/lib/Crypt/Misc.pm
+cp lib/Crypt/Digest/SHA3_256.pm blib/lib/Crypt/Digest/SHA3_256.pm
+cp lib/Crypt/Mac/XCBC.pm blib/lib/Crypt/Mac/XCBC.pm
+cp lib/Crypt/PRNG/Yarrow.pm blib/lib/Crypt/PRNG/Yarrow.pm
+cp lib/Crypt/Cipher/Camellia.pm blib/lib/Crypt/Cipher/Camellia.pm
+cp lib/Crypt/Mac.pm blib/lib/Crypt/Mac.pm
+cp lib/Crypt/Cipher/IDEA.pm blib/lib/Crypt/Cipher/IDEA.pm
+cp lib/Crypt/Cipher/Twofish.pm blib/lib/Crypt/Cipher/Twofish.pm
+cp lib/Crypt/Digest/BLAKE2b_160.pm blib/lib/Crypt/Digest/BLAKE2b_160.pm
+cp lib/Crypt/Stream/RC4.pm blib/lib/Crypt/Stream/RC4.pm
+cp lib/Crypt/Digest/BLAKE2s_128.pm blib/lib/Crypt/Digest/BLAKE2s_128.pm
+cp lib/Crypt/Digest/SHA224.pm blib/lib/Crypt/Digest/SHA224.pm
+cp lib/Crypt/Digest/Keccak256.pm blib/lib/Crypt/Digest/Keccak256.pm
+cp lib/Crypt/PRNG/Sober128.pm blib/lib/Crypt/PRNG/Sober128.pm
+cp lib/Crypt/Digest/MD5.pm blib/lib/Crypt/Digest/MD5.pm
+cp lib/Crypt/Digest/SHA384.pm blib/lib/Crypt/Digest/SHA384.pm
+cp lib/Crypt/Digest/MD2.pm blib/lib/Crypt/Digest/MD2.pm
+cp lib/Crypt/Digest/SHAKE.pm blib/lib/Crypt/Digest/SHAKE.pm
+cp lib/Crypt/Digest/Keccak512.pm blib/lib/Crypt/Digest/Keccak512.pm
+cp lib/Crypt/Mac/PMAC.pm blib/lib/Crypt/Mac/PMAC.pm
+cp lib/Crypt/Digest/RIPEMD128.pm blib/lib/Crypt/Digest/RIPEMD128.pm
+cp lib/Crypt/Digest/Whirlpool.pm blib/lib/Crypt/Digest/Whirlpool.pm
+cp lib/Crypt/Digest/SHA3_512.pm blib/lib/Crypt/Digest/SHA3_512.pm
+cp lib/Crypt/Digest/BLAKE2b_512.pm blib/lib/Crypt/Digest/BLAKE2b_512.pm
+cp lib/Crypt/AuthEnc.pm blib/lib/Crypt/AuthEnc.pm
+cp lib/Crypt/Stream/Sosemanuk.pm blib/lib/Crypt/Stream/Sosemanuk.pm
+cp lib/Crypt/Digest/BLAKE2b_256.pm blib/lib/Crypt/Digest/BLAKE2b_256.pm
+cp lib/Crypt/Cipher/CAST5.pm blib/lib/Crypt/Cipher/CAST5.pm
+cd src && make ARFLAGS="cr" RANLIB="ranlib" AR="ar" CC="cc" LIB_EXT=.a OBJ_EXT=.o CFLAGS=" -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include "
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/aes/aes.c -o ltc/ciphers/aes/aes.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/anubis.c -o ltc/ciphers/anubis.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/blowfish.c -o ltc/ciphers/blowfish.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/camellia.c -o ltc/ciphers/camellia.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/cast5.c -o ltc/ciphers/cast5.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/des.c -o ltc/ciphers/des.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/idea.c -o ltc/ciphers/idea.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/kasumi.c -o ltc/ciphers/kasumi.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/khazad.c -o ltc/ciphers/khazad.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/kseed.c -o ltc/ciphers/kseed.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/multi2.c -o ltc/ciphers/multi2.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/noekeon.c -o ltc/ciphers/noekeon.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/rc2.c -o ltc/ciphers/rc2.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/rc5.c -o ltc/ciphers/rc5.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/rc6.c -o ltc/ciphers/rc6.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/safer/safer.c -o ltc/ciphers/safer/safer.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/safer/saferp.c -o ltc/ciphers/safer/saferp.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/serpent.c -o ltc/ciphers/serpent.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/skipjack.c -o ltc/ciphers/skipjack.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/tea.c -o ltc/ciphers/tea.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/twofish/twofish.c -o ltc/ciphers/twofish/twofish.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/ciphers/xtea.c -o ltc/ciphers/xtea.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/ccm/ccm_add_aad.c -o ltc/encauth/ccm/ccm_add_aad.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/ccm/ccm_add_nonce.c -o ltc/encauth/ccm/ccm_add_nonce.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/ccm/ccm_done.c -o ltc/encauth/ccm/ccm_done.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/ccm/ccm_init.c -o ltc/encauth/ccm/ccm_init.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/ccm/ccm_memory.c -o ltc/encauth/ccm/ccm_memory.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/ccm/ccm_process.c -o ltc/encauth/ccm/ccm_process.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/ccm/ccm_reset.c -o ltc/encauth/ccm/ccm_reset.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/chachapoly/chacha20poly1305_add_aad.c -o ltc/encauth/chachapoly/chacha20poly1305_add_aad.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/chachapoly/chacha20poly1305_decrypt.c -o ltc/encauth/chachapoly/chacha20poly1305_decrypt.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/chachapoly/chacha20poly1305_done.c -o ltc/encauth/chachapoly/chacha20poly1305_done.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/chachapoly/chacha20poly1305_encrypt.c -o ltc/encauth/chachapoly/chacha20poly1305_encrypt.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/chachapoly/chacha20poly1305_init.c -o ltc/encauth/chachapoly/chacha20poly1305_init.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/chachapoly/chacha20poly1305_memory.c -o ltc/encauth/chachapoly/chacha20poly1305_memory.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/chachapoly/chacha20poly1305_setiv.c -o ltc/encauth/chachapoly/chacha20poly1305_setiv.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/chachapoly/chacha20poly1305_setiv_rfc7905.c -o ltc/encauth/chachapoly/chacha20poly1305_setiv_rfc7905.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/eax/eax_addheader.c -o ltc/encauth/eax/eax_addheader.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/eax/eax_decrypt.c -o ltc/encauth/eax/eax_decrypt.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/eax/eax_decrypt_verify_memory.c -o ltc/encauth/eax/eax_decrypt_verify_memory.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/eax/eax_done.c -o ltc/encauth/eax/eax_done.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/eax/eax_encrypt.c -o ltc/encauth/eax/eax_encrypt.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/eax/eax_encrypt_authenticate_memory.c -o ltc/encauth/eax/eax_encrypt_authenticate_memory.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/eax/eax_init.c -o ltc/encauth/eax/eax_init.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/gcm/gcm_add_aad.c -o ltc/encauth/gcm/gcm_add_aad.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/gcm/gcm_add_iv.c -o ltc/encauth/gcm/gcm_add_iv.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/gcm/gcm_done.c -o ltc/encauth/gcm/gcm_done.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/gcm/gcm_gf_mult.c -o ltc/encauth/gcm/gcm_gf_mult.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/gcm/gcm_init.c -o ltc/encauth/gcm/gcm_init.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/gcm/gcm_memory.c -o ltc/encauth/gcm/gcm_memory.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/gcm/gcm_mult_h.c -o ltc/encauth/gcm/gcm_mult_h.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/gcm/gcm_process.c -o ltc/encauth/gcm/gcm_process.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/gcm/gcm_reset.c -o ltc/encauth/gcm/gcm_reset.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/ocb3/ocb3_add_aad.c -o ltc/encauth/ocb3/ocb3_add_aad.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/ocb3/ocb3_decrypt.c -o ltc/encauth/ocb3/ocb3_decrypt.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/ocb3/ocb3_decrypt_last.c -o ltc/encauth/ocb3/ocb3_decrypt_last.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/ocb3/ocb3_decrypt_verify_memory.c -o ltc/encauth/ocb3/ocb3_decrypt_verify_memory.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/ocb3/ocb3_done.c -o ltc/encauth/ocb3/ocb3_done.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/ocb3/ocb3_encrypt.c -o ltc/encauth/ocb3/ocb3_encrypt.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/ocb3/ocb3_encrypt_authenticate_memory.c -o ltc/encauth/ocb3/ocb3_encrypt_authenticate_memory.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/ocb3/ocb3_encrypt_last.c -o ltc/encauth/ocb3/ocb3_encrypt_last.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/ocb3/ocb3_init.c -o ltc/encauth/ocb3/ocb3_init.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/ocb3/ocb3_int_ntz.c -o ltc/encauth/ocb3/ocb3_int_ntz.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/encauth/ocb3/ocb3_int_xor_blocks.c -o ltc/encauth/ocb3/ocb3_int_xor_blocks.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/blake2b.c -o ltc/hashes/blake2b.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/blake2s.c -o ltc/hashes/blake2s.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/chc/chc.c -o ltc/hashes/chc/chc.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/helper/hash_file.c -o ltc/hashes/helper/hash_file.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/helper/hash_filehandle.c -o ltc/hashes/helper/hash_filehandle.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/helper/hash_memory.c -o ltc/hashes/helper/hash_memory.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/helper/hash_memory_multi.c -o ltc/hashes/helper/hash_memory_multi.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/md2.c -o ltc/hashes/md2.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/md4.c -o ltc/hashes/md4.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/md5.c -o ltc/hashes/md5.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/rmd128.c -o ltc/hashes/rmd128.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/rmd160.c -o ltc/hashes/rmd160.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/rmd256.c -o ltc/hashes/rmd256.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/rmd320.c -o ltc/hashes/rmd320.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/sha1.c -o ltc/hashes/sha1.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/sha2/sha224.c -o ltc/hashes/sha2/sha224.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/sha2/sha256.c -o ltc/hashes/sha2/sha256.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/sha2/sha384.c -o ltc/hashes/sha2/sha384.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/sha2/sha512.c -o ltc/hashes/sha2/sha512.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/sha2/sha512_224.c -o ltc/hashes/sha2/sha512_224.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/sha2/sha512_256.c -o ltc/hashes/sha2/sha512_256.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/sha3.c -o ltc/hashes/sha3.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/sha3_test.c -o ltc/hashes/sha3_test.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/tiger.c -o ltc/hashes/tiger.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/hashes/whirl/whirl.c -o ltc/hashes/whirl/whirl.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/blake2/blake2bmac.c -o ltc/mac/blake2/blake2bmac.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/blake2/blake2bmac_file.c -o ltc/mac/blake2/blake2bmac_file.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/blake2/blake2bmac_memory.c -o ltc/mac/blake2/blake2bmac_memory.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/blake2/blake2bmac_memory_multi.c -o ltc/mac/blake2/blake2bmac_memory_multi.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/blake2/blake2smac.c -o ltc/mac/blake2/blake2smac.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/blake2/blake2smac_file.c -o ltc/mac/blake2/blake2smac_file.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/blake2/blake2smac_memory.c -o ltc/mac/blake2/blake2smac_memory.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/blake2/blake2smac_memory_multi.c -o ltc/mac/blake2/blake2smac_memory_multi.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/f9/f9_done.c -o ltc/mac/f9/f9_done.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/f9/f9_file.c -o ltc/mac/f9/f9_file.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/f9/f9_init.c -o ltc/mac/f9/f9_init.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/f9/f9_memory.c -o ltc/mac/f9/f9_memory.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/f9/f9_memory_multi.c -o ltc/mac/f9/f9_memory_multi.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/f9/f9_process.c -o ltc/mac/f9/f9_process.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/hmac/hmac_done.c -o ltc/mac/hmac/hmac_done.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/hmac/hmac_file.c -o ltc/mac/hmac/hmac_file.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/hmac/hmac_init.c -o ltc/mac/hmac/hmac_init.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/hmac/hmac_memory.c -o ltc/mac/hmac/hmac_memory.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/hmac/hmac_memory_multi.c -o ltc/mac/hmac/hmac_memory_multi.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/hmac/hmac_process.c -o ltc/mac/hmac/hmac_process.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/omac/omac_done.c -o ltc/mac/omac/omac_done.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/omac/omac_file.c -o ltc/mac/omac/omac_file.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/omac/omac_init.c -o ltc/mac/omac/omac_init.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/omac/omac_memory.c -o ltc/mac/omac/omac_memory.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/omac/omac_memory_multi.c -o ltc/mac/omac/omac_memory_multi.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/omac/omac_process.c -o ltc/mac/omac/omac_process.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/pelican/pelican.c -o ltc/mac/pelican/pelican.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/pelican/pelican_memory.c -o ltc/mac/pelican/pelican_memory.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/pmac/pmac_done.c -o ltc/mac/pmac/pmac_done.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/pmac/pmac_file.c -o ltc/mac/pmac/pmac_file.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/pmac/pmac_init.c -o ltc/mac/pmac/pmac_init.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/pmac/pmac_memory.c -o ltc/mac/pmac/pmac_memory.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/pmac/pmac_memory_multi.c -o ltc/mac/pmac/pmac_memory_multi.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/pmac/pmac_ntz.c -o ltc/mac/pmac/pmac_ntz.o
+cc -Iltm -Iltc/headers -DLTC_SOURCE -DLTC_NO_TEST -DLTC_NO_PROTOTYPES -DLTM_DESC -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV   -O3  -I/usr/local/opt/openjdk/include  -DARGTYPE=4 -c ltc/mac/pmac/pmac_process.c -o ltc/mac/pmac/pmac_process.o
+c
+　　　・
+　　　・
+　　　・
+cp lib/Date/Language/Spanish.pm blib/lib/Date/Language/Spanish.pm
+cp lib/Date/Language/Oromo.pm blib/lib/Date/Language/Oromo.pm
+cp lib/Date/Language/Finnish.pm blib/lib/Date/Language/Finnish.pm
+cp lib/Date/Language/Russian_koi8r.pm blib/lib/Date/Language/Russian_koi8r.pm
+cp lib/Date/Language/Turkish.pm blib/lib/Date/Language/Turkish.pm
+cp lib/Date/Language/German.pm blib/lib/Date/Language/German.pm
+cp lib/Date/Language/Russian.pm blib/lib/Date/Language/Russian.pm
+cp lib/Date/Language/Greek.pm blib/lib/Date/Language/Greek.pm
+cp lib/Date/Language/Brazilian.pm blib/lib/Date/Language/Brazilian.pm
+cp lib/TimeDate.pm blib/lib/TimeDate.pm
+cp lib/Date/Language/Czech.pm blib/lib/Date/Language/Czech.pm
+cp lib/Date/Language/Austrian.pm blib/lib/Date/Language/Austrian.pm
+cp lib/Date/Language/Icelandic.pm blib/lib/Date/Language/Icelandic.pm
+cp lib/Date/Parse.pm blib/lib/Date/Parse.pm
+cp lib/Date/Language/Amharic.pm blib/lib/Date/Language/Amharic.pm
+cp lib/Time/Zone.pm blib/lib/Time/Zone.pm
+cp lib/Date/Language/Sidama.pm blib/lib/Date/Language/Sidama.pm
+cp lib/Date/Language/Somali.pm blib/lib/Date/Language/Somali.pm
+cp lib/Date/Language/Swedish.pm blib/lib/Date/Language/Swedish.pm
+cp lib/Date/Language/Romanian.pm blib/lib/Date/Language/Romanian.pm
+cp lib/Date/Language/Hungarian.pm blib/lib/Date/Language/Hungarian.pm
+cp lib/Date/Language.pm blib/lib/Date/Language.pm
+cp lib/Date/Language/Gedeo.pm blib/lib/Date/Language/Gedeo.pm
+cp lib/Date/Language/Bulgarian.pm blib/lib/Date/Language/Bulgarian.pm
+Manifying 7 pod documents
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/cpanrt.t ... ok
+t/date.t ..... ok
+t/format.t ... ok
+t/getdate.t .. ok
+t/lang.t ..... ok
+All tests successful.
+Files=5, Tests=509,  1 wallclock secs ( 0.06 usr  0.02 sys +  0.23 cusr  0.05 csys =  0.36 CPU)
+Result: PASS
+Manifying 7 pod documents
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/TimeDate.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Format.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Parse.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Icelandic.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Occitan.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Spanish.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Hungarian.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Turkish.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Greek.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/TigrinyaEritrean.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Russian_koi8r.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Swedish.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Czech.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/TigrinyaEthiopian.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Chinese_GB.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Amharic.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Russian.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Finnish.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/French.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Somali.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Afar.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Norwegian.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Romanian.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Dutch.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/English.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/German.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Brazilian.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Austrian.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Tigrinya.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Italian.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Oromo.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Sidama.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Danish.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Bulgarian.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Chinese.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Russian_cp1251.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Date/Language/Gedeo.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Time/Zone.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/Date::Language.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/Date::Format.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/Time::Zone.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/Date::Language::Hungarian.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/Date::Parse.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/Date::Language::Bulgarian.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/TimeDate.3
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed TimeDate-2.33
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/TimeDate-2.33/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/TimeDate-2.33/install.json
+Building and testing HTTP-Date-6.05 ... cp lib/HTTP/Date.pm blib/lib/HTTP/Date.pm
+t/00-compile.t ......... ok
+t/00-report-prereqs.t .. #
+# Versions for all modules listed in MYMETA.json (including optional ones):
+#
+# === Configure Requires ===
+#
+#     Module              Want Have
+#     ------------------- ---- ----
+#     ExtUtils::MakeMaker  any 7.64
+#
+# === Test Requires ===
+#
+#     Module              Want     Have
+#     ------------------- ---- --------
+#     ExtUtils::MakeMaker  any     7.64
+#     File::Spec           any     3.80
+#     IO::Handle           any     1.48
+#     IPC::Open3           any     1.21
+#     Test                 any     1.31
+#     Test::More           any 1.302188
+#     warnings             any     1.51
+#
+# === Test Recommends ===
+#
+#     Module         Want     Have
+#     ---------- -------- --------
+#     CPAN::Meta 2.120900 2.150010
+#
+# === Runtime Requires ===
+#
+#     Module      Want Have
+#     ----------- ---- ----
+#     Exporter     any 5.76
+#     Time::Local 1.28 1.30
+#     Time::Zone   any 2.24
+#     strict       any 1.12
+#
+t/00-report-prereqs.t .. ok
+t/date.t ............... ok
+All tests successful.
+Files=3, Tests=138,  1 wallclock secs ( 0.04 usr  0.02 sys +  0.36 cusr  0.07 csys =  0.49 CPU)
+Result: PASS
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/HTTP/Date.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTTP::Date.3
+OK
+Successfully installed HTTP-Date-6.05
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/HTTP-Date-6.05/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/HTTP-Date-6.05/install.json
+Building and testing File-Listing-6.14 ... Distribution opts in x_use_unsafe_inc: 0
+cp lib/File/Listing.pm blib/lib/File/Listing.pm
+Manifying 1 pod document
+Distribution opts in x_use_unsafe_inc: 0
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/00_diag.t ....... 1/1 #
+#
+#
+# HARNESS_ACTIVE=1
+# HARNESS_VERSION=3.43
+# LANG=ja_JP.UTF-8
+# PERL5LIB=.cpanm/work/1649771298.37054/File-Listing-6.14/blib/lib:.cpanm/work/1649771298.37054/File-Listing-6.14/blib/arch
+# PERLBREW_HOME=.perlbrew
+# PERLBREW_MANPATH=perlbrew/perls/perl-5.34.0/man
+# PERLBREW_PATH=perlbrew/bin:perlbrew/perls/perl-5.34.0/bin
+# PERLBREW_PERL=perl-5.34.0
+# PERLBREW_ROOT=perlbrew
+# PERLBREW_SHELLRC_VERSION=0.94
+# PERLBREW_VERSION=0.94
+# PERL_DL_NONLAZY=1
+# PERL_MM_USE_DEFAULT=1
+# PERL_USE_UNSAFE_INC=0
+# SHELL=/bin/bash
+#
+#
+#
+# PERL5LIB path
+# .cpanm/work/1649771298.37054/File-Listing-6.14/blib/lib
+# .cpanm/work/1649771298.37054/File-Listing-6.14/blib/arch
+#
+#
+#
+# perl                5.034000 darwin darwin-2level
+# Carp                1.52
+# Data::Dumper        2.183
+# Exporter            5.76
+# ExtUtils::MakeMaker 7.64
+# HTTP::Date          6.05
+# Test::More          1.302188
+# Time::Local         1.30
+#
+#
+#
+t/00_diag.t ....... ok
+t/file_listing.t .. ok
+All tests successful.
+Files=2, Tests=6,  6 wallclock secs ( 1.21 usr  0.20 sys +  4.80 cusr  0.22 csys =  6.43 CPU)
+Result: PASS
+Distribution opts in x_use_unsafe_inc: 0
+Manifying 1 pod document
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/File/Listing.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/File::Listing.3
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed File-Listing-6.14
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/File-Listing-6.14/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/File-Listing-6.14/install.json
+Searching HTML::HeadParser (0) on cpanmetadb ...
+--> Working on HTML::HeadParser
+Fetching http://www.cpan.org/authors/id/O/OA/OALDERS/HTML-Parser-3.78.tar.gz ... OK
+Unpacking HTML-Parser-3.78.tar.gz
+x HTML-Parser-3.78/
+x HTML-Parser-3.78/Parser.xs
+x HTML-Parser-3.78/README
+x HTML-Parser-3.78/util.c
+x HTML-Parser-3.78/hparser.c
+x HTML-Parser-3.78/cpanfile
+x HTML-Parser-3.78/tokenpos.h
+x HTML-Parser-3.78/Changes
+x HTML-Parser-3.78/TODO
+x HTML-Parser-3.78/MANIFEST
+x HTML-Parser-3.78/LICENSE
+x HTML-Parser-3.78/t/
+x HTML-Parser-3.78/entities.html
+x HTML-Parser-3.78/xt/
+x HTML-Parser-3.78/META.yml
+x HTML-Parser-3.78/META.json
+x HTML-Parser-3.78/typemap
+x HTML-Parser-3.78/hctype.h
+x HTML-Parser-3.78/pfunc.h
+x HTML-Parser-3.78/mkpfunc
+x HTML-Parser-3.78/hparser.h
+x HTML-Parser-3.78/lib/
+x HTML-Parser-3.78/eg/
+x HTML-Parser-3.78/mkhctype
+x HTML-Parser-3.78/hints/
+x HTML-Parser-3.78/Makefile.PL
+x HTML-Parser-3.78/dist.ini
+x HTML-Parser-3.78/hints/solaris.pl
+x HTML-Parser-3.78/eg/hbody
+x HTML-Parser-3.78/eg/hdisable
+x HTML-Parser-3.78/eg/hlc
+x HTML-Parser-3.78/eg/hform
+x HTML-Parser-3.78/eg/hrefsub
+x HTML-Parser-3.78/eg/hstrip
+x HTML-Parser-3.78/eg/hdump
+x HTML-Parser-3.78/eg/htitle
+x HTML-Parser-3.78/eg/htextsub
+x HTML-Parser-3.78/eg/htext
+x HTML-Parser-3.78/eg/hanchors
+x HTML-Parser-3.78/lib/HTML/
+x HTML-Parser-3.78/lib/HTML/LinkExtor.pm
+x HTML-Parser-3.78/lib/HTML/Entities.pm
+x HTML-Parser-3.78/lib/HTML/Filter.pm
+x HTML-Parser-3.78/lib/HTML/Parser.pm
+x HTML-Parser-3.78/lib/HTML/PullParser.pm
+x HTML-Parser-3.78/lib/HTML/TokeParser.pm
+x HTML-Parser-3.78/lib/HTML/HeadParser.pm
+x HTML-Parser-3.78/xt/author/
+x HTML-Parser-3.78/xt/release/
+x HTML-Parser-3.78/xt/release/kwalitee.t
+x HTML-Parser-3.78/xt/release/changes_has_content.t
+x HTML-Parser-3.78/xt/author/test-version.t
+x HTML-Parser-3.78/xt/author/00-compile.t
+x HTML-Parser-3.78/xt/author/pod-syntax.t
+x HTML-Parser-3.78/xt/author/pod-spell.t
+x HTML-Parser-3.78/xt/author/pod-coverage.t
+x HTML-Parser-3.78/t/pullparser.t
+x HTML-Parser-3.78/t/ignore.t
+x HTML-Parser-3.78/t/unicode-bom.t
+x HTML-Parser-3.78/t/free.t
+x HTML-Parser-3.78/t/unbroken-text.t
+x HTML-Parser-3.78/t/filter-methods.t
+x HTML-Parser-3.78/t/argspec2.t
+x HTML-Parser-3.78/t/script.t
+x HTML-Parser-3.78/t/magic.t
+x HTML-Parser-3.78/t/uentities.t
+x HTML-Parser-3.78/t/declaration.t
+x HTML-Parser-3.78/t/handler-eof.t
+x HTML-Parser-3.78/t/parser.t
+x HTML-Parser-3.78/t/crashme.t
+x HTML-Parser-3.78/t/argspec-bad.t
+x HTML-Parser-3.78/t/offset.t
+x HTML-Parser-3.78/t/linkextor-rel.t
+x HTML-Parser-3.78/t/comment.t
+x HTML-Parser-3.78/t/case-sensitive.t
+x HTML-Parser-3.78/t/threads.t
+x HTML-Parser-3.78/t/xml-mode.t
+x HTML-Parser-3.78/t/headparser.t
+x HTML-Parser-3.78/t/tokeparser.t
+x HTML-Parser-3.78/t/options.t
+x HTML-Parser-3.78/t/unicode.t
+x HTML-Parser-3.78/t/marked-sect.t
+x HTML-Parser-3.78/t/largetags.t
+x HTML-Parser-3.78/t/entities.t
+x HTML-Parser-3.78/t/linkextor-base.t
+x HTML-Parser-3.78/t/skipped-text.t
+x HTML-Parser-3.78/t/document.t
+x HTML-Parser-3.78/t/api_version.t
+x HTML-Parser-3.78/t/msie-compat.t
+x HTML-Parser-3.78/t/headparser-http.t
+x HTML-Parser-3.78/t/process.t
+x HTML-Parser-3.78/t/00-report-prereqs.t
+x HTML-Parser-3.78/t/plaintext.t
+x HTML-Parser-3.78/t/handler.t
+x HTML-Parser-3.78/t/00-report-prereqs.dd
+x HTML-Parser-3.78/t/parsefile.t
+x HTML-Parser-3.78/t/entities2.t
+x HTML-Parser-3.78/t/stack-realloc.t
+x HTML-Parser-3.78/t/stack-realloc-eof.t
+x HTML-Parser-3.78/t/filter.t
+x HTML-Parser-3.78/t/attr-encoded.t
+x HTML-Parser-3.78/t/callback.t
+x HTML-Parser-3.78/t/textarea.t
+x HTML-Parser-3.78/t/dtext.t
+x HTML-Parser-3.78/t/argspec.t
+x HTML-Parser-3.78/t/default.t
+x HTML-Parser-3.78/t/cases.t
+Entering HTML-Parser-3.78
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Configuring HTML-Parser-3.78 ... Running Makefile.PL
+Checking if your kit is complete...
+Looks good
+Warning: prerequisite HTML::Tagset 0 not found.
+Warning: prerequisite HTTP::Headers 0 not found.
+Generating a Unix-style Makefile
+Writing Makefile for HTML::Parser
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have SelectSaver 0 ... Yes (1.02)
+Checking if you have FileHandle 0 ... Yes (2.03)
+Checking if you have Test 0 ... Yes (1.31)
+Checking if you have URI 0 ... Yes (5.10)
+Checking if you have XSLoader 0 ... Yes (0.30)
+Checking if you have strict 0 ... Yes (1.12)
+Checking if you have HTTP::Headers 0 ... No
+Checking if you have File::Spec 0 ... Yes (3.80)
+Checking if you have Exporter 0 ... Yes (5.76)
+Checking if you have Config 0 ... Yes (5.034000)
+Checking if you have Test::More 0 ... Yes (1.302188)
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Checking if you have IO::File 0 ... Yes (1.48)
+Checking if you have URI::URL 0 ... Yes (5.10)
+Checking if you have Carp 0 ... Yes (1.52)
+Checking if you have HTML::Tagset 0 ... No
+==> Found dependencies: HTTP::Headers, HTML::Tagset
+Searching HTTP::Headers (0) on cpanmetadb ...
+--> Working on HTTP::Headers
+Fetching http://www.cpan.org/authors/id/O/OA/OALDERS/HTTP-Message-6.36.tar.gz ... OK
+Unpacking HTTP-Message-6.36.tar.gz
+x HTTP-Message-6.36/
+x HTTP-Message-6.36/perltidyrc
+x HTTP-Message-6.36/perlcriticrc
+x HTTP-Message-6.36/cpanfile
+x HTTP-Message-6.36/Changes
+x HTTP-Message-6.36/INSTALL
+x HTTP-Message-6.36/MANIFEST
+x HTTP-Message-6.36/LICENSE
+x HTTP-Message-6.36/t/
+x HTTP-Message-6.36/xt/
+x HTTP-Message-6.36/META.yml
+x HTTP-Message-6.36/CONTRIBUTORS
+x HTTP-Message-6.36/META.json
+x HTTP-Message-6.36/CONTRIBUTING.md
+x HTTP-Message-6.36/README.md
+x HTTP-Message-6.36/tidyall.ini
+x HTTP-Message-6.36/lib/
+x HTTP-Message-6.36/Makefile.PL
+x HTTP-Message-6.36/dist.ini
+x HTTP-Message-6.36/lib/HTTP/
+x HTTP-Message-6.36/lib/HTTP/Status.pm
+x HTTP-Message-6.36/lib/HTTP/Request.pm
+x HTTP-Message-6.36/lib/HTTP/Message.pm
+x HTTP-Message-6.36/lib/HTTP/Headers/
+x HTTP-Message-6.36/lib/HTTP/Headers.pm
+x HTTP-Message-6.36/lib/HTTP/Request/
+x HTTP-Message-6.36/lib/HTTP/Response.pm
+x HTTP-Message-6.36/lib/HTTP/Config.pm
+x HTTP-Message-6.36/lib/HTTP/Request/Common.pm
+x HTTP-Message-6.36/lib/HTTP/Headers/Auth.pm
+x HTTP-Message-6.36/lib/HTTP/Headers/Util.pm
+x HTTP-Message-6.36/lib/HTTP/Headers/ETag.pm
+x HTTP-Message-6.36/xt/author/
+x HTTP-Message-6.36/xt/release/
+x HTTP-Message-6.36/xt/release/changes_has_content.t
+x HTTP-Message-6.36/xt/release/cpan-changes.t
+x HTTP-Message-6.36/xt/author/mojibake.t
+x HTTP-Message-6.36/xt/author/test-version.t
+x HTTP-Message-6.36/xt/author/00-compile.t
+x HTTP-Message-6.36/xt/author/pod-syntax.t
+x HTTP-Message-6.36/xt/author/portability.t
+x HTTP-Message-6.36/t/common-req.t
+x HTTP-Message-6.36/t/message-old.t
+x HTTP-Message-6.36/t/response.t
+x HTTP-Message-6.36/t/status.t
+x HTTP-Message-6.36/t/headers-etag.t
+x HTTP-Message-6.36/t/message-decode-xml.t
+x HTTP-Message-6.36/t/message.t
+x HTTP-Message-6.36/t/headers.t
+x HTTP-Message-6.36/t/message-charset.t
+x HTTP-Message-6.36/t/status-old.t
+x HTTP-Message-6.36/t/00-report-prereqs.t
+x HTTP-Message-6.36/t/headers-auth.t
+x HTTP-Message-6.36/t/lib/
+x HTTP-Message-6.36/t/request.t
+x HTTP-Message-6.36/t/headers-util.t
+x HTTP-Message-6.36/t/http-config.t
+x HTTP-Message-6.36/t/00-report-prereqs.dd
+x HTTP-Message-6.36/t/message-parts.t
+x HTTP-Message-6.36/t/request_type_with_data.t
+x HTTP-Message-6.36/t/lib/Secret.pm
+Entering HTTP-Message-6.36
+Checking configure dependencies from META.json
+Configuring HTTP-Message-6.36 ... Distribution opts in x_static_install: 1
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Checking if you have URI::URL 0 ... Yes (5.10)
+Checking if you have Try::Tiny 0 ... No
+Checking if you have Test::More 0.88 ... Yes (1.302188)
+Checking if you have Time::Local 0 ... Yes (1.30)
+Checking if you have MIME::QuotedPrint 0 ... Yes (3.16)
+Checking if you have Carp 0 ... Yes (1.52)
+Checking if you have Encode::Locale 1 ... No
+Checking if you have overload 0 ... Yes (1.33)
+Checking if you have lib 0 ... Yes (0.65)
+Checking if you have PerlIO::encoding 0 ... Yes (0.30)
+Checking if you have IO::Compress::Deflate 0 ... Yes (2.102)
+Checking if you have LWP::MediaTypes 6 ... No
+Checking if you have File::Spec 0 ... Yes (3.80)
+Checking if you have strict 0 ... Yes (1.12)
+Checking if you have IO::Uncompress::Inflate 0 ... Yes (2.102)
+Checking if you have IO::Compress::Gzip 0 ... Yes (2.102)
+Checking if you have Exporter 5.57 ... Yes (5.76)
+Checking if you have warnings 0 ... Yes (1.51)
+Checking if you have IO::Uncompress::Bunzip2 2.021 ... Yes (2.102)
+Checking if you have TAP::Harness::Env 0 ... Yes (3.43)
+Checking if you have IO::Uncompress::RawInflate 0 ... Yes (2.102)
+Checking if you have HTTP::Date 6 ... Yes (6.05)
+Checking if you have URI 1.10 ... Yes (5.10)
+Checking if you have MIME::Base64 2.1 ... Yes (3.16)
+Checking if you have IO::HTML 0 ... No
+Checking if you have File::Temp 0 ... Yes (0.2311)
+Checking if you have Compress::Raw::Zlib 0 ... Yes (2.101)
+Checking if you have IO::Compress::Bzip2 2.021 ... Yes (2.102)
+Checking if you have base 0 ... Yes (2.27)
+Checking if you have Encode 3.01 ... Yes (3.08)
+Checking if you have IO::Uncompress::Gunzip 0 ... Yes (2.102)
+==> Found dependencies: Try::Tiny, Encode::Locale, LWP::MediaTypes, IO::HTML
+Searching Try::Tiny (0) on cpanmetadb ...
+--> Working on Try::Tiny
+Fetching http://www.cpan.org/authors/id/E/ET/ETHER/Try-Tiny-0.31.tar.gz ... OK
+Unpacking Try-Tiny-0.31.tar.gz
+x Try-Tiny-0.31/
+x Try-Tiny-0.31/INSTALL
+x Try-Tiny-0.31/CONTRIBUTING
+x Try-Tiny-0.31/Changes
+x Try-Tiny-0.31/MANIFEST
+x Try-Tiny-0.31/t/
+x Try-Tiny-0.31/xt/
+x Try-Tiny-0.31/README
+x Try-Tiny-0.31/META.yml
+x Try-Tiny-0.31/lib/
+x Try-Tiny-0.31/Makefile.PL
+x Try-Tiny-0.31/maint/
+x Try-Tiny-0.31/LICENCE
+x Try-Tiny-0.31/META.json
+x Try-Tiny-0.31/dist.ini
+x Try-Tiny-0.31/maint/bench.pl
+x Try-Tiny-0.31/lib/Try/
+x Try-Tiny-0.31/lib/Try/Tiny.pm
+x Try-Tiny-0.31/xt/author/
+x Try-Tiny-0.31/xt/release/
+x Try-Tiny-0.31/xt/release/changes_has_content.t
+x Try-Tiny-0.31/xt/release/cpan-changes.t
+x Try-Tiny-0.31/xt/author/mojibake.t
+x Try-Tiny-0.31/xt/author/kwalitee.t
+x Try-Tiny-0.31/xt/author/no-tabs.t
+x Try-Tiny-0.31/xt/author/minimum-version.t
+x Try-Tiny-0.31/xt/author/00-compile.t
+x Try-Tiny-0.31/xt/author/eol.t
+x Try-Tiny-0.31/xt/author/pod-syntax.t
+x Try-Tiny-0.31/xt/author/portability.t
+x Try-Tiny-0.31/xt/author/distmeta.t
+x Try-Tiny-0.31/xt/author/pod-spell.t
+x Try-Tiny-0.31/xt/author/pod-no404s.t
+x Try-Tiny-0.31/xt/author/pod-coverage.t
+x Try-Tiny-0.31/t/context.t
+x Try-Tiny-0.31/t/global_destruction_load.t
+x Try-Tiny-0.31/t/named.t
+x Try-Tiny-0.31/t/given_when.t
+x Try-Tiny-0.31/t/basic.t
+x Try-Tiny-0.31/t/when.t
+x Try-Tiny-0.31/t/global_destruction_forked.t
+x Try-Tiny-0.31/t/00-report-prereqs.t
+x Try-Tiny-0.31/t/lib/
+x Try-Tiny-0.31/t/00-report-prereqs.dd
+x Try-Tiny-0.31/t/zzz-check-breaks.t
+x Try-Tiny-0.31/t/finally.t
+x Try-Tiny-0.31/t/erroneous_usage.t
+x Try-Tiny-0.31/t/lib/TryUser.pm
+Entering Try-Tiny-0.31
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Configuring Try-Tiny-0.31 ... Running Makefile.PL
+Distribution opts in x_use_unsafe_inc: 0
+Checking if your kit is complete...
+Looks good
+Generating a Unix-style Makefile
+Writing Makefile for Try::Tiny
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have Test::More 0 ... Yes (1.302188)
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Checking if you have warnings 0 ... Yes (1.51)
+Checking if you have Exporter 5.57 ... Yes (5.76)
+Checking if you have if 0 ... Yes (0.0609)
+Checking if you have constant 0 ... Yes (1.33)
+Checking if you have strict 0 ... Yes (1.12)
+Checking if you have File::Spec 0 ... Yes (3.80)
+Checking if you have Carp 0 ... Yes (1.52)
+Building and testing Try-Tiny-0.31 ... Distribution opts in x_use_unsafe_inc: 0
+cp lib/Try/Tiny.pm blib/lib/Try/Tiny.pm
+Manifying 1 pod document
+Distribution opts in x_use_unsafe_inc: 0
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/00-report-prereqs.t .......... #
+# Versions for all modules listed in MYMETA.json (including optional ones):
+#
+# === Configure Requires ===
+#
+#     Module              Want Have
+#     ------------------- ---- ----
+#     ExtUtils::MakeMaker  any 7.64
+#
+# === Configure Suggests ===
+#
+#     Module      Want Have
+#     -------- ------- ----
+#     JSON::PP 2.27300 4.06
+#
+# === Build Requires ===
+#
+#     Module              Want Have
+#     ------------------- ---- ----
+#     ExtUtils::MakeMaker  any 7.64
+#
+# === Test Requires ===
+#
+#     Module              Want     Have
+#     ------------------- ---- --------
+#     ExtUtils::MakeMaker  any     7.64
+#     File::Spec           any     3.80
+#     Test::More           any 1.302188
+#     if                   any   0.0609
+#
+# === Test Recommends ===
+#
+#     Module         Want     Have
+#     ---------- -------- --------
+#     CPAN::Meta 2.120900 2.150010
+#
+# === Test Suggests ===
+#
+#     Module                    Want    Have
+#     ------------------------ ----- -------
+#     CPAN::Meta::Check        0.011 missing
+#     CPAN::Meta::Requirements   any   2.140
+#     Capture::Tiny             0.12    0.48
+#
+# === Runtime Requires ===
+#
+#     Module   Want Have
+#     -------- ---- ----
+#     Carp      any 1.52
+#     Exporter 5.57 5.76
+#     constant  any 1.33
+#     strict    any 1.12
+#     warnings  any 1.51
+#
+# === Runtime Suggests ===
+#
+#     Module    Want    Have
+#     --------- ---- -------
+#     Sub::Name 0.08 missing
+#     Sub::Util  any    1.55
+#
+# === Other Modules ===
+#
+#     Module             Have
+#     --------------- -------
+#     Encode             3.08
+#     File::Temp       0.2311
+#     JSON::PP           4.06
+#     Module::Runtime missing
+#     Pod::Coverage   missing
+#     Sub::Name       missing
+#     YAML               1.30
+#     autodie            2.34
+#
+t/00-report-prereqs.t .......... ok
+t/basic.t ...................... ok
+t/context.t .................... ok
+t/erroneous_usage.t ............ ok
+t/finally.t .................... ok
+t/given_when.t ................. ok
+t/global_destruction_forked.t .. ok
+t/global_destruction_load.t .... ok
+t/named.t ...................... ok
+t/when.t ....................... ok
+t/zzz-check-breaks.t ........... ok
+All tests successful.
+Files=11, Tests=107,  4 wallclock secs ( 0.06 usr  0.03 sys +  1.01 cusr  0.22 csys =  1.32 CPU)
+Result: PASS
+Distribution opts in x_use_unsafe_inc: 0
+Manifying 1 pod document
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Try/Tiny.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/Try::Tiny.3
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed Try-Tiny-0.31
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Try-Tiny-0.31/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Try-Tiny-0.31/install.json
+Searching Encode::Locale (1) on cpanmetadb ...
+--> Working on Encode::Locale
+Fetching http://www.cpan.org/authors/id/G/GA/GAAS/Encode-Locale-1.05.tar.gz ... OK
+Unpacking Encode-Locale-1.05.tar.gz
+x Encode-Locale-1.05/
+x Encode-Locale-1.05/Changes
+x Encode-Locale-1.05/lib/
+x Encode-Locale-1.05/Makefile.PL
+x Encode-Locale-1.05/MANIFEST
+x Encode-Locale-1.05/META.json
+x Encode-Locale-1.05/META.yml
+x Encode-Locale-1.05/README
+x Encode-Locale-1.05/t/
+x Encode-Locale-1.05/t/alias.t
+x Encode-Locale-1.05/t/arg.t
+x Encode-Locale-1.05/t/env.t
+x Encode-Locale-1.05/t/tain.t
+x Encode-Locale-1.05/t/warn_once.t
+x Encode-Locale-1.05/lib/Encode/
+x Encode-Locale-1.05/lib/Encode/Locale.pm
+Entering Encode-Locale-1.05
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Configuring Encode-Locale-1.05 ... Running Makefile.PL
+Checking if your kit is complete...
+Looks good
+Generating a Unix-style Makefile
+Writing Makefile for Encode::Locale
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have Encode::Alias 0 ... Yes (2.24)
+Checking if you have Encode 2 ... Yes (3.08)
+Checking if you have Test::More 0 ... Yes (1.302188)
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Building and testing Encode-Locale-1.05 ... cp lib/Encode/Locale.pm blib/lib/Encode/Locale.pm
+Manifying 1 pod document
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/alias.t ...... ok
+t/arg.t ........ # ENCODING_LOCALE is UTF-8
+t/arg.t ........ ok
+t/env.t ........ ok
+t/tain.t ....... ok
+t/warn_once.t .. ok
+All tests successful.
+Test Summary Report
+-------------------
+t/arg.t      (Wstat: 0 Tests: 4 Failed: 0)
+  TODO passed:   1-4
+Files=5, Tests=28,  2 wallclock secs ( 0.04 usr  0.02 sys +  0.39 cusr  0.09 csys =  0.54 CPU)
+Result: PASS
+Manifying 1 pod document
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Encode/Locale.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/Encode::Locale.3
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed Encode-Locale-1.05
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Encode-Locale-1.05/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Encode-Locale-1.05/install.json
+Searching LWP::MediaTypes (6) on cpanmetadb ...
+--> Working on LWP::MediaTypes
+Fetching http://www.cpan.org/authors/id/O/OA/OALDERS/LWP-MediaTypes-6.04.tar.gz ... OK
+Unpacking LWP-MediaTypes-6.04.tar.gz
+x LWP-MediaTypes-6.04/
+x LWP-MediaTypes-6.04/README
+x LWP-MediaTypes-6.04/cpanfile
+x LWP-MediaTypes-6.04/Changes
+x LWP-MediaTypes-6.04/INSTALL
+x LWP-MediaTypes-6.04/MANIFEST
+x LWP-MediaTypes-6.04/LICENSE
+x LWP-MediaTypes-6.04/t/
+x LWP-MediaTypes-6.04/xt/
+x LWP-MediaTypes-6.04/META.yml
+x LWP-MediaTypes-6.04/META.json
+x LWP-MediaTypes-6.04/lib/
+x LWP-MediaTypes-6.04/Makefile.PL
+x LWP-MediaTypes-6.04/dist.ini
+x LWP-MediaTypes-6.04/lib/LWP/
+x LWP-MediaTypes-6.04/lib/LWP/media.types
+x LWP-MediaTypes-6.04/lib/LWP/MediaTypes.pm
+x LWP-MediaTypes-6.04/xt/author/
+x LWP-MediaTypes-6.04/xt/release/
+x LWP-MediaTypes-6.04/xt/release/changes_has_content.t
+x LWP-MediaTypes-6.04/xt/author/mojibake.t
+x LWP-MediaTypes-6.04/xt/author/minimum-version.t
+x LWP-MediaTypes-6.04/xt/author/test-version.t
+x LWP-MediaTypes-6.04/xt/author/00-compile.t
+x LWP-MediaTypes-6.04/xt/author/eol.t
+x LWP-MediaTypes-6.04/xt/author/pod-syntax.t
+x LWP-MediaTypes-6.04/xt/author/portability.t
+x LWP-MediaTypes-6.04/xt/author/pod-spell.t
+x LWP-MediaTypes-6.04/xt/author/pod-coverage.t
+x LWP-MediaTypes-6.04/t/00-report-prereqs.t
+x LWP-MediaTypes-6.04/t/00-report-prereqs.dd
+x LWP-MediaTypes-6.04/t/mediatypes.t
+Entering LWP-MediaTypes-6.04
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Configuring LWP-MediaTypes-6.04 ... Running Makefile.PL
+Checking if your kit is complete...
+Looks good
+Warning: prerequisite Test::Fatal 0 not found.
+Generating a Unix-style Makefile
+Writing Makefile for LWP::MediaTypes
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have File::Spec 0 ... Yes (3.80)
+Checking if you have strict 0 ... Yes (1.12)
+Checking if you have Test::Fatal 0 ... No
+Checking if you have overload 0 ... Yes (1.33)
+Checking if you have File::Basename 0 ... Yes (2.85)
+Checking if you have Carp 0 ... Yes (1.52)
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Checking if you have Test::More 0 ... Yes (1.302188)
+Checking if you have Exporter 0 ... Yes (5.76)
+Checking if you have warnings 0 ... Yes (1.51)
+Checking if you have Scalar::Util 0 ... Yes (1.55)
+==> Found dependencies: Test::Fatal
+Searching Test::Fatal (0) on cpanmetadb ...
+--> Working on Test::Fatal
+Fetching http://www.cpan.org/authors/id/R/RJ/RJBS/Test-Fatal-0.016.tar.gz ... OK
+Unpacking Test-Fatal-0.016.tar.gz
+x Test-Fatal-0.016
+x Test-Fatal-0.016/README
+x Test-Fatal-0.016/Changes
+x Test-Fatal-0.016/LICENSE
+x Test-Fatal-0.016/dist.ini
+x Test-Fatal-0.016/t
+x Test-Fatal-0.016/t/todo.t
+x Test-Fatal-0.016/META.yml
+x Test-Fatal-0.016/MANIFEST
+x Test-Fatal-0.016/t/basic.t
+x Test-Fatal-0.016/META.json
+x Test-Fatal-0.016/Makefile.PL
+x Test-Fatal-0.016/lib/Test
+x Test-Fatal-0.016/lib/Test/Fatal.pm
+x Test-Fatal-0.016/t/like-exception.t
+x Test-Fatal-0.016/t/00-report-prereqs.t
+x Test-Fatal-0.016/xt/author
+x Test-Fatal-0.016/xt/author/pod-syntax.t
+x Test-Fatal-0.016/t/00-report-prereqs.dd
+x Test-Fatal-0.016/examples
+x Test-Fatal-0.016/examples/exception_like.t
+x Test-Fatal-0.016/examples/convert-to-test-fatal
+x Test-Fatal-0.016/xt/release
+x Test-Fatal-0.016/xt/release/changes_has_content.t
+Entering Test-Fatal-0.016
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Configuring Test-Fatal-0.016 ... Running Makefile.PL
+Checking if your kit is complete...
+Looks good
+Generating a Unix-style Makefile
+Writing Makefile for Test::Fatal
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have File::Spec 0 ... Yes (3.80)
+Checking if you have Test::Builder::Tester 0 ... Yes (1.302188)
+Checking if you have strict 0 ... Yes (1.12)
+Checking if you have overload 0 ... Yes (1.33)
+Checking if you have Test::Builder 0 ... Yes (1.302188)
+Checking if you have Carp 0 ... Yes (1.52)
+Checking if you have Exporter 5.57 ... Yes (5.76)
+Checking if you have warnings 0 ... Yes (1.51)
+Checking if you have Try::Tiny 0.07 ... Yes (0.31)
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Checking if you have Test::More 0.65 ... Yes (1.302188)
+Building and testing Test-Fatal-0.016 ... cp lib/Test/Fatal.pm blib/lib/Test/Fatal.pm
+Manifying 1 pod document
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/00-report-prereqs.t .. #
+# Versions for all modules listed in MYMETA.json (including optional ones):
+#
+# === Configure Requires ===
+#
+#     Module              Want Have
+#     ------------------- ---- ----
+#     ExtUtils::MakeMaker  any 7.64
+#
+# === Build Requires ===
+#
+#     Module              Want Have
+#     ------------------- ---- ----
+#     ExtUtils::MakeMaker  any 7.64
+#
+# === Test Requires ===
+#
+#     Module                Want     Have
+#     --------------------- ---- --------
+#     ExtUtils::MakeMaker    any     7.64
+#     File::Spec             any     3.80
+#     Test::Builder::Tester  any 1.302188
+#     Test::More            0.65 1.302188
+#     overload               any     1.33
+#
+# === Test Recommends ===
+#
+#     Module         Want     Have
+#     ---------- -------- --------
+#     CPAN::Meta 2.120900 2.150010
+#
+# === Runtime Requires ===
+#
+#     Module        Want     Have
+#     ------------- ---- --------
+#     Carp           any     1.52
+#     Exporter      5.57     5.76
+#     Test::Builder  any 1.302188
+#     Try::Tiny     0.07     0.31
+#     strict         any     1.12
+#     warnings       any     1.51
+#
+t/00-report-prereqs.t .. ok
+t/basic.t .............. ok
+t/like-exception.t ..... ok
+t/todo.t ............... ok
+All tests successful.
+Files=4, Tests=18,  2 wallclock secs ( 0.03 usr  0.01 sys +  0.42 cusr  0.07 csys =  0.53 CPU)
+Result: PASS
+Manifying 1 pod document
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Test/Fatal.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/Test::Fatal.3
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed Test-Fatal-0.016
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Test-Fatal-0.016/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Test-Fatal-0.016/install.json
+Building and testing LWP-MediaTypes-6.04 ... cp lib/LWP/media.types blib/lib/LWP/media.types
+cp lib/LWP/MediaTypes.pm blib/lib/LWP/MediaTypes.pm
+Manifying 1 pod document
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/00-report-prereqs.t .. #
+# Versions for all modules listed in MYMETA.json (including optional ones):
+#
+# === Configure Requires ===
+#
+#     Module              Want Have
+#     ------------------- ---- ----
+#     ExtUtils::MakeMaker  any 7.64
+#
+# === Build Requires ===
+#
+#     Module              Want Have
+#     ------------------- ---- ----
+#     ExtUtils::MakeMaker  any 7.64
+#
+# === Test Requires ===
+#
+#     Module              Want     Have
+#     ------------------- ---- --------
+#     ExtUtils::MakeMaker  any     7.64
+#     File::Spec           any     3.80
+#     Test::Fatal          any    0.016
+#     Test::More           any 1.302188
+#     overload             any     1.33
+#     warnings             any     1.51
+#
+# === Test Recommends ===
+#
+#     Module         Want     Have
+#     ---------- -------- --------
+#     CPAN::Meta 2.120900 2.150010
+#
+# === Runtime Requires ===
+#
+#     Module         Want Have
+#     -------------- ---- ----
+#     Carp            any 1.52
+#     Exporter        any 5.76
+#     File::Basename  any 2.85
+#     Scalar::Util    any 1.55
+#     strict          any 1.12
+#
+t/00-report-prereqs.t .. ok
+t/mediatypes.t ......... ok
+All tests successful.
+Files=2, Tests=47,  1 wallclock secs ( 0.03 usr  0.01 sys +  0.30 cusr  0.05 csys =  0.39 CPU)
+Result: PASS
+Manifying 1 pod document
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/media.types
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/MediaTypes.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/LWP::MediaTypes.3
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed LWP-MediaTypes-6.04
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/LWP-MediaTypes-6.04/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/LWP-MediaTypes-6.04/install.json
+Searching IO::HTML (0) on cpanmetadb ...
+--> Working on IO::HTML
+Fetching http://www.cpan.org/authors/id/C/CJ/CJM/IO-HTML-1.004.tar.gz ... OK
+Unpacking IO-HTML-1.004.tar.gz
+x IO-HTML-1.004/
+x IO-HTML-1.004/examples/
+x IO-HTML-1.004/examples/detect-encoding.pl
+x IO-HTML-1.004/xt/
+x IO-HTML-1.004/xt/author/
+x IO-HTML-1.004/xt/author/pod-coverage.t
+x IO-HTML-1.004/xt/author/pod-syntax.t
+x IO-HTML-1.004/lib/
+x IO-HTML-1.004/lib/IO/
+x IO-HTML-1.004/lib/IO/HTML.pm
+x IO-HTML-1.004/Makefile.PL
+x IO-HTML-1.004/t/
+x IO-HTML-1.004/t/00-all_prereqs.t
+x IO-HTML-1.004/t/30-outfile.t
+x IO-HTML-1.004/t/10-find.t
+x IO-HTML-1.004/t/00-load.t
+x IO-HTML-1.004/t/20-open.t
+x IO-HTML-1.004/META.json
+x IO-HTML-1.004/META.yml
+x IO-HTML-1.004/MANIFEST
+x IO-HTML-1.004/LICENSE
+x IO-HTML-1.004/Changes
+x IO-HTML-1.004/README
+Entering IO-HTML-1.004
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Configuring IO-HTML-1.004 ... Running Makefile.PL
+Checking if your kit is complete...
+Looks good
+Generating a Unix-style Makefile
+Writing Makefile for IO::HTML
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have Encode 2.10 ... Yes (3.08)
+Checking if you have Carp 0 ... Yes (1.52)
+Checking if you have Exporter 5.57 ... Yes (5.76)
+Checking if you have Scalar::Util 0 ... Yes (1.55)
+Checking if you have File::Temp 0 ... Yes (0.2311)
+Checking if you have Test::More 0.88 ... Yes (1.302188)
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Building and testing IO-HTML-1.004 ... cp lib/IO/HTML.pm blib/lib/IO/HTML.pm
+Manifying 1 pod document
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/00-all_prereqs.t .. ok
+t/00-load.t ......... 1/1 # Testing IO::HTML 1.004
+t/00-load.t ......... ok
+t/10-find.t ......... ok
+t/20-open.t ......... ok
+t/30-outfile.t ...... ok
+All tests successful.
+Files=5, Tests=165,  2 wallclock secs ( 0.05 usr  0.02 sys +  0.42 cusr  0.10 csys =  0.59 CPU)
+Result: PASS
+Manifying 1 pod document
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/IO/HTML.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/IO::HTML.3
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed IO-HTML-1.004
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/IO-HTML-1.004/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/IO-HTML-1.004/install.json
+Building and testing HTTP-Message-6.36 ... cp lib/HTTP/Headers/Util.pm blib/lib/HTTP/Headers/Util.pm
+cp lib/HTTP/Request.pm blib/lib/HTTP/Request.pm
+cp lib/HTTP/Request/Common.pm blib/lib/HTTP/Request/Common.pm
+cp lib/HTTP/Message.pm blib/lib/HTTP/Message.pm
+cp lib/HTTP/Status.pm blib/lib/HTTP/Status.pm
+cp lib/HTTP/Headers/Auth.pm blib/lib/HTTP/Headers/Auth.pm
+cp lib/HTTP/Config.pm blib/lib/HTTP/Config.pm
+cp lib/HTTP/Headers/ETag.pm blib/lib/HTTP/Headers/ETag.pm
+cp lib/HTTP/Response.pm blib/lib/HTTP/Response.pm
+cp lib/HTTP/Headers.pm blib/lib/HTTP/Headers.pm
+t/00-report-prereqs.t ....... #
+# Versions for all modules listed in MYMETA.json (including optional ones):
+#
+# === Configure Requires ===
+#
+#     Module              Want Have
+#     ------------------- ---- ----
+#     ExtUtils::MakeMaker  any 7.64
+#
+# === Configure Suggests ===
+#
+#     Module      Want Have
+#     -------- ------- ----
+#     JSON::PP 2.27300 4.06
+#
+# === Test Requires ===
+#
+#     Module              Want     Have
+#     ------------------- ---- --------
+#     ExtUtils::MakeMaker  any     7.64
+#     File::Spec           any     3.80
+#     File::Temp           any   0.2311
+#     PerlIO::encoding     any     0.30
+#     Test::More          0.88 1.302188
+#     Time::Local          any     1.30
+#     Try::Tiny            any     0.31
+#     URI::URL             any     5.10
+#     lib                  any     0.65
+#     overload             any     1.33
+#
+# === Test Recommends ===
+#
+#     Module         Want     Have
+#     ---------- -------- --------
+#     CPAN::Meta 2.120900 2.150010
+#
+# === Runtime Requires ===
+#
+#     Module                      Want  Have
+#     -------------------------- ----- -----
+#     Carp                         any  1.52
+#     Compress::Raw::Zlib          any 2.101
+#     Encode                      3.01  3.08
+#     Encode::Locale                 1  1.05
+#     Exporter                    5.57  5.76
+#     File::Spec                   any  3.80
+#     HTTP::Date                     6  6.05
+#     IO::Compress::Bzip2        2.021 2.102
+#     IO::Compress::Deflate        any 2.102
+#     IO::Compress::Gzip           any 2.102
+#     IO::HTML                     any 1.004
+#     IO::Uncompress::Bunzip2    2.021 2.102
+#     IO::Uncompress::Gunzip       any 2.102
+#     IO::Uncompress::Inflate      any 2.102
+#     IO::Uncompress::RawInflate   any 2.102
+#     LWP::MediaTypes                6  6.04
+#     MIME::Base64                 2.1  3.16
+#     MIME::QuotedPrint            any  3.16
+#     URI                         1.10  5.10
+#     base                         any  2.27
+#     strict                       any  1.12
+#     warnings                     any  1.51
+#
+# === Runtime Suggests ===
+#
+#     Module Want    Have
+#     ------ ---- -------
+#     Clone   any missing
+#
+t/00-report-prereqs.t ....... ok
+t/common-req.t .............. ok
+t/headers-auth.t ............ ok
+t/headers-etag.t ............ ok
+t/headers-util.t ............ ok
+t/headers.t ................. ok
+t/http-config.t ............. ok
+t/message-charset.t ......... ok
+t/message-decode-xml.t ...... ok
+t/message-old.t ............. ok
+t/message-parts.t ........... ok
+t/message.t ................. ok
+t/request.t ................. ok
+t/request_type_with_data.t .. ok
+t/response.t ................ ok
+t/status-old.t .............. ok
+t/status.t .................. ok
+All tests successful.
+Files=17, Tests=814,  6 wallclock secs ( 0.13 usr  0.10 sys +  1.83 cusr  0.37 csys =  2.43 CPU)
+Result: PASS
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/HTTP/Config.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/HTTP/Message.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/HTTP/Response.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/HTTP/Request.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/HTTP/Headers.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/HTTP/Status.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/HTTP/Headers/Auth.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/HTTP/Headers/Util.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/HTTP/Headers/ETag.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/HTTP/Request/Common.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTTP::Request::Common.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTTP::Headers::Auth.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTTP::Headers::Util.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTTP::Request.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTTP::Response.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTTP::Message.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTTP::Headers.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTTP::Headers::ETag.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTTP::Config.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTTP::Status.3
+OK
+Successfully installed HTTP-Message-6.36
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/HTTP-Message-6.36/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/HTTP-Message-6.36/install.json
+Searching HTML::Tagset (0) on cpanmetadb ...
+--> Working on HTML::Tagset
+Fetching http://www.cpan.org/authors/id/P/PE/PETDANCE/HTML-Tagset-3.20.tar.gz ... OK
+Unpacking HTML-Tagset-3.20.tar.gz
+x HTML-Tagset-3.20/
+x HTML-Tagset-3.20/Tagset.pm
+x HTML-Tagset-3.20/Makefile.PL
+x HTML-Tagset-3.20/META.yml
+x HTML-Tagset-3.20/MANIFEST.SKIP
+x HTML-Tagset-3.20/MANIFEST
+x HTML-Tagset-3.20/README
+x HTML-Tagset-3.20/t/
+x HTML-Tagset-3.20/t/01_old_junk.t
+x HTML-Tagset-3.20/t/pod.t
+x HTML-Tagset-3.20/t/00_about_verbose.t
+x HTML-Tagset-3.20/Changes
+Entering HTML-Tagset-3.20
+Checking configure dependencies from META.yml
+Configuring HTML-Tagset-3.20 ... Running Makefile.PL
+Checking if your kit is complete...
+Looks good
+Generating a Unix-style Makefile
+Writing Makefile for HTML::Tagset
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Building and testing HTML-Tagset-3.20 ... cp Tagset.pm blib/lib/HTML/Tagset.pm
+Manifying 1 pod document
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/00_about_verbose.t .. ok
+t/01_old_junk.t ....... ok
+t/pod.t ............... skipped: Test::Pod 1.14 required for testing POD
+All tests successful.
+Files=3, Tests=3,  1 wallclock secs ( 0.03 usr  0.01 sys +  0.09 cusr  0.03 csys =  0.16 CPU)
+Result: PASS
+Manifying 1 pod document
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/HTML/Tagset.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTML::Tagset.3
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed HTML-Tagset-3.20
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/HTML-Tagset-3.20/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/HTML-Tagset-3.20/install.json
+Building and testing HTML-Parser-3.78 ... cp lib/HTML/PullParser.pm blib/lib/HTML/PullParser.pm
+cp lib/HTML/LinkExtor.pm blib/lib/HTML/LinkExtor.pm
+cp lib/HTML/Filter.pm blib/lib/HTML/Filter.pm
+cp lib/HTML/Entities.pm blib/lib/HTML/Entities.pm
+cp lib/HTML/TokeParser.pm blib/lib/HTML/TokeParser.pm
+cp lib/HTML/HeadParser.pm blib/lib/HTML/HeadParser.pm
+cp lib/HTML/Parser.pm blib/lib/HTML/Parser.pm
+Running Mkbootstrap for Parser ()
+chmod 644 "Parser.bs"
+"perlbrew/perls/perl-5.34.0/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Parser.bs blib/arch/auto/HTML/Parser/Parser.bs 644
+"perlbrew/perls/perl-5.34.0/bin/perl" "perlbrew/perls/perl-5.34.0/lib/5.34.0/ExtUtils/xsubpp"  -typemap 'perlbrew/perls/perl-5.34.0/lib/5.34.0/ExtUtils/typemap' -typemap '.cpanm/work/1649771298.37054/HTML-Parser-3.78/typemap'  Parser.xs > Parser.xsc
+mv Parser.xsc Parser.c
+cc -c   -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV -Wno-error=implicit-function-declaration -O3   -DVERSION=\"3.78\" -DXS_VERSION=\"3.78\"  "-Iperlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/CORE"  -DMARKED_SECTION Parser.c
+rm -f blib/arch/auto/HTML/Parser/Parser.bundle
+cc  -mmacosx-version-min=10.14 -bundle -undefined dynamic_lookup -L/usr/local/lib -fstack-protector-strong  Parser.o  -o blib/arch/auto/HTML/Parser/Parser.bundle  \
+	      \
+chmod 755 blib/arch/auto/HTML/Parser/Parser.bundle
+Manifying 7 pod documents
+"perlbrew/perls/perl-5.34.0/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Parser.bs blib/arch/auto/HTML/Parser/Parser.bs 644
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/00-report-prereqs.t .. #
+# Versions for all modules listed in MYMETA.json (including optional ones):
+#
+# === Configure Requires ===
+#
+#     Module              Want Have
+#     ------------------- ---- ----
+#     ExtUtils::MakeMaker 6.52 7.64
+#
+# === Configure Suggests ===
+#
+#     Module      Want Have
+#     -------- ------- ----
+#     JSON::PP 2.27300 4.06
+#
+# === Build Requires ===
+#
+#     Module              Want Have
+#     ------------------- ---- ----
+#     ExtUtils::MakeMaker  any 7.64
+#
+# === Test Requires ===
+#
+#     Module              Want     Have
+#     ------------------- ---- --------
+#     Config               any 5.034000
+#     ExtUtils::MakeMaker  any     7.64
+#     File::Spec           any     3.80
+#     FileHandle           any     2.03
+#     IO::File             any     1.48
+#     SelectSaver          any     1.02
+#     Test                 any     1.31
+#     Test::More           any 1.302188
+#     URI                  any     5.10
+#     strict               any     1.12
+#
+# === Test Recommends ===
+#
+#     Module         Want     Have
+#     ---------- -------- --------
+#     CPAN::Meta 2.120900 2.150010
+#
+# === Runtime Requires ===
+#
+#     Module        Want Have
+#     ------------- ---- ----
+#     Carp           any 1.52
+#     Exporter       any 5.76
+#     HTML::Tagset   any 3.20
+#     HTTP::Headers  any 6.36
+#     IO::File       any 1.48
+#     URI            any 5.10
+#     URI::URL       any 5.10
+#     XSLoader       any 0.30
+#     strict         any 1.12
+#
+t/00-report-prereqs.t .. ok
+t/api_version.t ........ ok
+t/argspec-bad.t ........ ok
+t/argspec.t ............ ok
+t/argspec2.t ........... ok
+t/attr-encoded.t ....... ok
+t/callback.t ........... ok
+t/case-sensitive.t ..... ok
+t/cases.t .............. ok
+t/comment.t ............ ok
+t/crashme.t ............ ok
+t/declaration.t ........ ok
+t/default.t ............ ok
+t/document.t ........... ok
+t/dtext.t .............. ok
+t/entities.t ........... ok
+t/entities2.t .......... ok
+t/filter-methods.t ..... ok
+t/filter.t ............. ok
+t/free.t ............... ok
+t/handler-eof.t ........ ok
+t/handler.t ............ ok
+t/headparser-http.t .... ok
+t/headparser.t ......... ok
+t/ignore.t ............. ok
+t/largetags.t .......... ok
+t/linkextor-base.t ..... ok
+t/linkextor-rel.t ...... ok
+t/magic.t .............. ok
+t/marked-sect.t ........ ok
+t/msie-compat.t ........ ok
+t/offset.t ............. ok
+t/options.t ............ ok
+t/parsefile.t .......... ok
+t/parser.t ............. ok
+t/plaintext.t .......... ok
+t/process.t ............ ok
+t/pullparser.t ......... ok
+t/script.t ............. ok
+t/skipped-text.t ....... ok
+t/stack-realloc-eof.t .. ok
+t/stack-realloc.t ...... ok
+t/textarea.t ........... ok
+t/threads.t ............ skipped: Not configured for threads
+t/tokeparser.t ......... ok
+t/uentities.t .......... ok
+t/unbroken-text.t ...... ok
+t/unicode-bom.t ........ ok
+t/unicode.t ............ ok
+t/xml-mode.t ........... ok
+All tests successful.
+Files=50, Tests=454, 15 wallclock secs ( 0.18 usr  0.11 sys +  3.80 cusr  0.80 csys =  4.89 CPU)
+Result: PASS
+"perlbrew/perls/perl-5.34.0/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Parser.bs blib/arch/auto/HTML/Parser/Parser.bs 644
+Manifying 7 pod documents
+Files found in blib/arch: installing files in blib/lib into architecture dependent library tree
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/auto/HTML/Parser/Parser.bundle
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/HTML/LinkExtor.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/HTML/PullParser.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/HTML/HeadParser.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/HTML/Parser.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/HTML/Filter.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/HTML/Entities.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/HTML/TokeParser.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTML::HeadParser.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTML::LinkExtor.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTML::TokeParser.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTML::PullParser.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTML::Parser.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTML::Entities.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTML::Filter.3
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed HTML-Parser-3.78
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/HTML-Parser-3.78/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/HTML-Parser-3.78/install.json
+Searching HTTP::Request::Common (6) on cpanmetadb ...
+Already tried HTTP-Message-6.36. Skipping.
+Searching HTTP::Response (6) on cpanmetadb ...
+Already tried HTTP-Message-6.36. Skipping.
+Searching HTTP::Request (6) on cpanmetadb ...
+Already tried HTTP-Message-6.36. Skipping.
+Searching WWW::RobotRules (6) on cpanmetadb ...
+--> Working on WWW::RobotRules
+Fetching http://www.cpan.org/authors/id/G/GA/GAAS/WWW-RobotRules-6.02.tar.gz ... OK
+Unpacking WWW-RobotRules-6.02.tar.gz
+x WWW-RobotRules-6.02/
+x WWW-RobotRules-6.02/Changes
+x WWW-RobotRules-6.02/lib/
+x WWW-RobotRules-6.02/Makefile.PL
+x WWW-RobotRules-6.02/MANIFEST
+x WWW-RobotRules-6.02/META.yml
+x WWW-RobotRules-6.02/README
+x WWW-RobotRules-6.02/t/
+x WWW-RobotRules-6.02/t/misc/
+x WWW-RobotRules-6.02/t/rules-dbm.t
+x WWW-RobotRules-6.02/t/rules.t
+x WWW-RobotRules-6.02/t/misc/dbmrobot
+x WWW-RobotRules-6.02/lib/WWW/
+x WWW-RobotRules-6.02/lib/WWW/RobotRules/
+x WWW-RobotRules-6.02/lib/WWW/RobotRules.pm
+x WWW-RobotRules-6.02/lib/WWW/RobotRules/AnyDBM_File.pm
+Entering WWW-RobotRules-6.02
+Checking configure dependencies from META.yml
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Configuring WWW-RobotRules-6.02 ... Running Makefile.PL
+Checking if your kit is complete...
+Looks good
+Generating a Unix-style Makefile
+Writing Makefile for WWW::RobotRules
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have URI 1.10 ... Yes (5.10)
+Checking if you have Fcntl 0 ... Yes (1.14)
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Checking if you have AnyDBM_File 0 ... Yes (1.01)
+Building and testing WWW-RobotRules-6.02 ... cp lib/WWW/RobotRules/AnyDBM_File.pm blib/lib/WWW/RobotRules/AnyDBM_File.pm
+cp lib/WWW/RobotRules.pm blib/lib/WWW/RobotRules.pm
+Manifying 2 pod documents
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/rules-dbm.t .. ok
+t/rules.t ...... ok
+All tests successful.
+Files=2, Tests=63,  5 wallclock secs ( 0.03 usr  0.01 sys +  0.05 cusr  0.02 csys =  0.11 CPU)
+Result: PASS
+Manifying 2 pod documents
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/WWW/RobotRules.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/WWW/RobotRules/AnyDBM_File.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/WWW::RobotRules.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/WWW::RobotRules::AnyDBM_File.3
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed WWW-RobotRules-6.02
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/WWW-RobotRules-6.02/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/WWW-RobotRules-6.02/install.json
+Searching HTTP::Daemon (6.12) on cpanmetadb ...
+--> Working on HTTP::Daemon
+Fetching http://www.cpan.org/authors/id/O/OA/OALDERS/HTTP-Daemon-6.14.tar.gz ... OK
+Unpacking HTTP-Daemon-6.14.tar.gz
+x HTTP-Daemon-6.14/
+x HTTP-Daemon-6.14/README
+x HTTP-Daemon-6.14/cpanfile
+x HTTP-Daemon-6.14/CONTRIBUTING
+x HTTP-Daemon-6.14/Changes
+x HTTP-Daemon-6.14/INSTALL
+x HTTP-Daemon-6.14/MANIFEST
+x HTTP-Daemon-6.14/t/
+x HTTP-Daemon-6.14/xt/
+x HTTP-Daemon-6.14/META.yml
+x HTTP-Daemon-6.14/META.json
+x HTTP-Daemon-6.14/LICENCE
+x HTTP-Daemon-6.14/lib/
+x HTTP-Daemon-6.14/Build.PL
+x HTTP-Daemon-6.14/Makefile.PL
+x HTTP-Daemon-6.14/dist.ini
+x HTTP-Daemon-6.14/lib/HTTP/
+x HTTP-Daemon-6.14/lib/HTTP/Daemon.pm
+x HTTP-Daemon-6.14/xt/author/
+x HTTP-Daemon-6.14/xt/release/
+x HTTP-Daemon-6.14/xt/release/changes_has_content.t
+x HTTP-Daemon-6.14/xt/release/cpan-changes.t
+x HTTP-Daemon-6.14/xt/author/mojibake.t
+x HTTP-Daemon-6.14/xt/author/kwalitee.t
+x HTTP-Daemon-6.14/xt/author/no-tabs.t
+x HTTP-Daemon-6.14/xt/author/minimum-version.t
+x HTTP-Daemon-6.14/xt/author/00-compile.t
+x HTTP-Daemon-6.14/xt/author/eol.t
+x HTTP-Daemon-6.14/xt/author/pod-syntax.t
+x HTTP-Daemon-6.14/xt/author/portability.t
+x HTTP-Daemon-6.14/xt/author/distmeta.t
+x HTTP-Daemon-6.14/xt/author/pod-no404s.t
+x HTTP-Daemon-6.14/xt/author/pod-coverage.t
+x HTTP-Daemon-6.14/t/misc/
+x HTTP-Daemon-6.14/t/chunked.t
+x HTTP-Daemon-6.14/t/encoding.t
+x HTTP-Daemon-6.14/t/robot/
+x HTTP-Daemon-6.14/t/local/
+x HTTP-Daemon-6.14/t/url.t
+x HTTP-Daemon-6.14/t/00-report-prereqs.t
+x HTTP-Daemon-6.14/t/00-report-prereqs.dd
+x HTTP-Daemon-6.14/t/local/http.t
+x HTTP-Daemon-6.14/t/robot/ua-get.t
+x HTTP-Daemon-6.14/t/robot/ua.t
+x HTTP-Daemon-6.14/t/misc/httpd
+x HTTP-Daemon-6.14/t/misc/httpd_term.pl
+Entering HTTP-Daemon-6.14
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Checking if you have Module::Build::Tiny 0.034 ... No
+==> Found dependencies: Module::Build::Tiny
+Searching Module::Build::Tiny (0.034) on cpanmetadb ...
+--> Working on Module::Build::Tiny
+Fetching http://www.cpan.org/authors/id/L/LE/LEONT/Module-Build-Tiny-0.039.tar.gz ... OK
+Unpacking Module-Build-Tiny-0.039.tar.gz
+x Module-Build-Tiny-0.039/
+x Module-Build-Tiny-0.039/INSTALL
+x Module-Build-Tiny-0.039/t/
+x Module-Build-Tiny-0.039/t/release-pod-syntax.t
+x Module-Build-Tiny-0.039/t/lib/
+x Module-Build-Tiny-0.039/t/lib/DistGen.pm
+x Module-Build-Tiny-0.039/t/simple.t
+x Module-Build-Tiny-0.039/t/00-compile.t
+x Module-Build-Tiny-0.039/Build.PL
+x Module-Build-Tiny-0.039/lib/
+x Module-Build-Tiny-0.039/lib/Module/
+x Module-Build-Tiny-0.039/lib/Module/Build/
+x Module-Build-Tiny-0.039/lib/Module/Build/Tiny.pm
+x Module-Build-Tiny-0.039/dist.ini
+x Module-Build-Tiny-0.039/LICENSE
+x Module-Build-Tiny-0.039/Todo
+x Module-Build-Tiny-0.039/META.json
+x Module-Build-Tiny-0.039/Changes
+x Module-Build-Tiny-0.039/MANIFEST
+x Module-Build-Tiny-0.039/META.yml
+x Module-Build-Tiny-0.039/README
+Entering Module-Build-Tiny-0.039
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::InstallPaths 0.002 ... No
+Checking if you have warnings 0 ... Yes (1.51)
+Checking if you have Exporter 5.57 ... Yes (5.76)
+Checking if you have File::Spec::Functions 0 ... Yes (3.80)
+Checking if you have ExtUtils::Install 0 ... Yes (2.20)
+Checking if you have TAP::Harness::Env 0 ... Yes (3.43)
+Checking if you have ExtUtils::CBuilder 0 ... Yes (0.280236)
+Checking if you have ExtUtils::Config 0.003 ... No
+Checking if you have Getopt::Long 2.36 ... Yes (2.52)
+Checking if you have File::Find 0 ... Yes (1.39)
+Checking if you have File::Path 0 ... Yes (2.18)
+Checking if you have CPAN::Meta 0 ... Yes (2.150010)
+Checking if you have File::Basename 0 ... Yes (2.85)
+Checking if you have Pod::Man 0 ... Yes (4.14)
+Checking if you have ExtUtils::Helpers 0.020 ... No
+Checking if you have DynaLoader 0 ... Yes (1.50)
+Checking if you have JSON::PP 2 ... Yes (4.06)
+Checking if you have ExtUtils::ParseXS 0 ... Yes (3.43)
+Checking if you have strict 0 ... Yes (1.12)
+==> Found dependencies: ExtUtils::InstallPaths, ExtUtils::Config, ExtUtils::Helpers
+Searching ExtUtils::InstallPaths (0.002) on cpanmetadb ...
+--> Working on ExtUtils::InstallPaths
+Fetching http://www.cpan.org/authors/id/L/LE/LEONT/ExtUtils-InstallPaths-0.012.tar.gz ... OK
+Unpacking ExtUtils-InstallPaths-0.012.tar.gz
+x ExtUtils-InstallPaths-0.012/
+x ExtUtils-InstallPaths-0.012/lib/
+x ExtUtils-InstallPaths-0.012/lib/ExtUtils/
+x ExtUtils-InstallPaths-0.012/lib/ExtUtils/InstallPaths.pm
+x ExtUtils-InstallPaths-0.012/xt/
+x ExtUtils-InstallPaths-0.012/xt/author/
+x ExtUtils-InstallPaths-0.012/xt/author/pod-coverage.t
+x ExtUtils-InstallPaths-0.012/xt/author/pod-syntax.t
+x ExtUtils-InstallPaths-0.012/t/
+x ExtUtils-InstallPaths-0.012/t/destinations.t
+x ExtUtils-InstallPaths-0.012/Makefile.PL
+x ExtUtils-InstallPaths-0.012/META.json
+x ExtUtils-InstallPaths-0.012/MANIFEST
+x ExtUtils-InstallPaths-0.012/META.yml
+x ExtUtils-InstallPaths-0.012/dist.ini
+x ExtUtils-InstallPaths-0.012/INSTALL
+x ExtUtils-InstallPaths-0.012/LICENSE
+x ExtUtils-InstallPaths-0.012/Changes
+Entering ExtUtils-InstallPaths-0.012
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Configuring ExtUtils-InstallPaths-0.012 ... Running Makefile.PL
+Checking if your kit is complete...
+Looks good
+Warning: prerequisite ExtUtils::Config 0.002 not found.
+Generating a Unix-style Makefile
+Writing Makefile for ExtUtils::InstallPaths
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Checking if you have ExtUtils::Config 0.002 ... No
+Checking if you have Test::More 0 ... Yes (1.302188)
+Checking if you have warnings 0 ... Yes (1.51)
+Checking if you have File::Temp 0 ... Yes (0.2311)
+Checking if you have File::Spec::Functions 0.83 ... Yes (3.80)
+Checking if you have Carp 0 ... Yes (1.52)
+Checking if you have File::Spec 0 ... Yes (3.80)
+Checking if you have strict 0 ... Yes (1.12)
+==> Found dependencies: ExtUtils::Config
+Searching ExtUtils::Config (0.002) on cpanmetadb ...
+--> Working on ExtUtils::Config
+Fetching http://www.cpan.org/authors/id/L/LE/LEONT/ExtUtils-Config-0.008.tar.gz ... OK
+Unpacking ExtUtils-Config-0.008.tar.gz
+x ExtUtils-Config-0.008/
+x ExtUtils-Config-0.008/INSTALL
+x ExtUtils-Config-0.008/t/
+x ExtUtils-Config-0.008/t/release-pod-syntax.t
+x ExtUtils-Config-0.008/t/basics.t
+x ExtUtils-Config-0.008/t/release-pod-coverage.t
+x ExtUtils-Config-0.008/t/00-compile.t
+x ExtUtils-Config-0.008/Makefile.PL
+x ExtUtils-Config-0.008/lib/
+x ExtUtils-Config-0.008/lib/ExtUtils/
+x ExtUtils-Config-0.008/lib/ExtUtils/Config.pm
+x ExtUtils-Config-0.008/dist.ini
+x ExtUtils-Config-0.008/LICENSE
+x ExtUtils-Config-0.008/META.json
+x ExtUtils-Config-0.008/Changes
+x ExtUtils-Config-0.008/MANIFEST
+x ExtUtils-Config-0.008/META.yml
+x ExtUtils-Config-0.008/README
+Entering ExtUtils-Config-0.008
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Configuring ExtUtils-Config-0.008 ... Running Makefile.PL
+Checking if your kit is complete...
+Looks good
+Generating a Unix-style Makefile
+Writing Makefile for ExtUtils::Config
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have IO::Handle 0 ... Yes (1.48)
+Checking if you have warnings 0 ... Yes (1.51)
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Checking if you have IPC::Open3 0 ... Yes (1.21)
+Checking if you have Test::More 0.88 ... Yes (1.302188)
+Checking if you have File::Spec 0 ... Yes (3.80)
+Checking if you have strict 0 ... Yes (1.12)
+Checking if you have Data::Dumper 0 ... Yes (2.183)
+Building and testing ExtUtils-Config-0.008 ... cp lib/ExtUtils/Config.pm blib/lib/ExtUtils/Config.pm
+Manifying 1 pod document
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/00-compile.t ............ ok
+t/basics.t ................ ok
+t/release-pod-coverage.t .. skipped: these tests are for release candidate testing
+t/release-pod-syntax.t .... skipped: these tests are for release candidate testing
+All tests successful.
+Files=4, Tests=9,  2 wallclock secs ( 0.03 usr  0.01 sys +  0.31 cusr  0.07 csys =  0.42 CPU)
+Result: PASS
+Manifying 1 pod document
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/ExtUtils/Config.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/ExtUtils::Config.3
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed ExtUtils-Config-0.008
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/ExtUtils-Config-0.008/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/ExtUtils-Config-0.008/install.json
+Building and testing ExtUtils-InstallPaths-0.012 ... cp lib/ExtUtils/InstallPaths.pm blib/lib/ExtUtils/InstallPaths.pm
+Manifying 1 pod document
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/destinations.t .. ok
+All tests successful.
+Files=1, Tests=111,  1 wallclock secs ( 0.03 usr  0.00 sys +  0.11 cusr  0.02 csys =  0.16 CPU)
+Result: PASS
+Manifying 1 pod document
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/ExtUtils/InstallPaths.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/ExtUtils::InstallPaths.3
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed ExtUtils-InstallPaths-0.012
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/ExtUtils-InstallPaths-0.012/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/ExtUtils-InstallPaths-0.012/install.json
+Already tried ExtUtils::Config. Skipping.
+Searching ExtUtils::Helpers (0.020) on cpanmetadb ...
+--> Working on ExtUtils::Helpers
+Fetching http://www.cpan.org/authors/id/L/LE/LEONT/ExtUtils-Helpers-0.026.tar.gz ... OK
+Unpacking ExtUtils-Helpers-0.026.tar.gz
+x ExtUtils-Helpers-0.026/
+x ExtUtils-Helpers-0.026/lib/
+x ExtUtils-Helpers-0.026/lib/ExtUtils/
+x ExtUtils-Helpers-0.026/lib/ExtUtils/Helpers/
+x ExtUtils-Helpers-0.026/lib/ExtUtils/Helpers/Windows.pm
+x ExtUtils-Helpers-0.026/lib/ExtUtils/Helpers/Unix.pm
+x ExtUtils-Helpers-0.026/lib/ExtUtils/Helpers/VMS.pm
+x ExtUtils-Helpers-0.026/lib/ExtUtils/Helpers.pm
+x ExtUtils-Helpers-0.026/xt/
+x ExtUtils-Helpers-0.026/xt/author/
+x ExtUtils-Helpers-0.026/xt/author/pod-coverage.t
+x ExtUtils-Helpers-0.026/xt/author/00-compile.t
+x ExtUtils-Helpers-0.026/xt/author/pod-syntax.t
+x ExtUtils-Helpers-0.026/Makefile.PL
+x ExtUtils-Helpers-0.026/META.json
+x ExtUtils-Helpers-0.026/t/
+x ExtUtils-Helpers-0.026/t/split_like_shell.t
+x ExtUtils-Helpers-0.026/t/make_executable.t
+x ExtUtils-Helpers-0.026/t/man_pagename.t
+x ExtUtils-Helpers-0.026/t/tilde.t
+x ExtUtils-Helpers-0.026/MANIFEST
+x ExtUtils-Helpers-0.026/META.yml
+x ExtUtils-Helpers-0.026/dist.ini
+x ExtUtils-Helpers-0.026/INSTALL
+x ExtUtils-Helpers-0.026/LICENSE
+x ExtUtils-Helpers-0.026/Changes
+x ExtUtils-Helpers-0.026/README
+Entering ExtUtils-Helpers-0.026
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Configuring ExtUtils-Helpers-0.026 ... Running Makefile.PL
+Checking if your kit is complete...
+Looks good
+Generating a Unix-style Makefile
+Writing Makefile for ExtUtils::Helpers
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have strict 0 ... Yes (1.12)
+Checking if you have File::Basename 0 ... Yes (2.85)
+Checking if you have File::Copy 0 ... Yes (2.35)
+Checking if you have lib 0 ... Yes (0.65)
+Checking if you have Cwd 0 ... Yes (3.80)
+Checking if you have Carp 0 ... Yes (1.52)
+Checking if you have File::Spec::Functions 0 ... Yes (3.80)
+Checking if you have Exporter 5.57 ... Yes (5.76)
+Checking if you have warnings 0 ... Yes (1.51)
+Checking if you have Text::ParseWords 3.24 ... Yes (3.30)
+Checking if you have Test::More 0 ... Yes (1.302188)
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Building and testing ExtUtils-Helpers-0.026 ... cp lib/ExtUtils/Helpers.pm blib/lib/ExtUtils/Helpers.pm
+cp lib/ExtUtils/Helpers/VMS.pm blib/lib/ExtUtils/Helpers/VMS.pm
+cp lib/ExtUtils/Helpers/Windows.pm blib/lib/ExtUtils/Helpers/Windows.pm
+cp lib/ExtUtils/Helpers/Unix.pm blib/lib/ExtUtils/Helpers/Unix.pm
+Manifying 4 pod documents
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/make_executable.t ... ok
+t/man_pagename.t ...... ok
+t/split_like_shell.t .. ok
+t/tilde.t ............. ok
+All tests successful.
+Files=4, Tests=30,  2 wallclock secs ( 0.03 usr  0.01 sys +  0.30 cusr  0.08 csys =  0.42 CPU)
+Result: PASS
+Manifying 4 pod documents
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/ExtUtils/Helpers.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/ExtUtils/Helpers/Unix.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/ExtUtils/Helpers/VMS.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/ExtUtils/Helpers/Windows.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/ExtUtils::Helpers::VMS.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/ExtUtils::Helpers::Unix.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/ExtUtils::Helpers::Windows.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/ExtUtils::Helpers.3
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed ExtUtils-Helpers-0.026
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/ExtUtils-Helpers-0.026/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/ExtUtils-Helpers-0.026/install.json
+Configuring Module-Build-Tiny-0.039 ... Running Build.PL
+Creating new 'Build' script for 'Module-Build-Tiny' version '0.039'
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have File::Spec::Functions 0 ... Yes (3.80)
+Checking if you have TAP::Harness::Env 0 ... Yes (3.43)
+Checking if you have IPC::Open2 0 ... Yes (1.05)
+Checking if you have Cwd 0 ... Yes (3.80)
+Checking if you have ExtUtils::CBuilder 0 ... Yes (0.280236)
+Checking if you have ExtUtils::InstallPaths 0.002 ... Yes (0.012)
+Checking if you have warnings 0 ... Yes (1.51)
+Checking if you have Exporter 5.57 ... Yes (5.76)
+Checking if you have DynaLoader 0 ... Yes (1.50)
+Checking if you have Pod::Man 0 ... Yes (4.14)
+Checking if you have blib 0 ... Yes (1.07)
+Checking if you have ExtUtils::ParseXS 0 ... Yes (3.43)
+Checking if you have JSON::PP 2 ... Yes (4.06)
+Checking if you have Getopt::Long 2.36 ... Yes (2.52)
+Checking if you have XSLoader 0 ... Yes (0.30)
+Checking if you have File::Temp 0 ... Yes (0.2311)
+Checking if you have ExtUtils::Install 0 ... Yes (2.20)
+Checking if you have Carp 0 ... Yes (1.52)
+Checking if you have Test::More 0.88 ... Yes (1.302188)
+Checking if you have IO::File 0 ... Yes (1.48)
+Checking if you have IO::Handle 0 ... Yes (1.48)
+Checking if you have ExtUtils::Helpers 0.020 ... Yes (0.026)
+Checking if you have Data::Dumper 0 ... Yes (2.183)
+Checking if you have strict 0 ... Yes (1.12)
+Checking if you have File::Spec 0 ... Yes (3.80)
+Checking if you have File::Find 0 ... Yes (1.39)
+Checking if you have ExtUtils::Config 0.003 ... Yes (0.008)
+Checking if you have CPAN::Meta 0 ... Yes (2.150010)
+Checking if you have File::Path 0 ... Yes (2.18)
+Checking if you have IPC::Open3 0 ... Yes (1.21)
+Checking if you have File::Basename 0 ... Yes (2.85)
+Checking if you have lib 0 ... Yes (0.65)
+Building and testing Module-Build-Tiny-0.039 ... cp lib/Module/Build/Tiny.pm blib/lib/Module/Build/Tiny.pm
+t/00-compile.t .......... ok
+t/release-pod-syntax.t .. skipped: these tests are for release candidate testing
+t/simple.t .............. ok
+All tests successful.
+Files=3, Tests=26,  5 wallclock secs ( 0.04 usr  0.01 sys +  1.17 cusr  0.38 csys =  1.60 CPU)
+Result: PASS
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Module/Build/Tiny.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/Module::Build::Tiny.3
+OK
+Successfully installed Module-Build-Tiny-0.039
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Module-Build-Tiny-0.039/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Module-Build-Tiny-0.039/install.json
+Configuring HTTP-Daemon-6.14 ... Running Build.PL
+Distribution opts in x_use_unsafe_inc: 0
+Creating new 'Build' script for 'HTTP-Daemon' version '6.14'
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have URI 0 ... Yes (5.10)
+Checking if you have HTTP::Date 6 ... Yes (6.05)
+Checking if you have Test 0 ... Yes (1.31)
+Checking if you have Module::Metadata 0 ... Yes (1.000037)
+Checking if you have Test::Needs 0 ... Yes (0.002009)
+Checking if you have HTTP::Tiny 0.042 ... Yes (0.076)
+Checking if you have LWP::MediaTypes 6 ... Yes (6.04)
+Checking if you have File::Spec 0 ... Yes (3.80)
+Checking if you have strict 0 ... Yes (1.12)
+Checking if you have Test::More 0.98 ... Yes (1.302188)
+Checking if you have Socket 0 ... Yes (2.031)
+Checking if you have HTTP::Status 6 ... Yes (6.36)
+Checking if you have warnings 0 ... Yes (1.51)
+Checking if you have IO::Socket::IP 0.32 ... Yes (0.41)
+Checking if you have Carp 0 ... Yes (1.52)
+Checking if you have HTTP::Response 6 ... Yes (6.36)
+Checking if you have HTTP::Request 6 ... Yes (6.36)
+Building and testing HTTP-Daemon-6.14 ... Distribution opts in x_use_unsafe_inc: 0
+cp lib/HTTP/Daemon.pm blib/lib/HTTP/Daemon.pm
+Distribution opts in x_use_unsafe_inc: 0
+t/00-report-prereqs.t .. #
+# Versions for all modules listed in MYMETA.json (including optional ones):
+#
+# === Configure Requires ===
+#
+#     Module               Want  Have
+#     ------------------- ----- -----
+#     ExtUtils::MakeMaker   any  7.64
+#     Module::Build::Tiny 0.034 0.039
+#
+# === Configure Suggests ===
+#
+#     Module      Want Have
+#     -------- ------- ----
+#     JSON::PP 2.27300 4.06
+#
+# === Test Requires ===
+#
+#     Module            Want     Have
+#     ---------------- ----- --------
+#     File::Spec         any     3.80
+#     HTTP::Tiny       0.042    0.076
+#     IO::Socket::IP    0.32     0.41
+#     Module::Metadata   any 1.000037
+#     Test               any     1.31
+#     Test::More        0.98 1.302188
+#     Test::Needs        any 0.002009
+#     URI                any     5.10
+#
+# === Test Recommends ===
+#
+#     Module         Want     Have
+#     ---------- -------- --------
+#     CPAN::Meta 2.120900 2.150010
+#
+# === Runtime Requires ===
+#
+#     Module          Want  Have
+#     --------------- ---- -----
+#     Carp             any  1.52
+#     HTTP::Date         6  6.05
+#     HTTP::Request      6  6.36
+#     HTTP::Response     6  6.36
+#     HTTP::Status       6  6.36
+#     IO::Socket::IP  0.32  0.41
+#     LWP::MediaTypes    6  6.04
+#     Socket           any 2.031
+#     strict           any  1.12
+#     warnings         any  1.51
+#
+# === Other Modules ===
+#
+#     Module             Have
+#     --------------- -------
+#     Encode             3.08
+#     File::Temp       0.2311
+#     JSON::PP           4.06
+#     Module::Runtime missing
+#     Pod::Coverage   missing
+#     Sub::Name       missing
+#     YAML               1.30
+#     autodie            2.34
+#
+t/00-report-prereqs.t .. ok
+t/chunked.t ............ ok
+t/encoding.t ........... ok
+t/local/http.t ......... skipped: Need LWP::UserAgent
+t/robot/ua-get.t ....... skipped: Need LWP::RobotUA
+t/robot/ua.t ........... skipped: Need LWP::RobotUA
+t/url.t ................ ok
+All tests successful.
+Files=7, Tests=10,  7 wallclock secs ( 0.04 usr  0.03 sys +  0.57 cusr  0.13 csys =  0.77 CPU)
+Result: PASS
+Distribution opts in x_use_unsafe_inc: 0
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/HTTP/Daemon.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTTP::Daemon.3
+OK
+Successfully installed HTTP-Daemon-6.14
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/HTTP-Daemon-6.14/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/HTTP-Daemon-6.14/install.json
+Already tried HTTP::Date. Skipping.
+Searching Net::HTTP (6.18) on cpanmetadb ...
+--> Working on Net::HTTP
+Fetching http://www.cpan.org/authors/id/O/OA/OALDERS/Net-HTTP-6.22.tar.gz ... OK
+Unpacking Net-HTTP-6.22.tar.gz
+x Net-HTTP-6.22/
+x Net-HTTP-6.22/perltidyrc
+x Net-HTTP-6.22/perlcriticrc
+x Net-HTTP-6.22/cpanfile
+x Net-HTTP-6.22/Changes
+x Net-HTTP-6.22/INSTALL
+x Net-HTTP-6.22/MANIFEST
+x Net-HTTP-6.22/LICENSE
+x Net-HTTP-6.22/t/
+x Net-HTTP-6.22/xt/
+x Net-HTTP-6.22/META.yml
+x Net-HTTP-6.22/CONTRIBUTORS
+x Net-HTTP-6.22/META.json
+x Net-HTTP-6.22/README.md
+x Net-HTTP-6.22/tidyall.ini
+x Net-HTTP-6.22/lib/
+x Net-HTTP-6.22/Makefile.PL
+x Net-HTTP-6.22/dist.ini
+x Net-HTTP-6.22/lib/Net/
+x Net-HTTP-6.22/lib/Net/HTTP.pm
+x Net-HTTP-6.22/lib/Net/HTTP/
+x Net-HTTP-6.22/lib/Net/HTTPS.pm
+x Net-HTTP-6.22/lib/Net/HTTP/Methods.pm
+x Net-HTTP-6.22/lib/Net/HTTP/NB.pm
+x Net-HTTP-6.22/xt/author/
+x Net-HTTP-6.22/xt/rt-112313.t
+x Net-HTTP-6.22/xt/author/mojibake.t
+x Net-HTTP-6.22/xt/author/test-version.t
+x Net-HTTP-6.22/xt/author/eol.t
+x Net-HTTP-6.22/xt/author/pod-syntax.t
+x Net-HTTP-6.22/xt/author/portability.t
+x Net-HTTP-6.22/xt/author/pod-coverage.t
+x Net-HTTP-6.22/t/socket-class.t
+x Net-HTTP-6.22/t/live-https.t
+x Net-HTTP-6.22/t/http.t
+x Net-HTTP-6.22/t/00-report-prereqs.t
+x Net-HTTP-6.22/t/live.t
+x Net-HTTP-6.22/t/00-report-prereqs.dd
+x Net-HTTP-6.22/t/http-nb.t
+Entering Net-HTTP-6.22
+Checking configure dependencies from META.json
+Configuring Net-HTTP-6.22 ... Distribution opts in x_static_install: 1
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have strict 0 ... Yes (1.12)
+Checking if you have IO::Socket::INET 0 ... Yes (1.48)
+Checking if you have IO::Uncompress::Gunzip 0 ... Yes (2.102)
+Checking if you have File::Spec 0 ... Yes (3.80)
+Checking if you have base 0 ... Yes (2.27)
+Checking if you have Compress::Raw::Zlib 0 ... Yes (2.101)
+Checking if you have Data::Dumper 0 ... Yes (2.183)
+Checking if you have URI 0 ... Yes (5.10)
+Checking if you have IO::Select 0 ... Yes (1.48)
+Checking if you have TAP::Harness::Env 0 ... Yes (3.43)
+Checking if you have Carp 0 ... Yes (1.52)
+Checking if you have warnings 0 ... Yes (1.51)
+Checking if you have Socket 0 ... Yes (2.031)
+Checking if you have Test::More 0 ... Yes (1.302188)
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Building and testing Net-HTTP-6.22 ... cp lib/Net/HTTP.pm blib/lib/Net/HTTP.pm
+cp lib/Net/HTTP/NB.pm blib/lib/Net/HTTP/NB.pm
+cp lib/Net/HTTP/Methods.pm blib/lib/Net/HTTP/Methods.pm
+cp lib/Net/HTTPS.pm blib/lib/Net/HTTPS.pm
+t/00-report-prereqs.t .. #
+# Versions for all modules listed in MYMETA.json (including optional ones):
+#
+# === Configure Requires ===
+#
+#     Module              Want Have
+#     ------------------- ---- ----
+#     ExtUtils::MakeMaker  any 7.64
+#
+# === Configure Suggests ===
+#
+#     Module      Want Have
+#     -------- ------- ----
+#     JSON::PP 2.27300 4.06
+#
+# === Test Requires ===
+#
+#     Module              Want     Have
+#     ------------------- ---- --------
+#     Data::Dumper         any    2.183
+#     ExtUtils::MakeMaker  any     7.64
+#     File::Spec           any     3.80
+#     IO::Select           any     1.48
+#     Socket               any    2.031
+#     Test::More           any 1.302188
+#
+# === Test Recommends ===
+#
+#     Module         Want     Have
+#     ---------- -------- --------
+#     CPAN::Meta 2.120900 2.150010
+#
+# === Runtime Requires ===
+#
+#     Module                 Want  Have
+#     ---------------------- ---- -----
+#     Carp                    any  1.52
+#     Compress::Raw::Zlib     any 2.101
+#     IO::Socket::INET        any  1.48
+#     IO::Uncompress::Gunzip  any 2.102
+#     URI                     any  5.10
+#     base                    any  2.27
+#     strict                  any  1.12
+#     warnings                any  1.51
+#
+# === Runtime Suggests ===
+#
+#     Module             Want    Have
+#     ----------------- ----- -------
+#     IO::Socket          any    1.48
+#     IO::Socket::INET6   any missing
+#     IO::Socket::IP      any    0.41
+#     IO::Socket::SSL   2.012 missing
+#     Symbol              any    1.09
+#
+t/00-report-prereqs.t .. ok
+t/http-nb.t ............ ok
+t/http.t ............... ok
+t/live-https.t ......... skipped: IO::Socket::SSL or Net::SSL not available
+t/live.t ............... ok
+t/socket-class.t ....... ok
+All tests successful.
+Files=6, Tests=63,  3 wallclock secs ( 0.03 usr  0.04 sys +  0.57 cusr  0.13 csys =  0.77 CPU)
+Result: PASS
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Net/HTTPS.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Net/HTTP.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Net/HTTP/Methods.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Net/HTTP/NB.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/Net::HTTPS.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/Net::HTTP::Methods.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/Net::HTTP.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/Net::HTTP::NB.3
+OK
+Successfully installed Net-HTTP-6.22
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Net-HTTP-6.22/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Net-HTTP-6.22/install.json
+Searching HTTP::Negotiate (6) on cpanmetadb ...
+--> Working on HTTP::Negotiate
+Fetching http://www.cpan.org/authors/id/G/GA/GAAS/HTTP-Negotiate-6.01.tar.gz ... OK
+Unpacking HTTP-Negotiate-6.01.tar.gz
+x HTTP-Negotiate-6.01/
+x HTTP-Negotiate-6.01/Changes
+x HTTP-Negotiate-6.01/lib/
+x HTTP-Negotiate-6.01/Makefile.PL
+x HTTP-Negotiate-6.01/MANIFEST
+x HTTP-Negotiate-6.01/META.yml
+x HTTP-Negotiate-6.01/README
+x HTTP-Negotiate-6.01/t/
+x HTTP-Negotiate-6.01/t/negotiate.t
+x HTTP-Negotiate-6.01/lib/HTTP/
+x HTTP-Negotiate-6.01/lib/HTTP/Negotiate.pm
+Entering HTTP-Negotiate-6.01
+Checking configure dependencies from META.yml
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Configuring HTTP-Negotiate-6.01 ... Running Makefile.PL
+Checking if your kit is complete...
+Looks good
+Generating a Unix-style Makefile
+Writing Makefile for HTTP::Negotiate
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Checking if you have HTTP::Headers 6 ... Yes (6.36)
+Building and testing HTTP-Negotiate-6.01 ... cp lib/HTTP/Negotiate.pm blib/lib/HTTP/Negotiate.pm
+Manifying 1 pod document
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/negotiate.t .. 1/5 Redundant argument in printf at t/negotiate.t line 109.
+Redundant argument in printf at t/negotiate.t line 109.
+Redundant argument in printf at t/negotiate.t line 109.
+Redundant argument in printf at t/negotiate.t line 109.
+Redundant argument in printf at t/negotiate.t line 109.
+Redundant argument in printf at t/negotiate.t line 109.
+t/negotiate.t .. ok
+All tests successful.
+Files=1, Tests=5,  0 wallclock secs ( 0.03 usr  0.00 sys +  0.03 cusr  0.01 csys =  0.07 CPU)
+Result: PASS
+Manifying 1 pod document
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/HTTP/Negotiate.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTTP::Negotiate.3
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed HTTP-Negotiate-6.01
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/HTTP-Negotiate-6.01/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/HTTP-Negotiate-6.01/install.json
+Searching HTML::Entities (0) on cpanmetadb ...
+Already tried HTML-Parser-3.78. Skipping.
+Searching HTTP::Status (6.07) on cpanmetadb ...
+Already tried HTTP-Message-6.36. Skipping.
+Already tried Try::Tiny. Skipping.
+Searching HTTP::Cookies (6) on cpanmetadb ...
+--> Working on HTTP::Cookies
+Fetching http://www.cpan.org/authors/id/O/OA/OALDERS/HTTP-Cookies-6.10.tar.gz ... OK
+Unpacking HTTP-Cookies-6.10.tar.gz
+x HTTP-Cookies-6.10/
+x HTTP-Cookies-6.10/perltidyrc
+x HTTP-Cookies-6.10/perlcriticrc
+x HTTP-Cookies-6.10/cpanfile
+x HTTP-Cookies-6.10/Changes
+x HTTP-Cookies-6.10/INSTALL
+x HTTP-Cookies-6.10/MANIFEST
+x HTTP-Cookies-6.10/LICENSE
+x HTTP-Cookies-6.10/t/
+x HTTP-Cookies-6.10/xt/
+x HTTP-Cookies-6.10/META.yml
+x HTTP-Cookies-6.10/CONTRIBUTORS
+x HTTP-Cookies-6.10/META.json
+x HTTP-Cookies-6.10/README.md
+x HTTP-Cookies-6.10/lib/
+x HTTP-Cookies-6.10/Makefile.PL
+x HTTP-Cookies-6.10/dist.ini
+x HTTP-Cookies-6.10/lib/HTTP/
+x HTTP-Cookies-6.10/lib/HTTP/Cookies.pm
+x HTTP-Cookies-6.10/lib/HTTP/Cookies/
+x HTTP-Cookies-6.10/lib/HTTP/Cookies/Netscape.pm
+x HTTP-Cookies-6.10/lib/HTTP/Cookies/Microsoft.pm
+x HTTP-Cookies-6.10/xt/author/
+x HTTP-Cookies-6.10/xt/release/
+x HTTP-Cookies-6.10/xt/release/cpan-changes.t
+x HTTP-Cookies-6.10/xt/author/mojibake.t
+x HTTP-Cookies-6.10/xt/author/test-version.t
+x HTTP-Cookies-6.10/xt/author/eol.t
+x HTTP-Cookies-6.10/xt/author/pod-syntax.t
+x HTTP-Cookies-6.10/xt/author/portability.t
+x HTTP-Cookies-6.10/xt/author/pod-coverage.t
+x HTTP-Cookies-6.10/t/issue26.t
+x HTTP-Cookies-6.10/t/issue32.t
+x HTTP-Cookies-6.10/t/00-report-prereqs.t
+x HTTP-Cookies-6.10/t/cookies.t
+x HTTP-Cookies-6.10/t/10-original_spec.t
+x HTTP-Cookies-6.10/t/00-report-prereqs.dd
+x HTTP-Cookies-6.10/t/data/
+x HTTP-Cookies-6.10/t/publicsuffix.t
+x HTTP-Cookies-6.10/t/11-rfc_2965.t
+x HTTP-Cookies-6.10/t/data/netscape-httponly.txt
+Entering HTTP-Cookies-6.10
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Configuring HTTP-Cookies-6.10 ... Running Makefile.PL
+Checking if your kit is complete...
+Looks good
+Generating a Unix-style Makefile
+Writing Makefile for HTTP::Cookies
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have Test::More 0 ... Yes (1.302188)
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Checking if you have HTTP::Headers::Util 6 ... Yes (6.36)
+Checking if you have warnings 0 ... Yes (1.51)
+Checking if you have locale 0 ... Yes (1.10)
+Checking if you have HTTP::Request 0 ... Yes (6.36)
+Checking if you have Carp 0 ... Yes (1.52)
+Checking if you have HTTP::Response 0 ... Yes (6.36)
+Checking if you have HTTP::Date 6 ... Yes (6.05)
+Checking if you have Test 0 ... Yes (1.31)
+Checking if you have URI 0 ... Yes (5.10)
+Checking if you have strict 0 ... Yes (1.12)
+Checking if you have File::Spec 0 ... Yes (3.80)
+Building and testing HTTP-Cookies-6.10 ... cp lib/HTTP/Cookies/Netscape.pm blib/lib/HTTP/Cookies/Netscape.pm
+cp lib/HTTP/Cookies.pm blib/lib/HTTP/Cookies.pm
+cp lib/HTTP/Cookies/Microsoft.pm blib/lib/HTTP/Cookies/Microsoft.pm
+Manifying 3 pod documents
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/00-report-prereqs.t .. #
+# Versions for all modules listed in MYMETA.json (including optional ones):
+#
+# === Configure Requires ===
+#
+#     Module              Want Have
+#     ------------------- ---- ----
+#     ExtUtils::MakeMaker  any 7.64
+#
+# === Build Requires ===
+#
+#     Module              Want Have
+#     ------------------- ---- ----
+#     ExtUtils::MakeMaker  any 7.64
+#
+# === Test Requires ===
+#
+#     Module              Want     Have
+#     ------------------- ---- --------
+#     ExtUtils::MakeMaker  any     7.64
+#     File::Spec           any     3.80
+#     HTTP::Response       any     6.36
+#     Test                 any     1.31
+#     Test::More           any 1.302188
+#     URI                  any     5.10
+#     warnings             any     1.51
+#
+# === Test Recommends ===
+#
+#     Module         Want     Have
+#     ---------- -------- --------
+#     CPAN::Meta 2.120900 2.150010
+#
+# === Runtime Requires ===
+#
+#     Module              Want Have
+#     ------------------- ---- ----
+#     Carp                 any 1.52
+#     HTTP::Date             6 6.05
+#     HTTP::Headers::Util    6 6.36
+#     HTTP::Request        any 6.36
+#     locale               any 1.10
+#     strict               any 1.12
+#
+t/00-report-prereqs.t .. ok
+t/10-original_spec.t ... ok
+t/11-rfc_2965.t ........ ok
+t/cookies.t ............ ok
+t/issue26.t ............ ok
+t/issue32.t ............ ok
+t/publicsuffix.t ....... ok
+All tests successful.
+Files=7, Tests=124,  3 wallclock secs ( 0.06 usr  0.02 sys +  0.75 cusr  0.14 csys =  0.97 CPU)
+Result: PASS
+Manifying 3 pod documents
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/HTTP/Cookies.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/HTTP/Cookies/Microsoft.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/HTTP/Cookies/Netscape.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTTP::Cookies.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTTP::Cookies::Netscape.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/HTTP::Cookies::Microsoft.3
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed HTTP-Cookies-6.10
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/HTTP-Cookies-6.10/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/HTTP-Cookies-6.10/install.json
+Searching Test::RequiresInternet (0) on cpanmetadb ...
+--> Working on Test::RequiresInternet
+Fetching http://www.cpan.org/authors/id/M/MA/MALLEN/Test-RequiresInternet-0.05.tar.gz ... OK
+Unpacking Test-RequiresInternet-0.05.tar.gz
+x Test-RequiresInternet-0.05
+x Test-RequiresInternet-0.05/README
+x Test-RequiresInternet-0.05/Changes
+x Test-RequiresInternet-0.05/LICENSE
+x Test-RequiresInternet-0.05/dist.ini
+x Test-RequiresInternet-0.05/META.yml
+x Test-RequiresInternet-0.05/MANIFEST
+x Test-RequiresInternet-0.05/META.json
+x Test-RequiresInternet-0.05/weaver.ini
+x Test-RequiresInternet-0.05/t
+x Test-RequiresInternet-0.05/t/04_env.t
+x Test-RequiresInternet-0.05/t/00_load.t
+x Test-RequiresInternet-0.05/Makefile.PL
+x Test-RequiresInternet-0.05/t/05_badarg.t
+x Test-RequiresInternet-0.05/t/01_getserv.t
+x Test-RequiresInternet-0.05/t/03_badhost.t
+x Test-RequiresInternet-0.05/t/06_badport.t
+x Test-RequiresInternet-0.05/t/02_multiple_hosts.t
+x Test-RequiresInternet-0.05/lib/Test
+x Test-RequiresInternet-0.05/lib/Test/RequiresInternet.pm
+Entering Test-RequiresInternet-0.05
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.64)
+Configuring Test-RequiresInternet-0.05 ... Running Makefile.PL
+Checking if your kit is complete...
+Looks good
+Generating a Unix-style Makefile
+Writing Makefile for Test::RequiresInternet
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have Socket 0 ... Yes (2.031)
+Checking if you have Test::More 0 ... Yes (1.302188)
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Checking if you have warnings 0 ... Yes (1.51)
+Checking if you have strict 0 ... Yes (1.12)
+Building and testing Test-RequiresInternet-0.05 ... cp lib/Test/RequiresInternet.pm blib/lib/Test/RequiresInternet.pm
+Manifying 1 pod document
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/00_load.t ............ 1/1 # Testing Test::RequiresInternet 0.05, Perl 5.034000, perlbrew/perls/perl-5.34.0/bin/perl
+t/00_load.t ............ ok
+t/01_getserv.t ......... ok
+t/02_multiple_hosts.t .. ok
+t/03_badhost.t ......... skipped: no host: foobar
+t/04_env.t ............. skipped: NO_NETWORK_TESTING
+t/05_badarg.t .......... ok
+t/06_badport.t ......... skipped: Could not find a port number for foobar
+All tests successful.
+Files=7, Tests=4,  3 wallclock secs ( 0.04 usr  0.02 sys +  0.53 cusr  0.14 csys =  0.73 CPU)
+Result: PASS
+Manifying 1 pod document
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Test/RequiresInternet.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/Test::RequiresInternet.3
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed Test-RequiresInternet-0.05
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Test-RequiresInternet-0.05/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Test-RequiresInternet-0.05/install.json
+Already tried Encode::Locale. Skipping.
+Already tried Test::Fatal. Skipping.
+Already tried LWP::MediaTypes. Skipping.
+Building and testing libwww-perl-6.62 ... cp lib/LWP/Authen/Digest.pm blib/lib/LWP/Authen/Digest.pm
+cp lib/LWP/Protocol/nntp.pm blib/lib/LWP/Protocol/nntp.pm
+cp lib/LWP/Simple.pm blib/lib/LWP/Simple.pm
+cp lib/LWP/Authen/Basic.pm blib/lib/LWP/Authen/Basic.pm
+cp lib/LWP/Protocol/data.pm blib/lib/LWP/Protocol/data.pm
+cp lib/LWP/Debug/TraceHTTP.pm blib/lib/LWP/Debug/TraceHTTP.pm
+cp lib/LWP/Protocol/http.pm blib/lib/LWP/Protocol/http.pm
+cp lib/LWP/Protocol/nogo.pm blib/lib/LWP/Protocol/nogo.pm
+cp lib/LWP/Protocol/file.pm blib/lib/LWP/Protocol/file.pm
+cp lwpcook.pod blib/lib/libwww/lwpcook.pod
+cp lib/LWP/Protocol.pm blib/lib/LWP/Protocol.pm
+cp lib/LWP/Protocol/cpan.pm blib/lib/LWP/Protocol/cpan.pm
+cp lib/LWP/Protocol/loopback.pm blib/lib/LWP/Protocol/loopback.pm
+cp lib/LWP/DebugFile.pm blib/lib/LWP/DebugFile.pm
+cp lib/LWP/RobotUA.pm blib/lib/LWP/RobotUA.pm
+cp lwptut.pod blib/lib/libwww/lwptut.pod
+cp lib/LWP/Authen/Ntlm.pm blib/lib/LWP/Authen/Ntlm.pm
+cp lib/LWP/ConnCache.pm blib/lib/LWP/ConnCache.pm
+cp lib/LWP/Protocol/mailto.pm blib/lib/LWP/Protocol/mailto.pm
+cp lib/LWP/Protocol/gopher.pm blib/lib/LWP/Protocol/gopher.pm
+cp lib/LWP/Protocol/ftp.pm blib/lib/LWP/Protocol/ftp.pm
+cp lib/LWP/UserAgent.pm blib/lib/LWP/UserAgent.pm
+cp lib/LWP/Debug.pm blib/lib/LWP/Debug.pm
+cp lib/LWP/MemberMixin.pm blib/lib/LWP/MemberMixin.pm
+cp lib/LWP.pm blib/lib/LWP.pm
+cp bin/lwp-download blib/script/lwp-download
+"perlbrew/perls/perl-5.34.0/bin/perl" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/lwp-download
+cp bin/lwp-dump blib/script/lwp-dump
+"perlbrew/perls/perl-5.34.0/bin/perl" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/lwp-dump
+cp bin/lwp-mirror blib/script/lwp-mirror
+"perlbrew/perls/perl-5.34.0/bin/perl" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/lwp-mirror
+cp bin/lwp-request blib/script/lwp-request
+"perlbrew/perls/perl-5.34.0/bin/perl" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/lwp-request
+Manifying 4 pod documents
+Manifying 11 pod documents
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t t/base/*.t t/base/protocols/*.t t/leak/*.t t/local/*.t t/robot/*.t
+t/00-report-prereqs.t .......... #
+# Versions for all modules listed in MYMETA.json (including optional ones):
+#
+# === Configure Requires ===
+#
+#     Module                       Want     Have
+#     ------------------------ -------- --------
+#     CPAN::Meta::Requirements 2.120620    2.140
+#     ExtUtils::MakeMaker           any     7.64
+#     File::Copy                    any     2.35
+#     Getopt::Long                  any     2.52
+#     Module::Metadata              any 1.000037
+#
+# === Build Requires ===
+#
+#     Module              Want Have
+#     ------------------- ---- ----
+#     ExtUtils::MakeMaker  any 7.64
+#
+# === Test Requires ===
+#
+#     Module                 Want     Have
+#     ---------------------- ---- --------
+#     ExtUtils::MakeMaker     any     7.64
+#     File::Spec              any     3.80
+#     FindBin                 any     1.52
+#     HTTP::Daemon           6.12     6.14
+#     Test::Fatal             any    0.016
+#     Test::More             0.96 1.302188
+#     Test::Needs             any 0.002009
+#     Test::RequiresInternet  any     0.05
+#
+# === Test Recommends ===
+#
+#     Module              Want     Have
+#     --------------- -------- --------
+#     CPAN::Meta      2.120900 2.150010
+#     Test::LeakTrace      any  missing
+#
+# === Runtime Requires ===
+#
+#     Module                 Want   Have
+#     --------------------- ----- ------
+#     Digest::MD5             any   2.58
+#     Encode                 2.12   3.08
+#     Encode::Locale          any   1.05
+#     File::Copy              any   2.35
+#     File::Listing             6   6.14
+#     File::Temp              any 0.2311
+#     Getopt::Long            any   2.52
+#     HTML::Entities          any   3.78
+#     HTML::HeadParser        any   3.78
+#     HTTP::Cookies             6   6.10
+#     HTTP::Date                6   6.05
+#     HTTP::Negotiate           6   6.01
+#     HTTP::Request             6   6.36
+#     HTTP::Request::Common     6   6.36
+#     HTTP::Response            6   6.36
+#     HTTP::Status           6.07   6.36
+#     IO::Select              any   1.48
+#     IO::Socket              any   1.48
+#     LWP::MediaTypes           6   6.04
+#     MIME::Base64            2.1   3.16
+#     Net::FTP               2.58   3.13
+#     Net::HTTP              6.18   6.22
+#     Scalar::Util            any   1.55
+#     Try::Tiny               any   0.31
+#     URI                    1.10   5.10
+#     URI::Escape             any   5.10
+#     WWW::RobotRules           6   6.02
+#     parent                0.217  0.238
+#     strict                  any   1.12
+#     warnings                any   1.51
+#
+# === Runtime Suggests ===
+#
+#     Module               Want    Have
+#     -------------------- ---- -------
+#     Authen::NTLM         1.02 missing
+#     Data::Dump           1.13 missing
+#     IO::Socket::INET      any    1.48
+#     LWP::Protocol::https 6.02 missing
+#
+t/00-report-prereqs.t .......... ok
+t/10-attrs.t ................... ok
+t/base/default_content_type.t .. # Some tests for the PUT/PATCH methods can only be run on
+# HTTP::Request version 6.07/6.12 or higher.
+# If your version isn't good enough, we'll skip those.
+# Your version is 6.36 and that's good enough
+t/base/default_content_type.t .. ok
+t/base/protocols.t ............. ok
+t/base/protocols/nntp.t ........ skipped: nntp.perl.org is unstable and Test::RequiresInternet is not catching it
+t/base/proxy.t ................. ok
+t/base/simple.t ................ ok
+t/base/ua.t .................... ok
+t/base/ua_handlers.t ........... ok
+t/leak/no_leak.t ............... skipped: Need Test::LeakTrace
+t/local/autoload-get.t ......... ok
+t/local/autoload.t ............. ok
+t/local/download_to_fh.t ....... ok
+t/local/get.t .................. ok
+t/local/http.t ................. ok
+t/local/httpsub.t .............. ok
+t/local/protosub.t ............. ok
+t/redirect.t ................... ok
+t/robot/ua-get.t ............... ok
+t/robot/ua.t ................... ok
+All tests successful.
+Files=20, Tests=293, 28 wallclock secs ( 0.11 usr  0.05 sys +  3.49 cusr  0.84 csys =  4.49 CPU)
+Result: PASS
+Manifying 4 pod documents
+Manifying 11 pod documents
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/UserAgent.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/Protocol.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/ConnCache.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/RobotUA.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/Debug.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/MemberMixin.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/Simple.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/DebugFile.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/Authen/Digest.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/Authen/Ntlm.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/Authen/Basic.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/Protocol/gopher.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/Protocol/cpan.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/Protocol/loopback.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/Protocol/nntp.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/Protocol/nogo.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/Protocol/file.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/Protocol/http.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/Protocol/data.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/Protocol/ftp.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/Protocol/mailto.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/LWP/Debug/TraceHTTP.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/libwww/lwpcook.pod
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/libwww/lwptut.pod
+Installing perlbrew/perls/perl-5.34.0/man/man1/lwp-dump.1
+Installing perlbrew/perls/perl-5.34.0/man/man1/lwp-download.1
+Installing perlbrew/perls/perl-5.34.0/man/man1/lwp-request.1
+Installing perlbrew/perls/perl-5.34.0/man/man1/lwp-mirror.1
+Installing perlbrew/perls/perl-5.34.0/man/man3/LWP::Debug.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/LWP::UserAgent.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/LWP::MemberMixin.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/libwww::lwpcook.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/LWP::Authen::Ntlm.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/LWP::Protocol.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/LWP::Simple.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/LWP::ConnCache.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/LWP.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/libwww::lwptut.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/LWP::RobotUA.3
+Installing perlbrew/perls/perl-5.34.0/bin/lwp-download
+Installing perlbrew/perls/perl-5.34.0/bin/lwp-dump
+Installing perlbrew/perls/perl-5.34.0/bin/lwp-request
+Installing perlbrew/perls/perl-5.34.0/bin/lwp-mirror
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed libwww-perl-6.62
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/libwww-perl-6.62/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/libwww-perl-6.62/install.json
+Building and testing XML-Parser-2.46 ... cp Parser/Encodings/windows-1252.enc blib/lib/XML/Parser/Encodings/windows-1252.enc
+cp Parser/Encodings/Japanese_Encodings.msg blib/lib/XML/Parser/Encodings/Japanese_Encodings.msg
+cp Parser/Encodings/x-sjis-cp932.enc blib/lib/XML/Parser/Encodings/x-sjis-cp932.enc
+cp Parser/Encodings/ibm866.enc blib/lib/XML/Parser/Encodings/ibm866.enc
+cp Parser/Encodings/windows-1250.enc blib/lib/XML/Parser/Encodings/windows-1250.enc
+cp Parser/Encodings/iso-8859-3.enc blib/lib/XML/Parser/Encodings/iso-8859-3.enc
+cp Parser/Style/Subs.pm blib/lib/XML/Parser/Style/Subs.pm
+cp Parser/LWPExternEnt.pl blib/lib/XML/Parser/LWPExternEnt.pl
+cp Parser/Encodings/koi8-r.enc blib/lib/XML/Parser/Encodings/koi8-r.enc
+cp Parser/Encodings/x-euc-jp-jisx0221.enc blib/lib/XML/Parser/Encodings/x-euc-jp-jisx0221.enc
+cp Parser/Style/Objects.pm blib/lib/XML/Parser/Style/Objects.pm
+cp Parser.pm blib/lib/XML/Parser.pm
+cp Parser/Encodings/iso-8859-5.enc blib/lib/XML/Parser/Encodings/iso-8859-5.enc
+cp Parser/Encodings/x-sjis-unicode.enc blib/lib/XML/Parser/Encodings/x-sjis-unicode.enc
+cp Parser/Encodings/iso-8859-15.enc blib/lib/XML/Parser/Encodings/iso-8859-15.enc
+cp Parser/Encodings/x-sjis-jisx0221.enc blib/lib/XML/Parser/Encodings/x-sjis-jisx0221.enc
+cp Parser/Encodings/big5.enc blib/lib/XML/Parser/Encodings/big5.enc
+cp Parser/Encodings/euc-kr.enc blib/lib/XML/Parser/Encodings/euc-kr.enc
+cp Parser/Encodings/x-euc-jp-unicode.enc blib/lib/XML/Parser/Encodings/x-euc-jp-unicode.enc
+cp Parser/Style/Stream.pm blib/lib/XML/Parser/Style/Stream.pm
+cp Parser/Style/Debug.pm blib/lib/XML/Parser/Style/Debug.pm
+cp Parser/Encodings/x-sjis-jdk117.enc blib/lib/XML/Parser/Encodings/x-sjis-jdk117.enc
+cp Parser/Encodings/README blib/lib/XML/Parser/Encodings/README
+cp Parser/Encodings/iso-8859-4.enc blib/lib/XML/Parser/Encodings/iso-8859-4.enc
+cp Parser/Encodings/iso-8859-7.enc blib/lib/XML/Parser/Encodings/iso-8859-7.enc
+cp Parser/Encodings/iso-8859-8.enc blib/lib/XML/Parser/Encodings/iso-8859-8.enc
+cp Parser/Encodings/iso-8859-2.enc blib/lib/XML/Parser/Encodings/iso-8859-2.enc
+cp Parser/Encodings/windows-1251.enc blib/lib/XML/Parser/Encodings/windows-1251.enc
+cp Parser/Encodings/windows-1255.enc blib/lib/XML/Parser/Encodings/windows-1255.enc
+cp Parser/Encodings/iso-8859-9.enc blib/lib/XML/Parser/Encodings/iso-8859-9.enc
+cp Parser/Style/Tree.pm blib/lib/XML/Parser/Style/Tree.pm
+cp Expat.pm ../blib/lib/XML/Parser/Expat.pm
+Running Mkbootstrap for Expat ()
+chmod 644 "Expat.bs"
+"perlbrew/perls/perl-5.34.0/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Expat.bs ../blib/arch/auto/XML/Parser/Expat/Expat.bs 644
+"perlbrew/perls/perl-5.34.0/bin/perl" "perlbrew/perls/perl-5.34.0/lib/5.34.0/ExtUtils/xsubpp" -noprototypes -typemap 'perlbrew/perls/perl-5.34.0/lib/5.34.0/ExtUtils/typemap' -typemap '.cpanm/work/1649771298.37054/XML-Parser-2.46/Expat/typemap'  Expat.xs > Expat.xsc
+mv Expat.xsc Expat.c
+cc -c   -fno-common -DPERL_DARWIN -mmacosx-version-min=10.14 -fno-strict-aliasing -pipe -fstack-protector-strong -I/usr/local/include -DPERL_USE_SAFE_PUTENV -Wno-error=implicit-function-declaration -O3   -DVERSION=\"2.46\" -DXS_VERSION=\"2.46\"  "-Iperlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/CORE"   Expat.c
+Expat.xs:262:10: warning: enumeration values 'XML_CTYPE_EMPTY' and 'XML_CTYPE_ANY' not handled in switch [-Wswitch]
+  switch(model->type) {
+         ^
+Expat.xs:262:10: note: add missing switch cases
+  switch(model->type) {
+         ^
+1 warning generated.
+rm -f ../blib/arch/auto/XML/Parser/Expat/Expat.bundle
+LD_RUN_PATH="/usr/lib" cc -Wl,-rpath,"/usr/lib" -mmacosx-version-min=10.14 -bundle -undefined dynamic_lookup -L/usr/local/lib -fstack-protector-strong  Expat.o  -o ../blib/arch/auto/XML/Parser/Expat/Expat.bundle  \
+	   -lexpat   \
+chmod 755 ../blib/arch/auto/XML/Parser/Expat/Expat.bundle
+Manifying 1 pod document
+Manifying 6 pod documents
+"perlbrew/perls/perl-5.34.0/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Expat.bs ../blib/arch/auto/XML/Parser/Expat/Expat.bs 644
+Manifying 1 pod document
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/astress.t ........... ok
+t/cdata.t ............. ok
+t/decl.t .............. ok
+t/defaulted.t ......... ok
+t/encoding.t .......... ok
+t/external_ent.t ...... ok
+t/file.t .............. ok
+t/file_open_scalar.t .. ok
+t/finish.t ............ ok
+t/namespaces.t ........ ok
+t/parament.t .......... ok
+t/partial.t ........... ok
+t/skip.t .............. ok
+t/stream.t ............ ok
+t/styles.t ............ ok
+All tests successful.
+Files=15, Tests=140,  5 wallclock secs ( 0.06 usr  0.04 sys +  0.75 cusr  0.21 csys =  1.06 CPU)
+Result: PASS
+"perlbrew/perls/perl-5.34.0/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Expat.bs ../blib/arch/auto/XML/Parser/Expat/Expat.bs 644
+Manifying 1 pod document
+Manifying 6 pod documents
+Files found in blib/arch: installing files in blib/lib into architecture dependent library tree
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/auto/XML/Parser/Expat/Expat.bundle
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Expat.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/LWPExternEnt.pl
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/windows-1252.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/ibm866.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/windows-1250.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/windows-1251.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/windows-1255.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/x-euc-jp-unicode.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/iso-8859-3.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/x-sjis-cp932.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/iso-8859-2.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/x-sjis-unicode.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/iso-8859-7.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/iso-8859-5.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/iso-8859-4.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/README
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/iso-8859-9.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/iso-8859-8.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/big5.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/x-sjis-jisx0221.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/Japanese_Encodings.msg
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/euc-kr.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/iso-8859-15.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/x-euc-jp-jisx0221.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/koi8-r.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Encodings/x-sjis-jdk117.enc
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Style/Tree.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Style/Subs.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Style/Stream.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Style/Debug.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/XML/Parser/Style/Objects.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/XML::Parser.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/XML::Parser::Style::Objects.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/XML::Parser::Style::Subs.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/XML::Parser::Expat.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/XML::Parser::Style::Debug.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/XML::Parser::Style::Tree.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/XML::Parser::Style::Stream.3
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed XML-Parser-2.46
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/XML-Parser-2.46/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/XML-Parser-2.46/install.json
+Building and testing XML-Twig-3.52 ... "perlbrew/perls/perl-5.34.0/bin/perl" speedup Twig_pm.slow > Twig.pm
+perl version is 5.034000
+"perlbrew/perls/perl-5.34.0/bin/perl" -i_bak -p filter_for_5.005 Twig.pm Twig/XPath.pm
+"perlbrew/perls/perl-5.34.0/bin/perl" check_optional_modules
+cp Twig/XPath.pm blib/lib/XML/Twig/XPath.pm
+cp Twig.pm blib/lib/XML/Twig.pm
+cp tools/xml_grep/xml_grep blib/script/xml_grep
+"perlbrew/perls/perl-5.34.0/bin/perl" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/xml_grep
+cp tools/xml_merge/xml_merge blib/script/xml_merge
+"perlbrew/perls/perl-5.34.0/bin/perl" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/xml_merge
+cp tools/xml_pp/xml_pp blib/script/xml_pp
+"perlbrew/perls/perl-5.34.0/bin/perl" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/xml_pp
+cp tools/xml_spellcheck/xml_spellcheck blib/script/xml_spellcheck
+"perlbrew/perls/perl-5.34.0/bin/perl" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/xml_spellcheck
+cp tools/xml_split/xml_split blib/script/xml_split
+"perlbrew/perls/perl-5.34.0/bin/perl" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/xml_split
+Manifying 5 pod documents
+Manifying 1 pod document
+"perlbrew/perls/perl-5.34.0/bin/perl" speedup Twig_pm.slow > Twig.pm
+perl version is 5.034000
+"perlbrew/perls/perl-5.34.0/bin/perl" -i_bak -p filter_for_5.005 Twig.pm Twig/XPath.pm
+"perlbrew/perls/perl-5.34.0/bin/perl" check_optional_modules
+Skip blib/lib/XML/Twig/XPath.pm (unchanged)
+Skip blib/lib/XML/Twig.pm (unchanged)
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/is_field.t ........................ ok
+t/pod.t ............................. 1/1 Author test. Set $ENV{TEST_AUTHOR} to a true value to run.
+t/pod.t ............................. ok
+t/pod_coverage.t .................... 1/1 Author test. Set $ENV{TEST_AUTHOR} to a true value to run.
+t/pod_coverage.t .................... ok
+t/test1.t ........................... ok
+t/test2.t ........................... ok
+t/test3.t ........................... ok
+t/test4.t ........................... ok
+t/test5.t ........................... ok
+t/test_3_24.t ....................... ok
+t/test_3_26.t ....................... 1/18
+need HTML::TreeBuilder 3.13+ to use set_inner_html method: skipping 4 tests
+t/test_3_26.t ....................... 8/18
+HTML::TreeBuilder not available: skipping 5 tests
+t/test_3_26.t ....................... ok
+t/test_3_27.t ....................... 1/82
+need HTML::TreeBuilder > 4.00 to test error display with HTML data: skipping 4 tests
+t/test_3_27.t ....................... ok
+t/test_3_30.t ....................... 1/87
+Tie::IxHash not available, cannot test the cvs pretty_print option: skipping 1 tests
+HTML::TreeBuilder not available, cannot test safe_parse.*_html methods: skipping 3 tests
+t/test_3_30.t ....................... ok
+t/test_3_32.t ....................... ok
+t/test_3_35.t ....................... ok
+t/test_3_36.t ....................... 1/67
+need HTML::Tidy to use the use_tidy method method: skipping 4 tests
+HTML::Tidy not available: skipping 5 tests
+HTML::Tidy not available, cannot test safe_parse.*_html methods with the use_tidy option: skipping 3 tests
+need HTML::Tidy and LWP to test parse_html with the use_tidy option: skipping 3 tests
+need HTML::TreeBuilder for additional HTML tests: skipping 3 tests
+: skipping 1 tests
+t/test_3_36.t ....................... ok
+t/test_3_38.t ....................... 1/21
+LWP and/or HTML::TreeBuilder not available, cannot test safe_parseurl_html: skipping 1 tests
+t/test_3_38.t ....................... ok
+t/test_3_39.t ....................... 1/12
+: skipping 3 tests
+t/test_3_39.t ....................... ok
+t/test_3_40.t ....................... ok
+t/test_3_41.t ....................... ok
+t/test_3_42.t ....................... ok
+t/test_3_44.t ....................... ok
+t/test_3_45.t ....................... ok
+t/test_3_47.t ....................... ok
+t/test_3_48.t ....................... ok
+t/test_3_50.t ....................... ok
+t/test_additional.t ................. 1/663
+Tie::IxHash not available: skipping 7 tests
+t/test_additional.t ................. 237/663
+need Text::Iconv for those tests: skipping 3 tests
+need Unicode::Map8 and Unicode::String for those tests: skipping 3 tests
+require XML::Handler::YAWriter: skipping 3 tests
+XML::SAX::Writer not available: skipping 5 tests
+t/test_additional.t ................. ok
+t/test_attregexp_cond.t ............. ok
+t/test_autoencoding_conversion.t .... ok
+t/test_bugs_3_15.t ..................
+Text::Iconv not available: skipping 1 tests
+option do_not_escape_amp_in_atts not available (it's only available in an old version of expat), no worries: skipping 1 tests
+t/test_bugs_3_15.t .................. ok
+t/test_bugs_3_18.t .................. ok
+t/test_bugs_3_19.t .................. ok
+t/test_bugs_3_21.t .................. ok
+t/test_bugs_3_22.t .................. 1/181
+need HTML::TreeBuilder 3.13+ and HTML::Entities::Numbered for this test: skipping 1 tests
+t/test_bugs_3_22.t .................. ok
+t/test_cdata.t ...................... ok
+t/test_changes.t .................... skipped: Test::CPAN::Changes required for this test
+t/test_class_methods.t .............. ok
+t/test_class_selector.t ............. ok
+t/test_comment_handler.t ............ ok
+t/test_drop_comments.t .............. ok
+t/test_entities.t ................... ok
+t/test_erase.t ...................... ok
+t/test_errors.t ..................... ok
+t/test_even_more_coverage.t ......... ok
+t/test_expand_external_entities.t ... ok
+t/test_ignore_elts.t ................ ok
+t/test_keep_atts_order.t ............ 1/1 Tie::IxHash not available, option keep_atts_order not allowed
+t/test_keep_atts_order.t ............ ok
+t/test_kwalitee.t ................... 1/1 Author test. Set $ENV{TEST_AUTHOR} to a true value to run.
+t/test_kwalitee.t ................... ok
+t/test_mark.t ....................... ok
+t/test_memory.t ..................... 1/1 skipping: memory size not available
+t/test_memory.t ..................... ok
+t/test_meta_json.t .................. skipped: Test::CPAN::Meta::JSON required for testing META.json
+t/test_nav.t ........................ ok
+t/test_need_3_args_open.t ........... ok
+t/test_need_io_scalar.t ............. skipping, need IO::String
+t/test_need_io_scalar.t ............. ok
+t/test_need_use_bytes.t ............. ok
+t/test_new_features_3_15.t .......... ok
+t/test_new_features_3_16.t .......... ok
+t/test_new_features_3_18.t .......... ok
+t/test_new_features_3_22.t ..........
+need  HTML::TreeBuilder 3.13+ and LWP to test parse_html: skipping 3 tests
+need HTML::TreeBuilder 3.13+: skipping 3 tests
+cannot test html url parsing without LWP::Simple and HTML::TreeBuilder 3.13+: skipping 1 tests
+t/test_new_features_3_22.t .......... ok
+t/test_pi_handler.t ................. ok
+t/test_pos.t ........................ ok
+t/test_safe_encode.t ................ ok
+t/test_simplify.t ................... 1/1 skipping: XML::Simple is not installed
+t/test_simplify.t ................... ok
+t/test_spaces.t ..................... ok
+t/test_twig_roots.t ................. ok
+t/test_unique_xpath.t ............... ok
+t/test_variables.t .................. ok
+t/test_with_lwp.t ................... 2/13
+### warning is normal here ###
+file:test_with_lwp_no_file.xml File `test_with_lwp_no_file.xml' does not exist at t/test_with_lwp.t line 54.
+t/test_with_lwp.t ................... ok
+t/test_wrapped.t .................... ok
+t/test_xml_split.t .................. 43/59
+need IO::CaptureOutput to test tool options: skipping 15 tests
+t/test_xml_split.t .................. ok
+t/test_xml_split_g.t ................ ok
+t/test_xpath_cond.t ................. ok
+t/tests_3_23.t ......................
+: skipping 3 tests
+t/tests_3_23.t ...................... ok
+t/xmlxpath_01basic.t ................ 1/1 cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_01basic.t ................ ok
+t/xmlxpath_02descendant.t ........... cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_02descendant.t ........... ok
+t/xmlxpath_03star.t ................. cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_03star.t ................. ok
+t/xmlxpath_04pos.t .................. cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_04pos.t .................. ok
+t/xmlxpath_05attrib.t ............... 1/1 cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_05attrib.t ............... ok
+t/xmlxpath_06attrib_val.t ........... cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_06attrib_val.t ........... ok
+t/xmlxpath_07count.t ................ cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_07count.t ................ ok
+t/xmlxpath_08name.t ................. cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_08name.t ................. ok
+t/xmlxpath_09a_string_length.t ...... cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_09a_string_length.t ...... ok
+t/xmlxpath_09string_length.t ........ cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_09string_length.t ........ ok
+t/xmlxpath_10pipe.t ................. cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_10pipe.t ................. ok
+t/xmlxpath_12axisdescendant.t ....... cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_12axisdescendant.t ....... ok
+t/xmlxpath_13axisparent.t ........... cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_13axisparent.t ........... ok
+t/xmlxpath_14axisancestor.t ......... cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_14axisancestor.t ......... ok
+t/xmlxpath_15axisfol_sib.t .......... cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_15axisfol_sib.t .......... ok
+t/xmlxpath_16axisprec_sib.t ......... cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_16axisprec_sib.t ......... ok
+t/xmlxpath_17axisfollowing.t ........ cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_17axisfollowing.t ........ ok
+t/xmlxpath_18axispreceding.t ........ cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_18axispreceding.t ........ ok
+t/xmlxpath_19axisd_or_s.t ........... cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_19axisd_or_s.t ........... ok
+t/xmlxpath_20axisa_or_s.t ........... cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_20axisa_or_s.t ........... ok
+t/xmlxpath_21allnodes.t ............. cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_21allnodes.t ............. ok
+t/xmlxpath_22name_select.t .......... cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_22name_select.t .......... ok
+t/xmlxpath_23func.t ................. cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_23func.t ................. ok
+t/xmlxpath_24namespaces.t ........... cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_24namespaces.t ........... ok
+t/xmlxpath_25scope.t ................ cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_25scope.t ................ ok
+t/xmlxpath_26predicate.t ............ cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_26predicate.t ............ ok
+t/xmlxpath_28ancestor2.t ............ cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_28ancestor2.t ............ ok
+t/xmlxpath_29desc_with_predicate.t .. cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_29desc_with_predicate.t .. ok
+t/xmlxpath_30lang.t ................. cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_30lang.t ................. ok
+t/xmlxpath_31vars.t ................. cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_31vars.t ................. ok
+t/xmlxpath_additional.t ............. cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_additional.t ............. ok
+t/xmlxpath_nav.t .................... cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_nav.t .................... ok
+t/xmlxpath_test1.t .................. cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_test1.t .................. ok
+t/xmlxpath_test_twig_roots.t ........ cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_test_twig_roots.t ........ ok
+t/xmlxpath_test_with_handlers.t ..... cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_test_with_handlers.t ..... ok
+t/xmlxpath_xpath_cond.t ............. cannot use XML::Twig::XPath: neither XML::XPathEngine 0.09+ nor XML::XPath are available
+t/xmlxpath_xpath_cond.t ............. ok
+t/zz_dump_config.t ..................
+Configuration:
+perl: 5.034000
+OS: darwin - i386-darwin
+required
+  XML::Parser              :             2.46
+  expat                    : <no version information found>
+Strongly Recommended
+  Scalar::Util             :             1.55 (for improved memory management)
+  Encode                   :             3.08 (for encoding conversions)
+Modules providing additional features
+  XML::XPathEngine         :  <not available> (to use XML::Twig::XPath)
+  XML::XPath               :  <not available> (to use XML::Twig::XPath if Tree::XPathEngine not available)
+  LWP                      :             6.62 (for the parseurl method)
+  HTML::TreeBuilder        :  <not available> (to use parse_html and parsefile_html)
+  HTML::Entities::Numbered :  <not available> (to allow parsing of HTML containing named entities)
+  HTML::Tidy               :  <not available> (to use parse_html and parsefile_html with the use_tidy option)
+  HTML::Entities           :             3.78 (for the html_encode filter)
+  Tie::IxHash              :  <not available> (for the keep_atts_order option)
+  Text::Wrap               :        2013.0523 (to use the "wrapped" option for pretty_print)
+Modules used only by the auto tests
+  Test                     :             1.31
+  Test::Pod                :  <not available>
+  XML::Simple              :  <not available>
+  XML::Handler::YAWriter   :  <not available>
+  XML::SAX::Writer         :  <not available>
+  XML::Filter::BufferText  :  <not available>
+  IO::Scalar               :            2.113
+t/zz_dump_config.t .................. 1/1   IO::CaptureOutput        :  <not available>
+Please add this information to bug reports (you can run t/zz_dump_config.t to get it)
+if you are upgrading the module from a previous version, make sure you read the
+Changes file for bug fixes, new features and the occasional COMPATIBILITY WARNING
+t/zz_dump_config.t .................. ok
+All tests successful.
+Files=109, Tests=2699, 66 wallclock secs ( 0.49 usr  0.30 sys + 19.44 cusr  3.42 csys = 23.65 CPU)
+Result: PASS
+"perlbrew/perls/perl-5.34.0/bin/perl" speedup Twig_pm.slow > Twig.pm
+perl version is 5.034000
+"perlbrew/perls/perl-5.34.0/bin/perl" -i_bak -p filter_for_5.005 Twig.pm Twig/XPath.pm
+"perlbrew/perls/perl-5.34.0/bin/perl" check_optional_modules
+Skip blib/lib/XML/Twig/XPath.pm (unchanged)
+Skip blib/lib/XML/Twig.pm (unchanged)
+Manifying 5 pod documents
+Manifying 1 pod document
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/XML/Twig.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/XML/Twig/XPath.pm
+Installing perlbrew/perls/perl-5.34.0/man/man1/xml_grep.1
+Installing perlbrew/perls/perl-5.34.0/man/man1/xml_pp.1
+Installing perlbrew/perls/perl-5.34.0/man/man1/xml_split.1
+Installing perlbrew/perls/perl-5.34.0/man/man1/xml_merge.1
+Installing perlbrew/perls/perl-5.34.0/man/man1/xml_spellcheck.1
+Installing perlbrew/perls/perl-5.34.0/man/man3/XML::Twig.3
+Installing perlbrew/perls/perl-5.34.0/bin/xml_merge
+Installing perlbrew/perls/perl-5.34.0/bin/xml_grep
+Installing perlbrew/perls/perl-5.34.0/bin/xml_spellcheck
+Installing perlbrew/perls/perl-5.34.0/bin/xml_split
+Installing perlbrew/perls/perl-5.34.0/bin/xml_pp
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed XML-Twig-3.52
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/XML-Twig-3.52/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/XML-Twig-3.52/install.json
+Searching Graphics::ColorUtils (0) on cpanmetadb ...
+--> Working on Graphics::ColorUtils
+Fetching http://www.cpan.org/authors/id/J/JA/JANERT/Graphics-ColorUtils-0.17.tar.gz ... OK
+Unpacking Graphics-ColorUtils-0.17.tar.gz
+x Graphics-ColorUtils-0.17/
+x Graphics-ColorUtils-0.17/t/
+x Graphics-ColorUtils-0.17/t/01sanity.t
+x Graphics-ColorUtils-0.17/t/04gradients.t
+x Graphics-ColorUtils-0.17/t/03names.t
+x Graphics-ColorUtils-0.17/t/02conversions.t
+x Graphics-ColorUtils-0.17/lib/
+x Graphics-ColorUtils-0.17/lib/Graphics/
+x Graphics-ColorUtils-0.17/lib/Graphics/ColorUtils.pm
+x Graphics-ColorUtils-0.17/README
+x Graphics-ColorUtils-0.17/Changes
+x Graphics-ColorUtils-0.17/Makefile.PL
+x Graphics-ColorUtils-0.17/META.yml
+x Graphics-ColorUtils-0.17/MANIFEST
+Entering Graphics-ColorUtils-0.17
+Checking configure dependencies from META.yml
+Configuring Graphics-ColorUtils-0.17 ... Running Makefile.PL
+Undefined requirement for Carp treated as '0' at perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/ExtUtils/MakeMaker.pm line 474.
+Checking if your kit is complete...
+Looks good
+Generating a Unix-style Makefile
+Writing Makefile for Graphics::ColorUtils
+Writing MYMETA.yml and MYMETA.json
+OK
+Checking dependencies from MYMETA.json ...
+Checking if you have Carp 0 ... Yes (1.52)
+Checking if you have ExtUtils::MakeMaker 0 ... Yes (7.64)
+Building and testing Graphics-ColorUtils-0.17 ... cp lib/Graphics/ColorUtils.pm blib/lib/Graphics/ColorUtils.pm
+Manifying 1 pod document
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/01sanity.t ....... ok
+t/02conversions.t .. ok
+t/03names.t ........ ok
+t/04gradients.t .... ok
+All tests successful.
+Files=4, Tests=3708,  2 wallclock secs ( 0.30 usr  0.03 sys +  0.62 cusr  0.07 csys =  1.02 CPU)
+Result: PASS
+Manifying 1 pod document
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Graphics/ColorUtils.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/Graphics::ColorUtils.3
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed Graphics-ColorUtils-0.17
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Graphics-ColorUtils-0.17/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Graphics-ColorUtils-0.17/install.json
+Searching Crypt::Mode::CBC (0) on cpanmetadb ...
+Already tried CryptX-0.076. Skipping.
+Building and testing Spreadsheet-ParseXLSX-0.27 ... cp lib/Spreadsheet/ParseXLSX/Decryptor/Standard.pm blib/lib/Spreadsheet/ParseXLSX/Decryptor/Standard.pm
+cp lib/Spreadsheet/ParseXLSX.pm blib/lib/Spreadsheet/ParseXLSX.pm
+cp lib/Spreadsheet/ParseXLSX/Decryptor/Agile.pm blib/lib/Spreadsheet/ParseXLSX/Decryptor/Agile.pm
+cp lib/Spreadsheet/ParseXLSX/Decryptor.pm blib/lib/Spreadsheet/ParseXLSX/Decryptor.pm
+Manifying 4 pod documents
+PERL_DL_NONLAZY=1 "perlbrew/perls/perl-5.34.0/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/00-compile.t ............. ok
+t/basic.t .................. ok
+t/bug-10.t ................. ok
+t/bug-11.t ................. ok
+t/bug-12.t ................. ok
+t/bug-13.t ................. ok
+t/bug-14.t ................. ok
+t/bug-15.t ................. ok
+t/bug-16.t ................. ok
+t/bug-17.t ................. ok
+t/bug-2.t .................. ok
+t/bug-29.t ................. ok
+t/bug-3.t .................. ok
+t/bug-32.t ................. ok
+t/bug-38.t ................. ok
+t/bug-4.t .................. ok
+t/bug-41.t ................. ok
+t/bug-5.t .................. ok
+t/bug-57.t ................. ok
+t/bug-6-2.t ................ ok
+t/bug-6.t .................. ok
+t/bug-61.t ................. ok
+t/bug-7.t .................. ok
+t/bug-8.t .................. ok
+t/cell-to-row-col.t ........ ok
+t/column-formats.t ......... ok
+t/encryption.t ............. ok
+t/hidden-row-and-column.t .. ok
+t/hidden-sheet.t ........... ok
+t/page-Setup.t ............. ok
+t/rich.t ................... ok
+t/tab-color.t .............. ok
+t/target-abspath.t ......... ok
+All tests successful.
+Files=33, Tests=1211, 77 wallclock secs ( 0.20 usr  0.10 sys + 64.07 cusr  1.90 csys = 66.27 CPU)
+Result: PASS
+Manifying 4 pod documents
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Spreadsheet/ParseXLSX.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Spreadsheet/ParseXLSX/Decryptor.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Spreadsheet/ParseXLSX/Decryptor/Agile.pm
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/Spreadsheet/ParseXLSX/Decryptor/Standard.pm
+Installing perlbrew/perls/perl-5.34.0/man/man3/Spreadsheet::ParseXLSX::Decryptor::Agile.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/Spreadsheet::ParseXLSX::Decryptor.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/Spreadsheet::ParseXLSX.3
+Installing perlbrew/perls/perl-5.34.0/man/man3/Spreadsheet::ParseXLSX::Decryptor::Standard.3
+Appending installation info to perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level/perllocal.pod
+OK
+Successfully installed Spreadsheet-ParseXLSX-0.27
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Spreadsheet-ParseXLSX-0.27/MYMETA.json
+Installing perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/.meta/Spreadsheet-ParseXLSX-0.27/install.json
+Expiring 1 work directories.
+cannot unlink file for .cpanm/work/1645789912.89736/build.log: Permission denied at /usr/local/bin/cpanm line 549.
+cannot restore permissions to 0100644 for .cpanm/work/1645789912.89736/build.log: Permission denied at /usr/local/bin/cpanm line 549.
+cannot remove directory for .cpanm/work/1645789912.89736: Directory not empty at /usr/local/bin/cpanm line 549.
+27 distributions installed
+$ perl -e 'use Spreadsheet::ParseXLSX;'	←☆エラーが出ないため、インストールに成功したと見なす。
+$
+```
+
+<details><summary>モジュールのインストール失敗。</summary>
+
+```terminal
+$ perl -e 'use Spreadsheet::ParseXLSX;'Can't locate Spreadsheet/ParseXLSX.pm in @INC (you may need to install the Spreadsheet::ParseXLSX module) (@INC contains: perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0 perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level perlbrew/perls/perl-5.34.0/lib/5.34.0) at -e line 1.
+BEGIN failed--compilation aborted at -e line 1.
+$ perl -MCPAN -e shell
+
+cpan shell -- CPAN exploration and modules installation (v2.29)
+Enter 'h' for help.
+
+cpan[1]> install Spreadsheet::ParseXLSX
+Reading '.cpan/Metadata'
+  Database was generated on Sat, 15 Jan 2022 03:55:46 GMT
+Fetching with HTTP::Tiny:
+https://cpan.org/authors/01mailrc.txt.gz
+HTTP::Tiny failed with an internal error: IO::Socket::SSL 1.42 must be installed for https support
+Net::SSLeay 1.49 must be installed for https support
+
+Fetching with HTTP::Tiny:
+https://cpan.org/modules/02packages.details.txt.gz
+HTTP::Tiny failed with an internal error: IO::Socket::SSL 1.42 must be installed for https support
+Net::SSLeay 1.49 must be installed for https support
+
+Fetching with HTTP::Tiny:
+https://cpan.org/modules/03modlist.data.gz
+HTTP::Tiny failed with an internal error: IO::Socket::SSL 1.42 must be installed for https support
+Net::SSLeay 1.49 must be installed for https support
+
+Writing .cpan/Metadata
+Running install for module 'Spreadsheet::ParseXLSX'
+Fetching with HTTP::Tiny:
+https://cpan.org/authors/id/D/DO/DOY/Spreadsheet-ParseXLSX-0.27.tar.gz
+HTTP::Tiny failed with an internal error: IO::Socket::SSL 1.42 must be installed for https support
+Net::SSLeay 1.49 must be installed for https support
+
+Giving up on '.cpan/sources/authors/id/D/DO/DOY/Spreadsheet-ParseXLSX-0.27.tar.gz'
+Note: Current database in memory was generated on Sat, 15 Jan 2022 03:55:46 GMT
+
+cpan[2]> q
+Lockfile removed.
+$ perl -e 'use Spreadsheet::ParseXLSX;'
+Can't locate Spreadsheet/ParseXLSX.pm in @INC (you may need to install the Spreadsheet::ParseXLSX module) (@INC contains: perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0 perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level perlbrew/perls/perl-5.34.0/lib/5.34.0) at -e line 1.
+BEGIN failed--compilation aborted at -e line 1.
+$
+```
+
+</details>
+
+</details>
+
 </details>
 
 <a name="practicaluseGUIPerlTk"></a>
