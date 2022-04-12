@@ -15444,8 +15444,8 @@ foreach my $row ( @$tabledata ) {
 
 * Excelの操作種類(モジュールの種類)  
   * [Win32::OLE](#practicalusemsExcelwinold)  
-    もとから導入済み？  
-  * [Spreadsheet::ParseExcel](https://metacpan.org/pod/Spreadsheet::ParseExcel)  
+    Perl本体に同封モジュール。  
+  * [Spreadsheet::ParseExcel](#practicalusemsExcelparseExcel)  
     別途モジュール導入が必須。  
     ※Excel2003まで対応可能(拡張子xlsのみ)。  
   * [Spreadsheet::ParseXLSX](https://metacpan.org/pod/Spreadsheet::ParseXLSX)  
@@ -15515,6 +15515,48 @@ foreach my $row ( @$tabledata ) {
   * 変数名：Warn  
   * オプション名：_NewEnum  
   * オプション名：_Unique  
+
+
+<a name="practicalusemsExcelparseExcel"></a>
+### [Spreadsheet::ParseExcel](https://metacpan.org/pod/Spreadsheet::ParseExcel)
+[CPAN](#practicalusecpan)を用いて、モジュール導入が必要になる。  
+本モジュールは、2003年版のExcelファイルまでの形式のみに対応する。  
+そのため、[Office Open XML形式](https://docs.microsoft.com/ja-jp/previous-versions/office-development/aa338205(v=office.12)?redirectedfrom=MSDN)の2007年版以降のExcel(xlsx)ファイルの対応は、[Spreadsheet::ParseXLSX](https://metacpan.org/pod/Spreadsheet::ParseXLSX)を利用すること。  
+
+[Win32::OLE](#practicalusemsExcelwinold)に比べれば、専用に作られるだけあって使い勝手は良いのだろう。  
+しかし、2007年以降のみのExcelファイルを対象にすることが多いため、今回のモジュール利用は、導入のみに留める。  
+
+<details><summary>モジュールのインストール。</summary>
+
+以下、インストール。
+```terminal
+$ perl -e 'use Spreadsheet::ParseExcel;'	←☆モジュール未導入確認。
+Can't locate Spreadsheet/ParseExcel.pm in @INC (you may need to install the Spreadsheet::ParseExcel module) (@INC contains: perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0 perl5/perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level perl5/perlbrew/perls/perl-5.34.0/lib/5.34.0) at -e line 1.
+BEGIN failed--compilation aborted at -e line 1.
+$ cpanm -v Spreadsheet::ParseExcel	←☆モジュールインストール。
+cpanm (App::cpanminus) 1.9018 on perl 5.034000 built for darwin-2level
+Work directory is .cpanm/work/1649769206.34168
+You have make /usr/bin/make
+You have /usr/bin/curl: curl 7.54.0 (x86_64-apple-darwin18.0) libcurl/7.54.0 LibreSSL/2.6.5 zlib/1.2.11 nghttp2/1.24.1
+You have /usr/bin/tar: bsdtar 2.8.3 - libarchive 2.8.3
+You have /usr/bin/unzip
+Searching Spreadsheet::ParseExcel () on cpanmetadb ...
+--> Working on Spreadsheet::ParseExcel
+Fetching http://www.cpan.org/authors/id/D/DO/DOUGW/Spreadsheet-ParseExcel-0.65.tar.gz ... OK
+Unpacking Spreadsheet-ParseExcel-0.65.tar.gz
+　　　・
+　　　・
+　　　・
+Expiring 56 work directories.
+cannot unlink file for .cpanm/work/1645789912.89736/build.log: Permission denied at /usr/local/bin/cpanm line 549.
+cannot restore permissions to 0100644 for .cpanm/work/1645789912.89736/build.log: Permission denied at /usr/local/bin/cpanm line 549.
+cannot remove directory for .cpanm/work/1645789912.89736: Directory not empty at /usr/local/bin/cpanm line 549.
+5 distributions installed
+$ perl -e 'use Spreadsheet::ParseExcel;'	←☆エラーが出ないため、インストールに成功したと見なす。
+$
+```
+
+</details>
 
 </details>
 
