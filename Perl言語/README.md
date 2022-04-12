@@ -15444,8 +15444,8 @@ foreach my $row ( @$tabledata ) {
 
 * Excelの操作種類(モジュールの種類)  
   * [Win32::OLE](#practicalusemsExcelwinold)  
-    もとから導入済み？  
-  * [Spreadsheet::ParseExcel](https://metacpan.org/pod/Spreadsheet::ParseExcel)  
+    Perl本体に同封モジュール。  
+  * [Spreadsheet::ParseExcel](#practicalusemsExcelparseExcel)  
     別途モジュール導入が必須。  
     ※Excel2003まで対応可能(拡張子xlsのみ)。  
   * [Spreadsheet::ParseXLSX](https://metacpan.org/pod/Spreadsheet::ParseXLSX)  
@@ -15515,6 +15515,14 @@ foreach my $row ( @$tabledata ) {
   * 変数名：Warn  
   * オプション名：_NewEnum  
   * オプション名：_Unique  
+
+
+<a name="practicalusemsExcelparseExcel"></a>
+### [Spreadsheet::ParseExcel](https://metacpan.org/pod/Spreadsheet::ParseExcel)
+[CPAN](#practicalusecpan)を用いて、モジュール導入が必要になる。  
+本モジュールは、2003年版のExcelファイルまでの形式のみに対応する。  
+そのため、[Office Open XML形式](https://docs.microsoft.com/ja-jp/previous-versions/office-development/aa338205(v=office.12)?redirectedfrom=MSDN)の2007年版以降のExcel(xlsx)ファイルの対応は、[Spreadsheet::ParseXLSX](https://metacpan.org/pod/Spreadsheet::ParseXLSX)を利用すること。  
+
 
 </details>
 
