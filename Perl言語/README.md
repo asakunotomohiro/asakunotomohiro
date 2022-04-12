@@ -15459,7 +15459,11 @@ foreach my $row ( @$tabledata ) {
 しかし、Perlプログラム本体に標準装備されていると思われるモジュールである。  
 [OLEオートメーション拡張](https://perldoc.jp/docs/modules/libwin32-0.26/Win32/OLE.pod)(日本語訳)。  
 
-* メソッド  
+利用断念。  
+64ビットWindowsOSでは動かない。  
+レジストリをいじることで動くようにできるのだろうが、Perlの範疇を超えるため、一時中断する。  
+
+* メソッド一覧。  
   * new(プログラムID, [終了メソッド名] )  
     新しいインスタンスを開始する(失敗した場合はundefが返る)。  
     * 引数：プログラムID  
@@ -15497,13 +15501,13 @@ foreach my $row ( @$tabledata ) {
   * Uninitialize  
   * WithEvents( OBJECT, [HANDLER, [INTERFACE] ] )  
 
-* 関数  
+* 関数一覧。  
   * HRESULT(ERROR)  
   * in(COLLECTION)  
   * valof(OBJECT)  
   * with(OBJECT, PROPERTYNAME => VALUE, ...)  
 
-* モジュールオプション  
+* モジュールオプション一覧。  
   オプションと変数名の違いが分からない。  
   * 変数名：CP  
   * 変数名：LCID  
