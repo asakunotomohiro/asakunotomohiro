@@ -20245,10 +20245,13 @@ ppm> quit
 <a name="practicalusemsExcelparseXLSXMethod"></a>
 ##### メソッド
 
+数年前に、日本語が入力されているセル内容は、振り仮名が末尾に付くようだった。  
+それは、今でも変わらない(5年以上も前からある問題なのに解決されていない)。  
+
 * 一覧  
   * new( %opts )  
-  * Password  
-    どうやって使う？  
+    * Password  
+      どうやらインスタンス生成時にオプションとして使うようだ。  
   * parse( $file, $formatter )  
 
 
