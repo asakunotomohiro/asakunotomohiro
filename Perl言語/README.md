@@ -17134,6 +17134,8 @@ sub widget() {
 本ウィジェットは、ウィジェットの内容を一度に表示できない場合に用いられる。  
 水平方向もしくは垂直方向に動かしながら表示できる。  
 
+プログラム例は、[キャンバスウィジェット](#practicaluseTkwidgetscompendiumnormalcanvas)・[テキストウィジェット](#practicaluseTkwidgetscompendiumnormaltext)・[タイルフレームロールウィジェット](#practicaluseTkwidgetscompendiumnormaltiler)・[笊リストウィジェット](#practicaluseTkwidgetscompendiumnormaltlist)に今回のウィジェットを利用している。  
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
