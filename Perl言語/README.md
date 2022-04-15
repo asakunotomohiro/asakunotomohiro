@@ -20242,6 +20242,56 @@ ppm> quit
   * [メソッド](#practicalusemsExcelparseXLSXMethod)  
 
 
+<a name="practicalusemsExcelparseXLSXsampleprogram"></a>
+##### サンプルプログラム
+
+以下、既存のエクセルファイル内容の読み込みのみ。
+```perl
+use v5.24;
+use strict;
+use Spreadsheet::ParseXLSX;
+use Encode qw(encode decode);
+use Cwd;
+use utf8;
+
+sub main() {
+	my $currentDir = Cwd::getcwd();
+
+	my $fileName = 'メモYYYYMMDD.xlsx';
+	my $dirFilename = "$currentDir/dotfiles/$fileName";
+	unless( -f encode('cp932', $dirFilename) ) {
+		say "ファイルが存在しない(" . decode('cp932', $dirFilename ) . ")。";
+		return;
+	}
+	my $excelObj = Spreadsheet::ParseXLSX->new();	# ParseXLSX用のインスタンス生成
+
+	my $workBook = $excelObj->parse(encode('cp932', $dirFilename));	# xlsxファイル読み込み
+	say encode('utf8', "ファイル名：") . encode('utf8', decode('cp932', $workBook->get_filename()) );
+
+	for my $sheet ( $workBook->worksheets() ) {	# worksheetオブジェクト取得
+		if( $sheet->get_name eq decode('utf-8', "5W1H") ) {
+			# 指定シートに限り、そのシートの指定セル値を読み込む。
+			&getExcelCellDATA($sheet);	# セル内のデータ表示。
+		}
+		next;
+	}
+}
+
+sub getExcelCellDATA() {
+	# 指定のセルデータを読み込み、表示する。
+	my $sheet = shift;
+
+	say encode('utf8', "シート名：") . encode('utf-8', $sheet->get_name());	# 5W1H	←☆シート名
+
+	my $cell = $sheet->get_cell(1, 2);
+	say encode('utf-8', $cell->value());	# 意味イミ	←☆末尾に振り仮名がついている。
+}
+&main(@ARGV);
+```
+私には使いこなせない。  
+エンコードとデコードの組み合わせとか無理。  
+
+
 <a name="practicalusemsExcelparseXLSXMethod"></a>
 ##### メソッド
 
@@ -20253,6 +20303,8 @@ ppm> quit
     * Password  
       どうやらインスタンス生成時にオプションとして使うようだ。  
   * parse( $file, $formatter )  
+
+
 
 
 </details>
