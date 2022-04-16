@@ -30,18 +30,26 @@ use vars '$AUTOLOAD';	# strictの検査対象外。
 	sub AUTOLOAD() {
 		# ここでゲッターメソッドを定義する。
 		#my $self = @_;	# 引数1つを渡すのでは失敗する。	←☆そんなことなかったどころか、@_では失敗する。
-		my $self = shift;
+		my ($self, $newval) = @_;
 
-		#say "呼び出しメソッド名：$AUTOLOAD";
-		$AUTOLOAD =~ /.*::get(_\w+)/	# 属性名取りだし。
-			or croak "メソッドが存在しない：$AUTOLOAD";	# getから始まらないメソッドの場合に呼び出される(hoge)。
-#		exists $self->{$1}	# 属性を探す。
-#			or croak "属性が存在しない：$1";
-		$self->_accessible($1)	# getから始まるがそれ以降に存在しない変数の場合に呼び出される(例：get_hoge)。
-			or croak "属性発見できず($1)。";
-		$self->{_read_count}++;	# 本メソッドの呼び出し回数を数える。  
+		# 以下、ゲッター
+		if( $AUTOLOAD =~ /.*::get(_\w+)/ && $self->_accessible($1, 'read') ) {
+			my $attr_name = $1;
+			say $_[0]->{$attr_name};
+			*{$AUTOLOAD} = sub { return $_[0]->{$attr_name} };
+			return $self->{$attr_name};
+		}
 
-		return $self->{$1};	# 属性を返す。
+		# 以下、セッター
+		if( $AUTOLOAD =~ /.*::set(_\w+)/ && $self->_accessible($1, 'write') ) {
+			my $attr_name = $1;
+			*{$AUTOLOAD} = sub { $_[0]->{$attr_name} = $_[1]; return };
+			$self->{$1} = $newval;
+			return;
+		}
+
+		# 現在のオートロードメソッドの役割は、ゲッターとセッターを自動生成することに特化している(そのため、それ以外の呼び出しでは強制終了する)。  
+		croak "不明メソッド：$AUTOLOAD";
 	}
 
 	my $_count = 0;
