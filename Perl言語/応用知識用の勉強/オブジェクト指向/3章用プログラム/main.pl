@@ -39,6 +39,9 @@ sub main() {
 	# 上記2行の処理では、以下のエラーが発生する。
 	#	Can't use string ("child::tomohiro::get_editor") as a symbol ref while "strict refs" in use at asakunoParent.pm line 39.
 	# どのような意味か全く分からない。
+	#	以下の処理が原因のようだ。
+	#		*{$AUTOLOAD} = sub { return $_[0]->{$attr_name} };
+	#	具体的には、*{$AUTOLOAD}の部分なのだが、これ以外の記述方法が見当たらず、途方に暮れている。
 
 	#say $object->get_editor();	# vi	←☆こんなメソッドは存在しない(AUTOLOADメソッドで自動生成されている)。
 	say $object->_accessible();	# 空文字列(undef)
