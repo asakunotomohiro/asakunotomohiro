@@ -15448,7 +15448,7 @@ foreach my $row ( @$tabledata ) {
   * [Spreadsheet::ParseExcel](#practicalusemsExcelparseExcel)  
     別途モジュール導入が必須。  
     ※Excel2003まで対応可能(拡張子xlsのみ)。  
-  * [Spreadsheet::ParseXLSX](https://metacpan.org/pod/Spreadsheet::ParseXLSX)  
+  * [Spreadsheet::ParseXLSX](#practicalusemsExcelparseXLSX)  
     別途モジュール導入が必須。  
     ※Excel2007以降も対応可能(拡張子xlsx)。  
 
@@ -15557,6 +15557,195 @@ $
 ```
 
 </details>
+
+
+<a name="practicalusemsExcelparseXLSX"></a>
+### [Spreadsheet::ParseXLSX](https://metacpan.org/pod/Spreadsheet::ParseXLSX)
+[CPAN](#practicalusecpan)を用いて、モジュール導入が必要になる。  
+本モジュールは、2007年版以降のExcelファイル形式(拡張子xlsx)にも対応している([Spreadsheet::ParseExcel](#practicalusemsExcelparseExcel)は2003年版まで)。  
+
+
+<details><summary>Mac側へのモジュールのインストール。</summary>
+
+以下、インストール。
+```terminal
+$ perl -e 'use Spreadsheet::ParseXLSX;'	←☆モジュール未導入確認。
+Can't locate Spreadsheet/ParseXLSX.pm in @INC (you may need to install the Spreadsheet::ParseXLSX module) (@INC contains: perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0 perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level perlbrew/perls/perl-5.34.0/lib/5.34.0) at -e line 1.
+BEGIN failed--compilation aborted at -e line 1.
+$ cpanm -v Spreadsheet::ParseXLSX	←☆モジュールインストール。
+cpanm (App::cpanminus) 1.9018 on perl 5.034000 built for darwin-2level
+Work directory is .cpanm/work/1649771298.37054
+You have make /usr/bin/make
+You have /usr/bin/curl: curl 7.54.0 (x86_64-apple-darwin18.0) libcurl/7.54.0 LibreSSL/2.6.5 zlib/1.2.11 nghttp2/1.24.1
+You have /usr/bin/tar: bsdtar 2.8.3 - libarchive 2.8.3
+You have /usr/bin/unzip
+Searching Spreadsheet::ParseXLSX () on cpanmetadb ...
+--> Working on Spreadsheet::ParseXLSX
+Fetching http://www.cpan.org/authors/id/D/DO/DOY/Spreadsheet-ParseXLSX-0.27.tar.gz ... OK
+Unpacking Spreadsheet-ParseXLSX-0.27.tar.gz
+x Spreadsheet-ParseXLSX-0.27
+　　　・
+　　　・
+　　　・
+cannot remove directory for .cpanm/work/1645789912.89736: Directory not empty at /usr/local/bin/cpanm line 549.
+27 distributions installed
+$ perl -e 'use Spreadsheet::ParseXLSX;'	←☆エラーが出ないため、インストールに成功したと見なす。
+$
+```
+
+<details><summary>モジュールのインストール失敗。</summary>
+
+```terminal
+$ perl -e 'use Spreadsheet::ParseXLSX;'Can't locate Spreadsheet/ParseXLSX.pm in @INC (you may need to install the Spreadsheet::ParseXLSX module) (@INC contains: perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0 perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level perlbrew/perls/perl-5.34.0/lib/5.34.0) at -e line 1.
+BEGIN failed--compilation aborted at -e line 1.
+$ perl -MCPAN -e shell
+
+cpan shell -- CPAN exploration and modules installation (v2.29)
+Enter 'h' for help.
+
+cpan[1]> install Spreadsheet::ParseXLSX
+Reading '.cpan/Metadata'
+  Database was generated on Sat, 15 Jan 2022 03:55:46 GMT
+Fetching with HTTP::Tiny:
+　　　・
+　　　・
+　　　・
+Giving up on '.cpan/sources/authors/id/D/DO/DOY/Spreadsheet-ParseXLSX-0.27.tar.gz'
+Note: Current database in memory was generated on Sat, 15 Jan 2022 03:55:46 GMT
+
+cpan[2]> q
+Lockfile removed.
+$ perl -e 'use Spreadsheet::ParseXLSX;'
+Can't locate Spreadsheet/ParseXLSX.pm in @INC (you may need to install the Spreadsheet::ParseXLSX module) (@INC contains: perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0 perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level perlbrew/perls/perl-5.34.0/lib/5.34.0) at -e line 1.
+BEGIN failed--compilation aborted at -e line 1.
+$
+```
+
+</details>
+
+</details>
+
+<details><summary>Windows側へのモジュールのインストール失敗。</summary>
+
+以下、インストール失敗。
+```terminal
+$ cpanm Spreadsheet::ParseXLSX
+!
+! Can't write to /usr/local/share/perl/5.22.1 and /usr/local/bin: Installing modules to perl5
+! To turn off this warning, you have to do one of the following:
+　　　・
+　　　・
+　　　・
+! Bailing out the installation for Spreadsheet-ParseXLSX-0.27.
+7 distributions installed
+$ echo $?
+1
+$
+```
+なぜに失敗する？  
+
+</details>
+
+<details><summary>Windows側へのモジュールのインストール成功(ActivePerl限定方法？)。</summary>
+
+時代後れながらコマンドプロンプトから実行した。  
+
+以下、インストール。
+```terminal
+> perl -e "use Spreadsheet::ParseXLSX;"	←☆モジュール未導入確認。
+Can't locate Spreadsheet/ParseXLSX.pm in @INC (you may need to install the Spreadsheet::ParseXLSX module) (@INC contains: C:/Perl64/site/lib C:/Perl64/lib .) at -e line 1.
+BEGIN failed--compilation aborted at -e line 1.
+> ppm-shell	←☆PerlPackageManager起動。
+ppm 4.21 (ActivePerl 2404)
+Copyright (C) 2013 ActiveState Software Inc.  All rights reserved.
+ppm> install Spreadsheet::ParseXLSX	←☆モジュールインストール。
+Downloading Spreadsheet-ParseXLSX-0.27...redirect
+Downloading Spreadsheet-ParseXLSX-0.27...done
+　　　・
+　　　・
+　　　・
+Updating files in site area...done
+ 317 files installed
+ppm> quit
+> perl -e "use Spreadsheet::ParseXLSX;"	←☆エラーが出ないため、インストールに成功したと見なす。
+>
+```
+※空行削除。  
+
+今回、ActiveState社の[Perl](https://www.activestate.com/products/perl/)による**Perl Package Manage**を使っているため、それ以外のPerlディストリビューションでは同じ方法でインストールできないだろう。  
+
+</details>
+
+[Spreadsheet::ParseExcel](#practicalusemsExcelparseExcel)をXMLに拡張したようだ。  
+これぞ、オブジェクト指向プログラミングって感じか？  
+
+* 小さい目次。  
+  * [読み取りサンプル](#practicalusemsExcelparseXLSXsampleprogram)  
+  * [メソッド](#practicalusemsExcelparseXLSXMethod)  
+
+
+<a name="practicalusemsExcelparseXLSXsampleprogram"></a>
+##### サンプルプログラム
+
+以下、既存のエクセルファイル内容の読み込みのみ。
+```perl
+use v5.24;
+use strict;
+use Spreadsheet::ParseXLSX;
+use Encode qw(encode decode);
+use Cwd;
+use utf8;
+
+sub main() {
+	my $currentDir = Cwd::getcwd();
+
+	my $fileName = 'メモYYYYMMDD.xlsx';
+	my $dirFilename = "$currentDir/dotfiles/$fileName";
+	unless( -f encode('cp932', $dirFilename) ) {
+		say "ファイルが存在しない(" . decode('cp932', $dirFilename ) . ")。";
+		return;
+	}
+	my $excelObj = Spreadsheet::ParseXLSX->new();	# ParseXLSX用のインスタンス生成
+
+	my $workBook = $excelObj->parse(encode('cp932', $dirFilename));	# xlsxファイル読み込み
+	say encode('utf8', "ファイル名：") . encode('utf8', decode('cp932', $workBook->get_filename()) );
+
+	for my $sheet ( $workBook->worksheets() ) {	# worksheetオブジェクト取得
+		if( $sheet->get_name eq decode('utf-8', "5W1H") ) {
+			# 指定シートに限り、そのシートの指定セル値を読み込む。
+			&getExcelCellDATA($sheet);	# セル内のデータ表示。
+		}
+		next;
+	}
+}
+
+sub getExcelCellDATA() {
+	# 指定のセルデータを読み込み、表示する。
+	my $sheet = shift;
+
+	say encode('utf8', "シート名：") . encode('utf-8', $sheet->get_name());	# 5W1H	←☆シート名
+
+	my $cell = $sheet->get_cell(1, 2);
+	say encode('utf-8', $cell->value());	# 意味イミ	←☆末尾に振り仮名がついている(当然Excel側にはない片仮名)。
+}
+&main(@ARGV);
+```
+私には使いこなせない。  
+エンコードとデコードの組み合わせとか無理。  
+
+
+<a name="practicalusemsExcelparseXLSXMethod"></a>
+##### メソッド
+
+数年前に、日本語が入力されているセル内容は、振り仮名が末尾に付くようだった。  
+それは、今でも変わらない(5年以上も前からある問題なのに解決されていない)。  
+
+* 一覧  
+  * new( %opts )  
+    * Password  
+      どうやらインスタンス生成時にオプションとして使うようだ。  
+  * parse( $file, $formatter )  
+
 
 </details>
 
