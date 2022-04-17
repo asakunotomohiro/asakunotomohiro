@@ -14132,19 +14132,25 @@ sub AUTOLOAD() {
 	my $self = shift;
 
 	#say "呼び出しメソッド名：$AUTOLOAD";
-	$AUTOLOAD =~ /.*::get(_\w+)/	# 変数名取りだし。
-		or croak "メソッドが存在しない：$AUTOLOAD";
+	#$AUTOLOAD =~ /.*::get(_\w+)/	# 変数名取りだし。
+	#	or croak "メソッドが存在しない：$AUTOLOAD";
 	# exists $self->{$1}	# 属性を探す(変数の存在確認)。
 	# 	or croak "属性が存在しない：$1";
-	$self->_accessible($1)	# getから始まるがそれ以降に存在しない変数の場合に呼び出される(例：get_hoge)。
-		or croak "属性発見できず($1)。";
-	$self->{_read_count}++;	# 本メソッドの呼び出し回数を数える。  
+	#$self->_accessible($1)	# getから始まるがそれ以降に存在しない変数の場合に呼び出される(例：get_hoge)。
+	#	or croak "属性発見できず($1)。";
+	#$self->{_read_count}++;	# 本メソッドの呼び出し回数を数える。  
+	if( $AUTOLOAD =~ /.*::get(_\w+)/ && $self->_accessible($1, 'read') ) {
+		my $attr_name = $1;
+		say $_[0]->{$attr_name};
+		*{$AUTOLOAD} = sub { return $_[0]->{$attr_name} };	←☆*{$AUTOLOAD}で警告が出る。
+		return $self->{$attr_name};
+	}
 
-	return $self->{$1};	# 値を返す。
+	#return $self->{$1};	# 値を返す。
+	croak "不明メソッド：$AUTOLOAD";	←☆当たり前だが、異なる返し方をすることで、柔軟性を生むオートロードメソッドになる。
 }
 ```
 ※ソースコードの一部のみ。  
-そして、存在しないメソッドを呼び出した場合もこのメソッドが呼ばれるため、現時点では使えない状態になっている。  
 呼び出し例）`$object->get_editor();`  
 
 <details><summary>オブジェクト指向とは真逆の価値観(グローバル変数)。</summary>
