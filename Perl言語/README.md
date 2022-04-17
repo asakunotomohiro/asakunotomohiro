@@ -15442,6 +15442,9 @@ foreach my $row ( @$tabledata ) {
 今回は、マイクロソフト製品のExcelを取り扱えるようにする。  
 そして、やり方は複数ある(Perlなのだから当たり前)。  
 
+現在、OLEと言うのは廃止されており、ActiveXという名称に変わっているようだ。  
+しかし、Perlから操作できる方法はOLEに留まっているようでもある・・・情報が無く、全く分からない。  
+
 * Excelの操作種類(モジュールの種類)  
   * [Win32::OLE](#practicalusemsExcelwinold)  
     Perl本体に同封モジュール。  
@@ -15460,11 +15463,11 @@ foreach my $row ( @$tabledata ) {
 [OLEオートメーション拡張](https://perldoc.jp/docs/modules/libwin32-0.26/Win32/OLE.pod)(日本語訳)。  
 
 利用断念。  
-64ビットWindowsOSでは動かない。  
+名前通り、64ビットWindowsOSでは動かない。  
 レジストリをいじることで動くようにできるのだろうが、Perlの範疇を超えるため、一時中断する。  
 
 * メソッド一覧。  
-  * new(プログラムID, [終了メソッド名] )  
+  * new([プログラムID](#practicalusemsExcelwinoldprogidtable), [終了メソッド名] )  
     新しいインスタンスを開始する(失敗した場合はundefが返る)。  
     * 引数：プログラムID  
       アプリケーションのOLEプログラムIDもしくはクラスIDを指定する。  
@@ -15515,6 +15518,23 @@ foreach my $row ( @$tabledata ) {
   * 変数名：Warn  
   * オプション名：_NewEnum  
   * オプション名：_Unique  
+
+
+<a name="practicalusemsExcelwinoldprogidtable"></a>
+#### Win32::OLE-プログラムID
+指定可能なプログラムIDを以下に示す。
+
+|Microsoftオブジェクト名|プログラムID|
+|-----------------------|------------|
+|Microsoft Excel|Excel.Application|	←☆今回は、これのみ使う。
+|Microsoft Word|Word.Application|
+|Microsoft Word Document|Word.Document|
+|Microsoft Access|Access.Application|
+|Microsoft Outlook|Outlook.Application|
+|ADODB Connection|ADODB.Connection|
+|ADODB Recordset|ADODB.Recordset|
+|Windows Scripting Host|Wscript.Shell|
+|Microsoft Internet Explorer|InternetExplorer.Application|
 
 
 <a name="practicalusemsExcelparseExcel"></a>
@@ -15652,10 +15672,10 @@ $
 
 以下、インストール。
 ```terminal
-> perl -e "use Spreadsheet::ParseXLSX;"	←☆モジュール未導入確認。
+$ perl -e "use Spreadsheet::ParseXLSX;"	←☆モジュール未導入確認。
 Can't locate Spreadsheet/ParseXLSX.pm in @INC (you may need to install the Spreadsheet::ParseXLSX module) (@INC contains: C:/Perl64/site/lib C:/Perl64/lib .) at -e line 1.
 BEGIN failed--compilation aborted at -e line 1.
-> ppm-shell	←☆PerlPackageManager起動。
+$ ppm-shell	←☆PerlPackageManager起動。
 ppm 4.21 (ActivePerl 2404)
 Copyright (C) 2013 ActiveState Software Inc.  All rights reserved.
 ppm> install Spreadsheet::ParseXLSX	←☆モジュールインストール。
@@ -15667,8 +15687,8 @@ Downloading Spreadsheet-ParseXLSX-0.27...done
 Updating files in site area...done
  317 files installed
 ppm> quit
-> perl -e "use Spreadsheet::ParseXLSX;"	←☆エラーが出ないため、インストールに成功したと見なす。
->
+$ perl -e "use Spreadsheet::ParseXLSX;"	←☆エラーが出ないため、インストールに成功したと見なす。
+$
 ```
 ※空行削除。  
 
