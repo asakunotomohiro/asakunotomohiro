@@ -14010,7 +14010,7 @@ todo:
 そのため、それを避けるためにもgetter/setterメソッドを作成する。  
 ※今の時代は、遺物と言われているようだが・・・どうなんだろう。  
 
-<details><summary>展開。</summary>
+<details><summary>展開(破綻プログラム)。</summary>
 
 以下、1つのメソッドでセッターとゲッターを担うプログラム。
 ```perl
@@ -14120,6 +14120,32 @@ sub main() {
 main();
 ```
 ~~一部バグはあるが、やりたいことは分かるだろう~~。  
+
+以下、ゲッターの自動生成により、値を取り出すだけならば、自動化できる。
+```perl
+sub _accessible() {
+	exists $hash{$_[1]};
+}
+
+sub AUTOLOAD() {
+	# ここでゲッターメソッドを定義する。
+	my $self = shift;
+
+	#say "呼び出しメソッド名：$AUTOLOAD";
+	$AUTOLOAD =~ /.*::get(_\w+)/	# 変数名取りだし。
+		or croak "メソッドが存在しない：$AUTOLOAD";
+	# exists $self->{$1}	# 属性を探す(変数の存在確認)。
+	# 	or croak "属性が存在しない：$1";
+	$self->_accessible($1)	# getから始まるがそれ以降に存在しない変数の場合に呼び出される(例：get_hoge)。
+		or croak "属性発見できず($1)。";
+	$self->{_read_count}++;	# 本メソッドの呼び出し回数を数える。  
+
+	return $self->{$1};	# 値を返す。
+}
+```
+※ソースコードの一部のみ。  
+そして、存在しないメソッドを呼び出した場合もこのメソッドが呼ばれるため、現時点では使えない状態になっている。  
+呼び出し例）`$object->get_editor();`  
 
 <details><summary>オブジェクト指向とは真逆の価値観(グローバル変数)。</summary>
 
