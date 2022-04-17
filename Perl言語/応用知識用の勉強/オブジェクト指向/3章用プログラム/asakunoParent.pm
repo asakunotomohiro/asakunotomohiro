@@ -15,8 +15,8 @@ use vars '$AUTOLOAD';	# strictの検査対象外。
 
 {
 	my %hash = (	# ここでの宣言はほぼ無駄(機能していない？)。
-		_name => undef,
-		_editor => 'vi',
+		_name => 'read',
+		_editor => 'read/write',
 		@_,
 	);
 	sub instanceHash() {
@@ -24,7 +24,8 @@ use vars '$AUTOLOAD';	# strictの検査対象外。
 		return \%hash;
 	}
 	sub _accessible() {
-		exists $hash{$_[1]};
+		my ($self, $attr, $mode) = @_;
+		$hash{$attr} =~ /$mode/;
 	}
 
 	sub AUTOLOAD() {
@@ -33,20 +34,22 @@ use vars '$AUTOLOAD';	# strictの検査対象外。
 		my ($self, $newval) = @_;
 
 		# 以下、ゲッター
-		if( $AUTOLOAD =~ /.*::get(_\w+)/ && $self->_accessible($1, 'read') ) {
-			my $attr_name = $1;
-			say $_[0]->{$attr_name};
-			*{$AUTOLOAD} = sub { return $_[0]->{$attr_name} };
-			return $self->{$attr_name};
-		}
+#		if( $AUTOLOAD =~ /.*::get(_\w+)/ && $self->_accessible($1, 'read') ) {
+#			my $attr_name = $1;
+#			say $_[0]->{$attr_name};
+#			*{$AUTOLOAD} = sub { return $_[0]->{$attr_name} };
+#			return $self->{$attr_name};
+#		}
+		$AUTOLOAD =~ /.*::get(_\w+)/ and $self->_accessible($1, 'read') and return $self->{$1};
 
 		# 以下、セッター
-		if( $AUTOLOAD =~ /.*::set(_\w+)/ && $self->_accessible($1, 'write') ) {
-			my $attr_name = $1;
-			*{$AUTOLOAD} = sub { $_[0]->{$attr_name} = $_[1]; return };
-			$self->{$1} = $newval;
-			return;
-		}
+#		if( $AUTOLOAD =~ /.*::set(_\w+)/ && $self->_accessible($1, 'write') ) {
+#			my $attr_name = $1;
+#			*{$AUTOLOAD} = sub { $_[0]->{$attr_name} = $_[1]; return };
+#			$self->{$1} = $newval;
+#			return;
+#		}
+		$AUTOLOAD =~ /.*::set(_\w+)/ and $self->_accessible($1, 'write') and return do {$self->{$1} = $newval; return };
 
 		# 現在のオートロードメソッドの役割は、ゲッターとセッターを自動生成することに特化している(そのため、それ以外の呼び出しでは強制終了する)。  
 		croak "不明メソッド：$AUTOLOAD";
