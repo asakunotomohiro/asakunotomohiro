@@ -15455,12 +15455,18 @@ foreach my $row ( @$tabledata ) {
     別途モジュール導入が必須。  
     ※Excel2007以降も対応可能(拡張子xlsx)。  
 
+きっとMacではどれも動きそうにない。  
+そもそもMS-Office入れていないのだから動くわけないのだが・・・それとは別に、オフィス本体を入れている場合にモジュールを導入することで同じように動かせるのだろうか。  
+だったらうれしいな。  
+
 
 <a name="practicalusemsExcelwinold"></a>
 ### Win32::OLE
 [Win32::OLE](https://metacpan.org/pod/Win32::OLE)は・・・10年ほど前から更新が止まっているようだ(最終更新日は2014年？)。  
 しかし、Perlプログラム本体に標準装備されていると思われるモジュールである。  
 [OLEオートメーション拡張](https://perldoc.jp/docs/modules/libwin32-0.26/Win32/OLE.pod)(日本語訳)。  
+
+α版というやる気の無い感じが何とも・・・もっとも、ソースコードは一般公開されているため、使いたければ自分で構築しろと言うことなのだろう・・・辛い(α版部分は、OLEイベントに限ってのことだと思うが・・・)。  
 
 利用断念。  
 名前通り、64ビットWindowsOSでは動かない。  
@@ -15518,6 +15524,47 @@ foreach my $row ( @$tabledata ) {
   * 変数名：Warn  
   * オプション名：_NewEnum  
   * オプション名：_Unique  
+
+以下、サンプルプログラム）
+```perl
+use v5.24;
+use Win32::OLE qw(in with);
+use Win32::OLE::Const 'Microsoft Excel';
+use Cwd;
+use Encode;	←☆使いたくない。
+use utf8;	←☆使いたくない。
+use strict;
+
+sub excelRead() {
+	my $currentDir = Cwd::getcwd();
+	my $workBook;
+
+	my $excel = Win32::OLE->new('Excel.Application', 'Quit') or die "cannot get active excel!";
+	my $fileName = 'メモYYYYMMDD.xlsx';
+	my $dirFilename = "$currentDir/$fileName";
+	if( -f encode('cp932', $dirFilename) ){
+		$workBook = $excel->Workbooks->Open( encode('cp932', $dirFilename) );
+	}
+	else{
+		say "ファイルを見つけられない($dirFilename)。";
+		return 0;
+	}
+	my $sheet = $workBook->Worksheets(encode('cp932', "用語集"));
+	say encode('utf-8', decode('cp932', $sheet->Range("B1")->{Value}));	# 単語	←☆他のモジュールと違い、振り仮名が付かない。
+	say encode('utf-8', decode('cp932', $sheet->Cells(1, 2)->{Value}));	# 単語
+	#say decode('cp932', $sheet->Cells(1, 2)->{Value});	# 文字化け
+	#say encode('cp932', $sheet->Cells(1, 2)->{Value});	# 文字化け
+	#say encode('utf-8', $sheet->Cells(1, 2)->{Value});	# 文字化け
+	#say decode('utf-8', $sheet->Cells(1, 2)->{Value});	# 文字化け
+	#say $sheet->Cells(1, 2)->{Value};	# 文字化け	←☆なぜ？
+	$workBook->Close();
+	$excel->Quit();
+}
+&excelRead();
+```
+他のモジュールでは、エンコードとデコードを駆使する必要があり、投げ出した。  
+そして、純正品(?)に戻ってきたのだが、やっぱり必要だった。  
+悲しい。  
 
 
 <a name="practicalusemsExcelwinoldprogidtable"></a>
