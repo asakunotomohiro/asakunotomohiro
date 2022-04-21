@@ -15528,35 +15528,29 @@ foreach my $row ( @$tabledata ) {
 以下、サンプルプログラム）
 ```perl
 use v5.24;
-use Win32::OLE qw(in with);
+use Win32::OLE qw(in with CP_UTF8);
 use Win32::OLE::Const 'Microsoft Excel';
-use Cwd;
-use Encode;	←☆使いたくない。
-use utf8;	←☆使いたくない。
+use File::Spec::Functions;
+use Encode;
 use strict;
 
 sub excelRead() {
-	my $currentDir = Cwd::getcwd();
 	my $workBook;
 
 	my $excel = Win32::OLE->new('Excel.Application', 'Quit') or die "cannot get active excel!";
-	my $fileName = 'メモYYYYMMDD.xlsx';
-	my $dirFilename = "$currentDir/$fileName";
-	if( -f encode('cp932', $dirFilename) ){
-		$workBook = $excel->Workbooks->Open( encode('cp932', $dirFilename) );
+	Win32::OLE->Option(CP=>CP_UTF8, Warn=>3 );	#	←☆これが必須になったが、これは何をしている？
+	my $fileName = 'メモYYYYMMDD.xlsx';				# xlsxファイル名。
+	my $dirFilename = encode('Shift-JIS', File::Spec->rel2abs( $fileName ));
+
+	if( -f $dirFilename ){
+		$workBook = $excel->Workbooks->Open( $dirFilename );
 	}
 	else{
 		say "ファイルを見つけられない($dirFilename)。";
 		return 0;
 	}
-	my $sheet = $workBook->Worksheets(encode('cp932', "用語集"));
-	say encode('utf-8', decode('cp932', $sheet->Range("B1")->{Value}));	# 単語	←☆他のモジュールと違い、振り仮名が付かない。
-	say encode('utf-8', decode('cp932', $sheet->Cells(1, 2)->{Value}));	# 単語
-	#say decode('cp932', $sheet->Cells(1, 2)->{Value});	# 文字化け
-	#say encode('cp932', $sheet->Cells(1, 2)->{Value});	# 文字化け
-	#say encode('utf-8', $sheet->Cells(1, 2)->{Value});	# 文字化け
-	#say decode('utf-8', $sheet->Cells(1, 2)->{Value});	# 文字化け
-	#say $sheet->Cells(1, 2)->{Value};	# 文字化け	←☆なぜ？
+	my $sheet = $workBook->Worksheets("用語集");
+	say $sheet->Cells(1, 2)->{Value};	# 単語	←☆ワイドキャラクタ
 	$workBook->Close();
 	$excel->Quit();
 }
@@ -15564,7 +15558,7 @@ sub excelRead() {
 ```
 他のモジュールでは、エンコードとデコードを駆使する必要があり、投げ出した。  
 そして、純正品(?)に戻ってきたのだが、やっぱり必要だった。  
-悲しい。  
+それでもある程度は少ないが。  
 
 
 <a name="practicalusemsExcelwinoldprogidtable"></a>

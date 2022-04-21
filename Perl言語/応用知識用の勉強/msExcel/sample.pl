@@ -1,106 +1,62 @@
 package perlStudyMicrosoftExcel;
-$VERSION = "0.001";
 use v5.24;
-use Win32::OLE qw(in with);
+use Win32::OLE qw(in with CP_UTF8);
 use Win32::OLE::Const 'Microsoft Excel';
-#use Path::Class qw( file dir);	â†â˜†å¤–éƒ¨ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«ã®ã‚ˆã†ã ã€‚
+#use Path::Class qw( file dir);	©™ŠO•”ƒ‚ƒWƒ…[ƒ‹‚Ì‚æ‚¤‚¾B
 use File::Spec::Functions;
 use Cwd;
 use Encode;
-use utf8;
+#use Encoding::FixLatin qw(fix_latin);
+#use utf8;
 use strict;
+our $VERSION = "0.001";
 
-my $asakuno = "æœæ¥é‡æ™ºåš";
-my @asakuno = qw( æœæ¥é‡ æ™ºåš æœæ¥é‡æ™ºåš );
+my $asakuno = "’©—ˆ–ì’q”";
+my @asakuno = qw( ’©—ˆ–ì ’q” ’©—ˆ–ì’q” );
 
-say "å¤–éƒ¨ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«ã‚’ç”¨ã„ãŸãƒã‚¤ã‚¯ãƒ­ã‚½ãƒ•ãƒˆè£½å“ã®ã‚¨ã‚¯ã‚»ãƒ«æ“ä½œã€‚";
+#binmode STDOUT, ':encoding(UTF-8)';
+#binmode STDOUT, ':encoding(Shift-JIS)';
+
+#say encode('utf-8', "ŠO•”ƒ‚ƒWƒ…[ƒ‹‚ğ—p‚¢‚½ƒ}ƒCƒNƒƒ\ƒtƒg»•i‚ÌƒGƒNƒZƒ‹‘€ìB");
+say "ŠO•”ƒ‚ƒWƒ…[ƒ‹‚ğ—p‚¢‚½ƒ}ƒCƒNƒƒ\ƒtƒg»•i‚ÌƒGƒNƒZƒ‹‘€ìB";
 
 sub asakunoExcel() {
 	my $workBook;
 	my $currentDir = Cwd::getcwd();
+	say "CP->" . Win32::OLE->Option('CP');	# ‹ó•¶š—ñ(undef)	©™‚»‚ñ‚È‚í‚¯‚ ‚é‚©‚¢B
+	#Win32::OLE->Option(CP=>CP_UTF8, Warn=>3 );	#	©™‚±‚ê‚ª•K{‚É‚È‚Á‚½‚ªA‚±‚ê‚Í‰½‚ğ‚µ‚Ä‚¢‚éH
+	#say "CP->" . Win32::OLE->Option('CP');	# 65001
 
 	my $excel = Win32::OLE->new('Excel.Application', 'Quit') or die "cannot get active excel!";
-	#Win32::OLE->Option(CP=>Win32::OLE::CP_UTF8, Warn=>3 );
-	my $fileName = 'ãƒ¡ãƒ¢YYYYMMDD.xlsx';				# xlsxãƒ•ã‚¡ã‚¤ãƒ«åã€‚
-	#my $dirFilename = "$currentDir/dotfiles/$fileName";
-	#my $dirFilename = "$currentDir/$fileName";
-	#my ($volume, $directories, $file) = File::Spec->splitpath($dirFilename);
-	#say "$volume, $directories, $file";
-	#my $rootDir = File::Spec->rootdir();
-	#say $rootDir;	# \
-	#my $currentDir = File::Spec->curdir();
-	#say $currentDir;	# .
-	#say File::Spec->updir();	# ..
-	#my $dirFilename = catdir(undef, $currentDir, $fileName);
-	#my $workBook;
-	#say File::Spec->rel2abs( $fileName );
+	my $fileName = 'ƒƒ‚YYYYMMDD.xlsx';				# xlsxƒtƒ@ƒCƒ‹–¼B
 	my $dirFilename = File::Spec->rel2abs( $fileName );
+	#my $dirFilename = encode('Shift-JIS', File::Spec->rel2abs( $fileName ));
+	#my $dirFilename = decode('Shift-JIS', File::Spec->rel2abs( $fileName ));	‘å‚«‚­ŠÔˆá‚Á‚½‚æ‚¤‚¾B
 
-	say $dirFilename;
-	#if( -f $dirFilename ){
-	#if( -f encode('utf-8', decode('cp932', $dirFilename)) ){
-	#if( -f Encode::encode('cp932', $dirFilename) ){
-	if( -f encode('cp932', $dirFilename) ){
-	#if( -f decode('cp932', $dirFilename) ){	# ã‹ã‚ã†ã˜ã¦å‹•ãã€‚
-	#if( -f decode('utf-8', $dirFilename) ){	# ã‹ã‚ã†ã˜ã¦å‹•ãã€‚
-	#if( -f encode('utf-8', $dirFilename) ){
-	#if( -f "\Q$dirFilename" ){
-	#if( -f "\Q$fileName" ){	â†â˜†ã“ã‚Œã§ã‚‚è¦‹ã¤ã‘ã‚‰ã‚Œãªã„ã®ã¯ãªãœã ï¼Ÿ
-	#if( -f $fileName ){
-	#if( -f "D:\\Program\\ãƒ¡ãƒ¢YYYYMMDD.xlsx" ){
-	#if( -e "\Q$dirFilename" ){
-	#if( -f "D:\helix_test.hex" ){
-	#if( -f "\QD:/go mi/test.txt" ){
-	#if( -f "D:/go\ mi/test.txt" ){
-	#if( -f quotemeta('"D:/go mi/test.txt"') ){
-	#if( -f quotemeta("D:/go mi/test.txt") ){
-	#if( -f quotemeta("'D:/go mi/test.txt'") ){
-	#if( -f quotemeta("'D:/go\ mi/test.txt'") ){
-	#if( -f quotemeta("'D:/go mi/test.txt'") ){
-	#if( -f '\"D:/go\ mi/test.txt\"' ){
-	#if( -f "\'D:/go\ mi/test.txt\'" ){
-	#if( -f "\'D:/go mi/test.txt\'" ){
-	#$dirFilename = $dirFilename =~ s/ /\\ /gr;
-	#$dirFilename =~ s/ /\\ /gr;	â†â˜†å¤±æ•—ã€‚
-	#say $dirFilename;
-	#if( -f "$dirFilename" ){
-	#if( -f "ãƒ¡ãƒ¢YYYYMMDD.xlsx" ){
-	#if( -f "./ãƒ¡ãƒ¢YYYYMMDD.xlsx" ){
-	#if( -f ".\ãƒ¡ãƒ¢YYYYMMDD.xlsx" ){
-		$workBook = $excel->Workbooks->Open( encode('cp932', $dirFilename) );
+	#say encode('utf-8', "$dirFilename");
+	say "$dirFilename";
+	#say "$dirFilename";
+	say "-" x 30;
+	#if( -f Encode::encode('Shift-JIS', $dirFilename) ){
+	#if( -f encode('UTF-8', $dirFilename) ){
+	#if( -f decode('UTF-8', $dirFilename) ){
+	if( -f $dirFilename ){
+		$workBook = $excel->Workbooks->Open( $dirFilename );
 	}
 	else{
-		say "ãƒ•ã‚¡ã‚¤ãƒ«ã‚’è¦‹ã¤ã‘ã‚‰ã‚Œãªã„($dirFilename)ã€‚";
+		say "ƒtƒ@ƒCƒ‹‚ğŒ©‚Â‚¯‚ç‚ê‚È‚¢($dirFilename)B";
 		return 0;
 	}
-	#my $workBook = $excel->Workbooks->Add;
-	#my $workBook = $excel->Workbooks->Open("test20220418.xlsx");	â†â˜†å‹•ã„ãŸã€‚
-	#my @sheet = $workBook->Sheets;	Can't call method "Sheets" on an undefined value at XXXX.pl line 21.
-	#my @sheet = $workBook->Workbooks->Sheets;	Can't call method "Workbooks" on an undefined value at XXXX.pl line 22.
-	#my @sheets = $excel->Sheets;
-	#foreach my $sheet ( @sheets ) {
-	#	say $sheet;	ç©ºæ–‡å­—åˆ—(undef)
-	#}
-	#my $sheet = $workBook->ActiveSheet;
-	#my $sheet = $workBook->Worksheets("def");
-	my $sheet = $workBook->Worksheets(encode('cp932', "ç”¨èªé›†"));
-	#my $sheet = $workBook->Worksheets(encode('cp932', "abc"));
-	#my $sheet = $workBook->Worksheets("é››å½¢");
-	#	$sheet->Range("A1")->{Value} = 'test';
-	#	$sheet->SaveAs("test20220418");
-	#	$workBook->Close();
-	#	$excel->Quit();
-	say encode('utf-8', decode('cp932', $sheet->Range("B1")->{Value}));	# å˜èª
-	#say encode('utf-8', decode('cp932', $sheet->Range(1, 1)->{Value}));
-	say encode('utf-8', decode('cp932', $sheet->Cells(1, 2)->{Value}));	# å˜èª
-	#say $sheet->Cells(1, 2)->{Value};	# æ–‡å­—åŒ–ã‘ã€‚
-	#say decode('utf-8', $sheet->Cells(1, 2)->{Value});	# æ–‡å­—åŒ–ã‘ã€‚
-	say decode('cp932', $sheet->Cells(1, 2)->{Value});	# å˜èª
+	my $sheet = $workBook->Worksheets("—pŒêW");
+	say $sheet->Cells(1, 2)->{Value};	# ’PŒê
+	#say encode('Shift-JIS', $sheet->Cells(1, 2)->{Value});
 	$workBook->Close();
 	$excel->Quit();
 }
 &asakunoExcel(@ARGV);
 
 
-say "ä»¥ä¸Šã€‚"
-# vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=perl noexpandtab:
+say "ˆÈãB"
+#	¡‚Ü‚Å‚ÌƒvƒƒOƒ‰ƒ€‚ÆˆÙ‚È‚é‚Ì‚ÍAƒtƒ@ƒCƒ‹‚Ì•¶šƒR[ƒh‚ğ•Ï‚¦‚½‚±‚ÆB
+#												«
+# vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=Shift-JIS ft=perl noexpandtab:
