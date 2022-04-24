@@ -15530,27 +15530,39 @@ foreach my $row ( @$tabledata ) {
 use v5.24;
 use Win32::OLE qw(in with CP_UTF8);
 use Win32::OLE::Const 'Microsoft Excel';
-use File::Spec::Functions;
+use Cwd;
 use Encode;
+use utf8;
 use strict;
+
+binmode STDOUT, ':encoding(UTF-8)';
+binmode STDERR, ':encoding(UTF-8)';
 
 sub excelRead() {
 	my $workBook;
+	my $currentDir = Cwd::getcwd();
 
 	my $excel = Win32::OLE->new('Excel.Application', 'Quit') or die "cannot get active excel!";
 	Win32::OLE->Option(CP=>CP_UTF8, Warn=>3 );	#	←☆これが必須になったが、これは何をしている？
 	my $fileName = 'メモYYYYMMDD.xlsx';				# xlsxファイル名。
-	my $dirFilename = encode('Shift-JIS', File::Spec->rel2abs( $fileName ));
+	my $dirFilename = "$currentDir/$fileName";
+	my $utf8 = find_encoding('UTF-8');
+	my $shiftJIS = find_encoding('Shift-JIS');
 
-	if( -f $dirFilename ){
+	if( -f $shiftJIS->encode($dirFilename) ){
 		$workBook = $excel->Workbooks->Open( $dirFilename );
 	}
 	else{
-		say "ファイルを見つけられない($dirFilename)。";
+		print "ファイルを見つけられない($dirFilename)";
 		return 0;
 	}
 	my $sheet = $workBook->Worksheets("用語集");
-	say $sheet->Cells(1, 2)->{Value};	# 単語	←☆ワイドキャラクタ
+	my $ii = 1;
+	for( my $hashTmp = $sheet->Cells(1, $ii); $hashTmp->{Value} ne ""; $ii++ ) {
+		# 1行目のA列から1列づつ右にづれてセル内容を表示する(連続することが前提であり、空セルになったった時点で処理を抜ける)。
+		$hashTmp = $sheet->Cells(1, $ii);
+		say $hashTmp->{Value};
+	}
 	$workBook->Close();
 	$excel->Quit();
 }
