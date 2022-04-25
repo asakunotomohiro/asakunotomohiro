@@ -15806,6 +15806,55 @@ sub getExcelCellDATA() {
 私には使いこなせない。  
 エンコードとデコードの組み合わせとか無理。  
 
+<details><summary>簡易プログラム</summary>
+
+以下、既存のExcelファイルの読み込み。
+```terminal
+use v5.24;
+use Spreadsheet::ParseXLSX;
+use Encode qw(encode decode find_encoding);
+use Cwd;
+use strict;
+
+sub excelXLSX() {
+	my $currentDir = Cwd::getcwd();
+
+	my $fileName = 'メモYYYYMMDD.xlsx';	# xlsxファイル名。
+	my $dirFilename = "$currentDir/$fileName";
+	my $excelObj = Spreadsheet::ParseXLSX->new();	# ParseXLSX用のインスタンス生成
+	my $utf8 = find_encoding('UTF-8');
+	my $shiftJIS = find_encoding('Shift-JIS');
+	unless( -f $dirFilename ) {
+		print "ファイルが存在しない";
+		say "($dirFilename)";
+		return;
+	}
+
+	my $workBook = $excelObj->parse( $dirFilename );	# xlsxファイル読み込み
+	for my $sheet ( $workBook->worksheets() ) {			# worksheetオブジェクト取得
+		say "シート名：" . $shiftJIS->encode($sheet->get_name);
+		if( $sheet->get_name eq $shiftJIS->decode("用語集") ) {	←☆こんなところでもデコード。
+			for( my $ii = 0; 12 > $ii; $ii++ ) {	# 1行目のA列からK列のセルを順に読む。
+				#my $cell = $sheet->get_cell(0, $ii);
+				#say $shiftJIS->encode($cell->value);	←☆分割しても出力可能。
+				say $shiftJIS->encode( $sheet->get_cell(0, $ii)->value );
+			}
+		}
+		else{
+			next;
+		}
+	}
+}
+&excelXLSX();
+```
+※UTF8プラグマはない及び、ファイルのエンコードはShift-JIS。  
+
+どんなにこねくり回そうが、エンコード問題はついて回る。  
+そして、このモジュール固有の問題として、振り仮名も末尾について回る。  
+使い物にならないぞ。  
+
+</details>
+
 
 <a name="practicalusemsExcelparseXLSXMethod"></a>
 ##### メソッド
