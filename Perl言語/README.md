@@ -15525,6 +15525,8 @@ foreach my $row ( @$tabledata ) {
   * オプション名：_NewEnum  
   * オプション名：_Unique  
 
+<details><summary>読み取りのみのプログラム例）</summary>
+
 以下、サンプルプログラム）
 ```perl
 use v5.24;
@@ -15571,6 +15573,68 @@ sub excelRead() {
 他のモジュールでは、エンコードとデコードを駆使する必要があり、投げ出した。  
 そして、純正品(?)に戻ってきたのだが、やっぱり必要だった。  
 それでもある程度は少ないが。  
+
+</details>
+
+<details><summary>別名保存のプログラム例）</summary>
+
+```perl
+use v5.24;
+use Win32::OLE qw(in with CP_UTF8);
+use Win32::OLE::Const 'Microsoft Excel';
+use Cwd;
+use Encode;
+use utf8;
+use strict;
+
+binmode STDOUT, ':encoding(UTF-8)';
+binmode STDERR, ':encoding(UTF-8)';
+
+sub excelRead() {
+	my $workBook;
+	my $currentDir = Cwd::getcwd();
+
+	my $excel = Win32::OLE->new('Excel.Application', 'Quit') or die "cannot get active excel!";
+	Win32::OLE->Option(CP=>CP_UTF8, Warn=>3 );	←☆これが必須になったが、これは何をしている？
+	my $fileName = 'メモYYYYMMDD.xlsx';	# このファイルを開く。
+	my $dirFilename = "$currentDir/$fileName";
+	my $utf8 = find_encoding('UTF-8');
+	my $shiftJIS = find_encoding('Shift-JIS');
+
+	if( -f $shiftJIS->encode($dirFilename) ){
+		$workBook = $excel->Workbooks->Open( $dirFilename );
+	}
+	else{
+		print "ファイルを見つけられない($dirFilename)";
+		return 0;
+	}
+	my $sheet = $workBook->Worksheets("用語集");	# このシート内容を読み込む。
+	my $ii = 1;
+	say "以下、Excel内容。";
+	for( my $hashTmp = $sheet->Cells(1, $ii); $hashTmp->{Value} ne ""; $ii++, $hashTmp = $sheet->Cells(1, $ii) ) {
+		say "\t$hashTmp->{Value}";
+	}
+	say "以下、書き換え。";
+	my @write = qw(本日は 晴天 なり。);
+	my $newfile = "new_$fileName";	# 別名保存時のファイル名。
+	while( my( $ii, $value) = each @write ) {
+		$sheet->Cells(1, $ii+1)->{Value} = "<$value>";
+	}
+	$ii = 1;
+	for( my $hashTmp = $sheet->Cells(1, $ii); $hashTmp = $sheet->Cells(1, $ii), $hashTmp->{Value} ne ""; $ii++ ) {	←☆こんな書き方出来るんだね。
+		say "\t$hashTmp->{Value}";
+	}
+	$excel->{DisplayAlerts} = 0;	# 上書き保存の問い合わせをせずに上書く。
+	$workBook->SaveAs($newfile);
+	$excel->{DisplayAlerts} = 1;
+	$workBook->Close();
+	$excel->Quit();
+	say "以上。";
+}
+&excelRead();
+```
+
+</details>
 
 
 <a name="practicalusemsExcelwinoldprogidtable"></a>
