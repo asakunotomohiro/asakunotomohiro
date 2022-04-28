@@ -15636,6 +15636,64 @@ sub excelRead() {
 
 </details>
 
+<details><summary>上書き保存のプログラム例）</summary>
+
+```perl
+use v5.24;
+use Win32::OLE qw(in with CP_UTF8);
+use Win32::OLE::Const 'Microsoft Excel';
+use Cwd;
+use Encode;
+use utf8;
+use strict;
+
+binmode STDOUT, ':encoding(UTF-8)';
+binmode STDIN, ':encoding(UTF-8)';
+binmode STDERR, ':encoding(UTF-8)';
+
+sub excelRead() {
+	my $currentDir = Cwd::getcwd();
+
+	Win32::OLE->Option(CP=>CP_UTF8, Warn=>3 );
+	my $excel = Win32::OLE->new('Excel.Application', 'Quit') or die "cannot get active excel!";
+	my $fileName = 'メモYYYYMMDD.xlsx';	# 既存ファイルおよびこのファイルにかき込む。
+	my $dirFilename = "$currentDir/$fileName";
+	my $shiftJIS = find_encoding('Shift-JIS');
+
+	$dirFilename = $shiftJIS->encode($dirFilename);	# SJISになったまま作業を継続するため、正規表現や比較演算子の場合は、戻す必要がある。
+	unless( -f $dirFilename ) {
+		print "ファイルを見つけられない($dirFilename)";
+		return 0;
+	}
+	my $workBook = $excel->Workbooks->Open( $dirFilename );
+	my $sheet = $workBook->Worksheets("用語集");
+	my @write = qw(本日は 晴天 なり。);
+	my $newfile = "new_$fileName";
+	while( my( $ii, $value) = each @write ) {
+		say $sheet->Cells(1, $ii+1)->{Value};	# 書き換え前の値を出力。
+		$sheet->Cells(1, $ii+1)->{Value} = "<$value>";	# 書き換え。
+	}
+	say "-" x 30;
+	my $read = $sheet->Cells(1, 1)->{Value};
+	for( my $ii = 2; $read ne ""; $ii++ ) {
+		say $read;	# 書き換えられたか確認。
+		$read = $sheet->Cells(1, $ii)->{Value};
+	}
+	$excel->{DisplayAlerts} = 0;	# 上書き保存の問い合わせをせずに上書く。
+	#$workBook->SaveAs($newfile);	別名保存。
+	$workBook->Save();	# 上書き保存。
+	$workBook->Close();
+	$excel->{DisplayAlerts} = 1;
+	$excel->Quit();
+	say "以上。";
+}
+&excelRead();
+```
+
+文字コードの扱いは、相変わらず難しい。  
+
+</details>
+
 
 <a name="practicalusemsExcelwinoldprogidtable"></a>
 #### Win32::OLE-プログラムID
