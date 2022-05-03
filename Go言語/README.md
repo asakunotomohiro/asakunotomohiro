@@ -1696,29 +1696,38 @@ func main() {
 }
 ```
 
+* ルール2  
+  再帰関数を使う。  
+  * 再帰関数の定義ルール  
+    * `n = 0`
+      **n! = 1**  
+    * `n > 0`
+      **n! = n * (n-1) * (n-2) * ・・・ * 2 * 1**
+      nから1引いた数を掛け、さらに1づつ引き続けながらnが1にまるまで続ける。  
+
 **再帰関数とは**
 関数内から自身の関数を呼び出すことを再帰処理という。
 また、その呼び出す仕組みの関数を再帰関数という。  
 
-以下、再帰呼び出し用プログラム例）
+以下、ルール2のプログラム。
 ```c
 package main
 
 import "fmt"
 
-func factorial( num int) int {
+func factorial2( num int) int {
 	var total = 0;
 	if num == 0 {
 		total = 1;
-	} else {	←☆elseを}記号から改行させた場合、コンパイルエラーが発生する(信じられないが？)。
-		total = num * factorial(num - 1);
+	} else {
+		total = num * factorial2(num - 1);
 	}
 
 	return total;
 }
 
 func main() {
-	var sum = factorial( 10 );
+	var sum = factorial2( 10 );
 	fmt.Printf("%d", sum );	// 3628800
 }
 ```

@@ -10,12 +10,12 @@ func factorial1( num int) {
 	fmt.Println( num );
 }
 
-func factorial( num int) int {
+func factorial2( num int) int {
 	var total = 0;
 	if num == 0 {
 		total = 1;
 	} else {
-		total = num * factorial(num - 1);
+		total = num * factorial2(num - 1);
 	}
 
 	return total;
@@ -23,7 +23,7 @@ func factorial( num int) int {
 
 func main() {
 	factorial1(10);	// 3628800
-	var sum = factorial( 10 );
+	var sum = factorial2( 10 );
 	fmt.Printf("%d", sum );	// 3628800
 }
 
