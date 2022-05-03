@@ -1672,19 +1672,27 @@ func main() {
 **階乗とは**
 1からnまでの全ての整数の積をnの階乗という。  
 
-以下、階乗用プログラム例）
+* ルール1  
+  再帰関数を使わない。  
+  * 関数定義は行わない(私のプログラムでは行う)。  
+  * `for`を使う。  
+
+以下、ルール1のプログラム。
 ```go
 package main
 
 import "fmt"
 
-func main() {
-	var total = 10;
+func factorial1( num int) {
 	for ii := 1; 10 > ii; ii++ {
-		total *= ii;
+		num *= ii;
 	}
 
-	fmt.Printf("%d", total );	// 3628800
+	fmt.Print( num );
+}
+
+func main() {
+	factorial1(10);	// 3628800
 }
 ```
 

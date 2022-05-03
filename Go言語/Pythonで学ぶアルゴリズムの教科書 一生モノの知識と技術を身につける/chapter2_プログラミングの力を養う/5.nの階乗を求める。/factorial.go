@@ -2,13 +2,12 @@ package main
 
 import "fmt"
 
-func factorialFunc() {
-	var total = 10;
+func factorial1( num int) {
 	for ii := 1; 10 > ii; ii++ {
-		total *= ii;
+		num *= ii;
 	}
 
-	fmt.Printf("%d", total )
+	fmt.Println( num );
 }
 
 func factorial( num int) int {
@@ -23,7 +22,7 @@ func factorial( num int) int {
 }
 
 func main() {
-	//factorialFunc();	// 3628800
+	factorial1(10);	// 3628800
 	var sum = factorial( 10 );
 	fmt.Printf("%d", sum );	// 3628800
 }
