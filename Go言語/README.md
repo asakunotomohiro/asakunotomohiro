@@ -1152,7 +1152,7 @@ int型に収まらない桁数だと思うのに、普通に表示されるの�
   [x] [1からnまで足し合わせる。](#addFrom1tonChapter2)2022/01/20  
   [x] [九九の式を出力する。](#outputTheMultiplicationTableChapter2)2022/01/27  
   [x] [素数を求める。](#findAPrimeNumberChapter2)2022/02/19  
-  [ ] [nの階乗を求める。](#findTheFactorialOfNChapter2)  
+  [x] [nの階乗を求める。](#findTheFactorialOfNChapter2)2022/05/03  
   [ ] [エラトステネスの篩](#eratosthenesSieveChapter2)  
   [ ] [n進法を理解する。](#understandnAryNotationChapter2)  
 <a name="algorithmTextbookLearnedinPythonChapter3"></a>
@@ -1669,6 +1669,68 @@ func main() {
 
 <a name="findTheFactorialOfNChapter2"></a>
 #### nの階乗を求める。
+**階乗とは**
+1からnまでの全ての整数の積をnの階乗という。  
+
+* ルール1  
+  再帰関数を使わない。  
+  * 関数定義は行わない(私のプログラムでは行う)。  
+  * `for`を使う。  
+
+以下、ルール1のプログラム。
+```go
+package main
+
+import "fmt"
+
+func factorial1( num int) {
+	for ii := 1; 10 > ii; ii++ {
+		num *= ii;
+	}
+
+	fmt.Print( num );
+}
+
+func main() {
+	factorial1(10);	// 3628800
+}
+```
+
+* ルール2  
+  再帰関数を使う。  
+  * 再帰関数の定義ルール  
+    * `n = 0`
+      **n! = 1**  
+    * `n > 0`
+      **n! = n * (n-1) * (n-2) * ・・・ * 2 * 1**
+      nから1引いた数を掛け、さらに1づつ引き続けながらnが1にまるまで続ける。  
+
+**再帰関数とは**
+関数内から自身の関数を呼び出すことを再帰処理という。
+また、その呼び出す仕組みの関数を再帰関数という。  
+
+以下、ルール2のプログラム。
+```c
+package main
+
+import "fmt"
+
+func factorial2( num int) int {
+	var total = 0;
+	if num == 0 {
+		total = 1;
+	} else {
+		total = num * factorial2(num - 1);
+	}
+
+	return total;
+}
+
+func main() {
+	var sum = factorial2( 10 );
+	fmt.Printf("%d", sum );	// 3628800
+}
+```
 
 
 <a name="eratosthenesSieveChapter2"></a>
