@@ -1669,6 +1669,24 @@ func main() {
 
 <a name="findTheFactorialOfNChapter2"></a>
 #### nの階乗を求める。
+**階乗とは**
+1からnまでの全ての整数の積をnの階乗という。  
+
+以下、階乗用プログラム例）
+```go
+package main
+
+import "fmt"
+
+func main() {
+	var total = 10;
+	for ii := 1; 10 > ii; ii++ {
+		total *= ii;
+	}
+
+	fmt.Printf("%d", total );	// 3628800
+}
+```
 
 
 <a name="eratosthenesSieveChapter2"></a>
