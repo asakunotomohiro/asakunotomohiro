@@ -2,61 +2,77 @@ package perlStudyMicrosoftExcel;
 use v5.24;
 use Win32::OLE qw(in with CP_UTF8);
 use Win32::OLE::Const 'Microsoft Excel';
-#use Path::Class qw( file dir);	©™ŠO•”ƒ‚ƒWƒ…[ƒ‹‚Ì‚æ‚¤‚¾B
 use File::Spec::Functions;
 use Cwd;
 use Encode;
-#use Encoding::FixLatin qw(fix_latin);
-#use utf8;
+use utf8;
 use strict;
+#use Win32::Unicode::File;
 our $VERSION = "0.001";
 
-my $asakuno = "’©—ˆ–ì’q”";
-my @asakuno = qw( ’©—ˆ–ì ’q” ’©—ˆ–ì’q” );
+my $asakuno = "æœæ¥é‡æ™ºåš";
+my @asakuno = qw( æœæ¥é‡ æ™ºåš æœæ¥é‡æ™ºåš );
 
-#binmode STDOUT, ':encoding(UTF-8)';
+#use encoding 'cp932';	å½¹ã«ç«‹ãŸãªã„ã€‚
+#use encoding 'UTF-8';	ã“ã®æŒ‡å®šæ–¹æ³•ãŒãã‚‚ãã‚‚ã®é–“é•ã„ã®ã‚ˆã†ã ã€‚
+binmode STDOUT, ':encoding(UTF-8)';
+binmode STDERR, ':encoding(UTF-8)';
+#binmode STDIN, ':encoding(Shift-JIS)';
 #binmode STDOUT, ':encoding(Shift-JIS)';
+#binmode STDERR, ':encoding(Shift-JIS)';
 
-#say encode('utf-8', "ŠO•”ƒ‚ƒWƒ…[ƒ‹‚ğ—p‚¢‚½ƒ}ƒCƒNƒƒ\ƒtƒg»•i‚ÌƒGƒNƒZƒ‹‘€ìB");
-say "ŠO•”ƒ‚ƒWƒ…[ƒ‹‚ğ—p‚¢‚½ƒ}ƒCƒNƒƒ\ƒtƒg»•i‚ÌƒGƒNƒZƒ‹‘€ìB";
+say "å¤–éƒ¨ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«ã‚’ç”¨ã„ãŸãƒã‚¤ã‚¯ãƒ­ã‚½ãƒ•ãƒˆè£½å“ã®ã‚¨ã‚¯ã‚»ãƒ«æ“ä½œã€‚";
 
 sub asakunoExcel() {
 	my $workBook;
 	my $currentDir = Cwd::getcwd();
-	say "CP->" . Win32::OLE->Option('CP');	# ‹ó•¶š—ñ(undef)	©™‚»‚ñ‚È‚í‚¯‚ ‚é‚©‚¢B
-	#Win32::OLE->Option(CP=>CP_UTF8, Warn=>3 );	#	©™‚±‚ê‚ª•K{‚É‚È‚Á‚½‚ªA‚±‚ê‚Í‰½‚ğ‚µ‚Ä‚¢‚éH
-	#say "CP->" . Win32::OLE->Option('CP');	# 65001
+	say "CP->" . Win32::OLE->Option('CP');	# ç©ºæ–‡å­—åˆ—(undef)	â†â˜†ãã‚“ãªã‚ã‘ã‚ã‚‹ã‹ã„ã€‚
 
 	my $excel = Win32::OLE->new('Excel.Application', 'Quit') or die "cannot get active excel!";
-	my $fileName = 'ƒƒ‚YYYYMMDD.xlsx';				# xlsxƒtƒ@ƒCƒ‹–¼B
+	Win32::OLE->Option(CP=>CP_UTF8, Warn=>3 );	#	â†â˜†ã“ã‚ŒãŒå¿…é ˆã«ãªã£ãŸãŒã€ã“ã‚Œã¯ä½•ã‚’ã—ã¦ã„ã‚‹ï¼Ÿ
+	say "CP->" . Win32::OLE->Option('CP');	# CP->65001
+	my $fileName = 'ãƒ¡ãƒ¢YYYYMMDD.xlsx';
 	my $dirFilename = File::Spec->rel2abs( $fileName );
-	#my $dirFilename = encode('Shift-JIS', File::Spec->rel2abs( $fileName ));
-	#my $dirFilename = decode('Shift-JIS', File::Spec->rel2abs( $fileName ));	‘å‚«‚­ŠÔˆá‚Á‚½‚æ‚¤‚¾B
+	#my $dirFilename = decode('cp932', File::Spec->rel2abs( $fileName ));
+	my $utf8 = find_encoding('UTF-8');
+	my $shiftJIS = find_encoding('Shift-JIS');
+	#$dirFilename = $utf8->decode($dirFilename);
+	#$dirFilename = $utf8->encode($dirFilename);#	å¤§å¹…ã«é–“é•ã†ã€‚
+	#$dirFilename = $shiftJIS->decode($dirFilename);	å¤§å¹…ã«é–“é•ã†ã€‚
+	#$dirFilename = $shiftJIS->encode($dirFilename);
 
-	#say encode('utf-8', "$dirFilename");
 	say "$dirFilename";
-	#say "$dirFilename";
+	#say $utf8->decode("$dirFilename");
+	#say $shiftJIS->encode("$dirFilename");
+	#say $utf8->encode("$dirFilename");
 	say "-" x 30;
-	#if( -f Encode::encode('Shift-JIS', $dirFilename) ){
-	#if( -f encode('UTF-8', $dirFilename) ){
-	#if( -f decode('UTF-8', $dirFilename) ){
-	if( -f $dirFilename ){
+	#if( -f $fileName ){
+	#if( -f $dirFilename ){
+	if( -f $shiftJIS->encode($dirFilename) ){
+	#if( -f $shiftJIS->decode($dirFilename) ){
+	#if( -f $utf8->decode($dirFilename) ){
+	#if( -f $utf8->encode($dirFilename) ){
 		$workBook = $excel->Workbooks->Open( $dirFilename );
 	}
 	else{
-		say "ƒtƒ@ƒCƒ‹‚ğŒ©‚Â‚¯‚ç‚ê‚È‚¢($dirFilename)B";
+		print "ãƒ•ã‚¡ã‚¤ãƒ«ã‚’è¦‹ã¤ã‘ã‚‰ã‚Œãªã„";	# æ–‡å­—ã‚³ãƒ¼ãƒ‰ã‚’æ··åœ¨ã•ã›ã‚‹ã“ã¨ã«ãªã‚‹ãŸã‚ã€åˆ†ã‘ã‚‹å¿…è¦ãŒã‚ã‚‹ã€‚
+		say "($dirFilename)";
+		#say encode('UTF-8', "($dirFilename)");
 		return 0;
 	}
-	my $sheet = $workBook->Worksheets("—pŒêW");
-	say $sheet->Cells(1, 2)->{Value};	# ’PŒê
-	#say encode('Shift-JIS', $sheet->Cells(1, 2)->{Value});
+	my $sheet = $workBook->Worksheets("ç”¨èªé›†");
+	#say $sheet->Cells(1, 2)->{Value};	# å˜èª
+	my $ii;
+	for( $ii = 1; 12 > $ii; $ii++ ) {	# 1è¡Œç›®ã®Aåˆ—ã‹ã‚‰Kåˆ—ã®ã‚»ãƒ«ã‚’é †ã«èª­ã‚€ã€‚
+		my $hashTmp = $sheet->Cells(1, $ii);	# 1è¡Œã§å€¤ã®ä¸­èº«ã‚’è¦‹ã‚‹ã“ã¨ãŒã§ããªã„(ä¸ä¾¿)ã€‚
+		say $hashTmp->{Value};
+	}
 	$workBook->Close();
 	$excel->Quit();
 }
 &asakunoExcel(@ARGV);
 
 
-say "ˆÈãB"
-#	¡‚Ü‚Å‚ÌƒvƒƒOƒ‰ƒ€‚ÆˆÙ‚È‚é‚Ì‚ÍAƒtƒ@ƒCƒ‹‚Ì•¶šƒR[ƒh‚ğ•Ï‚¦‚½‚±‚ÆB
-#												«
-# vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=Shift-JIS ft=perl noexpandtab:
+#say encode('utf-8', "ä»¥ä¸Šã€‚")
+say "ä»¥ä¸Šã€‚"
+# vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=perl noexpandtab:

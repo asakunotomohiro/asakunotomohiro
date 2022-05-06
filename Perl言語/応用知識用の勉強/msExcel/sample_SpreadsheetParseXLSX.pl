@@ -1,56 +1,65 @@
-package perlStudyMicrosoftExcel;
-$VERSION = "0.001";
+#package perlStudyMicrosoftExcel;
 use v5.24;
 use Spreadsheet::ParseXLSX;
-use Encode qw(encode decode);
 use Cwd;
+use File::Spec::Functions;
+#use utf8;
+use Encode;
 use strict;
+our $VERSION = "0.001";
 
-my $asakuno = "ÊúùÊù•ÈáéÊô∫Âçö";
-my @asakuno = qw( ÊúùÊù•Èáé Êô∫Âçö ÊúùÊù•ÈáéÊô∫Âçö );
+my $asakuno = "í©óàñÏíqîé";
+my @asakuno = qw( í©óàñÏ íqîé í©óàñÏíqîé );
 
-say "Â§ñÈÉ®„É¢„Ç∏„É•„Éº„É´„ÇíÁî®„ÅÑ„Åü„Éû„Ç§„ÇØ„É≠„ÇΩ„Éï„ÉàË£ΩÂìÅ„ÅÆ„Ç®„ÇØ„Çª„É´Êìç‰Ωú„ÄÇ";
+#binmode STDOUT, ':encoding(UTF-8)';
+#binmode STDERR, ':encoding(UTF-8)';
+#binmode STDOUT, ':encoding(Shift-JIS)';
+
+say "äOïîÉÇÉWÉÖÅ[ÉãÇópÇ¢ÇΩÉ}ÉCÉNÉçÉ\ÉtÉgêªïiÇÃÉGÉNÉZÉãëÄçÏ(sample_SpreadsheetParseXLSX.pl)ÅB";
 
 sub asakunoExcel() {
-	my $currentDir = Cwd::getcwd();
+	#my $currentDir = Cwd::getcwd();
 
-	my $fileName = '„É°„É¢YYYYMMDD.xlsx';				# xlsx„Éï„Ç°„Ç§„É´Âêç„ÄÇ
-	my $dirFilename = "$currentDir/dotfiles/$fileName";
-	#my $dirFilename = "$currentDir\\$fileName";
-	#my $dirFilename = "$currentDir/$fileName";
-	#say "$dirFilename";
-	#unless( -f $dirFilename ) {
-	my @files = glob "*.xlsx";
-	#say "@files";
-	say decode('cp932', "@files");
-	#say encode('cp932', "@files");
-	#say decode('sjis', "@files");	Wide character in say at test3.pl line 17.
-	#say decode('sjis', "@files");
-	#say encode('sjis', "@files");
-	#say encode('utf-8', "@files");
-	#say decode('utf-8', "@files");
-	#unless( -f $fileName ) {
-	#unless( -f decode('utf-8', $fileName) ) {
-	#unless( -f decode('sjis', $fileName) ) {
-	#unless( -f decode('cp932', $fileName) ) {
-	#unless( -f encode('cp932', $fileName) ) {
-	unless( -f encode('cp932', $dirFilename) ) {
-		#say "„Éï„Ç°„Ç§„É´„ÅåÂ≠òÂú®„Åó„Å™„ÅÑ(" . decode('utf-8', $dirFilename ) . ")„ÄÇ";
-		say "„Éï„Ç°„Ç§„É´„ÅåÂ≠òÂú®„Åó„Å™„ÅÑ(" . decode('cp932', $dirFilename ) . ")„ÄÇ";
+	my $fileName = 'ÉÅÉÇYYYYMMDD.xlsx';	# xlsxÉtÉ@ÉCÉãñºÅB
+	my $dirFilename = File::Spec->rel2abs( $fileName );
+	my $excelObj = Spreadsheet::ParseXLSX->new();	# ParseXLSXópÇÃÉCÉìÉXÉ^ÉìÉXê∂ê¨
+	my $utf8 = find_encoding('UTF-8');
+	my $shiftJIS = find_encoding('Shift-JIS');
+	#my $dirFilename = "$currentDir/dotfiles/$fileName";
+	#say decode('cp932', "@files");
+	if( -f $dirFilename ) {
+	#if( -f $shiftJIS->encode($dirFilename) ) {
+	#if( -f $shiftJIS->decode($dirFilename) ) {
+	#if( -f $utf8->encode($dirFilename) ) {
+	#if( -f $utf8->decode($dirFilename) ) {
+		say "ÉtÉ@ÉCÉãÇ†ÇË($dirFilename)ÅB";
+	}
+	else{
+		print "ÉtÉ@ÉCÉãÇ™ë∂ç›ÇµÇ»Ç¢";
+		say "($dirFilename)";
 		return;
 	}
-	my $excelObj = Spreadsheet::ParseXLSX->new();	# ParseXLSXÁî®„ÅÆ„Ç§„É≥„Çπ„Çø„É≥„ÇπÁîüÊàê
 
-	#my $workBook = $excelObj->parse(decode('utf-8', $dirFilename));			# xlsx„Éï„Ç°„Ç§„É´Ë™≠„ÅøËæº„Åø
-	#my $workBook = $excelObj->parse(encode('utf-8', $dirFilename));			# xlsx„Éï„Ç°„Ç§„É´Ë™≠„ÅøËæº„Åø
-	#my $workBook = $excelObj->parse( $dirFilename );			# xlsx„Éï„Ç°„Ç§„É´Ë™≠„ÅøËæº„Åø
-	my $workBook = $excelObj->parse(encode('cp932', $dirFilename));			# xlsx„Éï„Ç°„Ç§„É´Ë™≠„ÅøËæº„Åø
-	say "„Éï„Ç°„Ç§„É´ÂêçÔºö" . decode('cp932', $workBook->get_filename() );
+	my $workBook = $excelObj->parse( $dirFilename );	# xlsxÉtÉ@ÉCÉãì«Ç›çûÇ›
+	#my $workBook = $excelObj->parse( $shiftJIS->encode($dirFilename) );	# xlsxÉtÉ@ÉCÉãì«Ç›çûÇ›
+	#print "ÉtÉ@ÉCÉãñºÅF";
+	#say $workBook->get_filename;
 
-	for my $sheet ( $workBook->worksheets() ) {			# worksheet„Ç™„Éñ„Ç∏„Çß„ÇØ„ÉàÂèñÂæó
-		if( $sheet->get_name eq decode('utf-8', "5W1H") ) {
-			# ÊåáÂÆö„Ç∑„Éº„Éà„Å´Èôê„Çä„ÄÅ„Åù„ÅÆ„Ç∑„Éº„Éà„Åã„ÇâÂÄ§„ÇíË™≠„ÅøËæº„ÇÄ„ÄÇ
-			&getExcelCellDATA($sheet);				# „Çª„É´ÂÜÖ„ÅÆ„Éá„Éº„ÇøË°®Á§∫„ÄÇ
+	for my $sheet ( $workBook->worksheets() ) {			# worksheetÉIÉuÉWÉFÉNÉgéÊìæ
+		#say "ÉVÅ[ÉgñºÅF" . $sheet->get_name;
+		#print "ÉVÅ[ÉgñºÅF";
+		#say $sheet->get_name;
+		say "ÉVÅ[ÉgñºÅF" . $shiftJIS->encode($sheet->get_name);
+		#if( $sheet->get_name eq decode('utf-8', "5W1H") ) {
+		if( $sheet->get_name eq $shiftJIS->decode("ópåÍèW") ) {
+		#if( $sheet->get_name eq "ópåÍèW" ) {
+			#&getExcelCellDATA($sheet);				# ÉZÉãì‡ÇÃÉfÅ[É^ï\é¶ÅB
+			for( my $ii = 0; 12 > $ii; $ii++ ) {	# 1çsñ⁄ÇÃAóÒÇ©ÇÁKóÒÇÃÉZÉãÇèáÇ…ì«ÇﬁÅB
+				my $cell = $sheet->get_cell(0, $ii);
+				#say $shiftJIS->encode($cell->value);
+				#say $cell->value;
+				say $shiftJIS->encode($sheet->get_cell(0, $ii)->value);
+			}
 		}
 		else{
 			next;
@@ -59,18 +68,16 @@ sub asakunoExcel() {
 }
 
 sub getExcelCellDATA() {
-	# ÊåáÂÆö„ÅÆ„Çª„É´„Éá„Éº„Çø„ÇíË™≠„ÅøËæº„Åø„ÄÅË°®Á§∫„Åô„Çã„ÄÇ
 	my $sheet = shift;
 
-	say "Sheet name : " . Encode::encode('utf-8', $sheet->get_name());	# Sheet name : 5W1H	‚Üê‚òÜ„Ç∑„Éº„ÉàÂêç
+	#say "Sheet name : " . Encode::encode('utf-8', $sheet->get_name());	# Sheet name : 5W1H	Å©ÅôÉVÅ[Égñº
 
 	my $cell = $sheet->get_cell(1, 2);
-	say Encode::encode('utf-8', $cell->value());	# ÊÑèÂë≥„Ç§„Éü
-	#	my $cell = $sheet->get_cell(6, 4);
-	#	say Encode::encode('utf-8', $cell->value());
+	say Encode::encode('utf-8', $cell->value());	# à”ñ°ÉCÉ~
+	#say $cell->value();	# à”ñ°ÉCÉ~
 }
 &asakunoExcel(@ARGV);
 
 
-say "‰ª•‰∏ä„ÄÇ"
-# vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=perl noexpandtab:
+say "à»è„ÅB"
+# vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=cp932 ft=perl noexpandtab:

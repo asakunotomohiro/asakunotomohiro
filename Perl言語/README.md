@@ -15457,7 +15457,7 @@ foreach my $row ( @$tabledata ) {
 
 きっとMacではどれも動きそうにない。  
 そもそもMS-Office入れていないのだから動くわけないのだが・・・それとは別に、オフィス本体を入れている場合にモジュールを導入することで同じように動かせるのだろうか。  
-だったらうれしいな。  
+だったらうれしいな(MacにMS-Office入れる気は無いけど)。  
 
 
 <a name="practicalusemsExcelwinold"></a>
@@ -15525,32 +15525,46 @@ foreach my $row ( @$tabledata ) {
   * オプション名：_NewEnum  
   * オプション名：_Unique  
 
+<details><summary>読み取りのみのプログラム例）</summary>
+
 以下、サンプルプログラム）
 ```perl
 use v5.24;
 use Win32::OLE qw(in with CP_UTF8);
 use Win32::OLE::Const 'Microsoft Excel';
-use File::Spec::Functions;
+use Cwd;
 use Encode;
+use utf8;
 use strict;
+
+binmode STDOUT, ':encoding(UTF-8)';
+binmode STDERR, ':encoding(UTF-8)';
 
 sub excelRead() {
 	my $workBook;
+	my $currentDir = Cwd::getcwd();
 
 	my $excel = Win32::OLE->new('Excel.Application', 'Quit') or die "cannot get active excel!";
-	Win32::OLE->Option(CP=>CP_UTF8, Warn=>3 );	#	←☆これが必須になったが、これは何をしている？
-	my $fileName = 'メモYYYYMMDD.xlsx';				# xlsxファイル名。
-	my $dirFilename = encode('Shift-JIS', File::Spec->rel2abs( $fileName ));
+	Win32::OLE->Option(CP=>CP_UTF8, Warn=>3 );	←☆これが必須になったが、これは何をしている？
+	my $fileName = 'メモYYYYMMDD.xlsx';	# xlsxファイル名。
+	my $dirFilename = "$currentDir/$fileName";
+	my $utf8 = find_encoding('UTF-8');
+	my $shiftJIS = find_encoding('Shift-JIS');
 
-	if( -f $dirFilename ){
+	if( -f $shiftJIS->encode($dirFilename) ){
 		$workBook = $excel->Workbooks->Open( $dirFilename );
 	}
 	else{
-		say "ファイルを見つけられない($dirFilename)。";
+		print "ファイルを見つけられない($dirFilename)";
 		return 0;
 	}
 	my $sheet = $workBook->Worksheets("用語集");
-	say $sheet->Cells(1, 2)->{Value};	# 単語	←☆ワイドキャラクタ
+	my $ii = 1;
+	for( my $hashTmp = $sheet->Cells(1, $ii); $hashTmp->{Value} ne ""; $ii++ ) {
+		# 1行目のA列から1列づつ右にづれてセル内容を表示する(連続することが前提であり、空セルになったった時点で処理を抜ける)。
+		$hashTmp = $sheet->Cells(1, $ii);
+		say $hashTmp->{Value};
+	}
 	$workBook->Close();
 	$excel->Quit();
 }
@@ -15559,6 +15573,128 @@ sub excelRead() {
 他のモジュールでは、エンコードとデコードを駆使する必要があり、投げ出した。  
 そして、純正品(?)に戻ってきたのだが、やっぱり必要だった。  
 それでもある程度は少ないが。  
+
+</details>
+
+<details><summary>別名保存のプログラム例）</summary>
+
+```perl
+use v5.24;
+use Win32::OLE qw(in with CP_UTF8);
+use Win32::OLE::Const 'Microsoft Excel';
+use Cwd;
+use Encode;
+use utf8;
+use strict;
+
+binmode STDOUT, ':encoding(UTF-8)';
+binmode STDERR, ':encoding(UTF-8)';
+
+sub excelRead() {
+	my $workBook;
+	my $currentDir = Cwd::getcwd();
+
+	my $excel = Win32::OLE->new('Excel.Application', 'Quit') or die "cannot get active excel!";
+	Win32::OLE->Option(CP=>CP_UTF8, Warn=>3 );	←☆これが必須になったが、これは何をしている？
+	my $fileName = 'メモYYYYMMDD.xlsx';	# このファイルを開く。
+	my $dirFilename = "$currentDir/$fileName";
+	my $utf8 = find_encoding('UTF-8');
+	my $shiftJIS = find_encoding('Shift-JIS');
+
+	if( -f $shiftJIS->encode($dirFilename) ){
+		$workBook = $excel->Workbooks->Open( $dirFilename );
+	}
+	else{
+		print "ファイルを見つけられない($dirFilename)";
+		return 0;
+	}
+	my $sheet = $workBook->Worksheets("用語集");	# このシート内容を読み込む。
+	my $ii = 1;
+	say "以下、Excel内容。";
+	for( my $hashTmp = $sheet->Cells(1, $ii); $hashTmp->{Value} ne ""; $ii++, $hashTmp = $sheet->Cells(1, $ii) ) {
+		say "\t$hashTmp->{Value}";
+	}
+	say "以下、書き換え。";
+	my @write = qw(本日は 晴天 なり。);
+	my $newfile = "new_$fileName";	# 別名保存時のファイル名。
+	while( my( $ii, $value) = each @write ) {
+		$sheet->Cells(1, $ii+1)->{Value} = "<$value>";
+	}
+	$ii = 1;
+	for( my $hashTmp = $sheet->Cells(1, $ii); $hashTmp = $sheet->Cells(1, $ii), $hashTmp->{Value} ne ""; $ii++ ) {	←☆こんなfor文が出来るんだね(,記号はどの論理演算子にあたるのだろうか)。
+		say "\t$hashTmp->{Value}";
+	}
+	$excel->{DisplayAlerts} = 0;	# 上書き保存の問い合わせをせずに上書く。
+	$workBook->SaveAs($newfile);
+	$excel->{DisplayAlerts} = 1;
+	$workBook->Close();
+	$excel->Quit();
+	say "以上。";
+}
+&excelRead();
+```
+
+</details>
+
+<details><summary>上書き保存のプログラム例）</summary>
+
+```perl
+use v5.24;
+use Win32::OLE qw(in with CP_UTF8);
+use Win32::OLE::Const 'Microsoft Excel';
+use Cwd;
+use Encode;
+use utf8;
+use strict;
+
+binmode STDOUT, ':encoding(UTF-8)';
+binmode STDIN, ':encoding(UTF-8)';
+binmode STDERR, ':encoding(UTF-8)';
+
+sub excelRead() {
+	my $currentDir = Cwd::getcwd();
+
+	Win32::OLE->Option(CP=>CP_UTF8, Warn=>3 );
+	my $excel = Win32::OLE->new('Excel.Application', 'Quit') or die "cannot get active excel!";
+	my $fileName = 'メモYYYYMMDD.xlsx';	# 既存ファイルそして、上書き保存ファイルでもある。
+	my $dirFilename = "$currentDir/$fileName";
+	my $shiftJIS = find_encoding('Shift-JIS');
+
+	$dirFilename = $shiftJIS->encode($dirFilename);	# SJISになったまま作業を継続するため、正規表現や比較演算子に使う場合は、utf8に戻す必要がある。
+	unless( -f $dirFilename ) {
+		print "ファイルを見つけられない($dirFilename)";
+		return 0;
+	}
+	my $workBook = $excel->Workbooks->Open( $dirFilename );
+	my $sheet = $workBook->Worksheets("用語集");
+	my @write = qw(本日は 晴天 なり。);
+	my $newfile = "new_$fileName";
+	while( my( $ii, $value) = each @write ) {
+		say $sheet->Cells(1, $ii+1)->{Value};	# 書き換え前の値を出力。
+		$sheet->Cells(1, $ii+1)->{Value} = "<$value>";	# 書き換え。
+	}
+	say "-" x 30;
+	my $read = $sheet->Cells(1, 1)->{Value};
+	for( my $ii = 2; $read ne ""; $ii++ ) {
+		say $read;	# 書き換えられたか確認。
+		$read = $sheet->Cells(1, $ii)->{Value};
+	}
+	$excel->{DisplayAlerts} = 0;	# 上書き保存の問い合わせをせずに上書く。
+	#$workBook->SaveAs($newfile);	別名保存。
+	$workBook->Save();	# 上書き保存。
+	$workBook->Close();
+	$excel->{DisplayAlerts} = 1;
+	$excel->Quit();
+	say "以上。";
+}
+&excelRead();
+```
+文字コードの扱いは、相変わらず難しい。  
+Perl7では、普通に多バイト文字を何もせずに使えるようになって欲しい。  
+しかし、Unicodeのセマンティクスは含めないこが絶対的に決まっているようだ。  
+それがどういう意味か分かってないけど。  
+
+</details>
 
 
 <a name="practicalusemsExcelwinoldprogidtable"></a>
@@ -15793,12 +15929,62 @@ sub getExcelCellDATA() {
 ```
 私には使いこなせない。  
 エンコードとデコードの組み合わせとか無理。  
+何より、末尾にゴミが付くのは勘弁願いたい。  
+
+<details><summary>簡易プログラム</summary>
+
+以下、既存のExcelファイルの読み込み。
+```terminal
+use v5.24;
+use Spreadsheet::ParseXLSX;
+use Encode qw(encode decode find_encoding);
+use Cwd;
+use strict;
+
+sub excelXLSX() {
+	my $currentDir = Cwd::getcwd();
+
+	my $fileName = 'メモYYYYMMDD.xlsx';	# xlsxファイル名。
+	my $dirFilename = "$currentDir/$fileName";
+	my $excelObj = Spreadsheet::ParseXLSX->new();	# ParseXLSX用のインスタンス生成
+	my $utf8 = find_encoding('UTF-8');
+	my $shiftJIS = find_encoding('Shift-JIS');
+	unless( -f $dirFilename ) {
+		print "ファイルが存在しない";
+		say "($dirFilename)";
+		return;
+	}
+
+	my $workBook = $excelObj->parse( $dirFilename );	# xlsxファイル読み込み
+	for my $sheet ( $workBook->worksheets() ) {			# worksheetオブジェクト取得
+		say "シート名：" . $shiftJIS->encode($sheet->get_name);
+		if( $sheet->get_name eq $shiftJIS->decode("用語集") ) {	←☆こんなところでもデコード。
+			for( my $ii = 0; 12 > $ii; $ii++ ) {	# 1行目のA列からK列のセルを順に読む。
+				#my $cell = $sheet->get_cell(0, $ii);
+				#say $shiftJIS->encode($cell->value);	←☆分割しても出力可能。
+				say $shiftJIS->encode( $sheet->get_cell(0, $ii)->value );
+			}
+		}
+		else{
+			next;
+		}
+	}
+}
+&excelXLSX();
+```
+※UTF8プラグマはない及び、ファイルのエンコードはShift-JIS。  
+
+どんなにこねくり回そうが、エンコード問題はついて回る。  
+そして、このモジュール固有の問題として、振り仮名も末尾について回る。  
+使い物にならない。  
+
+</details>
 
 
 <a name="practicalusemsExcelparseXLSXMethod"></a>
 ##### メソッド
 
-数年前に、日本語が入力されているセル内容は、振り仮名が末尾に付くようだった。  
+日本語が入力されているセル内容は、振り仮名が末尾に付くようだった。  
 それは、今でも変わらない(5年以上も前からある問題なのに解決されていない)。  
 
 * 一覧  
