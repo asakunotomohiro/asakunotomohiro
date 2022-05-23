@@ -17134,6 +17134,39 @@ sub widget() {
 本ウィジェットは、ウィジェットの内容を一度に表示できない場合に用いられる。  
 水平方向もしくは垂直方向に動かしながら表示できる。  
 
+写真(スクリーンショット)を掲載することが出来ないため、図で示す。  
+```text
+←-----|-----→
+```
+
+* 図の説明(もどき)  
+  * 矢印(**←→**)になっている部分が矢印を表す。  
+  * 横棒線(**-**)がトラフ(trough)と言われる窪んだ部分を表す。  
+  * 縦棒線(**|**)がスライダを表し、これをトラフ部分内で移動させる。  
+
+矢印かスライダを用いてスクロールするのだが、移動距離はウィジェットに依存する。  
+
+* 設置可能なウィジェット。  
+  ※これ以外にもあることだろう。  
+  * [テキストウィジェット](#practicaluseTkwidgetscompendiumnormaltext)  
+  * [リストボックスウィジェット](#practicaluseTkwidgetscompendiumnormallistbox)  
+  * [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)  
+  * [エントリ](#practicaluseTkwidgetscompendiumnormalentry)  
+  * [タイルフレームロール](#practicaluseTkwidgetscompendiumnormaltiler)  
+  * [階層構造](#practicaluseTkwidgetscompendiumnormalhierarchicalstructure)の列リストツリー  
+  * ghostview  
+    これだけが唯一把握できていない。  
+
+* 設置可能な場所。  
+  以下を組み合わせることもできる。  
+  * 右辺  
+    一般的。  
+  * 下辺  
+    一般的。  
+  * 左辺  
+  * 上辺  
+
+
 プログラム例は、[キャンバスウィジェット](#practicaluseTkwidgetscompendiumnormalcanvas)・[テキストウィジェット](#practicaluseTkwidgetscompendiumnormaltext)・[タイルフレームロールウィジェット](#practicaluseTkwidgetscompendiumnormaltiler)・[笊リストウィジェット](#practicaluseTkwidgetscompendiumnormaltlist)に今回のウィジェットを利用している。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
