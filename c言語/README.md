@@ -2573,6 +2573,27 @@ int main() {
 ```
 当たり前だが、配列の長さが固定長になっているため、上記の**abcdefg**では14バイトほどがもったいない。  
 
+以下、改良版。
+```c
+int main() {
+	char *hoge[] = {
+			"abcdefg",
+			"本日は晴天なり。",
+			"ABCDEFG",
+		};
+	printf("%ld\n", sizeof(hoge)/sizeof(hoge[0]));	// 3
+	for( int ii = 0; 3 > ii; ii++ ) {
+		printf("%s\n", hoge[ii]);
+		// 以下、出力結果。
+		//		abcdefg
+		//		本日は晴天なり。
+		//		ABCDEFG
+	}
+
+	return 0;
+}
+```
+
 
 <a name="practicalusePointerlikelywinner"></a>
 ### ポインタ
