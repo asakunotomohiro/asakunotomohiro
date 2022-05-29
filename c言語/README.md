@@ -2464,6 +2464,7 @@ TCP/IPで接続する場合のgetpeername・getsocknameは、IPアドレスと�
 * 目次  
   * [多次元配列](#practicalusePointerMultidimensionalarray)  
     * 2次元配列までは[基礎知識5種類](#arrangement配列)にある。  
+    * [文字列](#practicalusePointerMultidimensionalarraystring)  
   * [ポインタ](#practicalusePointerlikelywinner)  
 
 
@@ -2474,7 +2475,7 @@ TCP/IPで接続する場合のgetpeername・getsocknameは、IPアドレスと�
 ※この場合は、5個分の要素がすべて0クリアされる。  
 
 多次元配列  
-2次元配列の様式：`データ型 配列名[配列要素数1][配列要素数2] = {{値1-1, 値1-2, ・・・}, {値2-1, 値2-2, ・・・} };`  
+2次元配列の様式：`データ型 配列名[行の要素数][列の要素数] = {{列値1-1, 列値1-2, ・・・}, {列値2-1, 列値2-2, ・・・} };`  
 例）`int hoge[3][4];`  
 このときの初期化方法は、上記の様式のように、区切らずに代入もできる。  
 そして、初期化する場合は、1つ目の要素数を省略できる。  
@@ -2548,6 +2549,29 @@ int main()
 	return 0;
 }
 ```
+
+
+<a name="practicalusePointerMultidimensionalarraystring"></a>
+#### 多次元配列での文字列の扱い
+文字列の場合は、列の部分が文字数になる。  
+
+2次元配列の様式：`データ型 配列名[文字列段落数][最大文字数] = {"abc", "defg", }`  
+以下、簡易文字列代入プログラム例）
+```c
+int main() {
+	char hoge[][21] = {	←☆文字の長さと最低要素数があっていないように思うが？
+			"abcdefg",
+			"本日は晴天なり",
+		};
+	for( int ii = 0; 2 > ii; ii++ ) {
+		printf("文字列：%s\n", hoge[ii]);
+		// 以下、出力結果。
+		//		文字列：abcdefg
+		//		文字列：本日は晴天なり
+	}
+}
+```
+当たり前だが、配列の長さが固定長になっているため、上記の**abcdefg**では14バイトほどがもったいない。  
 
 
 <a name="practicalusePointerlikelywinner"></a>
