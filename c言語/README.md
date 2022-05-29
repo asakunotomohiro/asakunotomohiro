@@ -112,6 +112,7 @@ $
 一応コンパイルが通り、実行できるのだが、ワーニングが出るのはちょっとな・・・。  
 お守り変わりにして使わない発言した直後に使うのもどうかと思ったが、普通のプログラムの掲載がK&R本だけだったよ。  
 
+
 <a name="algorithmbonusHelloWorld"></a>
 #### おまけ。
 以下の戻り値無し版もだめだった。
@@ -129,6 +130,7 @@ $
 
 </details>
 
+
 <a name="algorithmTextbookLearnedinPythonBook"></a>
 ## 「[Pythonで学ぶアルゴリズムの教科書](https://book.impress.co.jp/books/1120101024)」
 本の概要。  
@@ -138,11 +140,11 @@ $
 
 ※プログラミングに使う基礎知識を統一する(簡単に済ませられる量に絞り込む)。  
 * 基礎知識5種類  
-  * [x] [変数](#variable変数sub)  
-  * [x] [配列](#arrangement配列sub)  
-  * [x] [条件分岐](#Conditional条件分岐sub)  
-  * [x] [繰り返し](#repetition繰り返しsub)  
-  * [x] [関数](#function関数sub)  
+  * [x] [変数](#variable変数)  
+  * [x] [配列](#arrangement配列)  
+  * [x] [条件分岐](#Conditional条件分岐)  
+  * [x] [繰り返し](#repetition繰り返し)  
+  * [x] [関数](#function関数)  
 
 </details>
 
@@ -162,6 +164,7 @@ $
   * Appendix 3 Pythonの記述ルール
 
 <details><summary>基礎知識5種類の作業手順</summary>
+
 
 <a name="algorithmSpecificBasicKnowledge"></a>
 ## 具体的な基礎知識
@@ -200,6 +203,7 @@ $
 
 <details><summary>アルゴリズム問題解決の作業手順</summary>
 
+
 <a name="algorithmSpecificAlgorithmPreSolvingProcedure"></a>
 ## 具体的なアルゴリズム問題解決前手順
 基礎知識5種類を勉強するのと同じように、アルゴリズムの勉強にも以下の手順で進める。  
@@ -236,6 +240,7 @@ $
 * 基礎知識5種類の範囲を広げる  
   * [ ] [変数](#practicaluseVariable変数)  
   * [ ] [配列](#practicaluseArrangement配列)  
+    多次元配列は[ポインタ](#practicalusePointer)として扱う。  
   * [ ] [条件分岐](#practicaluseConditional条件分岐)  
   * [ ] [繰り返し](#practicaluseRepetition繰り返し)  
   * [ ] [関数](#practicaluseFunction関数)  
@@ -247,6 +252,7 @@ $
 
 * [応用知識](#appliedknowledge)  
   * [ ] [ポインタ・リファレンス](#practicalusePointer)  
+    ※多次元配列含む。  
   * [ ] [NULL・nil](#practicaluseNull)  
   * [ ] [ハッシュ(連想配列)](#practicaluseHash)  
   * [ ] [ファイル操作](#practicaluseFileoperation)  
@@ -275,7 +281,7 @@ $
 特別な断りが無ければ、**stdio.h**をインクルードしていることとする。  
 
 
-<a name="variable変数sub"></a>
+<a name="variable変数"></a>
 <details><summary>実際の変数の勉強</summary>
 
 ### 変数
@@ -308,6 +314,7 @@ $
   * [型変換(キャスト)方法](#subVariable6)  
     * [x] 明示変換  
 
+
 <a name="subVariable1"></a>
 #### 変数
 様式：
@@ -335,6 +342,7 @@ int main(void)
 となる。  
 そして、前半4つは任意だ。  
 
+
 <a name="subVariable2"></a>
 #### 変数への代入方法及び変数の利用
 様式：
@@ -359,6 +367,7 @@ int main(void)
 	printf("egoh = %f\n", egoh);	// egoh = 139.689502
 }
 ```
+
 
 <a name="subVariable4"></a>
 #### データ型
@@ -393,6 +402,7 @@ C言語の場合、string型がないため、char型で代用する。
 * 真偽型  
 `true`：`1`  
 `false`：`0`  
+
 
 <a name="subVariable5"></a>
 #### 変数値を使った計算方法
@@ -429,6 +439,7 @@ int_hoge = (int)float_hoge;	// エラーなくキャストが出来た(float ⇒
 printf("int：%d\n", int_hoge);	// int：2021
 ```
 
+
 <a name="subVariable999"></a>
 #### 変数での説明しない項目。
 
@@ -458,6 +469,7 @@ printf("int：%d\n", int_hoge);	// int：2021
 
 * 関数を変数に代入  
 * 関数を引数に使う  
+
 
 ##### 定数
 ない。  
@@ -507,6 +519,7 @@ int main(void)
 実際に書き換えるプログラムを作ってしまうため、かなり気をつける必要がある。  
 ポインタ型の変数は、普通main関数ではない呼び出し先の関数の引数などで宣言していることが多い。
 実際、実体が必要ない使い方をする場合は、わざわざ実体を渡してメモリを圧迫させたくない場合にポインタ(参照)渡しをするため、定数のできそこない宣言をすることは往々にしてあるだろう。  
+
 
 ##### データ型
 * 整数型  
@@ -575,6 +588,7 @@ int main(void)
 
 C99に限り、\<stdbool.h\>にて、bool型を使えるようだ。  
 
+
 ##### リテラル
 C言語にはリテラルという言葉はないようだな。  
 実体はあるようだが・・・。  
@@ -603,8 +617,10 @@ C言語では、[文字列リテラル](https://docs.oracle.com/cd/E19957-01/805
 c++を含んだC言語での[整数リテラル](https://www.ibm.com/docs/ja/xl-c-and-cpp-aix/11.1.0?topic=SSGH3R_11.1.0/com.ibm.xlcpp111.aix.doc/language_ref/lit_integer.html)  
 c++を含んだC言語での[浮動小数点リテラル](https://www.ibm.com/docs/ja/xl-c-and-cpp-aix/11.1.0?topic=SSGH3R_11.1.0/com.ibm.xlcpp111.aix.doc/language_ref/lit_fltpt.html)  
 
+
 ###### IBMによる「[リテラル](https://www.ibm.com/docs/ja/xl-c-and-cpp-aix/11.1.0?topic=SSGH3R_11.1.0/com.ibm.xlcpp111.aix.doc/language_ref/lit.html)」の定義
 > リテラル とは、プログラム内で使われる、変更できない値のことです。  
+
 
 ##### 演算子
 * 算術演算子  
@@ -692,7 +708,7 @@ c++を含んだC言語での[浮動小数点リテラル](https://www.ibm.com/do
 
 </details>
 
-<a name="arrangement配列sub"></a>
+<a name="arrangement配列"></a>
 <details><summary>実際の配列の勉強</summary>
 
 ### 配列
@@ -707,12 +723,14 @@ c++を含んだC言語での[浮動小数点リテラル](https://www.ibm.com/do
         [x] 添え字とは。  
   * [x] [配列への追加方法](#subArrangement2)  
   * [x] [二次元配列の宣言方法](#subArrangement3)  
+    多次元配列は、[ポインタ](#practicalusePointer)扱いとする。  
 
 
 <a name="subArrangement1"></a>
 #### 配列
 様式：
 `データ型 配列名[配列要素数];`  
+
 
 <a name="subArrangement2"></a>
 #### 配列への追加方法
@@ -743,6 +761,7 @@ int main(void)
 }
 ```
 
+
 #### 配列への文字列追加方法
 様式：
 ```c
@@ -757,6 +776,7 @@ char 配列名[配列要素数][配列要素数];
 strcpy(配列名[0], "代入したい文字列");
 strcpy(配列名[1], "代入したい文字列");
 ```
+
 
 <a name="subArrangement3"></a>
 #### 二次元配列の宣言方法
@@ -790,6 +810,7 @@ int main(void)
 }
 ```
 
+
 <a name="subArrangement999"></a>
 #### 配列での説明しない項目。
 
@@ -819,7 +840,7 @@ int main(void)
 
 </details>
 
-<a name="Conditional条件分岐sub"></a>
+<a name="Conditional条件分岐"></a>
 <details><summary>実際の条件分岐の勉強</summary>
 
 ### 条件分岐
@@ -840,6 +861,7 @@ int main(void)
     * [x] 以上(`>=`)  
     * [x] 以下(`<=`)  
 
+
 <a name="subConditional1"></a>
 #### 条件分岐
 様式：
@@ -858,6 +880,7 @@ else {
 }
 ```
 
+
 <a name="subConditional2"></a>
 #### 論理演算子(ド・モルガンの法則)
 
@@ -870,6 +893,7 @@ else {
 そのため、`&&`の場合であれば、左辺が偽であれば右辺は評価しない。
 そして、`||`の場合は、左辺が真であれば右辺は評価しない。  
 
+
 <a name="subConditional3"></a>
 #### 比較演算子
 
@@ -881,6 +905,7 @@ else {
 |`<`|より小さい||
 |`>=`|以上||
 |`<=`|以下||
+
 
 <a name="subConditional999"></a>
 #### 条件分岐での説明しない項目。
@@ -910,7 +935,7 @@ else {
 
 </details>
 
-<a name="repetition繰り返しsub"></a>
+<a name="repetition繰り返し"></a>
 <details><summary>実際の繰り返しの勉強</summary>
 
 ### 繰り返し
@@ -937,6 +962,7 @@ C99規格以降であれば、初期化部分で変数の宣言が行える(例�
 様式：
 `while ( 式 ) 処理;`  
 
+
 <a name="subRepetition2"></a>
 ##### 指定回数条件での繰り返し：for( 条件式 )
 様式：
@@ -962,6 +988,7 @@ hoge：0	2回目
 hoge：0	3回目
 hoge：0	4回目
 ```
+
 
 <a name="subRepetition3"></a>
 ##### 指定回数条件での繰り返し：拡張for命令
@@ -1084,7 +1111,7 @@ while (1) {
 
 </details>
 
-<a name="function関数sub"></a>
+<a name="function関数"></a>
 <details><summary>実際の関数の勉強</summary>
 
 ### 関数
@@ -1378,6 +1405,7 @@ int hogefunc(int hoge[], int size) {
   [ ] [迷路を解く過程を描く。](#drawTheProcessOfSolvingTheMazeChapter8)  
   [ ] [アルゴリズムを使い分ける。](#useDifferentAlgorithmsChapter8)  
   [ ] [マンデルブロー集合を描こう。](#letsDrawTheMandelbrotSetChapter8)  
+
 
 <a name="developProgrammingSkillsOverviewChapter2"></a>
 ### プログラミングの力を養う
@@ -2381,6 +2409,7 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 
 * 応用部分  
   * [ ] [ソケット通信(TCP/IP)](#practicalusesqltcpipprotocol)  
+  * [ ] [ポインタ・リファレンス](#practicalusePointer)  
 
 
 <a name="practicalusesqltcpipprotocol"></a>
@@ -2424,6 +2453,18 @@ TCP/IPと呼ぶ通信プロトコルを利用するためにソケット(Socket)
 
 socketで得られるハンドラは、通常のファイルディスクリプタとして扱えるため、**close**により終了する。  
 TCP/IPで接続する場合のgetpeername・getsocknameは、IPアドレスとポート番号を取得できる。  
+
+</details>
+
+<a name="practicalusePointer"></a>
+<details><summary>応用知識-ポインタ・リファレンス・多次元配列</summary>
+
+ポインタに特化した解説をするが、C言語では配列・関数・文字列なども含んでしまうため、厳密な切り分けが出来ない。  
+
+* 目次  
+  * 多次元配列  
+    * 2次元配列までは[基礎知識5種類](#arrangement配列)にある。  
+  * ポインタ  
 
 </details>
 
