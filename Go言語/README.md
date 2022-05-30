@@ -1153,7 +1153,7 @@ int型に収まらない桁数だと思うのに、普通に表示されるの�
   [x] [九九の式を出力する。](#outputTheMultiplicationTableChapter2)2022/01/27  
   [x] [素数を求める。](#findAPrimeNumberChapter2)2022/02/19  
   [x] [nの階乗を求める。](#findTheFactorialOfNChapter2)2022/05/03  
-  [ ] [エラトステネスの篩](#eratosthenesSieveChapter2)  
+  [ ] [エラトステネスの篩](#eratosthenesSieveChapter2)2022/05/30  
   [ ] [n進法を理解する。](#understandnAryNotationChapter2)  
 <a name="algorithmTextbookLearnedinPythonChapter3"></a>
 * [Chapter3 データ構造を学ぶ](#learnDataStructuresOverviewChapter3)  
@@ -1710,7 +1710,7 @@ func main() {
 また、その呼び出す仕組みの関数を再帰関数という。  
 
 以下、ルール2のプログラム。
-```c
+```go
 package main
 
 import "fmt"
@@ -1735,6 +1735,42 @@ func main() {
 
 <a name="eratosthenesSieveChapter2"></a>
 #### エラトステネスの篩
+効率よく[素数](#findAPrimeNumberChapter2)を求めることができるアルゴリズムのこと。  
+
+以下、篩いにかける表プログラム。
+```go
+package main
+
+import "fmt"
+
+func main() {
+	var count = 10;
+	for ii := 0; 100 > ii; ii++ {
+		fmt.Printf("%3d", ii);
+		count--;
+		if count == 0 {
+			fmt.Println("");
+			count = 10;
+		}
+	}
+}
+```
+やばい。  
+完全に飽きたのが分かるほど他のプログラムを流用している。  
+
+以下、出力結果。
+```terminal
+  0  1  2  3  4  5  6  7  8  9
+ 10 11 12 13 14 15 16 17 18 19
+ 20 21 22 23 24 25 26 27 28 29
+ 30 31 32 33 34 35 36 37 38 39
+ 40 41 42 43 44 45 46 47 48 49
+ 50 51 52 53 54 55 56 57 58 59
+ 60 61 62 63 64 65 66 67 68 69
+ 70 71 72 73 74 75 76 77 78 79
+ 80 81 82 83 84 85 86 87 88 89
+ 90 91 92 93 94 95 96 97 98 99
+```
 
 
 <a name="understandnAryNotationChapter2"></a>
