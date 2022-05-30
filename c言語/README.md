@@ -2597,6 +2597,29 @@ int main() {
 
 <a name="practicalusePointerlikelywinner"></a>
 ### ポインタ
+**ポインタ**とは、**アドレスを記憶する変数**のこと。  
+
+様式：`データ型 *ポインタ変数名;`  
+
+以下、プログラム例）
+```c
+int main()
+{
+	int hoge = 20220530;
+	int *phoge;
+
+	printf("hoge ：%d--->%p\n", hoge, &hoge);	// hoge ：20220530--->0x7ffee2109198
+	phoge = &hoge;
+	printf("phoge：%d--->%p\n", *phoge, phoge);	// phoge：20220530--->0x7ffee2109198
+
+	int boo = 20220601;
+	int *pboo = &boo;
+	printf("boo  ：%d--->%p\n", boo, &boo);	// boo ：20220601--->0x7ffee210918c
+	printf("pboo ：%d--->%p\n", *pboo, pboo);	// pboo：20220601--->0x7ffee210918c
+
+	return 0;
+}
+```
 
 </details>
 
