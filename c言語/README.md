@@ -2597,6 +2597,49 @@ int main() {
 
 <a name="practicalusePointerlikelywinner"></a>
 ### ポインタ
+**ポインタ**とは、**アドレスを記憶する変数**のこと。  
+
+様式：`データ型 *ポインタ変数名;`  
+
+以下、プログラム例）
+```c
+int main()
+{
+	int hoge = 20220530;
+	int *phoge;
+
+	printf("hoge ：%d--->%p\n", hoge, &hoge);	// hoge ：20220530--->0x7ffee2109198
+	phoge = &hoge;
+	printf("phoge：%d--->%p\n", *phoge, phoge);	// phoge：20220530--->0x7ffee2109198
+
+	int boo = 20220601;
+	int *pboo = &boo;
+	printf("boo  ：%d--->%p\n", boo, &boo);	// boo ：20220601--->0x7ffee210918c
+	printf("pboo ：%d--->%p\n", *pboo, pboo);	// pboo：20220601--->0x7ffee210918c
+
+	return 0;
+}
+```
+
+以下、文字列をポインタ扱いするプログラム。
+```c
+int main()
+{
+	char hoge[] = "today wow.";	←☆配列。
+	char *phoge = hoge;	←☆ポインタ変数に代入。
+	printf("通常変数出力　　：%s\n", hoge);	// today wow.
+	printf("通常ポインタ出力：%s\n", phoge);	// today wow.
+	printf("1文字出力：%c\n", *(phoge));	// t	←☆先頭文字。
+	printf("1文字出力：%c\n", *(phoge+1));	// o	←☆2文字目。
+	printf("1文字出力：%c\n", *(phoge+9));	// .	←☆後尾文字。
+	phoge++;	// インクリメント	←☆次の文字を指し示す。
+	printf("1文字出力：%c\n", *(phoge));	// o	←☆2文字目。
+	printf("1文字出力：%c\n", hoge[9]);	// .	←☆後尾文字(配列)。
+
+	return 0;
+}
+```
+多バイト文字はどうやって扱う？  
 
 </details>
 
