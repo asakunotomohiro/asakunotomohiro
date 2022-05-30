@@ -2621,6 +2621,26 @@ int main()
 }
 ```
 
+以下、文字列をポインタ扱いするプログラム。
+```c
+int main()
+{
+	char hoge[] = "today wow.";	←☆配列。
+	char *phoge = hoge;	←☆ポインタ変数に代入。
+	printf("通常変数出力　　：%s\n", hoge);	// today wow.
+	printf("通常ポインタ出力：%s\n", phoge);	// today wow.
+	printf("1文字出力：%c\n", *(phoge));	// t	←☆先頭文字。
+	printf("1文字出力：%c\n", *(phoge+1));	// o	←☆2文字目。
+	printf("1文字出力：%c\n", *(phoge+9));	// .	←☆後尾文字。
+	phoge++;	// インクリメント	←☆次の文字を指し示す。
+	printf("1文字出力：%c\n", *(phoge));	// o	←☆2文字目。
+	printf("1文字出力：%c\n", hoge[9]);	// .	←☆後尾文字(配列)。
+
+	return 0;
+}
+```
+多バイト文字はどうやって扱う？  
+
 </details>
 
 
