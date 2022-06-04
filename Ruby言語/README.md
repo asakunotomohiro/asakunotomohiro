@@ -14,6 +14,7 @@
 <a name="algorithmDevelopmentEnvironment"></a>
 ## 開発環境
 Macvimを使う予定。  
+ソースファイルの文字コードは、UTF-8を使う。  
 
 
 <a name="algorithmTextbookLearnedinPythonBook"></a>
@@ -133,18 +134,22 @@ $
 
   * プログラムファイルの拡張子：`*.rb`  
   * 実行方式：[インタプリタ言語](https://docs.ruby-lang.org/ja/3.0.0/doc/spec=2fintro.html)  
-  * 標準の文字コード(プログラムファイル)：  
-　　例）UTF-8(今時はこれに統一されている？)。  
-  * 文字コードの扱い：
+  * 標準の文字コード(プログラムファイル)：UTF-8  
+    もし、他の文字コードを使う場合は、明示指定が必須になる。  
+    指定方法：`# coding:cp932`など(ファイル行頭に記載)。  
+  * 改行コード：LF  
+  * 文字コードの扱い：UTF-8？  
 　　例）UTF-8・Unicode  
   * 文字区切り(行末記号)：[改行(行を続ける場合はセミコロン(`;`)区切り)](https://docs.ruby-lang.org/ja/3.0.0/doc/spec=2fprogram.html)  
   * インデント：フリーフォーマット？  
-  * 標準の出力関数：`print`  
+  * 標準の出力関数：`print`・`puts`  
+    関数の大小文字は区別するため、`Puts`は動かない。  
   * 標準のフォーマット関数：？  
 　　例）`printf`など。
 　　※必須記入項目ではなく、勉強途中での記載でも可とする。  
-  * 単数行コメント方法：`//`  
-  * 複数行コメント方法：ない？  
+  * 単数行コメント方法：`#`  
+  * 複数行コメント方法：`=begin 〜 =end`  
+    先頭文字として記述が必要(先頭にスペースなど付けてはならない)。  
 
 
 <a name="algorithmHelloWorld"></a>
