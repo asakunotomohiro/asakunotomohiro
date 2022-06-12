@@ -1897,6 +1897,10 @@ func main() {
 
 <a name="understandnAryNotationChapter2"></a>
 #### n進法を理解する。
+アルゴリズムとして勉強することではない。  
+普通の一般説明。  
+[ビット演算(`&`・`|`・`^`・`~`)](#learnBitwiseOperationsChapter4)は、別の機会。  
+※Go言語に2進数はない。  
 
 
 <a name="learnDataStructuresOverviewChapter3"></a>
