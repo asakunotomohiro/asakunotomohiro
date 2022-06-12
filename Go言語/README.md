@@ -1154,7 +1154,7 @@ int型に収まらない桁数だと思うのに、普通に表示されるの�
   [x] [素数を求める。](#findAPrimeNumberChapter2)2022/02/19  
   [x] [nの階乗を求める。](#findTheFactorialOfNChapter2)2022/05/03  
   [x] [エラトステネスの篩](#eratosthenesSieveChapter2)2022/05/30  
-  [ ] [n進法を理解する。](#understandnAryNotationChapter2)  
+  [ ] [n進法を理解する。](#understandnAryNotationChapter2)2022/06/12  
 <a name="algorithmTextbookLearnedinPythonChapter3"></a>
 * [Chapter3 データ構造を学ぶ](#learnDataStructuresOverviewChapter3)  
   今までに勉強した配列を発展させる。  
@@ -1901,6 +1901,50 @@ func main() {
 普通の一般説明。  
 [ビット演算(`&`・`|`・`^`・`~`)](#learnBitwiseOperationsChapter4)は、別の機会。  
 ※Go言語に2進数はない。  
+
+以下、プログラム(**Sprintf**利用)。
+```go
+package main
+
+import (
+	"fmt"
+	"strconv"
+)
+
+func main() { // "other declaration of main"と言うエラーが出ている。	←☆これは何？
+	var bin uint8 = 10        // 2進数用に値を代入
+	fmt.Printf("%d\n", bin)   // 10	←☆10進数表示。
+	fmt.Printf("%08b\n", bin) // 00001010	←☆2進数表示。
+
+	fmt.Println("以下、10進数を変換する。")
+	str := fmt.Sprintf("%b", bin)
+	fmt.Printf("2進数：%s\n", str) // 1010
+	str = fmt.Sprintf("%o", bin)
+	fmt.Printf("8進数：%s\n", str) // 12
+	str = fmt.Sprintf("%x", bin)
+	fmt.Printf("16進数：%s\n", str) // a
+}
+```
+
+以下、プログラム(**strconv.FormatInt**利用)。
+```go
+package main
+
+import (
+	"fmt"
+	"strconv"
+)
+
+func main() { // "other declaration of main"と言うエラーが出ている。	←☆今回も出るが、これは何？
+	fmt.Println("以下、10進数を変換する(第2弾)。")
+	str := strconv.FormatInt(10, 2)
+	fmt.Printf("2進数：%s\n", str) // 1010
+	str = strconv.FormatInt(10, 8)
+	fmt.Printf("8進数：%s\n", str) // 12
+	str = strconv.FormatInt(10, 16)
+	fmt.Printf("16進数：%s\n", str) // a
+}
+```
 
 
 <a name="learnDataStructuresOverviewChapter3"></a>
