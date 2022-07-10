@@ -3714,9 +3714,20 @@ sub hoge {
 汎用性を高める場合、限度を超える場合は使い勝手が低下してしまうため、設計をしっかり行い、役割と目的をしっかり認識して作成に取り組むこと。  
 **use**ステートメントにより、標準ディレクトリから探し出し、一致ファイルの内部コードを使えるようにする。  
 
+* 簡易目次  
+  * [ヘルプ利用方法](#practicaluseFunctionLibusehelp)  
+  * [Perlのプログラム実行順序](#practicaluseFunctionLibuseexecutionorder)  
+  * [OSごとにPathの読み替え](#practicaluseFunctionLibuseoscolonpath)  
+  * [モジュールの作成手順](#practicaluseFunctionLibusemodulecreation)  
+  * [グローバル配列変数](#practicaluseFunctionLibuseglobalarray)  
+  * [モジュール内のバージョン制御](#practicaluseFunctionLibuseversioninmodule)  
+
+
+<a name="practicaluseFunctionLibusehelp"></a>
 * モジュール  
   利用のためのヘルプ利用例）`perldoc File::Basename`  
 
+<a name="practicaluseFunctionLibuseexecutionorder"></a>
 * Perlのプログラム実行順序  
   ※以下、useでのファイル読み込み前提説明。  
   1. コンパイル  
@@ -3752,8 +3763,8 @@ sub hoge {
     催眠術だとか超スピードだとか、そんなチャチなもんじゃあ断じてねえ。
     もっと恐ろしいものの片鱗を味わったぜ・・・。
 
+<a name="practicaluseFunctionLibuseoscolonpath"></a>
 * OSごとに、**::** を適切なPathに置き換える。  
-  利用している最中の出来事に関係するため、開発に影響ない？  
   利用例）`use Database::Access::Control;`  
   以下のように書き換わる。  
   * Unix・Linux・OS/2  
@@ -3765,6 +3776,7 @@ sub hoge {
   * VMS  
     `[Database:Access]Control.pm`  
 
+<a name="practicaluseFunctionLibusemodulecreation"></a>
 * モジュールの作成手順  
   1. モジュールの配置場所の決定。  
      `~/Hoge/`など？  
@@ -3787,6 +3799,7 @@ sub hoge {
      `1;`  
      ※真になれば何でも構わないが、慣例的に**1**を使う(固定文字列と思うべし)。  
 
+<a name="practicaluseFunctionLibuseglobalarray"></a>
 * グローバル配列変数  
   * **@INC**  
     以下を変更もしくは、追加できる。  
@@ -3795,6 +3808,7 @@ sub hoge {
   * import文  
     **import**と言うサブルーチンから探し出し、使う。  
 
+<a name="practicaluseFunctionLibuseversioninmodule"></a>
 * モジュール内のバージョン制御  
   * 使うモジュールのバージョン指定。  
     `use Database::Access::Control 1.20;`  
@@ -3850,6 +3864,18 @@ sub xxxyyyzzz {
 呼び出し側のプログラムからパッケージを呼び出すことで使えるようになる？(`import パッケージ名;`)  
 しかし、それではパッケージ名を知っておく必要が出てくるため、オブジェクト指向の考え方から遠ざかる。  
 どうやって回避する？  
+
+作成例）  
+abc.pm  
+　　package def::ghi;  
+　　sub jkl() {};  
+
+呼び出し例）  
+main.pl  
+　　use abc;	←☆ファイル名を指定する。  
+　　def::ghi->jkl();	←☆パッケージ名及び関数名の組み合わせで使う。  
+
+※通常は、上記のように、ファイル名・パッケージ名を分けない。  
 
 
 #### useモジュールの実体
@@ -12440,27 +12466,27 @@ main();
 
 * オブジェクト指向理論5種類。  
   この5種類を把握することで、オブジェクト指向の大半を理解したと言い切れる(残りの少しを会得しづらいのだろう)。  
-  * **[オブジェクト(インスタンス)とは](#objectorientedPerl4894713004oneObject)**  
+  * [オブジェクト(インスタンス)とは](#objectorientedPerl4894713004oneObject)  
     データの特定・アクセス・修正・保護を行う手段の提供。  
-  * **[クラスとは](#objectorientedPerl4894713004oneClass)**  
+  * [クラスとは](#objectorientedPerl4894713004oneClass)  
     特定オブジェクトからのアクセス可能なデータ種類及びアクセス方法を記述したものの提供。  
-  * **[コンストラクタとは](#objectorientedPerl4894713004oneConstructor)**  
-  * **[デストラクタとは](#objectorientedPerl4894713004oneDestructor)**  
-  * **[メソッドとは](#objectorientedPerl4894713004oneMethod)**  
+  * [コンストラクタとは](#objectorientedPerl4894713004oneConstructor)  
+  * [デストラクタとは](#objectorientedPerl4894713004oneDestructor)  
+  * [メソッドとは](#objectorientedPerl4894713004oneMethod)  
     オブジェクトのデータに対するアクセス・修正・処理を行うための手段の提供。  
-  * **[継承とは](#objectorientedPerl4894713004oneInheritance)**  
+  * [継承とは](#objectorientedPerl4894713004oneInheritance)  
     オブジェクトの既存クラスにデータもしくはメソッドを追加する手段の提供。  
     * 多重継承  
     * メソッド継承  
     * データの明示継承  
     * データ継承  
-  * **[ポリモーフィズム(多態性)とは](#objectorientedPerl4894713004oneDiversity)**  
+  * [ポリモーフィズム(多態性)とは](#objectorientedPerl4894713004oneDiversity)  
     個々のオブジェクトに属するクラスに応じて、同じメッセージに対して異なった応答を行うことが可能な手段の提供。  
     プログラミング言語によっては、かなりしんどい定義方法になる。  
-  * **[オーバーロードとは](#objectorientedPerl4894713004oneOverloading)**  
-  * **[オーバーライドとは](#objectorientedPerl4894713004oneOverride)**  
-  * **[インタフェイスとは](#objectorientedPerl4894713004oneInterface)**  
-  * **[カプセル化とは](#objectorientedPerl4894713004oneEncapsulation)**  
+  * [オーバーロードとは](#objectorientedPerl4894713004oneOverloading)  
+  * [オーバーライドとは](#objectorientedPerl4894713004oneOverride)  
+  * [インタフェイスとは](#objectorientedPerl4894713004oneInterface)  
+  * [カプセル化とは](#objectorientedPerl4894713004oneEncapsulation)  
 
 
 余談：
@@ -12903,9 +12929,9 @@ main();
 
 ```perl
 use v5.24;
-use Carp qw(croak);
 
 package Package::instance::object;
+use Carp qw(croak);
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $self = shift;
@@ -12917,12 +12943,13 @@ sub new() {
 
 sub speak() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
-	ref(my $self = shift) or warn "インスタンス限定のメソッド。";	←☆ここで区別している？
+	ref(my $self = shift) or croak "インスタンス限定のメソッド。";	←☆ここで区別している？
 
 	return "$self->[0]";
 }
 
 package Package::class::object;
+use Carp qw(croak);
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $class = shift;
@@ -12934,7 +12961,7 @@ sub new() {
 
 sub speak() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
-	ref(my $class = shift) and warn "クラス限定のメソッド。";	←☆ここで区別している？
+	ref(my $class = shift) and croak "クラス限定のメソッド。";	←☆ここで区別している？
 
 	return "$class->[0]";
 }
@@ -12948,21 +12975,15 @@ sub main() {
 
 	say $instance->speak();	# 初期値instance	←☆これを直接オブジェクト構文というようだ。
 	say $class->speak();	# クラス限定のメソッド。 at XXXX.pl line 33.	←☆インスタンス限定とどう違うの？
-							# 初期値class
-	#say Package::class::object->speak();	# Can't use string ("Package::class::object") as an ARRAY ref while "strict refs" in use at XXXX.pl line 35.
+   #say Package::class::object->speak();	# Can't use string ("Package::class::object") as an ARRAY ref while "strict refs" in use at XXXX.pl line 36.
 	say Package::class::object::speak();	# 空文字列(undef)
-	say Package::instance::object::speak();	# インスタンス限定のメソッド。 at XXXX.pl line 16.
-	#say Package::instance::object->speak();
-		# インスタンス限定のメソッド。 at XXXX.pl line 16.
-		# Can't use string ("Package::instance::object") as an ARRAY ref while "strict refs" in use at XXXX.pl line 18.
-		# よく考えたらエラーになるのは当然だった。
-		# この関数を単発で呼び出しているため、存在しない配列を参照してエラーになっている。
-		# より正確に表現するならば、リファレンス配列を利用しようとしているため、そんなものはないと怒られている。
+	say Package::instance::object::speak();	# インスタンス限定のメソッド。 at XXXX.pl line 50.
+	say Package::instance::object->speak();	# インスタンス限定のメソッド。 at XXXX.pl line 51.
 	my $new = $instance->new();
 	say $new->speak();	# 初期値instance
 	my $new = $class->new();
-	say $new->speak();	# 初期値class
-	#say Package::instance::object->speak( qw(Package::instance::object) );
+	say $new->speak();	# クラス限定のメソッド。 at XXXX.pl line 61.
+	say Package::instance::object->speak( qw(Package::instance::object) );	# 何も出力されない。
 }
 main();
 ```
@@ -12977,9 +12998,9 @@ main();
 以下、改良版？
 ```perl
 use v5.24;
-use Carp qw(croak);
 
 package Package::instance::object;
+use Carp qw(croak);
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $class = shift;
@@ -12991,8 +13012,8 @@ sub new() {
 
 sub speak() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
-	#ref(my $self = shift) or warn "インスタンス限定のメソッド。";	←☆ここで区別している？
-	defined(my $self = shift) or warn "インスタンス限定のメソッド。";#	←☆ここで区別している？
+	ref(my $self = shift) or croak "インスタンス限定のメソッド。";	←☆ここで区別している？
+	#defined(my $self = shift) or croak "インスタンス限定のメソッド。";	←☆warnにしていたのが原因だろう。
 		# インスタンス呼び出しの場合は、ref関数により真になるため警告は出ない。
 		# クラス呼び出しの場合は、ref関数により偽になるため、警告が出る。
         # todo: この区別方法で本当にあっているのか調べる。
@@ -13001,6 +13022,7 @@ sub speak() {
 }
 
 package Package::class::object;
+use Carp qw(croak);
 sub new() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
 	my $class = shift;
@@ -13014,12 +13036,7 @@ sub new() {
 
 sub speak() {
 	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
-	#ref(my $class = shift) and warn "クラス限定のメソッド。";	←☆ここで区別している？
-	#defined(my $class = shift) or warn "クラス限定のメソッド。";	処理失敗。
-	#defined(my $class = shift) and warn "クラス限定のメソッド。";	←☆ここで区別している？
-		# クラス呼び出しの場合は、偽になるため警告が出る。
-		# インスタンス呼び出しの場合は、真になるがand演算子により同じく警告が出る。
-	ref(my $class = shift) or warn "クラス限定のメソッド。";#	←☆ここで区別している？
+	ref(my $class = shift) or croak "クラス限定のメソッド。";	←☆ここで区別している？
 
 	say "Package::class::object::speak($class)";
 	new();	# newでの文字列を取り出す。
@@ -13028,39 +13045,36 @@ sub speak() {
 package main;
 sub mainInstance() {
 	say '-' x 30;
-	my $instance = new Package::instance::object;
+	my $instance = new Package::instance::object;	# 古い呼び出し方。
 	say $instance->speak();		# 初期値instance
 	say Package::instance::object::speak;
-								# インスタンス限定のメソッド。 at XXXX.pl line 17.
-								# ※インスタンス生成していないため、空文字列が出力される。
+								# インスタンス限定のメソッド。 at XXXX.pl line 51.
 }
 &mainInstance();
 sub mainClassNew() {
 	say '-' x 30;
-	my $class = Package::class::object->new;#	←☆文字列を返してくるだけなので無駄な作業。
+	my $class = Package::class::object->new;	←☆文字列を返してくるだけなので無駄な作業。
 	say "$class";		# ARRAY(0x7fc6ed003610)
 	say "@$class";		# 初期値class
 	say "${$class}[0]";	# 初期値class
-	#say $class->speak();	Can't call method "speak" on unblessed reference at XXXX.pl line 16.
+	#say $class->speak();	Can't call method "speak" on unblessed reference at XXXX.pl line 61.
 }
 &mainClassNew();
 sub mainClassSpeak() {
 	say '-' x 30;
-	my $classSpeak = Package::class::object->speak();	# クラス限定のメソッド。 at XXXX.pl line 44.
-				# Package::class::object::speak(Package::class::object)
-	say $classSpeak;		# ARRAY(0x7fab7c003448)
-	say @$classSpeak;		# 初期値class
-	say ${$classSpeak}[0];	# 初期値class
+	my $classSpeak = Package::class::object->speak();	# クラス限定のメソッド。 at XXXX.pl line 66.
+	say $classSpeak;		# 出力なし(ここまで処理が来ていない)。
+	say @$classSpeak;		# 出力なし(ここまで処理が来ていない)。
+	say ${$classSpeak}[0];	# 出力なし(ここまで処理が来ていない)。
 }
 &mainClassSpeak();
 sub maincClassclass() {
 	say '-' x 30;
-	my $class = Package::class::object::speak();	# クラス限定のメソッド。 at XXXX.pl line 44.
-						# Package::class::object::speak()
-	my $instance = speak Package::class::object;	# クラス限定のメソッド。 at XXXX.pl line 44.
-						# Package::class::object::speak(Package::class::object)
-	my $instance = Package::class::object->speak();	# クラス限定のメソッド。 at XXXX.pl line 44.
-						# Package::class::object::speak(Package::class::object)
+	my $class = Package::class::object::speak();	# クラス限定のメソッド。 at XXXX.pl line 74.
+	my $instance = speak Package::class::object;	# クラス限定のメソッド。 at XXXX.pl line 75.
+						# 最初の1行目でこけているため、ここまでは本来来ない。
+	my $instance = Package::class::object->speak();	# クラス限定のメソッド。 at XXXX.pl line 77.
+						# 最初の1行目でこけているため、ここまでは本来来ない。
 }
 &maincClassclass();
 ```
@@ -13653,7 +13667,7 @@ sub output() {
 		# evalブロック内でエラーが発生した場合、if文に入ってくる。
 		# しかし、今回の判定方法であれば、エラーが発生しない場合に、if文に入ってくる。
 		# 上記の比較だけではメソッドの存在確認だけで、実際にメソッドを呼んだわけではない。
-		say "outputメソッドは継承先にある。";#	←☆継承元と言う表現が正しい？
+		say "outputメソッドは継承先にある。";	←☆継承元と言う表現が正しい？
 			# outputメソッドは継承先にある。	←☆出力された。
 			#say $pkg->SUPER::output();	←☆これで親クラスのメソッドを呼ぶ(自身を呼んでは無限ループに陥る)。
 	}
@@ -13996,7 +14010,7 @@ todo:
 そのため、それを避けるためにもgetter/setterメソッドを作成する。  
 ※今の時代は、遺物と言われているようだが・・・どうなんだろう。  
 
-<details><summary>展開。</summary>
+<details><summary>展開(破綻プログラム)。</summary>
 
 以下、1つのメソッドでセッターとゲッターを担うプログラム。
 ```perl
@@ -14031,7 +14045,7 @@ package main;
 sub main() {
 	my $object = Package::hashObject->new();
 	say $object->package();	# 空文字列(undef)	←☆値の取り出し。
-	$object->package('メインパッケージ');#	←☆値の代入(カプセル化により、直接渡さずに代入している)。
+	$object->package('メインパッケージ');	←☆値の代入(カプセル化により、直接渡さずに代入している)。
 	while( my( $key, $value ) = each %$object ){
 		say "$key->$value";	# package->メインパッケージ
 	}
@@ -14106,6 +14120,38 @@ sub main() {
 main();
 ```
 ~~一部バグはあるが、やりたいことは分かるだろう~~。  
+
+以下、ゲッターの自動生成により、値を取り出すだけならば、自動化できる。
+```perl
+sub _accessible() {
+	exists $hash{$_[1]};
+}
+
+sub AUTOLOAD() {
+	# ここでゲッターメソッドを定義する。
+	my $self = shift;
+
+	#say "呼び出しメソッド名：$AUTOLOAD";
+	#$AUTOLOAD =~ /.*::get(_\w+)/	# 変数名取りだし。
+	#	or croak "メソッドが存在しない：$AUTOLOAD";
+	# exists $self->{$1}	# 属性を探す(変数の存在確認)。
+	# 	or croak "属性が存在しない：$1";
+	#$self->_accessible($1)	# getから始まるがそれ以降に存在しない変数の場合に呼び出される(例：get_hoge)。
+	#	or croak "属性発見できず($1)。";
+	#$self->{_read_count}++;	# 本メソッドの呼び出し回数を数える。  
+	if( $AUTOLOAD =~ /.*::get(_\w+)/ && $self->_accessible($1, 'read') ) {
+		my $attr_name = $1;
+		say $_[0]->{$attr_name};
+		*{$AUTOLOAD} = sub { return $_[0]->{$attr_name} };	←☆*{$AUTOLOAD}で警告が出る。
+		return $self->{$attr_name};
+	}
+
+	#return $self->{$1};	# 値を返す。
+	croak "不明メソッド：$AUTOLOAD";	←☆当たり前だが、異なる返し方をすることで、柔軟性を生むオートロードメソッドになる。
+}
+```
+※ソースコードの一部のみ。  
+呼び出し例）`$object->get_editor();`  
 
 <details><summary>オブジェクト指向とは真逆の価値観(グローバル変数)。</summary>
 
@@ -14236,6 +14282,51 @@ Perlにおけるオブジェクト指向は、標準的な言語機能(ハッシ
     キーは、アンダースコアから名前を付けるのが暗黙の了解になっている。  
 
 ※基本は第1章の各項目で説明している部分で補われているだろう。  
+
+<a name="objectorientedPerl4894713004threereadonly"></a>
+以下、ユーザへの正しい操作を示すやり方のひとつ(プログラムは一部抜粋)。
+```perl
+sub readOnly() {
+	my ($self, @tmp) = @_;
+
+	croak "読み取り専用-引数不要(@tmp)" if @tmp > 0;	←☆@tmpに値がある場合は、書き換える意図があると判断し、警告を出す。
+}
+
+sub showEditor() {
+	my ($self, @tmp) = @_;
+	&readOnly;	←☆読み取り専用のメソッドであることを確認する。
+
+	return $self->{_editor};
+}
+```
+このやり方でも構わないが、使わない限り判断できないと言うことであり、スムースにコーディングが出来ない。  
+そのため、やり方のひとつではあるが、お勧めではない。  
+
+<a name="objectorientedPerl4894713004threesetterreadonly"></a>
+読み取り専用メソッドだと判明するのは呼び出してから判明するのは煩わしいため、最初からメソッド名で示しておけば良い。  
+と言うことで、以下のように、**set**と言う文字を付けることで、設定することがわかる。  
+```perl
+sub set_editor() {
+	my ($self, $editor, @option) = @_;
+	$self->{_editor} = $editor if $editor;
+
+	return ($self->{_editor}, );
+}
+```
+逆に、**get**とメソッド名に付けることで、設定値を呼び出すメソッドだと理解してもらえる。  
+
+<a name="objectorientedPerl4894713004threenotencapsulation"></a>
+以下、オブジェクト指向プログラミングに反したデータ取得。
+```perl
+sub main() {
+	my $object = child::tomohiro->new();
+
+	say $object->{_editor};	# vi	←☆データを直接触れるのはオブジェクト指向プログラミングに反している。
+}
+&main();
+```
+なぜか、データが裸になった状態なので、かなり危険なプログラムになっている。  
+しかし、カプセル化する方法が分からない。  
 
 
 <a name="objectorientedPerl4894713004four"></a>
