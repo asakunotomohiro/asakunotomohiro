@@ -155,6 +155,7 @@ $
 基礎知識5種類に納められない範囲の勉強に手を広げる。  
 
 * [応用知識](#appliedknowledge)  
+  * [ ] [Pod(ドキュメント作成用マークアップ言語)](#practicalusepodmarkup)  
   * [ ] [整形・フォーマッタ](#practicalusefmtTidy)  
   * [ ] [ポインタ・リファレンス](#practicalusePointer)  
     * [x] リファレンス  
@@ -3171,6 +3172,7 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 
 <a name="appliedknowledgeContents"></a>
 * 応用部分  
+  * [Pod(ドキュメント作成用マークアップ言語)](#practicalusepodmarkup)  
   * [整形・フォーマッタ](#practicalusefmtTidy)  
   * [リファレンス](#practicalusePointer)  
   * [ハッシュ(連想配列)](#practicaluseHash)  
@@ -5022,6 +5024,16 @@ for (1..1000000) {
 **760493回目**直後にキー入力を行い、**760500回目**直後に反応した。  
 
 [応用知識の目次に戻る](#appliedknowledgeContents)  
+
+</details>
+
+
+<a name="practicalusepodmarkup"></a>
+<details><summary>応用知識-Pod(ドキュメント作成用マークアップ言語)</summary>
+
+### Pod(ドキュメント作成用マークアップ言語)
+[Pod](https://perldoc.jp/docs/perl/5.18.1/perlpod.pod)とは、Perl・Perlプログラム・Perlモジュールのためのドキュメントを簡単に作成するためのマークアップ言語。  
+
 
 </details>
 
