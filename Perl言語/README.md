@@ -5034,6 +5034,28 @@ for (1..1000000) {
 ### Pod(ドキュメント作成用マークアップ言語)
 [Pod](https://perldoc.jp/docs/perl/5.18.1/perlpod.pod)とは、Perl・Perlプログラム・Perlモジュールのためのドキュメントを簡単に作成するためのマークアップ言語。  
 
+マークダウンに似た感じだろうか。  
+
+以下、コマンド段落だが、その右側にマークダウン記法を載せ・・・たい。
+```perl
+=pod	←☆POD記法が始まることを示す。
+=cut	←☆POD記法が終わることを示す(前後に空行が必要)。
+=head1 [Heading Text]	←☆#のこと(マークダウン記法)。
+=head2 [Heading Text]	←☆##のこと(マークダウン記法)。
+=head3 [Heading Text]	←☆###のこと(マークダウン記法)。
+=head4 [Heading Text]	←☆####のこと(マークダウン記法)。
+=over [indentlevel]	←☆*や1.のこと(マークダウン記法)の開始(引数に以下のitemで使うフォーマッタを指定する)。
+=item [stuff]	←☆フォーマッティングコードの指定。
+=back	←☆*や1.(上記over)の終了。
+=begin [format]	←☆```perlのこと(マークダウン記法)開始。そして、roff・man・latex・tex・text・htmlのみ指定ができる。
+=end [format]	←☆```のこと(マークダウン記法)終了。
+=for [format text...]	←☆1行で```perl```を完結する(マークダウン記法)。
+=encoding [type]	←☆文字コード指定(ファイル全域に影響する)。
+```
+overとbackは対のように使う。
+また、itemは、overの直後に宣言するのが一般であり、最初のitemで宣言したことを一貫すること。  
+beginとendは対のように使うこと。
+また、その1行版がforにあたる。  
 
 </details>
 

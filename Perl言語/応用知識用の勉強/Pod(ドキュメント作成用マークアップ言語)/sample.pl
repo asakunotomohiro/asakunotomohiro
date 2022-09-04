@@ -7,6 +7,12 @@ my @asakuno = qw( 朝来野 智博 朝来野智博 );
 
 say "Pod開始";
 
+=pod
+
+asakunoPod関数。
+
+=cut
+
 sub asakunoPod() {
 	# 以下、リストの文字列を<>記号で挟む。
 	say "@asakuno";
