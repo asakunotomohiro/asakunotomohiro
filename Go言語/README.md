@@ -62,6 +62,100 @@ $
   * デバッガ機能(デバッグ技法)：  
 　　例）`gdb`・`perldebug`・`pdb`など。  
 
+<details><summary>Go環境のアップグレード実施</summary>
+
+次に勉強を始めるときは、以下のバージョン以降になることだろう。
+```go
+$ brew upgrade go
+Running `brew update --auto-update`...
+==> Auto-updated Homebrew!
+==> Updated Homebrew from 3.6.6 (f33b8511b) to 3.6.8 (7c55ef857).
+Updated 4 taps (homebrew/core, homebrew/cask, homebrew/cask-fonts and homebrew/services).
+==> New Formulae
+cloudprober         markdownlint-cli2   pluto               python-tk@3.11
+hotbuild            muon                pomsky              python@3.11
+huggingface-cli     node@18             postgresql@15       valijson
+libdivide           pferd               proxsuite
+libgrapheme         pinocchio           python-gdbm@3.11
+==> New Casks
+86box                                    font-ark-pixel-16px-proportional
+adze                                     font-plemol-jp-nfj
+anytype                                  go-shiori
+ares                                     hookmark
+binocs                                   kigb
+clickshare                               mixin
+color-studio                             northern-softworks-cache-cleaner
+dbeaverlite                              openlens
+dbeaverultimate                          paper
+eloquent                                 picfindr
+fleet                                    prismlauncher
+font-ark-pixel-10px-monospaced           reflex
+font-ark-pixel-10px-proportional         slack-cli
+font-ark-pixel-12px-monospaced           sms-plus
+font-ark-pixel-12px-proportional         workspace-one-intelligent-hub
+font-ark-pixel-16px-monospaced
+
+You have 64 outdated formulae installed.
+You can upgrade them with brew upgrade
+or list them with brew outdated.
+
+
+The 3.6.8 changelog can be found at:
+  https://github.com/Homebrew/brew/releases/tag/3.6.8
+Warning: You are using macOS 10.14.
+We (and Apple) do not provide support for this old version.
+It is expected behaviour that some formulae will fail to build in this old version.
+It is expected behaviour that Homebrew will be buggy and slow.
+Do not create any issues about this on Homebrew's GitHub repositories.
+Do not create any issues even if you think this message is unrelated.
+Any opened issues will be immediately closed without response.
+Do not ask for help from MacHomebrew on Twitter.
+You may ask for help in Homebrew's discussions but are unlikely to receive a response.
+Try to figure out the problem yourself and submit a fix as a pull request.
+We will review it but may or may not accept it.
+
+==> Upgrading 1 outdated package:
+go 1.19.1 -> 1.19.3
+==> Downloading https://storage.googleapis.com/golang/go1.16.darwin-amd64.tar.gz
+######################################################################## 100.0%
+==> Downloading https://go.dev/dl/go1.19.3.src.tar.gz
+==> Downloading from https://dl.google.com/go/go1.19.3.src.tar.gz
+######################################################################## 100.0%
+==> Upgrading go
+  1.19.1 -> 1.19.3 
+
+Warning: Your Xcode (11.3) is outdated.
+Please update to Xcode 11.3.1 (or delete it).
+Xcode can be updated from the App Store.
+
+Warning: A newer Command Line Tools release is available.
+Update them from Software Update in System Preferences.
+
+If that doesn't show you any updates, run:
+  sudo rm -rf /Library/Developer/CommandLineTools
+  sudo xcode-select --install
+
+Alternatively, manually download them from:
+  https://developer.apple.com/download/all/.
+You should download the Command Line Tools for Xcode 11.3.1.
+
+==> ./make.bash --no-clean
+==> /usr/local/Cellar/go/1.19.3/bin/go install -race std
+🍺  /usr/local/Cellar/go/1.19.3: 12,444 files, 629.8MB, built in 5 minutes 58 seconds
+==> Running `brew cleanup go`...
+Disable this behaviour by setting HOMEBREW_NO_INSTALL_CLEANUP.
+Hide these hints with HOMEBREW_NO_ENV_HINTS (see `man brew`).
+Removing: /usr/local/Cellar/go/1.19.1... (12,436 files, 629.6MB)
+Warning: The following dependents of upgraded formulae are outdated but will not
+be upgraded because they are not bottled:
+  go-bindata
+$ go version
+go version go1.19.3 darwin/amd64
+$
+```
+
+</details>
+
 </details>
 
 
@@ -177,8 +271,8 @@ $
   * [x] 手順2. ルートディレクトリのひな形ディレクトリ配下の必要なディレクトリをコピーする。  
     **Pythonで学ぶアルゴリズムの教科書 一生モノの知識と技術を身につける** ディレクトリ配下の必要なチャプター用ディレクトリ。  
   * [x] 手順3. 当ファイル(`README.md`)の書き換えを行う。  
-    [x] アルゴリズムの勉強用に変更する。  
-    [x] アルゴリズムの勉強用項目を出すが、基礎知識5種類の勉強項目は隠す(`details`・`summary`)。  
+    * [x] アルゴリズムの勉強用に変更する。  
+    * [x] アルゴリズムの勉強用項目を出すが、基礎知識5種類の勉強項目は隠す(`details`・`summary`)。  
   * [x] 編集後、コミットする。  
   * [ ] 手順4. 各ディレクトリで、チャプタごとに勉強を進める。  
     ※そのとき、(できる限り)プログラムファイルに[モードライン](https://vim-jp.org/vim-users-jp/2009/06/02/Hack-20.html)を記載する。  
@@ -340,7 +434,7 @@ func main() {
 	// 以下、変数宣言付き。
 	var bar = 1813
 
-    // 以下、多バイト文字を変数名に使っている(使うな)。
+	// 以下、多バイト文字を変数名に使っている(使うな)。
 	var (
 		今日 float32 = 35.64849
 		晴天  float64 = 139.718305
@@ -398,17 +492,17 @@ package main
 import "fmt"
 
 func main() {
-	var hoge int32 = 20210916		// 整数型
-	var bar int64 = 20210917		// 整数型
-	var boo float32 = 2021.0916		// 浮動小数点型
+	var hoge int32 = 20210916       // 整数型
+	var bar int64 = 20210917        // 整数型
+	var boo float32 = 2021.0916     // 浮動小数点型
 
-	fmt.Println("代入前の値：", hoge, bar, boo)	// 代入前の値： 20210916 20210917 2021.0916
+	fmt.Println("代入前の値：", hoge, bar, boo) // 代入前の値： 20210916 20210917 2021.0916
 
-	bar = int64(hoge)	// int32からint64にキャスト成功
-	fmt.Println("代入後の値：", hoge, bar, boo)	// 代入後の値： 20210916 20210916 2021.0916
+	bar = int64(hoge)   // int32からint64にキャスト成功
+	fmt.Println("代入後の値：", hoge, bar, boo) // 代入後の値： 20210916 20210916 2021.0916
 
 	boo = float32(hoge)
-	fmt.Println("代入後の値：", hoge, bar, boo)	// 代入後の値： 20210916 20210916 2.0210916e+07
+	fmt.Println("代入後の値：", hoge, bar, boo) // 代入後の値： 20210916 20210916 2.0210916e+07
 
 }
 ```
@@ -473,9 +567,9 @@ func main() {
 
 * 絶対的に勉強する一覧  
   * [x] [配列の宣言方法](#subArrangement1)  
-        [x] 要素とは。  
-        [x] 要素数とは。  
-        [x] 添え字とは(0から数える)。  
+    * [x] 要素とは。  
+    * [x] 要素数とは。  
+    * [x] 添え字とは(0から数える)。  
   * [x] [配列への追加方法](#subArrangement2)  
   * [x] [二次元配列の宣言方法](#subArrangement3)  
 
@@ -504,27 +598,27 @@ func main() {
 	// 以下、配列宣言後に代入。
 	var hoge [10]int;
 	hoge[0] = 20210928;
-	fmt.Println(hoge[0]);	// 20210928
-	fmt.Println(hoge[1]);	// 0
+	fmt.Println(hoge[0]);   // 20210928
+	fmt.Println(hoge[1]);   // 0
 
 	// 以下、配列宣言と同時に代入(初期化)。
 	var boo = [10]int {20210928, 20210929 };
-	fmt.Println(boo[0]);	// 20210928
-	fmt.Println(boo[1]);	// 20210929
-	fmt.Println(boo[9]);	// 0
+	fmt.Println(boo[0]);    // 20210928
+	fmt.Println(boo[1]);    // 20210929
+	fmt.Println(boo[9]);    // 0
 
 	// 以下、別の方法での初期化。
 	arrayHoge := [10]string {"hoge", "bar", };
-	fmt.Println(arrayHoge);		// [hoge bar        ]
-	fmt.Println(arrayHoge[0]);	// hoge
-	fmt.Println(arrayHoge[1]);	// bar
-	fmt.Println(arrayHoge[2]);	// 空文字列
+	fmt.Println(arrayHoge);     // [hoge bar        ]
+	fmt.Println(arrayHoge[0]);  // hoge
+	fmt.Println(arrayHoge[1]);  // bar
+	fmt.Println(arrayHoge[2]);  // 空文字列
 
 	// 以下、要素数をコンパイラ任せにする。
 	bar := [...]string {"hoge", "bar", };
-	fmt.Println(bar);		// [hoge bar]
-	fmt.Println(bar[0]);	// hoge
-	fmt.Println(bar[1]);	// bar
+	fmt.Println(bar);       // [hoge bar]
+	fmt.Println(bar[0]);    // hoge
+	fmt.Println(bar[1]);    // bar
 }
 ```
 ※末尾の`;`はなくても動く。  
@@ -549,17 +643,17 @@ func main() {
 	// 以下、配列宣言後に代入。
 	var hoge [3][5]int;
 	hoge[2][4] = 20210928;
-	fmt.Println(hoge[0])	// [0 0 0 0 0]
-	fmt.Println(hoge[1])	// [0 0 0 0 0]
-	fmt.Println(hoge[2])	// [0 0 0 0 20210928]
-	fmt.Println(hoge[2][4])	// 20210928
+	fmt.Println(hoge[0])    // [0 0 0 0 0]
+	fmt.Println(hoge[1])    // [0 0 0 0 0]
+	fmt.Println(hoge[2])    // [0 0 0 0 20210928]
+	fmt.Println(hoge[2][4]) // 20210928
 
 	// 以下、配列宣言と同時に代入(初期化)。
 	var boo = [3][5]int {{}, {}, {20210928, 20210929, }, };
-	fmt.Println(boo[0])		// [0 0 0 0 0]
-	fmt.Println(boo[1])		// [0 0 0 0 0]
-	fmt.Println(boo[2])		// [20210928 20210929 0 0 0]
-	fmt.Println(boo[2][1])	// 20210929
+	fmt.Println(boo[0])     // [0 0 0 0 0]
+	fmt.Println(boo[1])     // [0 0 0 0 0]
+	fmt.Println(boo[2])     // [20210928 20210929 0 0 0]
+	fmt.Println(boo[2][1])  // 20210929
 	/* 1次元配列宣言を初期化と同時に要素数をコンパイラ任せにする場合
 		hoge := [...]string {"hoge", "bar", };
 	だったが、2次元配列で以下はできない(エラーになる)。
@@ -568,10 +662,10 @@ func main() {
 
 	// 以下、別の方法での初期化。
 	bar := [10]string {"本日は晴天なり。", "HelloWorld.", };
-	fmt.Println(bar)	// [本日は晴天なり。 HelloWorld.        ]
-	fmt.Println(bar[0])	// 本日は晴天なり。
-	fmt.Println(bar[1])	// HelloWorld.
-	fmt.Println(bar[2])	// 空文字列
+	fmt.Println(bar)    // [本日は晴天なり。 HelloWorld.        ]
+	fmt.Println(bar[0]) // 本日は晴天なり。
+	fmt.Println(bar[1]) // HelloWorld.
+	fmt.Println(bar[2]) // 空文字列
 }
 ```
 ※末尾に`;`を付けても動く。  
@@ -579,9 +673,9 @@ func main() {
 以下、スライスの2次元配列。
 ```go
 slicearray := [][]string {{"HOGE", "BAR"}, };
-fmt.Println(slicearray)			// [[HOGE BAR]]
-fmt.Println(slicearray[0])		// [HOGE BAR]
-fmt.Println(slicearray[0][0])	// HOGE
+fmt.Println(slicearray)         // [[HOGE BAR]]
+fmt.Println(slicearray[0])      // [HOGE BAR]
+fmt.Println(slicearray[0][0])   // HOGE
 ```
 
 
@@ -743,16 +837,16 @@ func main() {
 
 * 絶対的に勉強する一覧  
   * [x] [指定回数条件での繰り返し](#subRepetition1)  
-    [x] [基本構造例：for( 条件式 )](#subRepetition2)  
-    [x] [基本構造例：拡張for命令(`in`)](#subRepetition3)  
-    [x] [`for`の入れ子。](#subRepetition4)  
+    * [x] [基本構造例：for( 条件式 )](#subRepetition2)  
+    * [x] [基本構造例：拡張for命令(`in`)](#subRepetition3)  
+    * [x] [`for`の入れ子。](#subRepetition4)  
   * [ジャンプ処理](#subRepetition5)  
     * [x] break  
     * [x] continue  
   * [x] [真偽条件での繰り返し](#subRepetition6)  
-    [x] [基本構造例：while( 条件式 )](#subRepetition6)  
-    Goにwhileは存在しない(`for`で代用)。  
-    [x] [無限ループ](#subRepetition7)  
+    * [x] [基本構造例：while( 条件式 )](#subRepetition6)  
+      Goにwhileは存在しない(`for`で代用)。  
+    * [x] [無限ループ](#subRepetition7)  
 
 
 <a name="subRepetition1"></a>
@@ -985,13 +1079,13 @@ func main() {
 * 絶対的に勉強する一覧  
   * [x] 使い回せるようにまとめること。  
     * [x] [引数と戻り値の組み合わせ。](#subFunction1)  
-      [x] 引数無し-戻り値無し  
-      [x] 引数あり-戻り値無し  
-      [x] 引数無し-戻り値あり  
-      [x] 引数あり-戻り値あり  
+      * [x] 引数無し-戻り値無し  
+      * [x] 引数あり-戻り値無し  
+      * [x] 引数無し-戻り値あり  
+      * [x] 引数あり-戻り値あり  
     * [スコープ](#subFunction2)  
-      [x] グローバルスコープ変数  
-      [x] ローカルスコープ変数  
+      * [x] グローバルスコープ変数  
+      * [x] ローカルスコープ変数  
 
 
 <a name="subFunction1"></a>
@@ -1148,13 +1242,13 @@ int型に収まらない桁数だと思うのに、普通に表示されるの�
   基礎的なプログラミングの力を養っていく。  
   例えば、配列利用の関数定義・繰り返し・再帰関数・条件分岐など。  
   以下、各項目(目次)。  
-  [x] [平均値を求める。](#findTheAverageValueChapter2)2022/01/11  
-  [x] [1からnまで足し合わせる。](#addFrom1tonChapter2)2022/01/20  
-  [x] [九九の式を出力する。](#outputTheMultiplicationTableChapter2)2022/01/27  
-  [x] [素数を求める。](#findAPrimeNumberChapter2)2022/02/19  
-  [x] [nの階乗を求める。](#findTheFactorialOfNChapter2)2022/05/03  
-  [x] [エラトステネスの篩](#eratosthenesSieveChapter2)2022/05/30  
-  [x] [n進法を理解する。](#understandnAryNotationChapter2)2022/06/12  
+  * [x] [平均値を求める。](#findTheAverageValueChapter2)2022/01/11  
+  * [x] [1からnまで足し合わせる。](#addFrom1tonChapter2)2022/01/20  
+  * [x] [九九の式を出力する。](#outputTheMultiplicationTableChapter2)2022/01/27  
+  * [x] [素数を求める。](#findAPrimeNumberChapter2)2022/02/19  
+  * [x] [nの階乗を求める。](#findTheFactorialOfNChapter2)2022/05/03  
+  * [x] [エラトステネスの篩](#eratosthenesSieveChapter2)2022/05/30  
+  * [x] [n進法を理解する。](#understandnAryNotationChapter2)2022/06/12  
 <a name="algorithmTextbookLearnedinPythonChapter3"></a>
 * [Chapter3 データ構造を学ぶ](#learnDataStructuresOverviewChapter3)  
   今までに勉強した配列を発展させる。  
@@ -1259,20 +1353,20 @@ import "fmt"
 func main() {
 	// 以下、配列用意(要素数はコンパイラ任せ)。
 	var score = [...]int {70, 98, 92, 88, 64};
-	count := len(score);	// 配列の要素数確認(var省略表記法利用)。
-	var total = 0;	// 合計点用変数。
+	count := len(score);    // 配列の要素数確認(var省略表記法利用)。
+	var total = 0;          // 合計点用変数。
 
-	fmt.Printf("配列要素数：%d\n", count);	// 配列要素数：5
-	count = 0;	// 上記の配列要素数を捨てる。
+	fmt.Printf("配列要素数：%d\n", count);  // 配列要素数：5
+	count = 0;              // 上記の配列要素数を捨てる。
 	for ii, value := range score {
-		total += value;	// 1つづつの要素値を合算する。
-		count += ii		// ここで要素数を数え直す(無駄処理)。
+		total += value; // 1つづつの要素値を合算する。
+		count += ii     // ここで要素数を数え直す(無駄処理)。
 	}
 	// 以下、全種を浮動小数点に型変換しなければエラーになる。
 	var average = float64(total) / float64(count);
 
-	fmt.Println("合格点", total);	// 合格点 412
-	fmt.Println("平均点", average);	// 平均点 82.4
+	fmt.Println("合格点", total);   // 合格点 412
+	fmt.Println("平均点", average); // 平均点 82.4
 }
 ```
 **for**文の使い方が今までと勝手が違うため、慣れそうに無いな。  
@@ -1299,7 +1393,7 @@ func addupFixed() {
 	for ii := 0; ii <= 10; ii++ {
 		total += ii;
 	}
-	fmt.Println(total);	// 55
+	fmt.Println(total); // 55
 }
 
 func main() {
@@ -1330,7 +1424,7 @@ func addupArg(number int) (total int) {
 
 func main() {
 	var total = addupArg(10);
-	fmt.Println(total);	// 55
+	fmt.Println(total); // 55
 }
 ```
 やばい。  
@@ -1356,7 +1450,7 @@ func addupDevise(number int) (total int) {
 
 func main() {
 	var total = addupDevise(10);
-	fmt.Println(total);	// 55
+	fmt.Println(total); // 55
 }
 ```
 1行で済むプログラムって・・・。  
@@ -1641,7 +1735,7 @@ import "fmt"
 
 func prime() {
 	for ii := 2; 101 > ii; ii++ {
-		var half = ii / 2;	// 商を求める。
+		var half = ii / 2;  // 商を求める。
 		var flag = true;
 		for jj := 2; half >= jj; jj++ {
 			if (ii % jj) == 0 {
@@ -1692,7 +1786,7 @@ func factorial1( num int) {
 }
 
 func main() {
-	factorial1(10);	// 3628800
+	factorial1(10); // 3628800
 }
 ```
 
@@ -1728,7 +1822,7 @@ func factorial2( num int) int {
 
 func main() {
 	var sum = factorial2( 10 );
-	fmt.Printf("%d", sum );	// 3628800
+	fmt.Printf("%d", sum ); // 3628800
 }
 ```
 
@@ -1803,8 +1897,8 @@ func tableCreate( table []int ) {
 	for ii := 0; len(table) > ii; ii++ {
 		table[ii] = ii;
 	}
-	table[0] = 999;	// falseのつもり。
-	table[1] = 999;	// falseのつもり。
+	table[0] = 999; // falseのつもり。
+	table[1] = 999; // falseのつもり。
 }
 
 func eratosthenesSieveProcess( table []int, start int ) {
@@ -1816,16 +1910,16 @@ func eratosthenesSieveProcess( table []int, start int ) {
 }
 
 func main() {
-	var table = [10*10]int {0};	// テーブル作成。
-	tableCreate(table[:]);	// テーブル内容作成。
-	primeEratosthenesOut(table[:]);	// テーブル表示。
+	var table = [10*10]int {0};     // テーブル作成。
+	tableCreate(table[:]);          // テーブル内容作成。
+	primeEratosthenesOut(table[:]); // テーブル表示。
 	for ii := 2; 11 > ii; ii++ {
 		if table[ii] == 999 {
 			continue;
 		}
 		fmt.Println("------------------");
-		eratosthenesSieveProcess(table[:], ii);	// 篩に掛ける。
-		primeEratosthenesOut(table[:]);	// テーブル表示。
+		eratosthenesSieveProcess(table[:], ii); // 篩に掛ける。
+		primeEratosthenesOut(table[:]);         // テーブル表示。
 	}
 }
 ```
@@ -2203,8 +2297,8 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 func main() {
 	hoge := "hoge"
 
-	fmt.Println(hoge == "hoge")		// true
-	fmt.Println(hoge == "ho ge")	// false
+	fmt.Println(hoge == "hoge")     // true
+	fmt.Println(hoge == "ho ge")    // false
 }
 ```
 
