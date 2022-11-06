@@ -4,7 +4,9 @@
 
 <a name="algorithmHowToUseTheBranch"></a>
 ## ブランチの利用方法
-アルゴリズムの勉強用に、まずは、構造化プログラミングの勉強を行う。  
+ここのブランチは、書籍のアルゴリズムを勉強するのに使う。  
+また、具体的なアルゴリズムの種類は、下記書籍の目次チャプターに限定する。  
+※チャプターごとにブランチを分けていく。  
 
 
 <a name="algorithmHowToStudy"></a>
@@ -14,6 +16,10 @@
 [とほほのGo言語入門](https://www.tohoho-web.com/ex/golang.html)  
 [Go言語の記述の迷いどころについて](https://zenn.dev/nobonobo/articles/19c84c231aff46)  
 
+英語版で、[Learning Go](https://www.oreilly.com/library/view/learning-go/9781492077206/)が2021/03/02(?)に出版されている。  
+英語版を買う勇気が無い・・・日本語版が欲しい。数年後だろうな・・・。  
+それにしても[オライリージャパン](https://www.oreilly.co.jp/index.shtml)は、電子版をPDFなど自社販売にこだわっているが、英語版はKindle版など選択肢あるんだな。  
+
 
 <a name="algorithmDevelopmentEnvironment"></a>
 ## 開発環境
@@ -22,50 +28,62 @@
 そうならないように、Vimエディタの環境も整備していこうと思う。  
 
 保存時に[インポート](https://pkg.go.dev/golang.org/x/tools/cmd/goimports)の変更が行われるはずなのに、動かなくなった。  
-```terminal
-$ go get golang.org/x/tools/cmd/goimports
-go: downloading golang.org/x/tools v0.1.7
-go: downloading golang.org/x/sys v0.0.0-20210809222454-d867a43fc93e
-go get: installing executables with 'go get' in module mode is deprecated.
-    Use 'go install pkg@version' instead.
-    For more information, see https://golang.org/doc/go-get-install-deprecation
-    or run 'go help get' or 'go help install'.
-$ echo $?
-0
-$
-```
-成功しているように見えて失敗している？  
-[go get](https://golang.org/doc/go1.16#go-command)は、非推奨？  
+[フォーマット](https://pkg.go.dev/cmd/gofmt)も動かない。  
 
+<a name="algorithmCheckTheStatusOfTheActualWorkingEnvironment"></a>
+<details><summary>実際に作業する環境の状況確認</summary>
+
+* 勉強環境。  
+  * 勉強環境のコンパイルバージョン：go1.17  
 ```terminal
-$ go install golang.org/x/tools/cmd/goimports
-go install: version is required when current directory is not in a module
-    Try 'go install golang.org/x/tools/cmd/goimports@latest' to install the latest version
-$ go install golang.org/x/tools/cmd/goimports@latest	←☆インストール実施。
-$ echo $?
-0
+$ go version
+go version go1.17.1 darwin/amd64
 $
 ```
 
-以下、インストールしているのは確認できている。
-```terminal
-$ ll $HOME/.local/share/vim-lsp-settings/servers
-total 0
-drwxr-xr-x   3 asakunotomohiro  staff   96  9 30 01:48 gopls/
-drwxr-xr-x   4 asakunotomohiro  staff  128  9 17 13:16 pylsp-all/
-drwxr-xr-x   3 asakunotomohiro  staff   96  9 16 02:27 efm-langserver/
-drwxr-xr-x   8 asakunotomohiro  staff  256  9 16 02:24 clangd/
-drwxr-xr-x   9 asakunotomohiro  staff  288  7 25 17:49 omnisharp-lsp/
-drwxr-xr-x   4 asakunotomohiro  staff  128  2  3  2021 pyls-all/
-drwxr-xr-x  13 asakunotomohiro  staff  416  9  7  2020 eclipse-jdt-ls/
+  * プログラムファイルの拡張子：`*.go`  
+    <https://play.golang.org>  
+  * 実行方式：コンパイラ方式  
+  * 標準の文字コード(プログラムファイル)：UTF-8？  
+  * 文字コードの扱い：UTF-8  
+    runeは、Unicode(符号化文字集合)を扱う。  
+  * 文字区切り(行末記号)：波括弧`{}`の位置・要は改行(セミコロンなど行末に付けるものはない)  
+    セミコロン`;`を付けても動く。  
+  * インデント：タブ文字・波括弧`{}`の位置  
+    `gofmt -w`を使うこと(フォーマットが掛けられて保存される)。  
+
+  * 標準の出力関数：
+    `fmt.Print`(出力後の改行なし)
+    `fmt.Println`(出力後の改行あり)
+  * 標準のフォーマット関数：
+    `fmt.Printf`(書式付き出力)  
+  * 単数行コメント方法：`//`  
+  * 複数行コメント方法：`/* 〜 */`  
+  * デバッガ機能(デバッグ技法)：  
+　　例）`gdb`・`perldebug`・`pdb`など。  
+
+<details><summary>Go環境のアップグレード実施</summary>
+
+次に勉強を始めるときは、以下のバージョン以降になることだろう。
+```go
+$ brew upgrade go
+Running `brew update --auto-update`...
+==> Auto-updated Homebrew!
+Updated 1 tap (homebrew/core).
+
+You have 63 outdated formulae installed.
+You can upgrade them with brew upgrade
+or list them with brew outdated.
+
+Warning: go 1.19.3 already installed
+$ go version
+go version go1.19.3 darwin/amd64
 $
 ```
 
-だめだ。  
-全く解決できない。  
+</details>
 
-私がviエディタを使い出して10年とは言えない年月を費やしているのに、未だに使いこなせない。  
-私には時期尚早なエディタなのだろう・・・素直にIDEに手を出そうかな・・・情けない。  
+</details>
 
 
 <a name="algorithmTextbookLearnedinPythonBook"></a>
@@ -74,17 +92,19 @@ $
 > エンジニアの基礎体力を身につける  
 
 <a name="basicKnowledgeFiveTypesOfStudyRange"></a>
+<details><summary>基礎知識5種類の項目</summary>
+
 ※プログラミングに使う基礎知識を統一する(簡単に済ませられる量に絞り込む)。  
 * 基礎知識5種類  
-  * [x] [変数](#variable変数)2021/08/07  
-  * [x] [配列](#arrangement配列)2021/09/28  
-  * [x] [条件分岐](#Conditional条件分岐)2021/09/29  
-  * [x] [繰り返し](#repetition繰り返し)2021/09/29  
-  * [x] [関数](#function関数)2021/09/29  
+  * [x] [変数](#variable変数)  
+  * [x] [配列](#arrangement配列)  
+  * [x] [条件分岐](#Conditional条件分岐)  
+  * [x] [繰り返し](#repetition繰り返し)  
+  * [x] [関数](#function関数)  
+
+</details>
 
 <a name="algorithmTextbookLearnedinPythonContents"></a>
-<details><summary>アルゴリズムの勉強項目</summary>
-
 * [アルゴリズム勉強目次](#algorithmTextbookLearnedinPython)  
   * [x] [Chapter 1 プログラミングの基礎知識](#basicKnowledgeFiveTypesOfStudyRange)  
   * [ ] [Chapter 2 プログラミングの力を養う](#algorithmTextbookLearnedinPythonChapter2)  
@@ -98,7 +118,6 @@ $
   * Appendix 2 テキストエディタと統合開発環境
   * Appendix 3 Pythonの記述ルール
 
-</details>
 
 <a name="breakingAwayFromBasicKnowledge"></a>
 <details><summary>応用知識の項目</summary>
@@ -108,7 +127,7 @@ $
 基礎知識5種類の勉強は、アルゴリズムの勉強用に特化していたが、この部分は、通常開発ができる範囲に手を広げる。  
 
 * 基礎知識5種類の範囲を広げる  
-  * [ ] [変数](#practicaluseVariable変数)  
+  * [x] [変数](#practicaluseVariable変数)  
   * [ ] [配列](#practicaluseArrangement配列)  
   * [ ] [条件分岐](#practicaluseConditional条件分岐)  
   * [ ] [繰り返し](#practicaluseRepetition繰り返し)  
@@ -150,22 +169,20 @@ $
   * [x] 手順2-2. `helloWorld.[言語用の拡張子]`のファイルを作り、おなじみ"Hello World."プログラムを作る。  
   * [x] 手順2-3. main関数不要であれば、"**実行済み**"ディレクトリを削除すること。  
   * [x] 手順2-4. コミットする。  
-  * [ ] 手順3. 各ディレクトリで、5種類の"絶対的に勉強する一覧"を箇条書きごとに勉強する。  
+  * [x] 手順3. 各ディレクトリで、5種類の"絶対的に勉強する一覧"を箇条書きごとに勉強する。  
     * 以下、5種類の内訳。  
       ※そのとき、(できる限り)プログラムファイルに[モードライン](../エディタ活用メモ/Vimエディタ_作業メモなど何でも詰め込む.md)を記載する。  
-      `/* vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=go noexpandtab: */`  
       ※チェックリストは上記にある。  
       変数  
       配列  
       条件分岐  
       繰り返し  
       関数  
-  * [ ] 手順3-1. 箇条書きごとにコミット実施する。  
-  * [ ] 手順4. 1つのプログラミング言語で、手順3の勉強1種類を終えた時に、次のプログラミング言語に移る。  
-         (細かく分けることでやる気が維持される・・・はず)  
-  * [ ] 手順4-1. 今回のプログラミング言語に戻ってきたことにより、次の箇条書きに移り、勉強を継続(再開)する。  
-  * [ ] 手順5. 上記、5種類の基礎知識を終わるまで繰り返す。  
-  * [ ] 手順6. 5種類の基礎知識終了にて、"study2programming"ブランチにマージする。  
+  * [x] 手順3-1. 箇条書きごとにコミット実施する。  
+  * [x] 手順4. 1つのプログラミング言語で、手順3の勉強1種類を終えた時に、次のプログラミング言語に移る。  
+  * [x] 手順4-1. 今回のプログラミング言語に戻ってきたことにより、次の箇条書きに移り、勉強を継続(再開)する。  
+  * [x] 手順5. 上記、5種類の基礎知識を終わるまで繰り返す。  
+  * [x] 手順6. 5種類の基礎知識終了にて、"study2programming"ブランチにマージする。  
 
 </details>
 
@@ -178,14 +195,15 @@ $
 
 * 以下、手順。  
   * [x] 手順1. 勉強用のブランチに移動する(上記[目次](#algorithmTextbookLearnedinPythonContents)の1チャプター分専用ブランチとする)。  
-  * [ ] 手順2. ルートディレクトリのひな形ディレクトリ配下の必要なディレクトリをコピーする。  
+  * [x] 手順2. ルートディレクトリのひな形ディレクトリ配下の必要なディレクトリをコピーする。  
     **Pythonで学ぶアルゴリズムの教科書 一生モノの知識と技術を身につける** ディレクトリ配下の必要なチャプター用ディレクトリ。  
-  * [ ] 手順3. 当ファイル(`README.md`)の書き換えを行う。  
-    [ ] アルゴリズムの勉強用に変更する。  
-    [ ] アルゴリズムの勉強用項目を出すが、基礎知識5種類の勉強項目は隠す(`details`・`summary`)。  
-  * [ ] 編集後、コミットする。  
+  * [x] 手順3. 当ファイル(`README.md`)の書き換えを行う。  
+    * [x] アルゴリズムの勉強用に変更する。  
+    * [x] アルゴリズムの勉強用項目を出すが、基礎知識5種類の勉強項目は隠す(`details`・`summary`)。  
+  * [x] 編集後、コミットする。  
   * [ ] 手順4. 各ディレクトリで、チャプタごとに勉強を進める。  
     ※そのとき、(できる限り)プログラムファイルに[モードライン](https://vim-jp.org/vim-users-jp/2009/06/02/Hack-20.html)を記載する。  
+      `/* vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=go noexpandtab: */`  
     ※チェックリストは上記にある。  
     Chapter 2 プログラミングの力を養う  
     Chapter 3 データ構造を学ぶ  
@@ -199,72 +217,6 @@ $
 
 </details>
 
-
-<a name="algorithmCheckTheStatusOfTheActualWorkingEnvironment"></a>
-## 実際に作業する環境の状況確認
-
-* 勉強環境。  
-  * 勉強環境のコンパイルバージョン：go1.17  
-```terminal
-$ go version
-go version go1.17.1 darwin/amd64
-$
-```
-
-  * プログラムファイルの拡張子：`*.go`  
-    <https://play.golang.org>  
-  * 実行方式：コンパイラ方式  
-  * 標準の文字コード(プログラムファイル)：UTF-8？  
-  * 文字コードの扱い：UTF-8  
-    runeは、Unicode(符号化文字集合)を扱う。  
-  * 文字区切り(行末記号)：波括弧`{}`の位置・要は改行(セミコロンなど行末に付けるものはない)  
-    セミコロン`;`を付けても動く。  
-  * インデント：タブ文字・波括弧`{}`の位置  
-    `gofmt`を使うこと。  
-```terminal
-$ cat test.go
-package main
-
-func main(){
-	fmt.Println("hello world.")
-	}
-$ gofmt test.go
-package main
-
-func main() {
-	fmt.Println("hello world.")
-}
-$
-```
-フォーマットが掛けられた。  
-
-  * 標準の出力関数：  
-    `fmt.Print`(出力後の改行なし)
-    `fmt.Println`(出力後の改行あり)
-  * 標準のフォーマット関数：`fmt.Printf`(書式付き出力)  
-  * 単数行コメント方法：`//`  
-  * 複数行コメント方法：`/* 〜 */`  
-  * デバッガ機能(デバッグ技法)：  
-　　例）`gdb`・`perldebug`・`pdb`など。  
-
-<details><summary>Go環境のアップグレード実施</summary>
-
-```terminal
-$ brew upgrade go
-Updating Homebrew...
-==> Auto-updated Homebrew!
-Updated 1 tap (homebrew/core).
-==> Updated Formulae
-Updated 1 formula.
-
-Warning: go 1.17.1 already installed
-$ echo $?
-0
-$
-```
-すでに最新版が導入済みとのこと。  
-
-</details>
 
 <a name="algorithmHelloWorld"></a>
 ### ハローワールドプログラム
@@ -332,73 +284,8 @@ $
 そのため、1つ1つを最小限に絞り込み、1つを10分前後の勉強時間に収まるように気をつけること。  
 ※現時点で守れていないため、何とかして短い時間に抑え、アルゴリズムの勉強を本格的に勉強できるように考慮すること。  
 
+
 <a name="variable変数"></a>
-* [変数](#variable変数sub)  
-  * 変数の宣言方法  
-    数値の代入  
-    文字列の代入  
-    代入したそれらの出力  
-  * 代入した値の変更方法  
-    変数を用いた計算  
-    * 計算用演算子の説明  
-    * データ型の説明  
-      数値-整数型  
-      数値-小数型  
-      文字列  
-      論理値  
-    * データ型の変換(キャスト)  
-  * ※スコープは"関数"で説明する。  
-
-<a name="arrangement配列"></a>
-* [配列(リスト)](#arrangement配列sub)  
-  * 宣言方法  
-    要素  
-    要素数  
-    添え字(インデックス)  
-  * 要素追加方法  
-  * 2次元配列  
-  * ※取り出しは"for"で説明する。  
-
-<a name="Conditional条件分岐"></a>
-* [条件分岐](#Conditional条件分岐sub)  
-  * if文  
-    条件式  
-    * if文からの派生  
-      if〜elif〜else  
-    * 演算子  
-      論理演算子  
-      比較演算子  
-
-<a name="repetition繰り返し"></a>
-* [繰り返し](#repetition繰り返しsub)  
-  * for文  
-    条件式  
-    多重(入れ子)利用  
-    break  
-    continue  
-    拡張for文  
-    　例）range  
-    配列からの取り出し。  
-  * while文  
-    条件式  
-    無限ループ  
-
-<a name="function関数"></a>
-* [関数](#function関数sub)  
-  書式  
-  引数  
-  戻り値  
-  * 組み合わせ  
-    引数無し-戻り値無し  
-    引数あり-戻り値無し  
-    引数無し-戻り値あり  
-    引数あり-戻り値あり  
-  * 変数の有効範囲(スコープ)  
-    グローバル変数  
-    ローカル変数  
-
-
-<a name="variable変数sub"></a>
 <details><summary>実際の変数の勉強</summary>
 
 ### 変数
@@ -474,7 +361,7 @@ func main() {
 	// 以下、変数宣言付き。
 	var bar = 1813
 
-    // 以下、多バイト文字を変数名に使っている(使うな)。
+	// 以下、多バイト文字を変数名に使っている(使うな)。
 	var (
 		今日 float32 = 35.64849
 		晴天  float64 = 139.718305
@@ -505,63 +392,6 @@ func main() {
 |string||要素は`byte`型|
 |bool||`true`・`false`の2種類のみ|
 
-<details><summary>今回のアルゴリズムの勉強に関係ないのが多数</summary>
-
-* 整数型  
-
-|  型  | 説明 | 範囲 |
-|------|------|------|
-|uint8|符号なし8ビット整数|0〜255|
-|uint16|符号なし16ビット整数|0〜65535|
-|uint32|符号なし32ビット整数|0〜4294967295|
-|uint64|符号なし64ビット整数|0〜18446744073709551615|
-|int8|符号あり8ビット整数|-128〜127|
-|int16|符号あり16ビット整数|-32768〜32767|
-|int32|符号あり32ビット整数|-2147483648〜2147483647|
-|int64|符号あり64ビット整数|-9223372036854775808〜9223372036854775807|
-|uint|32ビットまたは64ビットの符号なし整数(システム依存)|
-|int|32ビットまたは64ビットの符号あり整数(システム依存)|
-|uintptr|ポインタ値をそのまま保存するのに十分な大きさの符号なし整数|
-|byte|バイトを表現する符号なし8ビット整数|0〜255|
-|rune|Unicodeを表現する符号あり32ビット整数|-2147483648〜2147483647|
-
-`long`型がなくて驚く。  
-
-* 浮動小数点型(実数型)  
-
-|  型  | 説明 | 範囲 |
-|------|------|------|
-|float32|32ビット浮動小数点数|IEEE-754|
-|float64|64ビット浮動小数点数|IEEE-754|
-
-* 文字列型
-0文字以上の文字からなる文字列の値を指す。  
-型は`string`。  
-要素は、`byte`型の配列扱いするため、`b = "hoge"`の場合、`b[0]==h``b[3]==e`になる。  
-要素数は、`len()`関数で調べることができる。  
-多バイトの場合は、1文字3バイトのようだ。  
-
-* 真偽型  
-
-|  型  | 説明 | 範囲 |
-|------|------|------|
-|true|比較した結果が等しければ`true`になる。|
-|false|比較した結果が等しくなければ`false`になる。|
-
-```go:
-func main() {
-	hoge := "hoge"
-
-	fmt.Println(hoge == "hoge")		// true
-	fmt.Println(hoge == "ho ge")	// false
-}
-```
-
-Go言語での真偽値は、この2種類しか存在しない。  
-※他のプログラミング言語では、`1`とか`0`で代替する。もしくは、補える場合がある。  
-
-</details>
-
 
 <a name="subVariable5"></a>
 #### 変数値を使った計算方法
@@ -589,17 +419,17 @@ package main
 import "fmt"
 
 func main() {
-	var hoge int32 = 20210916		// 整数型
-	var bar int64 = 20210917		// 整数型
-	var boo float32 = 2021.0916		// 浮動小数点型
+	var hoge int32 = 20210916       // 整数型
+	var bar int64 = 20210917        // 整数型
+	var boo float32 = 2021.0916     // 浮動小数点型
 
-	fmt.Println("代入前の値：", hoge, bar, boo)	// 代入前の値： 20210916 20210917 2021.0916
+	fmt.Println("代入前の値：", hoge, bar, boo) // 代入前の値： 20210916 20210917 2021.0916
 
-	bar = int64(hoge)	// int32からint64にキャスト成功
-	fmt.Println("代入後の値：", hoge, bar, boo)	// 代入後の値： 20210916 20210916 2021.0916
+	bar = int64(hoge)   // int32からint64にキャスト成功
+	fmt.Println("代入後の値：", hoge, bar, boo) // 代入後の値： 20210916 20210916 2021.0916
 
 	boo = float32(hoge)
-	fmt.Println("代入後の値：", hoge, bar, boo)	// 代入後の値： 20210916 20210916 2.0210916e+07
+	fmt.Println("代入後の値：", hoge, bar, boo) // 代入後の値： 20210916 20210916 2.0210916e+07
 
 }
 ```
@@ -612,19 +442,13 @@ func main() {
 
 * [ ] 定数  
 * [ ] データ型  
-  * [ ] 整数(`long`など)  
+  * 整数(`long`など)  
     **long**型はない。  
-  * [ ] 浮動小数点型(`double`など)  
+  * 浮動小数点型(`double`など)  
     **double**型もない。  
   * [x] 型推論  
     Goでは型推論利用が一般的なようだ。  
-  * [x] 複素数型  
-
-|  型  | 説明 | 範囲 |
-|------|------|------|
-|complex64|float32の実数部と虚数部を持つ複素数|
-|complex128|float128の実数部と虚数部を持つ複素数|
-
+  * [x] [複素数型](#practicaluseVariableDatatypeComplexnumber)  
   * [ ] 配列型  
   * [ ] スライス型  
   * [ ] 構造体型  
@@ -660,7 +484,7 @@ func main() {
 </details>
 
 
-<a name="arrangement配列sub"></a>
+<a name="arrangement配列"></a>
 <details><summary>実際の配列の勉強</summary>
 
 ### 配列
@@ -670,9 +494,9 @@ func main() {
 
 * 絶対的に勉強する一覧  
   * [x] [配列の宣言方法](#subArrangement1)  
-        [x] 要素とは。  
-        [x] 要素数とは。  
-        [x] 添え字とは(0から数える)。  
+    * [x] 要素とは。  
+    * [x] 要素数とは。  
+    * [x] 添え字とは(0から数える)。  
   * [x] [配列への追加方法](#subArrangement2)  
   * [x] [二次元配列の宣言方法](#subArrangement3)  
 
@@ -701,30 +525,31 @@ func main() {
 	// 以下、配列宣言後に代入。
 	var hoge [10]int;
 	hoge[0] = 20210928;
-	fmt.Println(hoge[0]);	// 20210928
-	fmt.Println(hoge[1]);	// 0
+	fmt.Println(hoge[0]);   // 20210928
+	fmt.Println(hoge[1]);   // 0
 
 	// 以下、配列宣言と同時に代入(初期化)。
 	var boo = [10]int {20210928, 20210929 };
-	fmt.Println(boo[0]);	// 20210928
-	fmt.Println(boo[1]);	// 20210929
-	fmt.Println(boo[9]);	// 0
+	fmt.Println(boo[0]);    // 20210928
+	fmt.Println(boo[1]);    // 20210929
+	fmt.Println(boo[9]);    // 0
 
 	// 以下、別の方法での初期化。
 	arrayHoge := [10]string {"hoge", "bar", };
-	fmt.Println(arrayHoge);		// [hoge bar        ]
-	fmt.Println(arrayHoge[0]);	// hoge
-	fmt.Println(arrayHoge[1]);	// bar
-	fmt.Println(arrayHoge[2]);	// 空文字列
+	fmt.Println(arrayHoge);     // [hoge bar        ]
+	fmt.Println(arrayHoge[0]);  // hoge
+	fmt.Println(arrayHoge[1]);  // bar
+	fmt.Println(arrayHoge[2]);  // 空文字列
 
 	// 以下、要素数をコンパイラ任せにする。
 	bar := [...]string {"hoge", "bar", };
-	fmt.Println(bar);		// [hoge bar]
-	fmt.Println(bar[0]);	// hoge
-	fmt.Println(bar[1]);	// bar
+	fmt.Println(bar);       // [hoge bar]
+	fmt.Println(bar[0]);    // hoge
+	fmt.Println(bar[1]);    // bar
 }
 ```
 ※末尾の`;`はなくても動く。  
+
 
 <a name="subArrangement3"></a>
 #### 二次元配列の宣言方法
@@ -745,17 +570,17 @@ func main() {
 	// 以下、配列宣言後に代入。
 	var hoge [3][5]int;
 	hoge[2][4] = 20210928;
-	fmt.Println(hoge[0])	// [0 0 0 0 0]
-	fmt.Println(hoge[1])	// [0 0 0 0 0]
-	fmt.Println(hoge[2])	// [0 0 0 0 20210928]
-	fmt.Println(hoge[2][4])	// 20210928
+	fmt.Println(hoge[0])    // [0 0 0 0 0]
+	fmt.Println(hoge[1])    // [0 0 0 0 0]
+	fmt.Println(hoge[2])    // [0 0 0 0 20210928]
+	fmt.Println(hoge[2][4]) // 20210928
 
 	// 以下、配列宣言と同時に代入(初期化)。
 	var boo = [3][5]int {{}, {}, {20210928, 20210929, }, };
-	fmt.Println(boo[0])		// [0 0 0 0 0]
-	fmt.Println(boo[1])		// [0 0 0 0 0]
-	fmt.Println(boo[2])		// [20210928 20210929 0 0 0]
-	fmt.Println(boo[2][1])	// 20210929
+	fmt.Println(boo[0])     // [0 0 0 0 0]
+	fmt.Println(boo[1])     // [0 0 0 0 0]
+	fmt.Println(boo[2])     // [20210928 20210929 0 0 0]
+	fmt.Println(boo[2][1])  // 20210929
 	/* 1次元配列宣言を初期化と同時に要素数をコンパイラ任せにする場合
 		hoge := [...]string {"hoge", "bar", };
 	だったが、2次元配列で以下はできない(エラーになる)。
@@ -764,10 +589,10 @@ func main() {
 
 	// 以下、別の方法での初期化。
 	bar := [10]string {"本日は晴天なり。", "HelloWorld.", };
-	fmt.Println(bar)	// [本日は晴天なり。 HelloWorld.        ]
-	fmt.Println(bar[0])	// 本日は晴天なり。
-	fmt.Println(bar[1])	// HelloWorld.
-	fmt.Println(bar[2])	// 空文字列
+	fmt.Println(bar)    // [本日は晴天なり。 HelloWorld.        ]
+	fmt.Println(bar[0]) // 本日は晴天なり。
+	fmt.Println(bar[1]) // HelloWorld.
+	fmt.Println(bar[2]) // 空文字列
 }
 ```
 ※末尾に`;`を付けても動く。  
@@ -775,9 +600,9 @@ func main() {
 以下、スライスの2次元配列。
 ```go
 slicearray := [][]string {{"HOGE", "BAR"}, };
-fmt.Println(slicearray)			// [[HOGE BAR]]
-fmt.Println(slicearray[0])		// [HOGE BAR]
-fmt.Println(slicearray[0][0])	// HOGE
+fmt.Println(slicearray)         // [[HOGE BAR]]
+fmt.Println(slicearray[0])      // [HOGE BAR]
+fmt.Println(slicearray[0][0])   // HOGE
 ```
 
 
@@ -819,7 +644,7 @@ fmt.Println(slicearray[0][0])	// HOGE
 </details>
 
 
-<a name="Conditional条件分岐sub"></a>
+<a name="Conditional条件分岐"></a>
 <details><summary>実際の条件分岐の勉強</summary>
 
 ### 条件分岐
@@ -932,28 +757,27 @@ func main() {
 </details>
 
 
-<a name="repetition繰り返しsub"></a>
+<a name="repetition繰り返し"></a>
 <details><summary>実際の繰り返しの勉強</summary>
 
 ### 繰り返し
 
 * 絶対的に勉強する一覧  
   * [x] [指定回数条件での繰り返し](#subRepetition1)  
-    [x] [基本構造例：for( 条件式 )](#subRepetition2)  
-    [x] [基本構造例：拡張for命令(`in`)](#subRepetition3)  
-    [x] [`for`の入れ子。](#subRepetition4)  
+    * [x] [基本構造例：for( 条件式 )](#subRepetition2)  
+    * [x] [基本構造例：拡張for命令(`in`)](#subRepetition3)  
+    * [x] [`for`の入れ子。](#subRepetition4)  
   * [ジャンプ処理](#subRepetition5)  
     * [x] break  
     * [x] continue  
   * [x] [真偽条件での繰り返し](#subRepetition6)  
-    [x] [基本構造例：while( 条件式 )](#subRepetition6)  
-    Goにwhileは存在しない。  
-    [x] [無限ループ](#subRepetition7)  
+    * [x] [基本構造例：while( 条件式 )](#subRepetition6)  
+      Goにwhileは存在しない(`for`で代用)。  
+    * [x] [無限ループ](#subRepetition7)  
 
 
 <a name="subRepetition1"></a>
 #### 繰り返し
-様式：
 
 
 <a name="subRepetition2"></a>
@@ -1174,7 +998,7 @@ func main() {
 </details>
 
 
-<a name="function関数sub"></a>
+<a name="function関数"></a>
 <details><summary>実際の関数の勉強</summary>
 
 ### 関数
@@ -1182,13 +1006,13 @@ func main() {
 * 絶対的に勉強する一覧  
   * [x] 使い回せるようにまとめること。  
     * [x] [引数と戻り値の組み合わせ。](#subFunction1)  
-      [x] 引数無し-戻り値無し  
-      [x] 引数あり-戻り値無し  
-      [x] 引数無し-戻り値あり  
-      [x] 引数あり-戻り値あり  
+      * [x] 引数無し-戻り値無し  
+      * [x] 引数あり-戻り値無し  
+      * [x] 引数無し-戻り値あり  
+      * [x] 引数あり-戻り値あり  
     * [スコープ](#subFunction2)  
-      [x] グローバルスコープ変数  
-      [x] ローカルスコープ変数  
+      * [x] グローバルスコープ変数  
+      * [x] ローカルスコープ変数  
 
 
 <a name="subFunction1"></a>
@@ -1318,7 +1142,6 @@ int型に収まらない桁数だと思うのに、普通に表示されるの�
   * [ ] 可変長引数  
   * [ ] 再帰関数  
   * [ ] 高階関数  
-    変数の応用部分で説明する？  
 * オブジェクト指向  
   * [ ] クラスの定義  
   * [ ] フィールド  
@@ -1346,13 +1169,13 @@ int型に収まらない桁数だと思うのに、普通に表示されるの�
   基礎的なプログラミングの力を養っていく。  
   例えば、配列利用の関数定義・繰り返し・再帰関数・条件分岐など。  
   以下、各項目(目次)。  
-  [平均値を求める。](#findTheAverageValueChapter2)  
-  [1からnまで足し合わせる。](#addFrom1tonChapter2)  
-  [九九の式を出力する。](#outputTheMultiplicationTableChapter2)  
-  [素数を求める。](#findAPrimeNumberChapter2)  
-  [nの階乗を求める。](#findTheFactorialOfNChapter2)  
-  [エラトステネスの篩](#eratosthenesSieveChapter2)  
-  [n進法を理解する。](#understandnAryNotationChapter2)  
+  * [x] [平均値を求める。](#findTheAverageValueChapter2)  
+  * [x] [1からnまで足し合わせる。](#addFrom1tonChapter2)  
+  * [x] [九九の式を出力する。](#outputTheMultiplicationTableChapter2)  
+  * [x] [素数を求める。](#findAPrimeNumberChapter2)  
+  * [x] [nの階乗を求める。](#findTheFactorialOfNChapter2)  
+  * [x] [エラトステネスの篩](#eratosthenesSieveChapter2)  
+  * [x] [n進法を理解する。](#understandnAryNotationChapter2)  
 <a name="algorithmTextbookLearnedinPythonChapter3"></a>
 * [Chapter3 データ構造を学ぶ](#learnDataStructuresOverviewChapter3)  
   今までに勉強した配列を発展させる。  
@@ -1433,26 +1256,717 @@ int型に収まらない桁数だと思うのに、普通に表示されるの�
   * [エラトステネスの篩](#eratosthenesSieveChapter2)  
   * [n進法を理解する。](#understandnAryNotationChapter2)  
 
+
 <a name="findTheAverageValueChapter2"></a>
 #### 平均値を求める。
+勉強内容はPythonと基本同じ。  
+それをGo用に移植する。  
+
+* ルール。  
+  * 点数を配列で定義する。  
+    `var score = [...]int {70, 98, 92, 88, 64};`  
+    Python用配列：`score = [70, 98, 92, 88, 64]`  
+    Perl用配列：`my @score = (70, 98, 92, 88, 64);`  
+    vimScript9用配列：`var score = [70, 98, 92, 88, 64]`  
+    C言語用配列：`int score[] = {70, 98, 92, 88, 64};`  
+  * `for`を用いる。  
+
+以下、プログラム。
+```go
+package main
+
+import "fmt"
+
+func main() {
+	// 以下、配列用意(要素数はコンパイラ任せ)。
+	var score = [...]int {70, 98, 92, 88, 64};
+	count := len(score);    // 配列の要素数確認(var省略表記法利用)。
+	var total = 0;          // 合計点用変数。
+
+	fmt.Printf("配列要素数：%d\n", count);  // 配列要素数：5
+	count = 0;              // 上記の配列要素数を捨てる。
+	for ii, value := range score {
+		total += value; // 1つづつの要素値を合算する。
+		count += ii     // ここで要素数を数え直す(無駄処理)。
+	}
+	// 以下、全種を浮動小数点に型変換しなければエラーになる。
+	var average = float64(total) / float64(count);
+
+	fmt.Println("合格点", total);   // 合格点 412
+	fmt.Println("平均点", average); // 平均点 82.4
+}
+```
+**for**文の使い方が今までと勝手が違うため、慣れそうに無いな。  
+
 
 <a name="addFrom1tonChapter2"></a>
 #### 1からnまで足し合わせる。
+勉強内容はPythonと基本は同じ。  
+それをGo用に移植するだけのこと。  
+
+* ルール1もPythonと同じ。  
+  * `for`を用いる。  
+  * 関数は定義しない。  
+    私のルールは、必ず関数定義をすることに決めているため、ここだけ無視する。  
+
+以下、ルール1のプログラム。
+```go
+package main
+
+import "fmt"
+
+func addupFixed() {
+	var total = 0;
+	for ii := 0; ii <= 10; ii++ {
+		total += ii;
+	}
+	fmt.Println(total); // 55
+}
+
+func main() {
+	addupFixed();
+}
+```
+完了。  
+for文の使い方に納得できない。  
+
+
+* ルール2もPythonと同じ。  
+  * nまでの値を関数の引数で受け取る。  
+  * 関数内で合算した結果をreturnで返す。  
+
+以下、ルール2のプログラム。
+```go
+package main
+
+import "fmt"
+
+func addupArg(number int) (total int) {
+	for ii := 0; ii <= number; ii++ {
+		total += ii;
+	}
+
+	return total;
+}
+
+func main() {
+	var total = addupArg(10);
+	fmt.Println(total); // 55
+}
+```
+やばい。  
+Go言語の書き方を忘れている。  
+関数の作り方が分からず、悩んでしまったぞ。  
+
+
+* ルール3もPythonと同じ。  
+  * 工夫して計算する。  
+  * (初めの数+終わりの数)*(足し合わせる個数/2)  
+
+以下、ルール3のプログラム。
+```go
+package main
+
+import "fmt"
+
+func addupDevise(number int) (total int) {
+	total = (1 + number) * number / 2;
+
+	return total;
+}
+
+func main() {
+	var total = addupDevise(10);
+	fmt.Println(total); // 55
+}
+```
+1行で済むプログラムって・・・。  
+しかし、公式が分かるからできることで、知らなければ、地道に数えるしかないという・・・。  
+教養(?)は大事だね。  
+
 
 <a name="outputTheMultiplicationTableChapter2"></a>
 #### 九九の式を出力する。
+Pythonでやったように、九九の式を出すのではなく、九九表を出すことにする。  
+ルールはPythonと同じ。  
+※二重[ループ](#repetition繰り返し)[(forの入れ子)](#subRepetition4)を使う。  
+
+* 作業ルール。  
+  * 二重ループを使う。  
+
+<details><summary>2重ループのサンプルプログラム(range編)。</summary>
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+	boo := [...]int {1, 2, 3 };
+	bar := [...]string {"a", "b", "c"};
+
+	for _, value := range boo {
+		for _, valuf := range bar {
+			fmt.Printf("boo[%d], bar[%s]\n", value, valuf)
+		}
+	}
+}
+```
+
+以下、出力結果。
+```terminal
+boo[1], bar[a]
+boo[1], bar[b]
+boo[1], bar[c]
+boo[2], bar[a]
+boo[2], bar[b]
+boo[2], bar[c]
+boo[3], bar[a]
+boo[3], bar[b]
+boo[3], bar[c]
+```
+
+</details>
+
+<details><summary>2重ループのサンプルプログラム(for編)。</summary>
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+	for ii := 0; 3 > ii; ii++ {
+		for jj := 0; 3 > jj; jj++ {
+			fmt.Printf("ii[%d], jj[%d]\n", ii, jj)
+		}
+	}
+}
+```
+
+以下、出力結果。
+```terminal
+ii[0], jj[0]
+ii[0], jj[1]
+ii[0], jj[2]
+ii[1], jj[0]
+ii[1], jj[1]
+ii[1], jj[2]
+ii[2], jj[0]
+ii[2], jj[1]
+ii[2], jj[2]
+```
+
+</details>
+
+<details><summary>縦に並ぶ出力結果</summary>
+
+以下、縦に並ぶ出力結果。
+```go
+package main
+
+import "fmt"
+
+func kuku(number1 int, number2 int) {
+	for ii := 1; number1 >= ii; ii++ {
+		for jj := 1; number2 >= jj; jj++ {
+			fmt.Printf("%2dx%2d=%3d\n", ii, jj, ii * jj)
+		}
+	}
+}
+
+func main() {
+	kuku(9, 9);
+}
+/*
+```
+
+以下、出力結果。
+```terminal
+ 1x 1=  1
+ 1x 2=  2
+ 1x 3=  3
+ 1x 4=  4
+ 1x 5=  5
+ 1x 6=  6
+ 1x 7=  7
+ 1x 8=  8
+ 1x 9=  9
+ 2x 1=  2
+ 2x 2=  4
+ 2x 3=  6
+ 2x 4=  8
+ 2x 5= 10
+ 2x 6= 12
+ 2x 7= 14
+ 2x 8= 16
+ 2x 9= 18
+ 3x 1=  3
+ 3x 2=  6
+ 3x 3=  9
+ 3x 4= 12
+ 3x 5= 15
+ 4x 6= 18
+ 3x 7= 21
+ 3x 8= 24
+ 3x 9= 27
+ 4x 1=  4
+ 4x 2=  8
+ 4x 3= 12
+ 4x 4= 16
+ 4x 5= 20
+ 4x 6= 24
+ 4x 7= 28
+ 4x 8= 32
+ 4x 9= 36
+ 5x 1=  5
+ 5x 2= 10
+ 5x 3= 15
+ 5x 4= 20
+ 5x 5= 25
+ 5x 6= 30
+ 5x 7= 35
+ 5x 8= 40
+ 5x 9= 45
+ 6x 1=  6
+ 6x 2= 12
+ 6x 3= 18
+ 6x 4= 24
+ 6x 5= 30
+ 6x 6= 36
+ 6x 7= 42
+ 6x 8= 48
+ 6x 9= 54
+ 7x 1=  7
+ 7x 2= 14
+ 7x 3= 21
+ 7x 4= 28
+ 7x 5= 35
+ 7x 6= 42
+ 7x 7= 49
+ 7x 8= 56
+ 7x 9= 63
+ 8x 1=  8
+ 8x 2= 16
+ 8x 3= 24
+ 8x 4= 32
+ 8x 5= 40
+ 8x 6= 48
+ 8x 7= 56
+ 8x 8= 64
+ 8x 9= 72
+ 9x 1=  9
+ 9x 2= 18
+ 9x 3= 27
+ 9x 4= 36
+ 9x 5= 45
+ 9x 6= 54
+ 9x 7= 63
+ 9x 8= 72
+ 9x 9= 81
+```
+
+</details>
+
+<details><summary>適度に折り返された表示形式。</summary>
+
+以下、四角形っぽい表示に置き換えたプログラム。
+```go
+package main
+
+import "fmt"
+
+func kuku(number1 int, number2 int) {
+	for ii := 1; number1 >= ii; ii++ {
+		for jj := 1; number2 >= jj; jj++ {
+			fmt.Printf(" %dx%d=%2d", ii, jj, ii * jj)
+		}
+		fmt.Println("")
+	}
+}
+
+func main() {
+	kuku(9, 9);
+}
+```
+
+以下、出力結果。
+```terminal
+ 1x1= 1 1x2= 2 1x3= 3 1x4= 4 1x5= 5 1x6= 6 1x7= 7 1x8= 8 1x9= 9
+ 2x1= 2 2x2= 4 2x3= 6 2x4= 8 2x5=10 2x6=12 2x7=14 2x8=16 2x9=18
+ 3x1= 3 3x2= 6 3x3= 9 3x4=12 3x5=15 3x6=18 3x7=21 3x8=24 3x9=27
+ 4x1= 4 4x2= 8 4x3=12 4x4=16 4x5=20 4x6=24 4x7=28 4x8=32 4x9=36
+ 5x1= 5 5x2=10 5x3=15 5x4=20 5x5=25 5x6=30 5x7=35 5x8=40 5x9=45
+ 6x1= 6 6x2=12 6x3=18 6x4=24 6x5=30 6x6=36 6x7=42 6x8=48 6x9=54
+ 7x1= 7 7x2=14 7x3=21 7x4=28 7x5=35 7x6=42 7x7=49 7x8=56 7x9=63
+ 8x1= 8 8x2=16 8x3=24 8x4=32 8x5=40 8x6=48 8x7=56 8x8=64 8x9=72
+ 9x1= 9 9x2=18 9x3=27 9x4=36 9x5=45 9x6=54 9x7=63 9x8=72 9x9=81
+```
+
+</details>
+
+以下、我々学生時代から親しんできた九九表プログラム。
+```go
+package main
+
+import "fmt"
+
+func kuku(number1 int, number2 int) {
+	for ii := 1; number1 >= ii; ii++ {
+		for jj := 1; number2 >= jj; jj++ {
+			fmt.Printf("%3d", ii * jj)
+		}
+		fmt.Println("")
+	}
+}
+
+func main() {
+	kuku(9, 9);
+}
+```
+
+以下、出力結果。
+```terminal
+  1  2  3  4  5  6  7  8  9
+  2  4  6  8 10 12 14 16 18
+  3  6  9 12 15 18 21 24 27
+  4  8 12 16 20 24 28 32 36
+  5 10 15 20 25 30 35 40 45
+  6 12 18 24 30 36 42 48 54
+  7 14 21 28 35 42 49 56 63
+  8 16 24 32 40 48 56 64 72
+  9 18 27 36 45 54 63 72 81
+```
+これぞ九九表だろう。  
+
 
 <a name="findAPrimeNumberChapter2"></a>
 #### 素数を求める。
+素数とは、1とその数以外に約数を持たない2以上の自然数のこと。  
+
+Pythonに倣い、試す数は**2〜2分のn**までの数で割ることを調べる方法をとる。  
+例えば、10を調べる場合、その半分より大きい数(**6**・**7**・**8**・**9**)では、10を割ることが出来ない。  
+そのことを利用した方法で素数を求める。  
+後日、[エラトステネスの篩](#eratosthenesSieveChapter2)を使った効率のいいアルゴリズムを勉強する。  
+
+* 素数を求めるルール  
+  * 二重ループを使う。  
+  * 2から2分のnまでの数で割る。  
+    ※それらの数で割り切れなければ素数。  
+
+以下、プログラム。
+```go
+package main
+
+import "fmt"
+
+func prime() {
+	for ii := 2; 101 > ii; ii++ {
+		var half = ii / 2;  // 商を求める。
+		var flag = true;
+		for jj := 2; half >= jj; jj++ {
+			if (ii % jj) == 0 {
+				// 剰余算にて、割り切れるならば、出力対象外にする。
+				flag = false;
+				break;
+			}
+		}
+		if flag == true {
+			fmt.Printf("%d,", ii )
+		}
+	}
+}
+
+func main() {
+	prime();
+}
+```
+
+以下、実行結果。
+```terminal
+2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,
+```
+
 
 <a name="findTheFactorialOfNChapter2"></a>
 #### nの階乗を求める。
+**階乗とは**
+1からnまでの全ての整数の積をnの階乗という。  
+
+* ルール1  
+  再帰関数を使わない。  
+  * 関数定義は行わない(私のプログラムでは行う)。  
+  * `for`を使う。  
+
+以下、ルール1のプログラム。
+```go
+package main
+
+import "fmt"
+
+func factorial1( num int) {
+	for ii := 1; 10 > ii; ii++ {
+		num *= ii;
+	}
+
+	fmt.Print( num );
+}
+
+func main() {
+	factorial1(10); // 3628800
+}
+```
+
+* ルール2  
+  再帰関数を使う。  
+  * 再帰関数の定義ルール  
+    * `n = 0`
+      **n! = 1**  
+    * `n > 0`
+      **n! = n * (n-1) * (n-2) * ・・・ * 2 * 1**
+      nから1引いた数を掛け、さらに1づつ引き続けながらnが1にまるまで続ける。  
+
+**再帰関数とは**
+関数内から自身の関数を呼び出すことを再帰処理という。
+また、その呼び出す仕組みの関数を再帰関数という。  
+
+以下、ルール2のプログラム。
+```go
+package main
+
+import "fmt"
+
+func factorial2( num int) int {
+	var total = 0;
+	if num == 0 {
+		total = 1;
+	} else {
+		total = num * factorial2(num - 1);
+	}
+
+	return total;
+}
+
+func main() {
+	var sum = factorial2( 10 );
+	fmt.Printf("%d", sum ); // 3628800
+}
+```
+
 
 <a name="eratosthenesSieveChapter2"></a>
 #### エラトステネスの篩
+効率よく[素数](#findAPrimeNumberChapter2)を求めることができるアルゴリズムのこと。  
+
+<details><summary>最初の見た目。</summary>
+
+以下、篩いにかける表プログラム。
+```go
+package main
+
+import "fmt"
+
+func main() {
+	var count = 10;
+	for ii := 0; 100 > ii; ii++ {
+		fmt.Printf("%3d", ii);
+		count--;
+		if count == 0 {
+			fmt.Println("");
+			count = 10;
+		}
+	}
+}
+```
+0から99までの整数から素数を識別するため、まずは、その整数を並べた。  
+
+以下、出力結果。
+```terminal
+  0  1  2  3  4  5  6  7  8  9
+ 10 11 12 13 14 15 16 17 18 19
+ 20 21 22 23 24 25 26 27 28 29
+ 30 31 32 33 34 35 36 37 38 39
+ 40 41 42 43 44 45 46 47 48 49
+ 50 51 52 53 54 55 56 57 58 59
+ 60 61 62 63 64 65 66 67 68 69
+ 70 71 72 73 74 75 76 77 78 79
+ 80 81 82 83 84 85 86 87 88 89
+ 90 91 92 93 94 95 96 97 98 99
+```
+
+</details>
+
+以下、プログラム。
+```go
+package main
+
+import "fmt"
+
+func primeEratosthenesOut( table []int ) {
+	// 表の表示。
+	var count = 10;
+	for ii := 0; len(table) > ii; ii++ {
+		if table[ii] == 999 {
+			fmt.Printf("／,");
+		} else {
+			fmt.Printf("%2d,", table[ii]);
+		}
+		count--;
+		if count == 0 {
+			fmt.Println("");
+			count = 10;
+		}
+	}
+}
+
+func tableCreate( table []int ) {
+	// 篩いテーブル作成。
+	for ii := 0; len(table) > ii; ii++ {
+		table[ii] = ii;
+	}
+	table[0] = 999; // falseのつもり。
+	table[1] = 999; // falseのつもり。
+}
+
+func eratosthenesSieveProcess( table []int, start int ) {
+	// エラトステネスの篩を処理する関数
+	fmt.Printf("%dの倍数をふるい落とす。\n", start);
+	for ii := start + start; len(table) > ii; ii+=start {
+		table[ii] = 999;
+	}
+}
+
+func main() {
+	var table = [10*10]int {0};     // テーブル作成。
+	tableCreate(table[:]);          // テーブル内容作成。
+	primeEratosthenesOut(table[:]); // テーブル表示。
+	for ii := 2; 11 > ii; ii++ {
+		if table[ii] == 999 {
+			continue;
+		}
+		fmt.Println("------------------");
+		eratosthenesSieveProcess(table[:], ii); // 篩に掛ける。
+		primeEratosthenesOut(table[:]);         // テーブル表示。
+	}
+}
+```
+配列の場合は、値渡しになり、参照渡しができない。  
+そのため、スライスで渡すことになる。  
+
+以下、出力結果。
+```terminal
+／,／, 2, 3, 4, 5, 6, 7, 8, 9,
+10,11,12,13,14,15,16,17,18,19,
+20,21,22,23,24,25,26,27,28,29,
+30,31,32,33,34,35,36,37,38,39,
+40,41,42,43,44,45,46,47,48,49,
+50,51,52,53,54,55,56,57,58,59,
+60,61,62,63,64,65,66,67,68,69,
+70,71,72,73,74,75,76,77,78,79,
+80,81,82,83,84,85,86,87,88,89,
+90,91,92,93,94,95,96,97,98,99,
+------------------
+2の倍数をふるい落とす。
+／,／, 2, 3,／, 5,／, 7,／, 9,
+／,11,／,13,／,15,／,17,／,19,
+／,21,／,23,／,25,／,27,／,29,
+／,31,／,33,／,35,／,37,／,39,
+／,41,／,43,／,45,／,47,／,49,
+／,51,／,53,／,55,／,57,／,59,
+／,61,／,63,／,65,／,67,／,69,
+／,71,／,73,／,75,／,77,／,79,
+／,81,／,83,／,85,／,87,／,89,
+／,91,／,93,／,95,／,97,／,99,
+------------------
+3の倍数をふるい落とす。
+／,／, 2, 3,／, 5,／, 7,／,／,
+／,11,／,13,／,／,／,17,／,19,
+／,／,／,23,／,25,／,／,／,29,
+／,31,／,／,／,35,／,37,／,／,
+／,41,／,43,／,／,／,47,／,49,
+／,／,／,53,／,55,／,／,／,59,
+／,61,／,／,／,65,／,67,／,／,
+／,71,／,73,／,／,／,77,／,79,
+／,／,／,83,／,85,／,／,／,89,
+／,91,／,／,／,95,／,97,／,／,
+------------------
+5の倍数をふるい落とす。
+／,／, 2, 3,／, 5,／, 7,／,／,
+／,11,／,13,／,／,／,17,／,19,
+／,／,／,23,／,／,／,／,／,29,
+／,31,／,／,／,／,／,37,／,／,
+／,41,／,43,／,／,／,47,／,49,
+／,／,／,53,／,／,／,／,／,59,
+／,61,／,／,／,／,／,67,／,／,
+／,71,／,73,／,／,／,77,／,79,
+／,／,／,83,／,／,／,／,／,89,
+／,91,／,／,／,／,／,97,／,／,
+------------------
+7の倍数をふるい落とす。
+／,／, 2, 3,／, 5,／, 7,／,／,
+／,11,／,13,／,／,／,17,／,19,
+／,／,／,23,／,／,／,／,／,29,
+／,31,／,／,／,／,／,37,／,／,
+／,41,／,43,／,／,／,47,／,／,
+／,／,／,53,／,／,／,／,／,59,
+／,61,／,／,／,／,／,67,／,／,
+／,71,／,73,／,／,／,／,／,79,
+／,／,／,83,／,／,／,／,／,89,
+／,／,／,／,／,／,／,97,／,／,
+```
+
 
 <a name="understandnAryNotationChapter2"></a>
 #### n進法を理解する。
+アルゴリズムとして勉強することではない。  
+普通の一般説明。  
+[ビット演算(`&`・`|`・`^`・`~`)](#learnBitwiseOperationsChapter4)は、別の機会。  
+※Go言語に2進数はない。  
+
+以下、プログラム(**Sprintf**利用)。
+```go
+package main
+
+import (
+	"fmt"
+	"strconv"
+)
+
+func main() { // "other declaration of main"と言うエラーが出ている。	←☆これは何？
+	var bin uint8 = 10        // 2進数用に値を代入
+	fmt.Printf("%d\n", bin)   // 10	←☆10進数表示。
+	fmt.Printf("%08b\n", bin) // 00001010	←☆2進数表示。
+
+	fmt.Println("以下、10進数を変換する。")
+	str := fmt.Sprintf("%b", bin)
+	fmt.Printf("2進数：%s\n", str) // 1010
+	str = fmt.Sprintf("%o", bin)
+	fmt.Printf("8進数：%s\n", str) // 12
+	str = fmt.Sprintf("%x", bin)
+	fmt.Printf("16進数：%s\n", str) // a
+}
+```
+
+以下、プログラム(**strconv.FormatInt**利用)。
+```go
+package main
+
+import (
+	"fmt"
+	"strconv"
+)
+
+func main() { // "other declaration of main"と言うエラーが出ている。	←☆今回も出るが、これは何？
+	fmt.Println("以下、10進数を変換する(第2弾)。")
+	str := strconv.FormatInt(10, 2)
+	fmt.Printf("2進数：%s\n", str) // 1010
+	str = strconv.FormatInt(10, 8)
+	fmt.Printf("8進数：%s\n", str) // 12
+	str = strconv.FormatInt(10, 16)
+	fmt.Printf("16進数：%s\n", str) // a
+}
+```
+
 
 <a name="learnDataStructuresOverviewChapter3"></a>
 ### データ構造を学ぶ
@@ -1635,9 +2149,97 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 基礎知識5種類だけでは不足する知識を補う。  
 
 * 応用部分  
-  * 何を勉強したか記載する。  
+  <a name="practicaluseVariable変数"></a>
+  * [変数の応用利用](#practicaluseVariableContents)
   * 並行処理(ゴルーチン)  
 
+
+<a name="practicaluseVariableContents"></a>
+### 変数の応用利用
+
+* 説明一覧  
+  * [データ型](#practicaluseVariableDatatype)
+
+
+
+<a name="practicaluseVariableDatatype"></a>
+#### データ型
+
+* データ型一覧  
+  * [整数型](#practicaluseVariableDatatypeInteger)
+  * [浮動小数点型](#practicaluseVariableDatatypeFloatingpointnumber)
+  * [文字列型](#practicaluseVariableDatatypeString)
+  * [真偽型](#practicaluseVariableDatatypeFalsevalu)
+  * [複素数型](#practicaluseVariableDatatypeComplexnumber)
+
+<a name="practicaluseVariableDatatypeInteger"></a>
+##### 整数型
+
+|  型  | 説明 | 範囲 |
+|------|------|------|
+|uint8|符号なし8ビット整数|0〜255|
+|uint16|符号なし16ビット整数|0〜65535|
+|uint32|符号なし32ビット整数|0〜4294967295|
+|uint64|符号なし64ビット整数|0〜18446744073709551615|
+|int8|符号あり8ビット整数|-128〜127|
+|int16|符号あり16ビット整数|-32768〜32767|
+|int32|符号あり32ビット整数|-2147483648〜2147483647|
+|int64|符号あり64ビット整数|-9223372036854775808〜9223372036854775807|
+|uint|32ビットまたは64ビットの符号なし整数(システム依存)|
+|int|32ビットまたは64ビットの符号あり整数(システム依存)|
+|uintptr|ポインタ値をそのまま保存するのに十分な大きさの符号なし整数|
+|byte|バイトを表現する符号なし8ビット整数|0〜255|
+|rune|Unicodeを表現する符号あり32ビット整数|-2147483648〜2147483647|
+
+`long`型がなくて驚く。  
+
+
+<a name="practicaluseVariableDatatypeFloatingpointnumber"></a>
+##### 浮動小数点型(実数型)
+
+|  型  | 説明 | 範囲 |
+|------|------|------|
+|float32|32ビット浮動小数点数|IEEE-754|
+|float64|64ビット浮動小数点数|IEEE-754|
+
+
+<a name="practicaluseVariableDatatypeString"></a>
+##### 文字列型
+0文字以上の文字からなる文字列の値を指す。  
+型は`string`。  
+要素は、`byte`型の配列扱いするため、`b = "hoge"`の場合、`b[0]==h``b[3]==e`になる。  
+要素数は、`len()`関数で調べることができる。  
+多バイトの場合は、1文字3バイトのようだ。  
+
+
+<a name="practicaluseVariableDatatypeFalsevalu"></a>
+##### 真偽型
+
+|  型  | 説明 | 範囲 |
+|------|------|------|
+|true|比較した結果が等しければ`true`になる。|
+|false|比較した結果が等しくなければ`false`になる。|
+
+```go:
+func main() {
+	hoge := "hoge"
+
+	fmt.Println(hoge == "hoge")     // true
+	fmt.Println(hoge == "ho ge")    // false
+}
+```
+
+Go言語での真偽値は、この2種類しか存在しない。  
+※他のプログラミング言語では、`1`とか`0`で代替する。もしくは、補える場合がある。  
+
+
+<a name="practicaluseVariableDatatypeComplexnumber"></a>
+##### 複素数型
+
+|  型  | 説明 | 範囲 |
+|------|------|------|
+|complex64|float32の実数部と虚数部を持つ複素数|
+|complex128|float128の実数部と虚数部を持つ複素数|
 
 <a name="gitflow"></a>
 ## ※Gitのマージルール
