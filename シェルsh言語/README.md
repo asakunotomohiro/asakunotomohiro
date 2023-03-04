@@ -4,6 +4,8 @@
 そのため、シェルにそれをまかせるようになりたい。  
 そう思い、シェルの勉強に着手する。  
 
+
+<a name="myGoalStudyingShell"></a>
 ## 目的とするシェルの勉強
 
 シェルの種類の確認として、ターミナル上で`cat /etc/shells`を実行する。  
@@ -21,6 +23,438 @@
 dashって何？  
 
 
-## 現状
+<a name="myEnthusiasmStudyingShell"></a>
+## 意気込み
+特に過去にやったアルゴリズムの勉強をするつもりはない。  
+しかし、基本文法の勉強は絶対だろう。  
+
+<a name="basicKnowledgeFiveTypesOfStudyRange"></a>
+<details><summary>基礎知識5種類の項目</summary>
+
+※プログラミングに使う基礎知識を勉強する(簡単に済ませられる量に絞り込む？)。  
+* 基礎知識5種類  
+  * [ ] [変数](#variableContents)  
+  * [ ] [配列](#arrangementContents)  
+  * [ ] [条件分岐](#conditionalContents)  
+  * [ ] [繰り返し](#repetitionContents)  
+  * [ ] [関数](#functionContents)  
+
+</details>
+
+
+<a name="checkTheStatusOfTheActualWorkingEnvironment"></a>
+### 実際に作業する環境の状況確認
+
+* 勉強環境。  
+  * 勉強環境のコンパイルバージョン：  
+  * プログラムファイルの拡張子：  
+　　※Windowsに併せるならば拡張子は必須かな。  
+  * 実行方式：  
+    例）`コンパイラ方式`・`インタプリタ方式`  
+  * 標準の文字コード(プログラムファイル)：  
+　　例）UTF-8(今時はこれに統一されている？)。  
+  * 文字コードの扱い：
+　　例）UTF-8・Unicode  
+  * 文字区切り(行末記号)：  
+　　例）セミコロン(基本はこれ)・Pythonは改行  
+　　※リターン部分での例外があれば記載する(Rust言語・Perl言語では、付けなければそれが戻り値扱いになる)。  
+  * インデント：  
+　　例）フリーフォーマット(基本はこれ？C言語など)・Pythonは絶対的に半角スペース4つなのかな。Go言語も重要。  
+  * 標準の出力関数：  
+　　例）`print`・`printf`・`say`・`Console.WriteLine`など。  
+  * 標準のフォーマット関数：  
+　　例）`printf`など。
+　　※必須記入項目ではなく、勉強途中での記載でも可とする。  
+  * 1行コメント方法：  
+　　例）`//`・`"`・`REM`・`#`など。  
+  * 複数行コメント方法：  
+　　例）`/*〜*/`・`''' 〜 '''`など。  
+  * デバッガ機能(デバッグ技法)：  
+　　例）`gdb`・`perldebug`・`pdb`など。  
+
+
+<a name="startProgramHelloWorld"></a>
+### ハローワールドプログラム
+
+<a name="variableContents"></a>
+<details><summary>実際の変数の勉強</summary>
+
+<a name="practicaluseVariable"></a>
+### 変数
+値の格納方法について。  
+※複雑な説明はしない。  
+
+* 絶対的に勉強する一覧  
+  * [変数の宣言方法](#subVariable_announcement)  
+  * [変数への代入方法及び変数の利用](#subVariable_assignment)  
+    * [ ] 代入演算子(`=`)  
+  * [変数値の出力方法](#subVariable_output)  
+  * [データ型](#subVariable_dataType)  
+    * [ ] 整数(`int`)  
+    * [ ] 浮動小数点型(`float`)  
+    * [ ] 文字型(`string`)  
+    * [ ] 真偽型(`bool`)  
+  * [変数値を使った計算方法](#subVariable_calculation)  
+    * [ ] 算術演算子  
+      * [ ] 足し算(`+`)  
+      * [ ] 引き算(`-`)  
+      * [ ] 掛け算(`*`)  
+      * [ ] 割り算(`/`)  
+      * [ ] 累乗(`**`)  
+      * [ ] 割り算の商(`//`)  
+      * [ ] 割り算の余り(`%`)  
+  * [型変換(キャスト)方法](#subVariable_typeConversion)  
+    * [ ] 明示変換  
+
+<a name="subVariable_announcement"></a>
+##### 変数
+様式：
+
+<a name="subVariable_assignment"></a>
+##### 変数への代入方法及び変数の利用
+様式：
+
+<a name="subVariable_output"></a>
+##### 変数値の出力方法
+
+<a name="subVariable_dataType"></a>
+##### データ型
+
+|データ型|サイズ|備考|
+|--------|------|----|
+|int|||
+|float|||
+|string|||
+|bool|||
+
+<a name="subVariable_calculation"></a>
+##### 変数値を使った計算方法
+
+|演算子|意味|備考|
+|------|----|----|
+|`+`|加算||
+|`-`|減算||
+|`*`|乗算||
+|`/`|除算||
+|`**`|累乗||
+|`//`|除算の商||
+|`%`|剰余演算||
+
+<a name="subVariable_typeConversion"></a>
+##### 型変換(キャスト)方法
+様式：
+
+<a name="subVariable999"></a>
+##### 変数での説明しない項目。
+
+[以下、今回の言語に関係の無い項目を削除すること(対象言語に存在するが、見送るもののみ、以下残す)。]  
+<details><summary>今回は勉強を見送る一覧</summary>
+
+* [ ] 定数  
+* [ ] データ型  
+  * [ ] 整数(`long`など)  
+  * [ ] 浮動小数点型(`double`など)  
+  * [ ] 型推論  
+  * [ ] 複素数型  
+* [ ] リテラル  
+  * [ ] 整数リテラル  
+  * [ ] 浮動小数点リテラル  
+  * [ ] 文字リテラル  
+  * [ ] 文字列リテラル  
+* [ ] キャスト  
+  * [ ] 暗黙変換  
+* [ ] 演算子  
+  * [ ] 優先順位  
+
+* ちょっと高度な話題  
+  * [ ] ポインタ  
+
+* 関数を変数に代入  
+* 関数を引数に使う  
+
+</details>
+
+</details>
+
+
+<a name="arrangementContents"></a>
+<details><summary>実際の配列の勉強</summary>
+
+<a name="practicaluseArrangement"></a>
+### 配列
+変数を連ならせる格納方法。  
+今回のPythonではリストを配列と呼ぶ。  
+※配列とリストを分けている場合はリストの勉強を後回しにし、配列がない状態でリストがある場合はリストを勉強する。  
+
+* 絶対的に勉強する一覧  
+  * [ ] [配列の宣言方法](#subArrangement_announcement)  
+        [ ] 要素とは。  
+        [ ] 要素数とは。  
+        [ ] 添え字とは。  
+  * [ ] [配列への追加方法](#subArrangement_add)  
+  * [ ] [二次元配列の宣言方法](#subArrangement_multidimensional)  
+
+
+<a name="subArrangement_announcement"></a>
+##### 配列
+様式：
+
+<a name="subArrangement_add"></a>
+##### 配列への追加方法
+様式：
+
+<a name="subArrangement_multidimensional"></a>
+##### 二次元配列の宣言方法
+様式：
+
+<a name="subArrangement999"></a>
+##### 配列での説明しない項目。
+
+[以下、今回の言語に関係の無い項目を削除すること(対象言語に存在するが、見送るもののみ、以下残す)。]  
+<details><summary>今回は勉強を見送る一覧</summary>
+
+* 配列の応用  
+  * [ ] 3次元配列以上の宣言方法。  
+  * [ ] 配列を複製する方法。  
+  * [ ] 配列からスライスを作成する方法。  
+
+* 構造体  
+  * [ ] 構造体の複製  
+  * [ ] 構造体からのスライス作成  
+  * [ ] 共用体  
+  * [ ] 列挙体  
+
+* コレクション  
+  * [ ] List?  
+  * [ ] Set  
+  * [ ] Map  
+  * [ ] Queue  
+
+</details>
+
+</details>
+
+
+<a name="conditionalContents"></a>
+<details><summary>実際の条件分岐の勉強</summary>
+
+<a name="practicaluseConditional"></a>
+### 条件分岐
+
+* 絶対的に勉強する一覧  
+  * [ ] [単純分岐-"もし"1つ。](#subConditional_ifOnly)  
+    基本構造例：if  
+  * [ ] [多岐分岐-"もし"2つ以上。](#subConditional_ifelse)  
+    基本構造例：if〜else if〜  
+  * [ ] [論理演算子(ド・モルガンの法則)](#subConditional_deMorgans)  
+    * [ ] 論理積(`AND`・`&&`)  
+    * [ ] 論理和(`OR`・`||`)  
+  * [ ] [比較演算子](#subConditional_comparison)  
+    * [ ] 等しい(`==`)  
+    * [ ] 等しくない(`!=`)  
+    * [ ] より大きい(`>`)  
+    * [ ] より小さい(`<`)  
+    * [ ] 以上(`>=`)  
+    * [ ] 以下(`<=`)  
+
+<a name="subConditional_ifOnly"></a>
+##### 条件分岐if
+様式：
+
+<a name="subConditional_ifelse"></a>
+##### 条件分岐if〜else
+様式：
+
+
+<a name="subConditional_deMorgans"></a>
+##### 論理演算子(ド・モルガンの法則)
+
+|演算子|意味|備考|
+|------|----|----|
+|`&&`|論理積|別表記`AND`|
+|`||`|論理和|別表記`OR`|
+
+<a name="subConditional_comparison"></a>
+##### 比較演算子
+
+|演算子|意味|備考|
+|------|----|----|
+|`==`|等号||
+|`!=`|不等||
+|`>`|より大きい||
+|`<`|より小さい||
+|`>=`|以上||
+|`<=`|以下||
+
+<a name="subConditional999"></a>
+##### 条件分岐での説明しない項目。
+
+[以下、今回の言語に関係の無い項目を削除すること(対象言語に存在するが、見送るもののみ、以下残す)。]  
+<details><summary>今回は勉強を見送る一覧</summary>
+
+* 多岐分岐-条件にて複数から選ぶ。  
+  基本構造例：switch  
+
+* 関係演算子  
+  * [ ] 三項演算子(`?:`)  
+  * [ ] 論理演算子  
+    * [ ] 排他的論理和(`XOR`・`NOT OR`・`^`)  
+    * [ ] 否定(`NOT`・`!`・`~`)  
+    * [ ] ビット演算子(`&`・`|`)  
+
+* 演算子の優先順位  
+
+* 他の話題例  
+  * [ ] 変数の比較  
+  * [ ] 配列の比較  
+
+* ジャンプ  
+  * [ ] goto文  
+
+</details>
+
+</details>
+
+
+<a name="repetitionContents"></a>
+<details><summary>実際の繰り返しの勉強</summary>
+
+<a name="practicaluseRepetition"></a>
+### 繰り返し
+
+* 絶対的に勉強する一覧  
+  * [ ] [指定回数条件での繰り返し](#subRepetition_specifiedTimes)  
+    [ ] [基本構造例：for( 条件式 )](#subRepetition_forOnly)  
+    [ ] [基本構造例：拡張for命令(`in`)](#subRepetition_foreach)  
+    [ ] [`for`の入れ子。](#subRepetition_nest)  
+  * [ジャンプ処理](#subRepetition_junp)  
+    * [ ] break  
+    * [ ] continue  
+  * [ ] [真偽条件での繰り返し](#subRepetition_authenticity)  
+    [ ] [基本構造例：while( 条件式 )](#subRepetition_while)  
+    [ ] [無限ループ](#subRepetition_infiniteRepetition)  
+
+
+<a name="subRepetition_specifiedTimes"></a>
+##### 繰り返し
+様式：
+
+<a name="subRepetition_forOnly"></a>
+###### 指定回数条件での繰り返し：for( 条件式 )
+様式：
+
+<a name="subRepetition_foreach"></a>
+###### 指定回数条件での繰り返し：拡張for命令
+様式：
+
+<a name="subRepetition_nest"></a>
+##### `for`の入れ子。
+
+<a name="subRepetition_junp"></a>
+##### ジャンプ処理
+
+<a name="subRepetition_authenticity"></a>
+<a name="subRepetition_while"></a>
+##### 真偽条件での繰り返し：while( 条件式 )
+様式：
+
+<a name="subRepetition_infiniteRepetition"></a>
+##### 無限ループ
+様式：
+
+<a name="subRepetition999"></a>
+##### 繰り返しでの説明しない項目。
+
+[以下、今回の言語に関係の無い項目を削除すること(対象言語に存在するが、見送るもののみ、以下残す)。]  
+<details><summary>今回は勉強を見送る一覧</summary>
+
+* [ ] 真偽条件での繰り返し  
+  基本構造例：do〜while( 条件式 )  
+
+</details>
+
+</details>
+
+
+<a name="functionContents"></a>
+<details><summary>実際の関数の勉強</summary>
+
+<a name="practicaluseFunction"></a>
+### 関数
+
+* 絶対的に勉強する一覧  
+  * [ ] 使い回せるようにまとめること。  
+    * [ ] [引数と戻り値の組み合わせ。](#subFunction_argument)  
+      [ ] 引数無し-戻り値無し  
+      [ ] 引数あり-戻り値無し  
+      [ ] 引数無し-戻り値あり  
+      [ ] 引数あり-戻り値あり  
+    * [スコープ](#subFunction_scope)  
+      [ ] グローバルスコープ変数  
+      [ ] ローカルスコープ変数  
+
+<a name="subFunction_argument"></a>
+##### 関数
+様式：
+
+<a name="subFunction_scope"></a>
+##### スコープ
+
+<a name="subFunction999"></a>
+##### 関数での説明しない項目。
+
+[以下、今回の言語に関係の無い項目を削除すること(対象言語に存在するが、見送るもののみ、以下残す)。]  
+<details><summary>今回は勉強を見送る一覧</summary>
+
+そもそもPythonは、普通に必要？  
+しかし、アルゴリズムの勉強には不要なのだろう。  
+
+* 標準的な関数  
+  * [ ] 可変長引数(引数を任意に追加できる)  
+  * [ ] 再帰関数(自分自身を呼び出す)  
+  * [ ] 高階関数(関数を変数に代入・関数を戻り値とする)  
+    別名：無名関数・ラムダ式・(匿名関数は誤訳)  
+* オブジェクト指向  
+  * [ ] クラス  
+  * [ ] フィールド  
+  * [ ] メソッド  
+  * [ ] コンストラクタ  
+* オブジェクト指向  
+  * [ ] カプセル化  
+  * [ ] 継承  
+  * [ ] ポリモーフィズム  
+* オブジェクト指向  
+  * [ ] 例外処理  
+  * [ ] 列挙型  
+  * [ ] 入れ子クラス  
+  * [ ] ジェネリクス  
+
+</details>
+
+</details>
+
+
+<a name="appliedknowledge"></a>
+## 応用知識
+基礎知識5種類だけでは不足する知識を補う。  
+
+* 応用部分  
+  * 何を勉強したか記載する。  
+
+
+<a name="gitflow"></a>
+## ※Gitのマージルール
+study2programmingに取り込むときのマージは、3方向マージ(`--no-ff`)を使う。  
+
+* [ ] ~~"study2programming"にマージする時のルール~~。  
+  * [ ] ~~誤字脱字程度のコミットはスカッシュしたい~~。  
+  * [ ] ~~マージ後"study2programming"をPushする~~。  
+    ※~~masterにマージすることはない~~。  
+  * [ ] ~~マージごとにタグ付けをする(そしてPush実施)~~。  
+
+* ~~例外としてmasterに取り込む場合は、チェリーピッキングでピンポイントに必要最小限のコミットのみを取り込む(しつこいが、masterに取り込むことはしたくない)~~。  
+  ~~言いたいことは、履歴を複数にしたくないと言うこと~~。  
+
 
 以上。
+<!-- vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=markdown expandtab: -->
