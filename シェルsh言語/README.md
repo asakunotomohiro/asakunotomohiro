@@ -454,6 +454,7 @@ dashって何？
 * 小さい目次  
   * [標準入力のリダイレクト(小なり記号<)](#subRedirect_standardInput)
   * [標準出力のリダイレクト(大なり記号>)](#subRedirect_standardOutput)
+  * [標準出力のアペンドモードでのリダイレクト(大なり記号2つ>>)](#subRedirect_standardOutamendput)
 
 <a name="subRedirect_standardInput"></a>
 #### 標準入力のリダイレクト(小なり記号<)
@@ -556,13 +557,13 @@ $ ls
 redirect
 $ cat redirect	←☆上記ですぐに終了したため、何も書き込まれていない。
 $
-$ echo > abc DEF	←☆リダイレクト後に書き込む内容を記載し、その後でファイル名を記載している(と思いきや逆だった)。
+$ echo > abc DEF	←☆リダイレクト後にファイル名を記載し、その後で書き込み内容を記載している。
 $ ls
 abc     redirect
 $ cat abc
 DEF
 $
-$ > asakuno echo tomohiro	←☆ただただ混乱する(ファイル名記載後にコマンドと記載内容を組み合わせている)。
+$ > asakuno echo tomohiro	←☆ファイル名記載後にコマンドと記載内容を組み合わせている(慣れればイケるかも？)。
 $ ll
 total 16
 -rw-r--r--  1 asakunotomohiro  staff  9  3  6 15:50 asakuno
@@ -575,6 +576,27 @@ $
 
 **注意点**：  
 既存ファイルへの書き込み制限をつけている場合(`set -C`オプション)、リダイレクト方法を`>|`とすること。  
+
+
+<a name="subRedirect_standardOutamendput"></a>
+#### 標準出力のアペンドモードでのリダイレクト(大なり記号2つ>>)
+様式：標準出力元 >> 標準出力先  
+具体例）`echo 'hello redirect' >> file`  
+今回は、[上記](#subRedirect_standardOutput)の1つと異なり、追記する。  
+※正式な使い方：`echo asakuno 1>> file`とする。  
+
+以下、実際の動作確認。
+```terminal
+$ ls
+asakuno
+$ cat asakuno
+tomohiro
+$ echo abcdef >> asakuno	←☆追記。
+$ cat asakuno
+tomohiro
+abcdef	←☆末尾に追加されている。
+$
+```
 
 
 </details>
