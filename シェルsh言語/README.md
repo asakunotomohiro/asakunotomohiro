@@ -455,6 +455,7 @@ dashって何？
   * [標準入力のリダイレクト(小なり記号<)](#subRedirect_standardInput)
   * [標準出力のリダイレクト(大なり記号>)](#subRedirect_standardOutput)
   * [標準出力のアペンドモードでのリダイレクト(大なり記号2つ>>)](#subRedirect_standardOutamendput)
+  * [標準エラー出力のリダイレクト(2と大なり記号>)](#subRedirect_standardOuterrput)
 
 <a name="subRedirect_standardInput"></a>
 #### 標準入力のリダイレクト(小なり記号<)
@@ -598,6 +599,67 @@ abcdef	←☆末尾に追加されている。
 $
 ```
 
+
+<a name="subRedirect_standardOuterrput"></a>
+#### 標準エラー出力のリダイレクト(2と大なり記号>)
+様式：標準出力元 2> 標準エラー出力先  
+具体例）`echo 'hello redirect' 2> file`  
+この例では、echoコマンドで出力した結果がエラーの場合に、標準エラー出力先に書き込みを行う。  
+ファイルが存在しない場合は新規に作成され、存在する場合はゼロの状態から書き込まれる(新規ファイルで上書きされると思っておくこと)。  
+また、`2>>`とした場合は、追記する。  
+※そのため、echoコマンド側ではファイルを開かないためファイル名を知るすべはなく、ファイルが存在しない場合もエラーはシェルが担当するため、エラーの時はechoコマンドが一切実行されないことになる。  
+※正式な使い方：`echo asakuno 2> file`とする(2を省略することはできない)。  
+
+以下、実際の動作確認。
+```terminal
+$ ls
+$ rm asakuno 2> tomohiro	←☆存在しないファイルを削除したため、エラーになるが、その結果はファイルに書き込まれる。
+$ ls
+tomohiro
+$ cat tomohiro
+rm: asakuno: No such file or directory
+$
+$ rm asakuno	←☆本来であれば、エラーは即出力される。
+rm: asakuno: No such file or directory
+$
+```
+
+以下、実際の動作確認。
+```terminal
+$ ls
+tomohiro
+$ cat tomohiro
+hello world
+$ cat asakuno tomohiro 1> asakunotomohiro 2> tomohiroasakuno	←☆標準出力と標準エラー出力を分けた。
+$ ls
+asakunotomohiro tomohiro    tomohiroasakuno
+$ cat tomohiro
+hello world
+$ cat asakunotomohiro	←☆tomohiroファイルの中身が書き込まれている。
+hello world
+$ cat tomohiroasakuno	←☆asakunoファイルが存在しなかったため、エラー内容が出力されている。
+cat: asakuno: No such file or directory
+$
+```
+
+以下、エラーを握りつぶしたい場合。
+```terminal
+$ ls
+tomohiro
+$ cat tomohiro
+hello world
+$ cat asakuno tomohiro 1> asakunotomohiro 2> /dev/null	←☆エラー出力をブラックホールに投げる。
+$ ls
+asakunotomohiro tomohiro
+$ cat asakunotomohiro
+hello world
+$ cat tomohiro
+hello world
+$
+```
+
+**注意点**：  
+既存ファイルへの書き込み制限をつけている場合(`set -C`オプション)、リダイレクト方法を`2>|`とすること。  
 
 </details>
 
