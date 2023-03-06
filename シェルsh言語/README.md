@@ -41,6 +41,10 @@ dashって何？
 
 </details>
 
+* Linuxの基礎知識  
+  ※もしかしたら別のファイルに移動させるかもしれない。  
+  * [ ] [リダイレクト](#redirectContents)  
+
 
 <a name="checkTheStatusOfTheActualWorkingEnvironment"></a>
 ### 実際に作業する環境の状況確認
@@ -76,6 +80,8 @@ dashって何？
 <a name="startProgramHelloWorld"></a>
 ### ハローワールドプログラム
 
+<a name="practicaluseVariable"></a>
+### 変数
 <a name="variableContents"></a>
 <details><summary>実際の変数の勉強</summary>
 
@@ -430,6 +436,20 @@ dashって何？
   * [ ] ジェネリクス  
 
 </details>
+
+</details>
+
+
+
+<a name="redirectContents"></a>
+### リダイレクト
+通常は、キーボードからの入力であり、ディスプレイへの出力が標準入出力になる。  
+その入力方法をファイルからに変更することもできれば、コマンド結果を入力値にすることもできる。  
+逆に、出力先をファイルに変更することもできれば、標準エラーのみをディスプレイ出力に抑える(振り分ける)こともできる(ファイル記述子)。  
+
+
+<a name="practicaluseRedirect"></a>
+<details><summary>実際のリダイレクトの勉強</summary>
 
 </details>
 
