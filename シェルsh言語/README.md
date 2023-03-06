@@ -451,6 +451,71 @@ dashって何？
 <a name="practicaluseRedirect"></a>
 <details><summary>実際のリダイレクトの勉強</summary>
 
+<a name="subRedirect_standardInput"></a>
+#### 標準入力のリダイレクト(小なり記号<)
+様式：標準入力先 < 標準入力元  
+具体例）`cat < file`  
+この例では、fileをシェル自身が開き、中身をcatコマンドに渡す。  
+※そのため、catコマンド側では、ファイルを開かないためファイル名を知るすべはなく、ファイルが存在しない場合もエラーはシェルが担当するため、エラーの時はcatコマンドが一切実行されないことになる。  
+※正式な使い方：`cat 0< file`とする(通常は0を省略して書く)。  
+
+別例）`cat file`  
+この場合は、catがファイルを開き、中身を出力することになるため、ファイル名を知ることができ、ファイルが存在しない場合もcatコマンドがエラーを出すことになる。  
+
+以下、実際の動作確認。
+```terminal
+$ cat asakunotomohiro	←☆ファイルの中身。
+hoge
+9876
+zero
+1234
+tomohiro
+asakuno
+$ sort -n < asakunotomohiro	←☆一般的な指定方法。
+asakuno
+hoge
+tomohiro
+zero
+1234
+9876
+$ < asakunotomohiro sort -n	←☆先頭でリダイレクトを始めるが問題なく動く。
+asakuno
+hoge
+tomohiro
+zero
+1234
+9876
+$ sort < asakunotomohiro -n	←☆引数の途中にリダイレクトを割り込ませたが問題なく動く。
+asakuno
+hoge
+tomohiro
+zero
+1234
+9876
+$ sort < asakunotomohiro	←☆引数なしで実行(-nはすべてを数値として扱って並び替える)。
+1234
+9876
+asakuno
+hoge
+tomohiro
+zero
+$
+```
+
+以下、エラーの動作確認。
+```terminal
+$ echo $SHELL
+/bin/zsh
+$ ls
+asakunotomohiro
+$ cat < hoge	←☆存在しないファイルをリダイレクトで渡す。
+zsh: no such file or directory: hoge	←☆シェルがエラーを出しているのが分かる。
+$ cat hoge	←☆存在しないファイルをコマンドに渡す。
+cat: hoge: No such file or directory	←☆コマンドがエラーを出しているのが分かる。
+$
+```
+
+
 </details>
 
 <a name="subRedirect_fileDescriptor"></a>
