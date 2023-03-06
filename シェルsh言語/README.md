@@ -451,6 +451,10 @@ dashって何？
 <a name="practicaluseRedirect"></a>
 <details><summary>実際のリダイレクトの勉強</summary>
 
+* 小さい目次  
+  * [標準入力のリダイレクト(小なり記号<)](#subRedirect_standardInput)
+  * [標準出力のリダイレクト(大なり記号>)](#subRedirect_standardOutput)
+
 <a name="subRedirect_standardInput"></a>
 #### 標準入力のリダイレクト(小なり記号<)
 様式：標準入力先 < 標準入力元  
@@ -516,7 +520,65 @@ $
 ```
 
 
+<a name="subRedirect_standardOutput"></a>
+#### 標準出力のリダイレクト(大なり記号>)
+様式：標準出力元 > 標準出力先  
+具体例）`echo 'hello redirect' > file`  
+この例では、echoコマンドで出力した結果をシェルがファイルを開いた後で書き込む。  
+ファイルが存在しない場合は新規に作成され、存在する場合はゼロの状態から書き込まれる(新規ファイルで上書きされると思っておくこと)。  
+リダイレクトは、コマンドに対して実施するため、構文・サブシェルなどの複合コマンドに対しても有効に働く。  
+※そのため、echoコマンド側ではファイルを開かないためファイル名を知るすべはなく、ファイルが存在しない場合もエラーはシェルが担当するため、エラーの時はechoコマンドが一切実行されないことになる。  
+※正式な使い方：`echo asakuno 1> file`とする(単純リダイレクトの場合は1を省略する)。  
+
+以下、実際の動作確認。
+```terminal
+$ ls
+$ echo 'asakunotomohiro' > /asakuno	←☆権限のない/ディレクトリ直下に作成するが、エラーになる。
+zsh: read-only file system: /asakuno	←☆シェルがエラーを出したため、それ以降echoコマンドも実行されずに終了した。
+$ ls	←☆当たり前だが、ファイルはない。
+$ ls /	←☆当たり前だが、ファイルはない。
+Applications    System  Volumes     cores       etc     opt     sbin        usr
+Library     Users       bin     dev     home    private     tmp     var
+$ echo 'asakunotomohiro' >  asakuno	←☆出力成功。
+$ ls	←☆ファイルが存在する。
+asakuno
+$ cat asakuno	←☆書き込まれている。
+asakunotomohiro
+$
+```
+
+以下、別書式の実行方法(こんな記載は混乱するだけ)。
+```terminal
+$ ls
+$ > redirect	←☆標準入力から出力する。
+^C	←☆Ctrl+Cで終了。
+$ ls
+redirect
+$ cat redirect	←☆上記ですぐに終了したため、何も書き込まれていない。
+$
+$ echo > abc DEF	←☆リダイレクト後に書き込む内容を記載し、その後でファイル名を記載している(と思いきや逆だった)。
+$ ls
+abc     redirect
+$ cat abc
+DEF
+$
+$ > asakuno echo tomohiro	←☆ただただ混乱する(ファイル名記載後にコマンドと記載内容を組み合わせている)。
+$ ll
+total 16
+-rw-r--r--  1 asakunotomohiro  staff  9  3  6 15:50 asakuno
+-rw-r--r--  1 asakunotomohiro  staff  4  3  6 15:50 abc
+-rw-r--r--  1 asakunotomohiro  staff  0  3  6 15:49 redirect
+$ cat asakuno
+tomohiro
+$
+```
+
+**注意点**：  
+既存ファイルへの書き込み制限をつけている場合(`set -C`オプション)、リダイレクト方法を`>|`とすること。  
+
+
 </details>
+
 
 <a name="subRedirect_fileDescriptor"></a>
 #### ファイル記述子
