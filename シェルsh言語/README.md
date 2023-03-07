@@ -456,6 +456,7 @@ dashって何？
   * [標準出力のリダイレクト(大なり記号>)](#subRedirect_standardOutput)
   * [標準出力のアペンドモードでのリダイレクト(大なり記号2つ>>)](#subRedirect_standardOutamendput)
   * [標準エラー出力のリダイレクト(2と大なり記号>)](#subRedirect_standardOuterrput)
+  * [ファイル記述子の組み合わせ(>&・<&)](#subRedirect_standardfileDescriptor)
 
 <a name="subRedirect_standardInput"></a>
 #### 標準入力のリダイレクト(小なり記号<)
@@ -661,6 +662,48 @@ $
 **注意点**：  
 既存ファイルへの書き込み制限をつけている場合(`set -C`オプション)、リダイレクト方法を`2>|`とすること。  
 
+
+<a name="subRedirect_standardfileDescriptor"></a>
+#### ファイル記述子の組み合わせ(>&・<&)
+様式：左辺のファイル記述子 >& 右辺のファイル記述子  
+具体例）`echo 'hello' 1>&2 file`  
+この例では、echoコマンドで出力した結果がエラーの場合に、標準エラー出力先に書き込みを行う。  
+ファイルが存在しない場合は新規に作成され、存在する場合はゼロの状態から書き込まれる(新規ファイルで上書きされると思っておくこと)。  
+
+以下、実際の動作確認。
+```terminal
+$ ls
+tomohiro
+$ echo 'hello' 1>&2 > file	←☆標準出力をエラー扱いしてファイルに書き出したつもり。
+hello
+$ ls
+file        tomohiro
+$ cat file	←☆echoコマンド結果が書き出されている。
+hello
+$
+```
+しかし、本当に標準エラー扱いとして出力されているのかどうかの判断ができない。  
+ただ、`echo hello 1>&2`は、標準出力を標準エラー出力扱いしていることが確定している。  
+
+
+<a name="subRedirect_standardfileInDescriptor"></a>
+##### 様式：左辺のファイル記述子 <& 右辺のファイル記述子  
+これは、出力を待避させた内容を取り出すときに使う・・・ようだ？  
+あらかじめ待避させるために使うとか？  
+
+以下、実際の動作確認。
+```terminal
+$ ls
+tomohiro
+$ cat tomohiro
+hello world
+$ exec 3< tomohiro	←☆ファイル内容を3番のファイル記述子に待避。
+$ cat 0<&3	←☆それを取り出す。
+hello world
+$
+```
+例として示しただけで、実際にはどのように使うのか全く想像ができない。  
+
 </details>
 
 
@@ -672,6 +715,7 @@ $
   * 0:標準入力(stdin)  
   * 1:標準出力(stdout)  
   * 2:標準エラー出力(stderr)  
+  * 3以降:決まりはないため、自由に使える。
 
 
 <a name="appliedknowledge"></a>
