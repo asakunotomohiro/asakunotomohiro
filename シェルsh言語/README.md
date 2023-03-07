@@ -459,6 +459,7 @@ dashって何？
   * [ファイル記述子の扱いとして右側にアンパサンドを配置(>&・<&)](#subRedirect_standardfileDescriptor)
   * [ファイル記述子の扱いとして左側にアンパサンドを配置(&>)](#subRedirect_standardLeftDescriptor)
   * [読み書き両用オープン(小なり記号大なり記号<>)](#subRedirect_standardInOutput)
+  * [ヒアドキュメント(小なり記号2つ<<)](#subRedirect_heredocument)
 
 
 <a name="subRedirect_standardInput"></a>
@@ -738,6 +739,36 @@ NG例）`>& 123`
 #### 読み書き両用オープン(小なり記号大なり記号<>)
 様式：コマンド <> ファイル名  
 読み込みだけでなく、書き込みだけでなく、両方を同時に実行できる方式。  
+
+
+<a name="subRedirect_heredocument"></a>
+#### ヒアドキュメント(小なり記号2つ<<)
+様式：コマンド << ヒアドキュメント終了文字  
+＿＿＿ヒアドキュメント本文。  
+＿＿＿終了文字。  
+
+具体例）これらはほかのプログラミング言語を参照した方がいい。  
+Perlで行っていると思ったが、[Ruby](../Ruby言語/README.md)のみ説明している(本当か？)。  
+
+※正式な使い方：`コマンド 0<< ヒアドキュメント終了文字〜〜〜`とする(通常は0を省略して書く)。  
+また、`<<-`とした場合、ヒアドキュメント本文の行頭にタブ文字をつけても無視されるようになる。  
+
+以下、実際の動作確認。
+```terminal
+$ ls
+tomohiro
+$ cat << 'EOF' > file
+heredoc> 本日は晴天なり
+heredoc> $today $is $harebare.	←☆EOFをシングルクォートで囲っているため、変数展開は行われない。
+heredoc> EOF
+$
+$ ls
+file        tomohiro
+$ cat file
+本日は晴天なり
+$today $is $harebare.
+$
+```
 
 </details>
 
