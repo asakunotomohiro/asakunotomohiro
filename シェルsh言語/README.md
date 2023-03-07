@@ -460,6 +460,7 @@ dashって何？
   * [ファイル記述子の扱いとして左側にアンパサンドを配置(&>)](#subRedirect_standardLeftDescriptor)
   * [読み書き両用オープン(小なり記号大なり記号<>)](#subRedirect_standardInOutput)
   * [ヒアドキュメント(小なり記号2つ<<)](#subRedirect_heredocument)
+  * [ヒアストリング(小なり記号3つ<<<)](#subRedirect_hearstring)
 
 
 <a name="subRedirect_standardInput"></a>
@@ -767,6 +768,35 @@ file        tomohiro
 $ cat file
 本日は晴天なり
 $today $is $harebare.
+$
+```
+
+
+<a name="subRedirect_hearstring"></a>
+#### ヒアストリング(小なり記号3つ<<<)
+様式：コマンド << ヒアドキュメント終了文字  
+＿＿＿ヒアドキュメント本文。  
+＿＿＿終了文字。  
+
+具体例）`cat <<< 'hello'`
+
+※正式な使い方：`コマンド 0<<< ヒアストリング終了文字〜〜〜`とする(通常は0を省略して書く)。  
+
+以下、実際の動作確認。
+```terminal
+$ cat <<< '本日は晴天なり。
+quote> アイアム ストリング。
+quote> 本当は$strongと'"$supeak"'したいように思う。	←☆変数展開する場合は、シングルクォートで閉じ、ダブルクォーテーションで変数を囲んだ後に、シングルクォートから始める。
+quote> ここまで。
+quote> ーーーー。' >| fil	←☆末尾でファイル出力を指示している。
+$ ls
+file        tomohiro
+$ cat file
+本日は晴天なり。
+アイアム ストリング。
+本当は$strongとしたいように思う。
+ここまで。
+ーーーー。
 $
 ```
 
