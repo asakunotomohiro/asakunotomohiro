@@ -12,13 +12,16 @@
 そうすることで、その端末に入っているシェルが一覧として出てくる。  
 
 * シェル種類  
-  * sh  
-  * bash  
-  * ksh  
-  * csh  
-  * tcsh  
-  * zsh  
-  * dash  
+  * Bシェル系  
+    * sh  
+    * ash  
+    * dash  
+    * bash  
+    * ksh  
+    * zsh  
+  * Cシェル系  
+    * csh  
+    * tcsh  
 
 dashって何？  
 
