@@ -456,7 +456,8 @@ dashって何？
   * [標準出力のリダイレクト(大なり記号>)](#subRedirect_standardOutput)
   * [標準出力のアペンドモードでのリダイレクト(大なり記号2つ>>)](#subRedirect_standardOutamendput)
   * [標準エラー出力のリダイレクト(2と大なり記号>)](#subRedirect_standardOuterrput)
-  * [ファイル記述子の組み合わせ(>&・<&)](#subRedirect_standardfileDescriptor)
+  * [ファイル記述子の扱いとして右側にアンパサンドを配置(>&・<&)](#subRedirect_standardfileDescriptor)
+  * [ファイル記述子の扱いとして左側にアンパサンドを配置(&>)](#subRedirect_standardLeftDescriptor)
 
 <a name="subRedirect_standardInput"></a>
 #### 標準入力のリダイレクト(小なり記号<)
@@ -664,7 +665,7 @@ $
 
 
 <a name="subRedirect_standardfileDescriptor"></a>
-#### ファイル記述子の組み合わせ(>&・<&)
+#### ファイル記述子の扱いとして右側にアンパサンドを配置(>&・<&)
 様式：左辺のファイル記述子 >& 右辺のファイル記述子  
 具体例）`echo 'hello' 1>&2 file`  
 この例では、echoコマンドで出力した結果がエラーの場合に、標準エラー出力先に書き込みを行う。  
@@ -703,6 +704,20 @@ hello world
 $
 ```
 例として示しただけで、実際にはどのように使うのか全く想像ができない。  
+
+
+<a name="subRedirect_standardLeftDescriptor"></a>
+#### ファイル記述子の扱いとして左側にアンパサンドを配置(&>)
+※標準で使えない可能性があるため、[右側](#subRedirect_standardfileDescriptor)にアンパサンドを配置する形式を使うのがいい(bashのみ使える？)。  
+
+様式：左辺のファイル記述子 &> 右辺のファイル記述子  
+この挙動は、標準出力と標準エラー出力を同時にリダイレクトする。  
+右辺のファイル名が数字だけの場合、ファイル記述子と勘違いされる可能性があることを考えれば、今回の使い方の方がいいかも？  
+NG例）`>& 123`  
+123というファイル名がファイル記述子と勘違いされる。  
+
+入力の扱いはないようだ。  
+
 
 </details>
 
