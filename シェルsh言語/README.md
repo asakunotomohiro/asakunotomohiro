@@ -41,6 +41,10 @@ dashって何？
 
 </details>
 
+* Linuxの基礎知識  
+  ※もしかしたら別のファイルに移動させるかもしれない。  
+  * [ ] [リダイレクト](#redirectContents)  
+
 
 <a name="checkTheStatusOfTheActualWorkingEnvironment"></a>
 ### 実際に作業する環境の状況確認
@@ -76,6 +80,8 @@ dashって何？
 <a name="startProgramHelloWorld"></a>
 ### ハローワールドプログラム
 
+<a name="practicaluseVariable"></a>
+### 変数
 <a name="variableContents"></a>
 <details><summary>実際の変数の勉強</summary>
 
@@ -432,6 +438,381 @@ dashって何？
 </details>
 
 </details>
+
+
+
+<a name="redirectContents"></a>
+### リダイレクト
+通常は、キーボードからの入力であり、ディスプレイへの出力が標準入出力になる。  
+その入力方法をファイルからに変更することもできれば、コマンド結果を入力値にすることもできる。  
+逆に、出力先をファイルに変更することもできれば、標準エラーのみをディスプレイ出力に抑える(振り分ける)こともできる([ファイル記述子](#subRedirect_fileDescriptor))。  
+
+
+<a name="practicaluseRedirect"></a>
+<details><summary>実際のリダイレクトの勉強</summary>
+
+* 小さい目次  
+  * [標準入力のリダイレクト(小なり記号<)](#subRedirect_standardInput)
+  * [標準出力のリダイレクト(大なり記号>)](#subRedirect_standardOutput)
+  * [標準出力のアペンドモードでのリダイレクト(大なり記号2つ>>)](#subRedirect_standardOutamendput)
+  * [標準エラー出力のリダイレクト(2と大なり記号>)](#subRedirect_standardOuterrput)
+  * [ファイル記述子の扱いとして右側にアンパサンドを配置(>&・<&)](#subRedirect_standardfileDescriptor)
+  * [ファイル記述子の扱いとして左側にアンパサンドを配置(&>)](#subRedirect_standardLeftDescriptor)
+  * [読み書き両用オープン(小なり記号大なり記号<>)](#subRedirect_standardInOutput)
+  * [ヒアドキュメント(小なり記号2つ<<)](#subRedirect_heredocument)
+  * [ヒアストリング(小なり記号3つ<<<)](#subRedirect_hearstring)
+
+
+<a name="subRedirect_standardInput"></a>
+#### 標準入力のリダイレクト(小なり記号<)
+様式：標準入力先 < 標準入力元  
+具体例）`cat < file`  
+この例では、fileをシェル自身が開き、中身をcatコマンドに渡す。  
+※そのため、catコマンド側では、ファイルを開かないためファイル名を知るすべはなく、ファイルが存在しない場合もエラーはシェルが担当するため、エラーの時はcatコマンドが一切実行されないことになる。  
+※正式な使い方：`cat 0< file`とする(通常は0を省略して書く)。  
+
+別例）`cat file`  
+この場合は、catがファイルを開き、中身を出力することになるため、ファイル名を知ることができ、ファイルが存在しない場合もcatコマンドがエラーを出すことになる。  
+
+以下、実際の動作確認。
+```terminal
+$ cat asakunotomohiro	←☆ファイルの中身。
+hoge
+9876
+zero
+1234
+tomohiro
+asakuno
+$ sort -n < asakunotomohiro	←☆一般的な指定方法。
+asakuno
+hoge
+tomohiro
+zero
+1234
+9876
+$ < asakunotomohiro sort -n	←☆先頭でリダイレクトを始めるが問題なく動く。
+asakuno
+hoge
+tomohiro
+zero
+1234
+9876
+$ sort < asakunotomohiro -n	←☆引数の途中にリダイレクトを割り込ませたが問題なく動く。
+asakuno
+hoge
+tomohiro
+zero
+1234
+9876
+$ sort < asakunotomohiro	←☆引数なしで実行(-nはすべてを数値として扱って並び替える)。
+1234
+9876
+asakuno
+hoge
+tomohiro
+zero
+$
+```
+
+以下、エラーの動作確認。
+```terminal
+$ echo $SHELL
+/bin/zsh
+$ ls
+asakunotomohiro
+$ cat < hoge	←☆存在しないファイルをリダイレクトで渡す。
+zsh: no such file or directory: hoge	←☆シェルがエラーを出しているのが分かる。
+$ cat hoge	←☆存在しないファイルをコマンドに渡す。
+cat: hoge: No such file or directory	←☆コマンドがエラーを出しているのが分かる。
+$
+```
+
+
+<a name="subRedirect_standardOutput"></a>
+#### 標準出力のリダイレクト(大なり記号>)
+様式：標準出力元 > 標準出力先  
+具体例）`echo 'hello redirect' > file`  
+この例では、echoコマンドで出力した結果をシェルがファイルを開いた後で書き込む。  
+ファイルが存在しない場合は新規に作成され、存在する場合はゼロの状態から書き込まれる(新規ファイルで上書きされると思っておくこと)。  
+リダイレクトは、コマンドに対して実施するため、構文・サブシェルなどの複合コマンドに対しても有効に働く。  
+※そのため、echoコマンド側ではファイルを開かないためファイル名を知るすべはなく、ファイルが存在しない場合もエラーはシェルが担当するため、エラーの時はechoコマンドが一切実行されないことになる。  
+※正式な使い方：`echo asakuno 1> file`とする(単純リダイレクトの場合は1を省略する)。  
+
+以下、実際の動作確認。
+```terminal
+$ ls
+$ echo 'asakunotomohiro' > /asakuno	←☆権限のない/ディレクトリ直下に作成するが、エラーになる。
+zsh: read-only file system: /asakuno	←☆シェルがエラーを出したため、それ以降echoコマンドも実行されずに終了した。
+$ ls	←☆当たり前だが、ファイルはない。
+$ ls /	←☆当たり前だが、ファイルはない。
+Applications    System  Volumes     cores       etc     opt     sbin        usr
+Library     Users       bin     dev     home    private     tmp     var
+$ echo 'asakunotomohiro' >  asakuno	←☆出力成功。
+$ ls	←☆ファイルが存在する。
+asakuno
+$ cat asakuno	←☆書き込まれている。
+asakunotomohiro
+$
+```
+
+以下、別書式の実行方法(こんな記載は混乱するだけ)。
+```terminal
+$ ls
+$ > redirect	←☆標準入力から出力する。
+^C	←☆Ctrl+Cで終了。
+$ ls
+redirect
+$ cat redirect	←☆上記ですぐに終了したため、何も書き込まれていない。
+$
+$ echo > abc DEF	←☆リダイレクト後にファイル名を記載し、その後で書き込み内容を記載している。
+$ ls
+abc     redirect
+$ cat abc
+DEF
+$
+$ > asakuno echo tomohiro	←☆ファイル名記載後にコマンドと記載内容を組み合わせている(慣れればイケるかも？)。
+$ ll
+total 16
+-rw-r--r--  1 asakunotomohiro  staff  9  3  6 15:50 asakuno
+-rw-r--r--  1 asakunotomohiro  staff  4  3  6 15:50 abc
+-rw-r--r--  1 asakunotomohiro  staff  0  3  6 15:49 redirect
+$ cat asakuno
+tomohiro
+$
+```
+
+**注意点**：  
+既存ファイルへの書き込み制限をつけている場合(`set -C`オプション)、リダイレクト方法を`>|`とすること。  
+
+
+<a name="subRedirect_standardOutamendput"></a>
+#### 標準出力のアペンドモードでのリダイレクト(大なり記号2つ>>)
+様式：標準出力元 >> 標準出力先  
+具体例）`echo 'hello redirect' >> file`  
+今回は、[上記](#subRedirect_standardOutput)の1つと異なり、追記する。  
+※正式な使い方：`echo asakuno 1>> file`とする。  
+
+以下、実際の動作確認。
+```terminal
+$ ls
+asakuno
+$ cat asakuno
+tomohiro
+$ echo abcdef >> asakuno	←☆追記。
+$ cat asakuno
+tomohiro
+abcdef	←☆末尾に追加されている。
+$
+```
+
+
+<a name="subRedirect_standardOuterrput"></a>
+#### 標準エラー出力のリダイレクト(2と大なり記号>)
+様式：標準出力元 2> 標準エラー出力先  
+具体例）`echo 'hello redirect' 2> file`  
+この例では、echoコマンドで出力した結果がエラーの場合に、標準エラー出力先に書き込みを行う。  
+ファイルが存在しない場合は新規に作成され、存在する場合はゼロの状態から書き込まれる(新規ファイルで上書きされると思っておくこと)。  
+また、`2>>`とした場合は、追記する。  
+※そのため、echoコマンド側ではファイルを開かないためファイル名を知るすべはなく、ファイルが存在しない場合もエラーはシェルが担当するため、エラーの時はechoコマンドが一切実行されないことになる。  
+※正式な使い方：`echo asakuno 2> file`とする(2を省略することはできない)。  
+
+以下、実際の動作確認。
+```terminal
+$ ls
+$ rm asakuno 2> tomohiro	←☆存在しないファイルを削除したため、エラーになるが、その結果はファイルに書き込まれる。
+$ ls
+tomohiro
+$ cat tomohiro
+rm: asakuno: No such file or directory
+$
+$ rm asakuno	←☆本来であれば、エラーは即出力される。
+rm: asakuno: No such file or directory
+$
+```
+
+以下、実際の動作確認。
+```terminal
+$ ls
+tomohiro
+$ cat tomohiro
+hello world
+$ cat asakuno tomohiro 1> asakunotomohiro 2> tomohiroasakuno	←☆標準出力と標準エラー出力を分けた。
+$ ls
+asakunotomohiro tomohiro    tomohiroasakuno
+$ cat tomohiro
+hello world
+$ cat asakunotomohiro	←☆tomohiroファイルの中身が書き込まれている。
+hello world
+$ cat tomohiroasakuno	←☆asakunoファイルが存在しなかったため、エラー内容が出力されている。
+cat: asakuno: No such file or directory
+$
+```
+
+以下、エラーを握りつぶしたい場合。
+```terminal
+$ ls
+tomohiro
+$ cat tomohiro
+hello world
+$ cat asakuno tomohiro 1> asakunotomohiro 2> /dev/null	←☆エラー出力をブラックホールに投げる。
+$ ls
+asakunotomohiro tomohiro
+$ cat asakunotomohiro
+hello world
+$ cat tomohiro
+hello world
+$
+```
+
+以下、ファイル記述子を用いずに出力抑止する場合。
+```terminal
+$ ls
+tomohiro
+$ cat asakuno 2>&-	←☆標準エラー出力を使わないため、エラーが出力されない。
+$ ls
+tomohiro
+$ cat asakuno	←☆本来存在しないファイルを指定した場合、エラーが出力される。
+cat: asakuno: No such file or directory
+$
+```
+入力もファイル記述子をクローズできる(`<&-`)。  
+
+**注意点**：  
+既存ファイルへの書き込み制限をつけている場合(`set -C`オプション)、リダイレクト方法を`2>|`とすること。  
+
+
+<a name="subRedirect_standardfileDescriptor"></a>
+#### ファイル記述子の扱いとして右側にアンパサンドを配置(>&・<&)
+様式：左辺のファイル記述子 >& 右辺のファイル記述子  
+具体例）`echo 'hello' 1>&2 file`  
+この例では、echoコマンドで出力した結果がエラーの場合に、標準エラー出力先に書き込みを行う。  
+ファイルが存在しない場合は新規に作成され、存在する場合はゼロの状態から書き込まれる(新規ファイルで上書きされると思っておくこと)。  
+
+以下、実際の動作確認。
+```terminal
+$ ls
+tomohiro
+$ echo 'hello' 1>&2 > file	←☆標準出力をエラー扱いしてファイルに書き出したつもり。
+hello
+$ ls
+file        tomohiro
+$ cat file	←☆echoコマンド結果が書き出されている。
+hello
+$
+```
+しかし、本当に標準エラー扱いとして出力されているのかどうかの判断ができない。  
+ただ、`echo hello 1>&2`は、標準出力を標準エラー出力扱いしていることが確定している。  
+
+
+<a name="subRedirect_standardfileInDescriptor"></a>
+##### 様式：左辺のファイル記述子 <& 右辺のファイル記述子  
+これは、出力を待避させた内容を取り出すときに使う・・・ようだ？  
+あらかじめ待避させるために使うとか？  
+
+以下、実際の動作確認。
+```terminal
+$ ls
+tomohiro
+$ cat tomohiro
+hello world
+$ exec 3< tomohiro	←☆ファイル内容を3番のファイル記述子に待避。
+$ cat 0<&3	←☆それを取り出す。
+hello world
+$
+```
+例として示しただけで、実際にはどのように使うのか全く想像ができない。  
+
+
+<a name="subRedirect_standardLeftDescriptor"></a>
+#### ファイル記述子の扱いとして左側にアンパサンドを配置(&>)
+※標準で使えない可能性があるため、[右側](#subRedirect_standardfileDescriptor)にアンパサンドを配置する形式を使うのがいい(bashのみ使える？)。  
+
+様式：左辺のファイル記述子 &> 右辺のファイル記述子  
+この挙動は、標準出力と標準エラー出力を同時にリダイレクトする。  
+右辺のファイル名が数字だけの場合、ファイル記述子と勘違いされる可能性があることを考えれば、今回の使い方の方がいいかも？  
+NG例）`>& 123`  
+123というファイル名がファイル記述子と勘違いされる。  
+
+入力の扱いはないようだ。  
+
+
+<a name="subRedirect_standardInOutput"></a>
+#### 読み書き両用オープン(小なり記号大なり記号<>)
+様式：コマンド <> ファイル名  
+読み込みだけでなく、書き込みだけでなく、両方を同時に実行できる方式。  
+
+
+<a name="subRedirect_heredocument"></a>
+#### ヒアドキュメント(小なり記号2つ<<)
+様式：コマンド << ヒアドキュメント終了文字  
+＿＿＿ヒアドキュメント本文。  
+＿＿＿終了文字。  
+
+具体例）これらはほかのプログラミング言語を参照した方がいい。  
+Perlで行っていると思ったが、[Ruby](../Ruby言語/README.md)のみ説明している(本当か？)。  
+
+※正式な使い方：`コマンド 0<< ヒアドキュメント終了文字〜〜〜`とする(通常は0を省略して書く)。  
+また、`<<-`とした場合、ヒアドキュメント本文の行頭にタブ文字をつけても無視されるようになる。  
+
+以下、実際の動作確認。
+```terminal
+$ ls
+tomohiro
+$ cat << 'EOF' > file
+heredoc> 本日は晴天なり
+heredoc> $today $is $harebare.	←☆EOFをシングルクォートで囲っているため、変数展開は行われない。
+heredoc> EOF
+$
+$ ls
+file        tomohiro
+$ cat file
+本日は晴天なり
+$today $is $harebare.
+$
+```
+
+
+<a name="subRedirect_hearstring"></a>
+#### ヒアストリング(小なり記号3つ<<<)
+様式：コマンド << ヒアドキュメント終了文字  
+＿＿＿ヒアドキュメント本文。  
+＿＿＿終了文字。  
+
+具体例）`cat <<< 'hello'`
+
+※正式な使い方：`コマンド 0<<< ヒアストリング終了文字〜〜〜`とする(通常は0を省略して書く)。  
+
+以下、実際の動作確認。
+```terminal
+$ cat <<< '本日は晴天なり。
+quote> アイアム ストリング。
+quote> 本当は$strongと'"$supeak"'したいように思う。	←☆変数展開する場合は、シングルクォートで閉じ、ダブルクォーテーションで変数を囲んだ後に、シングルクォートから始める。
+quote> ここまで。
+quote> ーーーー。' >| fil	←☆末尾でファイル出力を指示している。
+$ ls
+file        tomohiro
+$ cat file
+本日は晴天なり。
+アイアム ストリング。
+本当は$strongとしたいように思う。
+ここまで。
+ーーーー。
+$
+```
+
+</details>
+
+
+
+<a name="subRedirect_fileDescriptor"></a>
+#### ファイル記述子
+
+* メモ  
+  ※プログラムの実行中は常に開いた状態  
+  * 0:標準入力(stdin)  
+  * 1:標準出力(stdout)  
+  * 2:標準エラー出力(stderr)  
+  * 3以降:決まりはないため、自由に使える。
 
 
 <a name="appliedknowledge"></a>
