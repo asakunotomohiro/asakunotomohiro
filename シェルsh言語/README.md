@@ -458,6 +458,8 @@ dashって何？
   * [標準エラー出力のリダイレクト(2と大なり記号>)](#subRedirect_standardOuterrput)
   * [ファイル記述子の扱いとして右側にアンパサンドを配置(>&・<&)](#subRedirect_standardfileDescriptor)
   * [ファイル記述子の扱いとして左側にアンパサンドを配置(&>)](#subRedirect_standardLeftDescriptor)
+  * [読み書き両用オープン(小なり記号大なり記号<>)](#subRedirect_standardInOutput)
+
 
 <a name="subRedirect_standardInput"></a>
 #### 標準入力のリダイレクト(小なり記号<)
@@ -732,7 +734,13 @@ NG例）`>& 123`
 入力の扱いはないようだ。  
 
 
+<a name="subRedirect_standardInOutput"></a>
+#### 読み書き両用オープン(小なり記号大なり記号<>)
+様式：コマンド <> ファイル名  
+読み込みだけでなく、書き込みだけでなく、両方を同時に実行できる方式。  
+
 </details>
+
 
 
 <a name="subRedirect_fileDescriptor"></a>
