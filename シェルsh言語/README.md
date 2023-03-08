@@ -164,8 +164,71 @@ $
 BASH用様式：変数名=$(コマンド)  
 BASH用様式：変数名='値'  
 
+
 <a name="subVariable_output"></a>
 ##### 変数値の出力方法
+
+```terminal
+$ echo $variable20230308	←☆宣言していない変数内容は空になる。
+
+$ printenv variable20230308	←☆同上。
+$ variable20230308='today：'$(date)	←☆変数宣言(文字列に当日年月日コマンドの組み合わせ)。
+$ echo $variable20230308	←☆変数内容出力。
+today：2023年 3月 8日 水曜日 13時28分31秒 JST
+$ printenv variable20230308	←☆環境変数内容を出力するが、設定していないため、空になる。
+$
+$ export variable20230308	←☆環境変数の設定。
+$ echo $variable20230308
+today：2023年 3月 8日 水曜日 13時28分31秒 JST
+$ printenv variable20230308	←☆環境変数として表示された。
+today：2023年 3月 8日 水曜日 13時28分31秒 JST
+$ unset variable20230308	←☆変数破棄。
+$ echo $variable20230308	←☆何も表示されない。
+
+$ printenv variable20230308	←☆何も表示されない。
+$
+```
+変数などはシェルスクリプト内で利用すること。  
+
+※通常の環境変数は、大文字で設定する(ユーザ設定変数と区別するため)。  
+```terminal
+$ printenv HOME	←☆あらかじめ設定されている環境変数。
+/Users/asakunotomohiro
+$
+```
+
+以下、環境変数のみ無効化する場合、
+```terminal
+$ echo $variable20230308
+
+$ printenv variable20230308
+$ variable20230308='today：'$(date)
+$ export variable20230308	←☆環境変数設定。
+$ echo $variable20230308
+today：2023年 3月 8日 水曜日 13時37分34秒 JST
+$ printenv variable20230308	←☆表示される。
+today：2023年 3月 8日 水曜日 13時37分34秒 JST
+$ export -n variable20230308	←☆環境変数のみ破棄。
+$ echo $variable20230308	←☆変数としては活きている。
+today：2023年 3月 8日 水曜日 13時37分34秒 JST
+$ printenv variable20230308	←☆環境変数として何も表示されない。
+$
+```
+
+以下、変数宣言と同時に環境変数を設定する。
+```terminal
+$ echo $variable20230308
+
+$ printenv variable20230308
+$ export variable20230308='today：'$(date)
+$ echo $variable20230308
+today：2023年 3月 8日 水曜日 13時40分04秒 JST
+$ printenv variable20230308
+today：2023年 3月 8日 水曜日 13時40分04秒 JST
+$
+```
+※ただし、汎用性がなくなるため、分けて記述した方が吉。  
+
 
 <a name="subVariable_dataType"></a>
 ##### データ型
