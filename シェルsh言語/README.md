@@ -117,6 +117,7 @@ $
 
 * 絶対的に勉強する一覧  
   * [変数の宣言方法](#subVariable_announcement)  
+    * [ ] 環境変数  
   * [変数への代入方法及び変数の利用](#subVariable_assignment)  
     * [ ] 代入演算子(`=`)  
   * [変数値の出力方法](#subVariable_output)  
@@ -137,9 +138,16 @@ $
   * [型変換(キャスト)方法](#subVariable_typeConversion)  
     * [ ] 明示変換  
 
+
 <a name="subVariable_announcement"></a>
 ##### 変数
-様式：
+BASH用様式：変数名=$(コマンド)  
+BASH用様式：変数名='値'  
+イコール記号前後にスペースなどを入れてはいけない。  
+変数名には英数字とアンダースコアが使える(ただし、1文字目は英字であること)。  
+
+値はシングルクォートで囲むのが吉(記号などをシェルに解釈させないため)。  
+
 
 <a name="subVariable_assignment"></a>
 ##### 変数への代入方法及び変数の利用
