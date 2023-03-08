@@ -12,13 +12,16 @@
 そうすることで、その端末に入っているシェルが一覧として出てくる。  
 
 * シェル種類  
-  * sh  
-  * bash  
-  * ksh  
-  * csh  
-  * tcsh  
-  * zsh  
-  * dash  
+  * Bシェル系  
+    * sh  
+    * ash  
+    * dash  
+    * bash  
+    * ksh  
+    * zsh  
+  * Cシェル系  
+    * csh  
+    * tcsh  
 
 dashって何？  
 
@@ -50,35 +53,57 @@ dashって何？
 ### 実際に作業する環境の状況確認
 
 * 勉強環境。  
-  * 勉強環境のコンパイルバージョン：  
-  * プログラムファイルの拡張子：  
-　　※Windowsに併せるならば拡張子は必須かな。  
-  * 実行方式：  
-    例）`コンパイラ方式`・`インタプリタ方式`  
-  * 標準の文字コード(プログラムファイル)：  
-　　例）UTF-8(今時はこれに統一されている？)。  
-  * 文字コードの扱い：
-　　例）UTF-8・Unicode  
-  * 文字区切り(行末記号)：  
-　　例）セミコロン(基本はこれ)・Pythonは改行  
-　　※リターン部分での例外があれば記載する(Rust言語・Perl言語では、付けなければそれが戻り値扱いになる)。  
-  * インデント：  
-　　例）フリーフォーマット(基本はこれ？C言語など)・Pythonは絶対的に半角スペース4つなのかな。Go言語も重要。  
-  * 標準の出力関数：  
-　　例）`print`・`printf`・`say`・`Console.WriteLine`など。  
-  * 標準のフォーマット関数：  
+  * 勉強環境のBASHバージョン：  
+    `echo $BASH_VERSION`：5.1.0(1)-release  
+    `bash --version`：GNU bash, version 3.2.57(1)-release (arm64-apple-darwin21)  
+    ※結局どちらが優先されるのか分からない。  
+  * プログラムファイルの拡張子：sh  
+  * 実行方式：インタプリタ方式  
+  * 標準の文字コード(プログラムファイル)：UTF-8  
+  * 文字コードの扱い：UTF-8  
+  * 文字区切り(行末記号)：改行  
+  * インデント：フリーフォーマット  
+  * 標準の出力関数：echo  
+  * 標準のフォーマット関数：？  
 　　例）`printf`など。
-　　※必須記入項目ではなく、勉強途中での記載でも可とする。  
-  * 1行コメント方法：  
-　　例）`//`・`"`・`REM`・`#`など。  
-  * 複数行コメント方法：  
-　　例）`/*〜*/`・`''' 〜 '''`など。  
-  * デバッガ機能(デバッグ技法)：  
-　　例）`gdb`・`perldebug`・`pdb`など。  
+  * 1行コメント方法：`#`  
+  * 複数行コメント方法：なし  
+  * デバッガ機能(デバッグ技法)：オプション指定。  
+    * `-v`  
+      ステップごとの評価詳細について表示する。  
+    * `-x`  
+      コマンド実行時に、そのコマンドを表示する。  
+    * その他  
+      テスト用ツールとして、ShellSpecなるものがあるようだ。  
+      もしくは、[VSCode](https://code.visualstudio.com)の"[Bash Debug](https://marketplace.visualstudio.com/items?itemName=rogalmic.bash-debug)"拡張機能を使う。  
 
+
+シェルの場所確認。  
+`which bash`：**/bin/bash**(bashシェルからの実行結果)  
+もしくは、** /usr/local/bin/bash**にある(zshシェルからの実行結果)。  
 
 <a name="startProgramHelloWorld"></a>
 ### ハローワールドプログラム
+シェルは、ワンライナープログラミング言語で有名だが、一応プログラムらしく作成した。  
+
+以下、作業記録。
+```
+$ ll
+total 64
+-rwxr-xr-x  1 asakunotomohiro  staff    134  3  7 18:44 helloWorld.sh*	←☆権限の与え方に不安がある。
+-rw-r--r--  1 asakunotomohiro  staff  28395  3  7 18:17 README.md
+drwxr-xr-x  7 asakunotomohiro  staff    224  3  7 14:47 基礎知識用の勉強/
+$ ./helloWorld.sh
+Hello World.
+$ echo $?	←☆実行結果の確認(大事)。
+0
+$
+```
+
+ファイルの1行目に、`#!/usr/bin/env bash`を記載しているのは、[シェバング](https://www.wdic.org/w/TECH/shebang)といわれる実行場所を明記している。  
+そして、本来であれば、`#!/bin/bash`などのように絶対Path記載が望ましいとされている。  
+しかし、汎用性を高めるために、インストール固有をなくしている。  
+
 
 <a name="practicaluseVariable"></a>
 ### 変数
@@ -476,40 +501,40 @@ dashって何？
 
 以下、実際の動作確認。
 ```terminal
-$ cat asakunotomohiro	←☆ファイルの中身。
+$ cat testFile	←☆ファイルの中身。
 hoge
 9876
 zero
+abcde
 1234
-tomohiro
-asakuno
-$ sort -n < asakunotomohiro	←☆一般的な指定方法。
-asakuno
+ABCDE
+$ sort -n < testFile	←☆一般的な指定方法。
+ABCDE
+abcde
 hoge
-tomohiro
 zero
 1234
 9876
-$ < asakunotomohiro sort -n	←☆先頭でリダイレクトを始めるが問題なく動く。
-asakuno
+$ < testFile sort -n	←☆先頭でリダイレクトを始めるが問題なく動く。
+ABCDE
+abcde
 hoge
-tomohiro
 zero
 1234
 9876
-$ sort < asakunotomohiro -n	←☆引数の途中にリダイレクトを割り込ませたが問題なく動く。
-asakuno
+$ sort < testFile -n	←☆引数の途中にリダイレクトを割り込ませたが問題なく動く。
+ABCDE
+abcde
 hoge
-tomohiro
 zero
 1234
 9876
-$ sort < asakunotomohiro	←☆引数なしで実行(-nはすべてを数値として扱って並び替える)。
+$ sort < testFile	←☆引数なしで実行(-nはすべてを数値として扱って並び替える)。
 1234
 9876
-asakuno
+ABCDE
+abcde
 hoge
-tomohiro
 zero
 $
 ```
@@ -519,7 +544,7 @@ $
 $ echo $SHELL
 /bin/zsh
 $ ls
-asakunotomohiro
+bar
 $ cat < hoge	←☆存在しないファイルをリダイレクトで渡す。
 zsh: no such file or directory: hoge	←☆シェルがエラーを出しているのが分かる。
 $ cat hoge	←☆存在しないファイルをコマンドに渡す。
@@ -536,22 +561,22 @@ $
 ファイルが存在しない場合は新規に作成され、存在する場合はゼロの状態から書き込まれる(新規ファイルで上書きされると思っておくこと)。  
 リダイレクトは、コマンドに対して実施するため、構文・サブシェルなどの複合コマンドに対しても有効に働く。  
 ※そのため、echoコマンド側ではファイルを開かないためファイル名を知るすべはなく、ファイルが存在しない場合もエラーはシェルが担当するため、エラーの時はechoコマンドが一切実行されないことになる。  
-※正式な使い方：`echo asakuno 1> file`とする(単純リダイレクトの場合は1を省略する)。  
+※正式な使い方：`echo hoge 1> file`とする(単純リダイレクトの場合は1を省略する)。  
 
 以下、実際の動作確認。
 ```terminal
 $ ls
-$ echo 'asakunotomohiro' > /asakuno	←☆権限のない/ディレクトリ直下に作成するが、エラーになる。
-zsh: read-only file system: /asakuno	←☆シェルがエラーを出したため、それ以降echoコマンドも実行されずに終了した。
+$ echo 'bar' > /hoge	←☆権限のない/ディレクトリ直下に作成するが、エラーになる。
+zsh: read-only file system: /hoge	←☆シェルがエラーを出したため、それ以降echoコマンドも実行されずに終了した。
 $ ls	←☆当たり前だが、ファイルはない。
 $ ls /	←☆当たり前だが、ファイルはない。
 Applications    System  Volumes     cores       etc     opt     sbin        usr
 Library     Users       bin     dev     home    private     tmp     var
-$ echo 'asakunotomohiro' >  asakuno	←☆出力成功。
+$ echo 'bar' >  hoge	←☆出力成功。
 $ ls	←☆ファイルが存在する。
-asakuno
-$ cat asakuno	←☆書き込まれている。
-asakunotomohiro
+hoge
+$ cat hoge	←☆書き込まれている。
+bar
 $
 ```
 
@@ -570,14 +595,14 @@ abc     redirect
 $ cat abc
 DEF
 $
-$ > asakuno echo tomohiro	←☆ファイル名記載後にコマンドと記載内容を組み合わせている(慣れればイケるかも？)。
+$ > hoge echo boo	←☆ファイル名記載後にコマンドと記載内容を組み合わせている(慣れればイケるかも？)。
 $ ll
 total 16
--rw-r--r--  1 asakunotomohiro  staff  9  3  6 15:50 asakuno
+-rw-r--r--  1 asakunotomohiro  staff  9  3  6 15:50 hoge
 -rw-r--r--  1 asakunotomohiro  staff  4  3  6 15:50 abc
 -rw-r--r--  1 asakunotomohiro  staff  0  3  6 15:49 redirect
-$ cat asakuno
-tomohiro
+$ cat hoge
+boo
 $
 ```
 
@@ -590,17 +615,17 @@ $
 様式：標準出力元 >> 標準出力先  
 具体例）`echo 'hello redirect' >> file`  
 今回は、[上記](#subRedirect_standardOutput)の1つと異なり、追記する。  
-※正式な使い方：`echo asakuno 1>> file`とする。  
+※正式な使い方：`echo hoge 1>> file`とする。  
 
 以下、実際の動作確認。
 ```terminal
 $ ls
-asakuno
-$ cat asakuno
-tomohiro
-$ echo abcdef >> asakuno	←☆追記。
-$ cat asakuno
-tomohiro
+hoge
+$ cat hoge
+boo
+$ echo abcdef >> hoge	←☆追記。
+$ cat hoge
+boo
 abcdef	←☆末尾に追加されている。
 $
 ```
@@ -614,52 +639,52 @@ $
 ファイルが存在しない場合は新規に作成され、存在する場合はゼロの状態から書き込まれる(新規ファイルで上書きされると思っておくこと)。  
 また、`2>>`とした場合は、追記する。  
 ※そのため、echoコマンド側ではファイルを開かないためファイル名を知るすべはなく、ファイルが存在しない場合もエラーはシェルが担当するため、エラーの時はechoコマンドが一切実行されないことになる。  
-※正式な使い方：`echo asakuno 2> file`とする(2を省略することはできない)。  
+※正式な使い方：`echo hoge 2> file`とする(2を省略することはできない)。  
 
 以下、実際の動作確認。
 ```terminal
 $ ls
-$ rm asakuno 2> tomohiro	←☆存在しないファイルを削除したため、エラーになるが、その結果はファイルに書き込まれる。
+$ rm hoge 2> boo	←☆存在しないファイルを削除したため、エラーになるが、その結果はファイルに書き込まれる。
 $ ls
-tomohiro
-$ cat tomohiro
-rm: asakuno: No such file or directory
+boo
+$ cat boo
+rm: hoge: No such file or directory
 $
-$ rm asakuno	←☆本来であれば、エラーは即出力される。
-rm: asakuno: No such file or directory
+$ rm hoge	←☆本来であれば、エラーは即出力される。
+rm: hoge: No such file or directory
 $
 ```
 
 以下、実際の動作確認。
 ```terminal
 $ ls
-tomohiro
-$ cat tomohiro
+hoge
+$ cat hoge
 hello world
-$ cat asakuno tomohiro 1> asakunotomohiro 2> tomohiroasakuno	←☆標準出力と標準エラー出力を分けた。
+$ cat hoge today 1> oneday 2> nofile	←☆標準出力と標準エラー出力を分けた。
 $ ls
-asakunotomohiro tomohiro    tomohiroasakuno
-$ cat tomohiro
+hoge    nofile  oneday
+$ cat hoge
 hello world
-$ cat asakunotomohiro	←☆tomohiroファイルの中身が書き込まれている。
+$ cat oneday	←☆hogeファイルの中身が書き込まれている。
 hello world
-$ cat tomohiroasakuno	←☆asakunoファイルが存在しなかったため、エラー内容が出力されている。
-cat: asakuno: No such file or directory
+$ cat nofile
+cat: today: No such file or directory	←☆todayファイルが存在しなかったため、エラー内容が出力されている。
 $
 ```
 
 以下、エラーを握りつぶしたい場合。
 ```terminal
 $ ls
-tomohiro
-$ cat tomohiro
+hoge
+$ cat hoge
 hello world
-$ cat asakuno tomohiro 1> asakunotomohiro 2> /dev/null	←☆エラー出力をブラックホールに投げる。
+$ cat hoge today 1> oneday 2> /dev/null	←☆エラー出力をブラックホールに投げる。
 $ ls
-asakunotomohiro tomohiro
-$ cat asakunotomohiro
+hoge    oneday
+$ cat oneday
 hello world
-$ cat tomohiro
+$ cat hoge
 hello world
 $
 ```
@@ -667,12 +692,12 @@ $
 以下、ファイル記述子を用いずに出力抑止する場合。
 ```terminal
 $ ls
-tomohiro
-$ cat asakuno 2>&-	←☆標準エラー出力を使わないため、エラーが出力されない。
+hoge
+$ cat bar 2>&-	←☆標準エラー出力を使わないため、エラーが出力されない。
 $ ls
-tomohiro
-$ cat asakuno	←☆本来存在しないファイルを指定した場合、エラーが出力される。
-cat: asakuno: No such file or directory
+hoge
+$ cat bar	←☆本来存在しないファイルを指定した場合、エラーが出力される。
+cat: bar: No such file or directory
 $
 ```
 入力もファイル記述子をクローズできる(`<&-`)。  
@@ -691,13 +716,15 @@ $
 以下、実際の動作確認。
 ```terminal
 $ ls
-tomohiro
-$ echo 'hello' 1>&2 > file	←☆標準出力をエラー扱いしてファイルに書き出したつもり。
-hello
+hoge
+$ cat hoge
+hello world
+$ echo 'today' 1>&2 > file	←☆標準出力をエラー扱いしてファイルに書き出したつもり。
+today
 $ ls
-file        tomohiro
+file    hoge
 $ cat file	←☆echoコマンド結果が書き出されている。
-hello
+today
 $
 ```
 しかし、本当に標準エラー扱いとして出力されているのかどうかの判断ができない。  
@@ -712,10 +739,10 @@ $
 以下、実際の動作確認。
 ```terminal
 $ ls
-tomohiro
-$ cat tomohiro
+hoge
+$ cat hoge
 hello world
-$ exec 3< tomohiro	←☆ファイル内容を3番のファイル記述子に待避。
+$ exec 3< hoge	←☆ファイル内容を3番のファイル記述子に待避。
 $ cat 0<&3	←☆それを取り出す。
 hello world
 $
@@ -757,14 +784,14 @@ Perlで行っていると思ったが、[Ruby](../Ruby言語/README.md)のみ説
 以下、実際の動作確認。
 ```terminal
 $ ls
-tomohiro
+hoge
 $ cat << 'EOF' > file
 heredoc> 本日は晴天なり
 heredoc> $today $is $harebare.	←☆EOFをシングルクォートで囲っているため、変数展開は行われない。
 heredoc> EOF
 $
 $ ls
-file        tomohiro
+file        hoge
 $ cat file
 本日は晴天なり
 $today $is $harebare.
@@ -786,11 +813,11 @@ $
 ```terminal
 $ cat <<< '本日は晴天なり。
 quote> アイアム ストリング。
-quote> 本当は$strongと'"$supeak"'したいように思う。	←☆変数展開する場合は、シングルクォートで閉じ、ダブルクォーテーションで変数を囲んだ後に、シングルクォートから始める。
+quote> 本当は$strongと'"$speak"'したいように思う。	←☆変数展開する場合は、シングルクォートで閉じ、ダブルクォーテーションで変数を囲んだ後に、シングルクォートから始める。
 quote> ここまで。
 quote> ーーーー。' >| fil	←☆末尾でファイル出力を指示している。
 $ ls
-file        tomohiro
+file        hoge
 $ cat file
 本日は晴天なり。
 アイアム ストリング。
@@ -826,15 +853,6 @@ $
 <a name="gitflow"></a>
 ## ※Gitのマージルール
 study2programmingに取り込むときのマージは、3方向マージ(`--no-ff`)を使う。  
-
-* [ ] ~~"study2programming"にマージする時のルール~~。  
-  * [ ] ~~誤字脱字程度のコミットはスカッシュしたい~~。  
-  * [ ] ~~マージ後"study2programming"をPushする~~。  
-    ※~~masterにマージすることはない~~。  
-  * [ ] ~~マージごとにタグ付けをする(そしてPush実施)~~。  
-
-* ~~例外としてmasterに取り込む場合は、チェリーピッキングでピンポイントに必要最小限のコミットのみを取り込む(しつこいが、masterに取り込むことはしたくない)~~。  
-  ~~言いたいことは、履歴を複数にしたくないと言うこと~~。  
 
 
 以上。
