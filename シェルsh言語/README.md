@@ -379,7 +379,8 @@ $
 
 <a name="subVariable_typeConversion"></a>
 ##### 型変換(キャスト)方法
-様式：
+なし。
+
 
 <a name="subVariable999"></a>
 ##### 変数での説明しない項目。
