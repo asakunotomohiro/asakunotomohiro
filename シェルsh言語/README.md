@@ -165,9 +165,50 @@ BASH用様式：変数名=$(コマンド)
 BASH用様式：変数名='値'  
 
 
+<a name="subVariable_assignment_readonly"></a>
+###### 読み取り専用(定数)。  
+様式：readonly 変数名
+
+以下、実際の動作確認。
+```terminal
+$ echo $variable20230308
+
+$ variable20230308='today：'$(date)	←☆変数宣言。
+$ readonly variable20230308	←☆読み取り専用宣言。
+$ variable20230308='change'	←☆中身を書き換えようとするがエラーになる。
+bash: variable20230308: 読み取り専用の変数です
+$ unset variable20230308	←☆変数を削除しようとするがエラーになる。
+bash: unset: variable20230308: 消去できません: variable は読み取り専用です
+$ echo $variable20230308	←☆負の遺産。
+today：2023年 3月 8日 水曜日 13時49分58秒 JST
+$
+```
+消せないため、一度設定した以上、見なかったことにするしかない。  
+シェルスクリプト内で宣言した場合、シェルを抜け出れば無関係になる。  
+サブシェル内で宣言した場合もサブシェルを抜け出たときには無関係になっている。  
+
+以下、汎用性のない同時宣言。
+```terminal
+$ echo $variable20230308
+
+$ readonly variable20230308='today：'$(date)	←☆変数宣言と同時に読み取り専用宣言実施。
+$ variable20230308='change'
+bash: variable20230308: 読み取り専用の変数です
+$ unset variable20230308
+bash: unset: variable20230308: 消去できません: variable は読み取り専用です
+$ echo $variable20230308
+today：2023年 3月 8日 水曜日 13時54分32秒 JST
+$
+```
+また、読み取り専用にできるのはユーザ定義のシェル変数のみになる。  
+位置パラメータや特殊パラメータは読み取り専用にできない。  
+
+
 <a name="subVariable_output"></a>
 ##### 変数値の出力方法
+シェルで変数を使う場合、出力に限定する必要はないだろう。  
 
+以下、通常の変数設定。
 ```terminal
 $ echo $variable20230308	←☆宣言していない変数内容は空になる。
 
