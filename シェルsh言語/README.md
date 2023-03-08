@@ -109,7 +109,7 @@ $
     
     echo "Hello World."
     
-    exit 0
+    exit 0	←☆終了ステータス(0が真で、それ以外が偽)。
 
 ファイルの1行目に、`#!/usr/bin/env bash`を記載しているのは、[シェバング](https://www.wdic.org/w/TECH/shebang)といわれる実行場所を明記している。  
 そして、本来であれば、`#!/bin/bash`などのように絶対Path記載が望ましいとされている。  
