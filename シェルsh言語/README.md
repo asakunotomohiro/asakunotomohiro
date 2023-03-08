@@ -273,13 +273,8 @@ $
 
 <a name="subVariable_dataType"></a>
 ##### データ型
+ない。
 
-|データ型|サイズ|備考|
-|--------|------|----|
-|int|||
-|float|||
-|string|||
-|bool|||
 
 <a name="subVariable_calculation"></a>
 ##### 変数値を使った計算方法
