@@ -84,6 +84,26 @@ dashって何？
 
 <a name="startProgramHelloWorld"></a>
 ### ハローワールドプログラム
+シェルは、ワンライナープログラミング言語で有名だが、一応プログラムらしく作成した。  
+
+以下、作業記録。
+```
+$ ll
+total 64
+-rwxr-xr-x  1 asakunotomohiro  staff    134  3  7 18:44 helloWorld.sh*	←☆権限の与え方に不安がある。
+-rw-r--r--  1 asakunotomohiro  staff  28395  3  7 18:17 README.md
+drwxr-xr-x  7 asakunotomohiro  staff    224  3  7 14:47 基礎知識用の勉強/
+$ ./helloWorld.sh
+Hello World.
+$ echo $?	←☆実行結果の確認(大事)。
+0
+$
+```
+
+ファイルの1行目に、`#!/usr/bin/env bash`を記載しているのは、[シェバング](https://www.wdic.org/w/TECH/shebang)といわれる実行場所を明記している。  
+そして、本来であれば、`#!/bin/bash`などのように絶対Path記載が望ましいとされている。  
+しかし、汎用性を高めるために、インストール固有をなくしている。  
+
 
 <a name="practicaluseVariable"></a>
 ### 変数
