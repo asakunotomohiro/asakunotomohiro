@@ -37,7 +37,7 @@ dashって何？
 ※プログラミングに使う基礎知識を勉強する(簡単に済ませられる量に絞り込む？)。  
 * 基礎知識5種類  
   * [x] [変数](#variableContents)  
-  * [ ] [配列](#arrangementContents)  
+  * [x] [配列](#arrangementContents)  
   * [ ] [条件分岐](#conditionalContents)  
   * [ ] [繰り返し](#repetitionContents)  
   * [ ] [関数](#functionContents)  
@@ -428,12 +428,12 @@ TODO: いずれ変数展開を説明する。
 ※配列とリストを分けている場合はリストの勉強を後回しにし、配列がない状態でリストがある場合はリストを勉強する。  
 
 * 絶対的に勉強する一覧  
-  * [ ] [配列の宣言方法](#subArrangement_announcement)  
-        [ ] 要素とは。  
-        [ ] 要素数とは。  
-        [ ] 添え字とは。  
-  * [ ] [配列への追加方法](#subArrangement_add)  
-  * [ ] [二次元配列の宣言方法](#subArrangement_multidimensional)  
+  * [x] [配列の宣言方法](#subArrangement_announcement)  
+        [x] 要素とは。  
+        [x] 要素数とは。  
+        [x] 添え字とは。  
+  * [x] [配列への追加方法](#subArrangement_add)  
+  * [x] [二次元配列の宣言方法](#subArrangement_multidimensional)  
 
 
 <a name="subArrangement_announcement"></a>
@@ -488,27 +488,10 @@ echo "3番目：${array[3]}"	# 配 列-内\容?書|き0換9え<。>	←☆記号
 <a name="subArrangement999"></a>
 ##### 配列での説明しない項目。
 
-[以下、今回の言語に関係の無い項目を削除すること(対象言語に存在するが、見送るもののみ、以下残す)。]  
-<details><summary>今回は勉強を見送る一覧</summary>
+特にないが・・・。  
 
-* 配列の応用  
-  * [ ] 3次元配列以上の宣言方法。  
-  * [ ] 配列を複製する方法。  
-  * [ ] 配列からスライスを作成する方法。  
-
-* 構造体  
-  * [ ] 構造体の複製  
-  * [ ] 構造体からのスライス作成  
-  * [ ] 共用体  
-  * [ ] 列挙体  
-
-* コレクション  
-  * [ ] List?  
-  * [ ] Set  
-  * [ ] Map  
-  * [ ] Queue  
-
-</details>
+TODO: 一括の取り扱いは特殊パラメータのようだ。  
+そのときにもう一度ここに戻って見直す。  
 
 </details>
 
