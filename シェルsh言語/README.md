@@ -482,7 +482,8 @@ echo "3番目：${array[3]}"	# 配 列-内\容?書|き0換9え<。>	←☆記号
 
 <a name="subArrangement_multidimensional"></a>
 ##### 二次元配列の宣言方法
-様式：
+ない。  
+
 
 <a name="subArrangement999"></a>
 ##### 配列での説明しない項目。
