@@ -37,7 +37,7 @@ dashって何？
 ※プログラミングに使う基礎知識を勉強する(簡単に済ませられる量に絞り込む？)。  
 * 基礎知識5種類  
   * [x] [変数](#variableContents)  
-  * [ ] [配列](#arrangementContents)  
+  * [x] [配列](#arrangementContents)  
   * [ ] [条件分岐](#conditionalContents)  
   * [ ] [繰り返し](#repetitionContents)  
   * [ ] [関数](#functionContents)  
@@ -428,50 +428,70 @@ TODO: いずれ変数展開を説明する。
 ※配列とリストを分けている場合はリストの勉強を後回しにし、配列がない状態でリストがある場合はリストを勉強する。  
 
 * 絶対的に勉強する一覧  
-  * [ ] [配列の宣言方法](#subArrangement_announcement)  
-        [ ] 要素とは。  
-        [ ] 要素数とは。  
-        [ ] 添え字とは。  
-  * [ ] [配列への追加方法](#subArrangement_add)  
-  * [ ] [二次元配列の宣言方法](#subArrangement_multidimensional)  
+  * [x] [配列の宣言方法](#subArrangement_announcement)  
+        [x] 要素とは。  
+        [x] 要素数とは。  
+        [x] 添え字とは。  
+  * [x] [配列への追加方法](#subArrangement_add)  
+  * [x] [二次元配列の宣言方法](#subArrangement_multidimensional)  
 
 
 <a name="subArrangement_announcement"></a>
 ##### 配列
-様式：
+様式：通常変数の末尾に数字を付与し、それを操作することで配列と見なす。  
+※bash以外の利用を考慮した場合の汎用性の高い煩雑な書き方。  
+
+以下、宣言(利用)方法。
+```terminal
+array4=one1
+array6=two2
+fuffix=6
+eval echo \"\$array$fuffix\"	# two2	←☆evalコマンドの解釈について以下で説明する。
+fuffix=4
+echo "$array4"	# one1
+eval array$fuffix=\''coffee'\'	# 配列への代入。
+echo "${array4}"	# coffee
+```
+※汎用性を高くしたため、記述は面倒になっている。  
+
+`eval`コマンドを経由するため、それ用のエスケープ作業も用意する必要がある。  
+ここでは、`eval echo \"\$array$fuffix\"`を使って説明する。  
+**eval**用に外側のエスケープを取り除く必要がある。  
+**echo**に渡るときには、`echo "$array6"`という状態になっている。  
+その変数内容を出力した結果**two2**が出力された。  
+
 
 <a name="subArrangement_add"></a>
 ##### 配列への追加方法
-様式：
+eval利用での追加方法は上記通り。  
+
+以下、bash固有の配列利用。
+```terminal
+fuffix=1
+array[fuffix]='配列'	# 代入。
+echo "出力：${array[fuffix]}"	# 配列	←☆添え字に$記号は不要。
+array=('一括 代入' '***' '|||' hello world)
+echo "0番目：${array[0]}"	# 一括 代入
+echo "一括出力：${array[@]}"	# 一括 代入 *** ||| hello world	←☆記号も扱える(クォーテーションで囲む必要あるが)。
+echo "3番目：${array[3]}"	# hello
+fuffix=3
+array[fuffix]='配 列-内\容?書|き0換9え<。>'
+echo "3番目：${array[3]}"	# 配 列-内\容?書|き0換9え<。>	←☆記号も問題なく代入できる。
+```
+
 
 <a name="subArrangement_multidimensional"></a>
 ##### 二次元配列の宣言方法
-様式：
+ない。  
+
 
 <a name="subArrangement999"></a>
 ##### 配列での説明しない項目。
 
-[以下、今回の言語に関係の無い項目を削除すること(対象言語に存在するが、見送るもののみ、以下残す)。]  
-<details><summary>今回は勉強を見送る一覧</summary>
+特にないが・・・。  
 
-* 配列の応用  
-  * [ ] 3次元配列以上の宣言方法。  
-  * [ ] 配列を複製する方法。  
-  * [ ] 配列からスライスを作成する方法。  
-
-* 構造体  
-  * [ ] 構造体の複製  
-  * [ ] 構造体からのスライス作成  
-  * [ ] 共用体  
-  * [ ] 列挙体  
-
-* コレクション  
-  * [ ] List?  
-  * [ ] Set  
-  * [ ] Map  
-  * [ ] Queue  
-
-</details>
+TODO: 一括の取り扱いは特殊パラメータのようだ。  
+そのときにもう一度ここに戻って見直す。  
 
 </details>
 
