@@ -438,7 +438,21 @@ TODO: いずれ変数展開を説明する。
 
 <a name="subArrangement_announcement"></a>
 ##### 配列
-様式：
+様式：通常変数の末尾に数字を付与し、それを操作することで配列と見なす。  
+※bash以外の利用を考慮した場合の汎用性の高い煩雑な書き方。  
+
+以下、宣言(利用)方法。
+```terminal
+array4=one1
+array6=two2
+fuffix=6
+eval echo \"\$array$fuffix\"	# two2
+fuffix=4
+echo "$array4"	# one1
+eval array$fuffix=\''coffee'\'	# 配列への代入。
+echo "${array4}"	# coffee
+```
+※汎用性を高くしたため、記述は面倒になっている。  
 
 <a name="subArrangement_add"></a>
 ##### 配列への追加方法
