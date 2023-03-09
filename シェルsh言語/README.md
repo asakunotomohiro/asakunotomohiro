@@ -446,13 +446,20 @@ TODO: いずれ変数展開を説明する。
 array4=one1
 array6=two2
 fuffix=6
-eval echo \"\$array$fuffix\"	# two2
+eval echo \"\$array$fuffix\"	# two2	←☆evalコマンドの解釈について以下で説明する。
 fuffix=4
 echo "$array4"	# one1
 eval array$fuffix=\''coffee'\'	# 配列への代入。
 echo "${array4}"	# coffee
 ```
 ※汎用性を高くしたため、記述は面倒になっている。  
+
+`eval`コマンドを経由するため、それ用のエスケープ作業も用意する必要がある。  
+ここでは、`eval echo \"\$array$fuffix\"`を使って説明する。  
+**eval**用に外側のエスケープを取り除く必要がある。  
+**echo**に渡るときには、`echo "$array6"`という状態になっている。  
+その変数内容を出力した結果**two2**が出力された。  
+
 
 <a name="subArrangement_add"></a>
 ##### 配列への追加方法
