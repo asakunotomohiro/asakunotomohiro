@@ -503,14 +503,14 @@ TODO: 一括の取り扱いは特殊パラメータのようだ。
 ### 条件分岐
 
 * 絶対的に勉強する一覧  
-  * [ ] [単純分岐-"もし"1つ。](#subConditional_ifOnly)  
+  * [ ] [単純分岐-"もし"1つ。](#subConditional\_ifOnly)  
     基本構造例：if  
-  * [ ] [多岐分岐-"もし"2つ以上。](#subConditional_ifelse)  
+  * [ ] [多岐分岐-"もし"2つ以上。](#subConditional\_ifelse)  
     基本構造例：if〜else if〜  
-  * [ ] [論理演算子(ド・モルガンの法則)](#subConditional_deMorgans)  
+  * [ ] [論理演算子(ド・モルガンの法則)](#subConditional\_deMorgans)  
     * [ ] 論理積(`AND`・`&&`)  
     * [ ] 論理和(`OR`・`||`)  
-  * [ ] [比較演算子](#subConditional_comparison)  
+  * [ ] [比較演算子](#subConditional\_comparison)  
     * [ ] 等しい(`==`)  
     * [ ] 等しくない(`!=`)  
     * [ ] より大きい(`>`)  
@@ -520,7 +520,17 @@ TODO: 一括の取り扱いは特殊パラメータのようだ。
 
 <a name="subConditional_ifOnly"></a>
 ##### 条件分岐if
-様式：
+様式：`if [ リスト ]; 〜〜〜 fi`  
+
+以下、プログラム。
+```terminal
+hoge='本日は晴天なり。'
+if [ "$hoge" == '本日は晴天なり。' ]
+then
+	echo "$hoge"	# 本日は晴天なり。
+fi
+```
+
 
 <a name="subConditional_ifelse"></a>
 ##### 条件分岐if〜else
