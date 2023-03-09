@@ -463,7 +463,22 @@ echo "${array4}"	# coffee
 
 <a name="subArrangement_add"></a>
 ##### 配列への追加方法
-様式：
+eval利用での追加方法は上記通り。  
+
+以下、bash固有の配列利用。
+```terminal
+fuffix=1
+array[fuffix]='配列'	# 代入。
+echo "出力：${array[fuffix]}"	# 配列	←☆添え字に$記号は不要。
+array=('一括 代入' '***' '|||' hello world)
+echo "0番目：${array[0]}"	# 一括 代入
+echo "一括出力：${array[@]}"	# 一括 代入 *** ||| hello world	←☆記号も扱える(クォーテーションで囲む必要あるが)。
+echo "3番目：${array[3]}"	# hello
+fuffix=3
+array[fuffix]='配 列-内\容?書|き0換9え<。>'
+echo "3番目：${array[3]}"	# 配 列-内\容?書|き0換9え<。>	←☆記号も問題なく代入できる。
+```
+
 
 <a name="subArrangement_multidimensional"></a>
 ##### 二次元配列の宣言方法
