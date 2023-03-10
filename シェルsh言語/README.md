@@ -600,17 +600,32 @@ testコマンドでは、2種類の条件が両方とも真の場合、`-a`を�
 
 ※正確にはtestコマンドでの比較演算子を表している。  
 そのため、ファイルに対する存在有無・容量有無・権限有無なども比較できる。  
-また、`>`や`<`もしくは`()`を使う場合、エスケープが必要になる(例：`[ "$hoge" \> 'string' ]`)。  
+また、`>`や`<`もしくは`()`を使う場合、エスケープが必要になる(例：`if [ "$hoge" \> 'string' ];`)。  
+
+
+<a name="subConditional_switchOnly"></a>
+##### 条件分岐case
+switch文のはずだが、名前は**case**という。  
+様式：`case 文字列 in パターン) リスト;; esac`  
+
+以下、プログラム。
+```terminal
+hoge='one day i will study shell.'
+case "$hoge" in
+	hoge|*w?l[a-z]*)
+		echo "$hoge"
+		;;	# one day i will study shell.
+	*)
+		echo 'その他'
+		;;
+esac
+```
 
 
 <a name="subConditional999"></a>
 ##### 条件分岐での説明しない項目。
 
-[以下、今回の言語に関係の無い項目を削除すること(対象言語に存在するが、見送るもののみ、以下残す)。]  
 <details><summary>今回は勉強を見送る一覧</summary>
-
-* 多岐分岐-条件にて複数から選ぶ。  
-  基本構造例：switch  
 
 * 関係演算子  
   * [ ] 三項演算子(`?:`)  
