@@ -520,7 +520,7 @@ TODO: 一括の取り扱いは特殊パラメータのようだ。
 
 <a name="subConditional_ifOnly"></a>
 ##### 条件分岐if
-様式：`if [ リスト ]; 〜〜〜 fi`  
+様式：`if [ リスト ]; then 〜〜〜 fi`  
 
 以下、プログラム。
 ```terminal
@@ -530,11 +530,45 @@ then
 	echo "$hoge"	# 本日は晴天なり。
 fi
 ```
+ここで使っている`[]`は、**test**コマンドのシンタックスシュガーでしかなく、条件判断は他のコマンドも存在する。  
 
 
 <a name="subConditional_ifelse"></a>
 ##### 条件分岐if〜else
-様式：
+様式：`if [ リスト ]; then リスト; elif リスト; then リスト; else リスト; fi`  
+混乱するだけだが・・・。  
+もっと他に書き方があったよね・・・。  
+
+以下、プログラム。
+```terminal
+hoge='その他'
+if test "$boo" = 'boo'; then
+	echo "$boo"
+elif test "$hoge" = 'その他'; then
+	echo "$hoge"	# その他
+else
+	echo '論外'
+fi
+```
+**then**をifなどの後ろに続ける場合は、その直前に**;**記号が必須になる。  
+また、[if](#subConditional_ifOnly)のときはイコール記号を2つ使っているが、それはbash特有であり、他シェルでは動かない場合がある。  
+汎用性を考えるならばイコール記号1つだけにしたほうがいい(C言語の文法に似せるために2つ表記を許容したようだ)。  
+そして、イコール記号は文字列比較に使う。  
+数値比較の場合は**-eq**を使う(Perlとは[逆](../Perl言語/README.md#subConditional3))。  
+
+以下、条件式の評価[[]]
+```terminal
+bar='バー'
+if [[ "$bar" == 'バー' ]]
+then
+	echo "$bar"	# バー
+fi
+```
+bash特有の比較方法のひとつ。  
+testコマンドでは、2種類の条件が両方とも真の場合、`-a`を使った。  
+片方だけ真の場合に真になる表記は、`-o`を使った。  
+`[[]]`の場合は、使えず、`-a`は`&&`を使い、`-o`は`||`を使う必要がある。  
+
 
 
 <a name="subConditional_deMorgans"></a>
