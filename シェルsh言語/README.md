@@ -604,7 +604,7 @@ testコマンドでは、2種類の条件が両方とも真の場合、`-a`を�
 
 
 <a name="subConditional_switchOnly"></a>
-##### 条件分岐case
+##### 多岐分岐case
 switch文のはずだが、名前は**case**という。  
 様式：`case 文字列 in パターン) リスト;; esac`  
 
@@ -620,6 +620,55 @@ case "$hoge" in
 		;;
 esac
 ```
+パターン部分をクォーテーションでくくるのは問題ないが、ワイルドカードは無効化される。  
+例）`"hoge"|"*w?l[a-z]*")`は、記号そのものを比較対象にするため、今回の文字列では検索にかからない。  
+
+
+<a name="subConditional_selectOnly"></a>
+##### 一意選択メニューselect
+様式：`select 変数名 in 文字列; do リスト; done`  
+GUIで言うプルダウンメニューやラジオボタンのCUI版なのだろう。  
+
+以下、プログラム。
+```terminal
+select cmd in hoge boo bar
+do
+	case $cmd in
+		hoge)
+			echo 'hogeを選択。'
+			;;
+		boo)
+			echo 'hogeを選択。'
+			;;
+		bar)
+			echo 'barを選択。'
+			;;
+		*)
+			echo 'その他'
+			;;
+		esac
+done
+```
+もう少しいい書き方がありそうなんだが・・・。  
+
+以下、実行結果。
+```terminal
+$ bash simple_select.sh
+1) hoge
+2) boo
+3) bar
+#? 2
+hogeを選択。
+#? 3
+barを選択。
+#? 1
+hogeを選択。
+#? 4
+その他
+#? ^D	←☆Ctrl+Dで終了。
+$
+```
+
 
 
 <a name="subConditional999"></a>
