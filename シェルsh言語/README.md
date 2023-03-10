@@ -623,6 +623,19 @@ esac
 パターン部分をクォーテーションでくくるのは問題ないが、ワイルドカードは無効化される。  
 例）`"hoge"|"*w?l[a-z]*")`は、記号そのものを比較対象にするため、今回の文字列では検索にかからない。  
 
+以下、カレントディレクトリ配下のファイルを表示し、選んだファイル属性を表示する(q入力でプログラム終了)。
+```terminal
+select file in *
+do
+	if [ "$REPLY" = 'q' ]; then
+		echo '終了。'
+		exit 0
+	fi
+	stat "$file"
+done
+```
+`$REPLY`は、大文字なので、予約語(?)なのだろう。  
+
 
 <a name="subConditional_selectOnly"></a>
 ##### 一意選択メニューselect
