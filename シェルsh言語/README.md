@@ -38,7 +38,7 @@ dashって何？
 * 基礎知識5種類  
   * [x] [変数](#variableContents)  
   * [x] [配列](#arrangementContents)  
-  * [ ] [条件分岐](#conditionalContents)  
+  * [x] [条件分岐](#conditionalContents)  
   * [ ] [繰り返し](#repetitionContents)  
   * [ ] [関数](#functionContents)  
 
@@ -503,28 +503,155 @@ TODO: 一括の取り扱いは特殊パラメータのようだ。
 ### 条件分岐
 
 * 絶対的に勉強する一覧  
-  * [ ] [単純分岐-"もし"1つ。](#subConditional_ifOnly)  
+  * [x] [単純分岐-"もし"1つ。](#subConditional\_ifOnly)  
     基本構造例：if  
-  * [ ] [多岐分岐-"もし"2つ以上。](#subConditional_ifelse)  
-    基本構造例：if〜else if〜  
-  * [ ] [論理演算子(ド・モルガンの法則)](#subConditional_deMorgans)  
-    * [ ] 論理積(`AND`・`&&`)  
-    * [ ] 論理和(`OR`・`||`)  
-  * [ ] [比較演算子](#subConditional_comparison)  
-    * [ ] 等しい(`==`)  
-    * [ ] 等しくない(`!=`)  
-    * [ ] より大きい(`>`)  
-    * [ ] より小さい(`<`)  
-    * [ ] 以上(`>=`)  
-    * [ ] 以下(`<=`)  
+  * [x] 多岐分岐  
+    基本構造例：[if〜else if〜](#subConditional\_ifelse)  
+    代替構造例：[case(他言語switch)](#subConditional\_switchOnly)  
+    代替構造例：[bash固有select](#subConditional\_selectOnly)  
+  * [x] [論理演算子(ド・モルガンの法則)](#subConditional\_deMorgans)  
+    * [x] 論理積(`AND`・`&&`)  
+    * [x] 論理和(`OR`・`||`)  
+  * [x] [比較演算子](#subConditional\_comparison)  
+    * [x] 等しい(`==`)  
+    * [x] 等しくない(`!=`)  
+    * [x] より大きい(`>`)  
+    * [x] より小さい(`<`)  
+    * [x] 以上(`>=`)  
+    * [x] 以下(`<=`)  
 
 <a name="subConditional_ifOnly"></a>
 ##### 条件分岐if
-様式：
+様式：`if [ リスト ]; then 〜〜〜 fi`  
+各引数(リスト)は、半角スペースで区切る必要がある。  
+
+以下、プログラム。
+```terminal
+hoge='本日は晴天なり。'
+if [ "$hoge" == '本日は晴天なり。' ]
+then
+	echo "$hoge"	# 本日は晴天なり。
+fi
+```
+ここで使っている`[]`は、**test**コマンドのシンタックスシュガーでしかなく、条件判断は他のコマンドも存在する。  
+
 
 <a name="subConditional_ifelse"></a>
 ##### 条件分岐if〜else
-様式：
+様式：`if [ リスト ]; then リスト; elif リスト; then リスト; else リスト; fi`  
+混乱するだけだが・・・。  
+もっと他に書き方があったよね・・・。  
+
+以下、プログラム。
+```terminal
+hoge='その他'
+if test "$boo" = 'boo'; then
+	echo "$boo"
+elif test "$hoge" = 'その他'; then
+	echo "$hoge"	# その他
+else
+	echo '論外'
+fi
+```
+**then**をifなどの後ろに続ける場合は、その直前に **;** 記号が必須になる。  
+また、[if](#subConditional_ifOnly)のときはイコール記号を2つ使っているが、それはbash特有であり、他シェルでは動かない場合がある。  
+汎用性を考えるならばイコール記号1つだけにしたほうがいい(C言語の文法に似せるために2つ表記を許容したようだ)。  
+そして、イコール記号は文字列比較に使う。  
+数値比較の場合は **-eq** を使う(Perlとは[逆](../Perl言語/README.md#subConditional3))。  
+
+以下、条件式の評価[[]]
+```terminal
+bar='バー'
+if [[ "$bar" == 'バー' ]]
+then
+	echo "$bar"	# バー
+fi
+```
+bash特有の比較方法のひとつ。  
+testコマンドでは、2種類の条件が両方とも真の場合、`-a`を使った。  
+片方だけ真の場合に真になる表記は、`-o`を使った。  
+`[[]]`の場合は、使えず、`-a`は`&&`を使い、`-o`は`||`を使う必要がある。  
+
+
+<a name="subConditional_switchOnly"></a>
+##### 多岐分岐case
+switch文のはずだが、名前は**case**という。  
+様式：`case 文字列 in パターン) リスト;; esac`  
+
+以下、プログラム。
+```terminal
+hoge='one day i will study shell.'
+case "$hoge" in
+	hoge|*w?l[a-z]*)
+		echo "$hoge"
+		;;	# one day i will study shell.
+	*)
+		echo 'その他'
+		;;
+esac
+```
+パターン部分をクォーテーションでくくるのは問題ないが、ワイルドカードは無効化される。  
+例）`"hoge"|"*w?l[a-z]*")`は、記号そのものを比較対象にするため、今回の文字列では検索にかからない。  
+
+以下、カレントディレクトリ配下のファイルを表示し、選んだファイル属性を表示する(q入力でプログラム終了)。
+```terminal
+select file in *
+do
+	if [ "$REPLY" = 'q' ]; then
+		echo '終了。'
+		exit 0
+	fi
+	stat "$file"
+done
+```
+`$REPLY`は、大文字なので、予約語(?)なのだろう。  
+
+
+<a name="subConditional_selectOnly"></a>
+##### 一意選択メニューselect
+様式：`select 変数名 in 文字列; do リスト; done`  
+GUIで言うプルダウンメニューやラジオボタンのCUI版なのだろう。  
+※bash特有機能のようだ。  
+
+以下、プログラム。
+```terminal
+select cmd in hoge boo bar
+do
+	case $cmd in
+		hoge)
+			echo 'hogeを選択。'
+			;;
+		boo)
+			echo 'hogeを選択。'
+			;;
+		bar)
+			echo 'barを選択。'
+			;;
+		*)
+			echo 'その他'
+			;;
+		esac
+done
+```
+もう少しいい書き方がありそうなんだが・・・。  
+
+以下、実行結果。
+```terminal
+$ bash simple_select.sh
+1) hoge
+2) boo
+3) bar
+#? 2
+hogeを選択。
+#? 3
+barを選択。
+#? 1
+hogeを選択。
+#? 4
+その他
+#? ^D	←☆Ctrl+Dで終了。
+$
+```
 
 
 <a name="subConditional_deMorgans"></a>
@@ -532,32 +659,39 @@ TODO: 一括の取り扱いは特殊パラメータのようだ。
 
 |演算子|意味|備考|
 |------|----|----|
-|`&&`|論理積|別表記`AND`|
-|`||`|論理和|別表記`OR`|
+|`&&`|論理積|(bash固有の)`[[]]`の場合に限り有効。testコマンドでは`-a`を使う。|
+|`||`|論理和|(bash固有の)`[[]]`の場合に限り有効。testコマンドでは`-o`を使う。|
+
 
 <a name="subConditional_comparison"></a>
 ##### 比較演算子
 
 |演算子|意味|備考|
 |------|----|----|
-|`==`|等号||
-|`!=`|不等||
-|`>`|より大きい||
-|`<`|より小さい||
-|`>=`|以上||
-|`<=`|以下||
+|`=`|等号|文字列比較に使う。|
+|`==`|等号|文字列比較に使うが、汎用性を考えるならば、イコール記号1つのみ使う。|
+|`!=`|不等|文字列が異なれば、真。|
+|`>`|より大きい|左辺値の文字列が辞書順で右辺値の文字列よりも後ろにあれば真。|
+|`<`|より小さい|左辺値の文字列が辞書順で右辺値の文字列よりも前にあれば真。|
+||||
+|`-eq`|数値が左右等しい場合、真。||
+|`-ne`|数値が左右違う場合、真。||
+|`-lt`|左辺値の数値が右辺値の数値より小さい場合、真。|**<**ってこと？|
+|`-le`|左辺値の数値が右辺値の数値より小さいもしくは等しい場合、真。|**<=**ってこと？|
+|`-gt`|左辺値の数値が右辺値の数値より大きい場合、真。|**>**ってこと？|
+|`-ge`|左辺値の数値が右辺値の数値より大きいもしくは等しい場合、真。|**>=**ってこと？|
+
+※正確にはtestコマンドでの比較演算子を表している。  
+そのため、ファイルに対する存在有無・容量有無・権限有無なども比較できる。  
+また、`>`や`<`もしくは`()`を使う場合、エスケープが必要になる(例：`if [ "$hoge" \> 'string' ];`)。  
+
 
 <a name="subConditional999"></a>
 ##### 条件分岐での説明しない項目。
 
-[以下、今回の言語に関係の無い項目を削除すること(対象言語に存在するが、見送るもののみ、以下残す)。]  
 <details><summary>今回は勉強を見送る一覧</summary>
 
-* 多岐分岐-条件にて複数から選ぶ。  
-  基本構造例：switch  
-
 * 関係演算子  
-  * [ ] 三項演算子(`?:`)  
   * [ ] 論理演算子  
     * [ ] 排他的論理和(`XOR`・`NOT OR`・`^`)  
     * [ ] 否定(`NOT`・`!`・`~`)  
@@ -566,11 +700,7 @@ TODO: 一括の取り扱いは特殊パラメータのようだ。
 * 演算子の優先順位  
 
 * 他の話題例  
-  * [ ] 変数の比較  
-  * [ ] 配列の比較  
-
-* ジャンプ  
-  * [ ] goto文  
+  selectの代替。  
 
 </details>
 
