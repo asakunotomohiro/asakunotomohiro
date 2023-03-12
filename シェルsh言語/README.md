@@ -781,7 +781,23 @@ echo "合計値：${sum}"	# 5050
 
 <a name="subRepetition_foreach"></a>
 ###### 指定回数条件での繰り返し：拡張for命令
-様式：
+ないようだ。  
+配列内容を1つづつ取り出してくれると思っていたが、1つ目のみ取り出すだけで、2個目以降は取り出さずにfor文が終了してしまった。  
+
+以下、プログラム。
+```terminal
+ans=1
+hoge=(hoge bar '\\\' シェルの勉強 study '???')
+for value in "$hoge"
+do
+	echo "${ans}つ目：${value}"
+	ans=`expr $ans + 1`	# "$ans"記述が吉？
+	# 以下、出力結果。
+	#	1つ目：hoge
+	#	2つ目：	取り出されずにプログラム終了。
+done
+```
+
 
 <a name="subRepetition_nest"></a>
 ##### `for`の入れ子。
