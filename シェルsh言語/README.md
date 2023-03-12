@@ -714,21 +714,51 @@ $
 ### 繰り返し
 
 * 絶対的に勉強する一覧  
-  * [ ] [指定回数条件での繰り返し](#subRepetition_specifiedTimes)  
-    [ ] [基本構造例：for( 条件式 )](#subRepetition_forOnly)  
-    [ ] [基本構造例：拡張for命令(`in`)](#subRepetition_foreach)  
-    [ ] [`for`の入れ子。](#subRepetition_nest)  
+  * [ ] [指定回数条件での繰り返し](#subRepetition\_specifiedTimes)  
+    [ ] [基本構造例：for( 条件式 )](#subRepetition\_forOnly)  
+    [ ] [基本構造例：拡張for命令(`in`)](#subRepetition\_foreach)  
+    [ ] [`for`の入れ子。](#subRepetition\_nest)  
   * [ジャンプ処理](#subRepetition_junp)  
     * [ ] break  
     * [ ] continue  
-  * [ ] [真偽条件での繰り返し](#subRepetition_authenticity)  
-    [ ] [基本構造例：while( 条件式 )](#subRepetition_while)  
-    [ ] [無限ループ](#subRepetition_infiniteRepetition)  
+  * [ ] [真偽条件での繰り返し](#subRepetition\_authenticity)  
+    [ ] [基本構造例：while( 条件式 )](#subRepetition\_while)  
+    [ ] [無限ループ](#subRepetition\_infiniteRepetition)  
 
 
 <a name="subRepetition_specifiedTimes"></a>
 ##### 繰り返し
-様式：
+様式：`for 変数名 in 値1 値2 ~~~; do リスト; done`  
+
+以下、プログラム。
+```terminal
+ans=1
+for file in *	←☆カレントディレクトリ内のファイルを取り出す。
+do
+	echo "${ans}つ目：${file}"	←☆取り出したファイル名を出力。
+	ans=`expr "$ans" + 1`
+	# 以下、出力結果。
+	#	1つ目：README.md
+	#	2つ目：helloWorld.sh
+	#	3つ目：基礎知識用の勉強
+done
+```
+
+以下、任意の値を渡す。
+```terminal
+for value in 0 1 2 3 4 5
+do
+	echo "$value"
+	# 以下、出力結果。
+	#	0
+	#	1
+	#	2
+	#	3
+	#	4
+	#	5
+done
+```
+
 
 <a name="subRepetition_forOnly"></a>
 ###### 指定回数条件での繰り返し：for( 条件式 )
