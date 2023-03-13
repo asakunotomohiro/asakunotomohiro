@@ -824,20 +824,21 @@ done
 #	  8 16 24 32 40 48 56 64 72
 #	  9 18 27 36 45 54 63 72 81
 ```
-今や懐かしい九九表だ(その割に、出力結果を確認せずに、間違えたまま放置するという・・・何という無責任な。。。)。  
+今や懐かしい九九表だ。  
 
 
 <a name="subRepetition_junp"></a>
 ##### ジャンプ処理
 繰り返しの制御として、以下を使う。  
 
-* continue  
+* [continue](#subRepetition_junp_continue)  
   繰り返し処理の先頭に戻り、条件式を評価する。  
   使える繰り返し：`for`・`while`  
-* break [数値]  
+* [break](#subRepetition_junp_break)[ [数値]](#subRepetition_junp_numbreak)  
   繰り返し処理を抜け出る(引数に数字を与えることにより、指定入れ子から抜け出ることができる)。  
   使える繰り返し：`for`・`while`  
 
+<a name="subRepetition_junp_continue"></a>
 以下、**continue**プログラム。
 ```terminal
 for ii in 1 2 3 4 5 6 7 8 9
@@ -864,6 +865,7 @@ done
 	#	  9 18 27 36 45 54 63 72 81
 ```
 
+<a name="subRepetition_junp_break"></a>
 以下、**break**プログラム。
 ```terminal
 for ii in 1 2 3 4 5 6 7 8 9
@@ -888,6 +890,29 @@ done
 	#	  7 14 21 28 35
 	#	  8 16 24 32 40
 	#	  9 18 27 36 45
+```
+
+<a name="subRepetition_junp_numbreak"></a>
+以下、引数に数字指定の**break**プログラム。
+```terminal
+for ii in 1 2 3 4 5 6 7 8 9
+do
+	for jj in 1 2 3 4 5 6 7 8 9
+	do
+		printf '%3d' `expr "$ii" \* "$jj"`
+		if [ ${ii} -eq 5 ]
+		then
+			break 2	←☆二重入れ子になっているため、2を引数に渡している(そして、一気に抜け出る)。
+		fi
+	done
+	echo	# 改行
+done
+	## 以下、出力結果。
+	#	  1  2  3  4  5  6  7  8  9
+	#	  2  4  6  8 10 12 14 16 18
+	#	  3  6  9 12 15 18 21 24 27
+	#	  4  8 12 16 20 24 28 32 36
+	#	  5
 ```
 
 
