@@ -831,7 +831,7 @@ done
 ##### ジャンプ処理
 繰り返しの制御として、以下を使う。  
 
-* [continue](#subRepetition_junp_continue)  
+* [continue](#subRepetition_junp_continue)[ [数値]](#)  
   繰り返し処理の先頭に戻り、条件式を評価する。  
   使える繰り返し：`for`・`while`  
 * [break](#subRepetition_junp_break)[ [数値]](#subRepetition_junp_numbreak)  
@@ -843,26 +843,46 @@ done
 ```terminal
 for ii in 1 2 3 4 5 6 7 8 9
 do
-	if [ "${ii}" -eq 5 ]
-	then
-		continue	# 5だった場合、先頭に戻るため、5の段がない。
-	fi
-
-	for jj in 1 2 3 4 5 6 7 8 9
+	for jj in 1 2 3 4 5 6 7 8 9	←☆ここに戻る。
 	do
+		if [ "${jj}" -eq 5 ]
+		then
+			continue	# 5だった場合、先頭に戻る。
+		fi
 		printf '%3d' `expr "$ii" \* "$jj"`
 	done
 	echo	# 改行
 done
 	# 以下、出力結果。
-	#	  1  2  3  4  5  6  7  8  9
-	#	  2  4  6  8 10 12 14 16 18
-	#	  3  6  9 12 15 18 21 24 27
-	#	  4  8 12 16 20 24 28 32 36	←☆4の段から6の段にジャンプしている。
-	#	  6 12 18 24 30 36 42 48 54
-	#	  7 14 21 28 35 42 49 56 63
-	#	  8 16 24 32 40 48 56 64 72
-	#	  9 18 27 36 45 54 63 72 81
+	#	  1  2  3  4  6  7  8  9	←☆5の列がない。
+	#	  2  4  6  8 12 14 16 18
+	#	  3  6  9 12 18 21 24 27
+	#	  4  8 12 16 24 28 32 36
+	#	  5 10 15 20 30 35 40 45
+	#	  6 12 18 24 36 42 48 54
+	#	  7 14 21 28 42 49 56 63
+	#	  8 16 24 32 48 56 64 72
+	#	  9 18 27 36 54 63 72 81
+```
+
+<a name="subRepetition_junp_numcontinue"></a>
+以下、引数に数字指定の**continue**プログラム。
+```terminal
+for ii in 1 2 3 4 5 6 7 8 9	←☆ここに戻る。
+do
+	for jj in 1 2 3 4 5 6 7 8 9
+	do
+		if [ "${jj}" -eq 5 ]
+		then
+			continue 2	# 5だった場合、先頭に戻るため、無茶苦茶(改行すら実行されない)。
+		fi
+		printf '%3d' `expr "$ii" \* "$jj"`
+
+	done
+	echo	# 改行
+done
+	# 以下、出力結果。
+	#	  1  2  3  4  2  4  6  8  3  6  9 12  4  8 12 16  5 10 15 20  6 12 18 24  7 14 21 28  8 16 24 32  9 18 27 36
 ```
 
 <a name="subRepetition_junp_break"></a>
@@ -870,7 +890,7 @@ done
 ```terminal
 for ii in 1 2 3 4 5 6 7 8 9
 do
-	for jj in 1 2 3 4 5 6 7 8 9
+	for jj in 1 2 3 4 5 6 7 8 9	←☆ここを抜ける。
 	do
 		printf '%3d' `expr "$ii" \* "$jj"`
 		if [ ${jj} -eq 5 ]
@@ -895,7 +915,7 @@ done
 <a name="subRepetition_junp_numbreak"></a>
 以下、引数に数字指定の**break**プログラム。
 ```terminal
-for ii in 1 2 3 4 5 6 7 8 9
+for ii in 1 2 3 4 5 6 7 8 9	←☆ここを抜ける。
 do
 	for jj in 1 2 3 4 5 6 7 8 9
 	do
