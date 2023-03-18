@@ -970,6 +970,7 @@ echo "$sum"	# 55
 <a name="subRepetition_infiniteRepetition"></a>
 ##### 無限ループ
 様式：`for (( ;; ))`※汎用性がない(BASH専用)。  
+※for文で汎用性のある無限ループは存在しないようだ。  
 
 以下、for文での無限ループ。
 ```terminal
@@ -977,7 +978,7 @@ index=0
 array=(シェルの勉強)
 for (( ;; ))
 do
-	echo "${array[0]}"
+	echo "${array[0]}"	# シェルの勉強	←☆この文言が無限に続く。
 done
 ```
 
@@ -985,10 +986,9 @@ done
 ```terminal
 index=1
 hoge1="本日は晴天なり。"
-hoge2="本日はXXXXなり。"
 while :
 do
-	eval echo \"\$hoge$index\"	# 
+	eval echo \"\$hoge$index\"	# 本日は晴天なり。	←☆この文言が無限に続く。
 done
 ```
 
