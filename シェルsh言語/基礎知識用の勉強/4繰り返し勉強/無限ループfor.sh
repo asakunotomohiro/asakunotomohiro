@@ -9,6 +9,10 @@ do
 	eval echo \"\$asakuno$tomohiro\"	# asakuno
 done
 
+#for asakuno in `seq inf`	←☆この無限ループは無限ループではない(seqによって数字が出力されるのは内部で行われるだけで変数に代入されない)。
+#do
+#	echo "出力：$asakuno"
+#done
 
 exit 0
 
