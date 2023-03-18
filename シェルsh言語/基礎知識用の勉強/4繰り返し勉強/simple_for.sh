@@ -34,6 +34,27 @@ do
 #		3つ目：基礎知識用の勉強
 done
 
+echo '-----------------------'
+
+sum=0
+ii=0
+while [ "$ii" -le 10 ]
+do
+	sum=`expr "$sum" + "$ii"`
+	ii=`expr "$ii" + 1`
+done
+echo "繰り返し条件後の結果：$sum"	# 55
+
+echo '-----------------------'
+
+sum=0
+ii=0
+until [ "$ii" -gt 10 ]
+do
+	sum=`expr "$sum" + "$ii"`
+	ii=`expr "$ii" + 1`
+done
+echo "繰り返し条件後の結果：$sum"	# 55
 
 exit 0
 

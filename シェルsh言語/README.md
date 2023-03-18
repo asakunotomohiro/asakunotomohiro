@@ -939,7 +939,33 @@ done
 <a name="subRepetition_authenticity"></a>
 <a name="subRepetition_while"></a>
 ##### 真偽条件での繰り返し：while( 条件式 )
-様式：
+様式：`while リスト; do リスト; done`  
+様式：`until リスト; do リスト; done`  
+
+以下、条件付きの繰り返し処理。
+```terminal
+sum=0
+ii=0
+while [ "$ii" -le 10 ]
+do
+	sum=`expr "$sum" + "$ii"`
+	ii=`expr "$ii" + 1`
+done
+echo "$sum"	# 55
+```
+
+以下、第2弾。
+```terminal
+sum=0
+ii=0
+until [ "$ii" -gt 10 ]	←☆untilにしたことで、条件式が上記と逆になる。
+do
+	sum=`expr "$sum" + "$ii"`
+	ii=`expr "$ii" + 1`
+done
+echo "$sum"	# 55
+```
+
 
 <a name="subRepetition_infiniteRepetition"></a>
 ##### 無限ループ
