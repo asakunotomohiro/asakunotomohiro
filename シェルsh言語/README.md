@@ -39,7 +39,7 @@ dashって何？
   * [x] [変数](#variableContents)  
   * [x] [配列](#arrangementContents)  
   * [x] [条件分岐](#conditionalContents)  
-  * [ ] [繰り返し](#repetitionContents)  
+  * [x] [繰り返し](#repetitionContents)  
   * [ ] [関数](#functionContents)  
 
 </details>
@@ -714,16 +714,16 @@ $
 ### 繰り返し
 
 * 絶対的に勉強する一覧  
-  * [ ] [指定回数条件での繰り返し](#subRepetition\_specifiedTimes)  
-    [ ] [基本構造例：for( 条件式 )](#subRepetition\_forOnly)  
-    [ ] [基本構造例：拡張for命令(`in`)](#subRepetition\_foreach)  
-    [ ] [`for`の入れ子。](#subRepetition\_nest)  
+  * [x] [指定回数条件での繰り返し](#subRepetition\_specifiedTimes)  
+    [x] [基本構造例：for( 条件式 )](#subRepetition\_forOnly)  
+    [x] [基本構造例：拡張for命令(`in`)](#subRepetition\_foreach)  
+    [x] [`for`の入れ子。](#subRepetition\_nest)  
   * [ジャンプ処理](#subRepetition_junp)  
-    * [ ] continue  
-    * [ ] break  
-  * [ ] [真偽条件での繰り返し](#subRepetition\_authenticity)  
-    [ ] [基本構造例：while( 条件式 )](#subRepetition\_while)  
-    [ ] [無限ループ](#subRepetition\_infiniteRepetition)  
+    * [x] continue  
+    * [x] break  
+  * [x] [真偽条件での繰り返し](#subRepetition\_authenticity)  
+    [x] [基本構造例：while( 条件式 )](#subRepetition\_while)  
+    [x] [無限ループ](#subRepetition\_infiniteRepetition)  
 
 
 <a name="subRepetition_specifiedTimes"></a>
@@ -996,11 +996,10 @@ done
 <a name="subRepetition999"></a>
 ##### 繰り返しでの説明しない項目。
 
-[以下、今回の言語に関係の無い項目を削除すること(対象言語に存在するが、見送るもののみ、以下残す)。]  
 <details><summary>今回は勉強を見送る一覧</summary>
 
-* [ ] 真偽条件での繰り返し  
-  基本構造例：do〜while( 条件式 )  
+* 真偽条件での繰り返し  
+  ~~基本構造例：do〜while( 条件式 )~~(存在しないようだ。)  
 
 </details>
 
