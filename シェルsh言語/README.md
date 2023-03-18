@@ -981,6 +981,17 @@ do
 done
 ```
 
+以下、while文での無限ループ。
+```terminal
+index=1
+hoge1="本日は晴天なり。"
+hoge2="本日はXXXXなり。"
+while :
+do
+	eval echo \"\$hoge$index\"	# 
+done
+```
+
 
 <a name="subRepetition999"></a>
 ##### 繰り返しでの説明しない項目。
