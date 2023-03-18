@@ -969,7 +969,18 @@ echo "$sum"	# 55
 
 <a name="subRepetition_infiniteRepetition"></a>
 ##### 無限ループ
-様式：
+様式：`for (( ;; ))`※汎用性がない(BASH専用)。  
+
+以下、for文での無限ループ。
+```terminal
+index=0
+array=(シェルの勉強)
+for (( ;; ))
+do
+	echo "${array[0]}"
+done
+```
+
 
 <a name="subRepetition999"></a>
 ##### 繰り返しでの説明しない項目。
