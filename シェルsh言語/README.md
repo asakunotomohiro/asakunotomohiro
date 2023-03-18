@@ -39,7 +39,7 @@ dashって何？
   * [x] [変数](#variableContents)  
   * [x] [配列](#arrangementContents)  
   * [x] [条件分岐](#conditionalContents)  
-  * [ ] [繰り返し](#repetitionContents)  
+  * [x] [繰り返し](#repetitionContents)  
   * [ ] [関数](#functionContents)  
 
 </details>
@@ -64,8 +64,8 @@ dashって何？
   * 文字区切り(行末記号)：改行  
   * インデント：フリーフォーマット  
   * 標準の出力関数：echo  
-  * 標準のフォーマット関数：？  
-　　例）`printf`など。
+  * 標準のフォーマット関数：printf  
+    C言語よりも拡張性がある(`%d 10進数値`・`%x 16進数値`・`%f 実数`・`%e 指数表現での実数`・`%s 文字列`・`%c 1文字`・`%8d 8文字文のスペースを確保し、10進数値を右詰め`・`%-8d 8文字分のスペースを確保し、10進数値を左詰`・`%+d 正数の場合+符号をつけて10進数`・`%04x 4桁未満は先頭に0詰めの16進数値`・`\0nmn 3桁の8進数で文字指定`・`\xmn 2桁の16進数で文字指定`)。  
   * 1行コメント方法：`#`  
     行頭・スペースもしくはタブ記号直後に使う必要がある。  
     そのため、文字列の中身埋め込む場合、それ以降もコメントとは見なされない(例`echo hello#world`記号やworldも出力される)。  
@@ -714,53 +714,292 @@ $
 ### 繰り返し
 
 * 絶対的に勉強する一覧  
-  * [ ] [指定回数条件での繰り返し](#subRepetition_specifiedTimes)  
-    [ ] [基本構造例：for( 条件式 )](#subRepetition_forOnly)  
-    [ ] [基本構造例：拡張for命令(`in`)](#subRepetition_foreach)  
-    [ ] [`for`の入れ子。](#subRepetition_nest)  
+  * [x] [指定回数条件での繰り返し](#subRepetition\_specifiedTimes)  
+    [x] [基本構造例：for( 条件式 )](#subRepetition\_forOnly)  
+    [x] [基本構造例：拡張for命令(`in`)](#subRepetition\_foreach)  
+    [x] [`for`の入れ子。](#subRepetition\_nest)  
   * [ジャンプ処理](#subRepetition_junp)  
-    * [ ] break  
-    * [ ] continue  
-  * [ ] [真偽条件での繰り返し](#subRepetition_authenticity)  
-    [ ] [基本構造例：while( 条件式 )](#subRepetition_while)  
-    [ ] [無限ループ](#subRepetition_infiniteRepetition)  
+    * [x] continue  
+    * [x] break  
+  * [x] [真偽条件での繰り返し](#subRepetition\_authenticity)  
+    [x] [基本構造例：while( 条件式 )](#subRepetition\_while)  
+    [x] [無限ループ](#subRepetition\_infiniteRepetition)  
 
 
 <a name="subRepetition_specifiedTimes"></a>
 ##### 繰り返し
-様式：
+様式：`for 変数名 in 値1 値2 ~~~; do リスト; done`  
+
+以下、プログラム(他のプログラム言語ではあり得ない使い方だろう)。
+```terminal
+ans=1
+for file in *	←☆カレントディレクトリ内のファイルを取り出す。
+do
+	echo "${ans}つ目：${file}"	←☆取り出したファイル名を出力。
+	ans=`expr "$ans" + 1`
+	# 以下、出力結果。
+	#	1つ目：README.md
+	#	2つ目：helloWorld.sh
+	#	3つ目：基礎知識用の勉強
+done
+```
+
+
+以下、任意の値を渡す。
+```terminal
+for value in 0 1 2 3 4 5
+do
+	echo "$value"
+	# 以下、出力結果。
+	#	0
+	#	1
+	#	2
+	#	3
+	#	4
+	#	5
+done
+```
+
 
 <a name="subRepetition_forOnly"></a>
 ###### 指定回数条件での繰り返し：for( 条件式 )
-様式：
+様式：`for (( 算術式1; 算術式2; 算術式3 )) do リスト; done`  
+様式：`for (( 算術式1; 算術式2; 算術式3 )) { リスト; }`  
+二重括弧は、BASH特有になるため、今回のfor文はBash専用だと思うべし(他の環境で動く場合もあるだろうが、汎用性はないと考えるべき)。  
+
+以下、プログラム。
+```terminal
+sum=0
+for (( ii = 1; ii <= 100; ii++ )) {
+	(( sum += ii ))
+}
+echo "合計値：${sum}"	# 5050
+```
+
+汎用性のある指定回数繰り返しプログラムにする場合は、[while](#subRepetition\_while)を使うべし。  
+
 
 <a name="subRepetition_foreach"></a>
 ###### 指定回数条件での繰り返し：拡張for命令
-様式：
+ないようだ。  
+配列内容を1つづつ取り出してくれると思っていたが、1つ目のみ取り出すだけで、2個目以降は取り出さずにfor文が終了してしまった。  
+
+以下、プログラム。
+```terminal
+ans=1
+hoge=(hoge bar '\\\' シェルの勉強 study '???')
+for value in "$hoge"
+do
+	echo "${ans}つ目：${value}"
+	ans=`expr $ans + 1`	# "$ans"記述が吉？
+	# 以下、出力結果。
+	#	1つ目：hoge
+	#	2つ目：	取り出されずにプログラム終了。
+done
+```
+
 
 <a name="subRepetition_nest"></a>
 ##### `for`の入れ子。
 
+以下、プログラム。
+```terminal
+for ii in 1 2 3 4 5 6 7 8 9
+do
+	for jj in 1 2 3 4 5 6 7 8 9
+	do
+		ans=`expr "${ii}" \* "${jj}"`
+		printf '%3d' "${ans}"
+	done
+	echo	# 改行
+done
+	# 以下、出力結果。
+#	  1  2  3  4  5  6  7  8  9
+#	  2  4  6  8 10 12 14 16 18
+#	  3  6  9 12 15 18 21 24 27
+#	  4  8 12 16 20 24 28 32 36
+#	  5 10 15 20 25 30 35 40 45
+#	  6 12 18 24 30 36 42 48 54
+#	  7 14 21 28 35 42 49 56 63
+#	  8 16 24 32 40 48 56 64 72
+#	  9 18 27 36 45 54 63 72 81
+```
+今や懐かしい九九表だ。  
+
+
 <a name="subRepetition_junp"></a>
 ##### ジャンプ処理
+繰り返しの制御として、以下を使う。  
+
+* [continue](#subRepetition_junp_continue)[ [数値]](#)  
+  繰り返し処理の先頭に戻り、条件式を評価する。  
+  使える繰り返し：`for`・`while`  
+* [break](#subRepetition_junp_break)[ [数値]](#subRepetition_junp_numbreak)  
+  繰り返し処理を抜け出る(引数に数字を与えることにより、指定入れ子から抜け出ることができる)。  
+  使える繰り返し：`for`・`while`  
+
+<a name="subRepetition_junp_continue"></a>
+以下、**continue**プログラム。
+```terminal
+for ii in 1 2 3 4 5 6 7 8 9
+do
+	for jj in 1 2 3 4 5 6 7 8 9	←☆ここに戻る。
+	do
+		if [ "${jj}" -eq 5 ]
+		then
+			continue	# 5だった場合、先頭に戻る。
+		fi
+		printf '%3d' `expr "$ii" \* "$jj"`
+	done
+	echo	# 改行
+done
+	# 以下、出力結果。
+	#	  1  2  3  4  6  7  8  9	←☆5の列がない。
+	#	  2  4  6  8 12 14 16 18
+	#	  3  6  9 12 18 21 24 27
+	#	  4  8 12 16 24 28 32 36
+	#	  5 10 15 20 30 35 40 45
+	#	  6 12 18 24 36 42 48 54
+	#	  7 14 21 28 42 49 56 63
+	#	  8 16 24 32 48 56 64 72
+	#	  9 18 27 36 54 63 72 81
+```
+
+<a name="subRepetition_junp_numcontinue"></a>
+以下、引数に数字指定の**continue**プログラム。
+```terminal
+for ii in 1 2 3 4 5 6 7 8 9	←☆ここに戻る。
+do
+	for jj in 1 2 3 4 5 6 7 8 9
+	do
+		if [ "${jj}" -eq 5 ]
+		then
+			continue 2	# 5だった場合、先頭に戻るため、無茶苦茶(改行すら実行されない)。
+		fi
+		printf '%3d' `expr "$ii" \* "$jj"`
+
+	done
+	echo	# 改行
+done
+	# 以下、出力結果。
+	#	  1  2  3  4  2  4  6  8  3  6  9 12  4  8 12 16  5 10 15 20  6 12 18 24  7 14 21 28  8 16 24 32  9 18 27 36
+```
+
+<a name="subRepetition_junp_break"></a>
+以下、**break**プログラム。
+```terminal
+for ii in 1 2 3 4 5 6 7 8 9
+do
+	for jj in 1 2 3 4 5 6 7 8 9	←☆ここを抜ける。
+	do
+		printf '%3d' `expr "$ii" \* "$jj"`
+		if [ ${jj} -eq 5 ]
+		then
+			break	←☆5で終了する。
+		fi
+	done
+	echo	# 改行
+done
+	## 以下、出力結果。
+	#	  1  2  3  4  5	←☆5で終わっている。
+	#	  2  4  6  8 10
+	#	  3  6  9 12 15
+	#	  4  8 12 16 20
+	#	  5 10 15 20 25
+	#	  6 12 18 24 30
+	#	  7 14 21 28 35
+	#	  8 16 24 32 40
+	#	  9 18 27 36 45
+```
+
+<a name="subRepetition_junp_numbreak"></a>
+以下、引数に数字指定の**break**プログラム。
+```terminal
+for ii in 1 2 3 4 5 6 7 8 9	←☆ここを抜ける。
+do
+	for jj in 1 2 3 4 5 6 7 8 9
+	do
+		printf '%3d' `expr "$ii" \* "$jj"`
+		if [ ${ii} -eq 5 ]
+		then
+			break 2	←☆二重入れ子になっているため、2を引数に渡している(そして、一気に抜け出る)。
+		fi
+	done
+	echo	# 改行
+done
+	## 以下、出力結果。
+	#	  1  2  3  4  5  6  7  8  9
+	#	  2  4  6  8 10 12 14 16 18
+	#	  3  6  9 12 15 18 21 24 27
+	#	  4  8 12 16 20 24 28 32 36
+	#	  5
+```
+
 
 <a name="subRepetition_authenticity"></a>
 <a name="subRepetition_while"></a>
 ##### 真偽条件での繰り返し：while( 条件式 )
-様式：
+様式：`while リスト; do リスト; done`  
+様式：`until リスト; do リスト; done`  
+
+以下、条件付きの繰り返し処理。
+```terminal
+sum=0
+ii=0
+while [ "$ii" -le 10 ]
+do
+	sum=`expr "$sum" + "$ii"`
+	ii=`expr "$ii" + 1`
+done
+echo "$sum"	# 55
+```
+
+以下、第2弾。
+```terminal
+sum=0
+ii=0
+until [ "$ii" -gt 10 ]	←☆untilにしたことで、条件式が上記と逆になる。
+do
+	sum=`expr "$sum" + "$ii"`
+	ii=`expr "$ii" + 1`
+done
+echo "$sum"	# 55
+```
+
 
 <a name="subRepetition_infiniteRepetition"></a>
 ##### 無限ループ
-様式：
+様式：`for (( ;; ))`※汎用性がない(BASH専用)。  
+※for文で汎用性のある無限ループは存在しないようだ。  
+
+以下、for文での無限ループ。
+```terminal
+index=0
+array=(シェルの勉強)
+for (( ;; ))
+do
+	echo "${array[0]}"	# シェルの勉強	←☆この文言が無限に続く。
+done
+```
+
+以下、while文での無限ループ。
+```terminal
+index=1
+hoge1="本日は晴天なり。"
+while :
+do
+	eval echo \"\$hoge$index\"	# 本日は晴天なり。	←☆この文言が無限に続く。
+done
+```
+
 
 <a name="subRepetition999"></a>
 ##### 繰り返しでの説明しない項目。
 
-[以下、今回の言語に関係の無い項目を削除すること(対象言語に存在するが、見送るもののみ、以下残す)。]  
 <details><summary>今回は勉強を見送る一覧</summary>
 
-* [ ] 真偽条件での繰り返し  
-  基本構造例：do〜while( 条件式 )  
+* 真偽条件での繰り返し  
+  ~~基本構造例：do〜while( 条件式 )~~(存在しないようだ。)  
 
 </details>
 
