@@ -1017,7 +1017,7 @@ done
     * [ ] [引数と戻り値の組み合わせ。](#subFunction\_argument)  
       [ ] 引数無し-戻り値無し  
           戻り値は、通常実行では**0**が返る。  
-      [ ] 引数あり-戻り値無し  
+      [ ] [引数あり-戻り値無し](#subFunction\_argument\_noarg\_noret)  
       [ ] [引数無し-戻り値あり](#subFunction\_argument\_nonarg\_retdo)  
       [ ] 引数あり-戻り値あり  
     * [スコープ](#subFunction_scope)  
@@ -1049,6 +1049,7 @@ done
   * [関数(ローカル変数)](#subFunction_argument_localfunc)  
 
 * 関数の挙動確認。  
+  * [引数あり-戻り値なしの関数](#subFunction_argument_noarg_noret)  
   * [引数無し-戻り値ありの関数](#subFunction_argument_nonarg_retdo)  
 
 <a name="subFunction_argument_groupfunc"></a>
@@ -1107,6 +1108,18 @@ echo "main関数からの出力($bar)。"	# main関数からの出力()。	←�
 ```
 独自コマンドの作成として関数化するようだ(外部から呼び出す予定がなければサブシェルを使う)。  
 
+
+<a name="subFunction_argument_noarg_noret"></a>
+以下、引数ありの戻り値なし関数プログラム。
+```bash
+hoge()
+(
+	sub='引数ありの戻り値なし関数プログラム'
+	ten=`(shift 9; echo "$1")`	←☆サブシェルで引数をずらす必要がある($9までのみ参照できる)。
+	echo "${sub}：($1)($9)($ten)。"	# (a)(i)(j)。
+)
+hoge a b c d e f g h i j k l m n o p q r s t u v w x y z
+```
 
 <a name="subFunction_argument_nonarg_retdo"></a>
 以下、引数なしの戻り値あり関数プログラム。
