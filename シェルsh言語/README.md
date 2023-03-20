@@ -1014,7 +1014,7 @@ done
 
 * 絶対的に勉強する一覧  
   * [ ] 使い回せるようにまとめること。  
-    * [ ] [引数と戻り値の組み合わせ。](#subFunction_argument)  
+    * [ ] [引数と戻り値の組み合わせ。](#subFunction\_argument)  
       [ ] 引数無し-戻り値無し  
       [ ] 引数あり-戻り値無し  
       [ ] 引数無し-戻り値あり  
@@ -1025,7 +1025,22 @@ done
 
 <a name="subFunction_argument"></a>
 ##### 関数
-様式：
+関数とは異なるため、分類をどうするか悩む。
+
+以下、サブシェルプログラム。
+```terminal
+(
+	subfunc='サブシェル'
+	echo "サブシェル内出力($subfunc)。"	# サブシェル内出力(サブシェル)。
+)
+
+echo "サブシェルを抜けた($subfunc)。"	# サブシェルを抜けた()。
+```
+サブシェルの場合は、抜け出た場合、内部での処理がすべて破棄される(引き継がれない)。  
+無影響操作：`export`・`read`・`readonly`・`set`・`shift`・`unset`  
+無影響コマンド：`cd`・`umask`  
+挙動変化コマンド：`exec`・`exit`  
+
 
 <a name="subFunction_scope"></a>
 ##### スコープ
