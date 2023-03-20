@@ -1144,6 +1144,21 @@ echo "$?"	# 8
 <a name="subFunction_specialArgument"></a>
 ##### 特殊引数
 
+* 目次。  
+  * [複数引数を1つに連結(`"$*"`)](#subFunction_specialArgument_dollar_asterisk)  
+
+<a name="subFunction_specialArgument_dollar_asterisk"></a>
+以下、引数すべてを1つに連結する(読み取り専用)。
+```bash
+hoge()
+(
+	echo "$*"	# a b c d e f g h i j k l m n o p q r s t u v w x y z
+)
+hoge a b c d e f g h i j k l m n o p q r s t u v w x y z
+```
+※ダブルクォーテーションは必須。  
+※引数の受け渡しには`"$@"`を使う。  
+
 
 <a name="subFunction999"></a>
 ##### 関数での説明しない項目。
