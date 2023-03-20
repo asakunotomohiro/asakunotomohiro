@@ -1016,8 +1016,9 @@ done
   * [ ] 使い回せるようにまとめること。  
     * [ ] [引数と戻り値の組み合わせ。](#subFunction\_argument)  
       [ ] 引数無し-戻り値無し  
+          戻り値は、通常実行では**0**が返る。  
       [ ] 引数あり-戻り値無し  
-      [ ] 引数無し-戻り値あり  
+      [ ] [引数無し-戻り値あり](#subFunction\_argument\_nonarg\_retdo)  
       [ ] 引数あり-戻り値あり  
     * [スコープ](#subFunction_scope)  
       [ ] グローバルスコープ変数  
@@ -1047,6 +1048,9 @@ done
   * [サブシェルプログラム(ローカル変数)](#subFunction_argument_subshell)  
   * [関数(ローカル変数)](#subFunction_argument_localfunc)  
 
+* 関数の挙動確認。  
+  * [引数無し-戻り値ありの関数](#subFunction_argument_nonarg_retdo)  
+
 <a name="subFunction_argument_groupfunc"></a>
 以下、グループコマンドプログラム。
 ```bash
@@ -1067,8 +1071,8 @@ hoge()
 {
 	bar='シェル関数'
 	echo "${bar}内からの出力。"	# シェル関数内からの出力。	←☆変数を括弧で囲まなければ文字化けする。
-}
-hoge
+}	←☆この場合の戻り値は、0になる。
+hoge	←☆大小文字区別あり。
 echo "main関数からの出力($bar)。"	# main関数からの出力(シェル関数)。	←☆関数内の変数が有効になったまま。
 ```
 関数内の宣言などは引き継ぐようだ(ただし、位置パラメータなどの`set`・`shift`コマンドは影響しない)。  
@@ -1097,11 +1101,25 @@ hoge()
 (
 	bar='シェル関数'
 	echo "${bar}内からの出力。"	# シェル関数内からの出力。	←☆変数を括弧で囲まなければ文字化けする。
-)
-hoge
+)	←☆この場合の戻り値は、0になる。
+hoge	←☆大小文字区別あり。
 echo "main関数からの出力($bar)。"	# main関数からの出力()。	←☆関数内の変数は存在していない扱い。
 ```
 独自コマンドの作成として関数化するようだ(外部から呼び出す予定がなければサブシェルを使う)。  
+
+
+<a name="subFunction_argument_nonarg_retdo"></a>
+以下、引数なしの戻り値あり関数プログラム。
+```bash
+hoge()
+(
+	sub='サブシェル'
+	echo "hoge関数の${sub}変数"
+	return 8	# 戻り値として扱う値。
+)
+hoge	# hoge関数のサブシェル変数
+echo "$?"	# 8
+```
 
 
 
