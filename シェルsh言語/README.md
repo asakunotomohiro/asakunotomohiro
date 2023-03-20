@@ -1145,20 +1145,34 @@ echo "$?"	# 8
 ##### 特殊引数
 
 * 目次。  
+  * [引数すべてをそのまま引き継ぐ(`"$@"`)](#subFunction_specialArgument_dollar_atmark)  
   * [複数引数を1つに連結(`"$*"`)](#subFunction_specialArgument_dollar_asterisk)  
   * [引数の個数を得る(`$#`)](#subFunction_specialArgument_dollar_wellsign)  
 
-<a name="subFunction_specialArgument_dollar_asterisk"></a>
-以下、引数すべてを1つに連結する(読み取り専用)。
+<a name="subFunction_specialArgument_dollar_atmark"></a>
+以下、引数すべてを右から左に引き継ぐ(読み取り専用)。
 ```bash
 hoge()
 (
-	echo "$*"	# a b c d e f g h i j k l m n o p q r s t u v w x y z
+	echo "$@"	# a b c d e f g h i j k l m n o p q r s t u v w x y z	←☆それぞれ独立した引数として表示されている。
 )
 hoge a b c d e f g h i j k l m n o p q r s t u v w x y z
 ```
 ※ダブルクォーテーションは必須。  
-※引数の受け渡しには`"$@"`を使う。  
+※シェルの種類により、引数が存在しない場合にこの特殊変数を使った場合エラーになる。  
+それを回避するには、**`${1+"$@"}`** もしくは、 **`${@+"$@"}`** とすること。  
+
+<a name="subFunction_specialArgument_dollar_asterisk"></a>
+以下、引数すべてを1つに連結する。
+```bash
+hoge()
+(
+	echo "$*"	# a b c d e f g h i j k l m n o p q r s t u v w x y z	←☆1つの文字列に連結された状態で表示されている。
+)
+hoge a b c d e f g h i j k l m n o p q r s t u v w x y z
+```
+※ダブルクォーテーションは必須。  
+※引数の受け渡しには[`"$@"`](#subFunction_specialArgument_dollar_atmark)を使う(要は、`"$*"`の使い道はない)。  
 
 <a name="subFunction_specialArgument_dollar_wellsign"></a>
 以下、引数の個数を得る。
