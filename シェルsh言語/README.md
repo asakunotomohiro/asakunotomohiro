@@ -83,7 +83,7 @@ dashって何？
 
 シェルの場所確認。  
 `which bash`：**/bin/bash**(bashシェルからの実行結果)  
-もしくは、** /usr/local/bin/bash**にある(zshシェルからの実行結果)。  
+もしくは、**/usr/local/bin/bash**にある(zshシェルからの実行結果)。  
 
 <a name="startProgramHelloWorld"></a>
 ### ハローワールドプログラム
@@ -1025,7 +1025,14 @@ done
 
 <a name="subFunction_argument"></a>
 ##### 関数
-関数とは異なるため、分類をどうするか悩む。
+様式：
+```bash
+関数名 {
+	処理;
+}
+関数名	←☆関数呼び出し。
+```
+
 
 以下、サブシェルプログラム。
 ```terminal
