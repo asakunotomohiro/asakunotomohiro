@@ -1146,6 +1146,7 @@ echo "$?"	# 8
 
 * 目次。  
   * [複数引数を1つに連結(`"$*"`)](#subFunction_specialArgument_dollar_asterisk)  
+  * [引数の個数を得る(`$#`)](#subFunction_specialArgument_dollar_wellsign)  
 
 <a name="subFunction_specialArgument_dollar_asterisk"></a>
 以下、引数すべてを1つに連結する(読み取り専用)。
@@ -1158,6 +1159,19 @@ hoge a b c d e f g h i j k l m n o p q r s t u v w x y z
 ```
 ※ダブルクォーテーションは必須。  
 ※引数の受け渡しには`"$@"`を使う。  
+
+<a name="subFunction_specialArgument_dollar_wellsign"></a>
+以下、引数の個数を得る。
+```bash
+hoge()
+(
+	echo $#	# 26
+	shift	←☆引数をずらす。
+	echo $#	# 25	←☆当たり前だが、1つ減る。
+)
+hoge a b c d e f g h i j k l m n o p q r s t u v w x y z
+```
+引数を渡さない場合、個数は0になる。  
 
 
 <a name="subFunction999"></a>
