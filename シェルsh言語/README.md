@@ -442,7 +442,7 @@ TODO: いずれ変数展開を説明する。
 ※bash以外の利用を考慮した場合の汎用性の高い煩雑な書き方。  
 
 以下、宣言(利用)方法。
-```terminal
+```bash
 array4=one1
 array6=two2
 fuffix=6
@@ -466,7 +466,7 @@ echo "${array4}"	# coffee
 eval利用での追加方法は上記通り。  
 
 以下、bash固有の配列利用。
-```terminal
+```bash
 fuffix=1
 array[fuffix]='配列'	# 代入。
 echo "出力：${array[fuffix]}"	# 配列	←☆添え字に$記号は不要。
@@ -526,7 +526,7 @@ TODO: 一括の取り扱いは特殊パラメータのようだ。
 各引数(リスト)は、半角スペースで区切る必要がある。  
 
 以下、プログラム。
-```terminal
+```bash
 hoge='本日は晴天なり。'
 if [ "$hoge" == '本日は晴天なり。' ]
 then
@@ -543,7 +543,7 @@ fi
 もっと他に書き方があったよね・・・。  
 
 以下、プログラム。
-```terminal
+```bash
 hoge='その他'
 if test "$boo" = 'boo'; then
 	echo "$boo"
@@ -560,7 +560,7 @@ fi
 数値比較の場合は **-eq** を使う(Perlとは[逆](../Perl言語/README.md#subConditional3))。  
 
 以下、条件式の評価[[]]
-```terminal
+```bash
 bar='バー'
 if [[ "$bar" == 'バー' ]]
 then
@@ -579,7 +579,7 @@ switch文のはずだが、名前は**case**という。
 様式：`case 文字列 in パターン) リスト;; esac`  
 
 以下、プログラム。
-```terminal
+```bash
 hoge='one day i will study shell.'
 case "$hoge" in
 	hoge|*w?l[a-z]*)
@@ -594,7 +594,7 @@ esac
 例）`"hoge"|"*w?l[a-z]*")`は、記号そのものを比較対象にするため、今回の文字列では検索にかからない。  
 
 以下、カレントディレクトリ配下のファイルを表示し、選んだファイル属性を表示する(q入力でプログラム終了)。
-```terminal
+```bash
 select file in *
 do
 	if [ "$REPLY" = 'q' ]; then
@@ -614,7 +614,7 @@ GUIで言うプルダウンメニューやラジオボタンのCUI版なのだ�
 ※bash特有機能のようだ。  
 
 以下、プログラム。
-```terminal
+```bash
 select cmd in hoge boo bar
 do
 	case $cmd in
@@ -731,7 +731,7 @@ $
 様式：`for 変数名 in 値1 値2 ~~~; do リスト; done`  
 
 以下、プログラム(他のプログラム言語ではあり得ない使い方だろう)。
-```terminal
+```bash
 ans=1
 for file in *	←☆カレントディレクトリ内のファイルを取り出す。
 do
@@ -746,7 +746,7 @@ done
 
 
 以下、任意の値を渡す。
-```terminal
+```bash
 for value in 0 1 2 3 4 5
 do
 	echo "$value"
@@ -768,7 +768,7 @@ done
 二重括弧は、BASH特有になるため、今回のfor文はBash専用だと思うべし(他の環境で動く場合もあるだろうが、汎用性はないと考えるべき)。  
 
 以下、プログラム。
-```terminal
+```bash
 sum=0
 for (( ii = 1; ii <= 100; ii++ )) {
 	(( sum += ii ))
@@ -785,7 +785,7 @@ echo "合計値：${sum}"	# 5050
 配列内容を1つづつ取り出してくれると思っていたが、1つ目のみ取り出すだけで、2個目以降は取り出さずにfor文が終了してしまった。  
 
 以下、プログラム。
-```terminal
+```bash
 ans=1
 hoge=(hoge bar '\\\' シェルの勉強 study '???')
 for value in "$hoge"
@@ -803,7 +803,7 @@ done
 ##### `for`の入れ子。
 
 以下、プログラム。
-```terminal
+```bash
 for ii in 1 2 3 4 5 6 7 8 9
 do
 	for jj in 1 2 3 4 5 6 7 8 9
@@ -840,7 +840,7 @@ done
 
 <a name="subRepetition_junp_continue"></a>
 以下、**continue**プログラム。
-```terminal
+```bash
 for ii in 1 2 3 4 5 6 7 8 9
 do
 	for jj in 1 2 3 4 5 6 7 8 9	←☆ここに戻る。
@@ -867,7 +867,7 @@ done
 
 <a name="subRepetition_junp_numcontinue"></a>
 以下、引数に数字指定の**continue**プログラム。
-```terminal
+```bash
 for ii in 1 2 3 4 5 6 7 8 9	←☆ここに戻る。
 do
 	for jj in 1 2 3 4 5 6 7 8 9
@@ -887,7 +887,7 @@ done
 
 <a name="subRepetition_junp_break"></a>
 以下、**break**プログラム。
-```terminal
+```bash
 for ii in 1 2 3 4 5 6 7 8 9
 do
 	for jj in 1 2 3 4 5 6 7 8 9	←☆ここを抜ける。
@@ -914,7 +914,7 @@ done
 
 <a name="subRepetition_junp_numbreak"></a>
 以下、引数に数字指定の**break**プログラム。
-```terminal
+```bash
 for ii in 1 2 3 4 5 6 7 8 9	←☆ここを抜ける。
 do
 	for jj in 1 2 3 4 5 6 7 8 9
@@ -943,7 +943,7 @@ done
 様式：`until リスト; do リスト; done`  
 
 以下、条件付きの繰り返し処理。
-```terminal
+```bash
 sum=0
 ii=0
 while [ "$ii" -le 10 ]
@@ -955,7 +955,7 @@ echo "$sum"	# 55
 ```
 
 以下、第2弾。
-```terminal
+```bash
 sum=0
 ii=0
 until [ "$ii" -gt 10 ]	←☆untilにしたことで、条件式が上記と逆になる。
@@ -973,7 +973,7 @@ echo "$sum"	# 55
 ※for文で汎用性のある無限ループは存在しないようだ。  
 
 以下、for文での無限ループ。
-```terminal
+```bash
 index=0
 array=(シェルの勉強)
 for (( ;; ))
@@ -983,7 +983,7 @@ done
 ```
 
 以下、while文での無限ループ。
-```terminal
+```bash
 index=1
 hoge1="本日は晴天なり。"
 while :
@@ -1027,15 +1027,27 @@ done
 ##### 関数
 様式：
 ```bash
-関数名 {
+関数名() {
 	処理;
 }
 関数名	←☆関数呼び出し。
 ```
 
+以下、関数プログラム。
+```bash
+hoge()
+{
+	bar='シェル関数'
+	echo "${bar}内からの出力。"	# シェル関数内からの出力。	←☆変数を括弧で囲まなければ文字化けする。
+}
+hoge
+echo "main関数からの出力($bar)。"	# main関数からの出力(シェル関数)。
+```
+関数内の宣言などは引き継ぐようだ(ただし、位置パラメータなどの`set`・`shift`コマンドは影響しない)。  
+
 
 以下、サブシェルプログラム。
-```terminal
+```bash
 (
 	subfunc='サブシェル'
 	echo "サブシェル内出力($subfunc)。"	# サブシェル内出力(サブシェル)。
@@ -1049,7 +1061,7 @@ echo "サブシェルを抜けた($subfunc)。"	# サブシェルを抜けた()�
 挙動変化コマンド：`exec`・`exit`  
 
 以下、グループコマンドプログラム。
-```terminal
+```bash
 {
 	groupfunc='グループコマンド'
 	echo "グループシェル($groupfunc)。"	# グループシェル(グループコマンド)。
