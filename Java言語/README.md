@@ -75,7 +75,7 @@ class helloWorld {
 	}
 }
 ```
-インポート文がなくても色々使えるんだな。  
+インポート文がなくても色々使える。  
 
 <details><summary>実際の作業記録。</summary>
 
@@ -113,6 +113,27 @@ $
 ```
 
 </details>
+
+<a name="algorithmGUIHelloWorld"></a>
+### GUI版ハローワールドプログラム
+Swing版のGUIハローワールド。  
+
+以下、そのプログラム。
+```java
+import javax.swing.*;	// 何を使っているのか分からない。
+
+class guiHelloWorld {
+	public static void main(String[] args){
+		JFrame frame = new JFrame ( "GUI版 Hello World." );	// JFrameを使う。
+
+		frame.setSize( 400, 300 );	// ウィンドウの大きさ
+		frame.setVisible( true );	// ウィンドウの可視化
+
+	}
+}
+```
+CUIと違い、GUIはそれなりにインポート作業が必須になる。  
+しかし、個別呼び出しする知識がないため、すべてを取り込むという・・・(これから頑張ろう)。  
 
 
 #### 一連のコンパイルから実行までの流れ
