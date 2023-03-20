@@ -216,7 +216,17 @@ CUIと違い、GUIはそれなりにインポート作業が必須になる。
 
 <details><summary>参考文献</summary>
 
+書籍名：JavaGUIプログラミング JavaSE6対応 Vol.1  
+今のところこれ1冊で今後勉強していこうと思っている。  
+
+書籍名：Java GUIプログラミング―Swingを使った今どきのアプリ開発  
+使う予定はないかなと思っている(内容はそこまで変わらないと思っているため)。  
+
 </details>
+
+### 将来的に
+[NetBeans IDE](https://www.oracle.com/jp/tools/technologies/netbeans-ide.html)(統合開発環境)を使ってみる。  
+今のところVimエディタだけで十分だが、、、きっと・・・。  
 
 </details>
 
