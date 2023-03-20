@@ -24,9 +24,11 @@ asakuno()
 {
 	func='シェル関数'
 	echo "Hello $func."	# Hello シェル関数.
+	return 9
 }
 echo "main関数($func)。"	# main関数()。	←☆先に呼び出したから無影響のようだ。
 asakuno	# 関数呼び出し。
+echo $?	# 9
 echo "main関数($func)。"	# main関数()。	←☆あとから呼び出すことで影響する。
 
 
