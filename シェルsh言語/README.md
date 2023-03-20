@@ -1020,6 +1020,7 @@ done
       [ ] [引数あり-戻り値無し](#subFunction\_argument\_noarg\_noret)  
       [ ] [引数無し-戻り値あり](#subFunction\_argument\_nonarg\_retdo)  
       [ ] 引数あり-戻り値あり  
+    * [特殊引数](#subFunction_specialArgument)  
     * [スコープ](#subFunction_scope)  
       [ ] グローバルスコープ変数  
       [ ] ローカルスコープ変数  
@@ -1135,9 +1136,14 @@ echo "$?"	# 8
 ```
 
 
-
 <a name="subFunction_scope"></a>
 ##### スコープ
+上記通り。  
+
+
+<a name="subFunction_specialArgument"></a>
+##### 特殊引数
+
 
 <a name="subFunction999"></a>
 ##### 関数での説明しない項目。
@@ -1171,7 +1177,6 @@ echo "$?"	# 8
 </details>
 
 </details>
-
 
 
 <a name="redirectContents"></a>

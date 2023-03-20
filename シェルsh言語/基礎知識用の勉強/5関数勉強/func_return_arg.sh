@@ -49,7 +49,7 @@ asakuno_arg_noret4 a b c d e f g h i j k l m n o p q r s t u v w x y z
 asakuno_arg_noret5()
 (
 	sub='引数ありの戻り値なし関数プログラム'
-	echo "($1)($9)(${10})(${11})。"	# (a)(i)(j)(k)。	←☆括弧付きの場合は10以降の引数も参照できる場、Bashなどの限られたシェルのみになる(汎用性がなくなる)。
+	echo "($1)($9)(${10})(${11})。"	# (a)(i)(j)(k)。	←☆括弧付きの場合は10以降の引数も参照できるが、Bashなどの限られたシェルのみになる(汎用性がなくなる)。
 )
 asakuno_arg_noret5 a b c d e f g h i j k l m n o p q r s t u v w x y z
 
@@ -66,7 +66,6 @@ asakuno_notarg_ret
 echo "$?"	# 8
 
 echo '------------------------------'
-
 
 
 exit 0
