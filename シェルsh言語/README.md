@@ -1148,6 +1148,7 @@ echo "$?"	# 8
   * [引数すべてをそのまま引き継ぐ(`"$@"`)](#subFunction_specialArgument_dollar_atmark)  
   * [複数引数を1つに連結(`"$*"`)](#subFunction_specialArgument_dollar_asterisk)  
   * [引数の個数を得る(`$#`)](#subFunction_specialArgument_dollar_wellsign)  
+  * 終了ステータスの確認(`$?`)。  
 
 <a name="subFunction_specialArgument_dollar_atmark"></a>
 以下、引数すべてを右から左に引き継ぐ(読み取り専用)。
