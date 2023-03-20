@@ -36,11 +36,11 @@ Java難しい(他のもだけど)。
   * 勉強環境のコンパイルバージョン：javac 17  
 ```terminal
 $ javac --version
-javac 17
+javac 19.0.2
 $ java --version
-java 17 2021-09-14 LTS
-Java(TM) SE Runtime Environment (build 17+35-LTS-2724)
-Java HotSpot(TM) 64-Bit Server VM (build 17+35-LTS-2724, mixed mode, sharing)
+openjdk 19.0.2 2023-01-17
+OpenJDK Runtime Environment Homebrew (build 19.0.2)
+OpenJDK 64-Bit Server VM Homebrew (build 19.0.2, mixed mode, sharing)
 $
 ```
 今回のアルゴリズムの勉強以降このバージョンを使う。  
@@ -77,6 +77,8 @@ class helloWorld {
 ```
 インポート文がなくても色々使えるんだな。  
 
+<details><summary>実際の作業記録。</summary>
+
 以下、コンパイル方法(及び実行)。
 ```terminal
 $ javac helloWorld.java	←☆コンパイル実施。
@@ -109,6 +111,8 @@ drwxr-xr-x  10 hogebar  staff   320  8 21 16:18 基礎知識用の勉強/
 -rw-r--r--   1 hogebar  staff  3221  8 21 16:11 README.md
 $
 ```
+
+</details>
 
 
 #### 一連のコンパイルから実行までの流れ
@@ -159,6 +163,69 @@ $
   * Appendix 1 Pythonのインストール方法
   * Appendix 2 テキストエディタと統合開発環境
   * Appendix 3 Pythonの記述ルール
+
+<a name="breakingAwayFromBasicKnowledge"></a>
+<details><summary>応用知識の項目</summary>
+
+<a name="expandTheScopeOfBasicKnowledge"></a>
+### 基礎知識5種類の勉強範囲を広げる
+基礎知識5種類の勉強は、アルゴリズムの勉強用に特化していたが、この部分は、通常開発ができる範囲に手を出す。  
+
+* 基礎知識5種類の範囲を広げる  
+  * [ ] [変数](#practicaluseVariable変数)  
+  * [ ] [配列](#practicaluseArrangement配列)  
+  * [ ] [条件分岐](#practicaluseConditional条件分岐)  
+  * [ ] [繰り返し](#practicaluseRepetition繰り返し)  
+  * [ ] [関数](#practicaluseFunction関数)  
+
+* 応用知識  
+  * [ ] [GUI開発Swing](#practicaluseGUIJavaSwing)  
+  * [ ] [オブジェクト指向](#practicaluseObjectorientation)  
+  * [ ] [デザインパターン](#practicaluseDesignpattern)  
+
+<a name="rangeOtherThanBasicKnowledge"></a>
+### 基礎知識5種類の勉強範囲を広げる。
+
+<a name="appliedknowledge"></a>
+## 応用知識
+基礎知識5種類だけではアルゴリズムの勉強に足りない部分が発生したため、ちょっとだけ手を広げて勉強した。  
+
+<a name="practicaluseGUIJavaSwing"></a>
+<details><summary>応用知識-Java/Swing(GUI)</summary>
+
+<details><summary>参考文献</summary>
+
+</details>
+
+</details>
+
+
+
+<a name="practicaluseObjectorientation"></a>
+<details><summary>応用知識-オブジェクト指向</summary>
+
+<details><summary>参考文献</summary>
+
+</details>
+
+</details>
+
+
+
+<a name="practicaluseDesignpattern"></a>
+<details><summary>応用知識-デザインパターン</summary>
+
+<details><summary>参考文献</summary>
+
+</details>
+
+
+</details>
+
+
+
+</details>
+
 
 <details><summary>基礎知識5種類の作業手順</summary>
 
@@ -530,25 +597,25 @@ class 二次元配列 {
 
 * コレクション(Collection)  
   * [ ] List  
-    [ ] ArrayList  
-    [ ] LinkedList  
-    * 順序を持つ。  
-    * 要素の重複可能。  
+    * [ ] ArrayList  
+    * [ ] LinkedList  
+      * 順序を持つ。  
+      * 要素の重複可能。  
   * [ ] Set  
-    [ ] HashSet  
-    [ ] LinkedHashSet  
-    [ ] TreeSet  
-    * 要素の重複不可。  
+    * [ ] HashSet  
+    * [ ] LinkedHashSet  
+    * [ ] TreeSet  
+      * 要素の重複不可。  
   * [ ] Map  
-    [ ] HashMap  
-    [ ] TreeMap  
-    * キーと値の組み合わせで管理する。  
-    * キーの重複不可。  
+    * [ ] HashMap  
+    * [ ] TreeMap  
+      * キーと値の組み合わせで管理する。  
+      * キーの重複不可。  
   * [ ] Queue  
-    [ ] ArrayDeque  
-    [ ] LinkedList  
-    * 先頭・末尾への要素に追加・削除あり  
-    * 待ち行列・スタック用途  
+    * [ ] ArrayDeque  
+    * [ ] LinkedList  
+      * 先頭・末尾への要素に追加・削除あり  
+      * 待ち行列・スタック用途  
 
 * 旧式のコレクション  
   * Vector  
@@ -653,7 +720,7 @@ class 条件分岐 {
 |演算子|意味|備考|
 |------|----|----|
 |`&&`|論理積|別表記`AND`|
-|`||`|論理和|別表記`OR`|
+|`\|\|`|論理和|別表記`OR`|
 
 
 <a name="subConditional3"></a>
@@ -708,15 +775,15 @@ class 条件分岐 {
 
 * 絶対的に勉強する一覧  
   * [x] [指定回数条件での繰り返し](#subRepetition1)  
-    [x] [基本構造例：for( 条件式 )](#subRepetition2)  
-    [x] [基本構造例：拡張for命令(`in`)](#subRepetition3)  
-    [x] [`for`の入れ子。](#subRepetition4)  
+    * [x] [基本構造例：for( 条件式 )](#subRepetition2)  
+    * [x] [基本構造例：拡張for命令(`in`)](#subRepetition3)  
+    * [x] [`for`の入れ子。](#subRepetition4)  
   * [ジャンプ処理](#subRepetition5)  
     * [x] break  
     * [x] continue  
   * [x] [真偽条件での繰り返し](#subRepetition6)  
-    [x] [基本構造例：while( 条件式 )](#subRepetition6)  
-    [x] [無限ループ](#subRepetition7)  
+    * [x] [基本構造例：while( 条件式 )](#subRepetition6)  
+    * [x] [無限ループ](#subRepetition7)  
 
 
 <a name="subRepetition1"></a>
@@ -907,13 +974,13 @@ while様式：
 * 絶対的に勉強する一覧  
   * [x] 使い回せるようにまとめること。  
     * [x] [引数と戻り値の組み合わせ。](#subFunction1)  
-      [x] 引数無し-戻り値無し  
-      [x] 引数あり-戻り値無し  
-      [x] 引数無し-戻り値あり  
-      [x] 引数あり-戻り値あり  
+      * [x] 引数無し-戻り値無し  
+      * [x] 引数あり-戻り値無し  
+      * [x] 引数無し-戻り値あり  
+      * [x] 引数あり-戻り値あり  
     * [スコープ](#subFunction2)  
-      [x] グローバルスコープ変数  
-      [x] ローカルスコープ変数  
+      * [x] グローバルスコープ変数  
+      * [x] ローカルスコープ変数  
 
 
 <a name="subFunction1"></a>
@@ -1090,79 +1157,79 @@ class スコープ {
   基礎的なプログラミングの力を養っていく。  
   例えば、配列利用の関数定義・繰り返し・再帰関数・条件分岐など。  
   以下、各項目(目次)。  
-  [x] [平均値を求める。](#findTheAverageValueChapter2)  
-  [x] [1からnまで足し合わせる。](#addFrom1tonChapter2)  
-  [x] [九九の式を出力する。](#outputTheMultiplicationTableChapter2)  
-  [x] [素数を求める。](#findAPrimeNumberChapter2)  
-  [x] [nの階乗を求める。](#findTheFactorialOfNChapter2)  
-  [x] [エラトステネスの篩](#eratosthenesSieveChapter2)  
-  [x] [n進法を理解する。](#understandnAryNotationChapter2)  
+  * [x] [平均値を求める。](#findTheAverageValueChapter2)  
+  * [x] [1からnまで足し合わせる。](#addFrom1tonChapter2)  
+  * [x] [九九の式を出力する。](#outputTheMultiplicationTableChapter2)  
+  * [x] [素数を求める。](#findAPrimeNumberChapter2)  
+  * [x] [nの階乗を求める。](#findTheFactorialOfNChapter2)  
+  * [x] [エラトステネスの篩](#eratosthenesSieveChapter2)  
+  * [x] [n進法を理解する。](#understandnAryNotationChapter2)  
 <a name="algorithmTextbookLearnedinPythonChapter3"></a>
 * [Chapter3 データ構造を学ぶ](#learnDataStructuresOverviewChapter3)  
   今までに勉強した配列(リスト)を用いた発展を遂げる。  
   ※今回利用するリストはアルゴリズム(概念)用語であり、Pythonで用いているリスト(配列)という用語とは別物。  
   ※例外処理(`try～except～finally`)をの説明をしている(いずれ基礎知識として勉強に組み込む必要がある？)。  
   以下、各項目(目次)。  
-  [ ] [スタック](#stackChapter3)  
-  [ ] [キュー](#queueChapter3)  
-  [ ] [リスト](#listChapter3)  
-  [ ] [木](#woodChapter3)  
-  [ ] [グラフ](#graphChapter3)  
-  [ ] [データを保存する。](#saveTheDataChapter3)  
+  * [ ] [スタック](#stackChapter3)  
+  * [ ] [キュー](#queueChapter3)  
+  * [ ] [リスト](#listChapter3)  
+  * [ ] [木](#woodChapter3)  
+  * [ ] [グラフ](#graphChapter3)  
+  * [ ] [データを保存する。](#saveTheDataChapter3)  
 <a name="algorithmTextbookLearnedinPythonChapter4"></a>
 * [Chapter4 サーチ](#searchOverviewChapter4)  
   複数データから目的地を探し出すこと。  
   ※有名な探索アルゴリズムのみに限定している。  
   以下、各項目(目次)。  
-  [ ] [線形探索](#linearSearchChapter4)  
-  [ ] [二分探索](#binarySearchChapter4)  
-  [ ] [木探索](#treeExplorationChapter4)  
-  [ ] [計算量について知る](#knowAboutComputationalComplexityChapter4)  
-  [ ] [ランダウの記号](#landauSignChapter4)  
-  [ ] [数当てゲーム](#numberGuessingGameChapter4)  
-  [ ] [ビット演算を学ぶ](#learnBitwiseOperationsChapter4)  
+  * [ ] [線形探索](#linearSearchChapter4)  
+  * [ ] [二分探索](#binarySearchChapter4)  
+  * [ ] [木探索](#treeExplorationChapter4)  
+  * [ ] [計算量について知る](#knowAboutComputationalComplexityChapter4)  
+  * [ ] [ランダウの記号](#landauSignChapter4)  
+  * [ ] [数当てゲーム](#numberGuessingGameChapter4)  
+  * [ ] [ビット演算を学ぶ](#learnBitwiseOperationsChapter4)  
 <a name="algorithmTextbookLearnedinPythonChapter5"></a>
 * [Chapter5 ソート](#sortOverviewChapter5)  
   一定の規則に従い並び替えること。  
   ※有名な並べ替えアルゴリズムのみに限定している。  
   以下、各項目(目次)。  
-  [ ] [選択ソート](#selectionSortChapter5)  
-  [ ] [バブルソート](#bubbleSortChapter5)  
-  [ ] [挿入ソート](#insertionSortChapter5)  
-  [ ] [クイックソート](#quickSortChapter5)  
-  [ ] [マージソート](#mergeSortChapter5)  
-  [ ] [ヒープソート](#heapsortChapter5)  
-  [ ] [クイックソートの再起の過程を出力する。](#outputTheProcessOfQuicksortRecurrenceChapter5)  
-  [ ] [再帰関数を用いたマージソート。](#mergeSortUsingARecursiveFunctionChapter5)  
-  [ ] [プログラミング言語用のソート・ヒープ・キュー関数の使い方。](#howToUsePythonSortInstructionsAndHeapqModuleChapter5)  
-  [ ] [ソートの計算量と計算時間。](#sortCalculationComplexityAndCalculationTimeChapter5)  
+  * [ ] [選択ソート](#selectionSortChapter5)  
+  * [ ] [バブルソート](#bubbleSortChapter5)  
+  * [ ] [挿入ソート](#insertionSortChapter5)  
+  * [ ] [クイックソート](#quickSortChapter5)  
+  * [ ] [マージソート](#mergeSortChapter5)  
+  * [ ] [ヒープソート](#heapsortChapter5)  
+  * [ ] [クイックソートの再起の過程を出力する。](#outputTheProcessOfQuicksortRecurrenceChapter5)  
+  * [ ] [再帰関数を用いたマージソート。](#mergeSortUsingARecursiveFunctionChapter5)  
+  * [ ] [プログラミング言語用のソート・ヒープ・キュー関数の使い方。](#howToUsePythonSortInstructionsAndHeapqModuleChapter5)  
+  * [ ] [ソートの計算量と計算時間。](#sortCalculationComplexityAndCalculationTimeChapter5)  
 <a name="algorithmTextbookLearnedinPythonChapter6"></a>
 * [Chapter6 ハッシュ](#hashOverviewChapter6)  
   ハッシュとは、データから算出した小さな値のこと。  
   今回は、そのハッシュとしての値を算出する方法を勉強する。  
   以下、各項目(目次)。  
-  [ ] [ハッシュとは。](#whatIsAHashChapter6)  
-  [ ] [ハッシュ関数](#hashFunctionChapter6)  
-  [ ] [ハッシュテーブル](#hashTableChapter6)  
-  [ ] [衝突を回避する。](#avoidCollisionsChapter6)  
-  [ ] [暗号学的ハッシュ関数](#cryptographicHashFunctionChapter6)  
+  * [ ] [ハッシュとは。](#whatIsAHashChapter6)  
+  * [ ] [ハッシュ関数](#hashFunctionChapter6)  
+  * [ ] [ハッシュテーブル](#hashTableChapter6)  
+  * [ ] [衝突を回避する。](#avoidCollisionsChapter6)  
+  * [ ] [暗号学的ハッシュ関数](#cryptographicHashFunctionChapter6)  
 <a name="algorithmTextbookLearnedinPythonChapter7"></a>
 * [Chapter7 さまざまなアルゴリズムを学ぶ](#learnVariousAlgorithmsOverviewChapter7)  
   アルゴリズムを勉強する上で必ず関わるアルゴリズムになる。  
   むしろ、ここまで勉強できてアルゴリズムを勉強したと言えるのではないだろうか。  
   以下、各項目(目次)。  
-  [ ] [ユークリッドの互除法](#euclideanAlgorithmChapter7)  
-  [ ] [文字列探索](#stringSearchChapter7)  
-  [ ] [アルゴリズムを理解するヒント(処理の過程の出力)。](#tipsForUnderstandingTheAlgorithmChapter7)  
+  * [ ] [ユークリッドの互除法](#euclideanAlgorithmChapter7)  
+  * [ ] [文字列探索](#stringSearchChapter7)  
+  * [ ] [アルゴリズムを理解するヒント(処理の過程の出力)。](#tipsForUnderstandingTheAlgorithmChapter7)  
 <a name="algorithmTextbookLearnedinPythonChapter8"></a>
 * [Chapter8 アルゴリズムを見える化する](#visualizeTheAlgorithmOverviewChapter8)  
   今回のアルゴリズムを勉強することで、アルゴリズム(もしくはデータ)を可視化する方法を勉強できる。  
   以下、各項目(目次)。  
-  [ ] [n次関数の曲線を描く。](#drawACurveOfTheNthOrderFunctionChapter8)  
-  [ ] [フラクタル図形を描く。](#drawAFractalFigureChapter8)  
-  [ ] [迷路を解く過程を描く。](#drawTheProcessOfSolvingTheMazeChapter8)  
-  [ ] [アルゴリズムを使い分ける。](#useDifferentAlgorithmsChapter8)  
-  [ ] [マンデルブロー集合を描こう。](#letsDrawTheMandelbrotSetChapter8)  
+  * [ ] [n次関数の曲線を描く。](#drawACurveOfTheNthOrderFunctionChapter8)  
+  * [ ] [フラクタル図形を描く。](#drawAFractalFigureChapter8)  
+  * [ ] [迷路を解く過程を描く。](#drawTheProcessOfSolvingTheMazeChapter8)  
+  * [ ] [アルゴリズムを使い分ける。](#useDifferentAlgorithmsChapter8)  
+  * [ ] [マンデルブロー集合を描こう。](#letsDrawTheMandelbrotSetChapter8)  
 
 <a name="developProgrammingSkillsOverviewChapter2"></a>
 ### プログラミングの力を養う
@@ -2099,6 +2166,7 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 #### マンデルブロー集合を描こう。
 
 
+<a name="gitmergerule"></a>
 ## ※Gitのマージルール
 study2programmingに取り込むときのマージは、3方向マージ(`--no-ff`)を使う。  
 

@@ -1,6 +1,12 @@
 class helloWorld {
 	public static void main(String[] args){
 		System.out.println("hello World.");
+
+		System.out.print("Javaバージョン：");
+		System.out.println(System.getProperty("java.version"));
+
+		System.out.print("OS名：");
+		System.out.println(System.getProperty("os.name"));
 	}
 }
 

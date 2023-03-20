@@ -3,6 +3,7 @@
 [JDK](https://docs.oracle.com/javase/jp/7/)が欲しいとは思っているが・・・。  
 
 
+<a name="javaversiongo"></a>
 ## brewでのJavaバージョン確認
 以下、確認作業。
 ```terminal
@@ -26,6 +27,7 @@ $
 **openjdk@11**だと言われたぞ。  
 
 
+<a name="hardwarename"></a>
 ## ハードウェアの名前確認
 `uname`コマンドで確認できるようだ。
 ```terminal
@@ -37,6 +39,10 @@ $
 私の環境では**x86**なんだが、関係なく**x64**でいいんだよね・・・きっと。。。他に選択肢がないので・・・いいのだろう・・・。  
 
 
+<a name="oraclejavainstall"></a>
+<details><summary>オラクルJavaのインストール作業。</summary>
+
+<a name="oraclejavainstall_do"></a>
 ## Oracle-Java17のインストール
 とりあえず[インストール](https://java.com/ja/download/help/mac_install.html)(`jdk-17_macos-x64_bin.dmg`)。  
 
@@ -62,7 +68,10 @@ Java HotSpot(TM) 64-Bit Server VM (build 17+35-LTS-2724, mixed mode, sharing)
 $
 ```
 
+</details>
 
+
+<a name="homebrewjavainstall"></a>
 ## Homebrewでのインストール
 ようやく本題。
 
@@ -126,6 +135,7 @@ java11がインストールされるのでは？
 ログからは16っぽいのだが・・・。  
 
 
+<a name="homebrewjavainstall_after"></a>
 ## brewでのインストール後の状況
 よく分からないが、16のバージョンがインストールされている？
 ```terminal
@@ -220,15 +230,16 @@ $
 ```
 
 
+<a name="homebrewjavaversion"></a>
 ### バージョン確認。
 
 ```terminal
 $ javac --version
-javac 16.0.2
+javac 19.0.2
 $ java --version
-openjdk 16.0.2 2021-07-20
-OpenJDK Runtime Environment Homebrew (build 16.0.2+0)
-OpenJDK 64-Bit Server VM Homebrew (build 16.0.2+0, mixed mode, sharing)
+openjdk 19.0.2 2023-01-17
+OpenJDK Runtime Environment Homebrew (build 19.0.2)
+OpenJDK 64-Bit Server VM Homebrew (build 19.0.2, mixed mode, sharing)
 $
 ```
 
