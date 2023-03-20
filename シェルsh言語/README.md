@@ -40,7 +40,7 @@ dashって何？
   * [x] [配列](#arrangementContents)  
   * [x] [条件分岐](#conditionalContents)  
   * [x] [繰り返し](#repetitionContents)  
-  * [ ] [関数](#functionContents)  
+  * [x] [関数](#functionContents)  
 
 </details>
 
@@ -1013,17 +1013,17 @@ done
 ### 関数
 
 * 絶対的に勉強する一覧  
-  * [ ] 使い回せるようにまとめること。  
-    * [ ] [引数と戻り値の組み合わせ。](#subFunction\_argument)  
-      [ ] 引数無し-戻り値無し  
+  * [x] 使い回せるようにまとめること。  
+    * [x] [引数と戻り値の組み合わせ。](#subFunction\_argument)  
+      [x] 引数無し-戻り値無し  
           戻り値は、通常実行では**0**が返る。  
-      [ ] [引数あり-戻り値無し](#subFunction\_argument\_noarg\_noret)  
-      [ ] [引数無し-戻り値あり](#subFunction\_argument\_nonarg\_retdo)  
-      [ ] 引数あり-戻り値あり  
+      [x] [引数あり-戻り値無し](#subFunction\_argument\_noarg\_noret)  
+      [x] [引数無し-戻り値あり](#subFunction\_argument\_nonarg\_retdo)  
+      [x] 引数あり-戻り値あり  
     * [特殊引数](#subFunction_specialArgument)  
     * [スコープ](#subFunction_scope)  
-      [ ] グローバルスコープ変数  
-      [ ] ローカルスコープ変数  
+      [x] グローバルスコープ変数  
+      [x] ローカルスコープ変数  
 
 <a name="subFunction_argument"></a>
 ##### 関数
@@ -1196,14 +1196,11 @@ hoge a b c d e f g h i j k l m n o p q r s t u v w x y z
 <a name="subFunction999"></a>
 ##### 関数での説明しない項目。
 
-[以下、今回の言語に関係の無い項目を削除すること(対象言語に存在するが、見送るもののみ、以下残す)。]  
 <details><summary>今回は勉強を見送る一覧</summary>
 
-そもそもPythonは、普通に必要？  
-しかし、アルゴリズムの勉強には不要なのだろう。  
-
 * 標準的な関数  
-  * [ ] 可変長引数(引数を任意に追加できる)  
+  * 可変長引数(引数を任意に追加できる)  
+    シェルの場合は、可変長が前提。  
   * [ ] 再帰関数(自分自身を呼び出す)  
   * [ ] 高階関数(関数を変数に代入・関数を戻り値とする)  
     別名：無名関数・ラムダ式・(匿名関数は誤訳)  
