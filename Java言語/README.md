@@ -257,7 +257,9 @@ public class Product {
   1. ゲッター・セッターを生成する。  
 
 ※フィールド変数を作成した場合、それ以外のゲッター・セッターは自動生成してくれるはずだが、エディタではそれが不可能。  
-そのため、使うのは大分先になるだろうと思っていた~~[NetBeans IDE](https://www.oracle.com/jp/tools/technologies/netbeans-ide.html)~~ [Eclipse(日本語化済み)](https://mergedoc.osdn.jp)を使うことにする。  
+そのため、使うのは大分先になるだろうと思っていた~~[NetBeans IDE](https://www.oracle.com/jp/tools/technologies/netbeans-ide.html)~~ [Eclipse](https://www.eclipse.org/downloads/)を使うことにする。  
+**Download AArch64**
+というのがAppleシリコン向けだと思う(で、これは日本語化できないようだ)。  
 GUI開発(Swing)で使うのは大分先だと宣言したばかりなのに、、、(エディタを使いこなす技術力がなくて悲しい)。  
 
 <a name="practicaluseObjectorientationBibliography"></a>
