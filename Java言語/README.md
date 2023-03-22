@@ -204,9 +204,12 @@ $
 <a name="practicaluseObjectorientation"></a>
 <details><summary>応用知識-オブジェクト指向</summary>
 
+<a name="practicaluseObjectorientationHowto"></a>
 ### オブジェクト指向とは。
 ※ほぼ書籍通りに進めていくことにする。  
 
+
+<a name="practicaluseObjectorientation1Chapter"></a>
 #### 第1章 クラスの作り方  
 オブジェクトとしてわかりやすいのは表のようだ。  
 
@@ -253,6 +256,11 @@ public class Product {
   1. コンストラクタを生成する。  
   1. ゲッター・セッターを生成する。  
 
+※フィールド変数を作成した場合、それ以外のゲッター・セッターは自動生成してくれるはずだが、エディタではそれが不可能。  
+そのため、使うのは大分先になるだろうと思っていた[NetBeans IDE](https://www.oracle.com/jp/tools/technologies/netbeans-ide.html)を使うことにする。  
+GUI開発(Swing)で使うのは大分先だと宣言したばかりなのに、、、(エディタを使いこなす技術力がなくて悲しい)。  
+
+<a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>
 
 書籍名：新わかりやすいJava オブジェクト指向徹底解説 第2版  
