@@ -214,19 +214,24 @@ CUIと違い、GUIはそれなりにインポート作業が必須になる。
 <a name="practicaluseGUIJavaSwing"></a>
 <details><summary>応用知識-Java/Swing(GUI)</summary>
 
+<a name="practicaluseGUIJavaSwingBibliography"></a>
 <details><summary>参考文献</summary>
 
 書籍名：JavaGUIプログラミング JavaSE6対応 Vol.1  
+    <https://www.cutt.co.jp/book/4-87783-185-1.html>  
 今のところこれ1冊で今後勉強していこうと思っている。  
 
 書籍名：Java GUIプログラミング―Swingを使った今どきのアプリ開発  
-使う予定はないかなと思っている(内容はそこまで変わらないと思っているため)。  
+    <https://www.cutt.co.jp/book/978-4-87783-490-6.html>  
+使う予定はないと思っている(内容はそこまで変わらないと思っているため)。  
 
 </details>
 
 ### 将来的に
 [NetBeans IDE](https://www.oracle.com/jp/tools/technologies/netbeans-ide.html)(統合開発環境)を使ってみる。  
 今のところVimエディタだけで十分だが、、、きっと・・・。  
+そう思ったのもつかの間で、[オブジェクト指向](#practicaluseObjectorientation)で速攻使うことになった。  
+そして、日本語化することはできないが、誰が作ったか分からないプラグイン導入で日本語化できた(それでも使い方が分からない)。  
 
 </details>
 
