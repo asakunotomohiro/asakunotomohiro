@@ -206,6 +206,12 @@ $
 
 <details><summary>参考文献</summary>
 
+書籍名：新わかりやすいJava オブジェクト指向徹底解説 第2版  
+    <https://www.shuwasystem.co.jp/book/9784798065007.html>  
+Java版のオブジェクト指向本はこれしか持っていない。  
+本音を言えば、Perl版のオブジェクト指向について勉強を再開したい。  
+
+
 </details>
 
 </details>
