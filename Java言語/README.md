@@ -289,6 +289,15 @@ staticは、**静的作成**の意味があり、プログラムの実行開始�
   **this == このクラスのオブジェクト**  
   引数とフィールド変数を紐付けるためにも同名が望ましい。  
   違う名前を使う場合は、わざわざ**this**をつける必要はない。  
+  しかし、混乱を防ぐためにも同じにした方がいいようだ。  
+
+<a name="practicaluseObjectorientation2Chapter_whatconstructor"></a>
+* コンストラクタとは。  
+  * new演算子と一緒に使う(引数として渡す値がコンストラクタ)。  
+  * クラス名と同名。  
+  * 戻り値型は不要(メソッドではないため)。  
+  * フィールド変数に初期値設定のために存在する。  
+
 
 
 <a name="practicaluseObjectorientationBibliography"></a>
