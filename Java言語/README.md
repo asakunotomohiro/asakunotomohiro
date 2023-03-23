@@ -253,14 +253,21 @@ public class Product {
 
 * クラスの作成手順  
   1. フィールド変数を持つだけのクラスを作る。  
+     引数とフィールド変数を同名にできるが、区別するためにフィールド変数側に**this**をつける(同名変数がない場合は不要)。  
   1. コンストラクタを生成する。  
   1. ゲッター・セッターを生成する。  
+     Eclipseの出力順序：**First getters, then setters**を選ぶ。  
 
 ※フィールド変数を作成した場合、それ以外のゲッター・セッターは自動生成してくれるはずだが、エディタではそれが不可能。  
 そのため、使うのは大分先になるだろうと思っていた~~[NetBeans IDE](https://www.oracle.com/jp/tools/technologies/netbeans-ide.html)~~ [Eclipse](https://www.eclipse.org/downloads/)を使うことにする。  
 **Download AArch64**
 というのがAppleシリコン向けだと思う(で、これは日本語化できないようだ)。  
 GUI開発(Swing)で使うのは大分先だと宣言したばかりなのに、、、(エディタを使いこなす技術力がなくて悲しい)。  
+
+※メソッドに**static**をつけない。  
+staticは、**静的作成**の意味があり、プログラムの実行開始前にあらかじめメモリ配置をしておくことを指す。  
+そのため、メソッドには不要だが、main関数は必須となる(必ず呼ばれる関数は事前に作っておく必要があるため)。  
+また、オブジェクトは動的生成をするため、staticをつけるのは御法度になる(同じ理由でフィールド変数にもstaticをつけない)。  
 
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>

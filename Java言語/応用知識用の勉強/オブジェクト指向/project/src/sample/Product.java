@@ -16,6 +16,54 @@ public class Product {
     public static void main(String args[]) {
         // TODO code application logic here
     }
+
+	public String getNumber() {
+		return number;
+	}
+
+	public String getIsbn() {
+		return isbn;
+	}
+
+	public String getBook() {
+		return book;
+	}
+
+	public int getPrice() {
+		return price;
+	}
+
+	public LocalDate getDate() {
+		return date;
+	}
+
+	public boolean isStock() {
+		return stock;
+	}
+
+	public void setNumber(String number) {
+		this.number = number;
+	}
+
+	public void setIsbn(String isbn) {
+		this.isbn = isbn;
+	}
+
+	public void setBook(String book) {
+		this.book = book;
+	}
+
+	public void setPrice(int price) {
+		this.price = price;
+	}
+
+	public void setDate(LocalDate date) {
+		this.date = date;
+	}
+
+	public void setStock(boolean stock) {
+		this.stock = stock;
+	}
 }
 
 //vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=java noexpandtab:
