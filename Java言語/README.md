@@ -124,7 +124,7 @@ import javax.swing.*;	// 何を使っているのか分からない。
 
 class guiHelloWorld {
 	public static void main(String[] args){
-		JFrame frame = new JFrame ( "GUI版 Hello World." );	// JFrameを使う。
+		JFrame frame = new JFrame ( "GUI版 Hello World." );	// JFrameを使う(ウィンドウのタイトルバーに表示する)。
 
 		frame.setSize( 400, 300 );	// ウィンドウの大きさ
 		frame.setVisible( true );	// ウィンドウの可視化
@@ -242,7 +242,27 @@ Swingの標準ではプログラム本体まで終了することはできない
 |**JFrame.HIDE_ON_CLOSE**|ウィンドウを隠す(Swingの標準挙動)|
 |**JFrame.DISPOSE_ON_CLOSE**|ウィンドウ破棄後、アプリケーション終了|
 |**JFrame.EXIT_ON_CLOSE**|ウィンドウ破棄後、アプリケーション終了|
+
 下二つは同じ挙動に思えるが、どう違うのだろうか。  
+
+以下、**DISPOSE_ON_CLOSE**メソッドの挙動確認用プログラム。
+```terminal
+import javax.swing.*;
+
+class dispose_on_close挙動確認jframe {
+	public static void main(String[] args){
+		JFrame frame = new JFrame ( "GUI dispose_on_closeメソッド確認" );
+
+		frame.setDefaultCloseOperation( JFrame.DISPOSE_ON_CLOSE );
+
+		frame.setSize( 400, 300 );	// ウィンドウの大きさ
+		frame.setVisible( true );	// ウィンドウの可視化
+
+	}
+}
+```
+※終了直前に**WINDOW_CLOSED**イベント通知後にアプリケーション終了する。  
+完全に終了するまで時間がかかる。  
 
 
 <a name="practicaluseGUIJavaSwingBibliography"></a>
