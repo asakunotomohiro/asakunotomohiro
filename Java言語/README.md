@@ -213,6 +213,7 @@ $
 #### 第1章 クラスの作り方  
 オブジェクトとしてわかりやすいのは表のようだ。  
 
+<a name="practicaluseObjectorientation1Chapter_table"></a>
 |連番|管理番号|書籍名|価格|発売日|在庫有無|
 |----|--------|------|----|------|--------|
 |1|978-4-79806-500-7|新わかりやすいJava オブジェクト指向徹底解説 第2版|1,485円|2022/01/28|有り|
@@ -253,7 +254,7 @@ public class Product {
 
 * クラスの作成手順  
   1. フィールド変数を持つだけのクラスを作る。  
-     引数とフィールド変数を同名にできるが、区別するためにフィールド変数側に**this**をつける(同名変数がない場合は不要)。  
+     引数とフィールド変数を同名にできるが、区別するためにフィールド変数側に[**this**](#practicaluseObjectorientation2Chapter_whatthis)をつける(同名変数がない場合は不要)。  
   1. コンストラクタを生成する。  
   1. ゲッター・セッターを生成する。  
      Eclipseの出力順序：**First getters, then setters**を選ぶ。  
@@ -268,6 +269,27 @@ GUI開発(Swing)で使うのは大分先だと宣言したばかりなのに、�
 staticは、**静的作成**の意味があり、プログラムの実行開始前にあらかじめメモリ配置をしておくことを指す。  
 そのため、メソッドには不要だが、main関数は必須となる(必ず呼ばれる関数は事前に作っておく必要があるため)。  
 また、オブジェクトは動的生成をするため、staticをつけるのは御法度になる(同じ理由でフィールド変数にもstaticをつけない)。  
+
+<a name="practicaluseObjectorientation2Chapter"></a>
+#### 第2章 インスタンスの作り方と使い方  
+クラスをコピーして作ったオブジェクトをインスタンスという。  
+そのインスタンス生成について説明する。  
+
+<a name="practicaluseObjectorientation2Chapter_instance"></a>
+* インスタンス生成  
+  以下の2種類を使う。  
+  * new演算子  
+    例）`new Product 〜〜`  
+  * コンストラクタ  
+    例）[上記の表](#practicaluseObjectorientation1Chapter\_table)に書き込んだ内容を**new**の引数に渡す。  
+    `new Product (1, 978-4-79806-500-7, 新わかりやすいJava オブジェクト指向徹底解説 第2版,,,)`  
+
+<a name="practicaluseObjectorientation2Chapter_whatthis"></a>
+* thisとは。  
+  **this == このクラスのオブジェクト**  
+  引数とフィールド変数を紐付けるためにも同名が望ましい。  
+  違う名前を使う場合は、わざわざ**this**をつける必要はない。  
+
 
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>
