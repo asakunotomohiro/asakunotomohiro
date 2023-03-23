@@ -241,6 +241,7 @@ public class Product {
 これをフィールド変数という。  
 ※どうでもいいことだが、変数名やコメントなどの先頭がそろっていないのは気持ち悪いな。  
 オブジェクトとして管理するため、プログラムの中でずっと存在する(故意に破棄することもできるようだ)。  
+※フィールド変数をオブジェクトの属性(プロパティ)と呼び、代入値を属性値と表現する。  
 
 * クラスの基本機能。  
   * コンストラクタ  
@@ -254,21 +255,22 @@ public class Product {
 
 * クラスの作成手順  
   1. フィールド変数を持つだけのクラスを作る。  
-     引数とフィールド変数を同名にできるが、区別するためにフィールド変数側に[**this**](#practicaluseObjectorientation2Chapter_whatthis)をつける(同名変数がない場合は不要)。  
-  1. コンストラクタを生成する。  
+     ※引数とフィールド変数を同名にできるが、区別するためにフィールド変数側に[**this**](#practicaluseObjectorientation2Chapter_whatthis)をつける(同名変数がない場合は不要)。  
+  1. コンストラクタからインスタンスを生成する。  
   1. ゲッター・セッターを生成する。  
      Eclipseの出力順序：**First getters, then setters**を選ぶ。  
 
 ※フィールド変数を作成した場合、それ以外のゲッター・セッターは自動生成してくれるはずだが、エディタではそれが不可能。  
 そのため、使うのは大分先になるだろうと思っていた~~[NetBeans IDE](https://www.oracle.com/jp/tools/technologies/netbeans-ide.html)~~ [Eclipse](https://www.eclipse.org/downloads/)を使うことにする。  
+GUI開発(Swing)で使うのは大分先だと宣言したばかりなのに、、、(エディタを使いこなす技術力がなくて悲しい)。  
 **Download AArch64**
 というのがAppleシリコン向けだと思う(で、これは日本語化できないようだ)。  
-GUI開発(Swing)で使うのは大分先だと宣言したばかりなのに、、、(エディタを使いこなす技術力がなくて悲しい)。  
 
 ※メソッドに**static**をつけない。  
 staticは、**静的作成**の意味があり、プログラムの実行開始前にあらかじめメモリ配置をしておくことを指す。  
 そのため、メソッドには不要だが、main関数は必須となる(必ず呼ばれる関数は事前に作っておく必要があるため)。  
 また、オブジェクトは動的生成をするため、staticをつけるのは御法度になる(同じ理由でフィールド変数にもstaticをつけない)。  
+
 
 <a name="practicaluseObjectorientation2Chapter"></a>
 #### 第2章 インスタンスの作り方と使い方  
@@ -301,12 +303,7 @@ staticは、**静的作成**の意味があり、プログラムの実行開始�
 <a name="instanceGenerationResultIsAssignedToClassTypeVariable"></a>
 作成したインスタンスはクラス型の変数に代入する。  
 様式：`型 変数 = new コンストラクタ`  
-
-* 手順  
-  * インスタンス生成  
-    `new Product( 〜〜〜 )`  
-  * 生成結果をクラス型の変数に代入する。  
-    `Product product = 〜〜〜`  
+例）`Product product = new Product(〜〜〜)`  
 
 ※既存の型をプリミティブ型(基本データ型)と言い、新しい型をクラス型と表現する。  
 今回で言えば、Product型はクラス型である。  

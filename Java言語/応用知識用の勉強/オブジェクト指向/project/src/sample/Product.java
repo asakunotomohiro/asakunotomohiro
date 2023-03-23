@@ -3,25 +3,18 @@ package sample;
 import java.time.LocalDate;
 
 public class Product {
-	private String	number;	// 連番
-	private String	isbn;	// 管理番号
+	private int		number;	// 連番
+	private long	isbn;	// 管理番号
 	private String	book;	// 書籍名
 	private int		price;	// 価格
 	private LocalDate	date;	// 発売日
 	private boolean	stock;	// 在庫有無
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        // TODO code application logic here
-    }
-
-	public String getNumber() {
+    public int getNumber() {
 		return number;
 	}
 
-	public String getIsbn() {
+	public long getIsbn() {
 		return isbn;
 	}
 
@@ -41,11 +34,11 @@ public class Product {
 		return stock;
 	}
 
-	public void setNumber(String number) {
+	public void setNumber(int number) {
 		this.number = number;
 	}
 
-	public void setIsbn(String isbn) {
+	public void setIsbn(long isbn) {
 		this.isbn = isbn;
 	}
 
@@ -64,6 +57,18 @@ public class Product {
 	public void setStock(boolean stock) {
 		this.stock = stock;
 	}
+
+	/**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+    	/* 原則：最初に実行される処理はmainメソッドである。 */
+    	/*		そのため、どのような処理でもmainメソッドに記述する。
+    	 *		インスタンス生成処理は、専用のクラスを用意することで、他のクラスからも呼び出せるようにしておくのが吉。
+    	 *		※結局は別のクラスにインスタンス生成処理を記述する場合もmainメソッドに記述することになる。
+    	 **/
+        // TODO code application logic here
+    }
 }
 
 //vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=java noexpandtab:
