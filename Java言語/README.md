@@ -214,6 +214,8 @@ CUIと違い、GUIはそれなりにインポート作業が必須になる。
 <a name="practicaluseGUIJavaSwing"></a>
 <details><summary>応用知識-Java/Swing(GUI)</summary>
 
+※Swingは、マルチスレッドで動作するように作られていない(ゆえに、処理時間が長くなる処理は避けねばならぬ)。  
+
 <a name="practicaluseGUIJavaSwing1Chapter"></a>
 #### 第1章 ウィンドウ（JFrame）  
 基本的にウィンドウは、終了ボタン(macでは左上の赤い○)からは完全に終了しない。  
