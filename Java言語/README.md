@@ -264,6 +264,25 @@ class dispose_on_close挙動確認jframe {
 ※終了直前に**WINDOW_CLOSED**イベント通知後にアプリケーション終了する。  
 完全に終了するまで時間がかかる。  
 
+以下、**EXIT_ON_CLOSE**メソッドの挙動確認用プログラム。
+```terminal
+import javax.swing.*;
+
+class exit_on_close挙動確認jframe {
+	public static void main(String[] args){
+		JFrame frame = new JFrame ( "GUI exit_on_closeメソッド確認" );
+
+		frame.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+
+		frame.setSize( 400, 300 );	// ウィンドウの大きさ
+		frame.setVisible( true );	// ウィンドウの可視化
+
+	}
+}
+```
+※終了直前に**System.exit()**を呼び出し、アプリケーション終了する。  
+そのため、一瞬で完全に終了する。  
+
 
 <a name="practicaluseGUIJavaSwingBibliography"></a>
 <details><summary>参考文献</summary>
