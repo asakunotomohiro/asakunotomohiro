@@ -234,6 +234,16 @@ $ ps -ef | grep gui
 $
 ```
 
+Swingの標準ではプログラム本体まで終了することはできないが、挙動を変えるメソッドが用意されている。  
+
+|挙動変更メソッド|動作|
+|----------------|----|
+|**JFrame.DO_NOTHING_ON_CLOSE**|何もしない(AWTのFrame同様)|
+|**JFrame.HIDE_ON_CLOSE**|ウィンドウを隠す(Swingの標準挙動)|
+|**JFrame.DISPOSE_ON_CLOSE**|ウィンドウ破棄後、アプリケーション終了|
+|**JFrame.EXIT_ON_CLOSE**|ウィンドウ破棄後、アプリケーション終了|
+下二つは同じ挙動に思えるが、どう違うのだろうか。  
+
 
 <a name="practicaluseGUIJavaSwingBibliography"></a>
 <details><summary>参考文献</summary>
