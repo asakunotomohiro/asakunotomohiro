@@ -2,7 +2,7 @@ import javax.swing.*;
 
 class dispose_on_close挙動確認jframe {
 	public static void main(String[] args){
-		JFrame frame = new JFrame ( "GUI dispose_on_closeメソッド確認" );
+		JFrame frame = new JFrame ( "GUI dispose_on_close引数挙動確認" );
 
 		frame.setDefaultCloseOperation( JFrame.DISPOSE_ON_CLOSE );
 

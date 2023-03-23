@@ -234,10 +234,10 @@ $ ps -ef | grep gui
 $
 ```
 
-Swingの標準ではプログラム本体まで終了することはできないが、挙動を変えるメソッドが用意されている。  
+Swingの標準ではプログラム本体まで終了することはできないが、挙動を変えるメソッド(**setDefaultCloseOperation**)が用意されている。  
 
-|挙動変更メソッド|動作|
-|----------------|----|
+|挙動変更引数|動作|
+|------------|----|
 |**JFrame.DO_NOTHING_ON_CLOSE**|何もしない(AWTのFrame同様)|
 |**JFrame.HIDE_ON_CLOSE**|ウィンドウを隠す(Swingの標準挙動)|
 |**JFrame.DISPOSE_ON_CLOSE**|ウィンドウ破棄後、アプリケーション終了|
@@ -245,7 +245,7 @@ Swingの標準ではプログラム本体まで終了することはできない
 
 下二つは同じ挙動に思えるが、どう違うのだろうか。  
 
-以下、**DISPOSE_ON_CLOSE**メソッドの挙動確認用プログラム。
+以下、**DISPOSE_ON_CLOSE**引数の挙動確認用プログラム。
 ```terminal
 import javax.swing.*;
 
@@ -264,7 +264,7 @@ class dispose_on_close挙動確認jframe {
 ※終了直前に**WINDOW_CLOSED**イベント通知後にアプリケーション終了する。  
 完全に終了するまで時間がかかる。  
 
-以下、**EXIT_ON_CLOSE**メソッドの挙動確認用プログラム。
+以下、**EXIT_ON_CLOSE**引数の挙動確認用プログラム。
 ```terminal
 import javax.swing.*;
 
@@ -282,6 +282,29 @@ class exit_on_close挙動確認jframe {
 ```
 ※終了直前に**System.exit()**を呼び出し、アプリケーション終了する。  
 そのため、一瞬で完全に終了する。  
+
+以下、**EXIT_ON_CLOSE**引数と同等の挙動確認用プログラム。
+```terminal
+import java.awt.event.*;
+import javax.swing.*;
+
+class window_closingイベント挙動確認jframe {
+	public static void main(String[] args){
+		JFrame frame = new JFrame ( "GUI window_closingイベント挙動確認" );
+
+		frame.addWindowListener( new WindowAdapter() {
+			public void windowClosing( WindowEvent e ) {
+                // ウィンドウの終了ボタンクリックにより、ここの処理が呼び出される。
+				System.exit( 0 );	// プログラム終了処理。
+			}
+		});
+
+		frame.setSize( 400, 300 );	// ウィンドウの大きさ
+		frame.setVisible( true );	// ウィンドウの可視化
+	}
+}
+```
+こちらのほうが終了処理を細かく制御できる。  
 
 
 <a name="practicaluseGUIJavaSwingBibliography"></a>

@@ -2,7 +2,7 @@ import javax.swing.*;
 
 class exit_on_close挙動確認jframe {
 	public static void main(String[] args){
-		JFrame frame = new JFrame ( "GUI exit_on_closeメソッド確認" );
+		JFrame frame = new JFrame ( "GUI exit_on_close引数挙動確認" );
 
 		frame.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
 
