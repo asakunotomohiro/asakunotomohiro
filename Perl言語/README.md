@@ -17167,13 +17167,56 @@ sub widget() {
   * 上辺  
 
 
-プログラム例は、[キャンバスウィジェット](#practicaluseTkwidgetscompendiumnormalcanvas)・[テキストウィジェット](#practicaluseTkwidgetscompendiumnormaltext)・[タイルフレームロールウィジェット](#practicaluseTkwidgetscompendiumnormaltiler)・[笊リストウィジェット](#practicaluseTkwidgetscompendiumnormaltlist)に今回のウィジェットを利用している。  
+プログラム例は、[~~キャンバスウィジェット~~](#practicaluseTkwidgetscompendiumnormalcanvas)・[~~テキストウィジェット~~](#practicaluseTkwidgetscompendiumnormaltext)・[~~タイルフレームロールウィジェット~~](#practicaluseTkwidgetscompendiumnormaltiler)・[~~笊リストウィジェット~~](#practicaluseTkwidgetscompendiumnormaltlist)に今回のウィジェットを利用している。  
+
+以下、[読み専用テキストウィジェット](#practicaluseTkwidgetscompendiumnormalrotext)を土台としたプログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::ROText;
+use Cwd;
+use utf8;	←☆扱いが難しい。
+
+sub widget() {
+	my $currentDir = getcwd();
+	my $mw = MainWindow->new();
+	$mw->title("読み取り専用テキストウィジェットにスクロールバーメソッド追加(usePack)");
+
+	# 以下、ウィジェット生成。
+	my @files = glob "$currentDir/*md";
+	my $scroll = $mw->Scrolled( 'ROText',	# スクロールバーに読み取り専用テキストウィジェットを採用。
+						-scrollbars => 'e',	# 右辺に垂直方向のスクロールバーをつける。
+					)->pack(
+						-fill => 'both',	←☆(ROTextウィジェットを外側のウィンドウに対して)x,y方向に広げる。
+						-expand => 1,	←☆(ROTextウィジェットを外側のウィンドウに対して)空き領域まで広げる。
+					);
+	$scroll->Subwidget('yscrollbar')->configure(	# 個別設定は、複合ウィジェットとして扱う。
+					-jump => 1,	# スクロールバー移動後に描写する(正確には、マウスでスライダ移動後にマウスを離した直後に描写する)
+								#	デフォルトは0で、移動中も常に描写する。
+					-relief => 'groove',	# ウィジェットの枠変更。
+					-troughcolor => 'green',	# トラフの色変更(片方だけの変更は無理なようだ)。
+				);
+	open my $filefh, '<:utf8', $files[0] or die "$files[0]のファイルオープン失敗($!)";
+	while( <$filefh> ) {
+		chomp;
+		$scroll->insert('end', $_ . "\n");	←☆今回のウィジェットに文字列を末尾から押し込む。
+	}
+	close $filefh;
+
+	MainLoop;
+}
+&widget();
+```
+スクロールバーメソッド利用は、簡単に実装できる(その分、複雑な挙動制御はできない)。  
+※コールバックの使い方が分からない。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscrolledoption"></a>
 ##### スクロールバーウィジェット-オプション
+書籍内容と大分[異なる](https://metacpan.org/dist/Tk/view/pod/Scrolled.pod)。  
+存在しないオプションが多い。  
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
