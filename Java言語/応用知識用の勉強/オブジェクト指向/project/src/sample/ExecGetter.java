@@ -5,7 +5,7 @@ import java.time.LocalDate;
 public class ExecGetter {
 	/* ゲッターの使い方。	*/
 	public static void main(String[] args) {
-		Product pl = new Product (
+		Product p3 = new Product (
 					3,
 					9784877834906L,
 					"Java GUIプログラミング",
@@ -13,7 +13,7 @@ public class ExecGetter {
 					LocalDate.of(2020, 7, 10),
 					true
 				);
-		System.out.println(pl.getNumber());	// 3
-		System.out.println(pl.getPrice());	// 3200
+		System.out.println(p3.getNumber());	// 3
+		System.out.println(p3.getPrice());	// 3200
 	}
 }
