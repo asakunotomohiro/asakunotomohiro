@@ -17287,8 +17287,9 @@ TODO: コールバックでのスクロールバー移動を調べる。
 
 <a name="practicaluseTkwidgetscompendiumnormalscrolledoption"></a>
 ##### スクロールバーウィジェット-オプション
-書籍内容と大分[異なる](https://metacpan.org/dist/Tk/view/pod/Scrolled.pod)。  
-存在しないオプションが多い。  
+[Scrolled](https://metacpan.org/dist/Tk/view/pod/Scrolled.pod)メソッドは、[Scrollbar](https://metacpan.org/dist/Tk/view/pod/Scrollbar.pod)とオプションが異なるため、実装時には気をつけること。  
+~~存在しないオプションが多い~~。  
+[うぶんちゅ](https://manpages.ubuntu.com/manpages/trusty/man3/Tk::Scrollbar.3pm.html)も記載内容は同じようだ。  
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  

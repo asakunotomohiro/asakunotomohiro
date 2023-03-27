@@ -75,7 +75,7 @@ sub asakunoGUIWidget() {
 			);
 	$yscrollbar->configure(	# 垂直方向のスクロールバのみに影響する。
 				#-command => ['yview' => $text],	# スクロールバークリック時の動作設定。
-				-command => [\&textchange_yscrollbar_textButton, '第1引数', \$textButton, ],	# スクロールバークリック時の動作設定。
+				-command => [\&textchange_yscrollbar_textButton, '第1引数', \$textButton, \$yscrollbar, ],	# スクロールバークリック時の動作設定。
 			);
 	$xscrollbar->pack(
 			-fill => 'x',
@@ -105,9 +105,14 @@ sub asakunoGUIWidget() {
 	open my $filefh, '<:utf8', $files[0] or die "$files[0]のファイルオープン失敗($!)";
 	while( <$filefh> ) {
 		chomp;
-		$text->insert('end', $_ . "\n");#	←☆今回のウィジェットに文字列を末尾から押し込む。
+		$text->insert('end', $_ . "\n");	# 今回のウィジェットに文字列を末尾から押し込む。
 	}
 	close $filefh;
+
+	#失敗	$yscrollbar->set(0, 0.5);
+	#失敗	$yscrollbar->identify(0, 0.5);
+	#失敗	$yscrollbar->fraction(0, 0.5);
+	#失敗	$yscrollbar->delta(0, 0.5);
 
 	MainLoop;
 	say "終了。";	# exit終了になるため、出力されない。
@@ -116,7 +121,7 @@ sub asakunoGUIWidget() {
 
 sub textchange_yscrollbar_textButton() {
 	# 垂直方向のスクロールバークリックにより、テキストボタンの文字列変更用関数。
-	my ($oneArg, $textButton, $string, $move, $tmp, $hoge, ) = @_;
+	my ($oneArg, $textButton, $yscroll, $string, $move, $tmp, $hoge, ) = @_;
 	say "引数1：$oneArg";
 	say "引数2：$textButton";
 	say "文字列：$string";
@@ -124,6 +129,13 @@ sub textchange_yscrollbar_textButton() {
 	say "tmp：$tmp";
 	say "hoge：$hoge";
 	$$textButton = decode('utf8', $asakuno);	# ボタンの文字列変更。
+	my ($first, $last) = $$yscroll->get();
+	say "first：$first";
+	say "last：$last";
+	#失敗	$$yscroll->set($first, $last);
+	#失敗	$$yscroll->delta($first, $last);
+	#失敗	$$yscroll->fraction($first, $last);
+	$$yscroll->set($first, $last);
 }
 
 
