@@ -13,7 +13,7 @@ public class ExecGetter {
 					LocalDate.of(2020, 7, 10),
 					true
 				);
-		System.out.println(pl.getNumber());	// 現段階では何も設定してないため、0が出力される。
-		System.out.println(pl.getPrice());	// 	同上。
+		System.out.println(pl.getNumber());	// 3
+		System.out.println(pl.getPrice());	// 3200
 	}
 }

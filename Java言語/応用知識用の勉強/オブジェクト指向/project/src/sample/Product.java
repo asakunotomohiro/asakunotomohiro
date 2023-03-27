@@ -11,7 +11,14 @@ public class Product {
 	private boolean	stock;	// 在庫有無
 
     public Product(int number, long isbn, String book, int price, LocalDate date, boolean stock) {
-		// TODO Auto-generated constructor stub
+		// 以下、左辺がフィールド変数。右辺が引数。
+    	//	変数名が同名になっているため、フィールド変数に"this"をつける。
+    	this.number = number;
+    	this.isbn = isbn;
+    	this.book = book;
+    	this.price = price;
+    	this.date = date;
+    	this.stock = stock;
 	}
 
 	public int getNumber() {
