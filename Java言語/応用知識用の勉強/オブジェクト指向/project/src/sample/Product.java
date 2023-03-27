@@ -10,28 +10,39 @@ public class Product {
 	private LocalDate	date;	// 発売日
 	private boolean	stock;	// 在庫有無
 
-    public int getNumber() {
-		return number;
+    public Product(int number, long isbn, String book, int price, LocalDate date, boolean stock) {
+		// 以下、左辺がフィールド変数。右辺が引数。
+    	//	変数名が同名になっているため、フィールド変数に"this"をつける。
+    	this.number = number;
+    	this.isbn = isbn;
+    	this.book = book;
+    	this.price = price;
+    	this.date = date;
+    	this.stock = stock;
+	}
+
+	public int getNumber() {
+		return number;	// フィールド変数を返却。
 	}
 
 	public long getIsbn() {
-		return isbn;
+		return isbn;	// フィールド変数を返却。
 	}
 
 	public String getBook() {
-		return book;
+		return book;	// フィールド変数を返却。
 	}
 
 	public int getPrice() {
-		return price;
+		return price;	// フィールド変数を返却。
 	}
 
 	public LocalDate getDate() {
-		return date;
+		return date;	// フィールド変数を返却。
 	}
 
 	public boolean isStock() {
-		return stock;
+		return stock;	// フィールド変数を返却。
 	}
 
 	public void setNumber(int number) {
