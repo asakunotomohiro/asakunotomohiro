@@ -316,6 +316,13 @@ staticは、**静的作成**の意味があり、プログラムの実行開始�
   * リテラル：プリミティブ型(既存の型)で宣言した変数に代入する値。  
   * インスタンス：クラス型で宣言した(フィールド)変数に代入する値。  
 
+<a name="practicaluseObjectorientation2Chapter_tostringMethod"></a>
+##### 2.toStringメソッドを使ってみる
+`toString`メソッドは、出力系メソッド(**println**・**print**・**printf**)から呼ばれるときに、自動呼び出しをする。  
+そのため、わざわざ明記する必要がない。  
+例）`public String toString() {`というメソッドを宣言していた場合、
+`Product p4 = new Product(〜〜〜);`にてインスタンス生成後、`System.out.println(p4);`として文字列を出力することができる。  
+
 
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>
@@ -357,7 +364,7 @@ Java版のオブジェクト指向本はこれしか持っていない。
       * 3.セッターの使い方  
     * 2.3 メソッドを追加する  
       * 1.toStringメソッドの作成  
-      * 2.toStringメソッドを使ってみる  
+      * 2.[toStringメソッドを使ってみる](#practicaluseObjectorientation2Chapter_tostringMethod)  
       * 3.メソッドを増やすには  
       * 4.メソッドを書いてみよう  
     * 2.4 まとめとテスト  

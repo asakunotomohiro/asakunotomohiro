@@ -69,6 +69,19 @@ public class Product {
 		this.stock = stock;
 	}
 
+	@Override	/* ←これはアノテーションという(9章で説明するそうだ)。	*/
+	public String toString() {
+		/*	このメソッドは、Eclipseの自動生成を使う。	*/
+		return "Product [number=" + number + ", isbn=" + isbn + ", book=" + book + ", price=" + price + ", date=" + date
+				+ ", stock=" + stock + "]";
+	}
+	
+	// 数量に応じた商品の総額を返す。
+	public int totalPrice(int  quantity ) {
+		int total = price * quantity;	// 価格x個数
+		return total;	// 結果を返す。
+	}
+
 	/**
      * @param args the command line arguments
      */

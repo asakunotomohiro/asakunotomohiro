@@ -20,6 +20,9 @@ public class Exec {
 				LocalDate.of(2007, 10, 1),
 				false
 			);
+		System.out.println(p1);
+		System.out.println(p1.getPrice());	// 1485	←☆単価。
+		System.out.println(p1.totalPrice(5));	// 7425	←☆単価*個数
 	}
 
 }
