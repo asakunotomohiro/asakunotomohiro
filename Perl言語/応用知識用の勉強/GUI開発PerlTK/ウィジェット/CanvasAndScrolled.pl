@@ -57,15 +57,7 @@ sub asakunoGUIWidget() {
 				-activebackground => 'blue',	# マウスオーバによるスクロールバーの色変更。
 				-activerelief => 'sunken',	# 描画方法を設定(どのように変わる？)。
 				-borderwidth => 100,	# 辺の太さ変更。
-				#-command => [ \&textchange_xscrollbar_textButton, $textButton, ],	関数を呼び出せない。
-				#-command => [ \&textchange_xscrollbar_textButton, \$textButton, ],	関数を呼び出せない。
-				#-command => [ &textchange_xscrollbar_textButton, $textButton, ],	関数を呼び出せるが、引数を渡せない。
-				#-command => [ &textchange_xscrollbar_textButton, \$textButton, ],	関数を呼び出せるが、引数を渡せない。
-				#-command => &textchange_xscrollbar_textButton,	関数を呼び出せるが、引数を渡せない。
-				#-command => \&textchange_xscrollbar_textButton,	関数を呼び出せない。
-				#-command => [ &textchange_xscrollbar_textButton, '引数渡し', ],	関数を呼び出せるが、引数を渡せない。
-				#-command => { $textButton = decode('utf8', 'スクロールバークリック') },	クリックせずとも呼び出されている(なぜ？)。
-				#-command => [ &textchange_xscrollbar_textButton, $textButton, ],	クリックせずとも呼び出せていた(ありえないぞ)。
+				-command => [\&textchange_xscrollbar_textButton, \$textButton, ],
 			);
 
 	MainLoop;
@@ -74,13 +66,11 @@ sub asakunoGUIWidget() {
 &asakunoGUIWidget(@ARGV);
 
 sub textchange_xscrollbar_textButton() {
-	# 水平方向のスクロールバークリックにより、テキストボタンの文字列変更用関数。
-	my ($xscroll, $textButton, $tmp, ) = @_;
-	say "scroll変数：$xscroll";
-	say "ボタンのテキスト：$textButton";
-	say "tmp：$tmp";
-	#$textButton = decode('utf8', $asakuno);	# ボタンの文字列変更。
-	$$textButton = decode('utf8', 'スクロールバークリック');	# ボタンの文字列変更。
+	# 水平方向のスクロールバークリック&ドラッグにより、テキストボタンの文字列変更用関数。
+	my ( $textButton, $tmp, ) = @_;
+	say "ボタンのテキスト：$textButton";	# SCALAR(0x15391e810)
+	say "tmp：$tmp";	# moveto
+	$$textButton = decode('utf8', $asakuno);	# ボタンの文字列変更。
 }
 
 

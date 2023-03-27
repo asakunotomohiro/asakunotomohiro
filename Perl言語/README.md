@@ -17130,6 +17130,7 @@ sub widget() {
 #### スクロールバーウィジェット
 様式：
 `$mainWindow->Scrolled(ウィジェット, -scrollbars => 座標位置, オプションなど );`  
+※使う場合、最初に**pack**しておくこと(そうしなければ他のウィジェットに隠れてしまい、動かせなくなる)。  
 
 本ウィジェットは、ウィジェットの内容を一度に表示できない場合に用いられる。  
 水平方向もしくは垂直方向に動かしながら表示できる。  
@@ -17158,18 +17159,25 @@ sub widget() {
     これだけが唯一把握できていない。  
 
 * 設置可能な場所。  
-  以下を組み合わせることもできる。  
+  ※組み合わせ可能(2種類のみ)。  
+  　また、上下のどちらかを指定する場合は、先に宣言すること(`se`・`nw`など)。逆は不可(~~`es`~~・~~`wn`~~)。  
+  ※スクロールが必要な時にスクロールバーを表示する場合は、先頭に`o`をつける(`os`・`oe`・`ose`・`soe`・`osoe`など)。  
+  　スクロールバーウィジェットの場合の表示有無切り替えは、方法不明。  
   * 右辺  
     一般的。  
+    Scrolledメソッド(`scrollbars`)：`e`  
   * 下辺  
     一般的。  
+    Scrolledメソッド(`scrollbars`)：`s`  
   * 左辺  
+    Scrolledメソッド(`scrollbars`)：`w`  
   * 上辺  
+    Scrolledメソッド(`scrollbars`)：`n`  
 
 
-プログラム例は、[~~キャンバスウィジェット~~](#practicaluseTkwidgetscompendiumnormalcanvas)・[~~テキストウィジェット~~](#practicaluseTkwidgetscompendiumnormaltext)・[~~タイルフレームロールウィジェット~~](#practicaluseTkwidgetscompendiumnormaltiler)・[~~笊リストウィジェット~~](#practicaluseTkwidgetscompendiumnormaltlist)に今回のウィジェットを利用している。  
+プログラム例は、[キャンバスウィジェット(Scrolledメソッド)](#practicaluseTkwidgetscompendiumnormalcanvas)・[~~テキストウィジェット~~](#practicaluseTkwidgetscompendiumnormaltext)・[タイルフレームロールウィジェット(Scrolledメソッド)](#practicaluseTkwidgetscompendiumnormaltiler)・[笊リストウィジェット(Scrolledメソッド)](#practicaluseTkwidgetscompendiumnormaltlist)に今回のウィジェットを利用している。  
 
-以下、[読み専用テキストウィジェット](#practicaluseTkwidgetscompendiumnormalrotext)を土台としたプログラム例）
+以下、[読み専用テキストウィジェット](#practicaluseTkwidgetscompendiumnormalrotext)を土台とした簡易版(スクロールバーメソッド)プログラム例）
 ```perl
 use v5.24;
 use Tk;
@@ -17195,11 +17203,74 @@ sub widget() {
 								#	デフォルトは0で、移動中も常に描写する。
 					-relief => 'groove',	# ウィジェットの枠変更。
 					-troughcolor => 'green',	# トラフの色変更(片方だけの変更は無理なようだ)。
+					#-command => [\&commandFunc, ],
+					#失敗(エラー)-command => ['yview' => $commandFunc, ],	# スクロールバークリック時の動作設定。
+					-command => [\&commandFunc, 'hoge',],
 				);
 	open my $filefh, '<:utf8', $files[0] or die "$files[0]のファイルオープン失敗($!)";
 	while( <$filefh> ) {
 		chomp;
-		$scroll->insert('end', $_ . "\n");	←☆今回のウィジェットに文字列を末尾から押し込む。
+		$scroll->insert('end', $_ . "\n");	←☆読み取り専用テキストウィジェットに文字列を末尾から押し込む。
+	}
+	close $filefh;
+
+	MainLoop;
+}
+&widget();
+
+sub commandFunc() {
+	# 関数内でスクロールさせる処理が必須になる(やり方が不明なため、スクロールと連動させることができない)。
+	#say "arg：@_";	# arg：test scroll 1 pages	←☆wideキャラクタとのことだが？	カレントディレクトリに日本語名をつけているのが原因だ。
+	my ($onearg, $move, $tmp, ) = @_;
+	say "rotext：$onearg";	# hoge
+	say "textbox：$move";	# moveto
+	say "tmp：$tmp";	# 0.355872	←☆移動量？移動地点？
+}
+```
+スクロールバーメソッド利用は、簡単に実装できる(その分、複雑な挙動制御はできない)。  
+※コールバックの使い方が分からない。  
+
+以下、[読み専用テキストウィジェット](#practicaluseTkwidgetscompendiumnormalrotext)を土台とした複雑版(スクロールバーウィジェットの)プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::ROText;
+use Cwd;
+use utf8;	←☆扱いが難しい。
+
+sub widget() {
+	my $currentDir = getcwd();
+	my $mw = MainWindow->new();
+	$mw->title("読み取り専用テキストウィジェットにスクロールバーウィジェット追加(usePack)");
+
+	# 以下、ウィジェット生成。
+	my @files = glob "$currentDir/*md";
+	my $yscrollbar = $mw->Scrollbar(	# 垂直スクロールバーウィジェットの生成(スクロールバーのメソッドとは違う)。
+				)->pack(
+					-side => 'right',	# 右側に配置。
+					-fill => 'both',
+				);
+	my $readonlytext = $mw->ROText(
+				-yscrollcommand => ['set' => $yscrollbar],	# スクロールバーとの連動用オプション。
+			)->pack(
+					-fill => 'both',	←☆(ROTextウィジェットを外側のウィンドウに対して)x,y方向に広げる。
+					-expand => 1,	←☆(ROTextウィジェットを外側のウィンドウに対して)空き領域まで広げる。
+				);
+	$yscrollbar->configure(
+					-activebackground => 'red',	# トラフ・矢印のマウスオーバ時に色変更。
+					-activerelief => 'solid',	# マウスオーバ時にレリーフを変更。
+					-borderwidth => 10,	# 辺の太さ変更。
+					-command => ['yview' => $readonlytext],	# スクロールバークリック時の動作設定。
+				);
+	#$yscrollbar->pack(	←☆宣言時ではなく、後から設定することも可能(どちらも設定しない場合、有らぬところに作られる)。
+	#				-side => 'right',
+	#				-fill => 'both',
+	#			);
+
+	open my $filefh, '<:utf8', $files[0] or die "$files[0]のファイルオープン失敗($!)";
+	while( <$filefh> ) {
+		chomp;
+		$readonlytext->insert('end', $_ . "\n");	←☆読み取り専用テキストウィジェットに文字列を末尾から押し込む。
 	}
 	close $filefh;
 
@@ -17207,8 +17278,9 @@ sub widget() {
 }
 &widget();
 ```
-スクロールバーメソッド利用は、簡単に実装できる(その分、複雑な挙動制御はできない)。  
 ※コールバックの使い方が分からない。  
+
+TODO: コールバックでのスクロールバー移動を調べる。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
