@@ -10,7 +10,11 @@ public class Product {
 	private LocalDate	date;	// 発売日
 	private boolean	stock;	// 在庫有無
 
-    public int getNumber() {
+    public Product(int number, long isbn, String book, int price, LocalDate date, boolean stock) {
+		// TODO Auto-generated constructor stub
+	}
+
+	public int getNumber() {
 		return number;
 	}
 
