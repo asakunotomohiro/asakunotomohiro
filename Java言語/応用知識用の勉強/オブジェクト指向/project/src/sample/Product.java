@@ -3,49 +3,53 @@ package sample;
 import java.time.LocalDate;
 
 public class Product {
-	private String	number;	// 連番
-	private String	isbn;	// 管理番号
+	private int		number;	// 連番
+	private long	isbn;	// 管理番号
 	private String	book;	// 書籍名
 	private int		price;	// 価格
 	private LocalDate	date;	// 発売日
 	private boolean	stock;	// 在庫有無
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        // TODO code application logic here
-    }
-
-	public String getNumber() {
-		return number;
+    public Product(int number, long isbn, String book, int price, LocalDate date, boolean stock) {
+		// 以下、左辺がフィールド変数。右辺が引数。
+    	//	変数名が同名になっているため、フィールド変数に"this"をつける。
+    	this.number = number;
+    	this.isbn = isbn;
+    	this.book = book;
+    	this.price = price;
+    	this.date = date;
+    	this.stock = stock;
 	}
 
-	public String getIsbn() {
-		return isbn;
+	public int getNumber() {
+		return number;	// フィールド変数を返却。
+	}
+
+	public long getIsbn() {
+		return isbn;	// フィールド変数を返却。
 	}
 
 	public String getBook() {
-		return book;
+		return book;	// フィールド変数を返却。
 	}
 
 	public int getPrice() {
-		return price;
+		return price;	// フィールド変数を返却。
 	}
 
 	public LocalDate getDate() {
-		return date;
+		return date;	// フィールド変数を返却。
 	}
 
 	public boolean isStock() {
-		return stock;
+		return stock;	// フィールド変数を返却。
 	}
 
-	public void setNumber(String number) {
+	public void setNumber(int number) {
 		this.number = number;
 	}
 
-	public void setIsbn(String isbn) {
+	public void setIsbn(long isbn) {
 		this.isbn = isbn;
 	}
 
@@ -64,6 +68,31 @@ public class Product {
 	public void setStock(boolean stock) {
 		this.stock = stock;
 	}
+
+	@Override	/* ←これはアノテーションという(9章で説明するそうだ)。	*/
+	public String toString() {
+		/*	このメソッドは、Eclipseの自動生成を使う。	*/
+		return "Product [number=" + number + ", isbn=" + isbn + ", book=" + book + ", price=" + price + ", date=" + date
+				+ ", stock=" + stock + "]";
+	}
+	
+	// 数量に応じた商品の総額を返す。
+	public int totalPrice(int  quantity ) {
+		int total = price * quantity;	// 価格x個数
+		return total;	// 結果を返す。
+	}
+
+	/**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+    	/* 原則：最初に実行される処理はmainメソッドである。 */
+    	/*		そのため、どのような処理でもmainメソッドに記述する。
+    	 *		インスタンス生成処理は、専用のクラスを用意することで、他のクラスからも呼び出せるようにしておくのが吉。
+    	 *		※結局は別のクラスにインスタンス生成処理を記述する場合もmainメソッドに記述することになる。
+    	 **/
+        // TODO code application logic here
+    }
 }
 
 //vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=java noexpandtab:

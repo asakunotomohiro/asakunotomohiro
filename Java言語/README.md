@@ -213,6 +213,7 @@ $
 #### 第1章 クラスの作り方  
 オブジェクトとしてわかりやすいのは表のようだ。  
 
+<a name="practicaluseObjectorientation1Chapter_table"></a>
 |連番|管理番号|書籍名|価格|発売日|在庫有無|
 |----|--------|------|----|------|--------|
 |1|978-4-79806-500-7|新わかりやすいJava オブジェクト指向徹底解説 第2版|1,485円|2022/01/28|有り|
@@ -240,6 +241,7 @@ public class Product {
 これをフィールド変数という。  
 ※どうでもいいことだが、変数名やコメントなどの先頭がそろっていないのは気持ち悪いな。  
 オブジェクトとして管理するため、プログラムの中でずっと存在する(故意に破棄することもできるようだ)。  
+※フィールド変数をオブジェクトの属性(プロパティ)と呼び、代入値を属性値と表現する。  
 
 * クラスの基本機能。  
   * コンストラクタ  
@@ -253,21 +255,74 @@ public class Product {
 
 * クラスの作成手順  
   1. フィールド変数を持つだけのクラスを作る。  
-     引数とフィールド変数を同名にできるが、区別するためにフィールド変数側に**this**をつける(同名変数がない場合は不要)。  
-  1. コンストラクタを生成する。  
+     ※引数とフィールド変数を同名にできるが、区別するためにフィールド変数側に[**this**](#practicaluseObjectorientation2Chapter_whatthis)をつける(同名変数がない場合は不要)。  
+  1. コンストラクタからインスタンスを生成する。  
   1. ゲッター・セッターを生成する。  
      Eclipseの出力順序：**First getters, then setters**を選ぶ。  
 
 ※フィールド変数を作成した場合、それ以外のゲッター・セッターは自動生成してくれるはずだが、エディタではそれが不可能。  
 そのため、使うのは大分先になるだろうと思っていた~~[NetBeans IDE](https://www.oracle.com/jp/tools/technologies/netbeans-ide.html)~~ [Eclipse](https://www.eclipse.org/downloads/)を使うことにする。  
+GUI開発(Swing)で使うのは大分先だと宣言したばかりなのに、、、(エディタを使いこなす技術力がなくて悲しい)。  
 **Download AArch64**
 というのがAppleシリコン向けだと思う(で、これは日本語化できないようだ)。  
-GUI開発(Swing)で使うのは大分先だと宣言したばかりなのに、、、(エディタを使いこなす技術力がなくて悲しい)。  
 
 ※メソッドに**static**をつけない。  
 staticは、**静的作成**の意味があり、プログラムの実行開始前にあらかじめメモリ配置をしておくことを指す。  
 そのため、メソッドには不要だが、main関数は必須となる(必ず呼ばれる関数は事前に作っておく必要があるため)。  
 また、オブジェクトは動的生成をするため、staticをつけるのは御法度になる(同じ理由でフィールド変数にもstaticをつけない)。  
+
+※フィールド変数には**private**をつける。  
+直接変数値を書き換えられるより、段階を踏むことにより、後から変更が生じた場合も元の編集箇所だけの修正で済む。  
+直接代入している場合は、利用箇所をすべて探し出す必要があり、バグを生じさせてしまう。  
+
+
+<a name="practicaluseObjectorientation2Chapter"></a>
+#### 第2章 インスタンスの作り方と使い方  
+クラスをコピーして作ったオブジェクトをインスタンスという。  
+そのインスタンス生成について説明する。  
+
+<a name="practicaluseObjectorientation2Chapter_instance"></a>
+* インスタンス生成  
+  以下の2種類を使う。  
+  * new演算子  
+    例）`new Product 〜〜`  
+  * コンストラクタ  
+    例）[上記の表](#practicaluseObjectorientation1Chapter\_table)に書き込んだ内容を**new**の引数に渡す。  
+    `new Product (1, 978-4-79806-500-7, 新わかりやすいJava オブジェクト指向徹底解説 第2版,,,)`  
+
+<a name="practicaluseObjectorientation2Chapter_whatthis"></a>
+* thisとは。  
+  **this == このクラスのオブジェクト**  
+  引数とフィールド変数を紐付けるためにも同名が望ましい。  
+  違う名前を使う場合は、わざわざ**this**をつける必要はない。  
+  しかし、混乱を防ぐためにも同じにした方がいいようだ。  
+
+<a name="practicaluseObjectorientation2Chapter_whatconstructor"></a>
+* コンストラクタとは。  
+  * new演算子と一緒に使う(引数として渡す値がコンストラクタ)。  
+  * クラス名と同名。  
+  * 戻り値型は不要(メソッドではないため)。  
+  * フィールド変数に初期値設定のために存在する。  
+
+<a name="instanceGenerationResultIsAssignedToClassTypeVariable"></a>
+作成したインスタンスはクラス型の変数に代入する。  
+様式：`型 変数 = new コンストラクタ`  
+例）`Product product = new Product(〜〜〜)`  
+
+※既存の型をプリミティブ型(基本データ型)と言い、新しい型をクラス型と表現する。  
+今回で言えば、Product型はクラス型である。  
+
+* 型で宣言した変数に代入する値の呼び方。  
+  * リテラル：プリミティブ型(既存の型)で宣言した変数に代入する値。  
+  * インスタンス：クラス型で宣言した(フィールド)変数に代入する値。  
+
+<a name="practicaluseObjectorientation2Chapter_tostringMethod"></a>
+##### 2.toStringメソッドを使ってみる
+`toString`メソッドは、出力系メソッド(**println**・**print**・**printf**)から呼ばれるときに、自動呼び出しをする。  
+そのため、わざわざ明記する必要がない。  
+例）`public String toString() {`というメソッドを宣言していた場合、
+`Product p4 = new Product(〜〜〜);`にてインスタンス生成後、`System.out.println(p4);`として文字列を出力することができる。  
+
 
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>
@@ -309,7 +364,7 @@ Java版のオブジェクト指向本はこれしか持っていない。
       * 3.セッターの使い方  
     * 2.3 メソッドを追加する  
       * 1.toStringメソッドの作成  
-      * 2.toStringメソッドを使ってみる  
+      * 2.[toStringメソッドを使ってみる](#practicaluseObjectorientation2Chapter_tostringMethod)  
       * 3.メソッドを増やすには  
       * 4.メソッドを書いてみよう  
     * 2.4 まとめとテスト  
