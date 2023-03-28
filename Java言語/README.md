@@ -247,6 +247,7 @@ Swingの標準ではプログラム本体まで終了することはできない
 
 下二つは同じ挙動に思えるが、どう違うのだろうか。  
 
+<a name="practicaluseGUIJavaSwing1Chapter_actionSpecification"></a>
 ウィンドウクローズの際の動作を指定する。  
 以下、**DISPOSE_ON_CLOSE**引数の挙動確認用プログラム。
 ```terminal
@@ -287,6 +288,7 @@ class exit_on_close挙動確認jframe {
 ※終了直前に**System.exit()**を呼び出し、アプリケーション終了する。  
 そのため、一瞬で完全に終了する。  
 
+<a name="practicaluseGUIJavaSwing1Chapter_onCloseEvent"></a>
 ウィンドウクローズ時のイベント。  
 以下、**EXIT_ON_CLOSE**引数と同等の挙動確認用プログラム。
 ```terminal
@@ -311,6 +313,7 @@ class window_closingイベント挙動確認jframe {
 ```
 こちらのほうが終了処理を細かく制御できる。  
 
+<a name="practicaluseGUIJavaSwing1Chapter_exitConfirmationDialogBox"></a>
 ウィンドウクローズ時の終了確認ダイアログボックス。  
 以下、ウィンドウクローズ時のwindowClosingイベントを拡張し、**EXIT_ON_CLOSE**引数と同等の挙動確認用プログラムを広げる。
 ```terminal
@@ -357,6 +360,7 @@ JFrameのアイコン化として、2種類ある。
   * 通常(デフォルト)：`JFrame.NORMAL`  
   * アイコン化：`JFrame.ICONIFIED`  
 
+以下、アイコン化のプログラム。
 ```java
 import javax.swing.*;
 
@@ -371,6 +375,51 @@ class iconifiedアイコン化jframe {
 }
 ```
 これで、ウィンドウ(このプログラム)がタスクバーのなかに潜む(アイコン化する)。  
+
+<a name="practicaluseGUIJavaSwing1Chapter_maximize"></a>
+JFrameの最大化は、3種類ある。  
+
+* 最大化。  
+  * 水平方向に最大化：`JFrame.MAXIMIZED_HORIZ`  
+  * 垂直方向に最大化：`JFrame.MAXIMIZED_VERT`  
+  * 画面全体に最大化：`JFrame.MAXIMIZED_BOTH`  
+
+また、上記3種類がすべてのOSで対応しているかは別問題になるため、別途調べる必要がある。  
+`isFrameStateSupported`メソッドにて、対応可否が判断できる。  
+
+以下、対応有無判断および最大化のプログラム。
+```java
+import javax.swing.*;
+import java.awt.*;	// Toolkit用のインポート。
+
+class maximized最大化jframe {
+	public static void main(String[] args){
+		JFrame frame = new JFrame ( "GUI maximized最大化jframe" );
+		frame.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );	// 即終了引数の処理。
+		frame.setSize( 400, 300 );	// ウィンドウの大きさ
+		frame.setVisible( true );	// ウィンドウの可視化
+
+		boolean maxframeHoriz = Toolkit.getDefaultToolkit().isFrameStateSupported( JFrame.MAXIMIZED_HORIZ );
+		boolean maxframeVert = Toolkit.getDefaultToolkit().isFrameStateSupported( JFrame.MAXIMIZED_VERT );
+		boolean maxframeBoth = Toolkit.getDefaultToolkit().isFrameStateSupported( JFrame.MAXIMIZED_BOTH );
+		if( maxframeHoriz == true ) {
+			System.out.println("水平方向に最大化はサポートあり。");
+			frame.setExtendedState( JFrame.MAXIMIZED_HORIZ );
+		}
+		else if( maxframeVert == true ) {
+			System.out.println("垂直方向に最大化はサポートあり。");
+			frame.setExtendedState( JFrame.MAXIMIZED_VERT );
+		}
+		else if( maxframeBoth == true ) {
+			System.out.println("画面全体に最大化はサポートあり。");	←☆私の環境ではこれが動いた(要は、上記2つは未対応)。
+			frame.setExtendedState( JFrame.MAXIMIZED_BOTH );
+		}
+		else{
+			System.out.println("不明なエラー。");
+		}
+	}
+}
+```
 
 
 <a name="practicaluseGUIJavaSwingBibliography"></a>
@@ -387,11 +436,11 @@ class iconifiedアイコン化jframe {
 * 目次(JavaGUIプログラミング JavaSE6対応 Vol.1)  
  * 第1章 ウィンドウ（JFrame）  
     * 1-1 最も簡単なGUIアプリケーション  
-    * 1-2 ウィンドウクローズの際の動作を指定する  
-    * 1-3 ウィンドウクローズ時のイベント  
-    * 1-4 ウィンドウクローズ時の終了確認ダイアログボックス  
+    * 1-2 [ウィンドウクローズの際の動作を指定する](#practicaluseGUIJavaSwing1Chapter_actionSpecification)  
+    * 1-3 [ウィンドウクローズ時のイベント](#practicaluseGUIJavaSwing1Chapter_onCloseEvent)  
+    * 1-4 [ウィンドウクローズ時の終了確認ダイアログボックス](#practicaluseGUIJavaSwing1Chapter_exitConfirmationDialogBox)  
     * 1-5 [JFrameのアイコン化](#practicaluseGUIJavaSwing1Chapter_iconize)  
-    * 1-6 JFrameの最大化  
+    * 1-6 [JFrameの最大化](#practicaluseGUIJavaSwing1Chapter_maximize)  
     * 1-7 WindowEventとWindowListener  
     * 1-8 シャットダウンフック  
     * 1-9 コンポーネントの 位置の変更・サイズの変更・占有矩形の変更  
