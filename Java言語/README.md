@@ -116,7 +116,7 @@ $
 
 <a name="algorithmGUIHelloWorld"></a>
 ### GUI版ハローワールドプログラム
-Swing版のGUIハローワールド。  
+[GUI/Swing版](#practicaluseGUIJavaSwing)のハローワールド。  
 
 以下、そのプログラム。
 ```java
@@ -247,6 +247,7 @@ Swingの標準ではプログラム本体まで終了することはできない
 
 下二つは同じ挙動に思えるが、どう違うのだろうか。  
 
+ウィンドウクローズの際の動作を指定する。  
 以下、**DISPOSE_ON_CLOSE**引数の挙動確認用プログラム。
 ```terminal
 import javax.swing.*;
@@ -266,6 +267,7 @@ class dispose_on_close挙動確認jframe {
 ※終了直前に**WINDOW_CLOSED**イベント通知後にアプリケーション終了する。  
 完全に終了するまで時間がかかる。  
 
+ウィンドウクローズの際の動作を指定する。  
 以下、**EXIT_ON_CLOSE**引数の挙動確認用プログラム。
 ```terminal
 import javax.swing.*;
@@ -285,6 +287,7 @@ class exit_on_close挙動確認jframe {
 ※終了直前に**System.exit()**を呼び出し、アプリケーション終了する。  
 そのため、一瞬で完全に終了する。  
 
+ウィンドウクローズ時のイベント。  
 以下、**EXIT_ON_CLOSE**引数と同等の挙動確認用プログラム。
 ```terminal
 import java.awt.event.*;
@@ -308,6 +311,67 @@ class window_closingイベント挙動確認jframe {
 ```
 こちらのほうが終了処理を細かく制御できる。  
 
+ウィンドウクローズ時の終了確認ダイアログボックス。  
+以下、ウィンドウクローズ時のwindowClosingイベントを拡張し、**EXIT_ON_CLOSE**引数と同等の挙動確認用プログラムを広げる。
+```terminal
+import java.awt.event.*;
+import javax.swing.*;
+
+public class dialog_In_window_closingEvent4jframe extends JFrame {
+	public static void main(String[] args){
+		new dialog_In_window_closingEvent4jframe ( "GUI window_closingイベント挙動確認(ダイアログにて終了確認)" );
+            // この引数値(文字列)がウィンドウのタイトルバーにそのまま表示される。
+	}
+
+	public dialog_In_window_closingEvent4jframe( String title ) {
+		super( title );	// 今回作成したプログラムをスーパクラス(JFrame)と同じにしている。
+                        //  第1引数は、ウィンドウのタイトルバーに表示する文字列。
+		setDefaultCloseOperation( JFrame.DO_NOTHING_ON_CLOSE );	// ダイアログボックスで「いいえ」を選んだ場合、何もしないようにしている。
+		addWindowListener( new WindowClosing() );	// 
+		setSize( 400, 300 );	// ウィンドウの大きさ
+		setVisible( true );	// ウィンドウの可視化
+	}
+
+	class WindowClosing extends WindowAdapter {
+		public void windowClosing( WindowEvent e ) {
+			int ans = JOptionPane.showConfirmDialog( dialog_In_window_closingEvent4jframe.this, "終了しますか？");	// 終了確認メッセージの出力。
+			if( ans == JOptionPane.YES_OPTION ) {
+                // 「はい」を選んだ場合の処理。
+				System.exit( 0 );
+			}
+		}
+
+	}
+}
+```
+警告：**dialog_In_window_closingEvent4jframe.java|4 error| 警告:[serial] 直列化可能なクラスdialog_In_window_closingEvent4jframeには、serialVersionUIDが定義されていません**
+この警告を消すために試行錯誤したが、解決せず(実行できないと思っていたが、警告なので一応動く)。  
+クラス名の長さは無関係だった(とはいえ、長いのは迷惑だよね)。  
+
+TODO: この警告が何かを調べること。  
+
+<a name="practicaluseGUIJavaSwing1Chapter_iconize"></a>
+JFrameのアイコン化として、2種類ある。  
+
+* アイコン化。  
+  * 通常(デフォルト)：`JFrame.NORMAL`  
+  * アイコン化：`JFrame.ICONIFIED`  
+
+```java
+import javax.swing.*;
+
+class iconifiedアイコン化jframe {
+	public static void main(String[] args){
+		JFrame frame = new JFrame ( "GUI iconifiedアイコン化jframe" );
+		frame.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		frame.setVisible( true );
+
+		frame.setState( JFrame.ICONIFIED );	// アイコン化。
+	}
+}
+```
+これで、ウィンドウ(このプログラム)がタスクバーのなかに潜む(アイコン化する)。  
+
 
 <a name="practicaluseGUIJavaSwingBibliography"></a>
 <details><summary>参考文献</summary>
@@ -326,7 +390,7 @@ class window_closingイベント挙動確認jframe {
     * 1-2 ウィンドウクローズの際の動作を指定する  
     * 1-3 ウィンドウクローズ時のイベント  
     * 1-4 ウィンドウクローズ時の終了確認ダイアログボックス  
-    * 1-5 JFrameのアイコン化  
+    * 1-5 [JFrameのアイコン化](#practicaluseGUIJavaSwing1Chapter_iconize)  
     * 1-6 JFrameの最大化  
     * 1-7 WindowEventとWindowListener  
     * 1-8 シャットダウンフック  
