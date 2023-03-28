@@ -15069,7 +15069,7 @@ sub guiPlace() {
     * [ ] [オプションメニュー](#practicaluseTkwidgetscompendiumnormalmenuwidgetoption)  
   * [x] [ラベル](#practicaluseTkwidgetscompendiumnormallabel)2022/02/09  
   * [x] [エントリ](#practicaluseTkwidgetscompendiumnormalentry)2022/02/10  
-  * [ ] [スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)  
+  * [x] [スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)2023/03/28  
   * [x] [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)2022/02/17  
   * [ ] [リストボックス](#practicaluseTkwidgetscompendiumnormallistbox)  
   * [x] [テキスト](#practicaluseTkwidgetscompendiumnormaltext)2022/04/10  
@@ -17130,18 +17130,214 @@ sub widget() {
 #### スクロールバーウィジェット
 様式：
 `$mainWindow->Scrolled(ウィジェット, -scrollbars => 座標位置, オプションなど );`  
+※使う場合、最初に**pack**しておくこと(そうしなければ他のウィジェットに隠れてしまい、動かせなくなる)。  
 
-ウィジェットの説明。  
+本ウィジェットは、ウィジェットの内容を一度に表示できない場合に用いられる。  
+水平方向もしくは垂直方向に動かしながら表示できる。  
+
+写真(スクリーンショット)を掲載することが出来ないため、図で示す。  
+```text
+←-----|-----→
+```
+
+* 図の説明(もどき)  
+  * 矢印(**←→**)になっている部分が矢印を表す。  
+  * 横棒線(**-**)がトラフ(trough)と言われる窪んだ部分を表す。  
+  * 縦棒線(**|**)がスライダを表し、これをトラフ部分内で移動させる。  
+
+矢印かスライダを用いてスクロールするのだが、移動距離はウィジェットに依存する。  
+
+* 設置可能なウィジェット。  
+  ※これ以外にもあることだろう。  
+  * [テキストウィジェット](#practicaluseTkwidgetscompendiumnormaltext)  
+  * [リストボックスウィジェット](#practicaluseTkwidgetscompendiumnormallistbox)  
+  * [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)  
+  * [エントリ](#practicaluseTkwidgetscompendiumnormalentry)  
+  * [タイルフレームロール](#practicaluseTkwidgetscompendiumnormaltiler)  
+  * [階層構造](#practicaluseTkwidgetscompendiumnormalhierarchicalstructure)の列リストツリー  
+  * ghostview  
+    これだけが唯一把握できていない。  
+
+* 設置可能な場所。  
+  ※組み合わせ可能(2種類のみ)。  
+  　また、上下のどちらかを指定する場合は、先に宣言すること(`se`・`nw`など)。逆は不可(~~`es`~~・~~`wn`~~)。  
+  ※スクロールが必要な時にスクロールバーを表示する場合は、先頭に`o`をつける(`os`・`oe`・`ose`・`soe`・`osoe`など)。  
+  　スクロールバーウィジェットの場合の表示有無切り替えは、方法不明。  
+  * 右辺  
+    一般的。  
+    Scrolledメソッド(`scrollbars`)：`e`  
+  * 下辺  
+    一般的。  
+    Scrolledメソッド(`scrollbars`)：`s`  
+  * 左辺  
+    Scrolledメソッド(`scrollbars`)：`w`  
+  * 上辺  
+    Scrolledメソッド(`scrollbars`)：`n`  
+
+
+プログラム例は、[キャンバスウィジェット(Scrolledメソッド)](#practicaluseTkwidgetscompendiumnormalcanvas)・[~~テキストウィジェット~~](#practicaluseTkwidgetscompendiumnormaltext)・[タイルフレームロールウィジェット(Scrolledメソッド)](#practicaluseTkwidgetscompendiumnormaltiler)・[笊リストウィジェット(Scrolledメソッド)](#practicaluseTkwidgetscompendiumnormaltlist)に今回のウィジェットを利用している。  
+
+以下、[読み専用テキストウィジェット](#practicaluseTkwidgetscompendiumnormalrotext)を土台とした簡易版(スクロールバーメソッド)プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::ROText;
+use Cwd;
+use utf8;	←☆扱いが難しい。
+
+sub widget() {
+	my $currentDir = getcwd();
+	my $mw = MainWindow->new();
+	$mw->title("読み取り専用テキストウィジェットにスクロールバーメソッド追加(usePack)");
+
+	# 以下、ウィジェット生成。
+	my @files = glob "$currentDir/*md";
+	my $scroll = $mw->Scrolled( 'ROText',	# スクロールバーに読み取り専用テキストウィジェットを採用。
+						-scrollbars => 'e',	# 右辺に垂直方向のスクロールバーをつける。
+					)->pack(
+						-fill => 'both',	←☆(ROTextウィジェットを外側のウィンドウに対して)x,y方向に広げる。
+						-expand => 1,	←☆(ROTextウィジェットを外側のウィンドウに対して)空き領域まで広げる。
+					);
+	$scroll->Subwidget('yscrollbar')->configure(	# 個別設定は、複合ウィジェットとして扱う。
+					-jump => 1,	# スクロールバー移動後に描写する(正確には、マウスでスライダ移動後にマウスを離した直後に描写する)
+								#	デフォルトは0で、移動中も常に描写する。
+					-relief => 'groove',	# ウィジェットの枠変更。
+					-troughcolor => 'green',	# トラフの色変更(片方だけの変更は無理なようだ)。
+					#-command => [\&commandFunc, ],
+					#失敗(エラー)-command => ['yview' => $commandFunc, ],	# スクロールバークリック時の動作設定。
+					-command => [\&commandFunc, 'hoge',],
+				);
+	open my $filefh, '<:utf8', $files[0] or die "$files[0]のファイルオープン失敗($!)";
+	while( <$filefh> ) {
+		chomp;
+		$scroll->insert('end', $_ . "\n");	←☆読み取り専用テキストウィジェットに文字列を末尾から押し込む。
+	}
+	close $filefh;
+
+	MainLoop;
+}
+&widget();
+
+sub commandFunc() {
+	# 関数内でスクロールさせる処理が必須になる(やり方が不明なため、スクロールと連動させることができない)。
+	#say "arg：@_";	# arg：test scroll 1 pages	←☆wideキャラクタは、カレントディレクトリに日本語名をつけているのが原因だ。
+	my ($onearg, $move, $tmp, ) = @_;
+	say "rotext：$onearg";	# hoge
+	say "textbox：$move";	# moveto
+	say "tmp：$tmp";	# 0.355872	←☆移動量？移動地点？
+}
+```
+スクロールバーメソッド利用は、簡単に実装できる(その分、複雑な挙動制御はできない)。  
+※コールバックの使い方が分からない。  
+
+以下、[読み専用テキストウィジェット](#practicaluseTkwidgetscompendiumnormalrotext)を土台とした複雑版(スクロールバーウィジェットの)プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::ROText;
+use Cwd;
+use utf8;	←☆扱いが難しい。
+
+sub widget() {
+	my $currentDir = getcwd();
+	my $mw = MainWindow->new();
+	$mw->title("読み取り専用テキストウィジェットにスクロールバーウィジェット追加(usePack)");
+
+	# 以下、ウィジェット生成。
+	my @files = glob "$currentDir/*md";
+	my $yscrollbar = $mw->Scrollbar(	# 垂直スクロールバーウィジェットの生成(スクロールバーのメソッドとは違う)。
+				)->pack(
+					-side => 'right',	# 右側に配置。
+					-fill => 'both',
+				);
+	my $readonlytext = $mw->ROText(
+				-yscrollcommand => ['set' => $yscrollbar],	# スクロールバーとの連動用オプション。
+			)->pack(
+					-fill => 'both',	←☆(ROTextウィジェットを外側のウィンドウに対して)x,y方向に広げる。
+					-expand => 1,	←☆(ROTextウィジェットを外側のウィンドウに対して)空き領域まで広げる。
+				);
+	$yscrollbar->configure(
+					-activebackground => 'red',	# トラフ・矢印のマウスオーバ時に色変更。
+					-activerelief => 'solid',	# マウスオーバ時にレリーフを変更。
+					-borderwidth => 10,	# 辺の太さ変更。
+					-command => ['yview' => $readonlytext],	# スクロールバークリック時の動作設定。
+				);
+	#$yscrollbar->pack(	←☆宣言時ではなく、後から設定することも可能(どちらも設定しない場合、有らぬところに作られる)。
+	#				-side => 'right',
+	#				-fill => 'both',
+	#			);
+
+	open my $filefh, '<:utf8', $files[0] or die "$files[0]のファイルオープン失敗($!)";
+	while( <$filefh> ) {
+		chomp;
+		$readonlytext->insert('end', $_ . "\n");	←☆読み取り専用テキストウィジェットに文字列を末尾から押し込む。
+	}
+	close $filefh;
+
+	MainLoop;
+}
+&widget();
+```
+※コールバックの使い方が分からない。  
+
+TODO: コールバックでのスクロールバー移動を調べる。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalscrolledoption"></a>
 ##### スクロールバーウィジェット-オプション
+[Scrolled](https://metacpan.org/dist/Tk/view/pod/Scrolled.pod)メソッドは、[Scrollbar](https://metacpan.org/dist/Tk/view/pod/Scrollbar.pod)とオプションが異なるため、実装時には気をつけること。  
+[うぶんちゅ](https://manpages.ubuntu.com/manpages/trusty/man3/Tk::Scrollbar.3pm.html)も記載内容は同じようだ。  
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font  
+    * wraplength  
+    * anchor  
+    * justify  
+    * padx  
+    * pady  
+    * text  
+    * textvariable  
+    * underline  
+    * image  
+    * bitmap  
+    * relief  
+      ウィジェット枠の種類設定。  
+    * borderwidth  
+      ウィジェット枠の太さ設定。  
+    * highlightthickness  
+      ウィジェット枠の強調表示用太さ設定。  
+    * cursor  
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height  
+    * width  
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
+    * foreground  
+    * background  
+      ウィジェットの背景色設定。  
+    * highlightcolor  
+      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
+    * highlightbackground  
+      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
+    * activeforeground  
+    * activebackground  
+      マウスオーバー用背景色設定。  
+    * disabledforeground  
+    * state  
+    * takefocus  
+      フォーカス所持可否設定。  
+  * activerelief  
+  * command  
+  * elementborderwidth  
+  * jump  
+  * orient  
+  * repeatdelay  
+  * repeatinterval  
+  * troughcolor  
+
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
