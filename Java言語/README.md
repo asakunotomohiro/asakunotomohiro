@@ -441,6 +441,10 @@ public class simpleObject {
 そのため、利用機会はないと思うべし(もしその機会に恵まれた場合、欠陥があると思うべし)。  
 
 
+<a name="practicaluseObjectorientation4Chapter"></a>
+#### 第4章 インスタンスと参照
+
+
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>
 
@@ -457,7 +461,7 @@ Java版のオブジェクト指向本はこれしか持っていない。
 > Java8で登場したラムダ式やストリーム処理はもちろん、オブジェクトモデリングやrecordについての詳細な解説を新たに追加しました。  
 
 * 目次  
-  * 第1章 クラスの作り方  
+  * 第1章 [クラスの作り方](#practicaluseObjectorientation1Chapter)  
     * 1.1 オブジェクトとは  
       * 1.オブジェクトって何？  
       * 2.データの集まりをオブジェクトにする  
@@ -470,7 +474,7 @@ Java版のオブジェクト指向本はこれしか持っていない。
     * 1.3 まとめとテスト  
       * 1.まとめ  
       * 2.演習問題  
-  * 第2章 インスタンスの作り方と使い方  
+  * 第2章 [インスタンスの作り方と使い方](#practicaluseObjectorientation2Chapter)  
     * 2.1 インスタンスを作る  
       * 1.作成には new演算子とコンストラクタを使う  
       * 2.作成したインスタンスはクラス型の変数に代入する  
@@ -487,7 +491,7 @@ Java版のオブジェクト指向本はこれしか持っていない。
     * 2.4 まとめとテスト  
       * 1.まとめ  
       * 2.演習問題  
-  * 第3章 クラスの仕組み  
+  * 第3章 [クラスの仕組み](#practicaluseObjectorientation3Chapter)  
     * 3.1 他のクラスからのアクセスを制限する  
       * 1.privateとpublic  
       * 2.privateでもpublicでもないケース  
@@ -504,7 +508,7 @@ Java版のオブジェクト指向本はこれしか持っていない。
     * 3.4 まとめとテスト  
       * 1.まとめ  
       * 2.演習問題  
-  * 第4章 インスタンスと参照  
+  * 第4章 [インスタンスと参照](#practicaluseObjectorientation4Chapter)  
     * 4.1 参照とは  
       * 1.参照とその役割  
       * 2.参照を使う理由  
