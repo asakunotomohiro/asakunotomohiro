@@ -210,7 +210,7 @@ $
 
 
 <a name="practicaluseObjectorientation1Chapter"></a>
-#### 第1章 クラスの作り方  
+#### 第1章 クラスの作り方
 オブジェクトとしてわかりやすいのは表のようだ。  
 
 <a name="practicaluseObjectorientation1Chapter_table"></a>
@@ -256,6 +256,7 @@ public class Product {
 * クラスの作成手順  
   1. フィールド変数を持つだけのクラスを作る。  
      ※引数とフィールド変数を同名にできるが、区別するためにフィールド変数側に[**this**](#practicaluseObjectorientation2Chapter_whatthis)をつける(同名変数がない場合は不要)。  
+     ※**static**をつけずに作成する(これらを**インスタンスメンバ**と呼ぶ)。  
   1. コンストラクタからインスタンスを生成する。  
   1. ゲッター・セッターを生成する。  
      Eclipseの出力順序：**First getters, then setters**を選ぶ。  
@@ -277,7 +278,7 @@ staticは、**静的作成**の意味があり、プログラムの実行開始�
 
 
 <a name="practicaluseObjectorientation2Chapter"></a>
-#### 第2章 インスタンスの作り方と使い方  
+#### 第2章 インスタンスの作り方と使い方
 クラスをコピーして作ったオブジェクトをインスタンスという。  
 そのインスタンス生成について説明する。  
 
@@ -316,12 +317,128 @@ staticは、**静的作成**の意味があり、プログラムの実行開始�
   * リテラル：プリミティブ型(既存の型)で宣言した変数に代入する値。  
   * インスタンス：クラス型で宣言した(フィールド)変数に代入する値。  
 
+
 <a name="practicaluseObjectorientation2Chapter_tostringMethod"></a>
 ##### 2.toStringメソッドを使ってみる
 `toString`メソッドは、出力系メソッド(**println**・**print**・**printf**)から呼ばれるときに、自動呼び出しをする。  
 そのため、わざわざ明記する必要がない。  
 例）`public String toString() {`というメソッドを宣言していた場合、
 `Product p4 = new Product(〜〜〜);`にてインスタンス生成後、`System.out.println(p4);`として文字列を出力することができる。  
+
+
+<a name="practicaluseObjectorientation3Chapter"></a>
+#### 第3章 クラスの仕組み
+
+* private・public  
+  この2種類のように、制限をつけるキーワードをアクセス修飾子という。  
+  アクセス修飾子をつけない場合、規定の制限が自動付与される(同じパッケージ内で利用可能な制限がかかる)。
+  これをデフォルトアクセスまたは、パッケージアクセスという。  
+
+* private  
+  **private**が付いた変数は、他クラスから参照できないが、同じクラス内であれば自由に使える。  
+
+* public  
+  他クラスからでも使えるようにする(制限無し)。  
+  他のクラスで使えるものにつける(フィールド変数以外につけるのが一般なようだ)。  
+
+* カプセル化  
+  バラバラなデータとメソッドを1つにまとめること。  
+  公開情報の制限により、クラスをデザインすることで、独立性の高いプログラム部品を作ることにつながる(情報隠蔽を適切にすることにより、あとあとの変更にも強くなる)。  
+
+
+<a name="practicaluseObjectorientation3Chapter_HowMembersWork"></a>
+##### メンバの仕組み
+**static**を付けたメンバを**スタティックメンバ**(orクラスメンバor静的メンバ)と言う。  
+
+|\nメンバの名称|staticメンバ\nスタティック変数\nスタティックメソッド|インスタンスメンバ\nインスタンス変数\nインスタンスメソッド|
+|-----------|----|----|
+|メンバの名称|static付き|static無し|
+|メモリへのコピー|JVMが自動実行|プログラマがnew演算子で実施|
+|コピータイミング|プログラム実行前|プログラム実行中|
+|コピー回数|1回だけ|何回でも可能|
+|メソッド実行|いつでも実行可能|インスタンス生成後に実行可能|
+
+
+<a name="practicaluseObjectorientation3Chapter_overload"></a>
+##### オーバーロード
+オーバーロードとは、同名の機能違いを指す。  
+同じ目的のメソッドは同名にすることで、引数の違いから機能に幅を持たせるようにする。  
+
+以下、例）
+```java
+public void add() {	←☆これが元のメソッドの場合、
+    number++;
+}
+
+public void add(int val) {	←☆これがオーバーロードしたメソッドになる(引数に差がある)。
+    number += val;
+}
+```
+
+* 条件  
+  * 引数の数が違う。  
+  * 引数の型が違う。  
+  * (同数・同型でも)引数の並びが違う。  
+
+また、引数のないコンストラクタは、すべてのクラスに共通で最も基本のコンストラクタになるため、**オーバーロード推奨**の処理になる。  
+以下、その例）
+```java
+// 引数のないコンストラクタ
+public Product() {
+    // フィールド変数を後で決める時に作成する(しかし、引数無しコンストラクタは作成必須)。
+}
+```
+ただし、フィールド変数には、規定の初期値が自動代入される。  
+
+* 規定の初期値  
+  * **int**・**double**などの数値型変数：`0`or`0.0`  
+  * **boolean**型の変数：`false`  
+  * **String**やその他のオブジェクト型の変数：`null`  
+
+
+<a name="practicaluseObjectorientation3Chapter_simplificationConstructor"></a>
+##### thisによるコンストラクタの簡単化
+既存のコンストラクタがある場合、簡便用として冗長な記述を短くできる。  
+※**簡便用**とは、糖衣構文が正式名称であり、**シンタックスシュガー**([syntax](https://perldoc.jp/func/-f) [sugar](https://perldoc.jp/docs/perl/5.10.0/perlfunc.pod))が元になっている。  
+何より、簡便用という言葉はそもそも存在しないようだ・・・Perl言語を勉強したときに出てきたと思ったが、勘違いだったようだ。  
+
+以下、例）
+```java
+public Product(String one, int two, boolean three) {
+    // 大本のメソッド。
+    this.one = one;
+    this.two = two;
+    this.three = three;
+}
+
+public Product(String one, boolean three) {
+    // 引数を減らしたオーバーロードコンストラクタ
+    this(one, 123, three);
+}
+```
+大本がなければ、~~簡便用~~ 糖衣構文は使えない。  
+
+
+<a name="practicaluseObjectorientation3Chapter_defaultConstructor"></a>
+##### デフォルトコンストラクタ
+コンストラクタを定義しない場合、自動で作成される。  
+1つでもある場合は、自動作成されない。  
+
+以下、自動作成のコンストラクタを呼び出す。
+```java
+package sample;
+
+public class simpleObject {
+
+	public static void main(String[] args) {
+		simpleObject obj = new simpleObject();	// デフォルトコンストラクタ
+		System.out.println(obj);	// sample.simpleObject@251a69d7
+	}
+}
+```
+フィールド変数がある場合は、規定の初期値が代入される。  
+そもそもコンストラクタは通常自作する。  
+そのため、利用機会はないと思うべし(もしその機会に恵まれた場合、欠陥があると思うべし)。  
 
 
 <a name="practicaluseObjectorientationBibliography"></a>
@@ -375,15 +492,15 @@ Java版のオブジェクト指向本はこれしか持っていない。
       * 1.privateとpublic  
       * 2.privateでもpublicでもないケース  
       * 3.カプセル化とは  
-    * 3.2 メンバの仕組み  
+    * 3.2 [メンバの仕組み](#practicaluseObjectorientation3Chapter_HowMembersWork)  
       * 1.スタティックメンバとは  
       * 2.インスタンスメンバとは  
       * 3.インスタンスメンバとスタティックメンバの混在  
     * 3.3 コンストラクタの仕組み  
-      * 1.オーバーロード  
+      * 1.[オーバーロード](#practicaluseObjectorientation3Chapter_overload)  
       * 2.コンストラクタをオーバーロードする  
-      * 3.thisによるコンストラクタの簡単化  
-      * 4.デフォルトコンストラクタ  
+      * 3.[thisによるコンストラクタの簡単化](#practicaluseObjectorientation3Chapter_simplificationConstructor)  
+      * 4.[デフォルトコンストラクタ](#practicaluseObjectorientation3Chapter_defaultConstructor)  
     * 3.4 まとめとテスト  
       * 1.まとめ  
       * 2.演習問題  
