@@ -21,7 +21,22 @@ public class Product {
     	this.stock = stock;
 	}
 
-	public int getNumber() {
+    public Product() {
+		// オーバーロードのコンストラクタ(引数のないコンストラクタでもある)。
+    	//this.number = 999;
+    	//this.isbn = 999;
+    	this.book = "名称未設定";
+    	//this.price = 999;
+    	this.date = LocalDate.now();
+    	this.stock = false;
+	}
+
+    public Product(String fileName) {
+		// オーバーロードのコンストラクタ。
+    	//	引数のファイルから値を設定する(15章参照)。
+	}
+
+    public int getNumber() {
 		return number;	// フィールド変数を返却。
 	}
 

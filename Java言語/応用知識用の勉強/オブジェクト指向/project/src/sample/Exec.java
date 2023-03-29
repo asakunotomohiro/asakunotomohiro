@@ -23,6 +23,10 @@ public class Exec {
 		System.out.println(p1);
 		System.out.println(p1.getPrice());	// 1485	←☆単価。
 		System.out.println(p1.totalPrice(5));	// 7425	←☆単価*個数
+
+		Product p999 = new Product();	// オーバーロードしたコンストラクタを利用。
+		System.out.println(p999);	// Product [number=0, isbn=0, book=名称未設定, price=0, date=2023-03-29, stock=false]
+									//			値を代入していない変数の箇所は規定の初期値が代入されているのが確認できる。
 	}
 
 }
