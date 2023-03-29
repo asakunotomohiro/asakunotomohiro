@@ -419,6 +419,28 @@ public Product(String one, boolean three) {
 大本がなければ、~~簡便用~~ 糖衣構文は使えない。  
 
 
+<a name="practicaluseObjectorientation3Chapter_defaultConstructor"></a>
+##### デフォルトコンストラクタ
+コンストラクタを定義しない場合、自動で作成される。  
+1つでもある場合は、自動作成されない。  
+
+以下、自動作成のコンストラクタを呼び出す。
+```java
+package sample;
+
+public class simpleObject {
+
+	public static void main(String[] args) {
+		simpleObject obj = new simpleObject();	// デフォルトコンストラクタ
+		System.out.println(obj);	// sample.simpleObject@251a69d7
+	}
+}
+```
+フィールド変数がある場合は、規定の初期値が代入される。  
+そもそもコンストラクタは通常自作する。  
+そのため、利用機会はないと思うべし(もしその機会に恵まれた場合、欠陥があると思うべし)。  
+
+
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>
 
@@ -478,7 +500,7 @@ Java版のオブジェクト指向本はこれしか持っていない。
       * 1.[オーバーロード](#practicaluseObjectorientation3Chapter_overload)  
       * 2.コンストラクタをオーバーロードする  
       * 3.[thisによるコンストラクタの簡単化](#practicaluseObjectorientation3Chapter_simplificationConstructor)  
-      * 4.デフォルトコンストラクタ  
+      * 4.[デフォルトコンストラクタ](#practicaluseObjectorientation3Chapter_defaultConstructor)  
     * 3.4 まとめとテスト  
       * 1.まとめ  
       * 2.演習問題  
