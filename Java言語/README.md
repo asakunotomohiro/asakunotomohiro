@@ -396,6 +396,29 @@ public Product() {
   * **String**やその他のオブジェクト型の変数：`null`  
 
 
+<a name="practicaluseObjectorientation3Chapter_simplificationConstructor"></a>
+##### thisによるコンストラクタの簡単化
+既存のコンストラクタがある場合、簡便用として冗長な記述を短くできる。  
+※**簡便用**とは、糖衣構文が正式名称であり、**シンタックスシュガー**([syntax](https://perldoc.jp/func/-f) [sugar](https://perldoc.jp/docs/perl/5.10.0/perlfunc.pod))が元になっている。  
+何より、簡便用という言葉はそもそも存在しないようだ・・・Perl言語を勉強したときに出てきたと思ったが、勘違いだったようだ。  
+
+以下、例）
+```java
+public Product(String one, int two, boolean three) {
+    // 大本のメソッド。
+    this.one = one;
+    this.two = two;
+    this.three = three;
+}
+
+public Product(String one, boolean three) {
+    // 引数を減らしたオーバーロードコンストラクタ
+    this(one, 123, three);
+}
+```
+大本がなければ、~~簡便用~~ 糖衣構文は使えない。  
+
+
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>
 
@@ -454,7 +477,7 @@ Java版のオブジェクト指向本はこれしか持っていない。
     * 3.3 コンストラクタの仕組み  
       * 1.[オーバーロード](#practicaluseObjectorientation3Chapter_overload)  
       * 2.コンストラクタをオーバーロードする  
-      * 3.thisによるコンストラクタの簡単化  
+      * 3.[thisによるコンストラクタの簡単化](#practicaluseObjectorientation3Chapter_simplificationConstructor)  
       * 4.デフォルトコンストラクタ  
     * 3.4 まとめとテスト  
       * 1.まとめ  

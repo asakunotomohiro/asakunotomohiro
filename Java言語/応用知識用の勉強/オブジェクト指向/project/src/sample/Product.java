@@ -10,8 +10,25 @@ public class Product {
 	private LocalDate	date;	// 発売日
 	private boolean	stock;	// 在庫有無
 
+    public Product() {
+		// オーバーロードのコンストラクタ(引数のないコンストラクタでもある)。
+    	//	値を設定しない場合、規定の初期値が代入される。
+    	//this.number = 999;
+    	//this.isbn = 999;
+    	//this.book = "名称未設定";
+    	//this.price = 999;
+    	//this.date = LocalDate.now();
+    	//this.stock = false;
+	}
+
+    public Product(String fileName) {
+		// オーバーロードのコンストラクタ。
+    	//	引数のファイルから値を設定する(15章参照)。
+	}
+
     public Product(int number, long isbn, String book, int price, LocalDate date, boolean stock) {
-		// 以下、左辺がフィールド変数。右辺が引数。
+		// 規定のメソッドのつもり。
+    	// 以下、左辺がフィールド変数。右辺が引数。
     	//	変数名が同名になっているため、フィールド変数に"this"をつける。
     	this.number = number;
     	this.isbn = isbn;
@@ -21,19 +38,9 @@ public class Product {
     	this.stock = stock;
 	}
 
-    public Product() {
-		// オーバーロードのコンストラクタ(引数のないコンストラクタでもある)。
-    	//this.number = 999;
-    	//this.isbn = 999;
-    	this.book = "名称未設定";
-    	//this.price = 999;
-    	this.date = LocalDate.now();
-    	this.stock = false;
-	}
-
-    public Product(String fileName) {
+    public Product(int number, long isbn, LocalDate date) {
 		// オーバーロードのコンストラクタ。
-    	//	引数のファイルから値を設定する(15章参照)。
+    	this(number, isbn, "名称未設定", 0, date, false);
 	}
 
     public int getNumber() {
