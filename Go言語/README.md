@@ -67,17 +67,9 @@ $
 次に勉強を始めるときは、以下のバージョン以降になることだろう。
 ```go
 $ brew upgrade go
-Running `brew update --auto-update`...
-==> Auto-updated Homebrew!
-Updated 1 tap (homebrew/core).
-
-You have 63 outdated formulae installed.
-You can upgrade them with brew upgrade
-or list them with brew outdated.
-
-Warning: go 1.19.3 already installed
+Warning: go 1.20.2 already installed
 $ go version
-go version go1.19.3 darwin/amd64
+go version go1.20.2 darwin/arm64
 $
 ```
 
