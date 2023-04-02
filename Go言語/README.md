@@ -17,27 +17,28 @@
 [Go言語の記述の迷いどころについて](https://zenn.dev/nobonobo/articles/19c84c231aff46)  
 
 英語版で、[Learning Go](https://www.oreilly.com/library/view/learning-go/9781492077206/)が2021/03/02(?)に出版されている。  
-英語版を買う勇気が無い・・・日本語版が欲しい。数年後だろうな・・・。  
-それにしても[オライリージャパン](https://www.oreilly.co.jp/index.shtml)は、電子版をPDFなど自社販売にこだわっているが、英語版はKindle版など選択肢あるんだな。  
+英語版を買う勇気が無い・・・[日本語版](https://www.oreilly.co.jp/books/9784814400041/)が出るまで待ち、そして購入した。  
+それにしても[オライリージャパン](https://www.oreilly.co.jp/index.shtml)は、電子版をPDFなど自社販売にこだわっているが、英語版はKindle版がある。  
 
 
 <a name="algorithmDevelopmentEnvironment"></a>
 ## 開発環境
-できる限り`MacVim`を使うつもり。  
-開発規模が大きくなった場合、`Visual Studio Code(VSCode)`に逃げるかもしれない。  
+できる限り**MacVim**を使うつもり。  
+開発規模が大きくなった場合、[**Visual Studio Code**](https://code.visualstudio.com)[(VSCode)](https://github.com/go-delve/delve)に逃げるかもしれない。  
 そうならないように、Vimエディタの環境も整備していこうと思う。  
 
-保存時に[インポート](https://pkg.go.dev/golang.org/x/tools/cmd/goimports)の変更が行われるはずなのに、動かなくなった。  
-[フォーマット](https://pkg.go.dev/cmd/gofmt)も動かない。  
+vimエディタでの保存時に[インポート文](https://pkg.go.dev/golang.org/x/tools/cmd/goimports)の調整や[整形](https://pkg.go.dev/cmd/gofmt)を動かすには、[設定](https://github.com/mattn/vim-goimports)が必要になる。  
+※とりあえずは、[開発環境構築ファイル](./開発環境構築.md)を参照すること。  
 
 <a name="algorithmCheckTheStatusOfTheActualWorkingEnvironment"></a>
 <details><summary>実際に作業する環境の状況確認</summary>
 
 * 勉強環境。  
-  * 勉強環境のコンパイルバージョン：go1.17  
+  * 勉強環境のコンパイルバージョン：~~go1.17~~  
+  * 勉強環境のコンパイルバージョン：go1.20.2  
 ```terminal
 $ go version
-go version go1.17.1 darwin/amd64
+go version go1.20.2 darwin/arm64
 $
 ```
 
@@ -50,7 +51,7 @@ $
   * 文字区切り(行末記号)：波括弧`{}`の位置・要は改行(セミコロンなど行末に付けるものはない)  
     セミコロン`;`を付けても動く。  
   * インデント：タブ文字・波括弧`{}`の位置  
-    `gofmt -w`を使うこと(フォーマットが掛けられて保存される)。  
+    [goimports](./開発環境構築.md#howToUseTheGoargument_goimports)を使うこと(整形などされて保存される)。  
   * 標準の出力関数：
     `fmt.Print`(出力後の改行なし)
     `fmt.Println`(出力後の改行あり)
@@ -58,7 +59,7 @@ $
     `fmt.Printf`(書式付き出力)  
   * 単数行コメント方法：`//`  
   * 複数行コメント方法：`/* 〜 */`  
-  * デバッガ機能(デバッグ技法)：  
+  * デバッガ機能(デバッグ技法)：VSCode向けではあるが、[Delve](https://github.com/go-delve/delve)・[gopls](https://github.com/golang/tools/blob/master/gopls/README.md)などがある。  
 　　例）`gdb`・`perldebug`・`pdb`など。  
 
 <details><summary>Go環境のアップグレード実施</summary>
@@ -212,7 +213,7 @@ $
 <a name="algorithmHelloWorld"></a>
 ### ハローワールドプログラム
 
-以下、ビルド及び実行(`go build Goプログラムファイル`)。
+以下、ビルド及び実行(`go build プログラムファイル`)。
 ```terminal
 $ ll
 total 144
@@ -242,7 +243,7 @@ Hello World.
 $
 ```
 
-以下、ビルドと実行をまとめる(`go run Goプログラムファイル`)。
+以下、ビルドと実行をまとめる(`go run プログラムファイル`)。
 ```terminal
 $ ll
 total 144
@@ -700,7 +701,7 @@ func main() {
 |演算子|意味|備考|
 |------|----|----|
 |`&&`|論理積||
-|`||`|論理和||
+|`\|\|`|論理和||
 
 
 <a name="subConditional3"></a>
