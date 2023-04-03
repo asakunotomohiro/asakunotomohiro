@@ -254,11 +254,31 @@ ASIN：なし。
   　C.3.7　[include命令](#makefileOreilly19973107)  
   　C.3.8　[VPATH](#makefileOreilly19973108)  
 
+---
+<!-- 目次部分(リンクになるところ) -->
+<a id="learninggoOreilly20221010contents"></a>
+## [初めてのGo言語-目次](#learninggoOreilly9784814400041)
+参考ページは、[P16](#learninggoOreillyP16)のみ。  
+
 * [索引](#makefileOreilly39970701)  
 * [個人メモ](#memo2999)  
 
 ---
-## 3冊目以降
+<a id="learninggoOreilly20221010book"></a>
+## 参考書籍(3冊目)。
+書籍：初めてのGo言語  
+ISBN：978-4814400041  
+ASIN：なし。  
+著者：Jon Bodner  
+訳者：武舎 広幸  
+発行：2022/9/26 発売日  
+出版社：オライリージャパン  
+関連先URL：<https://www.oreilly.co.jp/books/9784814400041/>  
+形式：単行本  
+
+
+---
+## 4冊目以降
 書籍：  
 ISBN：  
 ASIN：  
@@ -819,6 +839,18 @@ $
 
 <a id="makefileOreilly19970701"></a>
 ### make 改訂版復刊にむけて
+
+
+---
+<a name="learninggoOreilly9784814400041"></a>
+## 書籍：**初めてのGo言語**
+
+<a id="learninggoOreillyP16"></a>
+### Go環境のセットアップ
+
+
+
+
 
 <a id="memo2999"></a>
 ### 個人メモ
