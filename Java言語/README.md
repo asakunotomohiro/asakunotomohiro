@@ -445,14 +445,45 @@ public class simpleObject {
 #### 第4章 インスタンスと参照
 参照とはポインタのこと？  
 
-プログラムをメモリに置く場所はコード領域。  
-ローカル変数をメモリに置く場所はスタック領域。  
-インスタンスをメモリに置く場所は**ヒープ領域**。  
-ヒープ領域に配置されたインスタンスは、メモリの位置を示す参照値が決まる。  
-変数に代入される値は、インスタンスではなく、インスタンスの参照値が代入される。  
-インスタンスの参照値と変数をJVMが紐付けさせることで、実際のインスタンスを扱うことができる。  
-参照値にする理由は、データ量が小さくできるため、処理速度を早くできる。  
+* メモリの配置場所  
+  * プログラム：コード領域。  
+  * ローカル変数：スタック領域。  
+  * インスタンス：**ヒープ領域**。  
+    ヒープ領域に配置されたインスタンスは、メモリの位置を示す参照値が決まる。  
+    変数に代入される値は、インスタンスではなく、インスタンスの参照値が代入される。  
+    インスタンスの参照値と変数をJVMが紐付けさせることで、実際のインスタンスを扱うことができる。  
+    参照値にする理由は、データ量が小さくできるため、処理速度を早くできる。  
 
+
+<a name="practicaluseObjectorientation4Chapter"></a>
+##### 参照を意識する
+
+以下、参照値が変数に代入されていることの確認。
+```java
+package sample;
+
+import java.time.LocalDate;
+
+public class Exec {
+	public static void main(String[] args) {
+		Product p1 = new Product(
+				999,				// number
+				9999999999999L,		// isbn
+				"名称未設定",			// book
+				12345,				// price
+				LocalDate.now(),	// date
+				false				// stock
+				);
+		System.out.println(p1);		// Product [number=999, isbn=9999999999999, book=名称未設定, price=12345, date=2023-04-03, stock=false]
+		Product p2 = p1;	// これは、値のコピーではなく参照値をコピーしている。
+		p2.setPrice(999);	// 値を変更する。
+		System.out.println(p1);	←☆p2の変数値を変更したはずが、p1の変数値まで変わっているのが確認できる(price)。
+				// Product [number=999, isbn=9999999999999, book=名称未設定, price=999, date=2023-04-03, stock=false]
+		System.out.println(p2);
+				// Product [number=999, isbn=9999999999999, book=名称未設定, price=999, date=2023-04-03, stock=false]
+	}
+}
+```
 
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>
