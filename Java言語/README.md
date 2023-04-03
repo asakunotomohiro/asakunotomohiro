@@ -454,10 +454,17 @@ public class simpleObject {
     インスタンスの参照値と変数をJVMが紐付けさせることで、実際のインスタンスを扱うことができる。  
     参照値にする理由は、データ量が小さくできるため、処理速度を早くできる。  
 
+* 参照値の変更可否  
+  * [ミュータブル](#practicaluseObjectorientation4Chapter_beAwareReferences_mutable)(**mutable**：変更可能)  
+    通常クラスは、フィールド変数値をいつでも変更可能。  
+  * [イミュータブル](#practicaluseObjectorientation4Chapter_beAwareReferences_immutable)(**immutable**：変更不可)  
+    フィールド変数値を変更不可にする(後から変更できないため、他メソッドに引き数値として渡す場合に使う)。  
 
-<a name="practicaluseObjectorientation4Chapter"></a>
+
+<a name="practicaluseObjectorientation4Chapter_beAwareReferences"></a>
 ##### 参照を意識する
 
+<a name="practicaluseObjectorientation4Chapter_beAwareReferences_mutable"></a>
 以下、参照値が変数に代入されていることの確認。
 ```java
 package sample;
@@ -508,15 +515,22 @@ public class ExecMethod {
 				// Product [number=2, isbn=9784866515434, book=もし世界が１つのクラスだったら, price=1848, date=2022-09-08, stock=true]
 	}
 	
-	public static void sub(Product arg) {
-		arg.setPrice(1848);
-		System.out.println(arg);
+	public static void sub(Product argP2) {
+		argP2.setPrice(1848);
+		System.out.println(argP2);
 				// Product [number=2, isbn=9784866515434, book=もし世界が１つのクラスだったら, price=1848, date=2022-09-08, stock=true]
 	}
 }
 ```
 **499**の値が**1848**に変わっているが、実際の業務ではさらに複雑なプログラムになるだろうから原因を突き止めるのは難しくなるだろう。  
 
+<a name="practicaluseObjectorientation4Chapter_beAwareReferences_immutable"></a>
+* イミュータブルクラスを作る方法。  
+  * セッターメソッドを作らない。  
+  * フィールド変数に**final**修飾子を付ける。  
+    値の設定後は、後から変更できないようにするため。  
+  * クラス宣言に**final**修飾子を付ける。  
+    クラス継承にて値の変更を防ぐため。  
 
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>

@@ -4,50 +4,52 @@ import java.time.LocalDate;
 
 /*
  * このファイルは、1章から3章で作ったプログラムをそのまま4章以降でも用いている。
+ * それを4章以降で変更しているため、プログラム内容は変わる。
  */
 
-public class Product {
-	private int		number;	// 連番
-	private long	isbn;	// 管理番号
-	private String	book;	// 書籍名
-	private int		price;	// 価格
-	private LocalDate	date;	// 発売日
-	private boolean	stock;	// 在庫有無
+public final class Product {
+	private final	int		number;	// 連番
+	private final	long	isbn;	// 管理番号
+	private final	String	book;	// 書籍名
+	private final	int		price;	// 価格
+	private final	LocalDate	date;	// 発売日
+	private final	boolean	stock;	// 在庫有無
+	// 上記フィールド変数は、適切なコンストラクタで値を代入されておく必要がある(適切なコンストラクタがない場合、コンパイルエラーになる)。
 
-    public Product() {
-		// オーバーロードのコンストラクタ(引数のないコンストラクタでもある)。
-    	//	値を設定しない場合、規定の初期値が代入される。
-    	//this.number = 999;
-    	//this.isbn = 999;
-    	//this.book = "名称未設定";
-    	//this.price = 999;
-    	//this.date = LocalDate.now();
-    	//this.stock = false;
-	}
+//	public Product() {	//The blank final field stock may not have been initialized
+//		// オーバーロードのコンストラクタ(引数のないコンストラクタでもある)。
+//		//	値を設定しない場合、規定の初期値が代入される。
+//		//this.number = 999;
+//		//this.isbn = 999;
+//		//this.book = "名称未設定";
+//		//this.price = 999;
+//		//this.date = LocalDate.now();
+//		//this.stock = false;
+//	}
 
-    public Product(String fileName) {
-		// オーバーロードのコンストラクタ。
-    	//	引数のファイルから値を設定する(15章参照)。
-	}
+//	public Product(String fileName) {
+//		// オーバーロードのコンストラクタ。
+//		//	引数のファイルから値を設定する(15章参照)。
+//	}
 
     public Product(int number, long isbn, String book, int price, LocalDate date, boolean stock) {
-		// 規定のメソッドのつもり。
-    	// 以下、左辺がフィールド変数。右辺が引数。
-    	//	変数名が同名になっているため、フィールド変数に"this"をつける。
-    	this.number = number;
-    	this.isbn = isbn;
-    	this.book = book;
-    	this.price = price;
-    	this.date = date;
-    	this.stock = stock;
+		// 規定のメソッド(フィールド変数にfinalが付いているため、ここで代入しなければ、他で値を設定できない)。
+		// 以下、左辺がフィールド変数。右辺が引数。
+		//	変数名が同名になっているため、フィールド変数に"this"をつける。
+		this.number = number;
+		this.isbn = isbn;
+		this.book = book;
+		this.price = price;
+		this.date = date;
+		this.stock = stock;
 	}
 
-    public Product(int number, long isbn, LocalDate date) {
+	public Product(int number, long isbn, LocalDate date) {
 		// オーバーロードのコンストラクタ。
-    	this(number, isbn, "名称未設定", 0, date, false);
+		this(number, isbn, "名称未設定", 0, date, false);
 	}
 
-    public int getNumber() {
+	public int getNumber() {
 		return number;	// フィールド変数を返却。
 	}
 
@@ -71,29 +73,30 @@ public class Product {
 		return stock;	// フィールド変数を返却。
 	}
 
-	public void setNumber(int number) {
-		this.number = number;
-	}
-
-	public void setIsbn(long isbn) {
-		this.isbn = isbn;
-	}
-
-	public void setBook(String book) {
-		this.book = book;
-	}
-
-	public void setPrice(int price) {
-		this.price = price;
-	}
-
-	public void setDate(LocalDate date) {
-		this.date = date;
-	}
-
-	public void setStock(boolean stock) {
-		this.stock = stock;
-	}
+	// セッターは作ってはならない。
+//	public void setNumber(int number) {
+//		this.number = number;
+//	}
+//
+//	public void setIsbn(long isbn) {
+//		this.isbn = isbn;
+//	}
+//
+//	public void setBook(String book) {
+//		this.book = book;
+//	}
+//
+//	public void setPrice(int price) {
+//		this.price = price;
+//	}
+//
+//	public void setDate(LocalDate date) {
+//		this.date = date;
+//	}
+//
+//	public void setStock(boolean stock) {
+//		this.stock = stock;
+//	}
 
 	@Override	/* ←これはアノテーションという(9章で説明するそうだ)。	*/
 	public String toString() {
