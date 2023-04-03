@@ -932,6 +932,24 @@ $
 ```
 goファイルを管理する`go.mod`を実行していないのが原因だろう。  
 
+以下、プロジェクト(`go.mod`)作成作業。
+```terminal
+$ ll
+total 16
+-rw-r--r--  1 asakunotomohiro  staff   74  4  4 00:01 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  199  4  3 23:40 test.go
+$ go mod init maketest-Golang	←☆プロジェクト作成。
+go: creating new go.mod: module maketest-Golang
+go: to add module requirements and sums:
+	go mod tidy
+$ ll
+total 24
+-rw-r--r--  1 asakunotomohiro  staff   32  4  4 00:02 go.mod	←☆これが必須(Gitでは管理対象外)。
+-rw-r--r--  1 asakunotomohiro  staff   74  4  4 00:01 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  199  4  3 23:40 test.go
+$
+```
+
 
 <a id="memo2999"></a>
 ### 個人メモ
