@@ -901,6 +901,36 @@ $
 バイナリファイルの実行まで含めて4種類のコマンドを実行する必要がある。  
 非常に煩わしいため、makefileを使う。  
 
+以下、作業失敗。
+```terminal
+$ ll
+total 16
+-rw-r--r--  1 asakunotomohiro  staff   74  4  3 23:56 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  199  4  3 23:40 test.go
+$ cat Makefile
+.DEFAULT_GOAL := build
+
+fmt:
+	go fmt
+.PHONY: fmt
+
+lint: fmt
+.PHONY: lint
+
+$ cat -n test.go
+     1	package main
+     2	
+     3	func main(   )    {
+     4	        	fmt.Println(    "Hello World."       )
+     5		       // 出力結果：Hello World.
+     6		}
+     7	
+     8	/* vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=go noexpandtab: */
+$ make	←☆ビルド対象ファイルが存在しないと言われて怒られた。
+make: *** No rule to make target `build'.  Stop.
+$
+```
+goファイルを管理する`go.mod`を実行していないのが原因だろう。  
 
 
 <a id="memo2999"></a>
