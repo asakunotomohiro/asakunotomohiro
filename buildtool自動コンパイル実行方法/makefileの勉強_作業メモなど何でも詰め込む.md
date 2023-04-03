@@ -847,8 +847,59 @@ $
 
 <a id="learninggoOreillyP16"></a>
 ### Go環境のセットアップ
+基本は統合開発環境(IDE)を使うと思うが、IDEを常時使えるとも限らない。  
+そのため、makefileを使うことも考慮に入れ、ここでやり方を説明する。  
 
-
+通常であれば、以下の手作業により、目的の結果は得られる。  
+```terminal
+$ ll
+total 8
+-rw-r--r--  1 asakunotomohiro  staff  199  4  3 23:40 test.go
+$ cat -n test.go	←☆整形されていないファイル。
+     1	package main
+     2	
+     3	func main(   )    {
+     4	        	fmt.Println(    "Hello World."       )
+     5		       // 出力結果：Hello World.
+     6		}
+     7	
+     8	/* vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=go noexpandtab: */
+$ go fmt test.go	←☆整形の未実施。
+test.go
+$ cat -n test.go
+     1	package main
+     2	
+     3	func main() {
+     4		fmt.Println("Hello World.")
+     5		// 出力結果：Hello World.
+     6	}
+     7	
+     8	/* vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=go noexpandtab: */
+$ goimports -l -w test.go	←☆インポートの整理(および整形)実施。
+test.go
+$ cat -n test.go
+     1	package main
+     2	
+     3	import "fmt"
+     4	
+     5	func main() {
+     6		fmt.Println("Hello World.")
+     7		// 出力結果：Hello World.
+     8	}
+     9	
+    10	/* vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=go noexpandtab: */
+$ go build test.go	←☆ビルド実施。
+$ ll
+total 3856
+-rwxr-xr-x  1 asakunotomohiro  staff  1967426  4  3 23:45 test*	←☆生成されたバイナリファイル。
+-rw-r--r--  1 asakunotomohiro  staff      180  4  3 23:45 test.go
+$ ./test	←☆実行。
+Hello World.
+$
+```
+わざわざ`go.fmt`・`goimports`の2種類を実施せず、後者のみでよかったが、一応リンターコマンドが複数有ることを仮定した。  
+バイナリファイルの実行まで含めて4種類のコマンドを実行する必要がある。  
+非常に煩わしいため、makefileを使う。  
 
 
 
