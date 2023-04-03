@@ -462,19 +462,20 @@ public class simpleObject {
 ```java
 package sample;
 
-import java.time.LocalDate;
+import java.time.LocalDate;	←☆打ち込んだわけではないが、自動挿入されている(さすがIDE)。
 
 public class Exec {
 	public static void main(String[] args) {
 		Product p1 = new Product(
 				999,				// number
 				9999999999999L,		// isbn
-				"名称未設定",			// book
+				"名称未設定",		// book
 				12345,				// price
 				LocalDate.now(),	// date
 				false				// stock
-				);
-		System.out.println(p1);		// Product [number=999, isbn=9999999999999, book=名称未設定, price=12345, date=2023-04-03, stock=false]
+			);
+		System.out.println(p1);
+				// Product [number=999, isbn=9999999999999, book=名称未設定, price=12345, date=2023-04-03, stock=false]
 		Product p2 = p1;	// これは、値のコピーではなく参照値をコピーしている。
 		p2.setPrice(999);	// 値を変更する。
 		System.out.println(p1);	←☆p2の変数値を変更したはずが、p1の変数値まで変わっているのが確認できる(price)。
@@ -484,6 +485,38 @@ public class Exec {
 	}
 }
 ```
+
+以下、参照値の変更が他のメソッドで書き換えられたことに気づかない例）
+```java
+package sample;
+
+import java.time.LocalDate;
+
+public class ExecMethod {
+
+	public static void main(String[] args) {
+		Product p2 = new Product(
+				2,
+				9784866515434L,
+				"もし世界が１つのクラスだったら",
+				499,
+				LocalDate.of(2022,9,8),
+				true
+			);
+		sub(p2);
+		System.out.println(p2);
+				// Product [number=2, isbn=9784866515434, book=もし世界が１つのクラスだったら, price=1848, date=2022-09-08, stock=true]
+	}
+	
+	public static void sub(Product arg) {
+		arg.setPrice(1848);
+		System.out.println(arg);
+				// Product [number=2, isbn=9784866515434, book=もし世界が１つのクラスだったら, price=1848, date=2022-09-08, stock=true]
+	}
+}
+```
+**499**の値が**1848**に変わっているが、実際の業務ではさらに複雑なプログラムになるだろうから原因を突き止めるのは難しくなるだろう。  
+
 
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>
