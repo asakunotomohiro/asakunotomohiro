@@ -6,8 +6,16 @@ public final class Member {
 	
 	public Member(IdNumber id, String name) {
 		//	変数名が同名になっているため、フィールド変数に"this"をつける。
-		this.id = id;
+		this.id = new IdNumber(id.getNumber());	// オブジェクト型はコピーすること。
 		this.name = name;
+	}
+
+	public IdNumber getId() {
+		return new IdNumber(id.getNumber());	// コピー品を返す必要がある。
+	}
+
+	public String getName() {
+		return name;
 	}
 
 	@Override	/* アノテーション。	*/

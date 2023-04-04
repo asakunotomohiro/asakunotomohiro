@@ -9,7 +9,7 @@ public class ExecMember {
 						"一番"
 					);
 		System.out.println(m1);	// Member [id=[100], name=一番]
-		id.setNumber(202);	// 値の変更。
-		System.out.println(m1);	// Member [id=[202], name=一番]
+		id.setNumber(202);	// 値の変更(不可)。
+		System.out.println(m1);	// Member [id=[100], name=一番]
 	}
 }

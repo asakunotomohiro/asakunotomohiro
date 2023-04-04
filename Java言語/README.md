@@ -525,13 +525,21 @@ public class ExecMethod {
 **499**の値が**1848**に変わっているが、実際の業務ではさらに複雑なプログラムになるため、原因を突き止めるのは難しくなるだろう。  
 
 <a name="practicaluseObjectorientation4Chapter_beAwareReferences_immutable"></a>
-* イミュータブルクラスを作る方法。  
-  * セッターメソッドを作らない。  
-  * フィールド変数に**final**修飾子を付ける。  
-    ただし、フィールド変数がオブジェクトの場合、そのオブジェクトがfinalになっていない可能性があり、その場合は変更できる。  
-    ※値の設定後は、後から変更できないようにするため。  
+* [イミュータブルクラスを作る方法](#practicaluseObjectorientation4Chapter_finalImmutable)。  
   * クラス宣言に**final**修飾子を付ける。  
     ※クラス継承にて値の変更を防ぐため。  
+  * フィールド変数に**final**修飾子を付ける。  
+    ※値の設定後は、後から変更できないようにするため。  
+    ただし、フィールド変数がオブジェクトの場合、そのオブジェクトがfinalになっていない可能性があり、その場合は変更できる。  
+    そのため、他の項目(以下3種類)を実施することで、対応できる。  
+  * コンストラクタでは、引数のコピーをfinalフィールド変数に設定する。  
+  * セッターメソッドを作らない。  
+  * ゲッターメソッドではフィールド変数のコピーを返す。  
+
+※当たり前のことだろうが、Java言語に特化した説明だろう。  
+他の言語では、この注意を気にする必要があるのか、もしくは対策方法がないかもしれないし、、、  
+
+<details><summary>final修飾子に関係なく書き換え可能プログラム例）</summary>
 
 以下、Member.javaの**final**修飾子を付けているプログラムの一部。
 ```java
@@ -559,6 +567,35 @@ public class ExecMember {
 		IdNumber id = new IdNumber(100);
 		Member m1 = new Member(id, "一番");
 		id.setNumber(202);	←☆m1の中でfinalを付けているが、全く意味をなさず、値の変更ができてしまっている。
+```
+
+</details>
+
+<a name="practicaluseObjectorientation4Chapter_finalImmutable"></a>
+以下、final修飾子付きの完全なるイミュータブルプログラム。
+```java
+public final class Member {
+	private final IdNumber id;	// イミュータブル(final)ではないクラスのfinalフィールド変数。
+	private final String name;
+	
+	public Member(IdNumber id, String name) {	←☆コンストラクタ
+		this.id = new IdNumber(id.getNumber());	←☆引数のコピーをfinalフィールド変数に設定する。
+		this.name = name;
+	}
+
+	public IdNumber getId() {	←☆ゲッターメソッド
+		return new IdNumber(id.getNumber());	←☆フィールド変数のコピーを返す。  
+	}
+```
+
+以下、上記プログラムを今回のプログラムで使う(main関数)。
+```java
+public class ExecMember {
+	public static void main(String[] args) {
+		IdNumber id = new IdNumber(100);
+		Member m1 = new Member(id, "一番");
+		id.setNumber(202);	←☆Memberクラスがfinalになっているため、書き換え処理(このセッター)が無駄になる。
+		System.out.println(m1);	←☆インスタンス値の100が出力される(書き換え処理の202は無効)。
 ```
 
 
