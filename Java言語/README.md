@@ -441,6 +441,260 @@ public class simpleObject {
 そのため、利用機会はないと思うべし(もしその機会に恵まれた場合、欠陥があると思うべし)。  
 
 
+<a name="practicaluseObjectorientation4Chapter"></a>
+#### 第4章 インスタンスと参照
+参照とはポインタのこと？  
+
+* メモリの配置場所  
+  * プログラム：コード領域。  
+  * ローカル変数：スタック領域。  
+  * インスタンス：**ヒープ領域**。  
+    ヒープ領域に配置されたインスタンスは、メモリの位置を示す参照値が決まる。  
+    変数に代入される値は、インスタンスではなく、インスタンスの参照値が代入される。  
+    インスタンスの参照値と変数をJVMが紐付けさせることで、実際のインスタンスを扱うことができる。  
+    参照値にする理由は、データ量が小さくできるため、処理速度を早くできる。  
+
+* 参照値の変更可否  
+  * [ミュータブル](#practicaluseObjectorientation4Chapter_beAwareReferences_mutable)(**mutable**：変更可能)  
+    通常クラスは、フィールド変数値をいつでも変更可能。  
+  * [イミュータブル](#practicaluseObjectorientation4Chapter_beAwareReferences_immutable)(**immutable**：変更不可)  
+    フィールド変数値を変更不可にする(後から変更できないため、他メソッドに引き数値として渡す場合に使う)。  
+
+
+<a name="practicaluseObjectorientation4Chapter_beAwareReferences"></a>
+##### 参照を意識する
+
+<a name="practicaluseObjectorientation4Chapter_beAwareReferences_mutable"></a>
+以下、参照値が変数に代入されていることの確認。
+```java
+package sample;
+
+import java.time.LocalDate;	←☆打ち込んだわけではないが、自動挿入されている(さすがIDE)。
+
+public class Exec {
+	public static void main(String[] args) {
+		Product p1 = new Product(
+				999,				// number
+				9999999999999L,		// isbn
+				"名称未設定",		// book
+				12345,				// price
+				LocalDate.now(),	// date
+				false				// stock
+			);
+		System.out.println(p1);
+				// Product [number=999, isbn=9999999999999, book=名称未設定, price=12345, date=2023-04-03, stock=false]
+		Product p2 = p1;	// これは、値のコピーではなく参照値をコピーしている。
+		p2.setPrice(999);	// 値を変更する。
+		System.out.println(p1);	←☆p2の変数値を変更したはずが、p1の変数値まで変わっているのが確認できる(price)。
+				// Product [number=999, isbn=9999999999999, book=名称未設定, price=999, date=2023-04-03, stock=false]
+		System.out.println(p2);
+				// Product [number=999, isbn=9999999999999, book=名称未設定, price=999, date=2023-04-03, stock=false]
+	}
+}
+```
+
+以下、参照値の変更が他のメソッドで書き換えられたことに気づかない例）
+```java
+package sample;
+
+import java.time.LocalDate;
+
+public class ExecMethod {
+
+	public static void main(String[] args) {
+		Product p2 = new Product(
+				2,
+				9784866515434L,
+				"もし世界が１つのクラスだったら",
+				499,
+				LocalDate.of(2022,9,8),
+				true
+			);
+		sub(p2);
+		System.out.println(p2);
+				// Product [number=2, isbn=9784866515434, book=もし世界が１つのクラスだったら, price=1848, date=2022-09-08, stock=true]
+	}
+	
+	public static void sub(Product argP2) {
+		argP2.setPrice(1848);
+		System.out.println(argP2);
+				// Product [number=2, isbn=9784866515434, book=もし世界が１つのクラスだったら, price=1848, date=2022-09-08, stock=true]
+	}
+}
+```
+**499**の値が**1848**に変わっているが、実際の業務ではさらに複雑なプログラムになるため、原因を突き止めるのは難しくなるだろう。  
+
+<a name="practicaluseObjectorientation4Chapter_beAwareReferences_immutable"></a>
+* [イミュータブルクラスを作る方法](#practicaluseObjectorientation4Chapter_finalImmutable)。  
+  * クラス宣言に**final**修飾子を付ける。  
+    ※クラス継承にて値の変更を防ぐため。  
+  * フィールド変数に**final**修飾子を付ける。  
+    ※値の設定後は、後から変更できないようにするため。  
+    ただし、フィールド変数がオブジェクトの場合、そのオブジェクトがfinalになっていない可能性があり、その場合は変更できる。  
+    そのため、他の項目(以下3種類)を実施することで、対応できる。  
+  * コンストラクタでは、引数のコピーをfinalフィールド変数に設定する。  
+  * セッターメソッドを作らない。  
+  * ゲッターメソッドではフィールド変数のコピーを返す。  
+
+※当たり前のことだろうが、Java言語に特化した説明だろう。  
+他の言語では、この注意を気にする必要があるのか、もしくは対策方法がないかもしれないし、、、  
+
+<details><summary>final修飾子に関係なく書き換え可能プログラム例）</summary>
+
+以下、Member.javaの**final**修飾子を付けているプログラムの一部。
+```java
+public final class Member {	←☆final付き(このクラス内にはセッターメソッドはない)。
+	private final IdNumber id;	←☆final付きだが、変更可能(オブジェクト型であるため)。
+	private final String name;
+```
+
+以下、**final**修飾子が付いていないIdNumber.javaプログラムの一部。
+```java
+public class IdNumber {	←☆finalが付いていない(上記のプログラムで呼び出している)。
+	private int number;	←☆finalが付いていない。
+　　・
+　　・
+　　・
+	public void setNumber(int number) {	←☆このセッターメソッドにより、上記呼び出しプログラムで値を変更できる。
+		this.number = number;
+	}
+```
+
+以下、上記2種類を今回のプログラムで使う(main関数)。
+```java
+public class ExecMember {
+	public static void main(String[] args) {
+		IdNumber id = new IdNumber(100);
+		Member m1 = new Member(id, "一番");
+		id.setNumber(202);	←☆m1の中でfinalを付けているが、全く意味をなさず、値の変更ができてしまっている。
+```
+
+</details>
+
+<a name="practicaluseObjectorientation4Chapter_finalImmutable"></a>
+以下、final修飾子付きの完全なるイミュータブルプログラム。
+```java
+public final class Member {
+	private final IdNumber id;	// イミュータブル(final)ではないクラスのfinalフィールド変数。
+	private final String name;
+	
+	public Member(IdNumber id, String name) {	←☆コンストラクタ
+		this.id = new IdNumber(id.getNumber());	←☆引数のコピーをfinalフィールド変数に設定する。
+		this.name = name;
+	}
+
+	public IdNumber getId() {	←☆ゲッターメソッド
+		return new IdNumber(id.getNumber());	←☆フィールド変数のコピーを返す。  
+	}
+```
+
+以下、上記プログラムを今回のプログラムで使う(main関数)。
+```java
+public class ExecMember {
+	public static void main(String[] args) {
+		IdNumber id = new IdNumber(100);
+		Member m1 = new Member(id, "一番");
+		id.setNumber(202);	←☆Memberクラスがfinalになっているため、書き換え処理(このセッター)が無駄になる。
+		System.out.println(m1);	←☆インスタンス値の100が出力される(書き換え処理の202は無効)。
+```
+
+
+<a name="practicaluseObjectorientation4Chapter_referencetype"></a>
+##### 参照型
+
+* 型の種類。  
+  * プリミティブ型(基本データ型)  
+    * 整数型  
+      byte・short・int・longなど  
+    * 浮動小数点型  
+      float・doubleなど  
+    * 文字型  
+      char  
+    * 論理型  
+      boolean  
+  * 参照型  
+    * クラス型  
+      String・LocalDateなど  
+    * 配列型  
+    * インタフェイス型  
+    * record型(レコード型)  
+    * enum型(列挙型)  
+    * などなど。  
+  * null型  
+    例）`Product p1 = null;`・`int[] array = null;`  
+
+以下、null型への値代入プログラム。
+```java
+package sample;
+
+public class ExecNull {
+	public static void main(String[] args) {
+		IdNumber n1 = null;	←☆どこも指し示していない。
+		n1.setNumber(100);
+        // Exception in thread "main" java.lang.NullPointerException: Cannot invoke "sample.IdNumber.setNumber(int)" because "n1" is null
+        //     at sample.ExecNull.main(ExecNull.java:7)
+	}
+}
+```
+コンパイルエラーになる。  
+
+以下、初期化されていない変数への代入プログラム。
+```java
+package sample;
+
+public class ExecNull {
+	public static void main(String[] args) {
+		IdNumber n1;	←☆初期化していない。
+		n1.setNumber(100);
+        // Exception in thread "main" java.lang.Error: Unresolved compilation problem:
+        // 	The local variable n1 may not have been initialized
+        //
+        // 	at sample.ExecNull.main(ExecNull.java:10)
+	}
+}
+```
+コンパイルエラーになる。  
+
+<a name="practicaluseObjectorientation4Chapter_referencetype_nulltype"></a>
+* nullとは。  
+  * 参照型の値である。  
+  * 参照型に属す変数ならどれにでも代入できる。  
+  * オブジェクトにリンクしていないため、利用できるオブジェクトは存在しない。  
+  * 終了/異常を示す符号・変数の一時初期化として使う。  
+
+<details><summary>C言語の無駄な検証</summary>
+
+やりたいことは、未初期化との比較だった。  
+
+以下、C言語の未初期化配列。
+```c
+int main()
+{
+	int hoge[10];	←☆未初期化。
+	int boo[10] = {0};	←☆0で初期化。
+	printf("hoge[0]：%d\n", hoge[0]);	// 2145972
+	printf("boo[0]：%d\n",  boo[0]);	// 0
+}
+```
+
+しかし、Javaの[配列](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html)は、0などで初期化されるようだ。  
+```java
+public class testArray {
+	public static void main(String[] args) {
+		int hoge[] = new int[10];
+		System.out.println(hoge[0]);	// 0
+		System.out.println(hoge);		// [I@251a69d7
+
+		int boo[] = new int[10];
+		System.out.println(boo[0]);		// 0
+		System.out.println(boo);		//  [I@7344699f
+	}
+}
+```
+String型やBoolean型などの配列の場合は、異なるため、仕様書がほしい。  
+
+</details>
+
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>
 
@@ -457,7 +711,7 @@ Java版のオブジェクト指向本はこれしか持っていない。
 > Java8で登場したラムダ式やストリーム処理はもちろん、オブジェクトモデリングやrecordについての詳細な解説を新たに追加しました。  
 
 * 目次  
-  * 第1章 クラスの作り方  
+  * 第1章 [クラスの作り方](#practicaluseObjectorientation1Chapter)  
     * 1.1 オブジェクトとは  
       * 1.オブジェクトって何？  
       * 2.データの集まりをオブジェクトにする  
@@ -470,7 +724,7 @@ Java版のオブジェクト指向本はこれしか持っていない。
     * 1.3 まとめとテスト  
       * 1.まとめ  
       * 2.演習問題  
-  * 第2章 インスタンスの作り方と使い方  
+  * 第2章 [インスタンスの作り方と使い方](#practicaluseObjectorientation2Chapter)  
     * 2.1 インスタンスを作る  
       * 1.作成には new演算子とコンストラクタを使う  
       * 2.作成したインスタンスはクラス型の変数に代入する  
@@ -487,7 +741,7 @@ Java版のオブジェクト指向本はこれしか持っていない。
     * 2.4 まとめとテスト  
       * 1.まとめ  
       * 2.演習問題  
-  * 第3章 クラスの仕組み  
+  * 第3章 [クラスの仕組み](#practicaluseObjectorientation3Chapter)  
     * 3.1 他のクラスからのアクセスを制限する  
       * 1.privateとpublic  
       * 2.privateでもpublicでもないケース  
@@ -504,15 +758,15 @@ Java版のオブジェクト指向本はこれしか持っていない。
     * 3.4 まとめとテスト  
       * 1.まとめ  
       * 2.演習問題  
-  * 第4章 インスタンスと参照  
+  * 第4章 [インスタンスと参照](#practicaluseObjectorientation4Chapter)  
     * 4.1 参照とは  
       * 1.参照とその役割  
       * 2.参照を使う理由  
     * 4.2 参照を意識する  
       * 1.変数から変数への代入  
       * 2.イミュータブル（immutable）なクラス  
-    * 4.3 完全にイミュータブルなクラス  
-    * 4.4 参照型  
+    * 4.3 [完全にイミュータブルなクラス](#practicaluseObjectorientation4Chapter_finalImmutable)  
+    * 4.4 [参照型](#practicaluseObjectorientation4Chapter_referencetype)  
       * 1.Java言語の型  
       * 2.nullとは  
     * 4.5 まとめとテスト  
@@ -1179,9 +1433,13 @@ boo = 1 + boo;
 #### 配列
 添え字は0から始まる。  
 様式：
-`データ型[] 配列名 = new データ型[要素数]`  
+`データ型 配列名[] = new データ型[要素数]`  
 例）
+`int hoge[] = new int[10];`  
+誤）
 `int[] hoge = new int[10];`  
+C言語の名残であり、この宣言方法は避ける必要がある。  
+また、これは配列内がゼロクリアされている。  
 
 ※毎度のことで当たり前だが、これは配列要素数だけの宣言に留まる。  
 
@@ -1190,7 +1448,7 @@ class 配列 {
 	public static void main(String[] args){
 
 		// 以下2種類の配列宣言。
-		int[] bar = {
+		int bar[] = {
 					20210918,
 					20210919,
 					20210920,
@@ -1214,9 +1472,9 @@ class 配列 {
 #### 配列への追加方法
 初期化宣言のみ(配列の拡張は不可)。  
 様式：
-`データ型[] 配列名 = { 要素1, 要素2, ・・・ };`  
+`データ型 配列名[] = { 要素1, 要素2, ・・・ };`  
 例）
-`int[] hoge = { 1, 2, 3, 4, };`  
+`int hoge[] = { 1, 2, 3, 4, };`  
 
 
 <a name="subArrangement3"></a>
