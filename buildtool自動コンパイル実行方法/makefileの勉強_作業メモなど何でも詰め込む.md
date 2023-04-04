@@ -254,11 +254,31 @@ ASIN：なし。
   　C.3.7　[include命令](#makefileOreilly19973107)  
   　C.3.8　[VPATH](#makefileOreilly19973108)  
 
+---
+<!-- 目次部分(リンクになるところ) -->
+<a id="learninggoOreilly20221010contents"></a>
+## [初めてのGo言語-目次](#learninggoOreilly9784814400041)
+参考ページは、[P16](#learninggoOreillyP16)のみ。  
+
 * [索引](#makefileOreilly39970701)  
 * [個人メモ](#memo2999)  
 
 ---
-## 3冊目以降
+<a id="learninggoOreilly20221010book"></a>
+## 参考書籍(3冊目)。
+書籍：初めてのGo言語  
+ISBN：978-4814400041  
+ASIN：なし。  
+著者：Jon Bodner  
+訳者：武舎 広幸  
+発行：2022/9/26 発売日  
+出版社：オライリージャパン  
+関連先URL：<https://www.oreilly.co.jp/books/9784814400041/>  
+形式：単行本  
+
+
+---
+## 4冊目以降
 書籍：  
 ISBN：  
 ASIN：  
@@ -819,6 +839,178 @@ $
 
 <a id="makefileOreilly19970701"></a>
 ### make 改訂版復刊にむけて
+
+
+---
+<a name="learninggoOreilly9784814400041"></a>
+## 書籍：**初めてのGo言語**
+
+<a id="learninggoOreillyP16"></a>
+### Go環境のセットアップ
+基本は統合開発環境(IDE)を使うと思うが、IDEを常時使えるとも限らない。  
+そのため、makefileを使うことも考慮に入れ、ここでやり方を説明する。  
+
+<details><summary>手動コマンド実行</summary>
+
+通常であれば、以下の手作業により、目的の結果は得られる。  
+```terminal
+$ ll
+total 8
+-rw-r--r--  1 asakunotomohiro  staff  199  4  3 23:40 test.go
+$ cat -n test.go	←☆整形されていないファイル。
+     1	package main
+     2	
+     3	func main(   )    {
+     4	        	fmt.Println(    "Hello World."       )
+     5		}
+$ go fmt test.go	←☆整形の未実施。
+test.go
+$ cat -n test.go
+     1	package main
+     2	
+     3	func main() {
+     4		fmt.Println("Hello World.")
+     5	}
+$ goimports -l -w test.go	←☆インポートの整理(および整形)実施。
+test.go
+$ cat -n test.go
+     1	package main
+     2	
+     3	import "fmt"
+     4	
+     5	func main() {
+     6		fmt.Println("Hello World.")
+     7	}
+$ go build test.go	←☆ビルド実施。
+$ ll
+total 3856
+-rwxr-xr-x  1 asakunotomohiro  staff  1967426  4  3 23:45 test*	←☆生成されたバイナリファイル。
+-rw-r--r--  1 asakunotomohiro  staff      180  4  3 23:45 test.go
+$ ./test	←☆実行。
+Hello World.
+$
+```
+わざわざ`go.fmt`・`goimports`の2種類を実施せず、後者のみでよかったが、一応リンターコマンドが複数有ることを仮定した。  
+バイナリファイルの実行まで含めて4種類のコマンドを実行する必要がある。  
+非常に煩わしいため、makefileを使う。  
+
+</details>
+
+<details><summary>作業失敗(go.mod不足が原因)</summary>
+
+以下、作業失敗。
+```terminal
+$ ll
+total 16
+-rw-r--r--  1 asakunotomohiro  staff   74  4  3 23:56 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  199  4  3 23:40 test.go
+$ cat Makefile
+.DEFAULT_GOAL := build
+
+fmt:
+	go fmt
+.PHONY: fmt
+
+lint: fmt
+.PHONY: lint
+
+$ cat -n test.go
+     1	package main
+     2	
+     3	func main(   )    {
+     4	        	fmt.Println(    "Hello World."       )
+     5		}
+$ make	←☆ビルド対象ファイルが存在しないと言われて怒られた。
+make: *** No rule to make target `build'.  Stop.
+$
+```
+goファイルを管理する`go.mod`を実行していないのが原因だろう。  
+
+</details>
+
+以下、プロジェクト(`go.mod`)作成作業。
+```terminal
+$ ll
+total 16
+-rw-r--r--  1 asakunotomohiro  staff   74  4  4 00:01 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  199  4  3 23:40 test.go
+$ go mod init maketest-Golang	←☆プロジェクト作成。
+go: creating new go.mod: module maketest-Golang
+go: to add module requirements and sums:
+	go mod tidy
+$ ll
+total 24
+-rw-r--r--  1 asakunotomohiro  staff   32  4  4 00:02 go.mod	←☆これが必須(Gitでは管理対象外)。
+-rw-r--r--  1 asakunotomohiro  staff   74  4  4 00:01 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  199  4  3 23:40 test.go
+$
+```
+
+以下、(妥協した)リンターコマンドをMakefileを使って実施。
+
+    $ ll
+    total 24
+    -rw-r--r--  1 asakunotomohiro  staff  159  4  4 11:18 Makefile
+    -rw-r--r--  1 asakunotomohiro  staff   32  4  4 00:02 go.mod
+    -rw-r--r--  1 asakunotomohiro  staff  199  4  3 23:40 test.go
+    $ cat -n Makefile
+         1	.DEFAULT_GOAL := build
+         2	
+         3	fmt:
+         4		go fmt
+         5	.PHONY: fmt
+         6	
+         7	build: fmt
+         8		go build
+         9	.PHONY: build
+    $ cat -n go.mod
+         1	module maketest-Golang
+         2	
+         3	go 1.20
+    $ cat -n test.go	←☆整形されておらず、インポート文も不足しているファイル。
+         1	package main
+         2	
+         3	func main(   )    {
+         4	        	fmt.Println(    "Hello World."       )
+         5		}
+    $ make
+    go fmt
+    test.go
+    go build
+    # maketest-Golang
+    ./test.go:4:2: undefined: fmt	←☆インポートが不足しているため動かない。
+    make: *** [build] Error 1
+    $ cat -n test.go
+         1	package main
+         2	
+         3	func main() {
+         4		fmt.Println("Hello World.")
+         5	}
+    $ goimports -l -w test.go	←☆一番自動化したいめんどくさい部分を手動で実行。
+    test.go
+    $ cat -n test.go
+         1	package main
+         2	
+         3	import "fmt"	←☆インポート文が実行された。
+         4	
+         5	func main() {
+         6		fmt.Println("Hello World.")
+         7	}
+    $ make	←☆makefileが無事に実行された。
+    go fmt
+    go build
+    $ ll
+    total 3872
+    -rwxr-xr-x  1 asakunotomohiro  staff  1967426  4  4 11:19 maketest-Golang*	←☆バイナリファイルが生成された。
+    -rw-r--r--  1 asakunotomohiro  staff      180  4  4 11:19 test.go
+    -rw-r--r--  1 asakunotomohiro  staff      159  4  4 11:18 Makefile
+    -rw-r--r--  1 asakunotomohiro  staff       32  4  4 00:02 go.mod
+    $ ./maketest-Golang	←☆意図した結果が出てきた。
+    Hello World.
+    $
+
+[オライリーmake本](#makefileOreilly9784900900608)のサフィックス部分から勉強を再開する必要があるのだろう。  
+
 
 <a id="memo2999"></a>
 ### 個人メモ
