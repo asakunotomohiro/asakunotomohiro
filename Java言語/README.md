@@ -599,6 +599,46 @@ public class ExecMember {
 ```
 
 
+<a name="practicaluseObjectorientation4Chapter_referencetype"></a>
+##### 参照型
+
+* 型の種類。  
+  * プリミティブ型(基本データ型)  
+    * 整数型  
+      byte・short・int・longなど  
+    * 浮動小数点型  
+      float・doubleなど  
+    * 文字型  
+      char  
+    * 論理型  
+      boolean  
+  * 参照型  
+    * クラス型  
+      String・LocalDateなど  
+    * 配列型  
+    * インタフェイス型  
+    * record型(レコード型)  
+    * enum型(列挙型)  
+    * などなど。  
+  * null型  
+    例）`Product p1 = null;`・`int[] array = null;`  
+
+以下、null型への値代入プログラム。
+```java
+package sample;
+
+public class ExecNull {
+	public static void main(String[] args) {
+		IdNumber n1 = null;
+		n1.setNumber(100);
+        // Exception in thread "main" java.lang.NullPointerException: Cannot invoke "sample.IdNumber.setNumber(int)" because "n1" is null
+        //     at sample.ExecNull.main(ExecNull.java:7)
+	}
+}
+```
+コンパイルエラーになる。  
+
+
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>
 
@@ -669,8 +709,8 @@ Java版のオブジェクト指向本はこれしか持っていない。
     * 4.2 参照を意識する  
       * 1.変数から変数への代入  
       * 2.イミュータブル（immutable）なクラス  
-    * 4.3 完全にイミュータブルなクラス  
-    * 4.4 参照型  
+    * 4.3 [完全にイミュータブルなクラス](#practicaluseObjectorientation4Chapter_finalImmutable)  
+    * 4.4 [参照型](#practicaluseObjectorientation4Chapter_referencetype)  
       * 1.Java言語の型  
       * 2.nullとは  
     * 4.5 まとめとテスト  
