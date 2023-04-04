@@ -629,7 +629,7 @@ package sample;
 
 public class ExecNull {
 	public static void main(String[] args) {
-		IdNumber n1 = null;	←☆どこの指し示していない。
+		IdNumber n1 = null;	←☆どこも指し示していない。
 		n1.setNumber(100);
         // Exception in thread "main" java.lang.NullPointerException: Cannot invoke "sample.IdNumber.setNumber(int)" because "n1" is null
         //     at sample.ExecNull.main(ExecNull.java:7)
@@ -655,6 +655,27 @@ public class ExecNull {
 ```
 コンパイルエラーになる。  
 
+<a name="practicaluseObjectorientation4Chapter_referencetype_nulltype"></a>
+* nullとは。  
+  * 参照型の値である。  
+  * 参照型に属す変数ならどれにでも代入できる。  
+  * オブジェクトにリンクしていないため、利用できるオブジェクトは存在しない。  
+  * 終了/異常を示す符号・変数の一時初期化として使う。  
+
+<details><summary>C言語での検証</summary>
+
+以下、C言語の未初期化配列。
+```c
+int main()
+{
+	int hoge[10];	←☆未初期化。
+	int boo[10] = {0};	←☆0で初期化。
+	printf("hoge[0]：%d\n", hoge[0]);	// 2145972
+	printf("boo[0]：%d\n",  boo[0]);	// 0
+}
+```
+
+</details>
 
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>
@@ -1394,9 +1415,12 @@ boo = 1 + boo;
 #### 配列
 添え字は0から始まる。  
 様式：
-`データ型[] 配列名 = new データ型[要素数]`  
+`データ型 配列名[] = new データ型[要素数]`  
 例）
+`int hoge[] = new int[10];`  
+誤）
 `int[] hoge = new int[10];`  
+C言語の名残であり、この宣言方法は避ける必要がある。  
 
 ※毎度のことで当たり前だが、これは配列要素数だけの宣言に留まる。  
 
@@ -1405,7 +1429,7 @@ class 配列 {
 	public static void main(String[] args){
 
 		// 以下2種類の配列宣言。
-		int[] bar = {
+		int bar[] = {
 					20210918,
 					20210919,
 					20210920,
@@ -1429,9 +1453,9 @@ class 配列 {
 #### 配列への追加方法
 初期化宣言のみ(配列の拡張は不可)。  
 様式：
-`データ型[] 配列名 = { 要素1, 要素2, ・・・ };`  
+`データ型 配列名[] = { 要素1, 要素2, ・・・ };`  
 例）
-`int[] hoge = { 1, 2, 3, 4, };`  
+`int hoge[] = { 1, 2, 3, 4, };`  
 
 
 <a name="subArrangement3"></a>
