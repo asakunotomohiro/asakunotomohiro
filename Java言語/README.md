@@ -629,10 +629,27 @@ package sample;
 
 public class ExecNull {
 	public static void main(String[] args) {
-		IdNumber n1 = null;
+		IdNumber n1 = null;	←☆どこの指し示していない。
 		n1.setNumber(100);
         // Exception in thread "main" java.lang.NullPointerException: Cannot invoke "sample.IdNumber.setNumber(int)" because "n1" is null
         //     at sample.ExecNull.main(ExecNull.java:7)
+	}
+}
+```
+コンパイルエラーになる。  
+
+以下、初期化されていない変数への代入プログラム。
+```java
+package sample;
+
+public class ExecNull {
+	public static void main(String[] args) {
+		IdNumber n1;	←☆初期化していない。
+		n1.setNumber(100);
+        // Exception in thread "main" java.lang.Error: Unresolved compilation problem:
+        // 	The local variable n1 may not have been initialized
+        //
+        // 	at sample.ExecNull.main(ExecNull.java:10)
 	}
 }
 ```
