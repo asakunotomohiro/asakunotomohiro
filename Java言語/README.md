@@ -662,7 +662,9 @@ public class ExecNull {
   * オブジェクトにリンクしていないため、利用できるオブジェクトは存在しない。  
   * 終了/異常を示す符号・変数の一時初期化として使う。  
 
-<details><summary>C言語での検証</summary>
+<details><summary>C言語の無駄な検証</summary>
+
+やりたいことは、未初期化との比較だった。  
 
 以下、C言語の未初期化配列。
 ```c
@@ -674,6 +676,22 @@ int main()
 	printf("boo[0]：%d\n",  boo[0]);	// 0
 }
 ```
+
+しかし、Javaの[配列](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html)は、0などで初期化されるようだ。  
+```java
+public class testArray {
+	public static void main(String[] args) {
+		int hoge[] = new int[10];
+		System.out.println(hoge[0]);	// 0
+		System.out.println(hoge);		// [I@251a69d7
+
+		int boo[] = new int[10];
+		System.out.println(boo[0]);		// 0
+		System.out.println(boo);		//  [I@7344699f
+	}
+}
+```
+String型やBoolean型などの配列の場合は、異なるため、仕様書がほしい。  
 
 </details>
 
@@ -1421,6 +1439,7 @@ boo = 1 + boo;
 誤）
 `int[] hoge = new int[10];`  
 C言語の名残であり、この宣言方法は避ける必要がある。  
+また、これは配列内がゼロクリアされている。  
 
 ※毎度のことで当たり前だが、これは配列要素数だけの宣言に留まる。  
 
