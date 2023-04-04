@@ -522,15 +522,45 @@ public class ExecMethod {
 	}
 }
 ```
-**499**の値が**1848**に変わっているが、実際の業務ではさらに複雑なプログラムになるだろうから原因を突き止めるのは難しくなるだろう。  
+**499**の値が**1848**に変わっているが、実際の業務ではさらに複雑なプログラムになるため、原因を突き止めるのは難しくなるだろう。  
 
 <a name="practicaluseObjectorientation4Chapter_beAwareReferences_immutable"></a>
 * イミュータブルクラスを作る方法。  
   * セッターメソッドを作らない。  
   * フィールド変数に**final**修飾子を付ける。  
-    値の設定後は、後から変更できないようにするため。  
+    ただし、フィールド変数がオブジェクトの場合、そのオブジェクトがfinalになっていない可能性があり、その場合は変更できる。  
+    ※値の設定後は、後から変更できないようにするため。  
   * クラス宣言に**final**修飾子を付ける。  
-    クラス継承にて値の変更を防ぐため。  
+    ※クラス継承にて値の変更を防ぐため。  
+
+以下、Member.javaの**final**修飾子を付けているプログラムの一部。
+```java
+public final class Member {	←☆final付き(このクラス内にはセッターメソッドはない)。
+	private final IdNumber id;	←☆final付きだが、変更可能(オブジェクト型であるため)。
+	private final String name;
+```
+
+以下、**final**修飾子が付いていないIdNumber.javaプログラムの一部。
+```java
+public class IdNumber {	←☆finalが付いていない(上記のプログラムで呼び出している)。
+	private int number;	←☆finalが付いていない。
+　　・
+　　・
+　　・
+	public void setNumber(int number) {	←☆このセッターメソッドにより、上記呼び出しプログラムで値を変更できる。
+		this.number = number;
+	}
+```
+
+以下、上記2種類を今回のプログラムで使う(main関数)。
+```java
+public class ExecMember {
+	public static void main(String[] args) {
+		IdNumber id = new IdNumber(100);
+		Member m1 = new Member(id, "一番");
+		id.setNumber(202);	←☆m1の中でfinalを付けているが、全く意味をなさず、値の変更ができてしまっている。
+```
+
 
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>

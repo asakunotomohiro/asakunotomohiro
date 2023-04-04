@@ -16,18 +16,7 @@ public final class Product {
 	private final	boolean	stock;	// 在庫有無
 	// 上記フィールド変数は、適切なコンストラクタで値を代入されておく必要がある(適切なコンストラクタがない場合、コンパイルエラーになる)。
 
-//	public Product() {	//The blank final field stock may not have been initialized
-//		// オーバーロードのコンストラクタ(引数のないコンストラクタでもある)。
-//		//	値を設定しない場合、規定の初期値が代入される。
-//		//this.number = 999;
-//		//this.isbn = 999;
-//		//this.book = "名称未設定";
-//		//this.price = 999;
-//		//this.date = LocalDate.now();
-//		//this.stock = false;
-//	}
-
-//	public Product(String fileName) {
+//	public Product(String fileName) {	The blank final field stock may not have been initialized
 //		// オーバーロードのコンストラクタ。
 //		//	引数のファイルから値を設定する(15章参照)。
 //	}
@@ -75,28 +64,11 @@ public final class Product {
 
 	// セッターは作ってはならない。
 //	public void setNumber(int number) {
-//		this.number = number;
-//	}
-//
 //	public void setIsbn(long isbn) {
-//		this.isbn = isbn;
-//	}
-//
 //	public void setBook(String book) {
-//		this.book = book;
-//	}
-//
 //	public void setPrice(int price) {
-//		this.price = price;
-//	}
-//
 //	public void setDate(LocalDate date) {
-//		this.date = date;
-//	}
-//
 //	public void setStock(boolean stock) {
-//		this.stock = stock;
-//	}
 
 	@Override	/* ←これはアノテーションという(9章で説明するそうだ)。	*/
 	public String toString() {
@@ -120,7 +92,6 @@ public final class Product {
     	 *		インスタンス生成処理は、専用のクラスを用意することで、他のクラスからも呼び出せるようにしておくのが吉。
     	 *		※結局は別のクラスにインスタンス生成処理を記述する場合もmainメソッドに記述することになる。
     	 **/
-        // TODO code application logic here
     }
 }
 

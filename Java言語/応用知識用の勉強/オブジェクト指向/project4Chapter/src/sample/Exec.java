@@ -15,7 +15,7 @@ public class Exec {
 		System.out.println(p1);		// Product [number=999, isbn=9999999999999, book=名称未設定, price=12345, date=2023-04-03, stock=false]
 		Product p2 = p1;	// これは、値のコピーではなく参照値をコピーしている。
 		System.out.println(p2);		// Product [number=999, isbn=9999999999999, book=名称未設定, price=12345, date=2023-04-03, stock=false]
-		p2.setPrice(999);	// 値の変更。
+//		p2.setPrice(999);	// 値の変更。
 		System.out.println(p1);		// Product [number=999, isbn=9999999999999, book=名称未設定, price=999, date=2023-04-03, stock=false]
 		System.out.println(p2);		// Product [number=999, isbn=9999999999999, book=名称未設定, price=999, date=2023-04-03, stock=false]
 	}
