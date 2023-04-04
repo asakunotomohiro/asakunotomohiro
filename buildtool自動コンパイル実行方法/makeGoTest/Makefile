@@ -1,17 +1,22 @@
 .DEFAULT_GOAL := build
 
-# どうやって動かせばいい？
-#	引数の渡し方が分からない。
-#import:
-#	goimports -l -w
-#.PHONY: import
-
 fmt:
 	go fmt
 .PHONY: fmt
 
-#lint: import
+# 以下、書籍内容。
+#lint: fmt
+#	staticcheck
 #.PHONY: lint
+#
+#vet: fmt
+#	go vet
+#.PHONY: vet
+#
+#build: vet
+#	go mod tidy
+#	go build
+#.PHONY: build
 
 build: fmt
 	go build
