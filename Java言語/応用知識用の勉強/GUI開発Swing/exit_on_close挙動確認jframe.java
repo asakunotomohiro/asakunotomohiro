@@ -1,6 +1,9 @@
 import javax.swing.*;
 
-class exit_on_close挙動確認jframe {
+//class exit_on_close挙動確認jframe {
+public class exit_on_close挙動確認jframe extends JFrame {
+	private static final long serialVersionUID = 1L;	// 「WindowEventとWindowListener.java|3 error| 警告:[serial] 直列化可能なクラスWindowEventとWindowListenerには、serialVersionUIDが定義されていません」への対策。
+
 	public static void main(String[] args){
 		JFrame frame = new JFrame ( "GUI exit_on_close引数挙動確認" );
 

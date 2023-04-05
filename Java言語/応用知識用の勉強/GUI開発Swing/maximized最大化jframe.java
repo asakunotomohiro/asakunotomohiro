@@ -1,7 +1,10 @@
 import javax.swing.*;
 import java.awt.*;	// Toolkit用のインポート。
 
-class maximized最大化jframe {
+//class maximized最大化jframe {
+public class maximized最大化jframe extends JFrame {
+	private static final long serialVersionUID = 1L;	// 「WindowEventとWindowListener.java|3 error| 警告:[serial] 直列化可能なクラスWindowEventとWindowListenerには、serialVersionUIDが定義されていません」への対策。
+
 	public static void main(String[] args){
 		JFrame frame = new JFrame ( "GUI maximized最大化jframe" );
 

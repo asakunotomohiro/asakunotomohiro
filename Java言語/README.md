@@ -421,6 +421,74 @@ class maximized最大化jframe {
 }
 ```
 
+<a name="practicaluseGUIJavaSwing1Chapter_eventandlistener"></a>
+WindowEventと[WindowListener](https://docs.oracle.com/javase/jp/8/docs/api/java/awt/event/WindowListener.html)  
+WindowEventは、ウィンドウの状態変化(ウィンドウの表示・閉じるなど)を通知する。  
+別の言い方をするならば、アプリケーションの開始・終了を通知するとも表現できるため、メインウィンドウ(SwingではJFらめだけ)のみに関連したイベントである。  
+※ウィンドウの大きさ変更は、ComponentEventとして通知される。  
+
+WindowEvent発生後に、WindowListenerを実装しているクラスの対応メソッドが呼び出される。  
+対応させるには、WindowEventのaddWindowListenerメソッドを使い、WindowListenerを実装しているクラスのインスタンスを登録する。  
+
+|WindowEvent|WindowListenerメソッド|説明|備考|
+|-----------|----------------------|----|----|
+|WINDOW_OPENED|`public void windowOpened(WindowEvent e)`|ウィンドウが最初に表示された直後に一度だけ通知される。||
+|WINDOW_CLOSING|`public void windowClosing(WindowEvent e)`|ウィンドウの閉じるボタンを押された直後に通知される(閉じる処理はまだ)。||
+|WINDOW_CLOSED|`public void windowClosed(WindowEvent e)`|アプリケーション終了時に一度だけ通知される。|[DISPOSE_ON_CLOSE](#practicaluseGUIJavaSwing1Chapter_actionSpecification)が設定されている場合は、WINDOW_CLOSING後に呼び出される。|
+|WINDOW_ICONIFIED|`public void windowIconified(WindowEvent e)`|ウィンドウがアイコン化されたときに通知される。|アイコン化とは、最小化のことでいいよね。|
+|WINDOW_DEICONIFIED|`public void windowDeiconified(WindowEvent e)`|ウィンドウがアイコン化から通常の大きさに戻ったときに通知される。||
+|WINDOW_ACTIVATED|`public void windowActivated(WindowEvent e)`|ウィンドウにフォーカスが移ってきたときに通知される。|通知条件(最初にウィンドウが開くとき・ウィンドウ内をクリックしたとき・アイコン化から通常の大きさに戻ったとき・JFrameのsetVisible(true)で表示をオンにしたとき)|
+|WINDOW_DEACTIVATED|`public void windowDeactivated(WindowEvent e)`|ウィンドウからフォーカスが失われるときに通知される。|通知条件(他のウィンドウorデスクトップをクリックしたとき・アイコン化したとき・JFrameのsetVisible(false)で表示をオフにしたとき))|
+
+```java
+import java.awt.event.*;
+import javax.swing.*;
+
+public class WindowEventとWindowListener extends JFrame {
+	private static final long serialVersionUID = 1L;    // 不要か？
+
+	public static void main(String[] args){
+		new WindowEventとWindowListener( "GUI WindowEventとWindowListener" );
+	}
+
+	public WindowEventとWindowListener(String title) {
+		super(title);
+		setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );	// 即終了引数の処理。
+		addWindowListener(new WindowEventHandler() );
+		setSize( 400, 300 );	// ウィンドウの大きさ
+		System.out.println("ウィンドウの準備完了");
+		setVisible(true);
+		System.out.println("ウィンドウの表示完了");
+		setVisible(false);
+		setVisible(true);
+	}
+}
+
+class WindowEventHandler implements WindowListener {
+	// 下記7種類を実装しなければエラーになる。
+	public void windowOpened(WindowEvent e) {
+		System.out.println("ウィンドウ開く");
+	}
+	public void windowClosing(WindowEvent e) {
+		System.out.println("ウィンドウ閉じる手前");
+	}
+	public void windowClosed(WindowEvent e) {
+		System.out.println("ウィンドウ閉じる実施");
+	}
+	public void windowIconified(WindowEvent e) {
+		System.out.println("ウィンドウ最小化実施");
+	}
+	public void windowDeiconified(WindowEvent e) {
+		System.out.println("ウィンドウ標準化実施");
+	}
+	public void windowActivated(WindowEvent e) {
+		System.out.println("ウィンドウ活性化実施");
+	}
+	public void windowDeactivated(WindowEvent e) {
+		System.out.println("ウィンドウ非活性化実施");
+	}
+}
+```
 
 <a name="practicaluseGUIJavaSwingBibliography"></a>
 <details><summary>参考文献</summary>
@@ -441,7 +509,7 @@ class maximized最大化jframe {
     * 1-4 [ウィンドウクローズ時の終了確認ダイアログボックス](#practicaluseGUIJavaSwing1Chapter_exitConfirmationDialogBox)  
     * 1-5 [JFrameのアイコン化](#practicaluseGUIJavaSwing1Chapter_iconize)  
     * 1-6 [JFrameの最大化](#practicaluseGUIJavaSwing1Chapter_maximize)  
-    * 1-7 WindowEventとWindowListener  
+    * 1-7 [WindowEventとWindowListener](#practicaluseGUIJavaSwing1Chapter_eventandlistener)  
     * 1-8 シャットダウンフック  
     * 1-9 コンポーネントの 位置の変更・サイズの変更・占有矩形の変更  
     * 1-10 ComponentEventとComponentListener  

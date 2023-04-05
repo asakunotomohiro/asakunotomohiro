@@ -1,7 +1,10 @@
 import java.awt.event.*;
 import javax.swing.*;
 
-class window_closingイベント挙動確認jframe {
+//class window_closingイベント挙動確認jframe {
+public class window_closingイベント挙動確認jframe extends JFrame {
+	private static final long serialVersionUID = 1L;	// 「WindowEventとWindowListener.java|3 error| 警告:[serial] 直列化可能なクラスWindowEventとWindowListenerには、serialVersionUIDが定義されていません」への対策。
+
 	public static void main(String[] args){
 		JFrame frame = new JFrame ( "GUI window_closingイベント挙動確認" );
 
