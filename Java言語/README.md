@@ -515,9 +515,8 @@ public class シャットダウンフック extends JFrame {
 		setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );	// 即終了引数の処理。
 		Runtime.getRuntime().addShutdownHook(new Shutdown1());	←☆今回の目的の処理。
 		Runtime.getRuntime().addShutdownHook(new Shutdown2());	←☆今回の目的の処理。
-		addWindowListener(new WindowEventHandler() );
 		setSize( 400, 300 );	// ウィンドウの大きさ
-		setVisible(true);
+		setVisible(true);	// ウィンドウ可視化
 	}
 
 	class Shutdown1 extends Thread {
@@ -533,30 +532,61 @@ public class シャットダウンフック extends JFrame {
 			System.out.println("シャットダウンフック2が呼び出された。");
 		}
 	}
+}
+```
 
-	class WindowEventHandler implements WindowListener {
-		// 下記7種類を実装しなければエラーになる。
-		public void windowOpened(WindowEvent e) {
-			System.out.println("ウィンドウ開く");
-		}
-		public void windowClosing(WindowEvent e) {
-			System.out.println("ウィンドウ閉じる手前");
-		}
-		public void windowClosed(WindowEvent e) {
-			System.out.println("ウィンドウ閉じる実施");
-		}
-		public void windowIconified(WindowEvent e) {
-			;
-		}
-		public void windowDeiconified(WindowEvent e) {
-			;
-		}
-		public void windowActivated(WindowEvent e) {
-			;
-		}
-		public void windowDeactivated(WindowEvent e) {
-			;
-		}
+<a name="practicaluseGUIJavaSwing1Chapter_componentLocationSizeBound"></a>
+ウィンドウの(コンポーネント)位置の変更・サイズの変更・占有矩形の変更が可能になっている。  
+コンポーネントに対して故に、すべてのウィンドウが対象になっている(逆か？)。  
+数値単位は、ピクセル。  
+
+単純に本の内容を写しているだけに思う。  
+技術者故に写経こそ大事なのだろうが、、、意味あるのか？  
+
+* 位置変更用メソッド  
+  * `public void setLocation( int x, int y )`  
+    **x**・**y**は、ウィンドウの左上隅を基準とした座標位置を示している。  
+    メインウィンドウ(JFrame)の場合は、画面全体(ディスプレイ)の左上隅が基準。  
+    サブウィンドウは、親ウィンドウの左上隅が基準。  
+  * `public void setLocation( Point p )`  
+    **x**・**y**の代わりにPoint指定も可能。  
+
+* サイズ変更用メソッド  
+  * `public void setSize( int width, int height )`  
+    * **width**：ウィンドウの幅。  
+    * **height**：ウィンドウの高さ。  
+  * `public void setSize( Dimension d )`  
+    **width**・**height**の代わりに、Dimension指定も可能。  
+
+* 位置およびサイズを同時変更するメソッド  
+  上記2種類を同時変更できるメソッド(占有矩形の変更と言うらしい)。  
+  * `public void setBounds( int x, int y, int width, int height )`  
+  * `public void setBounds( Rectangle r )`  
+    4つの引数の代わりに、Rectangle指定も可能。  
+
+* 最低サイズ指定用メソッド  
+  指定サイズより小さくできない制限をかける。  
+  * `public void setMinimumSize( Dimension d )`  
+
+以下、プログラム例）
+```java
+import java.awt.*;	// 他のプログラムに比べて利用する範囲が広いようだ。
+import javax.swing.*;
+
+public class コンポーネント位置サイズ占有矩形の変更 extends JFrame {
+	private static final long serialVersionUID = 1L;    // 不要か？
+
+	public static void main(String[] args){
+		JFrame frame = new JFrame("GUI コンポーネント位置の変更・サイズの変更・占有矩形の変更");
+		frame.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );	// 即終了引数の処理。
+
+		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();	// 今回の目的の処理。
+		int w = screenSize.width;	// 幅
+		int h = screenSize.height;	// 高さ
+		frame.setBounds( w / 4, h / 4, w / 2, h / 2 );	// 今回の目的の処理。
+		frame.setMinimumSize( new Dimension( 300, 200 ));	// 今回の目的の処理。
+
+		frame.setVisible( true );
 	}
 }
 ```
@@ -583,7 +613,7 @@ public class シャットダウンフック extends JFrame {
     * 1-6 [JFrameの最大化](#practicaluseGUIJavaSwing1Chapter_maximize)  
     * 1-7 [WindowEventとWindowListener](#practicaluseGUIJavaSwing1Chapter_eventandlistener)  
     * 1-8 [シャットダウンフック](#practicaluseGUIJavaSwing1Chapter_shutdownhook)  
-    * 1-9 コンポーネントの 位置の変更・サイズの変更・占有矩形の変更  
+    * 1-9 [コンポーネント位置の変更・サイズの変更・占有矩形の変更](#practicaluseGUIJavaSwing1Chapter_componentLocationSizeBound)  
     * 1-10 ComponentEventとComponentListener  
     * 1-11 JMenuBar、ContentPane、ツールチップ  
     * 1-12 ルックアンドフィール  
