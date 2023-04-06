@@ -432,14 +432,15 @@ WindowEvent発生後に、WindowListenerを実装しているクラスの対応�
 
 |WindowEvent|WindowListenerメソッド|説明|備考|
 |-----------|----------------------|----|----|
-|WINDOW_OPENED|`public void windowOpened(WindowEvent e)`|ウィンドウが最初に表示された直後に一度だけ通知される。||
-|WINDOW_CLOSING|`public void windowClosing(WindowEvent e)`|ウィンドウの閉じるボタンを押された直後に通知される(閉じる処理はまだ)。||
-|WINDOW_CLOSED|`public void windowClosed(WindowEvent e)`|アプリケーション終了時に一度だけ通知される。|[DISPOSE_ON_CLOSE](#practicaluseGUIJavaSwing1Chapter_actionSpecification)が設定されている場合は、WINDOW_CLOSING後に呼び出される。|
-|WINDOW_ICONIFIED|`public void windowIconified(WindowEvent e)`|ウィンドウがアイコン化されたときに通知される。|アイコン化とは、最小化のことでいいよね。|
-|WINDOW_DEICONIFIED|`public void windowDeiconified(WindowEvent e)`|ウィンドウがアイコン化から通常の大きさに戻ったときに通知される。||
-|WINDOW_ACTIVATED|`public void windowActivated(WindowEvent e)`|ウィンドウにフォーカスが移ってきたときに通知される。|通知条件(最初にウィンドウが開くとき・ウィンドウ内をクリックしたとき・アイコン化から通常の大きさに戻ったとき・JFrameのsetVisible(true)で表示をオンにしたとき)|
-|WINDOW_DEACTIVATED|`public void windowDeactivated(WindowEvent e)`|ウィンドウからフォーカスが失われるときに通知される。|通知条件(他のウィンドウorデスクトップをクリックしたとき・アイコン化したとき・JFrameのsetVisible(false)で表示をオフにしたとき))|
+|WINDOW\_OPENED|`public void windowOpened(WindowEvent e)`|ウィンドウが最初に表示された直後に一度だけ通知される。||
+|WINDOW\_CLOSING|`public void windowClosing(WindowEvent e)`|ウィンドウの閉じるボタンを押された直後に通知される(閉じる処理はまだ)。||
+|WINDOW\_CLOSED|`public void windowClosed(WindowEvent e)`|アプリケーション終了時に一度だけ通知される。|[DISPOSE\_ON\_CLOSE](#practicaluseGUIJavaSwing1Chapter_actionSpecification)が設定されている場合は、WINDOW\_CLOSING後に呼び出される。|
+|WINDOW\_ICONIFIED|`public void windowIconified(WindowEvent e)`|ウィンドウがアイコン化されたときに通知される。|アイコン化とは、最小化のことでいいよね。|
+|WINDOW\_DEICONIFIED|`public void windowDeiconified(WindowEvent e)`|ウィンドウがアイコン化から通常の大きさに戻ったときに通知される。||
+|WINDOW\_ACTIVATED|`public void windowActivated(WindowEvent e)`|ウィンドウにフォーカスが移ってきたときに通知される。|通知条件(最初にウィンドウが開くとき・ウィンドウ内をクリックしたとき・アイコン化から通常の大きさに戻ったとき・JFrameのsetVisible(true)で表示をオンにしたとき)|
+|WINDOW\_DEACTIVATED|`public void windowDeactivated(WindowEvent e)`|ウィンドウからフォーカスが失われるときに通知される。|通知条件(他のウィンドウorデスクトップをクリックしたとき・アイコン化したとき・JFrameのsetVisible(false)で表示をオフにしたとき))|
 
+以下、プログラム例）
 ```java
 import java.awt.event.*;
 import javax.swing.*;
@@ -473,7 +474,7 @@ class WindowEventHandler implements WindowListener {
 		System.out.println("ウィンドウ閉じる手前");
 	}
 	public void windowClosed(WindowEvent e) {
-		System.out.println("ウィンドウ閉じる実施");
+		System.out.println("ウィンドウ閉じる実施");	←☆これが表示されないため、本当にここに処理が来ているのか不安になる。
 	}
 	public void windowIconified(WindowEvent e) {
 		System.out.println("ウィンドウ最小化実施");
@@ -489,6 +490,77 @@ class WindowEventHandler implements WindowListener {
 	}
 }
 ```
+
+<a name="practicaluseGUIJavaSwing1Chapter_shutdownhook"></a>
+シャットダウンフックとは、ソフトウェア終了時に、前もって登録済み処理を自動実行させることができる。  
+登録件数に制限はないようだ。  
+そして、登録処理には、Threadクラスを継承したクラスの**run()**メソッド内に記述することで意味をなす。  
+何より、確実に呼びされるため、終了時に必要な処理を記述しておくことで、後始末をしてくれることに役立つ。  
+先入れ先出し技法が用いられているようだ(後から入れたものから先に出す)。  
+
+以下、プログラム例）
+```java
+import java.awt.event.*;
+import javax.swing.*;
+
+public class シャットダウンフック extends JFrame {
+	private static final long serialVersionUID = 1L;    // 不要か？
+
+	public static void main(String[] args){
+		new シャットダウンフック( "GUI シャットダウンフック" );
+	}
+
+	public シャットダウンフック(String title) {
+		super(title);
+		setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );	// 即終了引数の処理。
+		Runtime.getRuntime().addShutdownHook(new Shutdown1());	←☆今回の目的の処理。
+		Runtime.getRuntime().addShutdownHook(new Shutdown2());	←☆今回の目的の処理。
+		addWindowListener(new WindowEventHandler() );
+		setSize( 400, 300 );	// ウィンドウの大きさ
+		setVisible(true);
+	}
+
+	class Shutdown1 extends Thread {
+		// 今回の目的のクラス(メソッド処理)。
+		public void run() {
+			System.out.println("シャットダウンフック1が呼び出された。");
+		}
+	}
+
+	class Shutdown2 extends Thread {
+		// 今回の目的のクラス(メソッド処理)。
+		public void run() {
+			System.out.println("シャットダウンフック2が呼び出された。");
+		}
+	}
+
+	class WindowEventHandler implements WindowListener {
+		// 下記7種類を実装しなければエラーになる。
+		public void windowOpened(WindowEvent e) {
+			System.out.println("ウィンドウ開く");
+		}
+		public void windowClosing(WindowEvent e) {
+			System.out.println("ウィンドウ閉じる手前");
+		}
+		public void windowClosed(WindowEvent e) {
+			System.out.println("ウィンドウ閉じる実施");
+		}
+		public void windowIconified(WindowEvent e) {
+			;
+		}
+		public void windowDeiconified(WindowEvent e) {
+			;
+		}
+		public void windowActivated(WindowEvent e) {
+			;
+		}
+		public void windowDeactivated(WindowEvent e) {
+			;
+		}
+	}
+}
+```
+
 
 <a name="practicaluseGUIJavaSwingBibliography"></a>
 <details><summary>参考文献</summary>
@@ -510,7 +582,7 @@ class WindowEventHandler implements WindowListener {
     * 1-5 [JFrameのアイコン化](#practicaluseGUIJavaSwing1Chapter_iconize)  
     * 1-6 [JFrameの最大化](#practicaluseGUIJavaSwing1Chapter_maximize)  
     * 1-7 [WindowEventとWindowListener](#practicaluseGUIJavaSwing1Chapter_eventandlistener)  
-    * 1-8 シャットダウンフック  
+    * 1-8 [シャットダウンフック](#practicaluseGUIJavaSwing1Chapter_shutdownhook)  
     * 1-9 コンポーネントの 位置の変更・サイズの変更・占有矩形の変更  
     * 1-10 ComponentEventとComponentListener  
     * 1-11 JMenuBar、ContentPane、ツールチップ  

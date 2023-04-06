@@ -13,15 +13,16 @@ public class WindowEventとWindowListener extends JFrame {
 		setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );	// 即終了引数の処理。
 		addWindowListener(new WindowEventHandler() );
 		setSize( 400, 300 );	// ウィンドウの大きさ
-		System.out.println("ウィンドウの準備完了");
-		setVisible(true);
-		System.out.println("ウィンドウの表示完了");
-		setVisible(false);
-		setVisible(true);
+		System.out.println("ウィンドウの準備完了");	// 今回の目的の処理確認。
+		setVisible(true);	// 今回の目的の処理。
+		System.out.println("ウィンドウの表示完了");	// 今回の目的の処理確認。
+		setVisible(false);	// 今回の目的の処理。
+		setVisible(true);	// 今回の目的の処理。
 	}
 }
 
 class WindowEventHandler implements WindowListener {
+	// 今回の目的のクラス(メソッド処理)。
 	// 下記7種類を実装しなければエラーになる。
 	public void windowOpened(WindowEvent e) {
 		System.out.println("ウィンドウ開く");
