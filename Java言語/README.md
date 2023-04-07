@@ -751,12 +751,20 @@ Csv csv = new Csv("1,978-4-79806-500-7,新わかりやすいJava オブジェク
   * 概要：CSVは、先頭を0から数えるため、数値指定を必要とし、項目内容を文字列として取得するメソッドになる。  
     ※取得後に、文字列のままにするのか数値にするのかなどを考慮する必要があり、取得値は文字列のままとする。  
 
+以下、考案(草案？)。
 ```java
 String number = csv.get(0); // 「1」が取得される。
 String isbn = csv.get(1); // 「978-4-79806-500-7」が取得される。
 String book = csv.get(2); // 「新わかりやすいJava オブジェクト指向徹底解説 第2版」が取得される。
 ```
 などなど続く。  
+
+以下、上記に基づいた実際のインタフェイス(中身はまだない)。
+```java
+public String get(int index) {
+	return "";
+}
+```
 
 
 <a name="practicaluseObjectorientationBibliography"></a>
