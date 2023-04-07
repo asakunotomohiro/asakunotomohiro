@@ -425,7 +425,7 @@ class maximized最大化jframe {
 WindowEventと[WindowListener](https://docs.oracle.com/javase/jp/8/docs/api/java/awt/event/WindowListener.html)  
 WindowEventは、ウィンドウの状態変化(ウィンドウの表示・閉じるなど)を通知する。  
 別の言い方をするならば、アプリケーションの開始・終了を通知するとも表現できるため、メインウィンドウ(SwingではJFらめだけ)のみに関連したイベントである。  
-※ウィンドウの大きさ変更は、ComponentEventとして通知される。  
+※ウィンドウの大きさ変更は、[ComponentEvent](#practicaluseGUIJavaSwing1Chapter_componenteventandcomponentlistener)として通知される。  
 
 WindowEvent発生後に、WindowListenerを実装しているクラスの対応メソッドが呼び出される。  
 対応させるには、WindowEventのaddWindowListenerメソッドを使い、WindowListenerを実装しているクラスのインスタンスを登録する。  
@@ -540,9 +540,6 @@ public class シャットダウンフック extends JFrame {
 コンポーネントに対して故に、すべてのウィンドウが対象になっている(逆か？)。  
 数値単位は、ピクセル。  
 
-単純に本の内容を写しているだけに思う。  
-技術者故に写経こそ大事なのだろうが、、、意味あるのか？  
-
 * 位置変更用メソッド  
   * `public void setLocation( int x, int y )`  
     **x**・**y**は、ウィンドウの左上隅を基準とした座標位置を示している。  
@@ -591,6 +588,89 @@ public class コンポーネント位置サイズ占有矩形の変更 extends J
 }
 ```
 
+<a name="practicaluseGUIJavaSwing1Chapter_componenteventandcomponentlistener"></a>
+[ComponentEvent](https://docs.oracle.com/javase/jp/7/api/java/awt/event/ComponentEvent.html)と[ComponentListener](https://docs.oracle.com/javase/jp/7/api/java/awt/event/ComponentListener.html)とは。  
+ウィンドウ状態変化通知は、[WindowEvent](#practicaluseGUIJavaSwing1Chapter_eventandlistener)で対応する。  
+今回のComponentEventは、コンポーネントの表示状態変化通知イベントとして対応する。  
+これは、メインウィンドウ(JFrame)だけに限らず、すべてのGUIコンポーネントに適用される。  
+
+ComponentEvent発生後に、ComponentListenerを実装しているクラスの対応メソッドが呼び出される。  
+対応させるには、ComponentEventのaddComponentListenerメソッドを使い、ComponentEventを実装しているクラスのインスタンスを登録する。  
+
+|ComponentEvent|ComponentListenerメソッド|説明|備考|
+|-----------|----------------------|----|----|
+|COMPONENT_MOVED|`public void componentMoved(ComponentEvent e)`|コンポーネントの位置が変更されたときに通知される。|非表示状態でも通知される(`setLocation()`・`setBounds()`メソッド)。|
+|COMPONENT_RESIZED|`public void componentResized(ComponentEvent e)`|コンポーネントのサイズが変更されたときに通知される。|非表示状態でも通知される(`setLocation()`・`setBounds()`メソッド)。|
+|COMPONENT_SHOWN|`public void componentShown(ComponentEvent e)`|コンポーネントが可視になったときに通知される。|表示状態に通知される(最初にウィンドウが開く時・`setVisible(true)`が実行されたとき)。|
+|COMPONENT_HIDDEN|`public void componentHidden(ComponentEvent e)`|コンポーネントが不可視になったときに通知される。|非表示状態に通知される(`setVisible(false)`が実行されたとき)。|
+|COMPONENT_FIRST|`public void componentFirst(ComponentEvent e)`|コンポーネントイベントに使用されるIDの範囲内の最初の番号||
+|COMPONENT_LAST|`public void componentLast(ComponentEvent e)`|コンポーネントイベントに使用されるIDの範囲内の最後の番号||
+
+・`getComponent()`メソッド  
+ComponentEvent自体には、コンポーネントの状態を調べるメソッドはない。  
+しかし、ComponentEventの`getComponent()`メソッドにより、変化が起きたコンポーネントのインスタンスを取得できる。  
+Componentのメソッドを呼び出すことにより、その状態を調べることができる。  
+
+* Componentのメソッドを使い、位置の変更・サイズの変更・占有矩形を調べることができる。  
+  数値単位は、ピクセル。  
+  * `public Point getLocation()`  
+    コンポーネントの左上隅座標をPointオブジェクトとして返す(そのメンバは、x・y)。  
+  * `public Dimension getSize()`  
+    コンポーネントのサイズをDimensionオブジェクトとして返す(そのメンバは、width・height)。  
+  * `public Rectangle getBounds()`  
+    コンポーネントの占有矩形をRectangleオブジェクトとして返す(そのメンバは、x・y・width・height)。  
+
+以下、プログラム例）
+```java
+import java.awt.*;	// 他のプログラムに比べて範囲が広くなっているわけではないようだ。
+import java.awt.event.*;
+import javax.swing.*;
+
+public class コンポーネント位置サイズ占有矩形の取得 extends JFrame {
+	private static final long serialVersionUID = 1L;    // 不要か？
+
+	public static void main(String[] args){
+		new コンポーネント位置サイズ占有矩形の取得( "GUI コンポーネント位置の取得・サイズの取得・占有矩形の取得" );
+	}
+
+	public コンポーネント位置サイズ占有矩形の取得(String title) {
+		super(title);
+		setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );	// 即終了引数の処理。
+
+		addComponentListener(new ComponentEventHandler() );	// 今回の目的の処理確認。
+
+		setLocation( 136, 127 );	// ウィンドウの位置。
+		setSize( 400, 300 );	// ウィンドウの大きさ
+
+		System.out.println("ウィンドウの準備完了");
+		setVisible(true);
+		System.out.println("ウィンドウの表示完了");
+		setVisible(false);	←☆これで非表示にする必要がある(他ウィンドウの後ろに隠す程度では非表示にできない)。
+		setVisible(true);
+	}
+}
+
+class ComponentEventHandler implements ComponentListener {
+	// 今回の目的のクラス(メソッド処理)。
+	// 下記4種類を実装しなければエラーになる。
+	public void componentMoved(ComponentEvent e) {
+		System.out.println("ウィンドウの移動");
+	}
+
+	public void componentResized(ComponentEvent e) {
+		System.out.println("ウィンドウのサイズ変更");
+	}
+
+	public void componentShown(ComponentEvent e) {
+		System.out.println("ウィンドウの表示");
+	}
+
+	public void componentHidden(ComponentEvent e) {
+		System.out.println("ウィンドウの非表示");
+	}
+}
+```
+
 
 <a name="practicaluseGUIJavaSwingBibliography"></a>
 <details><summary>参考文献</summary>
@@ -614,7 +694,7 @@ public class コンポーネント位置サイズ占有矩形の変更 extends J
     * 1-7 [WindowEventとWindowListener](#practicaluseGUIJavaSwing1Chapter_eventandlistener)  
     * 1-8 [シャットダウンフック](#practicaluseGUIJavaSwing1Chapter_shutdownhook)  
     * 1-9 [コンポーネント位置の変更・サイズの変更・占有矩形の変更](#practicaluseGUIJavaSwing1Chapter_componentLocationSizeBound)  
-    * 1-10 ComponentEventとComponentListener  
+    * 1-10 [ComponentEventとComponentListener](#practicaluseGUIJavaSwing1Chapter_componenteventandcomponentlistener)  
     * 1-11 JMenuBar、ContentPane、ツールチップ  
     * 1-12 ルックアンドフィール  
     * 1-13 アプレット  
