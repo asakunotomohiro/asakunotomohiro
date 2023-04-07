@@ -710,7 +710,14 @@ String型やBoolean型などの配列の場合は、異なるため、仕様書�
   1. フィールド変数を決める。  
 
 今回は書籍通りにCSVファイルを操作するプログラムを作っていくことにする。  
-そのため、今回は「**"CSVデータを操作する"**機能を実現するクラス」になる。  
+1. そのため、今回は「**"CSVデータを操作する"**機能を実現するクラス」になる。  
+
+2. クラス名はそのまま「Csv」とする。  
+```java
+public class Csv {
+}
+```
+
 
 
 <a name="practicaluseObjectorientationBibliography"></a>
