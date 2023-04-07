@@ -718,6 +718,12 @@ public class Csv {
 }
 ```
 
+3. フィールド変数は、CSVを取り扱う名前にする。  
+```java
+public class Csv {
+	private String csvString;	// CSVデータ
+}
+```
 
 
 <a name="practicaluseObjectorientationBibliography"></a>
