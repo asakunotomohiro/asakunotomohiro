@@ -712,20 +712,20 @@ String型やBoolean型などの配列の場合は、異なるため、仕様書�
 今回は書籍通りにCSVファイルを操作するプログラムを作っていくことにする。  
 1. そのため、今回は「**"CSVデータを操作する"**機能を実現するクラス」になる。  
 
-2. クラス名はそのまま「Csv」とする。  
+2. クラス名はそのまま「Csv」とする。
 ```java
 public class Csv {
 }
 ```
 
-3. フィールド変数は、CSVを取り扱う名前にする。  
+3. フィールド変数は、CSVを取り扱う名前にする。
 ```java
 public class Csv {
 	private String csvString;	// CSVデータ
 }
 ```
 
-4. コンストラクタは、上記フィールド変数1つのみを受け取る。  
+4. コンストラクタは、上記フィールド変数1つのみを受け取る。
 ```java
 public class Csv {
 	private String csvString;	// CSVデータ
@@ -735,6 +735,13 @@ public class Csv {
 	}
 }
 ```
+
+5. インスタンス生成方法。  
+コンストラクタがあることで、インスタンスを作れるようになるため。
+```java
+Csv csv = new Csv("1,978-4-79806-500-7,新わかりやすいJava オブジェクト指向徹底解説 第2版,1485,2022/01/28,有り");
+```
+注意しなければならないことは、数列などをカンマ区切りしないこと(CSVの区切りと勘違いする)。  
 
 
 <a name="practicaluseObjectorientationBibliography"></a>
