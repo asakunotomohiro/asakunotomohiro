@@ -761,8 +761,77 @@ String book = csv.get(2); // 「新わかりやすいJava オブジェクト指�
 
 以下、上記に基づいた実際のインタフェイス(中身はまだない)。
 ```java
-public String get(int index) {
+public String get(int index) {	←☆この文言だけでは不足している(何を取得するつもり？)。
 	return "";
+}
+```
+中身よりも実際の呼び出し方をしっかり確定させておくことで、あとからどうとでもできるようになるようだ(日本語OK？)。  
+
+書籍では、名前(string)・年齢(int)・体重(double)で分けてメソッド名を作っていた。  
+しかし、それでは身長と体重が混在することにはなるまいか？  
+`getDouble`って・・・。  
+そこで私は項目名をメソッド名に付けることにした。  
+連番(number)・管理番号(isbn)・書籍名(book)などなど(これを**get**を接頭辞としてメソッドを作る)。  
+そして、CSVファイルに~~データが何件~~ 項目数が何件有るかを返すメソッドも作成する。  
+
+以下、そのプログラム。
+```java
+package project5Chapter;
+
+import java.time.LocalDate;
+
+public class Csv {
+	private String csvString;	// CSVデータ
+
+	public Csv(String csvString) {
+		// コンストラクタ
+		this.csvString=csvString;
+	}
+
+	public String get(int index) {
+		// CSVファイルの1行から指定された項目番目から指定内容を返却する。
+		return "";
+	}
+
+	public int getNumber(int index) {
+		// CSVファイルの連番(0番目)を取得するメソッド。
+		return 0;
+	}
+
+	public String getIsbn(int index) {
+		// CSVファイルのISBN(1番目)を取得するメソッド。
+		return "";
+	}
+
+	public String getBook(int index) {
+		// CSVファイルの書籍名(2番目)を取得するメソッド。
+		return "";
+	}
+
+	public int getPrice(int index) {
+		// CSVファイルの価格(3番目)を取得するメソッド。
+		return 0;
+	}
+
+	public LocalDate getDate(int index) {
+		// CSVファイルの日付(4番目)を取得するメソッド。
+		return LocalDate.now();
+	}
+
+	public boolean getStock(int index) {
+		// CSVファイルの在庫有無(5番目)を取得するメソッド。
+		return false;
+	}
+
+	public int size() {
+		// CSVファイルの各項目個数を返却する。
+		return 0;
+	}
+
+	public static void main(String[] args) {
+		String str = "1,978-4-79806-500-7,新わかりやすいJava オブジェクト指向徹底解説 第2版,1485,2022/01/28,有り";
+		Csv csv = new Csv(str);
+	}
 }
 ```
 
