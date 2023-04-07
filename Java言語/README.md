@@ -695,6 +695,12 @@ String型やBoolean型などの配列の場合は、異なるため、仕様書�
 
 </details>
 
+<a name="practicaluseObjectorientation5Chapter"></a>
+#### 第5章 オブジェクト・モデリング
+データを集めたオブジェクトだけでなく、処理機能に特化したオブジェクトも必要になる。  
+それぞれに必要なオブジェクト作成をオブジェクトモデリングという。  
+
+
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>
 
@@ -768,7 +774,7 @@ Java版のオブジェクト指向本はこれしか持っていない。
     * 4.3 [完全にイミュータブルなクラス](#practicaluseObjectorientation4Chapter_finalImmutable)  
     * 4.4 [参照型](#practicaluseObjectorientation4Chapter_referencetype)  
       * 1.Java言語の型  
-      * 2.nullとは  
+      * 2.[nullとは](#practicaluseObjectorientation4Chapter_referencetype_nulltype)  
     * 4.5 まとめとテスト  
       * 1.まとめ  
       * 2.演習問題  
