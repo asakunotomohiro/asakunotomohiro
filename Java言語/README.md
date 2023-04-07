@@ -725,6 +725,17 @@ public class Csv {
 }
 ```
 
+4. コンストラクタは、上記フィールド変数1つのみを受け取る。  
+```java
+public class Csv {
+	private String csvString;	// CSVデータ
+
+	public Csv(String csvString) {	// コンストラクタ
+		this.csvString=csvString;
+	}
+}
+```
+
 
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>
