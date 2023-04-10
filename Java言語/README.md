@@ -710,7 +710,138 @@ String型やBoolean型などの配列の場合は、異なるため、仕様書�
   1. フィールド変数を決める。  
 
 今回は書籍通りにCSVファイルを操作するプログラムを作っていくことにする。  
-そのため、今回は「**"CSVデータを操作する"**機能を実現するクラス」になる。  
+1. そのため、今回は「**"CSVデータを操作する"**機能を実現するクラス」になる。  
+
+2. クラス名はそのまま「Csv」とする。
+```java
+public class Csv {
+}
+```
+
+3. フィールド変数は、CSVを取り扱う名前にする。
+```java
+public class Csv {
+	private String csvString;	// CSVデータ
+}
+```
+
+4. コンストラクタは、上記フィールド変数1つのみを受け取る。
+```java
+public class Csv {
+	private String csvString;	// CSVデータ
+
+	public Csv(String csvString) {	// コンストラクタ
+		this.csvString=csvString;
+	}
+}
+```
+
+5. インスタンス生成方法。  
+コンストラクタがあることで、インスタンスを作れるようになるため。
+```java
+Csv csv = new Csv("1,978-4-79806-500-7,新わかりやすいJava オブジェクト指向徹底解説 第2版,1485,2022/01/28,有り");
+```
+注意しなければならないことは、数列などをカンマ区切りしないこと(CSVの区切りと勘違いする)。  
+
+6. メソッド名は、目的の機能から名付けるため、各項目から取り出す名前として「**get**」を付ける。  
+**get**メソッド名になったことで、次は使い方を考える必要がある(何事も手順通りにするのが大事)。  
+
+* getメソッドの使い方  
+  * 目的：CSV項目を指定して、その項目内容を取得する。  
+  * 概要：CSVは、先頭を0から数えるため、数値指定を必要とし、項目内容を文字列として取得するメソッドになる。  
+    ※取得後に、文字列のままにするのか数値にするのかなどを考慮する必要があり、取得値は文字列のままとする。  
+
+以下、考案(草案？)。
+```java
+String number = csv.get(0); // 「1」が取得される。
+String isbn = csv.get(1); // 「978-4-79806-500-7」が取得される。
+String book = csv.get(2); // 「新わかりやすいJava オブジェクト指向徹底解説 第2版」が取得される。
+```
+などなど続く。  
+
+以下、上記に基づいた実際のインタフェイス(中身はまだない)。
+```java
+public String get(int index) {	←☆この文言だけでは不足している(何を取得するつもり？)。
+	return "";
+}
+```
+中身よりも実際の呼び出し方をしっかり確定させておくことで、あとからどうとでもできるようになるようだ(日本語OK？)。  
+
+書籍では、名前(string)・年齢(int)・体重(double)で分けてメソッド名を作っていた。  
+しかし、それでは身長と体重が混在することにはなるまいか？  
+`getDouble`って・・・。  
+そこで私は項目名をメソッド名に付けることにした。  
+連番(number)・管理番号(isbn)・書籍名(book)などなど(これを**get**を接頭辞としてメソッドを作る)。  
+そして、CSVファイルに~~データが何件~~ 項目数が何件有るかを返すメソッドも作成する。  
+
+以下、そのプログラム。
+```java
+package project5Chapter;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;	// 日付変換。
+import java.time.LocalDate;	// 日付変換。
+import java.time.ZoneId;	// 日付変換。
+import java.util.Date;	// 日付返却用。
+
+public class Csv {
+	private String[] items;		// CSVデータの1件を項目データごとに区切る(配列格納)。
+
+	public Csv(String csvString) {
+		// コンストラクタ
+		this.items = csvString.split(",");	// カンマ区切りで分割後、配列に格納。
+	}
+
+	public String get(int index) {
+		// CSVファイルの1行から指定された項目番目から指定内容を返却する。
+		return items[index];
+	}
+
+	public int getNumber(int index) {
+		// CSVファイルの連番(0番目)を取得するメソッド。
+		return Integer.parseInt(items[index]);
+	}
+
+	public String getIsbn(int index) {
+		// CSVファイルのISBN(1番目)を取得するメソッド。
+		return items[index];
+	}
+
+	public String getBook(int index) {
+		// CSVファイルの書籍名(2番目)を取得するメソッド。
+		return items[index];
+	}
+
+	public int getPrice(int index) {
+		// CSVファイルの価格(3番目)を取得するメソッド。
+		return Integer.parseInt(items[index]);
+	}
+
+	public LocalDate getDate(int index) throws ParseException {
+		// CSVファイルの日付(4番目)を取得するメソッド。
+		SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd");
+		Date date = dateFormat.parse(items[index]);
+		// 以下、Date → Localdatetime の変換
+		LocalDate localDate = LocalDate.ofInstant(date.toInstant(), ZoneId.systemDefault());
+		return localDate;
+	}
+
+	public boolean getStock(int index) {
+		// CSVファイルの在庫有無(5番目)を取得するメソッド。
+		return false;
+	}
+
+	public int size() {
+		// CSVファイルの各項目個数を返却する。
+		return items.length;
+	}
+
+	public static void main(String[] args) {
+		String str = "1,978-4-79806-500-7,新わかりやすいJava オブジェクト指向徹底解説 第2版,1485,2022/01/28,有り";
+		Csv csv = new Csv(str);
+	}
+}
+```
+変なこだわりを持ってしまったがために、日付変換に苦労する。  
 
 
 <a name="practicaluseObjectorientationBibliography"></a>
