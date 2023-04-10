@@ -777,45 +777,52 @@ public String get(int index) {	←☆この文言だけでは不足している(
 以下、そのプログラム。
 ```java
 package project5Chapter;
-
-import java.time.LocalDate;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;	// 日付変換。
+import java.time.LocalDate;	// 日付変換。
+import java.time.ZoneId;	// 日付変換。
+import java.util.Date;	// 日付返却用。
 
 public class Csv {
-	private String csvString;	// CSVデータ
+	private String[] items;		// CSVデータの1件を項目データごとに区切る(配列格納)。
 
 	public Csv(String csvString) {
 		// コンストラクタ
-		this.csvString=csvString;
+		this.items = csvString.split(",");	// カンマ区切りで分割後、配列に格納。
 	}
 
 	public String get(int index) {
 		// CSVファイルの1行から指定された項目番目から指定内容を返却する。
-		return "";
+		return items[index];
 	}
 
 	public int getNumber(int index) {
 		// CSVファイルの連番(0番目)を取得するメソッド。
-		return 0;
+		return Integer.parseInt(items[index]);
 	}
 
 	public String getIsbn(int index) {
 		// CSVファイルのISBN(1番目)を取得するメソッド。
-		return "";
+		return items[index];
 	}
 
 	public String getBook(int index) {
 		// CSVファイルの書籍名(2番目)を取得するメソッド。
-		return "";
+		return items[index];
 	}
 
 	public int getPrice(int index) {
 		// CSVファイルの価格(3番目)を取得するメソッド。
-		return 0;
+		return Integer.parseInt(items[index]);
 	}
 
-	public LocalDate getDate(int index) {
+	public LocalDate getDate(int index) throws ParseException {
 		// CSVファイルの日付(4番目)を取得するメソッド。
-		return LocalDate.now();
+		SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd");
+		Date date = dateFormat.parse(items[index]);
+		// 以下、Date → Localdatetime の変換
+		LocalDate localDate = LocalDate.ofInstant(date.toInstant(), ZoneId.systemDefault());
+		return localDate;
 	}
 
 	public boolean getStock(int index) {
@@ -825,7 +832,7 @@ public class Csv {
 
 	public int size() {
 		// CSVファイルの各項目個数を返却する。
-		return 0;
+		return items.length;
 	}
 
 	public static void main(String[] args) {
@@ -834,6 +841,7 @@ public class Csv {
 	}
 }
 ```
+変なこだわりを持ってしまったがために、日付変換に苦労する。  
 
 
 <a name="practicaluseObjectorientationBibliography"></a>
