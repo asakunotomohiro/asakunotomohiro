@@ -4,10 +4,12 @@ import java.time.LocalDate;
 
 public class Csv {
 	private String csvString;	// CSVデータ
+	private String[] items;		// CSVデータの1件を項目データごとに区切る(配列格納)。
 
 	public Csv(String csvString) {
 		// コンストラクタ
-		this.csvString=csvString;
+		this.csvString=csvString;	// 不要になった？
+		this.items = csvString.split(",");	// カンマ区切りで分割後、配列に格納。
 	}
 
 	public String get(int index) {
