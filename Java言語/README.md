@@ -239,6 +239,8 @@ $
 
 **Finishi**(完了)ボタン押下後「**'Import Getting Started Content' has encounterd a proble. BindException: Can't assign requested address**」というエラーが出た(どういうことやん)。  
 
+<https://start.spring.io>からプロジェクトを作成できるようだが、これもエラーになる(インポートに失敗するため、どこに問題があるのか分からない)。  
+
 <details><summary>エラー解消できず。</summary>
 
 以下、ホームディレクトリの.gradleディレクトリ削除すること。
@@ -282,6 +284,24 @@ Daemon pid: 40779
 Could not connect to server [bd4139fd-f04b-4f38-9eb3-1271b7d01d76 port:62679, addresses:[/127.0.0.1]]. Tried addresses: [/127.0.0.1].
 Can't assign requested address	gs-rest-service-initial		line 0	Gradle Error Marker
 ```
+
+以下、プロセスが完全に終了後にディレクトリ削除してやり直しても駄目だった。
+```terminal
+$ ps -ef | grep eclipse
+(standard input):862:  501 42703 42675   0  2:31PM ttys022    0:00.00 grep --color=always -EHin eclipse
+$
+```
+
+</details>
+
+<details><summary>通常のEclipseから導入。</summary>
+
+* 手順  
+  1. メニュー---\>Help---\>Eclipse Marketplace...  
+  1. Find---\>**Spring Tools 4**を検索。  
+     最新版を選ぶ(私は[Spring Tools 4 (aka Spring Tool Suite 4) 4.18.0.RELEASE](https://marketplace.eclipse.org/content/spring-tools-4-aka-spring-tool-suite-4)を選んだ)。  
+  1. よく分からないが、全部選んでインストールを継続(デフォルトでは2個ほどチェックが外れていたが、すべて付けた)。  
+  1. ライセンスに同意して終了。  
 
 </details>
 
