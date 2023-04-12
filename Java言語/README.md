@@ -231,47 +231,46 @@ $
 ### SpringFrameworkとは
 [Spring Framework](https://spring.io/projects/spring-framework)(英語ページ)を使う目的は、変更に強いWebアプリケーションを作るため。  
 
-<a name="practicaluseSpringFramework_springGuidesStart"></a>
-#### 入門ガイド通りに勉強開始
-[Spring Tools 4 for Eclipse](https://spring.io/tools)のメニューから「**Import Spring Getting Started Content**」を選ぶ(日本語では**Spring入門コンテンツのインポート**)。  
-あとは、解説通りに、検索ボックスに**rest**と入力し、**Rest Service**を選択後、BuildType(ビルドタイプ)に**Gradle**を選び、CodeSets(コードセット)に**initial**(初期)および**complete**(完全)を選択する。  
-ホームページ<https://spring.io/guides/gs/rest-service/>は、開いたまま(チェックを入れたまま)。  
+今回は、[Spring Tools 4 for Eclipse](https://spring.io/tools)を使う。  
+当たり前だが、これだけでは、
+**'Import Getting Started Content' has encounterd a proble. BindException: Can't assign requested address**
+と言うエラーが出る。  
+<https://start.spring.io>からプロジェクトを作成できるようだが、これもエラーになる(インポートに失敗するため、どこに問題があるのか分からない)。  
+これは、
+> **BindException**の意味的に、SpringToolSuite4が何かしらのサーバを建てようとして、ポートが既存プロセスに使われてて、そこで止まるという現象っぽいんですよね...
 
-**Finishi**(完了)ボタン押下後「**'Import Getting Started Content' has encounterd a proble. BindException: Can't assign requested address**」というエラーが出た(どういうことやん)。  
-散々悩んだのだが、~~どうやらネットワークにつながっていないようだ(プロキシ設定が原因らしいのだが、厄介らしい)~~。  
-[Java ネットワークとプロキシ](https://docs.oracle.com/javase/jp/7/technotes/guides/net/proxies.html)は、全く無関係。  
-そもそもの端末設定でプロキシ設定をしていなければ無関係とのこと(そりゃそうか)。  
-
-> **BindException**の意味的に、SpringToolSuite4が何かしらのサーバを建てようとして、ポートが既存プロセスに使われてて、そこで止まるという現象っぽいんですよね…
-
-通常の利用ポートは**8080**っぽいのだが、今は全く無関係な番号がログに出力され、**プロジェクトディレクトリ---\>src---\>main---\>resources---\>**の**application.properties**に`server.port=80`もしくは、**application.yml**ファイルに
+通常の利用ポートは**8080**だが、今回は全く無関係な番号がログに出力された。  
+ちなみに、ポート番号を任意に変更する場合、**プロジェクトディレクトリ---\>src---\>main---\>resources---\>**の**application.properties**に、`server.port=80`もしくは、**application.yml**ファイルに
 ```text
 server:
   port: 80
 ```
 を記載する。  
 
-<https://start.spring.io>からプロジェクトを作成できるようだが、これもエラーになる(インポートに失敗するため、どこに問題があるのか分からない)。  
-
-大変悲しい結果になった。
+この原因は、環境整備が不十分というのが1つの原因。  
+以下、SpringToolSuite4を起動している状態でポート番号が使われているかを確認する。
 ```terminal
 $ lsof -i:62679
 $
 ```
-SpringToolSuite4を起動しているが、ポート番号は使われていないため、
-
-> 62679のポートに何かを取りに行ってるけど通信できなくてエラーという感じですかっぽいですね
-> いや、おそらくネットワークではないですね
+その結果、何も出てきていない。  
+その理由は、
 > ただ単に、ライブラリが足りないかバインドに失敗している
 
-あぁ
+IDEだけではなく、他にもインストールする必要があるのを完全に見落としていた。
 ```terminal
 $ brew list gradle
 Error: No such keg: /opt/homebrew/Cellar/gradle
 $
 ```
-環境整備ができていなかった。  
-悲しい。  
+
+<a name="practicaluseSpringFramework_springGuidesStart"></a>
+#### 入門ガイド通りに勉強開始
+メニューから「**Import Spring Getting Started Content**」を選ぶ(日本語では**Spring入門コンテンツのインポート**)。  
+あとは、解説通りに、検索ボックスに**rest**と入力し、**Rest Service**を選択後、BuildType(ビルドタイプ)に**Gradle**を選び、CodeSets(コードセット)に**initial**(初期)および**complete**(完全)を選択する。  
+ホームページ<https://spring.io/guides/gs/rest-service/>は、開いたまま(チェックを入れたまま)。  
+**Finishi**(完了)ボタン押下。  
+
 
 <details><summary>エラー解消できず。</summary>
 
