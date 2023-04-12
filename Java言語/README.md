@@ -227,11 +227,68 @@ $
 <a name="practicaluseSpringFramework"></a>
 <details><summary>応用知識-フレームワークSpring</summary>
 
-[Spring Framework](https://spring.io/projects/spring-framework)  
-これを使う目的は、変更に強いWebアプリケーションを作るため。  
-しかし、公式ページではすべて英語だった。  
+<a name="practicaluseSpringFramework_whatissts"></a>
+### SpringFrameworkとは
+[Spring Framework](https://spring.io/projects/spring-framework)(英語ページ)を使う目的は、変更に強いWebアプリケーションを作るため。  
 
-そして、[JetBrains](https://pleiades.io)では、日本語で[Spring Framework](https://spring.pleiades.io/spring-framework/docs/current/reference/html/overview.html#overview)を解説している。  
+<a name="practicaluseSpringFramework_springGuidesStart"></a>
+#### 入門ガイド通りに勉強開始
+[Spring Tools 4 for Eclipse](https://spring.io/tools)のメニューから「**Import Spring Getting Started Content**」を選ぶ(日本語では**Spring入門コンテンツのインポート**)。  
+あとは、解説通りに、検索ボックスに**rest**と入力し、**Rest Service**を選択後、BuildType(ビルドタイプ)に**Gradle**を選び、CodeSets(コードセット)に**initial**(初期)および**complete**(完全)を選択する。  
+ホームページ<https://spring.io/guides/gs/rest-service/>は、開いたまま(チェックを入れたまま)。  
+
+**Finishi**(完了)ボタン押下後「**'Import Getting Started Content' has encounterd a proble. BindException: Can't assign requested address**」というエラーが出た(どういうことやん)。  
+
+<details><summary>エラー解消できず。</summary>
+
+以下、ホームディレクトリの.gradleディレクトリ削除すること。
+```terminal
+$ ll -d ~/.gradle	←☆このディレクトリを消すことで、プロジェクト作成がうまくいく。
+drwxr-xr-x  5 asakunotomohiro  staff  160  3 22 13:37 /Users/asakunotomohiro/.gradle/
+$
+```
+駄目だった。  
+
+以下のエラーが再発した。
+```text
+Description	Resource	Path	Location	Type
+Could not run phased build action using connection to Gradle distribution 'https://services.gradle.org/distributions/gradle-7.4.2-bin.zip'.
+Could not connect to the Gradle daemon.
+Daemon uid: b924cf65-19c8-4926-b0b5-4cd9821b6c6a with diagnostics:
+Daemon pid: 40779
+  log file: /Users/asakunotomohiro/.gradle/daemon/7.4.2/daemon-40779.out.log
+----- Last  20 lines from daemon log file - daemon-40779.out.log -----
+2023-04-12T12:13:27.009+0900 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding remote address /fe80:0:0:0:18df:e5c3:299e:5bcc%en0
+2023-04-12T12:13:27.009+0900 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding remote address /192.168.0.18
+2023-04-12T12:13:27.009+0900 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface lo0
+2023-04-12T12:13:27.009+0900 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? true
+2023-04-12T12:13:27.009+0900 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Ignoring remote address on loopback interface /fe80:0:0:0:0:0:0:1%lo0
+2023-04-12T12:13:27.009+0900 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding loopback address /0:0:0:0:0:0:0:1%lo0
+2023-04-12T12:13:27.010+0900 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding loopback address /127.0.0.1
+2023-04-12T12:13:27.014+0900 [DEBUG] [org.gradle.internal.remote.internal.inet.TcpIncomingConnector] Listening on [bd4139fd-f04b-4f38-9eb3-1271b7d01d76 port:62679, addresses:[localhost/127.0.0.1]].
+2023-04-12T12:13:27.019+0900 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] Daemon starting at: Wed Apr 12 12:13:27 JST 2023, with address: [bd4139fd-f04b-4f38-9eb3-1271b7d01d76 port:62679, addresses:[localhost/127.0.0.1]]
+2023-04-12T12:13:27.019+0900 [INFO] [org.gradle.launcher.daemon.server.DaemonRegistryUpdater] Advertising the daemon address to the clients: [bd4139fd-f04b-4f38-9eb3-1271b7d01d76 port:62679, addresses:[localhost/127.0.0.1]]
+2023-04-12T12:13:27.019+0900 [DEBUG] [org.gradle.launcher.daemon.server.DaemonRegistryUpdater] Advertised daemon context: DefaultDaemonContext[uid=b924cf65-19c8-4926-b0b5-4cd9821b6c6a,javaHome=/Applications/SpringToolSuite4.app/Contents/Eclipse/plugins/org.eclipse.justj.openjdk.hotspot.jre.full.macosx.aarch64_17.0.6.v20230204-1729/jre,daemonRegistryDir=/Users/asakunotomohiro/.gradle/daemon,pid=40779,idleTimeout=10800000,priority=NORMAL,daemonOpts=--add-opens,java.base/java.util=ALL-UNNAMED,--add-opens,java.base/java.lang=ALL-UNNAMED,--add-opens,java.base/java.lang.invoke=ALL-UNNAMED,--add-opens,java.base/java.util=ALL-UNNAMED,--add-opens,java.prefs/java.util.prefs=ALL-UNNAMED,--add-opens,java.prefs/java.util.prefs=ALL-UNNAMED,--add-opens,java.base/java.nio.charset=ALL-UNNAMED,--add-opens,java.base/java.net=ALL-UNNAMED,--add-opens,java.base/java.util.concurrent.atomic=ALL-UNNAMED,-XX:MaxMetaspaceSize=256m,-XX:+HeapDumpOnOutOfMemoryError,-Xms256m,-Xmx512m,-Dfile.encoding=UTF-8,-Duser.country=JP,-Duser.language=ja,-Duser.variant]
+2023-04-12T12:13:27.020+0900 [DEBUG] [org.gradle.launcher.daemon.registry.PersistentDaemonRegistry] Storing daemon address: [bd4139fd-f04b-4f38-9eb3-1271b7d01d76 port:62679, addresses:[localhost/127.0.0.1]], context: DefaultDaemonContext[uid=b924cf65-19c8-4926-b0b5-4cd9821b6c6a,javaHome=/Applications/SpringToolSuite4.app/Contents/Eclipse/plugins/org.eclipse.justj.openjdk.hotspot.jre.full.macosx.aarch64_17.0.6.v20230204-1729/jre,daemonRegistryDir=/Users/asakunotomohiro/.gradle/daemon,pid=40779,idleTimeout=10800000,priority=NORMAL,daemonOpts=--add-opens,java.base/java.util=ALL-UNNAMED,--add-opens,java.base/java.lang=ALL-UNNAMED,--add-opens,java.base/java.lang.invoke=ALL-UNNAMED,--add-opens,java.base/java.util=ALL-UNNAMED,--add-opens,java.prefs/java.util.prefs=ALL-UNNAMED,--add-opens,java.prefs/java.util.prefs=ALL-UNNAMED,--add-opens,java.base/java.nio.charset=ALL-UNNAMED,--add-opens,java.base/java.net=ALL-UNNAMED,--add-opens,java.base/java.util.concurrent.atomic=ALL-UNNAMED,-XX:MaxMetaspaceSize=256m,-XX:+HeapDumpOnOutOfMemoryError,-Xms256m,-Xmx512m,-Dfile.encoding=UTF-8,-Duser.country=JP,-Duser.language=ja,-Duser.variant]
+2023-04-12T12:13:27.027+0900 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on daemon addresses registry.
+2023-04-12T12:13:27.028+0900 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2023-04-12T12:13:27.031+0900 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2023-04-12T12:13:27.031+0900 [LIFECYCLE] [org.gradle.launcher.daemon.server.Daemon] Daemon server started.
+2023-04-12T12:13:27.031+0900 [DEBUG] [org.gradle.launcher.daemon.bootstrap.DaemonStartupCommunication] Completed writing the daemon greeting. Closing streams...
+2023-04-12T12:13:27.033+0900 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] stopOnExpiration() called on daemon
+2023-04-12T12:13:27.034+0900 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] awaitExpiration() called on daemon
+2023-04-12T12:13:27.034+0900 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] daemon is running. Sleeping until state changes.
+----- End of the daemon log -----
+Could not connect to server [bd4139fd-f04b-4f38-9eb3-1271b7d01d76 port:62679, addresses:[/127.0.0.1]]. Tried addresses: [/127.0.0.1].
+Can't assign requested address	gs-rest-service-initial		line 0	Gradle Error Marker
+```
+
+</details>
+
+<details><summary>参考文献</summary>
+
+#### 日本語解説サイト
+[JetBrains](https://pleiades.io)では、日本語で[Spring Framework](https://spring.pleiades.io/spring-framework/docs/current/reference/html/overview.html)を解説している。  
 > Spring Framework 6.0 の時点で、Spring には Java 17+ が必要です。  
 
 以下、現時点のJavaバージョン確認作業。  
@@ -247,17 +304,15 @@ $
 
 > Spring プロジェクトを作成する場合は、[Spring Boot](https://spring.pleiades.io/projects/spring-boot) を使用しましょう。  
 
-Eclipseを新規でインストールすることになった。  
-今まで使っていたのにはSpring関係がないようだ。  
-[Spring Tools 4 for Eclipse](https://spring.io/tools)から個別取得できるようだ。  
-今回は、これを使い、既存のEclipseと併用することにした(注意点は、以下の通りにすべてが揃えられていないということ)。  
+[Spring Tools 4 for Eclipse](https://spring.io/tools)(英語版のみ)から個別取得することで、既存のEclipseと併用することにした。  
+注意点は、以下の通り、すべてが揃えられていないということ。  
 > STS は Spring 公式のツールで、Eclipse ベースの IDE として単体でインストールしたり、プラグインとして Eclipse に追加することができます。  
 
-あぁ英語のみか・・・そりゃそうか。  
+All in One版のEclipseを使うことで、SpringToolを介さずに日本語版として使えるだろう(オブジェクト指向の勉強もしているため、いまの環境を崩したくないため、無理)。  
+何より、Appleシリコン版は、日本語化できないという制約がある。  
 
-[Spring入門ガイド](https://spring.pleiades.io/guides)なるものもある。  
 
-<details><summary>参考文献</summary>
+#### 以下、挫折。  
 
 書籍名：Hibernate入門: JPAModelGen、MetaModel、QueryDsl、Criteria API、HQL、Envers、Spring Framework、JMS/MQトランザクション対応：第２版 Javaフレームワーク入門  
     出版社：個人出版？  
