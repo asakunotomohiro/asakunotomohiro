@@ -386,6 +386,15 @@ $ brew list maven
 /opt/homebrew/Cellar/maven/3.9.1/libexec/conf/ (3 files)
 /opt/homebrew/Cellar/maven/3.9.1/libexec/lib/ (75 files)
 $
+$ maven --version
+zsh: command not found: maven
+$ mvn --version	←☆コマンド名を省略しないでほしいね(焦るわ)。
+Apache Maven 3.9.1 (2e178502fcdbffc201671fb2537d0cb4b4cc58f8)
+Maven home: /opt/homebrew/Cellar/maven/3.9.1/libexec
+Java version: 20, vendor: Homebrew, runtime: /opt/homebrew/Cellar/openjdk/20/libexec/openjdk.jdk/Contents/Home
+Default locale: ja_JP, platform encoding: UTF-8
+OS name: "mac os x", version: "12.6", arch: "aarch64", family: "mac"
+$
 ```
 
 </details>
