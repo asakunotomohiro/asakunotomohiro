@@ -264,6 +264,47 @@ Error: No such keg: /opt/homebrew/Cellar/gradle
 $
 ```
 
+<details><summary>グラドルインストール。</summary>
+
+以下、[gradle](https://gradle.org)を[インストール](https://gradle.org/install/)する。
+```terminal
+$ brew install gradle	←☆インストール実施。
+==> Fetching dependencies for gradle: openjdk@17
+==> Fetching openjdk@17
+==> Downloading https://ghcr.io/v2/homebrew/core/openjdk/17/manifests/17.0.6
+######################################################################## 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/openjdk/17/blobs/sha256:b0e627aab96ed8386ba6b491a1d106d75aad6e308c08cc2508f221a328dbd142
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:b0e627aab96ed8386ba6b491a1d106d75aad6e308c08cc2508f221a328dbd142?se=2023-04-12T09%3A20%3A00Z&sig=BXqHgSF5Px%2F9BOeanq%2
+######################################################################## 100.0%
+==> Fetching gradle
+==> Downloading https://ghcr.io/v2/homebrew/core/gradle/manifests/8.0.2-1
+######################################################################## 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/gradle/blobs/sha256:66be180af20d99e9b1c87a052e4ad2ee50761ada5c5aa2240bf02b1bad68ef0e
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:66be180af20d99e9b1c87a052e4ad2ee50761ada5c5aa2240bf02b1bad68ef0e?se=2023-04-12T09%3A20%3A00Z&sig=Pp%2BotPOlbze83hmGlLX4
+######################################################################## 100.0%
+==> Installing dependencies for gradle: openjdk@17
+==> Installing gradle dependency: openjdk@17
+==> Pouring openjdk@17--17.0.6.arm64_monterey.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/openjdk@17/17.0.6: 635 files, 304.9MB
+==> Installing gradle
+==> Pouring gradle--8.0.2.all.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/gradle/8.0.2: 11,588 files, 274.2MB
+==> Running `brew cleanup gradle`...
+Disable this behaviour by setting HOMEBREW_NO_INSTALL_CLEANUP.
+Hide these hints with HOMEBREW_NO_ENV_HINTS (see `man brew`).
+asakunotomohiro has logged off s022 from .
+$ brew cleanup gradle
+$ brew list gradle	←☆インストールされていることを確認。
+/opt/homebrew/Cellar/gradle/8.0.2/bin/gradle
+/opt/homebrew/Cellar/gradle/8.0.2/libexec/bin/gradle
+/opt/homebrew/Cellar/gradle/8.0.2/libexec/docs/ (2568 files)
+/opt/homebrew/Cellar/gradle/8.0.2/libexec/lib/ (238 files)
+/opt/homebrew/Cellar/gradle/8.0.2/libexec/src/ (8775 files)
+$
+```
+
+</details>
+
 <a name="practicaluseSpringFramework_springGuidesStart"></a>
 #### 入門ガイド通りに勉強開始
 メニューから「**Import Spring Getting Started Content**」を選ぶ(日本語では**Spring入門コンテンツのインポート**)。  
