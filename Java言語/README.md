@@ -231,6 +231,15 @@ $
 ### SpringFrameworkとは
 [Spring Framework](https://spring.io/projects/spring-framework)(英語ページ)を使う目的は、変更に強いWebアプリケーションを作るため。  
 
+* [必要条件](https://spring.pleiades.io/guides/gs/serving-web-content/)(最低限の環境)  
+  * [Eclipse STS](https://spring.io/tools)や[IntelliJ IDEA](https://www.jetbrains.com/ja-jp/idea/download)のような任意のIDEまたは[VSCode](https://code.visualstudio.com/download)([日本語化パック](https://marketplace.visualstudio.com/items?itemName=MS-CEINTL.vscode-language-pack-ja))のようなテキストエディター  
+  * [Java](https://www.oracle.com/jp/java/)1.8以降  
+  * [Gradle 7.5+(英語)](https://gradle.org)または[Maven 3.5+[Apache](英語)](https://maven.apache.org/index.html)  
+  * コードを直接IDEにインポートすることもできます。  
+    * [Eclipse Spring Tool Suite (STS)](https://spring.pleiades.io/guides/gs/sts/)  
+    * [IntelliJ IDEA](https://spring.pleiades.io/guides/gs/intellij-idea/)  
+    * [VSCode](https://spring.pleiades.io/guides/gs/guides-with-vscode/)  
+
 今回は、[Spring Tools 4 for Eclipse](https://spring.io/tools)を使う。  
 当たり前だが、これだけでは、
 **'Import Getting Started Content' has encounterd a proble. BindException: Can't assign requested address**
