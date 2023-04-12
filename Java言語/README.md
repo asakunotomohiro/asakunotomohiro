@@ -231,47 +231,190 @@ $
 ### SpringFrameworkとは
 [Spring Framework](https://spring.io/projects/spring-framework)(英語ページ)を使う目的は、変更に強いWebアプリケーションを作るため。  
 
-<a name="practicaluseSpringFramework_springGuidesStart"></a>
-#### 入門ガイド通りに勉強開始
-[Spring Tools 4 for Eclipse](https://spring.io/tools)のメニューから「**Import Spring Getting Started Content**」を選ぶ(日本語では**Spring入門コンテンツのインポート**)。  
-あとは、解説通りに、検索ボックスに**rest**と入力し、**Rest Service**を選択後、BuildType(ビルドタイプ)に**Gradle**を選び、CodeSets(コードセット)に**initial**(初期)および**complete**(完全)を選択する。  
-ホームページ<https://spring.io/guides/gs/rest-service/>は、開いたまま(チェックを入れたまま)。  
+* [必要条件](https://spring.pleiades.io/guides/gs/serving-web-content/)(最低限の環境)  
+  * [Eclipse STS](https://spring.io/tools)や[IntelliJ IDEA](https://www.jetbrains.com/ja-jp/idea/download)のような任意のIDEまたは[VSCode](https://code.visualstudio.com/download)([日本語化パック](https://marketplace.visualstudio.com/items?itemName=MS-CEINTL.vscode-language-pack-ja))のようなテキストエディター  
+  * [Java](https://www.oracle.com/jp/java/)1.8以降  
+  * [Gradle 7.5+(英語)](https://gradle.org)または[Maven 3.5+[Apache](英語)](https://maven.apache.org/index.html)  
+  * コードを直接IDEにインポートすることもできます。  
+    * [Eclipse Spring Tool Suite (STS)](https://spring.pleiades.io/guides/gs/sts/)  
+    * [IntelliJ IDEA](https://spring.pleiades.io/guides/gs/intellij-idea/)  
+    * [VSCode](https://spring.pleiades.io/guides/gs/guides-with-vscode/)  
 
-**Finishi**(完了)ボタン押下後「**'Import Getting Started Content' has encounterd a proble. BindException: Can't assign requested address**」というエラーが出た(どういうことやん)。  
-散々悩んだのだが、~~どうやらネットワークにつながっていないようだ(プロキシ設定が原因らしいのだが、厄介らしい)~~。  
-[Java ネットワークとプロキシ](https://docs.oracle.com/javase/jp/7/technotes/guides/net/proxies.html)は、全く無関係。  
-そもそもの端末設定でプロキシ設定をしていなければ無関係とのこと(そりゃそうか)。  
+今回は、[Spring Tools 4 for Eclipse](https://spring.io/tools)を使う。  
+当たり前だが、これだけでは、
+**'Import Getting Started Content' has encounterd a proble. BindException: Can't assign requested address**
+と言うエラーが出る。  
+<https://start.spring.io>からプロジェクトを作成できるようだが、これもエラーになる(インポートに失敗するため、どこに問題があるのか分からない)。  
+これは、
+> **BindException**の意味的に、SpringToolSuite4が何かしらのサーバを建てようとして、ポートが既存プロセスに使われてて、そこで止まるという現象っぽいんですよね...
 
-> **BindException**の意味的に、SpringToolSuite4が何かしらのサーバを建てようとして、ポートが既存プロセスに使われてて、そこで止まるという現象っぽいんですよね…
-
-通常の利用ポートは**8080**っぽいのだが、今は全く無関係な番号がログに出力され、**プロジェクトディレクトリ---\>src---\>main---\>resources---\>**の**application.properties**に`server.port=80`もしくは、**application.yml**ファイルに
+通常の利用ポートは**8080**だが、今回は全く無関係な番号がログに出力された。  
+ちなみに、ポート番号を任意に変更する場合、**プロジェクトディレクトリ---\>src---\>main---\>resources---\>**の**application.properties**に、`server.port=80`もしくは、**application.yml**ファイルに
 ```text
 server:
   port: 80
 ```
 を記載する。  
 
-<https://start.spring.io>からプロジェクトを作成できるようだが、これもエラーになる(インポートに失敗するため、どこに問題があるのか分からない)。  
-
-大変悲しい結果になった。
+この原因は、環境整備が不十分というのが1つの原因。  
+以下、SpringToolSuite4を起動している状態でポート番号が使われているかを確認する。
 ```terminal
 $ lsof -i:62679
 $
 ```
-SpringToolSuite4を起動しているが、ポート番号は使われていないため、
-
-> 62679のポートに何かを取りに行ってるけど通信できなくてエラーという感じですかっぽいですね
-> いや、おそらくネットワークではないですね
+その結果、何も出てきていない。  
+その理由は、
 > ただ単に、ライブラリが足りないかバインドに失敗している
 
-あぁ
+IDEだけではなく、他にもインストールする必要があるのを完全に見落としていた。
 ```terminal
 $ brew list gradle
 Error: No such keg: /opt/homebrew/Cellar/gradle
 $
 ```
-環境整備ができていなかった。  
-悲しい。  
+
+<details><summary>グラドルインストール。</summary>
+
+以下、[gradle](https://gradle.org)を[インストール](https://gradle.org/install/)する。
+```terminal
+$ brew install gradle	←☆インストール実施。
+==> Fetching dependencies for gradle: openjdk@17
+==> Fetching openjdk@17
+==> Downloading https://ghcr.io/v2/homebrew/core/openjdk/17/manifests/17.0.6
+######################################################################## 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/openjdk/17/blobs/sha256:b0e627aab96ed8386ba6b491a1d106d75aad6e308c08cc2508f221a328dbd142
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:b0e627aab96ed8386ba6b491a1d106d75aad6e308c08cc2508f221a328dbd142?se=2023-04-12T09%3A20%3A00Z&sig=BXqHgSF5Px%2F9BOeanq%2
+######################################################################## 100.0%
+==> Fetching gradle
+==> Downloading https://ghcr.io/v2/homebrew/core/gradle/manifests/8.0.2-1
+######################################################################## 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/gradle/blobs/sha256:66be180af20d99e9b1c87a052e4ad2ee50761ada5c5aa2240bf02b1bad68ef0e
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:66be180af20d99e9b1c87a052e4ad2ee50761ada5c5aa2240bf02b1bad68ef0e?se=2023-04-12T09%3A20%3A00Z&sig=Pp%2BotPOlbze83hmGlLX4
+######################################################################## 100.0%
+==> Installing dependencies for gradle: openjdk@17
+==> Installing gradle dependency: openjdk@17
+==> Pouring openjdk@17--17.0.6.arm64_monterey.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/openjdk@17/17.0.6: 635 files, 304.9MB
+==> Installing gradle
+==> Pouring gradle--8.0.2.all.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/gradle/8.0.2: 11,588 files, 274.2MB
+==> Running `brew cleanup gradle`...
+Disable this behaviour by setting HOMEBREW_NO_INSTALL_CLEANUP.
+Hide these hints with HOMEBREW_NO_ENV_HINTS (see `man brew`).
+asakunotomohiro has logged off s022 from .
+$ brew cleanup gradle
+$ brew list gradle	←☆インストールされていることを確認。
+/opt/homebrew/Cellar/gradle/8.0.2/bin/gradle
+/opt/homebrew/Cellar/gradle/8.0.2/libexec/bin/gradle
+/opt/homebrew/Cellar/gradle/8.0.2/libexec/docs/ (2568 files)
+/opt/homebrew/Cellar/gradle/8.0.2/libexec/lib/ (238 files)
+/opt/homebrew/Cellar/gradle/8.0.2/libexec/src/ (8775 files)
+$
+$ gradle -v	←☆バージョン確認。
+
+Welcome to Gradle 8.0.2!
+
+Here are the highlights of this release:
+ - Improvements to the Kotlin DSL
+ - Fine-grained parallelism from the first build with configuration cache
+ - Configurable Gradle user home cache cleanup
+
+For more details see https://docs.gradle.org/8.0.2/release-notes.html
+
+
+------------------------------------------------------------
+Gradle 8.0.2
+------------------------------------------------------------
+
+Build time:   2023-03-03 16:41:37 UTC
+Revision:     7d6581558e226a580d91d399f7dfb9e3095c2b1d
+
+Kotlin:       1.8.10
+Groovy:       3.0.13
+Ant:          Apache Ant(TM) version 1.10.11 compiled on July 10 2021
+JVM:          17.0.6 (Homebrew 17.0.6+0)
+OS:           Mac OS X 12.6 aarch64
+
+$
+```
+
+</details>
+
+<details><summary>メイヴンインストール。</summary>
+
+マーヴェンと呼びそうになる。  
+[Maven](https://maven.apache.org/index.html)は不要だが、また整備不良で詰まった場合困るため、都合よく今回インストールする。  
+しかし、[Homebrew](https://brew.sh/index_ja)がない？  
+[インストール方法](https://maven.apache.org/download.cgi)にファイルダウンロードからのインストールのみの説明しか見当たらない。  
+そして、brewコマンドにて、状況を以下確認した。
+```terminal
+$ brew search maven	←☆コマンドの確認
+Warning: Error searching on GitHub: GitHub API Error: Requires authentication	←☆何の警告？
+The GitHub credentials in the macOS keychain may be invalid.
+Clear them with:
+  printf "protocol=https\nhost=github.com\n" | git credential-osxkeychain erase
+Create a GitHub personal access token:
+https://github.com/settings/tokens/new?scopes=gist,repo,workflow&description=Homebrew
+echo 'export HOMEBREW_GITHUB_API_TOKEN=your_token_here' >> ~/.zshrc
+
+
+==> Formulae	←☆ある。
+maven       maven-completion        maven-shell     maven@3.2       maven@3.3       maven@3.5
+
+==> Casks	←☆これらはスペル違いだが関係あるのか？
+marvel      marvin      mauve       mavensmate
+$
+```
+3.8.xが新しいはずなのに、なさそうだ？  
+
+以下、インストール実施。
+```terminal
+$ brew install maven
+==> Downloading https://formulae.brew.sh/api/formula.jws.json
+######################################################################## 100.0%
+==> Downloading https://formulae.brew.sh/api/cask.jws.json
+######################################################################## 100.0%
+==> Fetching maven
+==> Downloading https://ghcr.io/v2/homebrew/core/maven/manifests/3.9.1
+######################################################################## 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/maven/blobs/sha256:2332bac68dd8db05c6a61e6bd75955287de71b7abe2abcf1c354d57a24cd29f3
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:2332bac68dd8db05c6a61e6bd75955287de71b7abe2abcf1c354d57a24cd29f3?se=2023-04-12T09%3A40%3A00Z&sig=qiYRNbJnj3RJQ9eV9eXFTO
+######################################################################## 100.0%
+==> Pouring maven--3.9.1.arm64_monterey.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/maven/3.9.1: 92 files, 10MB
+==> Running `brew cleanup maven`...
+Disable this behaviour by setting HOMEBREW_NO_INSTALL_CLEANUP.
+Hide these hints with HOMEBREW_NO_ENV_HINTS (see `man brew`).
+$ brew cleanup maven
+$ brew list maven
+/opt/homebrew/Cellar/maven/3.9.1/bin/mvn
+/opt/homebrew/Cellar/maven/3.9.1/bin/mvnDebug
+/opt/homebrew/Cellar/maven/3.9.1/bin/mvnyjp
+/opt/homebrew/Cellar/maven/3.9.1/libexec/bin/ (4 files)
+/opt/homebrew/Cellar/maven/3.9.1/libexec/boot/ (2 files)
+/opt/homebrew/Cellar/maven/3.9.1/libexec/conf/ (3 files)
+/opt/homebrew/Cellar/maven/3.9.1/libexec/lib/ (75 files)
+$
+$ maven --version
+zsh: command not found: maven
+$ mvn --version	←☆コマンド名を省略しないでほしいね(焦るわ)。
+Apache Maven 3.9.1 (2e178502fcdbffc201671fb2537d0cb4b4cc58f8)
+Maven home: /opt/homebrew/Cellar/maven/3.9.1/libexec
+Java version: 20, vendor: Homebrew, runtime: /opt/homebrew/Cellar/openjdk/20/libexec/openjdk.jdk/Contents/Home
+Default locale: ja_JP, platform encoding: UTF-8
+OS name: "mac os x", version: "12.6", arch: "aarch64", family: "mac"
+$
+```
+
+</details>
+
+<a name="practicaluseSpringFramework_springGuidesStart"></a>
+#### 入門ガイド通りに勉強開始
+メニューから「**Import Spring Getting Started Content**」を選ぶ(日本語では**Spring入門コンテンツのインポート**)。  
+あとは、解説通りに、検索ボックスに**rest**と入力し、**Rest Service**を選択後、BuildType(ビルドタイプ)に**Gradle**を選び、CodeSets(コードセット)に**initial**(初期)および**complete**(完全)を選択する。  
+ホームページ<https://spring.io/guides/gs/rest-service/>は、開いたまま(チェックを入れたまま)。  
+**Finishi**(完了)ボタン押下。  
+
 
 <details><summary>エラー解消できず。</summary>
 
