@@ -229,6 +229,21 @@ $
 
 <details><summary>参考文献</summary>
 
+書籍名：Hibernate入門: JPAModelGen、MetaModel、QueryDsl、Criteria API、HQL、Envers、Spring Framework、JMS/MQトランザクション対応：第２版 Javaフレームワーク入門  
+    出版社：個人出版？  
+    著者：小松正樹  
+    発売：2015年10月30日  
+Java版のフレームワーク開発勉強本はこれしか持っていない。  
+
+・内容  
+> Hibernateによるドメイン設計に関するトピックを広くカバーします。後半の章はモデルソースコードの自動生成（MetaModel）、大量の同時アクセス処理対策（JMS）についてもカバーします。  
+
+・前提  
+> SQLとRDBMS（MySQL/PostgreSQL/Oracleのいずれか）の知識と経験は必須です。Mavenは少なくともpom.xmlを編集した経験があることを前提とします。  
+
+とりあえず安いから購入したが、前提知識がなかった。  
+読みこなせないわ。  
+
 </details>
 
 
