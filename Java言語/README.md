@@ -238,6 +238,9 @@ $
 ホームページ<https://spring.io/guides/gs/rest-service/>は、開いたまま(チェックを入れたまま)。  
 
 **Finishi**(完了)ボタン押下後「**'Import Getting Started Content' has encounterd a proble. BindException: Can't assign requested address**」というエラーが出た(どういうことやん)。  
+散々悩んだのだが、どうやらネットワークにつながっていないようだ(プロキシ設定が原因らしいのだが、厄介らしい)。  
+
+[Java ネットワークとプロキシ](https://docs.oracle.com/javase/jp/7/technotes/guides/net/proxies.html)は、全く無関係。  
 
 <https://start.spring.io>からプロジェクトを作成できるようだが、これもエラーになる(インポートに失敗するため、どこに問題があるのか分からない)。  
 
