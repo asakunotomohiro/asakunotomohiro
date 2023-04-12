@@ -227,6 +227,36 @@ $
 <a name="practicaluseSpringFramework"></a>
 <details><summary>応用知識-フレームワークSpring</summary>
 
+[Spring Framework](https://spring.io/projects/spring-framework)  
+これを使う目的は、変更に強いWebアプリケーションを作るため。  
+しかし、公式ページではすべて英語だった。  
+
+そして、[JetBrains](https://pleiades.io)では、日本語で[Spring Framework](https://spring.pleiades.io/spring-framework/docs/current/reference/html/overview.html#overview)を解説している。  
+> Spring Framework 6.0 の時点で、Spring には Java 17+ が必要です。  
+
+以下、現時点のJavaバージョン確認作業。  
+```terminal
+$ javac --version
+javac 19.0.2
+$ java --version
+openjdk 19.0.2 2023-01-17
+OpenJDK Runtime Environment Homebrew (build 19.0.2)
+OpenJDK 64-Bit Server VM Homebrew (build 19.0.2, mixed mode, sharing)
+$
+```
+
+> Spring プロジェクトを作成する場合は、[Spring Boot](https://spring.pleiades.io/projects/spring-boot) を使用しましょう。  
+
+Eclipseを新規でインストールすることになった。  
+今まで使っていたのにはSpring関係がないようだ。  
+[Spring Tools 4 for Eclipse](https://spring.io/tools)から個別取得できるようだ。  
+今回は、これを使い、既存のEclipseと併用することにした(注意点は、以下の通りにすべてが揃えられていないということ)。  
+> STS は Spring 公式のツールで、Eclipse ベースの IDE として単体でインストールしたり、プラグインとして Eclipse に追加することができます。  
+
+あぁ英語のみか・・・そりゃそうか。  
+
+[Spring入門ガイド](https://spring.pleiades.io/guides)なるものもある。  
+
 <details><summary>参考文献</summary>
 
 書籍名：Hibernate入門: JPAModelGen、MetaModel、QueryDsl、Criteria API、HQL、Envers、Spring Framework、JMS/MQトランザクション対応：第２版 Javaフレームワーク入門  
