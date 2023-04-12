@@ -301,6 +301,32 @@ $ brew list gradle	←☆インストールされていることを確認。
 /opt/homebrew/Cellar/gradle/8.0.2/libexec/lib/ (238 files)
 /opt/homebrew/Cellar/gradle/8.0.2/libexec/src/ (8775 files)
 $
+$ gradle -v	←☆バージョン確認。
+
+Welcome to Gradle 8.0.2!
+
+Here are the highlights of this release:
+ - Improvements to the Kotlin DSL
+ - Fine-grained parallelism from the first build with configuration cache
+ - Configurable Gradle user home cache cleanup
+
+For more details see https://docs.gradle.org/8.0.2/release-notes.html
+
+
+------------------------------------------------------------
+Gradle 8.0.2
+------------------------------------------------------------
+
+Build time:   2023-03-03 16:41:37 UTC
+Revision:     7d6581558e226a580d91d399f7dfb9e3095c2b1d
+
+Kotlin:       1.8.10
+Groovy:       3.0.13
+Ant:          Apache Ant(TM) version 1.10.11 compiled on July 10 2021
+JVM:          17.0.6 (Homebrew 17.0.6+0)
+OS:           Mac OS X 12.6 aarch64
+
+$
 ```
 
 </details>
