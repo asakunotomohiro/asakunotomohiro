@@ -331,6 +331,15 @@ $
 
 </details>
 
+<details><summary>メイヴンインストール。</summary>
+
+マーヴェンと呼びそうになる。  
+[Maven](https://maven.apache.org/index.html)は不要だが、また整備不良で詰まった場合困るため、都合よく今回インストールする。  
+しかし、[Homebrew](https://brew.sh/index_ja)がない？  
+[インストール方法](https://maven.apache.org/download.cgi)にファイルダウンロードからのインストールのみの説明しか見当たらない。  
+
+</details>
+
 <a name="practicaluseSpringFramework_springGuidesStart"></a>
 #### 入門ガイド通りに勉強開始
 メニューから「**Import Spring Getting Started Content**」を選ぶ(日本語では**Spring入門コンテンツのインポート**)。  
