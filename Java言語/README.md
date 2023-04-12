@@ -356,6 +356,37 @@ maven       maven-completion        maven-shell     maven@3.2       maven@3.3   
 marvel      marvin      mauve       mavensmate
 $
 ```
+3.8.xが新しいはずなのに、なさそうだ？  
+
+以下、インストール実施。
+```terminal
+$ brew install maven
+==> Downloading https://formulae.brew.sh/api/formula.jws.json
+######################################################################## 100.0%
+==> Downloading https://formulae.brew.sh/api/cask.jws.json
+######################################################################## 100.0%
+==> Fetching maven
+==> Downloading https://ghcr.io/v2/homebrew/core/maven/manifests/3.9.1
+######################################################################## 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/maven/blobs/sha256:2332bac68dd8db05c6a61e6bd75955287de71b7abe2abcf1c354d57a24cd29f3
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:2332bac68dd8db05c6a61e6bd75955287de71b7abe2abcf1c354d57a24cd29f3?se=2023-04-12T09%3A40%3A00Z&sig=qiYRNbJnj3RJQ9eV9eXFTO
+######################################################################## 100.0%
+==> Pouring maven--3.9.1.arm64_monterey.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/maven/3.9.1: 92 files, 10MB
+==> Running `brew cleanup maven`...
+Disable this behaviour by setting HOMEBREW_NO_INSTALL_CLEANUP.
+Hide these hints with HOMEBREW_NO_ENV_HINTS (see `man brew`).
+$ brew cleanup maven
+$ brew list maven
+/opt/homebrew/Cellar/maven/3.9.1/bin/mvn
+/opt/homebrew/Cellar/maven/3.9.1/bin/mvnDebug
+/opt/homebrew/Cellar/maven/3.9.1/bin/mvnyjp
+/opt/homebrew/Cellar/maven/3.9.1/libexec/bin/ (4 files)
+/opt/homebrew/Cellar/maven/3.9.1/libexec/boot/ (2 files)
+/opt/homebrew/Cellar/maven/3.9.1/libexec/conf/ (3 files)
+/opt/homebrew/Cellar/maven/3.9.1/libexec/lib/ (75 files)
+$
+```
 
 </details>
 
