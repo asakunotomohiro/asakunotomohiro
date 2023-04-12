@@ -337,6 +337,25 @@ $
 [Maven](https://maven.apache.org/index.html)は不要だが、また整備不良で詰まった場合困るため、都合よく今回インストールする。  
 しかし、[Homebrew](https://brew.sh/index_ja)がない？  
 [インストール方法](https://maven.apache.org/download.cgi)にファイルダウンロードからのインストールのみの説明しか見当たらない。  
+そして、brewコマンドにて、状況を以下確認した。
+```terminal
+$ brew search maven	←☆コマンドの確認
+Warning: Error searching on GitHub: GitHub API Error: Requires authentication	←☆何の警告？
+The GitHub credentials in the macOS keychain may be invalid.
+Clear them with:
+  printf "protocol=https\nhost=github.com\n" | git credential-osxkeychain erase
+Create a GitHub personal access token:
+https://github.com/settings/tokens/new?scopes=gist,repo,workflow&description=Homebrew
+echo 'export HOMEBREW_GITHUB_API_TOKEN=your_token_here' >> ~/.zshrc
+
+
+==> Formulae	←☆ある。
+maven       maven-completion        maven-shell     maven@3.2       maven@3.3       maven@3.5
+
+==> Casks	←☆これらはスペル違いだが関係あるのか？
+marvel      marvin      mauve       mavensmate
+$
+```
 
 </details>
 
