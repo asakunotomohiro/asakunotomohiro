@@ -10,6 +10,18 @@
 [ドッカーイメージ](https://hub.docker.com)  
 ※[フ](https://twitter.com/search?q=%23フリーガイ)[リ](https://www.youtube.com/watch?v=OB3JeOMlB2s)[ー](https://eiga.com/movie/91247/)[ガイ](https://twitter.com/20thcenturyjp/status/1422391780671205397)が活躍できる場所を作るために、[アカウント](https://hub.docker.com/u/asakunotomohiro)を作成した。  
 
+---
+## dockerの概要
+DockerEngineにDockerコンテナを乗せて動かすため、そのDockerコンテナはすべてのOSで共通のものを動かすことができる。  
+
+* Dockerコンテナ概要。  
+  * Docker Engineインストール済みLinux環境にて動作(これを**Dockerホスト**という)。  
+  * DockerコンテナはDockerイメージから作成する。  
+    * 種類：OSのみとアプリケーション付きOSの2種類が存在する。  
+  * Dockerイメージは各々(Windows・Mac)のDockerDesktopで共通に動かすことができる。  
+  * 仮想空間だが、完全分離ではない(ただ、通常利用では支障がないと思ってかまわない)。  
+    アプリケーションがそれぞれ隔離されて実行されている程度であり、隔離されたサーバが存在するのではない(元になるサーバは1台)。  
+
 
 ---
 ## 参考書籍(1冊目)。
