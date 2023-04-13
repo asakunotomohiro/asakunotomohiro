@@ -220,6 +220,12 @@ drwxr-xr-x  5 asakunotomohiro  staff     160  4 13 12:43 public/
 -rw-r--r--  1 asakunotomohiro  staff     282  4 13 12:43 README.md
 -rw-r--r--  1 asakunotomohiro  staff     571  4 13 12:43 MAINTAINERS.md
 $
+$ # この後、GUIから操作をする(以下の文字での説明がかなり間抜けに見える)。
+$ #	DockerDesktopのImagesタブの中からLocal上で、今回作成したwelcom-to-dockerを探し、Actions項目内容の右向き三角記号(Run)を叩く。
+$ #		Run a new container画面上のOptional settings項目内容のPortsにて、8089を入力する。
+$ #	ブラウザで、
+$ #		http://localhost:8089/
+$ #	を開き、「Congratulations!!!」のメッセージが現れていれば成功。
 ```
 
 
