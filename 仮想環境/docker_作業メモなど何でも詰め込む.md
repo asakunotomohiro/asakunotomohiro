@@ -26,7 +26,7 @@ DockerEngineにDockerコンテナを乗せて動かすため、そのDockerコ�
 ## Docker Desktopの[インストール](https://docs.docker.jp/desktop/install.html)
 今の私の環境構築用に[Apple silicon](https://docs.docker.jp/desktop/mac/apple-silicon.html)向けの[インストール](https://matsuand.github.io/docs.docker.jp.onthefly/desktop/mac/apple-silicon/)を実施する。  
 
-Rosetta2のインストール(`softwareupdate --install-rosetta`)を別途必要になるようだが、複雑なことをするつもりがないため、先送りにする。  
+Rosetta2のインストール(`softwareupdate --install-rosetta`)が別途必要になる(複雑なことはしないため、今回は未導入のまま)。  
 * 既知の問題(3点)  
   * `docker-compose`が使えないため、`docker compose`を使う。  
     もしくは一般タブの**Use Docker Compose V2**(Docker Compose V2の利用)オプションを有効にする(デフォルトで有効化されている)。  
@@ -73,6 +73,45 @@ Rosetta2のインストール(`softwareupdate --install-rosetta`)を別途必要
   * Extensions  
   * Features in development  
   * Advanced  
+
+以下、動作確認用としてバージョン確認実施。
+```terminal
+$ docker version
+Client:
+ Cloud integration: v1.0.31
+ Version:           20.10.24
+ API version:       1.41
+ Go version:        go1.19.7
+ Git commit:        297e128
+ Built:             Tue Apr  4 18:21:21 2023
+ OS/Arch:           darwin/arm64
+ Context:           default
+ Experimental:      true
+
+Server: Docker Desktop 4.18.0 (104112)
+ Engine:
+  Version:          20.10.24
+  API version:      1.41 (minimum version 1.12)
+  Go version:       go1.19.7
+  Git commit:       5d6db84
+  Built:            Tue Apr  4 18:17:07 2023
+  OS/Arch:          linux/arm64
+  Experimental:     false
+ containerd:
+  Version:          1.6.18
+  GitCommit:        2456e983eb9e37e47538f59ea18f2043c9a73640
+ runc:
+  Version:          1.1.4
+  GitCommit:        v1.1.4-0-g5fd4c4d
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+$
+```
+Go言語で動いている？  
+Go言語の環境構築が必要？  
+そんなわけないよね。  
+
 
 ---
 ## 参考書籍(1冊目)。
@@ -4215,12 +4254,12 @@ $
   * マウントすべきディレクトリ  
     `/var/lib/mysql`  
   * rootユーザ名  
-    オプション：MYSQL_USER  
+    オプション：MYSQL\_USER  
   * rootパスワード  
-    必須：MYSQL_ROOT_PASSWORD  
-    オプション：MYSQL_PASSWORD  
+    必須：MYSQL\_ROOT\_PASSWORD  
+    オプション：MYSQL\_PASSWORD  
   * 規定のデータベース名  
-    MYSQL_DATABASE  
+    MYSQL\_DATABASE  
 
 設定例）
 `docker run --name some-mysql -e MYSQL_ROOT_PASSWORD=my-secret-pw -d mysql:tag --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci`  
@@ -5730,7 +5769,7 @@ $
 ※コンテナIDには、上記プロセスコマンドで確認したプロセスID(コンテナID)を当てはめることもできる。  
 停止した後は、もう一度プロセス確認を行い、本当にプロセスが止まっているかを確かめる必要がある。  
 
-```terminaal
+```terminal
 $ docker container ls --all	←☆ステータス確認(**Up**)。
 CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS        PORTS                  NAMES
 8c672719db67   httpd:2.4   "httpd-foreground"   23 hours ago   Up 23 hours   0.0.0.0:8080->80/tcp   my-apacheapp
