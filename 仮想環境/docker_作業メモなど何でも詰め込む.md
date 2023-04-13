@@ -4,14 +4,245 @@
 
 
 ---
+<a name="dockerReferenceURL"></a>
 ## 参考URL
 公式ページ：
 [docker](https://www.docker.com)  
 [ドッカーイメージ](https://hub.docker.com)  
-※[フ](https://twitter.com/search?q=%23フリーガイ)[リ](https://www.youtube.com/watch?v=OB3JeOMlB2s)[ー](https://eiga.com/movie/91247/)[ガ](https://www.20thcenturystudios.jp/movie/Freeguy.html)[イ](https://twitter.com/20thcenturyjp/status/1422391780671205397)が活躍できる場所を作るために、[アカウント](https://hub.docker.com/u/asakunotomohiro)を作成した。  
+※[フ](https://twitter.com/search?q=%23フリーガイ)[リ](https://www.youtube.com/watch?v=OB3JeOMlB2s)[ー](https://eiga.com/movie/91247/)[ガイ](https://twitter.com/20thcenturyjp/status/1422391780671205397)が活躍できる場所を作るために、[アカウント](https://hub.docker.com/u/asakunotomohiro)を作成した。  
+
+---
+<a name="dockersummary"></a>
+## dockerの概要
+DockerEngineにDockerコンテナを乗せて動かすため、そのDockerコンテナはすべてのOSで共通のものを動かすことができる。  
+
+* Dockerコンテナ概要。  
+  * Docker Engineインストール済みLinux環境にて動作(これを**Dockerホスト**という)。  
+  * DockerコンテナはDockerイメージから作成する。  
+    * 種類：OSのみとアプリケーション付きOSの2種類が存在する。  
+  * Dockerイメージは各々(Windows・Mac)のDockerDesktopで共通に動かすことができる。  
+  * 仮想空間だが、完全分離ではない(ただ、通常利用では支障がないと思ってかまわない)。  
+    アプリケーションがそれぞれ隔離されて実行されている程度であり、隔離されたサーバが存在するのではない(元になるサーバは1台)。  
+
+
+<a name="dockerinstall"></a>
+## Docker Desktopの[インストール](https://docs.docker.jp/desktop/install.html)
+今の私の環境構築用に[Apple silicon](https://docs.docker.jp/desktop/mac/apple-silicon.html)向けの[インストール](https://matsuand.github.io/docs.docker.jp.onthefly/desktop/mac/apple-silicon/)を実施する。  
+
+<a name="dockerinstall_knownissue"></a>
+Rosetta2のインストール(`softwareupdate --install-rosetta`)が別途必要になる(複雑なことはしないため、今回は未導入のまま)。  
+* 既知の問題(3点)  
+  * `docker-compose`が使えないため、`docker compose`を使う。  
+    もしくは一般タブの**Use Docker Compose V2**(Docker Compose V2の利用)オプションを有効にする(デフォルトで有効化されている)。  
+  * `docker scan`コマンドと、それが依存している**snyk**バイナリが動かない。  
+  * `docker-credential-ecr-login`credential helperが動かない。  
+  * ARM64アーキテクチャー向けのイメージは動かない場合があり、そのときはエミュレーションのもとで`--platform linux/amd64`を付けて実行する必要がある。  
+    何を説明しているのかよく分からないが、Appleシリコンで作成したDockerイメージをインテル版で動かせないということか？  
+    であれば、何も問題ない(mysqlイメージも無理なようだが、問題ない)。  
+  * コンテナー内からインターネットに向けてのpingが動作しない。  
+    そのため、`curl`や`wget`を利用する[必要](https://github.com/docker/for-mac/issues/5322#issuecomment-809392861)がある。  
+  * TCPストリームがハーフクローズ(half-closed)した場合に(稀に)データ欠損が発生するようだ。  
+    どういう意味なのか全く分からない。  
+
+
+<a name="dockerinstall_dmginstall"></a>
+**Docker.dmg**から普通にインストールする。  
+コマンドラインからできるようだが、わざわざ**dmg**ファイルをそんなやり方で導入しようと思わない。  
+しかし、アンインストールする場合にアプリケーションが動かない場合に限り、コマンドラインから強制的に消すことはあるかもしれない(通常ないけど)。  
+
+<a name="dockerinstall_guiup"></a>
+* インストール直後の起動画面説明。  
+  * **Use recommended settings(Requires password)**  
+    通常はこちらを選ぶ(推奨設定を選んでインストールしてくれるが、端末パスワード入力が必要になる)。  
+  * **Use advanced settings**  
+    他の人がインストール方法を説明してくれていることだろう。  
+
+<a name="dockerinstall_containers"></a>
+* Containers画面(なぜに日本語化されていない？)  
+  1. **Tell us about the work you do**  
+     どういう意味か分からないが、JavaのSpringフレームワークの勉強用に使うため、**Student**を選んだ。  
+     * ** What will you use Docker for?**  
+     どういう意味か分からないが、本名も顔も知らない人からの助言をもらって知ったため、**Hobby projects**を選んだ。  
+  1. **Your running containers show up here**  
+     どういう意味か分からないが、使い方を示してくれた。  
+     * [What is a container?](https://docs.docker.com/get-started/what-is-a-container/)  
+     * [How do I run a container?](#dockerinstall_operationconfirmationwork)  
+     * 何はともあれ、**Install the Disk Usage extension and reclaim space in one step.**と言う質問がなされ、[マーケットプレイス拡張](https://docs.docker.jp/desktop/extentions/marketplace.html)からの[インストール](https://open.docker.com/extensions/marketplace?extensionId=docker/disk-usage-extension)を聞かれた(一応承諾)。  
+       Dockerイメージ(**docker/disk-usage-extension:0.2.5**)としてインストールされるってこと？  
+
+<a name="dockerinstall_guisettings"></a>
+* Settings画面  
+  * General  
+  * Resources  
+  * Docker Engine  
+  * Kubernetes  
+    初期から無効化されている。  
+  * Software updates  
+  * Extensions  
+  * Features in development  
+  * Advanced  
+
+<a name="dockerinstall_versionrun"></a>
+以下、動作確認用としてバージョン確認実施。
+```terminal
+$ docker version
+Client:
+ Cloud integration: v1.0.31
+ Version:           20.10.24
+ API version:       1.41
+ Go version:        go1.19.7
+ Git commit:        297e128
+ Built:             Tue Apr  4 18:21:21 2023
+ OS/Arch:           darwin/arm64
+ Context:           default
+ Experimental:      true
+
+Server: Docker Desktop 4.18.0 (104112)
+ Engine:
+  Version:          20.10.24
+  API version:      1.41 (minimum version 1.12)
+  Go version:       go1.19.7
+  Git commit:       5d6db84
+  Built:            Tue Apr  4 18:17:07 2023
+  OS/Arch:          linux/arm64
+  Experimental:     false
+ containerd:
+  Version:          1.6.18
+  GitCommit:        2456e983eb9e37e47538f59ea18f2043c9a73640
+ runc:
+  Version:          1.1.4
+  GitCommit:        v1.1.4-0-g5fd4c4d
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+$
+```
+
+<a name="dockerinstall_operationconfirmationwork"></a>
+以下、[動作確認作業](https://docs.docker.com/get-started/run-your-own-container/)。
+```terminal
+$ ll
+total 0
+$ git clone https://github.com/docker/welcome-to-docker	←☆クローン実施(ネットから必要なものを取得するが、これは何？)。
+Cloning into 'welcome-to-docker'...
+remote: Enumerating objects: 90, done.
+remote: Counting objects: 100% (90/90), done.
+remote: Compressing objects: 100% (65/65), done.
+remote: Total 90 (delta 41), reused 68 (delta 23), pack-reused 0
+Receiving objects: 100% (90/90), 311.42 KiB | 2.09 MiB/s, done.
+Resolving deltas: 100% (41/41), done.
+$ ll
+total 0
+drwxr-xr-x  11 asakunotomohiro  staff  352  4 13 12:43 welcome-to-docker/
+$ cd welcome-to-docker
+$
+$ vi Dockerfile	←☆説明通りにファイルを作成した。
+$ cat Dockerfile
+# syntax=docker/dockerfile:1
+
+# Start your image with a node base image
+FROM node:18-alpine
+
+# Create an application directory
+RUN mkdir -p /app
+
+# Set the /app directory as the working directory for any command that follows
+WORKDIR /app
+
+# Copy the local app package and package-lock.json file to the container
+COPY package*.json ./
+
+# Copy local directories to the working directory of our docker image (/app)
+COPY ./src ./src
+COPY ./public ./public
+
+# Install node packages, install serve, build the app, and remove dependencies at the end
+RUN npm install \
+    && npm install -g serve \
+    && npm run build \
+    && rm -fr node_modules
+
+# Specify that the application in the container listens on port 3000
+EXPOSE 3000
+
+# Start the app using serve command
+CMD [ "serve", "-s", "build" ]
+$
+$ docker build -t welcome-to-docker .	←☆上記作成のファイルをビルドした。
+[+] Building 41.3s (16/16) FINISHED
+ => [internal] load build definition from Dockerfile                                                                        0.0s
+ => => transferring dockerfile: 835B                                                                                        0.0s
+ => [internal] load .dockerignore                                                                                           0.0s
+ => => transferring context: 52B                                                                                            0.0s
+ => resolve image config for docker.io/docker/dockerfile:1                                                                  3.1s
+ => docker-image://docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14    0.8s
+ => => resolve docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14        0.0s
+ => => sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14 8.40kB / 8.40kB                              0.0s
+ => => sha256:7f44e51970d0422c2cbff3b20b6b5ef861f6244c396a06e1a96f7aa4fa83a4e6 482B / 482B                                  0.0s
+ => => sha256:a28edb2041b8f23c38382d8be273f0239f51ff1f510f98bccc8d0e7f42249e97 2.90kB / 2.90kB                              0.0s
+ => => sha256:9d0cd65540a143ce38aa0be7c5e9efeed30d3580d03667f107cd76354f2bee65 10.82MB / 10.82MB                            0.7s
+ => => extracting sha256:9d0cd65540a143ce38aa0be7c5e9efeed30d3580d03667f107cd76354f2bee65                                   0.1s
+ => [internal] load build definition from Dockerfile                                                                        0.0s
+ => [internal] load .dockerignore                                                                                           0.0s
+ => [internal] load metadata for docker.io/library/node:18-alpine                                                           2.3s
+ => [1/7] FROM docker.io/library/node:18-alpine@sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d     2.7s
+ => => resolve docker.io/library/node:18-alpine@sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d     0.0s
+ => => sha256:eef8c5727bcaf118e0a2496ecf95736e5398fa0287cb4ad62e6cce47e6b3b49a 6.50kB / 6.50kB                              0.0s
+ => => sha256:c41833b44d910632b415cd89a9cdaa4d62c9725dc56c99a7ddadafd6719960f9 3.26MB / 3.26MB                              0.5s
+ => => sha256:81f6a0834130c13021a8c15962b9a471ba9c6b0650adbcf10a2b38202528a6e3 47.36MB / 47.36MB                            1.6s
+ => => sha256:aa1d735907bcf7391aae13109442305ecde66573fc5c08015929144948f3cb10 2.41MB / 2.41MB                              0s
+ => => sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d 1.43kB / 1.43kB                              0.0s
+ => => sha256:b72efe9f0095ca57468b4819027821ad7ffdf41d6f29bc4a5f60d6e57b668ee1 1.16kB / 1.16kB                              0.0s
+ => => extracting sha256:c41833b44d910632b415cd89a9cdaa4d62c9725dc56c99a7ddadafd6719960f9                                   0.1s
+ => => sha256:465dcb965cfbe29db48105551b722c68494b7c3b6f364ee2da8a4a378c2d0230 446B / 446B                                  0s
+ => => extracting sha256:81f6a0834130c13021a8c15962b9a471ba9c6b0650adbcf10a2b38202528a6e3                                   0.8s
+ => => extracting sha256:aa1d735907bcf7391aae13109442305ecde66573fc5c08015929144948f3cb10                                   0.1s
+ => => extracting sha256:465dcb965cfbe29db48105551b722c68494b7c3b6f364ee2da8a4a378c2d0230                                   0.0s
+ => [internal] load build context                                                                                           0.0s
+ => => transferring context: 690.94kB                                                                                       0.0s
+ => [2/7] RUN mkdir -p /app                                                                                                 0.2s
+ => [3/7] WORKDIR /app                                                                                                      0.0s
+ => [4/7] COPY package*.json ./                                                                                             0.0s
+ => [5/7] COPY ./src ./src                                                                                                  0.0s
+ => [6/7] COPY ./public ./public                                                                                            0.0s
+ => [7/7] RUN npm install     && npm install -g serve     && npm run build     && rm -fr node_modules                       31.4s
+ => exporting to image                                                                                                      0.4s
+ => => exporting layers                                                                                                     0.4s
+ => => writing image sha256:24d268da3306be77341fab21ec25b03fedbaf1da2fbbd2fa760cdb002461605e                                0.0s
+ => => naming to docker.io/library/welcome-to-docker                                                                        0.0s
+$ ll
+total 1336
+-rw-r--r--  1 asakunotomohiro  staff     791  4 13 12:45 Dockerfile
+drwxr-xr-x  7 asakunotomohiro  staff     224  4 13 12:43 src/
+drwxr-xr-x  5 asakunotomohiro  staff     160  4 13 12:43 public/
+-rw-r--r--  1 asakunotomohiro  staff     723  4 13 12:43 package.json
+-rw-r--r--  1 asakunotomohiro  staff  665563  4 13 12:43 package-lock.json
+-rw-r--r--  1 asakunotomohiro  staff     282  4 13 12:43 README.md
+-rw-r--r--  1 asakunotomohiro  staff     571  4 13 12:43 MAINTAINERS.md
+$
+$ # この後、GUIから操作をする(以下の文字での説明がかなり間抜けに見える)。
+$ #	DockerDesktopのImagesタブの中からLocal上で、今回作成したwelcom-to-dockerを探し、Actions項目内容の右向き三角記号(Run)を叩く。
+$ #		Run a new container画面上のOptional settings項目内容のPortsにて、8089を入力する。
+$ #	ブラウザで、
+$ #		http://localhost:8089/
+$ #	を開き、「Congratulations!!!」のメッセージが現れていれば成功。
+```
+後日、今回のイメージを削除するつもりだった。  
+しかし、**Images**タブ内のイメージを消すことができない。  
+**Containers**タブ内のイメージを消すのが先のようだ(イメージ名と名前が異なっているのは気になる)。  
+
+これで晴れて環境構築完了。  
+* 次の段階  
+  * [Node.js言語の環境構築](https://docs.docker.com/language/nodejs/build-images/)  
+  * [Python言語の環境構築](https://docs.docker.com/language/python/build-images/)  
+  * [Go言語の環境構築](https://docs.docker.com/language/golang/build-images/)  
+  * [Java言語の環境構築](https://docs.docker.com/language/java/build-images/)  
+    * [Spring Boot Docker](https://spring.pleiades.io/guides/topicals/spring-boot-docker/)  
+  * [C#(.NET)言語の環境構築](https://docs.docker.com/language/dotnet/build-images/)  
 
 
 ---
+<a name="docker1streferencebook"></a>
 ## 参考書籍(1冊目)。
 書籍：[さわって学ぶクラウドインフラ　docker基礎からのコンテナ構築](#nikkeibpDocker9784296106424contents)  
 ISBN：978-4296106424  
@@ -29,6 +260,17 @@ $ docker --version
 Docker version 20.10.8, build 3967b7d
 $
 ```
+
+[Twitter@Docker](https://twitter.com/Docker/status/1432739340266913797)
+```text
+We're updating and extending our product subscriptions! New subscription tiers include Personal, Pro, Team, and Business. Details here: https://buff.ly/2Y4bHNM #Docker #Subscriptions
+```
+250名以上であり、年間売り上げ1千万ドル以上の組織の場合は、有料になるそうだ。  
+令和4年1月31日(月)までは無料枠で使えるようだ。  
+もちろん、私は[個人利用(Personal)](https://www.docker.com/blog/updating-product-subscriptions/)です。  
+誰からも利用されないのは当然だと思ったが、何回かダウンロードされているようだ？  
+私がダウンロードしたのも回数に含まれる？  
+
 
 <!-- 目次部分(リンクになるところ) -->
 <a id="nikkeibpDocker9784296106424contents"></a>
@@ -54,6 +296,7 @@ $
 1. [個人メモ](#memo1999)  
 
 ---
+<a name="docker2streferencebook"></a>
 ## 参考書籍(2冊目)。
 書籍：  
 ISBN：  
@@ -78,6 +321,11 @@ ASIN：
 
 <a name="memo99999maxconcurrentdownloads"></a>
 ### Pullなどのイメージ取得が途中で止まるのを解消したい。
+
+<details><summary>失敗</summary>
+
+インストールした状態のファイルを直接変更したが失敗した。  
+成功結論：ドッカーソフトウェアの画面から操作する必要があった。  
 
 以下、失敗。
 ```terminal
@@ -111,6 +359,10 @@ $
 ```
 失敗した。
 設定が反映されない。  
+
+</details>
+
+<details><summary>Pullでの取得上限数変更作業</summary>
 
 Mac用DockerDesktop上からの設定
 以下、変更前。
@@ -149,6 +401,8 @@ Mac用DockerDesktop上からの設定
 ぬぅ。  
 逆に`"max-concurrent-downloads": 50,`にした・・・だめだった。  
 
+</details>
+
 唯一の解決方法は、ウィルス対策ソフトを無効化したら成功したと言うこと・・・この数時間を返して欲しい。  
 [busybox](https://hub.docker.com/_/busybox)
 [centos](https://hub.docker.com/_/centos)
@@ -168,6 +422,8 @@ Mac用DockerDesktop上からの設定
 [tomcat](https://hub.docker.com/_/tomcat)
 [ubuntu](https://hub.docker.com/_/ubuntu)
 ~~[opensuse](https://hub.docker.com/_/opensuse)~~
+
+<details><summary>上記のイメージ取得作業</summary>
 
 ```terminal
 $ docker pull wordpress	←☆ワードプレス。
@@ -324,7 +580,7 @@ latest: Pulling from library/ubuntu
 Digest: sha256:626ffe58f6e7566e00254b638eb7e0f3b11d4da9675088f4781a50ae288f3322
 Status: Downloaded newer image for ubuntu:latest
 docker.io/library/ubuntu:latest
-$ docker pull centos	←☆セントオ
+$ docker pull centos	←☆セントオーエス
 Using default tag: latest
 latest: Pulling from library/centos
 a1d0c7532777: Pull complete
@@ -338,7 +594,7 @@ bb7d5a84853b: Already exists
 Digest: sha256:4d6ab716de467aad58e91b1b720f0badd7478847ec7a18f66027d0f8a329a43c
 Status: Downloaded newer image for debian:latest
 docker.io/library/debian:latest
-$ docker pull mongo	←☆マンゴ
+$ docker pull mongo	←☆モンゴ
 Using default tag: latest
 latest: Pulling from library/mongo
 7b1a6ab2e44d: Already exists
@@ -354,7 +610,7 @@ a2dff157a5e3: Pull complete
 Digest: sha256:07212fb304ea36b8c5a9e5694527f16deeb0b99f87fc60162dc15ab260bf8a2a
 Status: Downloaded newer image for mongo:latest
 docker.io/library/mongo:latest
-$ docker pull opensuse	←☆オープンスース
+$ docker pull opensuse	←☆オープンスース(取得するものがない)
 Using default tag: latest
 Error response from daemon: manifest for opensuse:latest not found: manifest unknown: manifest unknown
 $ docker pull tomcat	←☆トムキャット
@@ -447,6 +703,9 @@ C言語はそもそも検索できない(よく考えたらgccがあった)。
 最低でも2文字以上で検索する必要があるため、**clang**の単語が正しいかも分からず、見つけられないだけなのかもしれないし・・・。  
 困る。  
 opensuseは、そもそも何も用意されていないという・・・版権の問題か!?  
+
+</details>
+
 
 ### Windows用の環境構築
 WSL2(Windows Subsystem for Linux 2)をWindows10に導入することで、Dockerを使いやすくする。  
@@ -836,10 +1095,12 @@ $
 
 <a name="dockerCloudInfrastructure100009kubectlmanifest"></a>
 #### マニフェスト
+todo: 作業後日。  
 
 
 <a name="dockerCloudInfrastructure100009pod"></a>
 #### Pod
+todo: 作業後日。  
 
 
 <a id="dockerCloudInfrastructure100008"></a>
@@ -1270,6 +1531,7 @@ $
   様式：`VOLUME ["Path名", "Path名", ・・・]`  
   ※このオプションを付けなければ永続化されない。  
 
+
 <a name="dockerCloudInfrastructure100008imagecreate4dockerfilecomplication"></a>
 #### Dockerfileから複雑なイメージ作成
 
@@ -1306,10 +1568,10 @@ $
 ```terminal
 $ docker build . -t debian_php_apache_image
 [+] Building 0.2s (2/2) FINISHED
- => [internal] load build definition from Dockerfile                                                                        0.0s
- => => transferring dockerfile: 772B                                                                                        0.0s
- => [internal] load .dockerignore                                                                                           0.0s
- => => transferring context: 2B                                                                                             0.0s
+ => [internal] load build definition from Dockerfile    0.0s
+ => => transferring dockerfile: 772B                    0.0s
+ => [internal] load .dockerignore                       0.0s
+ => => transferring context: 2B                         0.0s
 failed to solve with frontend dockerfile.v0: failed to create LLB definition: dockerfile parse error line 1: FROM requires either one or three arguments
 $
 ```
@@ -1365,13 +1627,13 @@ REPOSITORY                TAG       IMAGE ID       CREATED          SIZE
 debian_php_apache_image   latest    99a2639e4789   15 minutes ago   254MB
 debian                    latest    f776cfb21b5e   10 days ago      124MB
 $ docker history debian_php_apache_image
-IMAGE          CREATED          CREATED BY                                      SIZE      COMMENT
-99a2639e4789   16 minutes ago   CMD ["/bin/sh" "-c" "/usr/sbin/apachect1 -DF…   0B        buildkit.dockerfile.v0
-<missing>      16 minutes ago   COPY index.php /var/www/html/ # buildkit        76B       buildkit.dockerfile.v0
-<missing>      16 minutes ago   RUN /bin/sh -c apt update  && apt install -y…   130MB     buildkit.dockerfile.v0
-<missing>      16 minutes ago   EXPOSE map[80/tcp:{}]                           0B        buildkit.dockerfile.v0
-<missing>      10 days ago      /bin/sh -c #(nop)  CMD ["bash"]                 0B
-<missing>      10 days ago      /bin/sh -c #(nop) ADD file:aea313ae50ce6474a…   124MB
+IMAGE          CREATED          CREATED BY                                      SIZE     COMMENT
+99a2639e4789   16 minutes ago   CMD ["/bin/sh" "-c" "/usr/sbin/apachect1 -DF…     0B    buildkit.dockerfile.v0
+<missing>      16 minutes ago   COPY index.php /var/www/html/ # buildkit          76B    buildkit.dockerfile.v0
+<missing>      16 minutes ago   RUN /bin/sh -c apt update  && apt install -y…  130MB    buildkit.dockerfile.v0
+<missing>      16 minutes ago   EXPOSE map[80/tcp:{}]                              0B    buildkit.dockerfile.v0
+<missing>      10 days ago      /bin/sh -c #(nop) CMD ["bash"]                     0B
+<missing>      10 days ago      /bin/sh -c #(nop) ADD file:aea313ae50ce6474a…  124MB
 $
 ```
 フォアグラウンド起動していないように思うのだが・・・コンテナ実行時に動くものだったな。  
@@ -1389,7 +1651,7 @@ Run a command in a new container
 $ docker run -dit --name test20211022 -p 8080:80 debian_php_apache_image
 a8a1c87ae0b554247c2ec8c6a2b8173c9f9ed9d27b8812ad52391cd71047eb08
 $ docker container ls -a
-CONTAINER ID   IMAGE                     COMMAND                  CREATED         STATUS                       PORTS     NAMES
+CONTAINER ID   IMAGE                     COMMAND                   CREATED         STATUS                       PORTS     NAMES
 a8a1c87ae0b5   debian_php_apache_image   "/bin/sh -c '/usr/sb…"   4 seconds ago   Exited (127) 3 seconds ago             test20211022
 $
 ```
@@ -1400,7 +1662,7 @@ $
 $ docker container start test20211022
 test20211022
 $ docker container ls -a
-CONTAINER ID   IMAGE                     COMMAND                  CREATED         STATUS                       PORTS     NAMES
+CONTAINER ID   IMAGE                     COMMAND                   CREATED         STATUS                       PORTS     NAMES
 a8a1c87ae0b5   debian_php_apache_image   "/bin/sh -c '/usr/sb…"   4 minutes ago   Exited (127) 3 seconds ago             test20211022
 $
 ```
@@ -1434,31 +1696,31 @@ COPY index.php /var/www/html/
 CMD /usr/sbin/apachect1 -DFOREGROUND
 $ docker build . -t debian_php_apache_image3
 [+] Building 89.1s (12/12) FINISHED
- => [internal] load build definition from Dockerfile                                                                        0.1s
- => => transferring dockerfile: 824B                                                                                        0.0s
- => [internal] load .dockerignore                                                                                           0.0s
- => => transferring context: 2B                                                                                             0.0s
- => [internal] load metadata for docker.io/library/debian:latest                                                            0.0s
- => CACHED [1/7] FROM docker.io/library/debian                                                                              0.0s
- => [internal] load build context                                                                                           0.0s
- => => transferring context: 30B                                                                                            0.0s
- => [2/7] RUN apt update                                                                                                    4.2s
- => [3/7] RUN apt install -y apache2 php libapache2-mod-php                                                                78.4s
- => [4/7] RUN apt clean                                                                                                     0.5s
- => [5/7] RUN rm -rf /var/lib/apt/lists/*                                                                                   0.5s
- => [6/7] RUN rm /var/www/html/index.html                                                                                   0.6s
- => [7/7] COPY index.php /var/www/html/                                                                                     0.1s
- => exporting to image                                                                                                      4.4s
- => => exporting layers                                                                                                     4.4s
- => => writing image sha256:92af1556bda98446a9ae8e856ccde8cab984130cbde9f5356de240d286ea533f                                0.0s
- => => naming to docker.io/library/debian_php_apache_image3                                                                 0.0s
+ => [internal] load build definition from Dockerfile                                            0.1s
+ => => transferring dockerfile: 824B                                                            0.0s
+ => [internal] load .dockerignore                                                               0.0s
+ => => transferring context: 2B                                                                 0.0s
+ => [internal] load metadata for docker.io/library/debian:latest                                0.0s
+ => CACHED [1/7] FROM docker.io/library/debian                                                  0.0s
+ => [internal] load build context                                                               0.0s
+ => => transferring context: 30B                                                                0.0s
+ => [2/7] RUN apt update                                                                        4.2s
+ => [3/7] RUN apt install -y apache2 php libapache2-mod-php                                     78.4s
+ => [4/7] RUN apt clean                                                                         0.5s
+ => [5/7] RUN rm -rf /var/lib/apt/lists/*                                                       0.5s
+ => [6/7] RUN rm /var/www/html/index.html                                                       0.6s
+ => [7/7] COPY index.php /var/www/html/                                                         0.1s
+ => exporting to image                                                                          4.4s
+ => => exporting layers                                                                         4.4s
+ => => writing image sha256:92af1556bda98446a9ae8e856ccde8cab984130cbde9f5356de240d286ea533f    0.0s
+ => => naming to docker.io/library/debian_php_apache_image3                                     0.0s
 
 Use 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them
 $ docker run -dit --name test20211022 -p 8080:80 debian_php_apache_image3
 1bfd4a19bcd6bc84db409653b4fce21a8c1245efbd310166c7b17b5d7de8779c
 $ docker container ls -a
 CONTAINER ID   IMAGE                      COMMAND                  CREATED          STATUS                        PORTS     NAMES
-1bfd4a19bcd6   debian_php_apache_image3   "/bin/sh -c '/usr/sb…"   12 seconds ago   Exited (127) 11 seconds ago             test20211022
+1bfd4a19bcd6   debian_php_apache_image3   "/bin/sh -c '/usr/sb…"  12 seconds ago   Exited (127) 11 seconds ago             test20211022
 $
 $ cat Dockerfile
 FROM debian
@@ -1472,35 +1734,37 @@ COPY index.php /var/www/html/
 CMD /usr/sbin/apachect1 -DFOREGROUND
 $ docker build . -t debian_php_apache_image4
 [+] Building 0.2s (12/12) FINISHED
- => [internal] load build definition from Dockerfile                                                                        0.0s
- => => transferring dockerfile: 276B                                                                                        0.0s
- => [internal] load .dockerignore                                                                                           0.0s
- => => transferring context: 2B                                                                                             0.0s
- => [internal] load metadata for docker.io/library/debian:latest                                                            0.0s
- => [1/7] FROM docker.io/library/debian                                                                                     0.0s
- => [internal] load build context                                                                                           0.0s
- => => transferring context: 30B                                                                                            0.0s
- => CACHED [2/7] RUN apt update                                                                                             0.0s
- => CACHED [3/7] RUN apt install -y apache2 php libapache2-mod-php                                                          0.0s
- => CACHED [4/7] RUN apt clean                                                                                              0.0s
- => CACHED [5/7] RUN rm -rf /var/lib/apt/lists/*                                                                            0.0s
- => CACHED [6/7] RUN rm /var/www/html/index.html                                                                            0.0s
- => CACHED [7/7] COPY index.php /var/www/html/                                                                              0.0s
- => exporting to image                                                                                                      0.0s
- => => exporting layers                                                                                                     0.0s
- => => writing image sha256:92af1556bda98446a9ae8e856ccde8cab984130cbde9f5356de240d286ea533f                                0.0s
- => => naming to docker.io/library/debian_php_apache_image4                                                                 0.0s
+ => [internal] load build definition from Dockerfile                                            0.0s
+ => => transferring dockerfile: 276B                                                            0.0s
+ => [internal] load .dockerignore                                                               0.0s
+ => => transferring context: 2B                                                                 0.0s
+ => [internal] load metadata for docker.io/library/debian:latest                                0.0s
+ => [1/7] FROM docker.io/library/debian                                                         0.0s
+ => [internal] load build context                                                               0.0s
+ => => transferring context: 30B                                                                0.0s
+ => CACHED [2/7] RUN apt update                                                                 0.0s
+ => CACHED [3/7] RUN apt install -y apache2 php libapache2-mod-php                              0.0s
+ => CACHED [4/7] RUN apt clean                                                                  0.0s
+ => CACHED [5/7] RUN rm -rf /var/lib/apt/lists/*                                                0.0s
+ => CACHED [6/7] RUN rm /var/www/html/index.html                                                0.0s
+ => CACHED [7/7] COPY index.php /var/www/html/                                                  0.0s
+ => exporting to image                                                                          0.0s
+ => => exporting layers                                                                         0.0s
+ => => writing image sha256:92af1556bda98446a9ae8e856ccde8cab984130cbde9f5356de240d286ea533f    0.0s
+ => => naming to docker.io/library/debian_php_apache_image4                                     0.0s
 
 Use 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them
 $ docker run -dit --name test20211022 -p 8080:80 debian_php_apache_image4
 9a9f646a5ee2b2cbb6de5497eaa8bfd0a690c8eb3879b4b56cf838c5a0c5c07d
 $ docker container ls -a
 CONTAINER ID   IMAGE                      COMMAND                  CREATED         STATUS                       PORTS     NAMES
-9a9f646a5ee2   debian_php_apache_image4   "/bin/sh -c '/usr/sb…"   7 seconds ago   Exited (127) 6 seconds ago             test20211022
+9a9f646a5ee2   debian_php_apache_image4   "/bin/sh -c '/usr/sb…"  7 seconds ago   Exited (127) 6 seconds ago             test20211022
 $
 ```
 
 </details>
+
+todo: Dockerfileから複雑なイメージ作成を再挑戦する。  
 
 
 <a name="dockerCloudInfrastructure100008imagesaveload"></a>
@@ -1829,7 +2093,7 @@ WordPressコンテナの作成(コンテナ名：**wordpress-app**)
 その名前が後者で使っている。  
 ※要は、ワードプレスコンテナ作成時のDBホスト名は、MySQLコンテナ作成時の名前・ユーザ名・パスワードを一致させる必要があると言うこと。  
 
-<details><summary>展開内容は失敗作業。</summary>
+<details><summary>失敗作業。</summary>
 
 ```terminal
 $ docker pull wordpress
@@ -1975,8 +2239,8 @@ $ docker run --name wordpress-app -dit -p 8080:80 -e WORDPRESS_DB_HOST=wordpress
 cae41491b2682eb544f619fa5a78266a8868608ca9341d1b0568bddeb40ba9fe
 $ docker container ls	←☆2つのコンテナ作成。
 CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                  NAMES
-cae41491b268   wordpress   "docker-entrypoint.s…"   3 minutes ago    Up 3 minutes    0.0.0.0:8080->80/tcp   wordpress-app
-fbf1de3e681a   mysql:5.7   "docker-entrypoint.s…"   14 minutes ago   Up 14 minutes   3306/tcp, 33060/tcp    wordpressdatabase
+cae41491b268   wordpress   "docker-entrypoint.s…"  3 minutes ago    Up 3 minutes    0.0.0.0:8080->80/tcp   wordpress-app
+fbf1de3e681a   mysql:5.7   "docker-entrypoint.s…"  14 minutes ago   Up 14 minutes   3306/tcp, 33060/tcp    wordpressdatabase
 $
 ```
 成功した。  
@@ -2007,8 +2271,8 @@ e42e539a73e9   none               null      local
 54deb36a765c   wordpressnetwork   bridge    local	←☆これ消す対象。
 $ docker container ls
 CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                  NAMES
-cae41491b268   wordpress   "docker-entrypoint.s…"   36 minutes ago   Up 36 minutes   0.0.0.0:8080->80/tcp   wordpress-app	←☆これ消す対象。
-fbf1de3e681a   mysql:5.7   "docker-entrypoint.s…"   47 minutes ago   Up 47 minutes   3306/tcp, 33060/tcp    wordpressdatabase	←☆これ消す対象。
+cae41491b268   wordpress   "docker-entrypoint.s…"  36 minutes ago   Up 36 minutes   0.0.0.0:8080->80/tcp   wordpress-app	←☆これ消す対象。
+fbf1de3e681a   mysql:5.7   "docker-entrypoint.s…"  47 minutes ago   Up 47 minutes   3306/tcp, 33060/tcp    wordpressdatabase	←☆これ消す対象。
 $ docker volume ls
 DRIVER    VOLUME NAME
 local     06a5cb0e4578a1ac21f84522daffac62d8d36926b63532a33ed10b0824374925
@@ -2207,7 +2471,7 @@ $ echo $?
 $
 ```
 
-brewを仕えとのことなので、今回のインストールは削除する。
+brewを使えとのことなので、今回のインストールは削除する。
 ```terminal
 $ pip3 uninstall docker-compose
 Found existing installation: docker-compose 1.29.2
@@ -2233,10 +2497,10 @@ Updating Homebrew...
 Updated Homebrew from 4e6919b73 to ff2985c6a.
 Updated 5 taps (osx-cross/avr, homebrew/core, homebrew/cask, homebrew/cask-fonts and homebrew/services).
 ==> New Formulae
-aws-sso-util      cmake-docs        fheroes2          lilypond          mmtabbarview      qwt-qt5           tfk8s
-ca-certificates   colima            g2o               liqoctl           postgresql@13     rbw               tfupdate
-cassandra@3       cpufetch          k2tf              llvm@12           python-tk@3.10    terraform-rover   toml11
-clickhouse-odbc   feroxbuster       libnghttp2        ly                python@3.10       texlive
+aws-sso-util      cmake-docs     fheroes2      lilypond    mmtabbarview      qwt-qt5           tfk8s
+ca-certificates   colima         g2o           liqoctl     postgresql@13     rbw               tfupdate
+cassandra@3       cpufetch       k2tf          llvm@12     python-tk@3.10    terraform-rover   toml11
+clickhouse-odbc   feroxbuster    libnghttp2    ly          python@3.10       texlive
 ==> Updated Formulae
 Updated 1072 formulae.
 ==> Renamed Formulae
@@ -2244,21 +2508,21 @@ selenium-server-standalone -> selenium-server
 ==> Deleted Formulae
 pandoc-citeproc
 ==> New Casks
-ankama                    coarchi                   google-chat-electron      pdfify                    ricochet-refresh
-bespoke                   djl-bench                 immersed                  pensela                   sdm
-biglybt                   fig                       informant                 playcover                 semeru-jdk-open
-cirrus                    google-assistant          lycheeslicer              plistedplus               uvtools
+ankama     coarchi             google-chat-electron    pdfify         ricochet-refresh
+bespoke    djl-bench           immersed                pensela        sdm
+biglybt    fig                 informant               playcover      semeru-jdk-open
+cirrus     google-assistant    lycheeslicer            plistedplus    uvtools
 ==> Updated Casks
 Updated 719 casks.
 ==> Deleted Casks
-font-neodunggeunmo              qqbrowser                       spek                            tidepool-uploader
-font-neodunggeunmo-code         qtvlm                           squadanimatorgaa                transtype
-google-backup-and-sync          quickkeyextension               squadanimatorrugby              uc-one
-google-photos-backup-and-sync   rpvoip                          squadanimatorsoccer             vivi
-hbuilder                        sigilium-email-signatures       stashcat                        wavtap
-nosqlclient                     sigviewer                       strange-flesh                   wercker-cli
-phocus                          skreenics                       tbe                             windocd
-pluralsight                     smallpdf                        teamwire                        xlink-kai
+font-neodunggeunmo              qqbrowser                    spek                   tidepool-uploader
+font-neodunggeunmo-code         qtvlm                        squadanimatorgaa       transtype
+google-backup-and-sync          quickkeyextension            squadanimatorrugby     uc-one
+google-photos-backup-and-sync   rpvoip                       squadanimatorsoccer    vivi
+hbuilder                        sigilium-email-signatures    stashcat               wavtap
+nosqlclient                     sigviewer                    strange-flesh          wercker-cli
+phocus                          skreenics                    tbe                    windocd
+pluralsight                     smallpdf                     teamwire               xlink-kai
 
 
 ==> Homebrew was updated to version 3.2.17
@@ -2398,8 +2662,8 @@ $ docker-compose up -d	←☆バックグラウンドで実行。
  ⠿ Container dockercomposetest-wordpress-app-1      Started                                                                 2.0s
 $ docker container ls -a	←☆コンテナ2種類の作成確認。
 CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS         PORTS                  NAMES
-370dd4e52529   wordpress   "docker-entrypoint.s…"   10 seconds ago   Up 8 seconds   0.0.0.0:8080->80/tcp   dockercomposetest-wordpress-app-1
-2a8cc2f01f05   mysql:5.7   "docker-entrypoint.s…"   11 seconds ago   Up 9 seconds   3306/tcp, 33060/tcp    dockercomposetest-wordpressdatabase-1
+370dd4e52529   wordpress   "docker-entrypoint.s…"  10 seconds ago   Up 8 seconds   0.0.0.0:8080->80/tcp   dockercomposetest-wordpress-app-1
+2a8cc2f01f05   mysql:5.7   "docker-entrypoint.s…"  11 seconds ago   Up 9 seconds   3306/tcp, 33060/tcp    dockercomposetest-wordpressdatabase-1
 $ docker network ls
 NETWORK ID     NAME                                 DRIVER    SCOPE
 0ca790e35c7f   bridge                               bridge    local
@@ -2413,8 +2677,8 @@ local     35a44c09662f32a350c8adb1ef8122637a2335e9fec49baa9fb5fbbd6c806e02
 local     dockercomposetest_wordpressvolume	←☆名前可笑しくないか!?
 $ docker-compose ps
 NAME                                    COMMAND                  SERVICE             STATUS              PORTS
-dockercomposetest-wordpress-app-1       "docker-entrypoint.s…"   wordpress-app       running             0.0.0.0:8080->80/tcp
-dockercomposetest-wordpressdatabase-1   "docker-entrypoint.s…"   wordpressdatabase   running             33060/tcp
+dockercomposetest-wordpress-app-1       "docker-entrypoint.s…"  wordpress-app       running             0.0.0.0:8080->80/tcp
+dockercomposetest-wordpressdatabase-1   "docker-entrypoint.s…"  wordpressdatabase   running             33060/tcp
 $
 ```
 過去作成に比べて名前が異なっているが、普通にブラウザで起動確認できた。  
@@ -2434,8 +2698,8 @@ $
 ```terminal
 $ docker-compose ps
 NAME                                    COMMAND                  SERVICE             STATUS              PORTS
-dockercomposetest-wordpress-app-1       "docker-entrypoint.s…"   wordpress-app       running             0.0.0.0:8080->80/tcp
-dockercomposetest-wordpressdatabase-1   "docker-entrypoint.s…"   wordpressdatabase   running             33060/tcp
+dockercomposetest-wordpress-app-1       "docker-entrypoint.s…"  wordpress-app       running             0.0.0.0:8080->80/tcp
+dockercomposetest-wordpressdatabase-1   "docker-entrypoint.s…"  wordpressdatabase   running             33060/tcp
 $ docker volume ls
 DRIVER    VOLUME NAME
 local     2cbd58fde5f1d6be3169af340d6fa80c3ff26adb04c1f7432010ebb8109eecc6
@@ -2449,8 +2713,8 @@ NETWORK ID     NAME                                 DRIVER    SCOPE
 e42e539a73e9   none                                 null      local
 $ docker container ls -a
 CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                  NAMES
-370dd4e52529   wordpress   "docker-entrypoint.s…"   16 minutes ago   Up 16 minutes   0.0.0.0:8080->80/tcp   dockercomposetest-wordpress-app-1
-2a8cc2f01f05   mysql:5.7   "docker-entrypoint.s…"   17 minutes ago   Up 16 minutes   3306/tcp, 33060/tcp    dockercomposetest-wordpressdatabase-1
+370dd4e52529   wordpress   "docker-entrypoint.s…"  16 minutes ago   Up 16 minutes   0.0.0.0:8080->80/tcp   dockercomposetest-wordpress-app-1
+2a8cc2f01f05   mysql:5.7   "docker-entrypoint.s…"  17 minutes ago   Up 16 minutes   3306/tcp, 33060/tcp    dockercomposetest-wordpressdatabase-1
 $
 $ docker-compose down	←☆ドッカーコンポーズの終了。
 [+] Running 3/3
@@ -2501,8 +2765,8 @@ $ docker-compose -f docker-compose2.yml up -d	←☆ファイル名指定のバ�
  ⠿ Container dockercomposetest-wordpress-app-1      Started                                                                 1.9s
 $ docker container ls -a
 CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                  NAMES
-7f3c1a188766   wordpress   "docker-entrypoint.s…"   15 seconds ago   Up 13 seconds   0.0.0.0:8080->80/tcp   dockercomposetest-wordpress-app-1
-79e9e977851a   mysql:5.7   "docker-entrypoint.s…"   15 seconds ago   Up 14 seconds   3306/tcp, 33060/tcp    dockercomposetest-wordpressdatabase-1
+7f3c1a188766   wordpress   "docker-entrypoint.s…"  15 seconds ago   Up 13 seconds   0.0.0.0:8080->80/tcp   dockercomposetest-wordpress-app-1
+79e9e977851a   mysql:5.7   "docker-entrypoint.s…"  15 seconds ago   Up 14 seconds   3306/tcp, 33060/tcp    dockercomposetest-wordpressdatabase-1
 $ docker network ls
 NETWORK ID     NAME                        DRIVER    SCOPE
 0ca790e35c7f   bridge                      bridge    local
@@ -2536,24 +2800,24 @@ $ docker-compose stop wordpressdatabase	←☆コンテナを個別指定して�
  ⠿ Container dockercomposetest-wordpressdatabase-1  Stopped                                                                 1.3s
 $ docker-compose ps
 NAME                                    COMMAND                  SERVICE             STATUS              PORTS
-dockercomposetest-wordpress-app-1       "docker-entrypoint.s…"   wordpress-app       running             0.0.0.0:8080->80/tcp
-dockercomposetest-wordpressdatabase-1   "docker-entrypoint.s…"   wordpressdatabase   exited (0)	←☆止まっている。
+dockercomposetest-wordpress-app-1       "docker-entrypoint.s…"  wordpress-app       running             0.0.0.0:8080->80/tcp
+dockercomposetest-wordpressdatabase-1   "docker-entrypoint.s…"  wordpressdatabase   exited (0)	←☆止まっている。
 $ docker container ls -a
 CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS                      PORTS                  NAMES
-7f3c1a188766   wordpress   "docker-entrypoint.s…"   5 minutes ago   Up 5 minutes                0.0.0.0:8080->80/tcp   dockercomposetest-wordpress-app-1
-79e9e977851a   mysql:5.7   "docker-entrypoint.s…"   5 minutes ago   Exited (0) 18 seconds ago                          dockercomposetest-wordpressdatabase-1	←☆止まっている。
+7f3c1a188766   wordpress   "docker-entrypoint.s…"  5 minutes ago   Up 5 minutes                0.0.0.0:8080->80/tcp   dockercomposetest-wordpress-app-1
+79e9e977851a   mysql:5.7   "docker-entrypoint.s…"  5 minutes ago   Exited (0) 18 seconds ago                          dockercomposetest-wordpressdatabase-1	←☆止まっている。
 $
 $ docker-compose start wordpressdatabase	←☆個別に再開。
 [+] Running 1/1
  ⠿ Container dockercomposetest-wordpressdatabase-1  Started                                                                 0.6s
 $ docker container ls -a	←☆2種類とも稼働している。
 CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                  NAMES
-7f3c1a188766   wordpress   "docker-entrypoint.s…"   6 minutes ago   Up 6 minutes   0.0.0.0:8080->80/tcp   dockercomposetest-wordpress-app-1
-79e9e977851a   mysql:5.7   "docker-entrypoint.s…"   6 minutes ago   Up 4 seconds   3306/tcp, 33060/tcp    dockercomposetest-wordpressdatabase-1
+7f3c1a188766   wordpress   "docker-entrypoint.s…"  6 minutes ago   Up 6 minutes   0.0.0.0:8080->80/tcp   dockercomposetest-wordpress-app-1
+79e9e977851a   mysql:5.7   "docker-entrypoint.s…"  6 minutes ago   Up 4 seconds   3306/tcp, 33060/tcp    dockercomposetest-wordpressdatabase-1
 $ docker-compose ps
 NAME                                    COMMAND                  SERVICE             STATUS              PORTS
-dockercomposetest-wordpress-app-1       "docker-entrypoint.s…"   wordpress-app       running             0.0.0.0:8080->80/tcp
-dockercomposetest-wordpressdatabase-1   "docker-entrypoint.s…"   wordpressdatabase   running             33060/tcp
+dockercomposetest-wordpress-app-1       "docker-entrypoint.s…"  wordpress-app       running             0.0.0.0:8080->80/tcp
+dockercomposetest-wordpressdatabase-1   "docker-entrypoint.s…"  wordpressdatabase   running             33060/tcp
 $
 ```
 上記で1つを止めたときに、ブラウザ確認したとき、**Error establishing a database connection**のエラーが表示された。  
@@ -3123,35 +3387,35 @@ $
 IPアドレスらしきものが見当たらない。  
 
 普通に表示させれば良いのか。
-```terminal
-$ cat /etc/hosts
-##
-# Host Database
-#
-# localhost is used to configure the loopback interface
-# when the system is booting.  Do not change this entry.
-##
-127.0.0.1   localhost
-255.255.255.255 broadcasthost
-::1             localhost
-# Added by Docker Desktop	←☆ドッカーが勝手に追加した？
-# To allow the same kube context to work on the host and the container:
-127.0.0.1 kubernetes.docker.internal
-# End of section
-$ ifconfig | head -11
-lo0: flags=8049<UP,LOOPBACK,RUNNING,MULTICAST> mtu 16384
-    options=1203<RXCSUM,TXCSUM,TXSTATUS,SW_TIMESTAMP>
-    inet 127.0.0.1 netmask 0xff000000	←☆これ？
-    inet6 ::1 prefixlen 128
-    inet6 fe80::1%lo0 prefixlen 64 scopeid 0x1
-    nd6 options=201<PERFORMNUD,DAD>
-gif0: flags=8010<POINTOPOINT,MULTICAST> mtu 1280
-stf0: flags=0<> mtu 1280
-XHC20: flags=0<> mtu 0
-XHC0: flags=0<> mtu 0
-VHC128: flags=0<> mtu 0
-$
-```
+
+    $ cat /etc/hosts
+    ##
+    # Host Database
+    #
+    # localhost is used to configure the loopback interface
+    # when the system is booting.  Do not change this entry.
+    ##
+    127.0.0.1   localhost
+    255.255.255.255 broadcasthost
+    ::1             localhost
+    # Added by Docker Desktop	←☆ドッカーが勝手に追加した？
+    # To allow the same kube context to work on the host and the container:
+    127.0.0.1 kubernetes.docker.internal
+    # End of section
+    $ ifconfig | head -11
+    lo0: flags=8049<UP,LOOPBACK,RUNNING,MULTICAST> mtu 16384
+        options=1203<RXCSUM,TXCSUM,TXSTATUS,SW_TIMESTAMP>
+        inet 127.0.0.1 netmask 0xff000000	←☆これ？
+        inet6 ::1 prefixlen 128
+        inet6 fe80::1%lo0 prefixlen 64 scopeid 0x1
+        nd6 options=201<PERFORMNUD,DAD>
+    gif0: flags=8010<POINTOPOINT,MULTICAST> mtu 1280
+    stf0: flags=0<> mtu 1280
+    XHC20: flags=0<> mtu 0
+    XHC0: flags=0<> mtu 0
+    VHC128: flags=0<> mtu 0
+    $
+
 あり得ないようにも思うが、どこで設定されたのだろう。  
 
 あぁMacに**iptables**がない。
@@ -3189,21 +3453,9 @@ Get:1 http://security.ubuntu.com/ubuntu focal-security InRelease [114 kB]
 Get:2 http://archive.ubuntu.com/ubuntu focal InRelease [265 kB]
 Get:3 http://archive.ubuntu.com/ubuntu focal-updates InRelease [114 kB]
 Get:4 http://security.ubuntu.com/ubuntu focal-security/restricted amd64 Packages [583 kB]
-Get:5 http://archive.ubuntu.com/ubuntu focal-backports InRelease [101 kB]
-Get:6 http://archive.ubuntu.com/ubuntu focal/restricted amd64 Packages [33.4 kB]
-Get:7 http://archive.ubuntu.com/ubuntu focal/universe amd64 Packages [11.3 MB]
-Get:8 http://security.ubuntu.com/ubuntu focal-security/universe amd64 Packages [796 kB]
-Get:9 http://security.ubuntu.com/ubuntu focal-security/main amd64 Packages [1137 kB]
-Get:10 http://security.ubuntu.com/ubuntu focal-security/multiverse amd64 Packages [30.1 kB]
-Get:11 http://archive.ubuntu.com/ubuntu focal/main amd64 Packages [1275 kB]
-Get:12 http://archive.ubuntu.com/ubuntu focal/multiverse amd64 Packages [177 kB]
-Get:13 http://archive.ubuntu.com/ubuntu focal-updates/multiverse amd64 Packages [33.4 kB]
-Get:14 http://archive.ubuntu.com/ubuntu focal-updates/universe amd64 Packages [1084 kB]
-Get:15 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 Packages [1586 kB]
-Get:16 http://archive.ubuntu.com/ubuntu focal-updates/restricted amd64 Packages [637 kB]
-Get:17 http://archive.ubuntu.com/ubuntu focal-backports/main amd64 Packages [2668 B]
-Get:18 http://archive.ubuntu.com/ubuntu focal-backports/universe amd64 Packages [6310 B]
-Fetched 19.3 MB in 9s (2094 kB/s)
+　　　・
+　　　・
+　　　・
 Reading package lists... Done
 Building dependency tree
 Reading state information... Done
@@ -3220,260 +3472,9 @@ Building dependency tree
 Reading state information... Done
 The following additional packages will be installed:
   ca-certificates krb5-locales libasn1-8-heimdal libatm1 libbrotli1 libbsd0 libcap2 libcap2-bin libcurl4 libelf1
-  libgssapi-krb5-2 libgssapi3-heimdal libhcrypto4-heimdal libheimbase1-heimdal libheimntlm0-heimdal libhx509-5-heimdal
-  libk5crypto3 libkeyutils1 libkrb5-26-heimdal libkrb5-3 libkrb5support0 libldap-2.4-2 libldap-common libmnl0 libnghttp2-14
-  libpam-cap libpsl5 libroken18-heimdal librtmp1 libsasl2-2 libsasl2-modules libsasl2-modules-db libsqlite3-0 libssh-4
-  libssl1.1 libwind0-heimdal libxtables12 openssl publicsuffix
-Suggested packages:
-  iproute2-doc krb5-doc krb5-user libsasl2-modules-gssapi-mit | libsasl2-modules-gssapi-heimdal libsasl2-modules-ldap
-  libsasl2-modules-otp libsasl2-modules-sql
-The following NEW packages will be installed:
-  ca-certificates curl iproute2 iputils-ping krb5-locales libasn1-8-heimdal libatm1 libbrotli1 libbsd0 libcap2 libcap2-bin
-  libcurl4 libelf1 libgssapi-krb5-2 libgssapi3-heimdal libhcrypto4-heimdal libheimbase1-heimdal libheimntlm0-heimdal
-  libhx509-5-heimdal libk5crypto3 libkeyutils1 libkrb5-26-heimdal libkrb5-3 libkrb5support0 libldap-2.4-2 libldap-common
-  libmnl0 libnghttp2-14 libpam-cap libpsl5 libroken18-heimdal librtmp1 libsasl2-2 libsasl2-modules libsasl2-modules-db
-  libsqlite3-0 libssh-4 libssl1.1 libwind0-heimdal libxtables12 openssl publicsuffix
-0 upgraded, 42 newly installed, 0 to remove and 0 not upgraded.
-Need to get 6546 kB of archives.
-After this operation, 20.5 MB of additional disk space will be used.
-Get:1 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libssl1.1 amd64 1.1.1f-1ubuntu2.8 [1320 kB]
-Get:2 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 openssl amd64 1.1.1f-1ubuntu2.8 [620 kB]
-Get:3 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 ca-certificates all 20210119~20.04.2 [145 kB]
-Get:4 http://archive.ubuntu.com/ubuntu focal/main amd64 libbsd0 amd64 0.10.0-1 [45.4 kB]
-Get:5 http://archive.ubuntu.com/ubuntu focal/main amd64 libcap2 amd64 1:2.32-1 [15.9 kB]
-Get:6 http://archive.ubuntu.com/ubuntu focal/main amd64 libelf1 amd64 0.176-1.1build1 [44.0 kB]
-Get:7 http://archive.ubuntu.com/ubuntu focal/main amd64 libmnl0 amd64 1.0.4-2 [12.3 kB]
-Get:8 http://archive.ubuntu.com/ubuntu focal/main amd64 libxtables12 amd64 1.8.4-3ubuntu2 [28.4 kB]
-Get:9 http://archive.ubuntu.com/ubuntu focal/main amd64 libcap2-bin amd64 1:2.32-1 [26.2 kB]
-Get:10 http://archive.ubuntu.com/ubuntu focal/main amd64 iproute2 amd64 5.5.0-1ubuntu1 [858 kB]
-Get:11 http://archive.ubuntu.com/ubuntu focal/main amd64 iputils-ping amd64 3:20190709-3 [40.1 kB]
-Get:12 http://archive.ubuntu.com/ubuntu focal/main amd64 libatm1 amd64 1:2.5.1-4 [21.8 kB]
-Get:13 http://archive.ubuntu.com/ubuntu focal/main amd64 libpam-cap amd64 1:2.32-1 [8352 B]
-Get:14 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libsqlite3-0 amd64 3.31.1-4ubuntu0.2 [549 kB]
-Get:15 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 krb5-locales all 1.17-6ubuntu4.1 [11.4 kB]
-Get:16 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libkrb5support0 amd64 1.17-6ubuntu4.1 [30.9 kB]
-Get:17 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libk5crypto3 amd64 1.17-6ubuntu4.1 [79.9 kB]
-Get:18 http://archive.ubuntu.com/ubuntu focal/main amd64 libkeyutils1 amd64 1.6-6ubuntu1 [10.2 kB]
-Get:19 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libkrb5-3 amd64 1.17-6ubuntu4.1 [330 kB]
-Get:20 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libgssapi-krb5-2 amd64 1.17-6ubuntu4.1 [121 kB]
-Get:21 http://archive.ubuntu.com/ubuntu focal/main amd64 libpsl5 amd64 0.21.0-1ubuntu1 [51.5 kB]
-Get:22 http://archive.ubuntu.com/ubuntu focal/main amd64 publicsuffix all 20200303.0012-1 [111 kB]
-Get:23 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libbrotli1 amd64 1.0.7-6ubuntu0.1 [267 kB]
-Get:24 http://archive.ubuntu.com/ubuntu focal/main amd64 libroken18-heimdal amd64 7.7.0+dfsg-1ubuntu1 [41.8 kB]
-Get:25 http://archive.ubuntu.com/ubuntu focal/main amd64 libasn1-8-heimdal amd64 7.7.0+dfsg-1ubuntu1 [181 kB]
-Get:26 http://archive.ubuntu.com/ubuntu focal/main amd64 libheimbase1-heimdal amd64 7.7.0+dfsg-1ubuntu1 [29.7 kB]
-Get:27 http://archive.ubuntu.com/ubuntu focal/main amd64 libhcrypto4-heimdal amd64 7.7.0+dfsg-1ubuntu1 [87.9 kB]
-Get:28 http://archive.ubuntu.com/ubuntu focal/main amd64 libwind0-heimdal amd64 7.7.0+dfsg-1ubuntu1 [48.0 kB]
-Get:29 http://archive.ubuntu.com/ubuntu focal/main amd64 libhx509-5-heimdal amd64 7.7.0+dfsg-1ubuntu1 [107 kB]
-Get:30 http://archive.ubuntu.com/ubuntu focal/main amd64 libkrb5-26-heimdal amd64 7.7.0+dfsg-1ubuntu1 [208 kB]
-Get:31 http://archive.ubuntu.com/ubuntu focal/main amd64 libheimntlm0-heimdal amd64 7.7.0+dfsg-1ubuntu1 [15.1 kB]
-Get:32 http://archive.ubuntu.com/ubuntu focal/main amd64 libgssapi3-heimdal amd64 7.7.0+dfsg-1ubuntu1 [96.1 kB]
-Get:33 http://archive.ubuntu.com/ubuntu focal/main amd64 libsasl2-modules-db amd64 2.1.27+dfsg-2 [14.9 kB]
-Get:34 http://archive.ubuntu.com/ubuntu focal/main amd64 libsasl2-2 amd64 2.1.27+dfsg-2 [49.3 kB]
-Get:35 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libldap-common all 2.4.49+dfsg-2ubuntu1.8 [16.6 kB]
-Get:36 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libldap-2.4-2 amd64 2.4.49+dfsg-2ubuntu1.8 [155 kB]
-Get:37 http://archive.ubuntu.com/ubuntu focal/main amd64 libnghttp2-14 amd64 1.40.0-1build1 [78.7 kB]
-Get:38 http://archive.ubuntu.com/ubuntu focal/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2build1 [54.9 kB]
-Get:39 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libssh-4 amd64 0.9.3-2ubuntu2.2 [170 kB]
-Get:40 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libcurl4 amd64 7.68.0-1ubuntu2.7 [234 kB]
-Get:41 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 curl amd64 7.68.0-1ubuntu2.7 [161 kB]
-Get:42 http://archive.ubuntu.com/ubuntu focal/main amd64 libsasl2-modules amd64 2.1.27+dfsg-2 [49.1 kB]
-Fetched 6546 kB in 10s (648 kB/s)
-debconf: delaying package configuration, since apt-utils is not installed
-Selecting previously unselected package libssl1.1:amd64.
-(Reading database ... 4127 files and directories currently installed.)
-Preparing to unpack .../00-libssl1.1_1.1.1f-1ubuntu2.8_amd64.deb ...
-Unpacking libssl1.1:amd64 (1.1.1f-1ubuntu2.8) ...
-Selecting previously unselected package openssl.
-Preparing to unpack .../01-openssl_1.1.1f-1ubuntu2.8_amd64.deb ...
-Unpacking openssl (1.1.1f-1ubuntu2.8) ...
-Selecting previously unselected package ca-certificates.
-Preparing to unpack .../02-ca-certificates_20210119~20.04.2_all.deb ...
-Unpacking ca-certificates (20210119~20.04.2) ...
-Selecting previously unselected package libbsd0:amd64.
-Preparing to unpack .../03-libbsd0_0.10.0-1_amd64.deb ...
-Unpacking libbsd0:amd64 (0.10.0-1) ...
-Selecting previously unselected package libcap2:amd64.
-Preparing to unpack .../04-libcap2_1%3a2.32-1_amd64.deb ...
-Unpacking libcap2:amd64 (1:2.32-1) ...
-Selecting previously unselected package libelf1:amd64.
-Preparing to unpack .../05-libelf1_0.176-1.1build1_amd64.deb ...
-Unpacking libelf1:amd64 (0.176-1.1build1) ...
-Selecting previously unselected package libmnl0:amd64.
-Preparing to unpack .../06-libmnl0_1.0.4-2_amd64.deb ...
-Unpacking libmnl0:amd64 (1.0.4-2) ...
-Selecting previously unselected package libxtables12:amd64.
-Preparing to unpack .../07-libxtables12_1.8.4-3ubuntu2_amd64.deb ...
-Unpacking libxtables12:amd64 (1.8.4-3ubuntu2) ...
-Selecting previously unselected package libcap2-bin.
-Preparing to unpack .../08-libcap2-bin_1%3a2.32-1_amd64.deb ...
-Unpacking libcap2-bin (1:2.32-1) ...
-Selecting previously unselected package iproute2.
-Preparing to unpack .../09-iproute2_5.5.0-1ubuntu1_amd64.deb ...
-Unpacking iproute2 (5.5.0-1ubuntu1) ...
-Selecting previously unselected package iputils-ping.
-Preparing to unpack .../10-iputils-ping_3%3a20190709-3_amd64.deb ...
-Unpacking iputils-ping (3:20190709-3) ...
-Selecting previously unselected package libatm1:amd64.
-Preparing to unpack .../11-libatm1_1%3a2.5.1-4_amd64.deb ...
-Unpacking libatm1:amd64 (1:2.5.1-4) ...
-Selecting previously unselected package libpam-cap:amd64.
-Preparing to unpack .../12-libpam-cap_1%3a2.32-1_amd64.deb ...
-Unpacking libpam-cap:amd64 (1:2.32-1) ...
-Selecting previously unselected package libsqlite3-0:amd64.
-Preparing to unpack .../13-libsqlite3-0_3.31.1-4ubuntu0.2_amd64.deb ...
-Unpacking libsqlite3-0:amd64 (3.31.1-4ubuntu0.2) ...
-Selecting previously unselected package krb5-locales.
-Preparing to unpack .../14-krb5-locales_1.17-6ubuntu4.1_all.deb ...
-Unpacking krb5-locales (1.17-6ubuntu4.1) ...
-Selecting previously unselected package libkrb5support0:amd64.
-Preparing to unpack .../15-libkrb5support0_1.17-6ubuntu4.1_amd64.deb ...
-Unpacking libkrb5support0:amd64 (1.17-6ubuntu4.1) ...
-Selecting previously unselected package libk5crypto3:amd64.
-Preparing to unpack .../16-libk5crypto3_1.17-6ubuntu4.1_amd64.deb ...
-Unpacking libk5crypto3:amd64 (1.17-6ubuntu4.1) ...
-Selecting previously unselected package libkeyutils1:amd64.
-Preparing to unpack .../17-libkeyutils1_1.6-6ubuntu1_amd64.deb ...
-Unpacking libkeyutils1:amd64 (1.6-6ubuntu1) ...
-Selecting previously unselected package libkrb5-3:amd64.
-Preparing to unpack .../18-libkrb5-3_1.17-6ubuntu4.1_amd64.deb ...
-Unpacking libkrb5-3:amd64 (1.17-6ubuntu4.1) ...
-Selecting previously unselected package libgssapi-krb5-2:amd64.
-Preparing to unpack .../19-libgssapi-krb5-2_1.17-6ubuntu4.1_amd64.deb ...
-Unpacking libgssapi-krb5-2:amd64 (1.17-6ubuntu4.1) ...
-Selecting previously unselected package libpsl5:amd64.
-Preparing to unpack .../20-libpsl5_0.21.0-1ubuntu1_amd64.deb ...
-Unpacking libpsl5:amd64 (0.21.0-1ubuntu1) ...
-Selecting previously unselected package publicsuffix.
-Preparing to unpack .../21-publicsuffix_20200303.0012-1_all.deb ...
-Unpacking publicsuffix (20200303.0012-1) ...
-Selecting previously unselected package libbrotli1:amd64.
-Preparing to unpack .../22-libbrotli1_1.0.7-6ubuntu0.1_amd64.deb ...
-Unpacking libbrotli1:amd64 (1.0.7-6ubuntu0.1) ...
-Selecting previously unselected package libroken18-heimdal:amd64.
-Preparing to unpack .../23-libroken18-heimdal_7.7.0+dfsg-1ubuntu1_amd64.deb ...
-Unpacking libroken18-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Selecting previously unselected package libasn1-8-heimdal:amd64.
-Preparing to unpack .../24-libasn1-8-heimdal_7.7.0+dfsg-1ubuntu1_amd64.deb ...
-Unpacking libasn1-8-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Selecting previously unselected package libheimbase1-heimdal:amd64.
-Preparing to unpack .../25-libheimbase1-heimdal_7.7.0+dfsg-1ubuntu1_amd64.deb ...
-Unpacking libheimbase1-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Selecting previously unselected package libhcrypto4-heimdal:amd64.
-Preparing to unpack .../26-libhcrypto4-heimdal_7.7.0+dfsg-1ubuntu1_amd64.deb ...
-Unpacking libhcrypto4-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Selecting previously unselected package libwind0-heimdal:amd64.
-Preparing to unpack .../27-libwind0-heimdal_7.7.0+dfsg-1ubuntu1_amd64.deb ...
-Unpacking libwind0-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Selecting previously unselected package libhx509-5-heimdal:amd64.
-Preparing to unpack .../28-libhx509-5-heimdal_7.7.0+dfsg-1ubuntu1_amd64.deb ...
-Unpacking libhx509-5-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Selecting previously unselected package libkrb5-26-heimdal:amd64.
-Preparing to unpack .../29-libkrb5-26-heimdal_7.7.0+dfsg-1ubuntu1_amd64.deb ...
-Unpacking libkrb5-26-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Selecting previously unselected package libheimntlm0-heimdal:amd64.
-Preparing to unpack .../30-libheimntlm0-heimdal_7.7.0+dfsg-1ubuntu1_amd64.deb ...
-Unpacking libheimntlm0-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Selecting previously unselected package libgssapi3-heimdal:amd64.
-Preparing to unpack .../31-libgssapi3-heimdal_7.7.0+dfsg-1ubuntu1_amd64.deb ...
-Unpacking libgssapi3-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Selecting previously unselected package libsasl2-modules-db:amd64.
-Preparing to unpack .../32-libsasl2-modules-db_2.1.27+dfsg-2_amd64.deb ...
-Unpacking libsasl2-modules-db:amd64 (2.1.27+dfsg-2) ...
-Selecting previously unselected package libsasl2-2:amd64.
-Preparing to unpack .../33-libsasl2-2_2.1.27+dfsg-2_amd64.deb ...
-Unpacking libsasl2-2:amd64 (2.1.27+dfsg-2) ...
-Selecting previously unselected package libldap-common.
-Preparing to unpack .../34-libldap-common_2.4.49+dfsg-2ubuntu1.8_all.deb ...
-Unpacking libldap-common (2.4.49+dfsg-2ubuntu1.8) ...
-Selecting previously unselected package libldap-2.4-2:amd64.
-Preparing to unpack .../35-libldap-2.4-2_2.4.49+dfsg-2ubuntu1.8_amd64.deb ...
-Unpacking libldap-2.4-2:amd64 (2.4.49+dfsg-2ubuntu1.8) ...
-Selecting previously unselected package libnghttp2-14:amd64.
-Preparing to unpack .../36-libnghttp2-14_1.40.0-1build1_amd64.deb ...
-Unpacking libnghttp2-14:amd64 (1.40.0-1build1) ...
-Selecting previously unselected package librtmp1:amd64.
-Preparing to unpack .../37-librtmp1_2.4+20151223.gitfa8646d.1-2build1_amd64.deb ...
-Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build1) ...
-Selecting previously unselected package libssh-4:amd64.
-Preparing to unpack .../38-libssh-4_0.9.3-2ubuntu2.2_amd64.deb ...
-Unpacking libssh-4:amd64 (0.9.3-2ubuntu2.2) ...
-Selecting previously unselected package libcurl4:amd64.
-Preparing to unpack .../39-libcurl4_7.68.0-1ubuntu2.7_amd64.deb ...
-Unpacking libcurl4:amd64 (7.68.0-1ubuntu2.7) ...
-Selecting previously unselected package curl.
-Preparing to unpack .../40-curl_7.68.0-1ubuntu2.7_amd64.deb ...
-Unpacking curl (7.68.0-1ubuntu2.7) ...
-Selecting previously unselected package libsasl2-modules:amd64.
-Preparing to unpack .../41-libsasl2-modules_2.1.27+dfsg-2_amd64.deb ...
-Unpacking libsasl2-modules:amd64 (2.1.27+dfsg-2) ...
-Setting up libkeyutils1:amd64 (1.6-6ubuntu1) ...
-Setting up libpsl5:amd64 (0.21.0-1ubuntu1) ...
-Setting up libssl1.1:amd64 (1.1.1f-1ubuntu2.8) ...
-debconf: unable to initialize frontend: Dialog
-debconf: (No usable dialog-like program is installed, so the dialog based frontend cannot be used. at /usr/share/perl5/Debconf/FrontEnd/Dialog.pm line 76.)
-debconf: falling back to frontend: Readline
-debconf: unable to initialize frontend: Readline
-debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.30.0 /usr/local/share/perl/5.30.0 /usr/lib/x86_64-linux-gnu/perl5/5.30 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl/5.30 /usr/share/perl/5.30 /usr/local/lib/site_perl /usr/lib/x86_64-linux-gnu/perl-base) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
-debconf: falling back to frontend: Teletype
-Setting up libbrotli1:amd64 (1.0.7-6ubuntu0.1) ...
-Setting up libsqlite3-0:amd64 (3.31.1-4ubuntu0.2) ...
-Setting up libsasl2-modules:amd64 (2.1.27+dfsg-2) ...
-Setting up libnghttp2-14:amd64 (1.40.0-1build1) ...
-Setting up krb5-locales (1.17-6ubuntu4.1) ...
-Setting up libatm1:amd64 (1:2.5.1-4) ...
-Setting up libldap-common (2.4.49+dfsg-2ubuntu1.8) ...
-Setting up libcap2:amd64 (1:2.32-1) ...
-Setting up libkrb5support0:amd64 (1.17-6ubuntu4.1) ...
-Setting up libsasl2-modules-db:amd64 (2.1.27+dfsg-2) ...
-Setting up libcap2-bin (1:2.32-1) ...
-Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build1) ...
-Setting up libmnl0:amd64 (1.0.4-2) ...
-Setting up libk5crypto3:amd64 (1.17-6ubuntu4.1) ...
-Setting up libxtables12:amd64 (1.8.4-3ubuntu2) ...
-Setting up libsasl2-2:amd64 (2.1.27+dfsg-2) ...
-Setting up libroken18-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Setting up libkrb5-3:amd64 (1.17-6ubuntu4.1) ...
-Setting up openssl (1.1.1f-1ubuntu2.8) ...
-Setting up libbsd0:amd64 (0.10.0-1) ...
-Setting up libelf1:amd64 (0.176-1.1build1) ...
-Setting up libpam-cap:amd64 (1:2.32-1) ...
-debconf: unable to initialize frontend: Dialog
-debconf: (No usable dialog-like program is installed, so the dialog based frontend cannot be used. at /usr/share/perl5/Debconf/FrontEnd/Dialog.pm line 76.)
-debconf: falling back to frontend: Readline
-debconf: unable to initialize frontend: Readline
-debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.30.0 /usr/local/share/perl/5.30.0 /usr/lib/x86_64-linux-gnu/perl5/5.30 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl/5.30 /usr/share/perl/5.30 /usr/local/lib/site_perl /usr/lib/x86_64-linux-gnu/perl-base) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
-debconf: falling back to frontend: Teletype
-Setting up iputils-ping (3:20190709-3) ...
-Setting up publicsuffix (20200303.0012-1) ...
-Setting up libheimbase1-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Setting up iproute2 (5.5.0-1ubuntu1) ...
-debconf: unable to initialize frontend: Dialog
-debconf: (No usable dialog-like program is installed, so the dialog based frontend cannot be used. at /usr/share/perl5/Debconf/FrontEnd/Dialog.pm line 76.)
-debconf: falling back to frontend: Readline
-debconf: unable to initialize frontend: Readline
-debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.30.0 /usr/local/share/perl/5.30.0 /usr/lib/x86_64-linux-gnu/perl5/5.30 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl/5.30 /usr/share/perl/5.30 /usr/local/lib/site_perl /usr/lib/x86_64-linux-gnu/perl-base) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
-debconf: falling back to frontend: Teletype
-Setting up libasn1-8-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Setting up libhcrypto4-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Setting up ca-certificates (20210119~20.04.2) ...
-debconf: unable to initialize frontend: Dialog
-debconf: (No usable dialog-like program is installed, so the dialog based frontend cannot be used. at /usr/share/perl5/Debconf/FrontEnd/Dialog.pm line 76.)
-debconf: falling back to frontend: Readline
-debconf: unable to initialize frontend: Readline
-debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.30.0 /usr/local/share/perl/5.30.0 /usr/lib/x86_64-linux-gnu/perl5/5.30 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl/5.30 /usr/share/perl/5.30 /usr/local/lib/site_perl /usr/lib/x86_64-linux-gnu/perl-base) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
-debconf: falling back to frontend: Teletype
-Updating certificates in /etc/ssl/certs...
-128 added, 0 removed; done.
-Setting up libwind0-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Setting up libgssapi-krb5-2:amd64 (1.17-6ubuntu4.1) ...
-Setting up libssh-4:amd64 (0.9.3-2ubuntu2.2) ...
-Setting up libhx509-5-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Setting up libkrb5-26-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Setting up libheimntlm0-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Setting up libgssapi3-heimdal:amd64 (7.7.0+dfsg-1ubuntu1) ...
-Setting up libldap-2.4-2:amd64 (2.4.49+dfsg-2ubuntu1.8) ...
-Setting up libcurl4:amd64 (7.68.0-1ubuntu2.7) ...
+　　　・
+　　　・
+　　　・
 Setting up curl (7.68.0-1ubuntu2.7) ...
 Processing triggers for libc-bin (2.31-0ubuntu9.2) ...
 Processing triggers for ca-certificates (20210119~20.04.2) ...
@@ -4383,12 +4384,12 @@ $
   * マウントすべきディレクトリ  
     `/var/lib/mysql`  
   * rootユーザ名  
-    オプション：MYSQL_USER  
+    オプション：MYSQL\_USER  
   * rootパスワード  
-    必須：MYSQL_ROOT_PASSWORD  
-    オプション：MYSQL_PASSWORD  
+    必須：MYSQL\_ROOT\_PASSWORD  
+    オプション：MYSQL\_PASSWORD  
   * 規定のデータベース名  
-    MYSQL_DATABASE  
+    MYSQL\_DATABASE  
 
 設定例）
 `docker run --name some-mysql -e MYSQL_ROOT_PASSWORD=my-secret-pw -d mysql:tag --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci`  
@@ -4434,7 +4435,7 @@ Status: Downloaded newer image for mysql:5.7
 e4e05c3d352ab7117a9646dde87973af247c510c2d35471f6447c2903e9b9927
 $ docker container ls -a
 CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                  NAMES
-e4e05c3d352a   mysql:5.7   "docker-entrypoint.s…"   3 minutes ago   Up 3 minutes   3306/tcp, 33060/tcp    testMysql	←☆コンテナ起動確認
+e4e05c3d352a   mysql:5.7   "docker-entrypoint.s…"  3 minutes ago   Up 3 minutes   3306/tcp, 33060/tcp    testMysql	←☆コンテナ起動確認
 397157b5bbaf   httpd:2.4   "httpd-foreground"       47 hours ago    Up 47 hours    0.0.0.0:8080->80/tcp   web01
 8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago      Up 2 days      0.0.0.0:8081->80/tcp   web02
 $ docker image ls -a
@@ -4446,7 +4447,7 @@ httpd        latest    be1298ceb0ad   5 days ago      138MB
 golang       1.13      d6f3656320fe   14 months ago   803MB
 $ docker ps
 CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                  NAMES
-e4e05c3d352a   mysql:5.7   "docker-entrypoint.s…"   4 minutes ago   Up 4 minutes   3306/tcp, 33060/tcp    testMysql	←☆これ。
+e4e05c3d352a   mysql:5.7   "docker-entrypoint.s…"  4 minutes ago   Up 4 minutes   3306/tcp, 33060/tcp    testMysql	←☆これ。
 397157b5bbaf   httpd:2.4   "httpd-foreground"       47 hours ago    Up 47 hours    0.0.0.0:8080->80/tcp   web01
 8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago      Up 2 days      0.0.0.0:8081->80/tcp   web02
 $
@@ -4498,7 +4499,7 @@ root@e4e05c3d352a:/# exit
 exit
 $ docker container ls
 CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                  NAMES
-e4e05c3d352a   mysql:5.7   "docker-entrypoint.s…"   14 minutes ago   Up 14 minutes   3306/tcp, 33060/tcp    testMysql
+e4e05c3d352a   mysql:5.7   "docker-entrypoint.s…"  14 minutes ago   Up 14 minutes   3306/tcp, 33060/tcp    testMysql
 397157b5bbaf   httpd:2.4   "httpd-foreground"       47 hours ago     Up 47 hours     0.0.0.0:8080->80/tcp   web01
 8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago       Up 2 days       0.0.0.0:8081->80/tcp   web02
 $
@@ -4508,7 +4509,7 @@ $
 ```terminal
 $ docker container ls
 CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                  NAMES
-e4e05c3d352a   mysql:5.7   "docker-entrypoint.s…"   22 minutes ago   Up 22 minutes   3306/tcp, 33060/tcp    testMysql
+e4e05c3d352a   mysql:5.7   "docker-entrypoint.s…"  22 minutes ago   Up 22 minutes   3306/tcp, 33060/tcp    testMysql
 397157b5bbaf   httpd:2.4   "httpd-foreground"       47 hours ago     Up 47 hours     0.0.0.0:8080->80/tcp   web01
 8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago       Up 2 days       0.0.0.0:8081->80/tcp   web02
 $ docker stop testMysql
@@ -4549,7 +4550,7 @@ root@69c0e124efeb:/# exit
 exit
 $ docker container ls
 CONTAINER ID   IMAGE       COMMAND                  CREATED              STATUS              PORTS                  NAMES
-69c0e124efeb   mysql:5.7   "docker-entrypoint.s…"   About a minute ago   Up About a minute   3306/tcp, 33060/tcp    testMysql
+69c0e124efeb   mysql:5.7   "docker-entrypoint.s…"  About a minute ago   Up About a minute   3306/tcp, 33060/tcp    testMysql
 397157b5bbaf   httpd:2.4   "httpd-foreground"       47 hours ago         Up 47 hours         0.0.0.0:8080->80/tcp   web01
 8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago           Up 2 days           0.0.0.0:8081->80/tcp   web02
 $
@@ -4560,15 +4561,15 @@ $
 ```terminal
 $ docker container ls
 CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                  NAMES
-69c0e124efeb   mysql:5.7   "docker-entrypoint.s…"   7 minutes ago   Up 7 minutes   3306/tcp, 33060/tcp    testMysql
+69c0e124efeb   mysql:5.7   "docker-entrypoint.s…"  7 minutes ago   Up 7 minutes   3306/tcp, 33060/tcp    testMysql
 397157b5bbaf   httpd:2.4   "httpd-foreground"       2 days ago      Up 2 days      0.0.0.0:8080->80/tcp   web01
 8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago      Up 2 days      0.0.0.0:8081->80/tcp   web02
 $ docker run --name mysqlHoge2 -dit -v mysqlvolumeTest:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=hogepass mysql:5.7	←☆作成時は、上記とは異なり、コンテナ名の変更及びパスワードの変更。
 d3575c49c17aad359f9db7dd294e106ae1bc76e3f772182bdafa8e520dfd1612
 $ docker container ls
 CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                  NAMES
-d3575c49c17a   mysql:5.7   "docker-entrypoint.s…"   11 seconds ago   Up 10 seconds   3306/tcp, 33060/tcp    mysqlHoge2	←☆今回の作成コンテナ。
-69c0e124efeb   mysql:5.7   "docker-entrypoint.s…"   8 minutes ago    Up 8 minutes    3306/tcp, 33060/tcp    testMysql
+d3575c49c17a   mysql:5.7   "docker-entrypoint.s…"  11 seconds ago   Up 10 seconds   3306/tcp, 33060/tcp    mysqlHoge2	←☆今回の作成コンテナ。
+69c0e124efeb   mysql:5.7   "docker-entrypoint.s…"  8 minutes ago    Up 8 minutes    3306/tcp, 33060/tcp    testMysql
 397157b5bbaf   httpd:2.4   "httpd-foreground"       2 days ago       Up 2 days       0.0.0.0:8080->80/tcp   web01
 8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago       Up 2 days       0.0.0.0:8081->80/tcp   web02
 $ docker exec -it mysqlHoge2 /bin/bash	←☆コンテナに入る。
@@ -4609,8 +4610,8 @@ root@d3575c49c17a:/# exit
 exit
 $ docker container ls
 CONTAINER ID   IMAGE       COMMAND                  CREATED              STATUS              PORTS                  NAMES
-d3575c49c17a   mysql:5.7   "docker-entrypoint.s…"   About a minute ago   Up About a minute   3306/tcp, 33060/tcp    mysqlHoge2
-69c0e124efeb   mysql:5.7   "docker-entrypoint.s…"   9 minutes ago        Up 9 minutes        3306/tcp, 33060/tcp    testMysql
+d3575c49c17a   mysql:5.7   "docker-entrypoint.s…"  About a minute ago   Up About a minute   3306/tcp, 33060/tcp    mysqlHoge2
+69c0e124efeb   mysql:5.7   "docker-entrypoint.s…"  9 minutes ago        Up 9 minutes        3306/tcp, 33060/tcp    testMysql
 397157b5bbaf   httpd:2.4   "httpd-foreground"       2 days ago           Up 2 days           0.0.0.0:8080->80/tcp   web01
 8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago           Up 2 days           0.0.0.0:8081->80/tcp   web02
 $
@@ -4744,12 +4745,12 @@ DRIVER    VOLUME NAME
 local     myVolumeMysql
 $ docker container ls -a
 CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                 NAMES
-955c5c04fad6   mysql:5.7   "docker-entrypoint.s…"   11 minutes ago   Up 11 minutes   3306/tcp, 33060/tcp   restoreMysql
+955c5c04fad6   mysql:5.7   "docker-entrypoint.s…"  11 minutes ago   Up 11 minutes   3306/tcp, 33060/tcp   restoreMysql
 $ docker container stop restoreMysql	←☆バックアップのため、コンテナを停止する。
 restoreMysql
 $ docker container ls -a
 CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS                     PORTS     NAMES
-955c5c04fad6   mysql:5.7   "docker-entrypoint.s…"   11 minutes ago   Exited (0) 2 seconds ago             restoreMysql
+955c5c04fad6   mysql:5.7   "docker-entrypoint.s…"  11 minutes ago   Exited (0) 2 seconds ago             restoreMysql
 $ docker run --rm --volumes-from restoreMysql -v "$PWD":/dest busybox tar czf /dest/backup2.tar.gz -C /var/lib/mysql .	←☆バックアップ実施。
 $ ll backup2.tar.gz
 -rw-r--r--  1 asakunotomohiro  wheel  7255156 10 15 00:33 backup2.tar.gz
@@ -4823,7 +4824,7 @@ $ docker run --name mySqlrestore -dit -v myVolumeMysql:/var/lib/mysql -e MYSQL_R
 4778ecfc900b10926016e4bcb5572ad87eae8c11a57ef906cfabf19da7612609
 $ docker container ls -a
 CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                 NAMES
-4778ecfc900b   mysql:5.7   "docker-entrypoint.s…"   4 seconds ago   Up 3 seconds   3306/tcp, 33060/tcp   mySqlrestore
+4778ecfc900b   mysql:5.7   "docker-entrypoint.s…"  4 seconds ago   Up 3 seconds   3306/tcp, 33060/tcp   mySqlrestore
 $ docker exec -it mySqlrestore /bin/bash	←☆コンテナに入る。
 root@4778ecfc900b:/# mysql -p
 Enter password: restore
@@ -5502,6 +5503,7 @@ $
 |`ls`|作成コンテナの一覧表示|
 |`cp`|コンテナとホスト端末間でファイルコピー|
 |`commit`|コンテナをイメージに変換実施。|
+
 Dockerコンテナ起動コマンド：
 `docker コマンド 操作 オプション`  
 例）
@@ -5897,7 +5899,7 @@ $
 ※コンテナIDには、上記プロセスコマンドで確認したプロセスID(コンテナID)を当てはめることもできる。  
 停止した後は、もう一度プロセス確認を行い、本当にプロセスが止まっているかを確かめる必要がある。  
 
-```terminaal
+```terminal
 $ docker container ls --all	←☆ステータス確認(**Up**)。
 CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS        PORTS                  NAMES
 8c672719db67   httpd:2.4   "httpd-foreground"   23 hours ago   Up 23 hours   0.0.0.0:8080->80/tcp   my-apacheapp
@@ -6123,7 +6125,7 @@ $ docker-machine --version	←☆なぜにない？
 -bash: docker-machine: command not found
 $ docker ps --all	←☆コンテナ起動確認。
 CONTAINER ID   IMAGE                    COMMAND                  CREATED         STATUS         PORTS                               NAMES
-fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"   7 minutes ago   Up 7 minutes   0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
+fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"  7 minutes ago   Up 7 minutes   0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
 $
 ```
 これでコンテナが立ち上がったとのことだが、どういう意味？  
@@ -6205,12 +6207,12 @@ $
 $ docker ps --all
 CONTAINER ID   IMAGE                    COMMAND                  CREATED          STATUS                     PORTS                               NAMES
 af896539e832   hello-world              "/hello"                 6 minutes ago    Exited (0) 6 minutes ago                                       competent_tereshkova
-fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"   32 minutes ago   Up 32 minutes              0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
+fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"  32 minutes ago   Up 32 minutes              0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
 $ docker rm af896539e832
 af896539e832
 $ docker ps --all	←☆ハローワールドが消えている。
 CONTAINER ID   IMAGE                    COMMAND                  CREATED          STATUS          PORTS                               NAMES
-fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"   32 minutes ago   Up 32 minutes   0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
+fd6eccf949f1   docker/getting-started   "/docker-entrypoint.…"  32 minutes ago   Up 32 minutes   0.0.0.0:80->80/tcp, :::80->80/tcp   interesting_lewin
 $
 ```
 もしかして、常駐するものではないからそもそも起動していないとか？  
@@ -6254,6 +6256,21 @@ Linuxが存在しないOSでは動かせないが、**Docker Desktop**の導入�
 また、古いWindowsの場合は、**Docker Toolbox**のみサポートしている(Hyper-Vが必要なため、Docker Desktopが動かない)。  
 この問題は、時間が解決するようだ(Windows側が対応する)。  
 
+最近はどうか知らないが、前はDockerDesktopソフトウェアそのもののアップデートをしなければ使えない状態になった。  
+今もそうだろうと思い、アップデートしたのだが、起動しなくなった。  
+仕方ないため、アンインストール・インストールを行ったが、駄目だった。
+その後、端末の再起動により難なく起動したのだが、警告が出てきた。
+```text
+Docker Desktop needs privileged access.
+
+Docker Desktop needs privileged access to install its networking components and links to the Docker apps.
+
+You will be asked for your password.
+```
+らしきもの。  
+要は、root権限が必要なので許可を出すようにとのお達しメッセージが出てくる。  
+問題なく承諾。  
+
 
 <a id="memo1999"></a>
 ### 個人メモ
@@ -6278,7 +6295,7 @@ DockerHubに登録する場合、公開と非公開を選べる。
 <a id=""></a>
 ### 目次
 
-<a id="memo1999"></a>
+<a id="memo2999"></a>
 ### 個人メモ
 
 
