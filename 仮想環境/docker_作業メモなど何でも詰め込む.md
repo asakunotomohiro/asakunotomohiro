@@ -4,6 +4,7 @@
 
 
 ---
+<a name="dockerReferenceURL"></a>
 ## 参考URL
 公式ページ：
 [docker](https://www.docker.com)  
@@ -11,6 +12,7 @@
 ※[フ](https://twitter.com/search?q=%23フリーガイ)[リ](https://www.youtube.com/watch?v=OB3JeOMlB2s)[ー](https://eiga.com/movie/91247/)[ガイ](https://twitter.com/20thcenturyjp/status/1422391780671205397)が活躍できる場所を作るために、[アカウント](https://hub.docker.com/u/asakunotomohiro)を作成した。  
 
 ---
+<a name="dockersummary"></a>
 ## dockerの概要
 DockerEngineにDockerコンテナを乗せて動かすため、そのDockerコンテナはすべてのOSで共通のものを動かすことができる。  
 
@@ -23,9 +25,11 @@ DockerEngineにDockerコンテナを乗せて動かすため、そのDockerコ�
     アプリケーションがそれぞれ隔離されて実行されている程度であり、隔離されたサーバが存在するのではない(元になるサーバは1台)。  
 
 
+<a name="dockerinstall"></a>
 ## Docker Desktopの[インストール](https://docs.docker.jp/desktop/install.html)
 今の私の環境構築用に[Apple silicon](https://docs.docker.jp/desktop/mac/apple-silicon.html)向けの[インストール](https://matsuand.github.io/docs.docker.jp.onthefly/desktop/mac/apple-silicon/)を実施する。  
 
+<a name="dockerinstall_knownissue"></a>
 Rosetta2のインストール(`softwareupdate --install-rosetta`)が別途必要になる(複雑なことはしないため、今回は未導入のまま)。  
 * 既知の問題(3点)  
   * `docker-compose`が使えないため、`docker compose`を使う。  
@@ -41,16 +45,19 @@ Rosetta2のインストール(`softwareupdate --install-rosetta`)が別途必要
     どういう意味なのか全く分からない。  
 
 
+<a name="dockerinstall_dmginstall"></a>
 **Docker.dmg**から普通にインストールする。  
 コマンドラインからできるようだが、わざわざ**dmg**ファイルをそんなやり方で導入しようと思わない。  
 しかし、アンインストールする場合にアプリケーションが動かない場合に限り、コマンドラインから強制的に消すことはあるかもしれない(通常ないけど)。  
 
+<a name="dockerinstall_guiup"></a>
 * インストール直後の起動画面説明。  
   * **Use recommended settings(Requires password)**  
     通常はこちらを選ぶ(推奨設定を選んでインストールしてくれるが、端末パスワード入力が必要になる)。  
   * **Use advanced settings**  
     他の人がインストール方法を説明してくれていることだろう。  
 
+<a name="dockerinstall_containers"></a>
 * Containers画面(なぜに日本語化されていない？)  
   1. **Tell us about the work you do**  
      どういう意味か分からないが、JavaのSpringフレームワークの勉強用に使うため、**Student**を選んだ。  
@@ -59,10 +66,11 @@ Rosetta2のインストール(`softwareupdate --install-rosetta`)が別途必要
   1. **Your running containers show up here**  
      どういう意味か分からないが、使い方を示してくれた。  
      * [What is a container?](https://docs.docker.com/get-started/what-is-a-container/)  
-     * [How do I run a container?](https://docs.docker.com/get-started/run-your-own-container/)  
+     * [How do I run a container?](#dockerinstall_operationconfirmationwork)  
      * 何はともあれ、**Install the Disk Usage extension and reclaim space in one step.**と言う質問がなされ、[マーケットプレイス拡張](https://docs.docker.jp/desktop/extentions/marketplace.html)からの[インストール](https://open.docker.com/extensions/marketplace?extensionId=docker/disk-usage-extension)を聞かれた(一応承諾)。  
        Dockerイメージ(**docker/disk-usage-extension:0.2.5**)としてインストールされるってこと？  
 
+<a name="dockerinstall_guisettings"></a>
 * Settings画面  
   * General  
   * Resources  
@@ -74,6 +82,7 @@ Rosetta2のインストール(`softwareupdate --install-rosetta`)が別途必要
   * Features in development  
   * Advanced  
 
+<a name="dockerinstall_versionrun"></a>
 以下、動作確認用としてバージョン確認実施。
 ```terminal
 $ docker version
@@ -108,12 +117,29 @@ Server: Docker Desktop 4.18.0 (104112)
   GitCommit:        de40ad0
 $
 ```
-Go言語で動いている？  
-Go言語の環境構築が必要？  
-そんなわけないよね。  
+
+<a name="dockerinstall_operationconfirmationwork"></a>
+以下、[動作確認作業](https://docs.docker.com/get-started/run-your-own-container/)。
+```terminal
+$ ll
+total 0
+$ git clone https://github.com/docker/welcome-to-docker	←☆クローン実施(ネットから必要なものを取得するが、これは何？)。
+Cloning into 'welcome-to-docker'...
+remote: Enumerating objects: 90, done.
+remote: Counting objects: 100% (90/90), done.
+remote: Compressing objects: 100% (65/65), done.
+remote: Total 90 (delta 41), reused 68 (delta 23), pack-reused 0
+Receiving objects: 100% (90/90), 311.42 KiB | 2.09 MiB/s, done.
+Resolving deltas: 100% (41/41), done.
+$ ll
+total 0
+drwxr-xr-x  11 asakunotomohiro  staff  352  4 13 12:43 welcome-to-docker/
+$ cd welcome-to-docker
+```
 
 
 ---
+<a name="docker1streferencebook"></a>
 ## 参考書籍(1冊目)。
 書籍：[さわって学ぶクラウドインフラ　docker基礎からのコンテナ構築](#nikkeibpDocker9784296106424contents)  
 ISBN：978-4296106424  
@@ -167,6 +193,7 @@ We're updating and extending our product subscriptions! New subscription tiers i
 1. [個人メモ](#memo1999)  
 
 ---
+<a name="docker2streferencebook"></a>
 ## 参考書籍(2冊目)。
 書籍：  
 ISBN：  
