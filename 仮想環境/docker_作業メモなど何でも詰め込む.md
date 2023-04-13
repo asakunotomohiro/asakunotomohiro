@@ -137,6 +137,89 @@ drwxr-xr-x  11 asakunotomohiro  staff  352  4 13 12:43 welcome-to-docker/
 $ cd welcome-to-docker
 $
 $ vi Dockerfile	←☆説明通りにファイルを作成した。
+$ cat Dockerfile
+# syntax=docker/dockerfile:1
+
+# Start your image with a node base image
+FROM node:18-alpine
+
+# Create an application directory
+RUN mkdir -p /app
+
+# Set the /app directory as the working directory for any command that follows
+WORKDIR /app
+
+# Copy the local app package and package-lock.json file to the container
+COPY package*.json ./
+
+# Copy local directories to the working directory of our docker image (/app)
+COPY ./src ./src
+COPY ./public ./public
+
+# Install node packages, install serve, build the app, and remove dependencies at the end
+RUN npm install \
+    && npm install -g serve \
+    && npm run build \
+    && rm -fr node_modules
+
+# Specify that the application in the container listens on port 3000
+EXPOSE 3000
+
+# Start the app using serve command
+CMD [ "serve", "-s", "build" ]
+$
+$ docker build -t welcome-to-docker .	←☆上記作成のファイルをビルドした。
+[+] Building 41.3s (16/16) FINISHED
+ => [internal] load build definition from Dockerfile                                                                        0.0s
+ => => transferring dockerfile: 835B                                                                                        0.0s
+ => [internal] load .dockerignore                                                                                           0.0s
+ => => transferring context: 52B                                                                                            0.0s
+ => resolve image config for docker.io/docker/dockerfile:1                                                                  3.1s
+ => docker-image://docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14    0.8s
+ => => resolve docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14        0.0s
+ => => sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14 8.40kB / 8.40kB                              0.0s
+ => => sha256:7f44e51970d0422c2cbff3b20b6b5ef861f6244c396a06e1a96f7aa4fa83a4e6 482B / 482B                                  0.0s
+ => => sha256:a28edb2041b8f23c38382d8be273f0239f51ff1f510f98bccc8d0e7f42249e97 2.90kB / 2.90kB                              0.0s
+ => => sha256:9d0cd65540a143ce38aa0be7c5e9efeed30d3580d03667f107cd76354f2bee65 10.82MB / 10.82MB                            0.7s
+ => => extracting sha256:9d0cd65540a143ce38aa0be7c5e9efeed30d3580d03667f107cd76354f2bee65                                   0.1s
+ => [internal] load build definition from Dockerfile                                                                        0.0s
+ => [internal] load .dockerignore                                                                                           0.0s
+ => [internal] load metadata for docker.io/library/node:18-alpine                                                           2.3s
+ => [1/7] FROM docker.io/library/node:18-alpine@sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d     2.7s
+ => => resolve docker.io/library/node:18-alpine@sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d     0.0s
+ => => sha256:eef8c5727bcaf118e0a2496ecf95736e5398fa0287cb4ad62e6cce47e6b3b49a 6.50kB / 6.50kB                              0.0s
+ => => sha256:c41833b44d910632b415cd89a9cdaa4d62c9725dc56c99a7ddadafd6719960f9 3.26MB / 3.26MB                              0.5s
+ => => sha256:81f6a0834130c13021a8c15962b9a471ba9c6b0650adbcf10a2b38202528a6e3 47.36MB / 47.36MB                            1.6s
+ => => sha256:aa1d735907bcf7391aae13109442305ecde66573fc5c08015929144948f3cb10 2.41MB / 2.41MB                              0s
+ => => sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d 1.43kB / 1.43kB                              0.0s
+ => => sha256:b72efe9f0095ca57468b4819027821ad7ffdf41d6f29bc4a5f60d6e57b668ee1 1.16kB / 1.16kB                              0.0s
+ => => extracting sha256:c41833b44d910632b415cd89a9cdaa4d62c9725dc56c99a7ddadafd6719960f9                                   0.1s
+ => => sha256:465dcb965cfbe29db48105551b722c68494b7c3b6f364ee2da8a4a378c2d0230 446B / 446B                                  0s
+ => => extracting sha256:81f6a0834130c13021a8c15962b9a471ba9c6b0650adbcf10a2b38202528a6e3                                   0.8s
+ => => extracting sha256:aa1d735907bcf7391aae13109442305ecde66573fc5c08015929144948f3cb10                                   0.1s
+ => => extracting sha256:465dcb965cfbe29db48105551b722c68494b7c3b6f364ee2da8a4a378c2d0230                                   0.0s
+ => [internal] load build context                                                                                           0.0s
+ => => transferring context: 690.94kB                                                                                       0.0s
+ => [2/7] RUN mkdir -p /app                                                                                                 0.2s
+ => [3/7] WORKDIR /app                                                                                                      0.0s
+ => [4/7] COPY package*.json ./                                                                                             0.0s
+ => [5/7] COPY ./src ./src                                                                                                  0.0s
+ => [6/7] COPY ./public ./public                                                                                            0.0s
+ => [7/7] RUN npm install     && npm install -g serve     && npm run build     && rm -fr node_modules                       31.4s
+ => exporting to image                                                                                                      0.4s
+ => => exporting layers                                                                                                     0.4s
+ => => writing image sha256:24d268da3306be77341fab21ec25b03fedbaf1da2fbbd2fa760cdb002461605e                                0.0s
+ => => naming to docker.io/library/welcome-to-docker                                                                        0.0s
+$ ll
+total 1336
+-rw-r--r--  1 asakunotomohiro  staff     791  4 13 12:45 Dockerfile
+drwxr-xr-x  7 asakunotomohiro  staff     224  4 13 12:43 src/
+drwxr-xr-x  5 asakunotomohiro  staff     160  4 13 12:43 public/
+-rw-r--r--  1 asakunotomohiro  staff     723  4 13 12:43 package.json
+-rw-r--r--  1 asakunotomohiro  staff  665563  4 13 12:43 package-lock.json
+-rw-r--r--  1 asakunotomohiro  staff     282  4 13 12:43 README.md
+-rw-r--r--  1 asakunotomohiro  staff     571  4 13 12:43 MAINTAINERS.md
+$
 ```
 
 
