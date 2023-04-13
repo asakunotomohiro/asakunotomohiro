@@ -135,6 +135,8 @@ $ ll
 total 0
 drwxr-xr-x  11 asakunotomohiro  staff  352  4 13 12:43 welcome-to-docker/
 $ cd welcome-to-docker
+$
+$ vi Dockerfile	←☆説明通りにファイルを作成した。
 ```
 
 
