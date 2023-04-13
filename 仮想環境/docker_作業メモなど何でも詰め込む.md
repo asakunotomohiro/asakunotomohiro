@@ -4,14 +4,245 @@
 
 
 ---
+<a name="dockerReferenceURL"></a>
 ## 参考URL
 公式ページ：
 [docker](https://www.docker.com)  
 [ドッカーイメージ](https://hub.docker.com)  
 ※[フ](https://twitter.com/search?q=%23フリーガイ)[リ](https://www.youtube.com/watch?v=OB3JeOMlB2s)[ー](https://eiga.com/movie/91247/)[ガイ](https://twitter.com/20thcenturyjp/status/1422391780671205397)が活躍できる場所を作るために、[アカウント](https://hub.docker.com/u/asakunotomohiro)を作成した。  
 
+---
+<a name="dockersummary"></a>
+## dockerの概要
+DockerEngineにDockerコンテナを乗せて動かすため、そのDockerコンテナはすべてのOSで共通のものを動かすことができる。  
+
+* Dockerコンテナ概要。  
+  * Docker Engineインストール済みLinux環境にて動作(これを**Dockerホスト**という)。  
+  * DockerコンテナはDockerイメージから作成する。  
+    * 種類：OSのみとアプリケーション付きOSの2種類が存在する。  
+  * Dockerイメージは各々(Windows・Mac)のDockerDesktopで共通に動かすことができる。  
+  * 仮想空間だが、完全分離ではない(ただ、通常利用では支障がないと思ってかまわない)。  
+    アプリケーションがそれぞれ隔離されて実行されている程度であり、隔離されたサーバが存在するのではない(元になるサーバは1台)。  
+
+
+<a name="dockerinstall"></a>
+## Docker Desktopの[インストール](https://docs.docker.jp/desktop/install.html)
+今の私の環境構築用に[Apple silicon](https://docs.docker.jp/desktop/mac/apple-silicon.html)向けの[インストール](https://matsuand.github.io/docs.docker.jp.onthefly/desktop/mac/apple-silicon/)を実施する。  
+
+<a name="dockerinstall_knownissue"></a>
+Rosetta2のインストール(`softwareupdate --install-rosetta`)が別途必要になる(複雑なことはしないため、今回は未導入のまま)。  
+* 既知の問題(3点)  
+  * `docker-compose`が使えないため、`docker compose`を使う。  
+    もしくは一般タブの**Use Docker Compose V2**(Docker Compose V2の利用)オプションを有効にする(デフォルトで有効化されている)。  
+  * `docker scan`コマンドと、それが依存している**snyk**バイナリが動かない。  
+  * `docker-credential-ecr-login`credential helperが動かない。  
+  * ARM64アーキテクチャー向けのイメージは動かない場合があり、そのときはエミュレーションのもとで`--platform linux/amd64`を付けて実行する必要がある。  
+    何を説明しているのかよく分からないが、Appleシリコンで作成したDockerイメージをインテル版で動かせないということか？  
+    であれば、何も問題ない(mysqlイメージも無理なようだが、問題ない)。  
+  * コンテナー内からインターネットに向けてのpingが動作しない。  
+    そのため、`curl`や`wget`を利用する[必要](https://github.com/docker/for-mac/issues/5322#issuecomment-809392861)がある。  
+  * TCPストリームがハーフクローズ(half-closed)した場合に(稀に)データ欠損が発生するようだ。  
+    どういう意味なのか全く分からない。  
+
+
+<a name="dockerinstall_dmginstall"></a>
+**Docker.dmg**から普通にインストールする。  
+コマンドラインからできるようだが、わざわざ**dmg**ファイルをそんなやり方で導入しようと思わない。  
+しかし、アンインストールする場合にアプリケーションが動かない場合に限り、コマンドラインから強制的に消すことはあるかもしれない(通常ないけど)。  
+
+<a name="dockerinstall_guiup"></a>
+* インストール直後の起動画面説明。  
+  * **Use recommended settings(Requires password)**  
+    通常はこちらを選ぶ(推奨設定を選んでインストールしてくれるが、端末パスワード入力が必要になる)。  
+  * **Use advanced settings**  
+    他の人がインストール方法を説明してくれていることだろう。  
+
+<a name="dockerinstall_containers"></a>
+* Containers画面(なぜに日本語化されていない？)  
+  1. **Tell us about the work you do**  
+     どういう意味か分からないが、JavaのSpringフレームワークの勉強用に使うため、**Student**を選んだ。  
+     * ** What will you use Docker for?**  
+     どういう意味か分からないが、本名も顔も知らない人からの助言をもらって知ったため、**Hobby projects**を選んだ。  
+  1. **Your running containers show up here**  
+     どういう意味か分からないが、使い方を示してくれた。  
+     * [What is a container?](https://docs.docker.com/get-started/what-is-a-container/)  
+     * [How do I run a container?](#dockerinstall_operationconfirmationwork)  
+     * 何はともあれ、**Install the Disk Usage extension and reclaim space in one step.**と言う質問がなされ、[マーケットプレイス拡張](https://docs.docker.jp/desktop/extentions/marketplace.html)からの[インストール](https://open.docker.com/extensions/marketplace?extensionId=docker/disk-usage-extension)を聞かれた(一応承諾)。  
+       Dockerイメージ(**docker/disk-usage-extension:0.2.5**)としてインストールされるってこと？  
+
+<a name="dockerinstall_guisettings"></a>
+* Settings画面  
+  * General  
+  * Resources  
+  * Docker Engine  
+  * Kubernetes  
+    初期から無効化されている。  
+  * Software updates  
+  * Extensions  
+  * Features in development  
+  * Advanced  
+
+<a name="dockerinstall_versionrun"></a>
+以下、動作確認用としてバージョン確認実施。
+```terminal
+$ docker version
+Client:
+ Cloud integration: v1.0.31
+ Version:           20.10.24
+ API version:       1.41
+ Go version:        go1.19.7
+ Git commit:        297e128
+ Built:             Tue Apr  4 18:21:21 2023
+ OS/Arch:           darwin/arm64
+ Context:           default
+ Experimental:      true
+
+Server: Docker Desktop 4.18.0 (104112)
+ Engine:
+  Version:          20.10.24
+  API version:      1.41 (minimum version 1.12)
+  Go version:       go1.19.7
+  Git commit:       5d6db84
+  Built:            Tue Apr  4 18:17:07 2023
+  OS/Arch:          linux/arm64
+  Experimental:     false
+ containerd:
+  Version:          1.6.18
+  GitCommit:        2456e983eb9e37e47538f59ea18f2043c9a73640
+ runc:
+  Version:          1.1.4
+  GitCommit:        v1.1.4-0-g5fd4c4d
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+$
+```
+
+<a name="dockerinstall_operationconfirmationwork"></a>
+以下、[動作確認作業](https://docs.docker.com/get-started/run-your-own-container/)。
+```terminal
+$ ll
+total 0
+$ git clone https://github.com/docker/welcome-to-docker	←☆クローン実施(ネットから必要なものを取得するが、これは何？)。
+Cloning into 'welcome-to-docker'...
+remote: Enumerating objects: 90, done.
+remote: Counting objects: 100% (90/90), done.
+remote: Compressing objects: 100% (65/65), done.
+remote: Total 90 (delta 41), reused 68 (delta 23), pack-reused 0
+Receiving objects: 100% (90/90), 311.42 KiB | 2.09 MiB/s, done.
+Resolving deltas: 100% (41/41), done.
+$ ll
+total 0
+drwxr-xr-x  11 asakunotomohiro  staff  352  4 13 12:43 welcome-to-docker/
+$ cd welcome-to-docker
+$
+$ vi Dockerfile	←☆説明通りにファイルを作成した。
+$ cat Dockerfile
+# syntax=docker/dockerfile:1
+
+# Start your image with a node base image
+FROM node:18-alpine
+
+# Create an application directory
+RUN mkdir -p /app
+
+# Set the /app directory as the working directory for any command that follows
+WORKDIR /app
+
+# Copy the local app package and package-lock.json file to the container
+COPY package*.json ./
+
+# Copy local directories to the working directory of our docker image (/app)
+COPY ./src ./src
+COPY ./public ./public
+
+# Install node packages, install serve, build the app, and remove dependencies at the end
+RUN npm install \
+    && npm install -g serve \
+    && npm run build \
+    && rm -fr node_modules
+
+# Specify that the application in the container listens on port 3000
+EXPOSE 3000
+
+# Start the app using serve command
+CMD [ "serve", "-s", "build" ]
+$
+$ docker build -t welcome-to-docker .	←☆上記作成のファイルをビルドした。
+[+] Building 41.3s (16/16) FINISHED
+ => [internal] load build definition from Dockerfile                                                                        0.0s
+ => => transferring dockerfile: 835B                                                                                        0.0s
+ => [internal] load .dockerignore                                                                                           0.0s
+ => => transferring context: 52B                                                                                            0.0s
+ => resolve image config for docker.io/docker/dockerfile:1                                                                  3.1s
+ => docker-image://docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14    0.8s
+ => => resolve docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14        0.0s
+ => => sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14 8.40kB / 8.40kB                              0.0s
+ => => sha256:7f44e51970d0422c2cbff3b20b6b5ef861f6244c396a06e1a96f7aa4fa83a4e6 482B / 482B                                  0.0s
+ => => sha256:a28edb2041b8f23c38382d8be273f0239f51ff1f510f98bccc8d0e7f42249e97 2.90kB / 2.90kB                              0.0s
+ => => sha256:9d0cd65540a143ce38aa0be7c5e9efeed30d3580d03667f107cd76354f2bee65 10.82MB / 10.82MB                            0.7s
+ => => extracting sha256:9d0cd65540a143ce38aa0be7c5e9efeed30d3580d03667f107cd76354f2bee65                                   0.1s
+ => [internal] load build definition from Dockerfile                                                                        0.0s
+ => [internal] load .dockerignore                                                                                           0.0s
+ => [internal] load metadata for docker.io/library/node:18-alpine                                                           2.3s
+ => [1/7] FROM docker.io/library/node:18-alpine@sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d     2.7s
+ => => resolve docker.io/library/node:18-alpine@sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d     0.0s
+ => => sha256:eef8c5727bcaf118e0a2496ecf95736e5398fa0287cb4ad62e6cce47e6b3b49a 6.50kB / 6.50kB                              0.0s
+ => => sha256:c41833b44d910632b415cd89a9cdaa4d62c9725dc56c99a7ddadafd6719960f9 3.26MB / 3.26MB                              0.5s
+ => => sha256:81f6a0834130c13021a8c15962b9a471ba9c6b0650adbcf10a2b38202528a6e3 47.36MB / 47.36MB                            1.6s
+ => => sha256:aa1d735907bcf7391aae13109442305ecde66573fc5c08015929144948f3cb10 2.41MB / 2.41MB                              0s
+ => => sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d 1.43kB / 1.43kB                              0.0s
+ => => sha256:b72efe9f0095ca57468b4819027821ad7ffdf41d6f29bc4a5f60d6e57b668ee1 1.16kB / 1.16kB                              0.0s
+ => => extracting sha256:c41833b44d910632b415cd89a9cdaa4d62c9725dc56c99a7ddadafd6719960f9                                   0.1s
+ => => sha256:465dcb965cfbe29db48105551b722c68494b7c3b6f364ee2da8a4a378c2d0230 446B / 446B                                  0s
+ => => extracting sha256:81f6a0834130c13021a8c15962b9a471ba9c6b0650adbcf10a2b38202528a6e3                                   0.8s
+ => => extracting sha256:aa1d735907bcf7391aae13109442305ecde66573fc5c08015929144948f3cb10                                   0.1s
+ => => extracting sha256:465dcb965cfbe29db48105551b722c68494b7c3b6f364ee2da8a4a378c2d0230                                   0.0s
+ => [internal] load build context                                                                                           0.0s
+ => => transferring context: 690.94kB                                                                                       0.0s
+ => [2/7] RUN mkdir -p /app                                                                                                 0.2s
+ => [3/7] WORKDIR /app                                                                                                      0.0s
+ => [4/7] COPY package*.json ./                                                                                             0.0s
+ => [5/7] COPY ./src ./src                                                                                                  0.0s
+ => [6/7] COPY ./public ./public                                                                                            0.0s
+ => [7/7] RUN npm install     && npm install -g serve     && npm run build     && rm -fr node_modules                       31.4s
+ => exporting to image                                                                                                      0.4s
+ => => exporting layers                                                                                                     0.4s
+ => => writing image sha256:24d268da3306be77341fab21ec25b03fedbaf1da2fbbd2fa760cdb002461605e                                0.0s
+ => => naming to docker.io/library/welcome-to-docker                                                                        0.0s
+$ ll
+total 1336
+-rw-r--r--  1 asakunotomohiro  staff     791  4 13 12:45 Dockerfile
+drwxr-xr-x  7 asakunotomohiro  staff     224  4 13 12:43 src/
+drwxr-xr-x  5 asakunotomohiro  staff     160  4 13 12:43 public/
+-rw-r--r--  1 asakunotomohiro  staff     723  4 13 12:43 package.json
+-rw-r--r--  1 asakunotomohiro  staff  665563  4 13 12:43 package-lock.json
+-rw-r--r--  1 asakunotomohiro  staff     282  4 13 12:43 README.md
+-rw-r--r--  1 asakunotomohiro  staff     571  4 13 12:43 MAINTAINERS.md
+$
+$ # この後、GUIから操作をする(以下の文字での説明がかなり間抜けに見える)。
+$ #	DockerDesktopのImagesタブの中からLocal上で、今回作成したwelcom-to-dockerを探し、Actions項目内容の右向き三角記号(Run)を叩く。
+$ #		Run a new container画面上のOptional settings項目内容のPortsにて、8089を入力する。
+$ #	ブラウザで、
+$ #		http://localhost:8089/
+$ #	を開き、「Congratulations!!!」のメッセージが現れていれば成功。
+```
+後日、今回のイメージを削除するつもりだった。  
+しかし、**Images**タブ内のイメージを消すことができない。  
+**Containers**タブ内のイメージを消すのが先のようだ(イメージ名と名前が異なっているのは気になる)。  
+
+これで晴れて環境構築完了。  
+* 次の段階  
+  * [Node.js言語の環境構築](https://docs.docker.com/language/nodejs/build-images/)  
+  * [Python言語の環境構築](https://docs.docker.com/language/python/build-images/)  
+  * [Go言語の環境構築](https://docs.docker.com/language/golang/build-images/)  
+  * [Java言語の環境構築](https://docs.docker.com/language/java/build-images/)  
+    * [Spring Boot Docker](https://spring.pleiades.io/guides/topicals/spring-boot-docker/)  
+  * [C#(.NET)言語の環境構築](https://docs.docker.com/language/dotnet/build-images/)  
+
 
 ---
+<a name="docker1streferencebook"></a>
 ## 参考書籍(1冊目)。
 書籍：[さわって学ぶクラウドインフラ　docker基礎からのコンテナ構築](#nikkeibpDocker9784296106424contents)  
 ISBN：978-4296106424  
@@ -65,6 +296,7 @@ We're updating and extending our product subscriptions! New subscription tiers i
 1. [個人メモ](#memo1999)  
 
 ---
+<a name="docker2streferencebook"></a>
 ## 参考書籍(2冊目)。
 書籍：  
 ISBN：  
@@ -4152,12 +4384,12 @@ $
   * マウントすべきディレクトリ  
     `/var/lib/mysql`  
   * rootユーザ名  
-    オプション：MYSQL_USER  
+    オプション：MYSQL\_USER  
   * rootパスワード  
-    必須：MYSQL_ROOT_PASSWORD  
-    オプション：MYSQL_PASSWORD  
+    必須：MYSQL\_ROOT\_PASSWORD  
+    オプション：MYSQL\_PASSWORD  
   * 規定のデータベース名  
-    MYSQL_DATABASE  
+    MYSQL\_DATABASE  
 
 設定例）
 `docker run --name some-mysql -e MYSQL_ROOT_PASSWORD=my-secret-pw -d mysql:tag --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci`  
@@ -5667,7 +5899,7 @@ $
 ※コンテナIDには、上記プロセスコマンドで確認したプロセスID(コンテナID)を当てはめることもできる。  
 停止した後は、もう一度プロセス確認を行い、本当にプロセスが止まっているかを確かめる必要がある。  
 
-```terminaal
+```terminal
 $ docker container ls --all	←☆ステータス確認(**Up**)。
 CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS        PORTS                  NAMES
 8c672719db67   httpd:2.4   "httpd-foreground"   23 hours ago   Up 23 hours   0.0.0.0:8080->80/tcp   my-apacheapp
