@@ -23,6 +23,29 @@ DockerEngineにDockerコンテナを乗せて動かすため、そのDockerコ�
     アプリケーションがそれぞれ隔離されて実行されている程度であり、隔離されたサーバが存在するのではない(元になるサーバは1台)。  
 
 
+## Docker Desktopの[インストール](https://docs.docker.jp/desktop/install.html)
+今の私の環境構築用に[Apple silicon](https://docs.docker.jp/desktop/mac/apple-silicon.html)向けの[インストール](https://matsuand.github.io/docs.docker.jp.onthefly/desktop/mac/apple-silicon/)を実施する。  
+
+Rosetta2のインストール(`softwareupdate --install-rosetta`)を別途必要になるようだが、複雑なことをするつもりがないため、先送りにする。  
+* 既知の問題(3点)  
+  * `docker-compose`が使えないため、`docker compose`を使う。  
+    もしくは一般タブの**Use Docker Compose V2**(Docker Compose V2の利用)オプションを有効にする。  
+  * `docker scan`コマンドと、それが依存している**snyk**バイナリが動かない。  
+  * `docker-credential-ecr-login`credential helperが動かない。  
+  * ARM64アーキテクチャー向けのイメージは動かない場合があり、そのときはエミュレーションのもとで`--platform linux/amd64`を付けて実行する必要がある。  
+    何を説明しているのかよく分からないが、Appleシリコンで作成したDockerイメージをインテル版で動かせないということか？  
+    であれば、何も問題ない(mysqlイメージも無理なようだが、問題ない)。  
+  * コンテナー内からインターネットに向けてのpingが動作しない。  
+    そのため、`curl`や`wget`を利用する[必要](https://github.com/docker/for-mac/issues/5322#issuecomment-809392861)がある。  
+  * TCPストリームがハーフクローズ(half-closed)した場合に(稀に)データ欠損が発生するようだ。  
+    どういう意味なのか全く分からない。  
+
+
+**Docker.dmg**から普通にインストールする。  
+コマンドラインからできるようだが、わざわざ**dmg**ファイルをそんなやり方で導入しようと思わない。  
+しかし、アンインストールする場合にアプリケーションが動かない場合に限り、コマンドラインから強制的に消すことはあるかもしれない(通常ないけど)。  
+
+
 ---
 ## 参考書籍(1冊目)。
 書籍：[さわって学ぶクラウドインフラ　docker基礎からのコンテナ構築](#nikkeibpDocker9784296106424contents)  
