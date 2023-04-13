@@ -408,6 +408,49 @@ $
 
 </details>
 
+<details><summary>グラドルプロセス起動。</summary>
+
+上記インストールをするだけではエラーを解消できない。  
+しかし、グラドルを起動する方法が分からない。  
+
+以下、環境変数上でのステータス確認。
+```terminal
+$ gradle --status
+No Gradle daemons are running.
+   PID STATUS   INFO
+ 59061 STOPPED  (after the daemon was no longer found in the daemon registry)
+
+Only Daemons for the current Gradle version are displayed. See https://docs.gradle.org/8.0.2/userguide/gradle_daemon.html#sec:status
+$
+```
+
+以下、プロジェクト上でのステータス確認。
+```terminal
+$ ./gradlew --status
+
+Welcome to Gradle 7.6.1!
+
+Here are the highlights of this release:
+ - Added support for Java 19.
+ - Introduced `--rerun` flag for individual task rerun.
+ - Improved dependency block for test suites to be strongly typed.
+ - Added a pluggable system for Java toolchains provisioning.
+
+For more details see https://docs.gradle.org/7.6.1/release-notes.html
+
+No Gradle daemons are running.
+   PID STATUS   INFO
+ 59147 STOPPED  (after the daemon was no longer found in the daemon registry)
+
+Only Daemons for the current Gradle version are displayed. See https://docs.gradle.org/7.6.1/userguide/gradle_daemon.html#sec:status
+$
+```
+どちらもプロセスが止まっている。  
+プロジェクトはSpringToolSuite4を起動した状態で確認したが、それでも動いていないという・・・。  
+完全にお手上げ。  
+
+</details>
+
 <a name="practicaluseSpringFramework_springGuidesStart"></a>
 #### 入門ガイド通りに勉強開始
 メニューから「**Import Spring Getting Started Content**」を選ぶ(日本語では**Spring入門コンテンツのインポート**)。  
