@@ -45,6 +45,23 @@ Rosetta2のインストール(`softwareupdate --install-rosetta`)を別途必要
 コマンドラインからできるようだが、わざわざ**dmg**ファイルをそんなやり方で導入しようと思わない。  
 しかし、アンインストールする場合にアプリケーションが動かない場合に限り、コマンドラインから強制的に消すことはあるかもしれない(通常ないけど)。  
 
+* インストール手順  
+  通常は何も考えずに進めばいい。  
+  * **Use recommended settings(Requires password)**  
+    通常はこちらを選ぶ(推奨設定を選んでインストールしてくれるが、端末パスワード入力が必要になる)。  
+    1. **Tell us about the work you do**  
+       どういう意味か分からないが、JavaのSpringフレームワークの勉強用に使うため、**Student**を選んだ。  
+       * ** What will you use Docker for?**  
+       どういう意味か分からないが、本名も顔も知らない人からの助言をもらって知ったため、**Hobby projects**を選んだ。  
+    1. **Your running containers show up here**  
+       どういう意味か分からないが、使い方を示してくれた。  
+       * [What is a container?](https://docs.docker.com/get-started/what-is-a-container/)  
+       * [How do I run a container?](https://docs.docker.com/get-started/run-your-own-container/)  
+       * 何はともあれ、**Install the Disk Usage extension and reclaim space in one step.**と言う質問がなされ、[マーケットプレイス拡張](https://docs.docker.jp/desktop/extentions/marketplace.html)からの[インストール](https://open.docker.com/extensions/marketplace?extensionId=docker/disk-usage-extension)を聞かれた(一応承諾)。  
+         Dockerイメージ(**docker/disk-usage-extension:0.2.5**)としてインストールされるってこと？  
+  * **Use advanced settings**  
+    他の人がインストール方法を説明してくれていることだろう。  
+
 
 ---
 ## 参考書籍(1冊目)。
