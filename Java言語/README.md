@@ -20,6 +20,8 @@
 全体的に、Pythonのアルゴリズムの勉強を今回のJavaに流用するため、ネットを駆使するしか無いように思う。  
 Java難しい(他のもだけど)。  
 
+[個人メモ](#memo99999)  
+
 
 <a name="algorithmDevelopmentEnvironment"></a>
 ## 開発環境
@@ -3269,6 +3271,21 @@ study2programmingに取り込むときのマージは、3方向マージ(`--no-f
 
 * 例外としてmasterに取り込む場合は、チェリーピッキングでピンポイントに必要最小限のコミットのみを取り込む(しつこいが、masterに取り込むことはしたくない)。  
   言いたいことは、履歴を複数にしたくないと言うこと。  
+
+<a id="memo99999"></a>
+## 個人メモ
+悲しいかな。  
+Springフレームワークの勉強のために、[Homebrew](https://brew.sh/index_ja)を動かしたとき、勝手にアップデートをしたようで、Ver19からVer20になってしまった。  
+そのため、Ver19が削除され、Ver20用のPathになってしまった。  
+
+以下、Eclipse起動直後のエラーメッセージ。
+```txt
+A Java Runtime Environment (JRE) or Java Development Kit (JDK) must be available in order to run Eclipse.
+No Java virtual machine
+was found after searching the following locations:
+/opt/homebrew/Cellar/openjdk/19.0.2/libexec/openjdk.jdk/Contents/Home/bin
+```
+解決方法は、[homebrew管理](./homebrew管理.md)に記載する。  
 
 
 以上。

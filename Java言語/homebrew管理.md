@@ -244,5 +244,152 @@ $
 ```
 
 
+<a name="homebrewjavaverinstall"></a>
+### バージョン指定のインストール。
+最新版をインストール指定した場合、新しいバージョンが出たときに、古いバージョンが削除され、新しいバージョンが導入される。  
+それは、Eclipseを操作する上で非常に煩わしい。  
+
+```terminal
+$ java --version	←☆本来であれば、19のバージョンになっているはずだが、勝手にアップデートされていた。
+openjdk 20 2023-03-21
+OpenJDK Runtime Environment Homebrew (build 20)
+OpenJDK 64-Bit Server VM Homebrew (build 20, mixed mode, sharing)
+$ ll /opt/homebrew/Cellar/openjdk/19.0.2/libexec/openjdk.jdk/Contents/Home/bin	←☆そのため、古いバージョンが消えている。
+ls: /opt/homebrew/Cellar/openjdk/19.0.2/libexec/openjdk.jdk/Contents/Home/bin: No such file or directory
+$
+$ brew list java	←☆インストール一覧を確認したが、19のバージョンが存在しない。
+/opt/homebrew/Cellar/openjdk/20/bin/jar
+/opt/homebrew/Cellar/openjdk/20/bin/jarsigner
+/opt/homebrew/Cellar/openjdk/20/bin/java
+/opt/homebrew/Cellar/openjdk/20/bin/javac
+/opt/homebrew/Cellar/openjdk/20/bin/javadoc
+/opt/homebrew/Cellar/openjdk/20/bin/javap
+/opt/homebrew/Cellar/openjdk/20/bin/jcmd
+/opt/homebrew/Cellar/openjdk/20/bin/jconsole
+/opt/homebrew/Cellar/openjdk/20/bin/jdb
+/opt/homebrew/Cellar/openjdk/20/bin/jdeprscan
+/opt/homebrew/Cellar/openjdk/20/bin/jdeps
+/opt/homebrew/Cellar/openjdk/20/bin/jfr
+/opt/homebrew/Cellar/openjdk/20/bin/jhsdb
+/opt/homebrew/Cellar/openjdk/20/bin/jimage
+/opt/homebrew/Cellar/openjdk/20/bin/jinfo
+/opt/homebrew/Cellar/openjdk/20/bin/jlink
+/opt/homebrew/Cellar/openjdk/20/bin/jmap
+/opt/homebrew/Cellar/openjdk/20/bin/jmod
+/opt/homebrew/Cellar/openjdk/20/bin/jpackage
+/opt/homebrew/Cellar/openjdk/20/bin/jps
+/opt/homebrew/Cellar/openjdk/20/bin/jrunscript
+/opt/homebrew/Cellar/openjdk/20/bin/jshell
+/opt/homebrew/Cellar/openjdk/20/bin/jstack
+/opt/homebrew/Cellar/openjdk/20/bin/jstat
+/opt/homebrew/Cellar/openjdk/20/bin/jstatd
+/opt/homebrew/Cellar/openjdk/20/bin/jwebserver
+/opt/homebrew/Cellar/openjdk/20/bin/keytool
+/opt/homebrew/Cellar/openjdk/20/bin/rmiregistry
+/opt/homebrew/Cellar/openjdk/20/bin/serialver
+/opt/homebrew/Cellar/openjdk/20/include/ (8 files)
+/opt/homebrew/Cellar/openjdk/20/libexec/openjdk.jdk/ (568 files)	←☆このディレクトリが重要そうだ。
+/opt/homebrew/Cellar/openjdk/20/share/man/ (28 files)
+$
+```
+このままでは、Eclipseを起動できない。  
+
+厳密に言えば、Eclipse側の設定を変更することで最新版のJavaに追随できるのだろうが、変更箇所が分からない。  
+以下、バージョン指定が記入されたファイルの一部。
+```terminal
+$ pwd
+/Users/asakunotomohiro/.eclipse/org.eclipse.oomph.jreinfo
+$ ll
+total 16
+-rw-r--r--  1 asakunotomohiro  staff  151  3 22 15:08 defaults.properties
+-rw-r--r--  1 asakunotomohiro  staff  107  3 22 15:07 infos.txt
+$ cat defaults.properties	←☆このファイルだけではないため、書き換えるファイル全般を探すのが大変。
+64/*=/opt/homebrew/Cellar/openjdk/19.0.2/libexec/openjdk.jdk/Contents/Home
+64/17=/opt/homebrew/Cellar/openjdk/19.0.2/libexec/openjdk.jdk/Contents/Home
+$
+```
+
+以下、Javaのバージョン確認。
+```terminal
+$ java --version	←☆現時点のローカルバージョン。
+openjdk 20 2023-03-21
+OpenJDK Runtime Environment Homebrew (build 20)
+OpenJDK 64-Bit Server VM Homebrew (build 20, mixed mode, sharing)
+$ brew search java	←☆homebrewで管理しているJavaのバージョン一覧。
+Warning: Error searching on GitHub: GitHub API Error: Requires authentication
+The GitHub credentials in the macOS keychain may be invalid.
+Clear them with:
+  printf "protocol=https\nhost=github.com\n" | git credential-osxkeychain erase
+Create a GitHub personal access token:
+https://github.com/settings/tokens/new?scopes=gist,repo,workflow&description=Homebrew
+echo 'export HOMEBREW_GITHUB_API_TOKEN=your_token_here' >> ~/.zshrc
+
+
+==> Formulae
+app-engine-java                     java ✔                              java11                              javarepl                            libreadline-java
+google-java-format                  java-service-wrapper                javacc                              jslint4java                         pdftk-java
+
+==> Casks
+eclipse-java                                                 eclipse-javascript                                           oracle-jdk-javadoc
+$ brew search openjdk	←☆homebrewで管理しているopenjdkのバージョン一覧。
+Warning: Error searching on GitHub: GitHub API Error: Requires authentication
+The GitHub credentials in the macOS keychain may be invalid.
+Clear them with:
+  printf "protocol=https\nhost=github.com\n" | git credential-osxkeychain erase
+Create a GitHub personal access token:
+https://github.com/settings/tokens/new?scopes=gist,repo,workflow&description=Homebrew
+echo 'export HOMEBREW_GITHUB_API_TOKEN=your_token_here' >> ~/.zshrc
+
+
+==> Formulae
+openjdk ✔                     openjdk@11                    openjdk@17 ✔                  openjdk@8                     openj9                        openvdb
+
+==> Casks
+adoptopenjdk                                                 microsoft-openjdk                                            openttd
+$
+```
+バージョン19や20はどこいった？  
+あぁ分からない。  
+ということで、Eclipse本体が読み込んでいるJavaバージョンファイルを変更することにした(間抜けか)。  
+
+以下、その作業。
+```terminal
+$ ll /Users/asakunotomohiro/Desktop/eclipse/java-2023-03/Eclipse.app/Contents/Eclipse/eclipse.ini
+-rw-r--r--  1 asakunotomohiro  staff  1193  4 14 13:59 /Users/asakunotomohiro/Desktop/eclipse/java-2023-03/Eclipse.app/Contents/Eclipse/eclipse.ini
+$ cat /Users/asakunotomohiro/Desktop/eclipse/java-2023-03/Eclipse.app/Contents/Eclipse/eclipse.ini
+-startup
+../Eclipse/plugins/org.eclipse.equinox.launcher_1.6.400.v20210924-0641.jar
+--launcher.library
+/Users/asakunotomohiro/.p2/pool/plugins/org.eclipse.equinox.launcher.cocoa.macosx.aarch64_1.2.700.v20221108-1024
+-product
+org.eclipse.epp.package.java.product
+-showsplash
+/Users/asakunotomohiro/.p2/pool/plugins/org.eclipse.epp.package.common_4.27.0.20230309-1200
+--launcher.defaultAction
+openFile
+--launcher.appendVmargs
+-vm
+/opt/homebrew/Cellar/openjdk/19.0.2/libexec/openjdk.jdk/Contents/Home/bin	←☆古いため消す。
+/opt/homebrew/Cellar/openjdk/20/libexec/openjdk.jdk/Contents/Home/bin	←☆これに置き換える。
+-vmargs
+-Dosgi.requiredJavaVersion=17
+-Dosgi.instance.area.default=@user.home/eclipse-workspace
+-Dosgi.dataAreaRequiresExplicitInit=true
+-Dorg.eclipse.swt.graphics.Resource.reportNonDisposed=true
+-Dsun.java.command=Eclipse
+-Xms256m
+-Xmx2048m
+-XX:+UseG1GC
+-XX:+UseStringDeduplication
+--add-modules=ALL-SYSTEM
+-XstartOnFirstThread
+-Dorg.eclipse.swt.internal.carbon.smallFonts
+-Xdock:icon=../Resources/Eclipse.icns
+-Declipse.p2.max.threads=10
+-Doomph.update.url=https://download.eclipse.org/oomph/updates/milestone/latest
+-Doomph.redirection.index.redirection=index:/->http://git.eclipse.org/c/oomph/org.eclipse.oomph.git/plain/setups/
+$
+```
+
 以上。
 <!-- vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=markdown expandtab: -->
