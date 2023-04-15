@@ -245,6 +245,7 @@ $
 
 
 <a name="homebrewjavaverinstall"></a>
+<details><summary>バージョン指定のインストール失敗。</summary>
 ### バージョン指定のインストール。
 最新版をインストール指定した場合、新しいバージョンが出たときに、古いバージョンが削除され、新しいバージョンが導入される。  
 それは、Eclipseを操作する上で非常に煩わしい。  
@@ -390,6 +391,8 @@ openFile
 -Doomph.redirection.index.redirection=index:/->http://git.eclipse.org/c/oomph/org.eclipse.oomph.git/plain/setups/
 $
 ```
+
+</details>
 
 以上。
 <!-- vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=markdown expandtab: -->

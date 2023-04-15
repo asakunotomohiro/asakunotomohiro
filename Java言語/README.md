@@ -268,6 +268,65 @@ public class Product {
 GUI開発(Swing)で使うのは大分先だと宣言したばかりなのに、、、(エディタを使いこなす技術力がなくて悲しい)。  
 **Download AArch64**
 というのがAppleシリコン向けだと思う(で、これは日本語化できないようだ)。  
+そして、[Vrapper](https://vrapper.sourceforge.net/home/)と言うプラグインを導入する。  
+
+* プラグインの導入手順  
+  1. Eclipse本体のメニューから**Help---\>新規ソフトウェアのインストール...**を選ぶ。  
+  1. インストール画面の**作業対象**の右側にある**追加**ボタンをクリック。  
+  1. 名前は**Vrapper**にして、ロケーションに**https://vrapper.sourceforge.net/update-site/stable/**を入力する。  
+  1. **追加**ボタンクリック。  
+  1. インストール対象一覧が出てくるため、好きなのを選ぶ(全部でいいと思う)。  
+  1. **次へ**ボタンクリックし続ける(ライセンスにも同意する)。  
+  1. 導入完了。  
+  1. Eclipse本体を再起動するが、``オプションを付けて起動。  
+
+<details><summary>通常インストールでのcleanオプション付きの起動。</summary>
+
+ただ、普通に標準で付いているように思うのだが・・・気のせいか？
+起動時間が変わるため、気のせいなのだろう。
+
+以下、その作業。
+```terminal
+$ pwd
+/Applications/Eclipse_2023-03.app/Contents/MacOS
+$ ll
+total 4008
+-rwxr-xr-x@ 1 asakunotomohiro  admin    58432  3 26 01:08 eclipse*	←☆これにオプションを付けて起動する。
+-rw-r--r--@ 1 asakunotomohiro  admin  1975594  2 12 17:35 lombok.jar
+-rwxr-xr-x@ 1 asakunotomohiro  admin      420  5 29  2021 eclipse -debug.command*
+-rwxr-xr-x@ 1 asakunotomohiro  admin      123  5 24  2021 eclipse.command*
+-rwxr-xr-x@ 1 asakunotomohiro  admin      136  5 24  2021 eclipse -clean.command*
+$ Eclipse -clean
+zsh: command not found: Eclipse
+$ ./eclipse -clean	←☆クリーン起動実施。
+OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.
+WARNING: Using incubator modules: jdk.incubator.vector, jdk.incubator.foreign
+Pleiades ログ出力場所: /Applications/Eclipse_2023-03.app/Contents/Eclipse/configuration/jp.sourceforge.mergedoc.pleiades
+15:01:20.185 [main] DEBUG org.eclipse.m2e.core.internal.project.registry.ProjectRegistryRefreshJob - Queued refresh request: [/helloworld/pom.xml, /sample/pom.xml, /swingTest/pom.xml]
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#noProviders for further details.
+情報: I/O exception (java.net.BindException) caught when processing request to {}->http://127.0.0.1:2375: Can't assign requested address [金 4月 14 15:01:38 JST 2023]
+情報: Retrying request to {}->http://127.0.0.1:2375 [金 4月 14 15:01:38 JST 2023]
+情報: I/O exception (java.net.BindException) caught when processing request to {}->http://127.0.0.1:2375: Can't assign requested address [金 4月 14 15:01:38 JST 2023]
+情報: Retrying request to {}->http://127.0.0.1:2375 [金 4月 14 15:01:38 JST 2023]
+情報: I/O exception (java.net.BindException) caught when processing request to {}->http://127.0.0.1:2375: Can't assign requested address [金 4月 14 15:01:38 JST 2023]
+情報: Retrying request to {}->http://127.0.0.1:2375 [金 4月 14 15:01:38 JST 2023]
+情報: I/O exception (java.net.BindException) caught when processing request to {}->http://127.0.0.1:2375: Can't assign requested address [金 4月 14 15:01:38 JST 2023]
+情報: Retrying request to {}->http://127.0.0.1:2375 [金 4月 14 15:01:38 JST 2023]
+情報: I/O exception (java.net.BindException) caught when processing request to {}->http://127.0.0.1:2375: Can't assign requested address [金 4月 14 15:01:38 JST 2023]
+情報: Retrying request to {}->http://127.0.0.1:2375 [金 4月 14 15:01:38 JST 2023]
+情報: I/O exception (java.net.BindException) caught when processing request to {}->http://127.0.0.1:2375: Can't assign requested address [金 4月 14 15:01:38 JST 2023]
+情報: Retrying request to {}->http://127.0.0.1:2375 [金 4月 14 15:01:38 JST 2023]
+OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.
+OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.
+WARNING: Using incubator modules: jdk.incubator.foreign, jdk.incubator.vector
+Pleiades ログ出力場所: /Applications/Eclipse_2023-03.app/Contents/Eclipse/configuration/jp.sourceforge.mergedoc.pleiades
+$
+```
+
+</details>
+
 
 ※メソッドに**static**をつけない。  
 staticは、**静的作成**の意味があり、プログラムの実行開始前にあらかじめメモリ配置をしておくことを指す。  
@@ -3285,8 +3344,16 @@ No Java virtual machine
 was found after searching the following locations:
 /opt/homebrew/Cellar/openjdk/19.0.2/libexec/openjdk.jdk/Contents/Home/bin
 ```
-解決方法は、[homebrew管理](./homebrew管理.md)に記載する。  
+解決方法は、~~[homebrew管理](./homebrew管理.md#homebrewjavaverinstall)~~ 以下に記載する。  
 
+`~/Desktop/eclipse/java-2023-03/Eclipse.app/Contents/Eclipse/eclipse.ini`ファイルのバージョンが記載されているPathを最新版に変更することで対応可能(Eclipse本体のパッケージ内容を開くことで目的のiniファイルを見つけられる)。  
+以下、例）
+```ini
+/opt/homebrew/Cellar/openjdk/19.0.2/libexec/openjdk.jdk/Contents/Home/bin	←☆19.0.2は現在存在しないバージョン。
+/opt/homebrew/Cellar/openjdk/20/libexec/openjdk.jdk/Contents/Home/bin	←☆20に置き換える(それ以外は触らない)。
+```
+悲しきかな。  
+解決しなかったため、Eclipse本体ごと入れ直した。  
 
 以上。
 <!-- vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=markdown expandtab: -->
