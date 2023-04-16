@@ -12,6 +12,9 @@
 あの天下の[Microsoft](https://www.msn.com)が[YouTube](https://www.youtube.com/watch?v=nrfwcbYJZfc&list=PLlrxD0HtieHh9ZhrnEbZKhzk0cetzuX7l)に[シェル勉強動画](https://learn.microsoft.com/en-us/shows/bash-for-beginners/)を投稿している。  
 [Bash for Beginners](https://www.youtube.com/playlist?list=PLlrxD0HtieHh9ZhrnEbZKhzk0cetzuX7l)  
 
+また、[Github](https://github.com/microsoft)にも[bash-for-beginners](https://github.com/microsoft/bash-for-beginners)というシェル勉強リポジトリを作成している。  
+どれもbashだが。  
+
 
 シェルの種類の確認として、ターミナル上で`cat /etc/shells`を実行する。  
 そうすることで、その端末に入っているシェルが一覧として出てくる。  
