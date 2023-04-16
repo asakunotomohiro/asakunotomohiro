@@ -270,16 +270,6 @@ GUI開発(Swing)で使うのは大分先だと宣言したばかりなのに、�
 というのがAppleシリコン向けだと思う(で、これは日本語化できないようだ)。  
 そして、[Vrapper](https://vrapper.sourceforge.net/home/)と言うプラグインを導入する。  
 
-* プラグインの導入手順  
-  1. Eclipse本体のメニューから**Help---\>新規ソフトウェアのインストール...**を選ぶ。  
-  1. インストール画面の**作業対象**の右側にある**追加**ボタンをクリック。  
-  1. 名前は**Vrapper**にして、ロケーションに**https://vrapper.sourceforge.net/update-site/stable/**を入力する。  
-  1. **追加**ボタンクリック。  
-  1. インストール対象一覧が出てくるため、好きなのを選ぶ(全部でいいと思う)。  
-  1. **次へ**ボタンクリックし続ける(ライセンスにも同意する)。  
-  1. 導入完了。  
-  1. Eclipse本体を再起動するが、`--clean`オプションを付けて起動。  
-
 **The installation cannot be completed as requested.**
 <details><summary>Vrapperインストールのための前提。</summary>
 
@@ -290,12 +280,39 @@ Cannot complete the install because one or more required items could not be foun
   Software being installed: Vrapper - Python Extensions (Optional, requires PyDev) 0.74.0 (net.sourceforge.vrapper.eclipse.pydev.feature.feature.group 0.74.0)
   Missing requirement: Vrapper - Python Extensions (Optional, requires PyDev) 0.74.0 (net.sourceforge.vrapper.eclipse.pydev.feature.feature.group 0.74.0) requires 'org.eclipse.equinox.p2.iu; org.python.pydev 2.6.0' but it could not be found
 ```
+Python側の[手順書](../Python言語/環境構築.md#pydevinstallInEclipse)参照。  
 
 </details>
 
-<details><summary>通常インストールでのcleanオプション付きの起動。</summary>
+* プラグインの導入手順  
+  1. Eclipse本体のメニューから**Help---\>Install New Software...**を選ぶ。  
+  1. インストール画面の**Available Software(作業対象)**の右側にある**Add(追加)...**ボタンをクリック。  
+  1. 名前は**Vrapper**にして、ロケーションに**https://vrapper.sourceforge.net/update-site/stable/**を入力する。  
+  1. **Add(追加)**ボタンクリック。  
+  1. インストール対象一覧が出てくるため、好きなのを選ぶ(3種類全部でいいと思う)。  
+  1. **Next(次へ)**ボタンクリックし続ける(ライセンスにも同意する)。  
+     Eclipse本体右下に、進捗バーが出てくる(100%になるまで待つ)。  
+  1. 進捗途中で**Do you trust unsigned content of unknown origin?**画面が出てくるため、信用するしかない。  
+     私の時のバージョンは**0.74.0**だった。  
+  1. 導入完了。  
+  1. Eclipse本体を再起動するが、`-clean`オプションを付けて起動する必要がある(再起動そのものは確認**Restart Now**ダイアログ選択後にしてくれるため、オプションはなくていいのかもしれない)。  
 
-PyDev未導入なため、手順記述見送り。  
+<details><summary>cleanオプション付き手動再起動方法。</summary>
+
+以下、クリーン起動作業。
+```terminal
+$ pwd
+/Users/asakunotomohiro/eclipse/java-2023-03/Eclipse.app/Contents/MacOS
+$ ll
+total 152
+-rwxr-xr-x  1 asakunotomohiro  staff  75344  3  9 16:05 eclipse*
+$ ./eclipse -clean	←☆クリーン起動実施。
+WARNING: Using incubator modules: jdk.incubator.concurrent, jdk.incubator.vector
+19:15:10.160 [main] DEBUG org.eclipse.m2e.core.internal.project.registry.ProjectRegistryRefreshJob - Queued refresh request: [/swingTest/pom.xml]
+$
+```
+再起動後、有効になっている。  
+
 
 </details>
 
