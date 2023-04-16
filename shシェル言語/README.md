@@ -4,9 +4,16 @@
 そのため、シェルにそれをまかせるようになりたい。  
 そう思い、シェルの勉強に着手する。  
 
-
 <a name="myGoalStudyingShell"></a>
 ## 目的とするシェルの勉強
+基本はbashを勉強する(できることならば、shで動くようになっているのが汎用に望ましい)。  
+特異な場合は、zshも調べる。  
+
+あの天下の[Microsoft](https://www.msn.com)が[YouTube](https://www.youtube.com/watch?v=nrfwcbYJZfc&list=PLlrxD0HtieHh9ZhrnEbZKhzk0cetzuX7l)に[Bash勉強動画](https://learn.microsoft.com/en-us/shows/bash-for-beginners/)を投稿している。  
+[Bash for Beginners](https://www.youtube.com/playlist?list=PLlrxD0HtieHh9ZhrnEbZKhzk0cetzuX7l)  
+
+また、[Github](https://github.com/microsoft)にも[bash-for-beginners](https://github.com/microsoft/bash-for-beginners)というシェル勉強リポジトリを作成している。  
+
 
 シェルの種類の確認として、ターミナル上で`cat /etc/shells`を実行する。  
 そうすることで、その端末に入っているシェルが一覧として出てくる。  
@@ -18,12 +25,14 @@
     * dash  
     * bash  
     * ksh  
-    * zsh  
+    * [zsh](https://www.zsh.org)  
   * Cシェル系  
     * csh  
     * tcsh  
 
 dashって何？  
+[github](https://github.com)に、[zsh](https://github.com/zsh-users)があるのは、公式か？  
+その[リポジトリ](https://github.com/zsh-users/zsh)がzshに特化しているが、これからシェル環境を構築できる？  
 
 
 <a name="myEnthusiasmStudyingShell"></a>
