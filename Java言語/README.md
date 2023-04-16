@@ -214,6 +214,179 @@ CUIと違い、GUIはそれなりにインポート作業が必須になる。
 <a name="practicaluseGUIJavaSwing"></a>
 <details><summary>応用知識-Java/Swing(GUI)</summary>
 
+[Eclipse](https://www.eclipse.org/downloads/)を使う場合、プラグイン導入が必要になる。  
+Appleシリコン向け(と思う)：**Download AArch64**  
+
+<details><summary>Eclipseへのプラグイン導入手順。</summary>
+
+* プラグインの導入手順  
+  1. Eclipse本体のメニューから**Help---\>Eclipse Marketplace...を選ぶ。  
+  1. マーケットプレイス画面の**Find**の右側に**windowbuilder**を入力後に検索する。  
+  1. 2種類のうちの**WindowBuilder Current**を選ぶ(**Install**ボタンクリック)。  
+  1. 次の画面にて、**Confirm**ボタンクリック。  
+  1. ライセンスに同意する。  
+     Eclipse本体右下に、進捗バーが出てくる(100%になるまで待つ)。  
+  1. 導入完了。  
+  1. Eclipse本体を再起動する(**Restart Now**ボタンクリック)。  
+
+以下、WindowBuilderプラグインの説明(ピリオドで勝手に改行した)。
+```text
+WindowBuilder is composed of SWT Designer and Swing Designer and makes it very easy to create Java GUI applications without spending a lot of time writing code.
+Use the WYSIWYG visual designer and layout tools to create simple forms to complex windows; the Java code will be generated for you.
+Easily add controls using drag-and-drop, add event handlers to your controls, change various properties of controls using a property editor, internationalize your app, and much more.
+
+Ask your questions here: https://github.com/eclipse/windowbuilder/discussions
+```
+2種類あるうちのもう一つが**Nightly Build**版になり、こちらは早期アクセス版になるため、私の手に負えず、導入見送り。  
+
+<details><summary>cleanオプション付き手動再起動方法。</summary>
+
+以下、クリーン起動作業。
+```terminal
+$ pwd	←☆インストール場所。
+/Users/asakunotomohiro/eclipse/java-2023-03/Eclipse.app/Contents/MacOS
+$ ll
+total 152
+-rwxr-xr-x  1 asakunotomohiro  staff  75344  3  9 16:05 eclipse*
+$ ./eclipse -clean	←☆クリーン起動実施。
+[MacOS] $ ./eclipse -clean
+WARNING: Using incubator modules: jdk.incubator.concurrent, jdk.incubator.vector
+21:19:13.988 [main] DEBUG org.eclipse.m2e.core.internal.project.registry.ProjectRegistryRefreshJob - Queued refresh request: [/swingTest/pom.xml]
+
+
+ ______                        _
+(____  \                      (_)
+ ____)  ) _   _   ____  ____   _  ____    ____  _ _ _  _____  _   _  _____
+|  __  ( | | | | / ___)|  _ \ | ||  _ \  / _  || | | |(____ || | | || ___ |
+| |__)  )| |_| || |    | | | || || | | |( (_| || | | |/ ___ | \ V / | ____|
+|______/ |____/ |_|    |_| |_||_||_| |_| \___ | \___/ \_____|  \_/  |_____)
+                                        (_____|
+
+2023-04-16 09:19:16.200 [main] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:354) - No custom properties found for file burningwave.static.properties
+2023-04-16 09:19:16.200 [main] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:356) - Instantiated org.burningwave.core.SimpleManagedLoggerRepository
+2023-04-16 09:19:16.202 [main] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:357) -
+
+    Configuration values for static components:
+
+        background-executor.all-tasks-monitoring.enabled=\
+            true
+        background-executor.all-tasks-monitoring.interval=\
+            30000
+        background-executor.all-tasks-monitoring.logger.enabled=\
+            false
+        background-executor.all-tasks-monitoring.minimum-elapsed-time-to-consider-a-task-as-probable-dead-locked=\
+            300000
+        background-executor.all-tasks-monitoring.probable-dead-locked-tasks-handling.policy=\
+            log only
+        background-executor.queued-task-executor[0].name=\
+            Low priority tasks
+        background-executor.queued-task-executor[0].priority=\
+            1
+        background-executor.queued-task-executor[1].name=\
+            Normal priority tasks
+        background-executor.queued-task-executor[1].priority=\
+            5
+        background-executor.queued-task-executor[2].name=\
+            High priority tasks
+        background-executor.queued-task-executor[2].priority=\
+            10
+        background-executor.task-creation-tracking.enabled=\
+            ${background-executor.all-tasks-monitoring.enabled}
+        banner.file=\
+            org/burningwave/banner.bwb
+        banner.hide=\
+            false
+        buffer-handler.default-allocation-mode=\
+            ByteBuffer::allocateDirect
+        buffer-handler.default-buffer-size=\
+            1024
+        group-name-for-named-elements=\
+            Burningwave
+        iterable-object-helper.default-values-separator=\
+            ;
+        iterable-object-helper.parallel-iteration.applicability.default-minimum-collection-size=\
+            2
+        iterable-object-helper.parallel-iteration.applicability.max-runtime-thread-count-threshold=\
+            autodetect
+        iterable-object-helper.parallel-iteration.applicability.output-collection-enabled-types=\
+            java.util.concurrent.ConcurrentHashMap$CollectionView;\
+            java.util.Collections$SynchronizedCollection;\
+            java.util.concurrent.CopyOnWriteArrayList;\
+            java.util.concurrent.CopyOnWriteArraySet;\
+            java.util.concurrent.BlockingQueue;\
+            java.util.concurrent.ConcurrentSkipListSet;\
+            java.util.concurrent.ConcurrentSkipListMap$EntrySet;\
+            java.util.concurrent.ConcurrentSkipListMap$KeySet;\
+            java.util.concurrent.ConcurrentSkipListMap$Values;
+        jvm.driver.init=\
+            false
+        managed-logger.repository=\
+            autodetect
+        managed-logger.repository.enabled=\
+            true
+        managed-logger.repository.logging.warn.disabled-for=\
+            org.burningwave.core.assembler.ComponentContainer$ClassLoader;\
+            org.burningwave.core.classes.MemoryClassLoader;\
+            org.burningwave.core.classes.PathScannerClassLoader;
+        modules.export-all-to-all=\
+            true
+        resource-releaser.enabled=\
+            true
+        synchronizer.all-threads-monitoring.enabled=\
+            false
+        synchronizer.all-threads-monitoring.interval=\
+            90000
+        thread-supplier.default-daemon-flag-value=\
+            true
+        thread-supplier.default-thread-priority=\
+            5
+        thread-supplier.max-detached-thread-count=\
+            ${thread-supplier.max-poolable-thread-count}
+        thread-supplier.max-detached-thread-count.elapsed-time-threshold-from-last-increase-for-gradual-decreasing-to-initial-value=\
+            30000
+        thread-supplier.max-detached-thread-count.increasing-step=\
+            autodetect
+        thread-supplier.max-poolable-thread-count=\
+            autodetect
+        thread-supplier.poolable-thread-request-timeout=\
+            6000
+
+
+2023-04-16 09:19:16.204 [main] - org.burningwave.core.jvm.BufferHandler - (BufferHandler.java:127) - default buffer size: 1024 bytes
+2023-04-16 09:19:16.204 [main] - org.burningwave.core.jvm.BufferHandler - (BufferHandler.java:141) - default allocation mode: ByteBuffer::allocateDirect
+2023-04-16 09:19:16.206 [main] - org.burningwave.core.Cache - (Cache.java:76) - Building cache
+2023-04-16 09:19:16.216 [main] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:432) - org.burningwave.core.assembler.StaticComponentContainer initialized in 0.056345833 seconds
+jdk.internal.loader.ClassLoaders$PlatformClassLoader@8b329ae instantiated
+2023-04-16 09:19:58.065 [Burningwave - Resource releaser] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:380) - ... Waiting for all tasks ending
+2023-04-16 09:19:58.066 [Burningwave - Resource releaser] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:386) - Closing all component containers
+2023-04-16 09:19:58.067 [Burningwave - Resource releaser] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:392) - Closing FileSystemHelper
+2023-04-16 09:19:58.067 [Burningwave - Resource releaser] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:398) - ... Waiting for all tasks ending before shutting down the BackgroundExecutor
+2023-04-16 09:19:58.067 [Burningwave - Resource releaser] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:403) - Shutting down BackgroundExecutor
+2023-04-16 09:19:58.067 [Burningwave - Resource releaser] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:409) - Stopping all threads monitoring thread
+2023-04-16 09:19:58.067 [Burningwave - Resource releaser] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:414) - Closing ThreadHolder
+2023-04-16 09:19:58.068 [Burningwave - Resource releaser] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:419) - Shutting down ThreadSupplier
+$
+```
+再起動後、有効になっている。  
+しかし、私のGUI開発プログラムを認識してくれない(swingインポートが有効化されず、エラーになる)。  
+
+</details>
+
+プロジェクトごとにLibrariesのPath(Classpathなど？)を変更する必要があるようだ。  
+
+* クラスPathの正しく紐付ける手順  
+  1. プロジェクトを右クリック。  
+  1. **Properties**を選ぶ。  
+  1. 左ペインから**Java Build Path**を選ぶ。  
+  1. **Libraries**タブを開く。  
+  1. **Classpath**を変更する。  
+     * **Workspace default JRE(Home)**を選ぶ。  
+  1. **Apply**ボタン後に画面を閉じる。  
+  1. クラスPathが紐付き、コンパイルできる(はず)。  
+     ※この手順でできない場合、他のやり方を模索する必要がある。  
+
+</details>
+
 ※Swingは、マルチスレッドで動作するように作られていない(ゆえに、処理時間が長くなる処理は避けねばならぬ)。  
 
 <a name="practicaluseGUIJavaSwing1Chapter"></a>
