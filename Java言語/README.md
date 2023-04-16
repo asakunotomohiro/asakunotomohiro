@@ -278,52 +278,24 @@ GUI開発(Swing)で使うのは大分先だと宣言したばかりなのに、�
   1. インストール対象一覧が出てくるため、好きなのを選ぶ(全部でいいと思う)。  
   1. **次へ**ボタンクリックし続ける(ライセンスにも同意する)。  
   1. 導入完了。  
-  1. Eclipse本体を再起動するが、``オプションを付けて起動。  
+  1. Eclipse本体を再起動するが、`--clean`オプションを付けて起動。  
+
+**The installation cannot be completed as requested.**
+<details><summary>Vrapperインストールのための前提。</summary>
+
+私の場合は、導入にエラーになった。
+
+```text
+Cannot complete the install because one or more required items could not be found.
+  Software being installed: Vrapper - Python Extensions (Optional, requires PyDev) 0.74.0 (net.sourceforge.vrapper.eclipse.pydev.feature.feature.group 0.74.0)
+  Missing requirement: Vrapper - Python Extensions (Optional, requires PyDev) 0.74.0 (net.sourceforge.vrapper.eclipse.pydev.feature.feature.group 0.74.0) requires 'org.eclipse.equinox.p2.iu; org.python.pydev 2.6.0' but it could not be found
+```
+
+</details>
 
 <details><summary>通常インストールでのcleanオプション付きの起動。</summary>
 
-ただ、普通に標準で付いているように思うのだが・・・気のせいか？
-起動時間が変わるため、気のせいなのだろう。
-
-以下、その作業。
-```terminal
-$ pwd
-/Applications/Eclipse_2023-03.app/Contents/MacOS
-$ ll
-total 4008
--rwxr-xr-x@ 1 asakunotomohiro  admin    58432  3 26 01:08 eclipse*	←☆これにオプションを付けて起動する。
--rw-r--r--@ 1 asakunotomohiro  admin  1975594  2 12 17:35 lombok.jar
--rwxr-xr-x@ 1 asakunotomohiro  admin      420  5 29  2021 eclipse -debug.command*
--rwxr-xr-x@ 1 asakunotomohiro  admin      123  5 24  2021 eclipse.command*
--rwxr-xr-x@ 1 asakunotomohiro  admin      136  5 24  2021 eclipse -clean.command*
-$ Eclipse -clean
-zsh: command not found: Eclipse
-$ ./eclipse -clean	←☆クリーン起動実施。
-OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.
-WARNING: Using incubator modules: jdk.incubator.vector, jdk.incubator.foreign
-Pleiades ログ出力場所: /Applications/Eclipse_2023-03.app/Contents/Eclipse/configuration/jp.sourceforge.mergedoc.pleiades
-15:01:20.185 [main] DEBUG org.eclipse.m2e.core.internal.project.registry.ProjectRegistryRefreshJob - Queued refresh request: [/helloworld/pom.xml, /sample/pom.xml, /swingTest/pom.xml]
-SLF4J: No SLF4J providers were found.
-SLF4J: Defaulting to no-operation (NOP) logger implementation
-SLF4J: See http://www.slf4j.org/codes.html#noProviders for further details.
-情報: I/O exception (java.net.BindException) caught when processing request to {}->http://127.0.0.1:2375: Can't assign requested address [金 4月 14 15:01:38 JST 2023]
-情報: Retrying request to {}->http://127.0.0.1:2375 [金 4月 14 15:01:38 JST 2023]
-情報: I/O exception (java.net.BindException) caught when processing request to {}->http://127.0.0.1:2375: Can't assign requested address [金 4月 14 15:01:38 JST 2023]
-情報: Retrying request to {}->http://127.0.0.1:2375 [金 4月 14 15:01:38 JST 2023]
-情報: I/O exception (java.net.BindException) caught when processing request to {}->http://127.0.0.1:2375: Can't assign requested address [金 4月 14 15:01:38 JST 2023]
-情報: Retrying request to {}->http://127.0.0.1:2375 [金 4月 14 15:01:38 JST 2023]
-情報: I/O exception (java.net.BindException) caught when processing request to {}->http://127.0.0.1:2375: Can't assign requested address [金 4月 14 15:01:38 JST 2023]
-情報: Retrying request to {}->http://127.0.0.1:2375 [金 4月 14 15:01:38 JST 2023]
-情報: I/O exception (java.net.BindException) caught when processing request to {}->http://127.0.0.1:2375: Can't assign requested address [金 4月 14 15:01:38 JST 2023]
-情報: Retrying request to {}->http://127.0.0.1:2375 [金 4月 14 15:01:38 JST 2023]
-情報: I/O exception (java.net.BindException) caught when processing request to {}->http://127.0.0.1:2375: Can't assign requested address [金 4月 14 15:01:38 JST 2023]
-情報: Retrying request to {}->http://127.0.0.1:2375 [金 4月 14 15:01:38 JST 2023]
-OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.
-OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.
-WARNING: Using incubator modules: jdk.incubator.foreign, jdk.incubator.vector
-Pleiades ログ出力場所: /Applications/Eclipse_2023-03.app/Contents/Eclipse/configuration/jp.sourceforge.mergedoc.pleiades
-$
-```
+PyDev未導入なため、手順記述見送り。  
 
 </details>
 
