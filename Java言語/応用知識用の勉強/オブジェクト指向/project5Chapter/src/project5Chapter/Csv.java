@@ -66,6 +66,48 @@ public class Csv {
 		String book = csv.getBook(2);
 		System.out.println("本の名前：" + book);	// 本の名前：新わかりやすいJava オブジェクト指向徹底解説 第2版
 		System.out.println("出版日：" + csv.getBook(4));	// 出版日：2022/01/28
+		
+		Book recordBook = new Book(1, "オブジェクト指向徹底解説");
+		System.out.println(recordBook);	// Book[number=1, book=オブジェクト指向徹底解説]
+		
+		Book records[] = {
+						new Book(1, "本1"),
+						new Book(2, "本2"),
+						new Book(3, "本3"),
+					};
+		for(Book one:records) {
+			System.out.printf("%d->%s\n", one.number(), one.book());
+				// 1->本1
+				// 2->本2
+				// 3->本3
+		}
+		System.out.println(records);	// [Lproject5Chapter.Book;@2c7b84de
+		System.out.println(records[0]);	// Book[number=1, book=本1]
+		
+		Book noerrbook = new Book(10, "テスト追加");
+		System.out.println(noerrbook);
+		//Book errbook = new Book(11, "テスト追加");
+		//System.out.println(errbook);
+		// Exception in thread "main" java.lang.RuntimeException
+		//			at project5Chapter.Book.<init>(Book.java:6)
+		//			at project5Chapter.Csv.main(Csv.java:89)
+		
+		System.out.println("以下、イミュータブル。");
+		IdNumber id = new IdNumber(1);
+		ImmutableRecord[] imrecord = {
+								new  ImmutableRecord(id, "テスト1レコード目"),
+								new  ImmutableRecord(id, "テスト2レコード目"),
+								new  ImmutableRecord(id, "テスト3レコード目")
+							};
+		for(ImmutableRecord one : imrecord) {
+//			System.out.printf("%d:%s\n", one.id(), one.name());
+//			System.out.printf("%s\n", one.name());
+//			System.out.printf("%d\n", one.id());	Exception in thread "main" java.util.IllegalFormatConversionException: d != project5Chapter.IdNumber
+			System.out.printf("%s:%s\n", one.id(), one.name());
+					// [1]:テスト1レコード目	←☆なぜか文字列として出力されている(個人的には数字で取り出したつもりだったのだが？)。
+					// [1]:テスト2レコード目
+					// [1]:テスト3レコード目
+		}
 	}
 }
 
