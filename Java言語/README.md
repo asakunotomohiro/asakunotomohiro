@@ -925,6 +925,17 @@ Java16(2021年)に生まれた新機能として、**record**があり、これ�
 
 上記4種類のメソッドが自動生成されるため、便利ではあるが、セッター以外のメソッド作成・コンストラクタ増加など可能ではあるが、その場合は、従来のクラスから作成した方が使い勝手がよくなる・・・はず。  
 
+* Eclipse上での自動生成手順  
+  * クラスディレクトリ上で右クリック。  
+  * **New**---\>**Record**  
+  * **New Java Record**画面にて、必要な名前入力など実施。  
+  * **Finish**ボタンクリック。  
+  * 名前を付けたファイルが作成され、そこにレコードクラスが作られている。  
+
+残念ながら**Type 'java.lang.Record' is not on the project's build path. Make sure you use a 14 JDK.**と出る。  
+なぜに？  
+原因：クラスPathが通っていないから。  
+
 
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>

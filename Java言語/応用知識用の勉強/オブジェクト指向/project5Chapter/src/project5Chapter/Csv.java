@@ -66,6 +66,23 @@ public class Csv {
 		String book = csv.getBook(2);
 		System.out.println("本の名前：" + book);	// 本の名前：新わかりやすいJava オブジェクト指向徹底解説 第2版
 		System.out.println("出版日：" + csv.getBook(4));	// 出版日：2022/01/28
+		
+		Book recordBook = new Book(1, "オブジェクト指向徹底解説");
+		System.out.println(recordBook);	// Book[number=1, book=オブジェクト指向徹底解説]
+		
+		Book records[] = {
+						new Book(1, "本1"),
+						new Book(2, "本2"),
+						new Book(3, "本3"),
+					};
+		for(Book one:records) {
+			System.out.printf("%d->%s\n", one.number(), one.book());
+				// 1->本1
+				// 2->本2
+				// 3->本3
+		}
+		System.out.println(records);	// [Lproject5Chapter.Book;@2c7b84de
+		System.out.println(records[0]);	// Book[number=1, book=本1]
 	}
 }
 
