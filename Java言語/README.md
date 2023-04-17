@@ -957,6 +957,8 @@ Eclipseのフォーマッタが効いていない。
   * アノテーションを付けることが可能。  
   * ネストのrecord作成が可能(class・record定義に、別の新たなrecordを定義できる)。  
 
+イミュータブルなレコードを作ったはずだが、取り出し方が分からない。  
+
 
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>

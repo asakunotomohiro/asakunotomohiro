@@ -91,6 +91,23 @@ public class Csv {
 		// Exception in thread "main" java.lang.RuntimeException
 		//			at project5Chapter.Book.<init>(Book.java:6)
 		//			at project5Chapter.Csv.main(Csv.java:89)
+		
+		System.out.println("以下、イミュータブル。");
+		IdNumber id = new IdNumber(1);
+		ImmutableRecord[] imrecord = {
+								new  ImmutableRecord(id, "テスト1レコード目"),
+								new  ImmutableRecord(id, "テスト2レコード目"),
+								new  ImmutableRecord(id, "テスト3レコード目")
+							};
+		for(ImmutableRecord one : imrecord) {
+//			System.out.printf("%d:%s\n", one.id(), one.name());
+//			System.out.printf("%s\n", one.name());
+//			System.out.printf("%d\n", one.id());	Exception in thread "main" java.util.IllegalFormatConversionException: d != project5Chapter.IdNumber
+			System.out.printf("%s:%s\n", one.id(), one.name());
+					// [1]:テスト1レコード目	←☆なぜか文字列として出力されている(個人的には数字で取り出したつもりだったのだが？)。
+					// [1]:テスト2レコード目
+					// [1]:テスト3レコード目
+		}
 	}
 }
 
