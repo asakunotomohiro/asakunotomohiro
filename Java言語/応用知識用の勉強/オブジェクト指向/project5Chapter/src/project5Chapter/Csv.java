@@ -83,6 +83,14 @@ public class Csv {
 		}
 		System.out.println(records);	// [Lproject5Chapter.Book;@2c7b84de
 		System.out.println(records[0]);	// Book[number=1, book=本1]
+		
+		Book noerrbook = new Book(10, "テスト追加");
+		System.out.println(noerrbook);
+		//Book errbook = new Book(11, "テスト追加");
+		//System.out.println(errbook);
+		// Exception in thread "main" java.lang.RuntimeException
+		//			at project5Chapter.Book.<init>(Book.java:6)
+		//			at project5Chapter.Csv.main(Csv.java:89)
 	}
 }
 
