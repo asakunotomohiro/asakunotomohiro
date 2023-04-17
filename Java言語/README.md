@@ -905,6 +905,27 @@ public class Csv {
   1. 動作確認用に、mainメソッドの中で作成したクラスのインスタンス生成後にそのメソッドを使い、処理を実行する。  
 
 
+<a name="practicaluseObjectorientation5Chapter_whatisrecord"></a>
+##### 第5章-5.2　recordとは。
+Java16(2021年)に生まれた新機能として、**record**があり、これは「**データを集めたオブジェクト**が1行の記述で簡単に作成できる」ようになった。  
+データ専用のコンテナ(もどき)クラスの概念であり、データの大半は読み取り専用かつメソッドも自動生成のみで十分なため、機能を単じゅんんにして生まれたのが、これ。  
+そのため、内容の変更ができず、継承してサブクラスを作ることもできない。  
+その代わり、簡単に定義できる。  
+定義例）
+`public record Book(String number, String isbn, String book, int price, LocalDate date, boolean stock){}`  
+インスタンス例）
+`Book book = new Book("1", "978-4-79806-500-7", "オブジェクト指向徹底解説", 1485, LocalDate.of(2022,1,28),true);`  
+データの取り出し例）
+`String number = book.number();`・
+`String isbn = book.isbn();`・
+`boolean stock = book.stock();`  
+※**ゲッター**・**toString()**・**equals()**・**hashcode()**は自動生成されるが、**セッター**は作られず作れない。  
+値の表示例）
+`System.out.println(book);`  
+
+上記4種類のメソッドが自動生成されるため、便利ではあるが、セッター以外のメソッド作成・コンストラクタ増加など可能ではあるが、その場合は、従来のクラスから作成した方が使い勝手がよくなる・・・はず。  
+
+
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>
 
@@ -990,7 +1011,7 @@ Java版のオブジェクト指向本はこれしか持っていない。
       * 4.コーディング  
       * 5.クラスのインスタンスを作って処理を実行する  
       * 6.結論  
-    * 5.2 record  
+    * 5.2 [record](#practicaluseObjectorientation5Chapter_whatisrecord)  
       * 1.recordとは  
       * 2.recordの定義と機能  
       * 3.recordへの機能追加  
