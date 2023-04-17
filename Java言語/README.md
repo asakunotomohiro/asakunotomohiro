@@ -20,6 +20,8 @@
 全体的に、Pythonのアルゴリズムの勉強を今回のJavaに流用するため、ネットを駆使するしか無いように思う。  
 Java難しい(他のもだけど)。  
 
+[個人メモ](#memo99999)  
+
 
 <a name="algorithmDevelopmentEnvironment"></a>
 ## 開発環境
@@ -266,6 +268,54 @@ public class Product {
 GUI開発(Swing)で使うのは大分先だと宣言したばかりなのに、、、(エディタを使いこなす技術力がなくて悲しい)。  
 **Download AArch64**
 というのがAppleシリコン向けだと思う(で、これは日本語化できないようだ)。  
+そして、[Vrapper](https://vrapper.sourceforge.net/home/)と言うプラグインを導入する。  
+
+**The installation cannot be completed as requested.**
+<details><summary>Vrapperインストールのための前提。</summary>
+
+私の場合は、導入にエラーになった。
+
+```text
+Cannot complete the install because one or more required items could not be found.
+  Software being installed: Vrapper - Python Extensions (Optional, requires PyDev) 0.74.0 (net.sourceforge.vrapper.eclipse.pydev.feature.feature.group 0.74.0)
+  Missing requirement: Vrapper - Python Extensions (Optional, requires PyDev) 0.74.0 (net.sourceforge.vrapper.eclipse.pydev.feature.feature.group 0.74.0) requires 'org.eclipse.equinox.p2.iu; org.python.pydev 2.6.0' but it could not be found
+```
+Python側の[手順書](../Python言語/環境構築.md#pydevinstallInEclipse)参照。  
+
+</details>
+
+* プラグインの導入手順  
+  1. Eclipse本体のメニューから**Help---\>Install New Software...**を選ぶ。  
+  1. インストール画面の**Available Software(作業対象)**の右側にある**Add(追加)...**ボタンをクリック。  
+  1. 名前は**Vrapper**にして、ロケーションに**https://vrapper.sourceforge.net/update-site/stable/**を入力する。  
+  1. **Add(追加)**ボタンクリック。  
+  1. インストール対象一覧が出てくるため、好きなのを選ぶ(3種類全部でいいと思う)。  
+  1. **Next(次へ)**ボタンクリックし続ける(ライセンスにも同意する)。  
+     Eclipse本体右下に、進捗バーが出てくる(100%になるまで待つ)。  
+  1. 進捗途中で**Do you trust unsigned content of unknown origin?**画面が出てくるため、信用するしかない。  
+     私の時のバージョンは**0.74.0**だった。  
+  1. 導入完了。  
+  1. Eclipse本体を再起動するが、`-clean`オプションを付けて起動する必要がある(再起動そのものは確認**Restart Now**ダイアログ選択後にしてくれるため、オプションはなくていいのかもしれない)。  
+
+<details><summary>cleanオプション付き手動再起動方法。</summary>
+
+以下、クリーン起動作業。
+```terminal
+$ pwd
+/Users/asakunotomohiro/eclipse/java-2023-03/Eclipse.app/Contents/MacOS
+$ ll
+total 152
+-rwxr-xr-x  1 asakunotomohiro  staff  75344  3  9 16:05 eclipse*
+$ ./eclipse -clean	←☆クリーン起動実施。
+WARNING: Using incubator modules: jdk.incubator.concurrent, jdk.incubator.vector
+19:15:10.160 [main] DEBUG org.eclipse.m2e.core.internal.project.registry.ProjectRegistryRefreshJob - Queued refresh request: [/swingTest/pom.xml]
+$
+```
+再起動後、有効になっている。  
+
+
+</details>
+
 
 ※メソッドに**static**をつけない。  
 staticは、**静的作成**の意味があり、プログラムの実行開始前にあらかじめメモリ配置をしておくことを指す。  
@@ -695,6 +745,214 @@ String型やBoolean型などの配列の場合は、異なるため、仕様書�
 
 </details>
 
+<a name="practicaluseObjectorientation5Chapter"></a>
+#### 第5章 オブジェクト・モデリング
+データを集めたオブジェクトだけでなく、処理機能に特化したオブジェクトも必要になる。  
+それぞれに必要なオブジェクト作成をオブジェクトモデリングという。  
+
+* オブジェクトの種類  
+  * データを集めたオブジェクト  
+  * 機能を実現するオブジェクト  
+
+* 機能を実現するオブジェクト作成手順  
+  1. 「〜〜〜の機能を実現するクラス」の**〜〜〜**に当てはまる言葉を考える。  
+  1. クラス名を決める。  
+  1. フィールド変数を決める。  
+
+今回は書籍通りにCSVファイルを操作するプログラムを作っていくことにする。  
+1. そのため、今回は「**"CSVデータを操作する"**機能を実現するクラス」になる。  
+
+2. クラス名はそのまま「Csv」とする。
+```java
+public class Csv {
+}
+```
+
+3. フィールド変数は、CSVを取り扱う名前にする。
+```java
+public class Csv {
+	private String csvString;	// CSVデータ
+}
+```
+
+4. コンストラクタは、上記フィールド変数1つのみを受け取る。
+```java
+public class Csv {
+	private String csvString;	// CSVデータ
+
+	public Csv(String csvString) {	// コンストラクタ
+		this.csvString=csvString;
+	}
+}
+```
+
+5. インスタンス生成方法。  
+コンストラクタがあることで、インスタンスを作れるようになるため。
+```java
+Csv csv = new Csv("1,978-4-79806-500-7,新わかりやすいJava オブジェクト指向徹底解説 第2版,1485,2022/01/28,有り");
+```
+注意しなければならないことは、数列などをカンマ区切りしないこと(CSVの区切りと勘違いする)。  
+
+6. メソッド名は、目的の機能から名付けるため、各項目から取り出す名前として「**get**」を付ける。  
+**get**メソッド名になったことで、次は使い方を考える必要がある(何事も手順通りにするのが大事)。  
+
+* getメソッドの使い方  
+  * 目的：CSV項目を指定して、その項目内容を取得する。  
+  * 概要：CSVは、先頭を0から数えるため、数値指定を必要とし、項目内容を文字列として取得するメソッドになる。  
+    ※取得後に、文字列のままにするのか数値にするのかなどを考慮する必要があり、取得値は文字列のままとする。  
+
+以下、考案(草案？)。
+```java
+String number = csv.get(0); // 「1」が取得される。
+String isbn = csv.get(1); // 「978-4-79806-500-7」が取得される。
+String book = csv.get(2); // 「新わかりやすいJava オブジェクト指向徹底解説 第2版」が取得される。
+```
+などなど続く。  
+
+以下、上記に基づいた実際のインタフェイス(中身はまだない)。
+```java
+public String get(int index) {	←☆この文言だけでは不足している(何を取得するつもり？)。
+	return "";
+}
+```
+中身よりも実際の呼び出し方をしっかり確定させておくことで、あとからどうとでもできるようになるようだ(日本語OK？)。  
+
+書籍では、名前(string)・年齢(int)・体重(double)で分けてメソッド名を作っていた。  
+しかし、それでは身長と体重が混在することにはなるまいか？  
+`getDouble`って・・・。  
+そこで私は項目名をメソッド名に付けることにした(引き数値に問題があるため、結局使いにくい結果になった)。  
+連番(number)・管理番号(isbn)・書籍名(book)などなど(これを**get**を接頭辞としてメソッドを作る)。  
+そして、CSVファイルに項目数が何件有るかを返すメソッドも作成する。  
+
+以下、そのプログラム。
+```java
+package project5Chapter;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;	// 日付変換。
+import java.time.LocalDate;	// 日付変換。
+import java.time.ZoneId;	// 日付変換。
+import java.util.Date;	// 日付返却用。
+
+public class Csv {
+	private String[] items;		// CSVデータの1件を項目データごとに区切る(配列格納)。
+
+	public Csv(String csvString) {
+		// コンストラクタ
+		this.items = csvString.split(",");	// カンマ区切りで分割後、配列に格納。
+	}
+
+	public String get(int index) {
+		// CSVファイルの1行から指定された項目番目から指定内容を返却する。
+		return items[index];
+	}
+
+	public int getNumber(int index) {
+		// CSVファイルの連番(0番目)を取得するメソッド。
+		return Integer.parseInt(items[index]);
+	}
+
+	public String getIsbn(int index) {
+		// CSVファイルのISBN(1番目)を取得するメソッド。
+		return items[index];
+	}
+
+	public String getBook(int index) {
+		// CSVファイルの書籍名(2番目)を取得するメソッド。
+		return items[index];
+	}
+
+	public int getPrice(int index) {
+		// CSVファイルの価格(3番目)を取得するメソッド。
+		return Integer.parseInt(items[index]);
+	}
+
+	public LocalDate getDate(int index) throws ParseException {
+		// CSVファイルの日付(4番目)を取得するメソッド。
+		SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd");
+		Date date = dateFormat.parse(items[index]);
+		// 以下、Date → Localdatetime の変換
+		LocalDate localDate = LocalDate.ofInstant(date.toInstant(), ZoneId.systemDefault());
+		return localDate;
+	}
+
+	public boolean getStock(int index) {
+		// CSVファイルの在庫有無(5番目)を取得するメソッド。
+		return false;
+	}
+
+	public int size() {
+		// CSVファイルの各項目個数を返却する。
+		return items.length;
+	}
+
+	public static void main(String[] args) {
+		String str = "1,978-4-79806-500-7,新わかりやすいJava オブジェクト指向徹底解説 第2版,1485,2022/01/28,有り";
+		Csv csv = new Csv(str);
+		String book = csv.getBook(2);	←☆使いづらい(引数を項目番目にするのは間違っている)。
+		System.out.println("本の名前：" + book);	// 本の名前：新わかりやすいJava オブジェクト指向徹底解説 第2版
+		System.out.println("出版日：" + csv.getBook(4));	// 出版日：2022/01/28
+	}
+}
+```
+
+* 結論  
+  処理内容を把握した場合、どんなクラスにするかを考えることが重要(プログラミング方法は手段でしかない)。  
+  そのためにも「〜〜〜の機能を実現するクラス」を真っ先に考える必要がある。  
+  1. フィールド変数を考える。  
+  1. 目的達成の機能実現メソッドを考える(**どういう風に使えるのが便利か？**など)。  
+     その結果、引数や戻り値が自動的に決まる(インプット／アウトプットであるAPIを先に決めるのが大事)。  
+  1. メソッドの中身をコーディングする。  
+  1. 動作確認用に、mainメソッドの中で作成したクラスのインスタンス生成後にそのメソッドを使い、処理を実行する。  
+
+
+<a name="practicaluseObjectorientation5Chapter_whatisrecord"></a>
+##### 第5章-5.2　recordとは。
+Java16(2021年)に生まれた新機能として、**record**があり、これは「**データを集めたオブジェクト**が1行の記述で簡単に作成できる」ようになった。  
+データ専用のコンテナ(もどき)クラスの概念であり、データの大半は読み取り専用かつメソッドも自動生成のみで十分なため、機能を単じゅんんにして生まれたのが、これ。  
+そのため、内容の変更ができず、継承してサブクラスを作ることもできない。  
+その代わり、簡単に定義できる。  
+定義例）
+`public record Book(String number, String isbn, String book, int price, LocalDate date, boolean stock){}`  
+インスタンス例）
+`Book book = new Book("1", "978-4-79806-500-7", "オブジェクト指向徹底解説", 1485, LocalDate.of(2022,1,28),true);`  
+データの取り出し例）
+`String number = book.number();`・
+`String isbn = book.isbn();`・
+`boolean stock = book.stock();`  
+※**ゲッター**・**toString()**・**equals()**・**hashcode()**は自動生成されるが、**セッター**は作られず作れない。  
+値の表示例）
+`System.out.println(book);`  
+
+上記4種類のメソッドが自動生成されるため、便利ではあるが、セッター以外のメソッド作成・コンストラクタ増加など可能ではあるが、その場合は、従来のクラスから作成した方が使い勝手がよくなる・・・はず。  
+
+* Eclipse上での自動生成手順  
+  * クラスディレクトリ上で右クリック。  
+  * **New**---\>**Record**  
+  * **New Java Record**画面にて、必要な名前入力など実施。  
+  * **Finish**ボタンクリック。  
+  * 名前を付けたファイルが作成され、そこにレコードクラスが作られている。  
+
+* recordの特徴(不変性)  
+  内容を変えられないことが決まっている。  
+  * recordは継承**できない**。  
+  * フィールド変数は、すべて**private final**。  
+  * セッターがない(コンパイルエラー)。  
+
+* recordへの新機能。  
+  * コンストラクタのオーバーロードが可能。  
+  * コンストラクタのオーバーライドが可能。  
+  * デフォルトのゲッターをオーバーライド可能。  
+    ※コンストラクタへのチェック機能が使えなくなる。  
+  * デフォルトの**toString()**・**equals()**・**hashcode()**がオーバーライド可能。  
+  * インスタンスメソッド定義が可能。  
+  * クラスメソッド定義が可能。  
+  * インタフェイスの実装可能。  
+  * アノテーションを付けることが可能。  
+  * ネストのrecord作成が可能(class・record定義に、別の新たなrecordを定義できる)。  
+
+イミュータブルなレコードを作ったはずだが、取り出し方が分からない。  
+
+
 <a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>
 
@@ -768,11 +1026,11 @@ Java版のオブジェクト指向本はこれしか持っていない。
     * 4.3 [完全にイミュータブルなクラス](#practicaluseObjectorientation4Chapter_finalImmutable)  
     * 4.4 [参照型](#practicaluseObjectorientation4Chapter_referencetype)  
       * 1.Java言語の型  
-      * 2.nullとは  
+      * 2.[nullとは](#practicaluseObjectorientation4Chapter_referencetype_nulltype)  
     * 4.5 まとめとテスト  
       * 1.まとめ  
       * 2.演習問題  
-  * 第5章 オブジェクト・モデリング  
+  * 第5章 [オブジェクト・モデリング](#practicaluseObjectorientation5Chapter)  
     * 5.1 何かの機能を実現するクラス  
       * 1.処理の概要  
       * 2.クラスの定義（仕様）を考える  
@@ -780,7 +1038,7 @@ Java版のオブジェクト指向本はこれしか持っていない。
       * 4.コーディング  
       * 5.クラスのインスタンスを作って処理を実行する  
       * 6.結論  
-    * 5.2 record  
+    * 5.2 [record](#practicaluseObjectorientation5Chapter_whatisrecord)  
       * 1.recordとは  
       * 2.recordの定義と機能  
       * 3.recordへの機能追加  
@@ -3110,6 +3368,29 @@ study2programmingに取り込むときのマージは、3方向マージ(`--no-f
 * 例外としてmasterに取り込む場合は、チェリーピッキングでピンポイントに必要最小限のコミットのみを取り込む(しつこいが、masterに取り込むことはしたくない)。  
   言いたいことは、履歴を複数にしたくないと言うこと。  
 
+<a id="memo99999"></a>
+## 個人メモ
+悲しいかな。  
+Springフレームワークの勉強のために、[Homebrew](https://brew.sh/index_ja)を動かしたとき、勝手にアップデートをしたようで、Ver19からVer20になってしまった。  
+そのため、Ver19が削除され、Ver20用のPathになってしまった。  
+
+以下、Eclipse起動直後のエラーメッセージ。
+```txt
+A Java Runtime Environment (JRE) or Java Development Kit (JDK) must be available in order to run Eclipse.
+No Java virtual machine
+was found after searching the following locations:
+/opt/homebrew/Cellar/openjdk/19.0.2/libexec/openjdk.jdk/Contents/Home/bin
+```
+解決方法は、~~[homebrew管理](./homebrew管理.md#homebrewjavaverinstall)~~ 以下に記載する。  
+
+`~/Desktop/eclipse/java-2023-03/Eclipse.app/Contents/Eclipse/eclipse.ini`ファイルのバージョンが記載されているPathを最新版に変更することで対応可能(Eclipse本体のパッケージ内容を開くことで目的のiniファイルを見つけられる)。  
+以下、例）
+```ini
+/opt/homebrew/Cellar/openjdk/19.0.2/libexec/openjdk.jdk/Contents/Home/bin	←☆19.0.2は現在存在しないバージョン。
+/opt/homebrew/Cellar/openjdk/20/libexec/openjdk.jdk/Contents/Home/bin	←☆20に置き換える(それ以外は触らない)。
+```
+悲しきかな。  
+解決しなかったため、Eclipse本体ごと入れ直した。  
 
 以上。
 <!-- vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=markdown expandtab: -->
