@@ -20,16 +20,23 @@ private static final long serialVersionUID = 1L;
 
 	public SwingCal(String stitle) {
 		super(stitle);
-		super.setLayout(new GridLayout(2,3));	// 縦4*横3
+		super.setLayout(new GridLayout(2, 1));	// 縦2*横1(これがベースになり、上部に計算部品を配置し、下部にボタンを配置する。)
 		JPanel paneBase = new JPanel();	// この中に以下の3種類パネルを入れたい。
 		JPanel paneLeft = new JPanel();	// Baseパネルの左側に配置したい。
 		JPanel paneCenter = new JPanel();	// Baseパネルの中側に配置したい。
 		JPanel paneRight = new JPanel();	// Baseパネルの右側に配置したい。
+                super.add(paneBase);
+                paneBase.add(paneLeft);
+                paneBase.add(paneCenter);
+                paneBase.add(paneRight);
+
+		// ボタンの設定
+		JButton sumButton = new JButton("合算ボタン");
+		super.add(sumButton);
 
 		paneLeft.setLayout(new GridLayout(10,1));	// 縦10*横1のグリッドレイアウト
 		paneCenter.setLayout(new GridLayout(10,1));	// 縦10*横1のグリッドレイアウト
 		paneRight.setLayout(new GridLayout(10,1));	// 縦10*横1のグリッドレイアウト
-                super.add(paneBase);
 
 		// 入力ボックス用のテキストフィールドを生成
 		inputFields = new JTextField[10];
@@ -37,8 +44,6 @@ private static final long serialVersionUID = 1L;
 			inputFields[ii] = new JTextField(10);
 			paneLeft.add(inputFields[ii]);
 		}
-                paneBase.add(paneLeft);
-                super.add(paneLeft);
 
 		// 消費税計算結果出力用のラベル生成
 		taxOutput = new JLabel[10];
@@ -46,8 +51,6 @@ private static final long serialVersionUID = 1L;
                         taxOutput[ii] = new JLabel("消費税計算結果");
 			paneCenter.add(taxOutput[ii]);
 		}
-                paneBase.add(paneCenter);
-                super.add(paneCenter);
 
 		// 計算結果出力用のラベル生成
 		calOutput = new JLabel[10];
@@ -55,12 +58,6 @@ private static final long serialVersionUID = 1L;
                         calOutput[ii] = new JLabel("計算結果");
 			paneRight.add(calOutput[ii]);
 		}
-                paneBase.add(paneRight);
-                super.add(paneRight);
-
-		// ボタンの設定
-		JButton sumButton = new JButton("合算ボタン");
-		super.add(sumButton);
 
 		// ボタン押下時の処理
 		sumButton.addActionListener(new ActionListener() {
@@ -81,18 +78,13 @@ private static final long serialVersionUID = 1L;
 				}
 			}
 		});
-		paneBase.setVisible(true);
-		paneLeft.setVisible(true);
-		paneCenter.setVisible(true);
-		paneRight.setVisible(true);
 	}
-
 
 	public static void main(String[] args) {
 		SwingCal window = new SwingCal("合算アプリケーション");
 		window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);	// 即終了。
 		window.setVisible(true);	// 可視化
-		window.setSize(320, 280);	// 横・縦
+		window.setSize(340, 580);	// 横・縦
 	}
 }
 
