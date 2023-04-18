@@ -496,7 +496,20 @@ drwxr-xr-x  3 asakunotomohiro  staff    96  4 18 18:04 gradle/
 -rw-r--r--  1 asakunotomohiro  staff   560  4 18 18:04 build.gradle
 $
 ```
-このディレクトリをEclipseで読み込むことにより、成功したように思う。  
+このディレクトリをEclipseで読み込む。  
+そして、Eclipseの`eclipse/eclipse-workspace/gs-serving-web-content/complete/src/main/java/com/example/servingwebcontent/GreetingController.java`に対して、コンパイルを掛ける(実際には、コンパイルというのか分からないが、javaファイルに対してなので間違ってはないだろう)。  
+
+* コンパイル手順  
+  1. メニュー---\>**Run**---\>**Run Configurations...**  
+  1. 左ペイン---\>**Java Application**  
+  1. **Main**タブ---\>**Project:**---\>**Browse...**クリック  
+  1. **complete**ディレクトリを選び、確定。  
+  1. 同画面(**Run Configurations**)---\>Mainタブ---\>**Main Class:**---\>**Search...**クリック  
+  1. **Select Main Type**画面にて、**ServingWebContentApplication - com.example.servingwebcontent**を選び、確定。  
+     入力後画面に**com.example.servingwebcontent.ServingWebContentApplication**が入力されていること。  
+  1. **Run**ボタンクリック(コンパイル完了)。  
+  1. ブラウザ上のURL欄に、<http://localhost:8080/greeting>を入力後、確定。  
+  1. **Hello, World!**が表示されれば動作確認完了。  
 
 </details>
 
