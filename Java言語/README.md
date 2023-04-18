@@ -458,6 +458,47 @@ $
 ホームページ<https://spring.io/guides/gs/rest-service/>は、開いたまま(チェックを入れたまま)。  
 **Finishi**(完了)ボタン押下。  
 
+上記の方法ではエラーのままになっていたため、[`clone`コマンド](https://spring.pleiades.io/guides/gs/serving-web-content/)にて作業を進める。
+
+<details><summary>cloneコマンド。</summary>
+
+```terminal
+$ git clone https://github.com/spring-guides/gs-serving-web-content.git
+Cloning into 'gs-serving-web-content'...
+remote: Enumerating objects: 1242, done.
+remote: Counting objects: 100% (92/92), done.
+remote: Compressing objects: 100% (48/48), done.
+remote: Total 1242 (delta 54), reused 78 (delta 41), pack-reused 1150
+Receiving objects: 100% (1242/1242), 1.13 MiB | 4.32 MiB/s, done.
+Resolving deltas: 100% (776/776), done.
+$ cd gs-serving-web-content
+$ ll
+total 72
+drwxr-xr-x   3 asakunotomohiro  staff     96  4 18 18:04 test/
+drwxr-xr-x  12 asakunotomohiro  staff    384  4 18 18:04 initial/
+drwxr-xr-x  12 asakunotomohiro  staff    384  4 18 18:04 complete/
+-rw-r--r--   1 asakunotomohiro  staff   9138  4 18 18:04 README.adoc
+-rw-r--r--   1 asakunotomohiro  staff    105  4 18 18:04 LICENSE.writing.txt
+-rw-r--r--   1 asakunotomohiro  staff  11360  4 18 18:04 LICENSE.txt
+-rw-r--r--   1 asakunotomohiro  staff   1106  4 18 18:04 Jenkinsfile
+-rw-r--r--   1 asakunotomohiro  staff    133  4 18 18:04 CONTRIBUTING.adoc
+$ cd initial
+$ ll
+total 88
+drwxr-xr-x  4 asakunotomohiro  staff   128  4 18 18:04 src/
+-rw-r--r--  1 asakunotomohiro  staff    41  4 18 18:04 settings.gradle
+-rw-r--r--  1 asakunotomohiro  staff  1590  4 18 18:04 pom.xml
+-rwxr-xr-x  1 asakunotomohiro  staff  6301  4 18 18:04 mvnw.cmd*
+-rwxr-xr-x  1 asakunotomohiro  staff  9895  4 18 18:04 mvnw*
+-rw-r--r--  1 asakunotomohiro  staff  2763  4 18 18:04 gradlew.bat
+-rwxr-xr-x  1 asakunotomohiro  staff  8070  4 18 18:04 gradlew*
+drwxr-xr-x  3 asakunotomohiro  staff    96  4 18 18:04 gradle/
+-rw-r--r--  1 asakunotomohiro  staff   560  4 18 18:04 build.gradle
+$
+```
+このディレクトリをEclipseで読み込むことにより、成功したように思う。  
+
+</details>
 
 <details><summary>エラー解消できず。</summary>
 
