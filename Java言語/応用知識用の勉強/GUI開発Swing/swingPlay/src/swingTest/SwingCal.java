@@ -68,10 +68,10 @@ private static final long serialVersionUID = 1L;
 					String inputText = inputFields[ii].getText();	// 入力ボックスから値を取り出す。
 					try {
 						double inputValue = Double.parseDouble(inputText);	// 浮動小数点演算
-						String tax = String.valueOf(inputValue * 0.1);	// 合算
-						taxOutput[ii].add(tax, sumButton);
-						String cal = String.valueOf(inputValue * 0.1);	// 合算
-						calOutput[ii].add(cal, sumButton);
+						String tax = String.valueOf(inputValue * 0.1);	// 消費税
+						taxOutput[ii].setText(tax);
+						String cal = String.valueOf(inputValue * 1.1);	// 合算
+						calOutput[ii].setText(cal);
 					} catch (NumberFormatException ex) {
 							// 数値変換に失敗した場合は無視
 					}
@@ -84,7 +84,7 @@ private static final long serialVersionUID = 1L;
 		SwingCal window = new SwingCal("合算アプリケーション");
 		window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);	// 即終了。
 		window.setVisible(true);	// 可視化
-		window.setSize(340, 580);	// 横・縦
+		window.setSize(530, 580);	// 横・縦
 	}
 }
 
