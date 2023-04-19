@@ -468,6 +468,35 @@ $
   1. ターミナル上でのコマンド実行時に渡した引数：末尾のピリオドは、ローカル上からDockerfileを探して実行することを示している。  
 
 
+<a id="LearnBasicsDocker_applistartup"></a>
+### アプリケーション コンテナの起動
+チュートリアル開始時の[コマンド](#LearnBasicsDocker)を使う。  
+
+以下、その作業。
+```terminal
+$ pwd	←☆起動場所はどこでもいいはず。
+/Users/asakunotomohiro/getting-started-master/app
+$ ll
+total 304
+-rw-r--r--  1 asakunotomohiro  staff     142  4 19 16:53 Dockerfile	←☆このファイルを使って環境を構築した。
+-rw-rw-r--@ 1 asakunotomohiro  staff     645  1 10 05:00 package.json
+drwxrwxr-x@ 4 asakunotomohiro  staff     128  1 10 05:00 spec/
+drwxrwxr-x@ 6 asakunotomohiro  staff     192  1 10 05:00 src/
+-rw-rw-r--@ 1 asakunotomohiro  staff  147266  1 10 05:00 yarn.lock
+$ cat -n Dockerfile	←☆構築内容。
+     1  # syntax=docker/dockerfile:1
+     2  FROM node:18-alpine
+     3  WORKDIR /app
+     4  COPY . .
+     5  RUN yarn install --production
+     6  CMD ["node", "src/index.js"]
+     7  EXPOSE 3000
+$ docker run -dp 3000:3000 getting-started	←☆実際の起動。
+7b981bf9b9925d6a73b7213c614faba50f9346ed41acae7ddec4a6d2b6401df1
+$
+```
+**Docker Desktop**のImagesにて、ステータスが、**Unused**から**In use**に変わった。  
+
 
 ---
 <a name="docker1streferencebook"></a>
