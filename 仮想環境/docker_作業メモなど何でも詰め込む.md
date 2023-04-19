@@ -566,6 +566,17 @@ $ docker build -t getting-started ../../..	←☆Dockerfileがある場所を指
 $
 ```
 
+以下、上記の結果を基に、起動する。
+```terminal
+$ docker run -dp 3000:3000 getting-started
+85d3cac0b1e99eed6eecf702c54d5d2bdbe30b2a4859d91e74cce9719f6bb597
+docker: Error response from daemon: driver failed programming external connectivity on endpoint recursing_bhabha (75fac382a5733296b67989507781fabe6e0b52118734a5a4cca4dd6af5bdf0fd): Bind for 0.0.0.0:3000 failed: port is already allocated.
+$ echo $?
+125
+$
+```
+しかし、すでに指定したポートは起動済みであるため、エラーになる。  
+
 
 ---
 <a name="docker1streferencebook"></a>
