@@ -275,7 +275,10 @@ We're updating and extending our product subscriptions! New subscription tiers i
 ドッカーのチュートリアル開始。  
 
 当たり前だが、**Docker Desktop**を起動しておくこと。  
-以下、起動せずにコマンド実行した結果。
+
+<details><summary>起動せずにコマンド実行した結果。</summary>
+
+以下、その作業。
 ```terminal
 $ docker run -d -p 80:80 docker/getting-started
 docker: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?.
@@ -283,6 +286,28 @@ See 'docker run --help'.
 $
 ```
 エラーになる。  
+
+</details>
+
+以下、通常実行。
+```terminal
+$ docker run -d -p 80:80 docker/getting-started	←☆初コマンド実行。
+Unable to find image 'docker/getting-started:latest' locally
+latest: Pulling from docker/getting-started
+261da4162673: Pull complete
+a60aada4c44a: Pull complete
+2f61404bb4b8: Pull complete
+fa3f58a317be: Pull complete
+476bb2a1cc22: Pull complete
+33a28b928e89: Pull complete
+a879581b8e12: Pull complete
+d0193f05f10f: Pull complete
+14f901bbf056: Pull complete
+Digest: sha256:d79336f4812b6547a53e735480dde67f8f8f7071b414fbd9297609ffb989abc1
+Status: Downloaded newer image for docker/getting-started:latest
+14a9b1949de5d9fa62b199812b3eec76c8e4cd1a9f55475f10645c4b051ebf3b
+$
+```
 
 
 ---
