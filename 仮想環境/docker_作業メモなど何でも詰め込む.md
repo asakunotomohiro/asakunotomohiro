@@ -11,10 +11,20 @@
 [ドッカーイメージ](https://hub.docker.com)  
 ※[フ](https://twitter.com/search?q=%23フリーガイ)[リ](https://www.youtube.com/watch?v=OB3JeOMlB2s)[ー](https://eiga.com/movie/91247/)[ガイ](https://twitter.com/20thcenturyjp/status/1422391780671205397)が活躍できる場所を作るために、[アカウント](https://hub.docker.com/u/asakunotomohiro)を作成した。  
 
+
+* 目次  
+  * [dockerの概要](#dockersummary)  
+  * [Docker Desktopのインストール(Mac)](#dockerinstall)  
+  * [Windows用の環境構築(作業途中)](#memo99999environmentConstructionWindows)  
+  * [参考書籍(1冊目)](#nikkeibpDocker9784296106424)：[さわって学ぶクラウドインフラ　docker基礎からのコンテナ構築](#docker1streferencebook)  
+  * [Java言語の環境構築(Build your Java image)](#javalanguageBuildimage)  
+
+
 ---
 <a name="dockersummary"></a>
 ## dockerの概要
 DockerEngineにDockerコンテナを乗せて動かすため、そのDockerコンテナはすべてのOSで共通のものを動かすことができる。  
+日本語：[概要説明とセットアップ](https://docs.docker.jp/get-started/index.html)	←☆これの[習得](#LearnBasicsDocker)。  
 
 * Dockerコンテナ概要。  
   * Docker Engineインストール済みLinux環境にて動作(これを**Dockerホスト**という)。  
@@ -257,6 +267,12 @@ We're updating and extending our product subscriptions! New subscription tiers i
 もちろん、私は[個人利用(Personal)](https://www.docker.com/blog/updating-product-subscriptions/)だ。  
 誰からも利用されないのは当然だと思ったが、何回かダウンロードされているようだ？  
 私がダウンロードしたのも回数に含まれる？  
+
+
+---
+<a id="LearnBasicsDocker"></a>
+## 基礎学習
+ドッカーのチュートリアル開始。  
 
 
 ---
@@ -708,6 +724,7 @@ opensuseは、そもそも何も用意されていないという・・・版権
 </details>
 
 
+<a id="memo99999environmentConstructionWindows"></a>
 ### Windows用の環境構築
 WSL2(Windows Subsystem for Linux 2)をWindows10に導入することで、Dockerを使いやすくする。  
 それ以前は、処理が遅い環境を使うことを強いられていたようだ。  
@@ -843,27 +860,9 @@ Updated 1 tap (homebrew/core).
 clang-format@11
 ==> Updated Formulae
 Updated 5 formulae.
-
-Warning: You are using macOS 10.14.
-We (and Apple) do not provide support for this old version.
-You will encounter build failures with some formulae.
-Please create pull requests instead of asking for help on Homebrew's GitHub,
-Twitter or any other official channels. You are responsible for resolving
-any issues you experience while you are running this
-old version.
-
-==> Downloading https://ghcr.io/v2/homebrew/core/kubernetes-cli/manifests/1.22.2
-######################################################################## 100.0%
-==> Downloading https://ghcr.io/v2/homebrew/core/kubernetes-cli/blobs/sha256:5a36702c6abeb05683b5c0dc57255c7dfcc49191c0bae0b35b29
-==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:5a36702c6abeb05683b5c0dc57255c7dfcc49191c0ba
-######################################################################## 100.0%
-==> Downloading https://ghcr.io/v2/homebrew/core/minikube/manifests/1.23.2
-######################################################################## 100.0%
-==> Downloading https://ghcr.io/v2/homebrew/core/minikube/blobs/sha256:0103f2958d7609a9157e7de9c69b24bcc86e858a912080063aec594d0e
-==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:0103f2958d7609a9157e7de9c69b24bcc86e858a9120
-######################################################################## 100.0%
-==> Installing dependencies for minikube: kubernetes-cli
-==> Installing minikube dependency: kubernetes-cli
+　　　・
+　　　・
+　　　・
 ==> Pouring kubernetes-cli--1.22.2.mojave.bottle.tar.gz
 Error: The `brew link` step did not complete successfully
 The formula built, but is not symlinked into /usr/local
@@ -893,7 +892,7 @@ Bash completion has been installed to:
 ==> minikube
 Bash completion has been installed to:
   /usr/local/etc/bash_completion.d
-$ echo $?
+$ echo $?	←☆失敗している。
 1
 $
 $ brew link	←☆どうやって使う？
@@ -1096,12 +1095,12 @@ $
 
 <a name="dockerCloudInfrastructure100009kubectlmanifest"></a>
 #### マニフェスト
-todo: 作業後日。  
+TODO: 作業後日。  
 
 
 <a name="dockerCloudInfrastructure100009pod"></a>
 #### Pod
-todo: 作業後日。  
+TODO: 作業後日。  
 
 
 <a id="dockerCloudInfrastructure100008"></a>
@@ -1765,7 +1764,7 @@ $
 
 </details>
 
-todo: Dockerfileから複雑なイメージ作成を再挑戦する。  
+TODO: Dockerfileから複雑なイメージ作成を再挑戦する。  
 
 
 <a name="dockerCloudInfrastructure100008imagesaveload"></a>
@@ -2366,101 +2365,9 @@ DEPRECATION: Configuring installation scheme with distutils config files is depr
 Looking in indexes: https://pypi.python.org/simple/
 Collecting docker-compose
   Downloading docker_compose-1.29.2-py2.py3-none-any.whl (114 kB)
-     |████████████████████████████████| 114 kB 3.2 MB/s
-Collecting distro<2,>=1.5.0
-  Downloading distro-1.6.0-py2.py3-none-any.whl (19 kB)
-Collecting jsonschema<4,>=2.5.1
-  Using cached jsonschema-3.2.0-py2.py3-none-any.whl (56 kB)
-Collecting python-dotenv<1,>=0.13.0
-  Downloading python_dotenv-0.19.1-py2.py3-none-any.whl (17 kB)
-Collecting requests<3,>=2.20.0
-  Downloading requests-2.26.0-py2.py3-none-any.whl (62 kB)
-     |████████████████████████████████| 62 kB 1.5 MB/s
-Collecting docopt<1,>=0.6.1
-  Downloading docopt-0.6.2.tar.gz (25 kB)
-Collecting PyYAML<6,>=3.10
-  Downloading PyYAML-5.4.1-cp39-cp39-macosx_10_9_x86_64.whl (259 kB)
-     |████████████████████████████████| 259 kB 18.8 MB/s
-Collecting websocket-client<1,>=0.32.0
-  Downloading websocket_client-0.59.0-py2.py3-none-any.whl (67 kB)
-     |████████████████████████████████| 67 kB 9.0 MB/s
-Collecting docker[ssh]>=5
-  Downloading docker-5.0.3-py2.py3-none-any.whl (146 kB)
-     |████████████████████████████████| 146 kB 10.2 MB/s
-Collecting dockerpty<1,>=0.4.1
-  Downloading dockerpty-0.4.1.tar.gz (13 kB)
-Collecting texttable<2,>=0.9.0
-  Downloading texttable-1.6.4-py2.py3-none-any.whl (10 kB)
-Collecting paramiko>=2.4.2
-  Downloading paramiko-2.8.0-py2.py3-none-any.whl (206 kB)
-     |████████████████████████████████| 206 kB 4.9 MB/s
-Collecting six>=1.3.0
-  Downloading six-1.16.0-py2.py3-none-any.whl (11 kB)
-Collecting attrs>=17.4.0
-  Downloading attrs-21.2.0-py2.py3-none-any.whl (53 kB)
-     |████████████████████████████████| 53 kB 3.3 MB/s
-Collecting pyrsistent>=0.14.0
-  Downloading pyrsistent-0.18.0-cp39-cp39-macosx_10_9_x86_64.whl (68 kB)
-     |████████████████████████████████| 68 kB 7.2 MB/s
-Requirement already satisfied: setuptools in /usr/local/lib/python3.9/site-packages (from jsonschema<4,>=2.5.1->docker-compose) (57.4.0)
-Collecting cryptography>=2.5
-  Downloading cryptography-35.0.0-cp36-abi3-macosx_10_10_x86_64.whl (2.5 MB)
-     |████████████████████████████████| 2.5 MB 12.7 MB/s
-Collecting bcrypt>=3.1.3
-  Downloading bcrypt-3.2.0-cp36-abi3-macosx_10_9_x86_64.whl (31 kB)
-Collecting pynacl>=1.0.1
-  Downloading PyNaCl-1.4.0-cp35-abi3-macosx_10_10_x86_64.whl (380 kB)
-     |████████████████████████████████| 380 kB 10.1 MB/s
-Collecting cffi>=1.1
-  Downloading cffi-1.15.0-cp39-cp39-macosx_10_9_x86_64.whl (178 kB)
-     |████████████████████████████████| 178 kB 12.0 MB/s
-Collecting pycparser
-  Downloading pycparser-2.20-py2.py3-none-any.whl (112 kB)
-     |████████████████████████████████| 112 kB 12.5 MB/s
-Collecting idna<4,>=2.5
-  Downloading idna-3.3-py3-none-any.whl (61 kB)
-     |████████████████████████████████| 61 kB 8.6 MB/s
-Collecting charset-normalizer~=2.0.0
-  Downloading charset_normalizer-2.0.7-py3-none-any.whl (38 kB)
-Collecting certifi>=2017.4.17
-  Downloading certifi-2021.10.8-py2.py3-none-any.whl (149 kB)
-     |████████████████████████████████| 149 kB 13.3 MB/s
-Collecting urllib3<1.27,>=1.21.1
-  Downloading urllib3-1.26.7-py2.py3-none-any.whl (138 kB)
-     |████████████████████████████████| 138 kB 17.7 MB/s
-Building wheels for collected packages: dockerpty, docopt
-  Building wheel for dockerpty (setup.py) ... done
-  Created wheel for dockerpty: filename=dockerpty-0.4.1-py3-none-any.whl size=16614 sha256=49f377ea3d1e4b2aeece5012ec4e2545334bc1178ab78af130be3ed1e12a6b57
-  Stored in directory: /Users/asakunotomohiro/Library/Caches/pip/wheels/54/c7/ff/ead8e8870db7e414df11981d8fb6d0d09b51f467c34791bde4
-  Building wheel for docopt (setup.py) ... done
-  Created wheel for docopt: filename=docopt-0.6.2-py2.py3-none-any.whl size=13724 sha256=430859d8e5c41c6edc8e962cacd54cd281bebb7144e1b438e822dcb789338be8
-  Stored in directory: /Users/asakunotomohiro/Library/Caches/pip/wheels/70/4a/46/1309fc853b8d395e60bafaf1b6df7845bdd82c95fd59dd8d2b
-Successfully built dockerpty docopt
-Installing collected packages: pycparser, urllib3, six, idna, charset-normalizer, cffi, certifi, websocket-client, requests, pynacl, cryptography, bcrypt, pyrsistent, paramiko, docker, attrs, texttable, PyYAML, python-dotenv, jsonschema, docopt, dockerpty, distro, docker-compose
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+　　　・
+　　　・
+　　　・
 DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
 Successfully installed PyYAML-5.4.1 attrs-21.2.0 bcrypt-3.2.0 certifi-2021.10.8 cffi-1.15.0 charset-normalizer-2.0.7 cryptography-35.0.0 distro-1.6.0 docker-5.0.3 docker-compose-1.29.2 dockerpty-0.4.1 docopt-0.6.2 idna-3.3 jsonschema-3.2.0 paramiko-2.8.0 pycparser-2.20 pynacl-1.4.0 pyrsistent-0.18.0 python-dotenv-0.19.1 requests-2.26.0 six-1.16.0 texttable-1.6.4 urllib3-1.26.7 websocket-client-0.59.0
 WARNING: You are using pip version 21.2.4; however, version 21.3 is available.
@@ -2470,7 +2377,7 @@ $ echo $?
 $
 ```
 
-brewを使えとのことなので、今回のインストールは削除する。
+**brewを使え**とのことなので、今回のインストールは削除する。
 ```terminal
 $ pip3 uninstall docker-compose
 Found existing installation: docker-compose 1.29.2
@@ -2496,92 +2403,9 @@ Updating Homebrew...
 Updated Homebrew from 4e6919b73 to ff2985c6a.
 Updated 5 taps (osx-cross/avr, homebrew/core, homebrew/cask, homebrew/cask-fonts and homebrew/services).
 ==> New Formulae
-aws-sso-util      cmake-docs     fheroes2      lilypond    mmtabbarview      qwt-qt5           tfk8s
-ca-certificates   colima         g2o           liqoctl     postgresql@13     rbw               tfupdate
-cassandra@3       cpufetch       k2tf          llvm@12     python-tk@3.10    terraform-rover   toml11
-clickhouse-odbc   feroxbuster    libnghttp2    ly          python@3.10       texlive
-==> Updated Formulae
-Updated 1072 formulae.
-==> Renamed Formulae
-selenium-server-standalone -> selenium-server
-==> Deleted Formulae
-pandoc-citeproc
-==> New Casks
-ankama     coarchi             google-chat-electron    pdfify         ricochet-refresh
-bespoke    djl-bench           immersed                pensela        sdm
-biglybt    fig                 informant               playcover      semeru-jdk-open
-cirrus     google-assistant    lycheeslicer            plistedplus    uvtools
-==> Updated Casks
-Updated 719 casks.
-==> Deleted Casks
-font-neodunggeunmo              qqbrowser                    spek                   tidepool-uploader
-font-neodunggeunmo-code         qtvlm                        squadanimatorgaa       transtype
-google-backup-and-sync          quickkeyextension            squadanimatorrugby     uc-one
-google-photos-backup-and-sync   rpvoip                       squadanimatorsoccer    vivi
-hbuilder                        sigilium-email-signatures    stashcat               wavtap
-nosqlclient                     sigviewer                    strange-flesh          wercker-cli
-phocus                          skreenics                    tbe                    windocd
-pluralsight                     smallpdf                     teamwire               xlink-kai
-
-
-==> Homebrew was updated to version 3.2.17
-The changelog can be found at:
-  https://github.com/Homebrew/brew/releases/tag/3.2.17
-==> Downloading https://ghcr.io/v2/homebrew/core/docker-compose/manifests/2.0.1
-######################################################################## 100.0%
-==> Downloading https://ghcr.io/v2/homebrew/core/docker-compose/blobs/sha256:0c4315002e6aa8883201184b52828bb3627e7e2a9fba4e6e1871
-==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:0c4315002e6aa8883201184b52828bb3627e7e2a9fba
-######################################################################## 100.0%
-==> Pouring docker-compose--2.0.1.mojave.bottle.tar.gz
-==> Caveats
-Compose is now a Docker plugin. For Docker to find this plugin, symlink it:
-  mkdir -p ~/.docker/cli-plugins
-  ln -sfn /usr/local/opt/docker-compose/bin/docker-compose ~/.docker/cli-plugins/docker-compose
-==> Summary
-🍺  /usr/local/Cellar/docker-compose/2.0.1: 6 files, 25.9MB
-==> `brew cleanup` has not been run in the last 30 days, running now...
-Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/automake--1.16.4... (967.1KB)
-Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/clang-format--12.0.1... (877.9KB)
-Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/git--2.33.0... (15.0MB)
-Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/git-gui--2.33.0... (479.8KB)
-Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/go--1.17.1... (165.0MB)
-Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/hidapi--0.10.1... (54.3KB)
-Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/pcre2--10.37_1... (2.0MB)
-Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/pyenv--2.0.7... (639.2KB)
-Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/rbenv--1.1.2... (19KB)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/avrdude... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/pyenv... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/wget... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/git-gui... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/xorgproto... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/libidn2... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/go... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/ncurses... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/qmk... (21 files, 228.6KB)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/pango... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/libyaml... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/libogg... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/perl... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/harfbuzz... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/glib... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/webp... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/ruby-build... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/gobject-introspection... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/dfu-util... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/lua... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/openjdk... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/make... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/m4... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/pcre2... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/openssl@1.1... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/sdl2... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/python@3.8... (3 files, 184.8KB)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/ruby... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/rbenv... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/automake... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/git... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/python@3.9... (2 files, 2.5KB)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/berkeley-db... (64B)
+　　　・
+　　　・
+　　　・
 Pruned 0 symbolic links and 2 directories from /usr/local
 $ docker-compose --version	←☆バージョン確認。
 Docker Compose version 2.0.1
@@ -2884,172 +2708,9 @@ $ docker container inspect bridgeContainer001
         "Path": "httpd-foreground",
         "Args": [],
         "State": {
-            "Status": "running",
-            "Running": true,
-            "Paused": false,
-            "Restarting": false,
-            "OOMKilled": false,
-            "Dead": false,
-            "Pid": 2817,
-            "ExitCode": 0,
-            "Error": "",
-            "StartedAt": "2021-10-16T06:17:35.6931259Z",
-            "FinishedAt": "0001-01-01T00:00:00Z"
-        },
-        "Image": "sha256:be1298ceb0ada15f3e792ca82f1c22564497f2a90747104d821edef0f4c5ec04",
-        "ResolvConfPath": "/var/lib/docker/containers/86241e4526c79ec4d9190317a0eff8998c408a4eb1b8fc1d7786ec6ee5c01737/resolv.conf",
-        "HostnamePath": "/var/lib/docker/containers/86241e4526c79ec4d9190317a0eff8998c408a4eb1b8fc1d7786ec6ee5c01737/hostname",
-        "HostsPath": "/var/lib/docker/containers/86241e4526c79ec4d9190317a0eff8998c408a4eb1b8fc1d7786ec6ee5c01737/hosts",
-        "LogPath": "/var/lib/docker/containers/86241e4526c79ec4d9190317a0eff8998c408a4eb1b8fc1d7786ec6ee5c01737/86241e4526c79ec4d9190317a0eff8998c408a4eb1b8fc1d7786ec6ee5c01737-json.log",
-        "Name": "/bridgeContainer001",
-        "RestartCount": 0,
-        "Driver": "overlay2",
-        "Platform": "linux",
-        "MountLabel": "",
-        "ProcessLabel": "",
-        "AppArmorProfile": "",
-        "ExecIDs": null,
-        "HostConfig": {
-            "Binds": null,
-            "ContainerIDFile": "",
-            "LogConfig": {
-                "Type": "json-file",
-                "Config": {}
-            },
-            "NetworkMode": "default",
-            "PortBindings": {
-                "80/tcp": [
-                    {
-                        "HostIp": "",
-                        "HostPort": "8080"
-                    }
-                ]
-            },
-            "RestartPolicy": {
-                "Name": "no",
-                "MaximumRetryCount": 0
-            },
-            "AutoRemove": false,
-            "VolumeDriver": "",
-            "VolumesFrom": null,
-            "CapAdd": null,
-            "CapDrop": null,
-            "CgroupnsMode": "host",
-            "Dns": [],
-            "DnsOptions": [],
-            "DnsSearch": [],
-            "ExtraHosts": null,
-            "GroupAdd": null,
-            "IpcMode": "private",
-            "Cgroup": "",
-            "Links": null,
-            "OomScoreAdj": 0,
-            "PidMode": "",
-            "Privileged": false,
-            "PublishAllPorts": false,
-            "ReadonlyRootfs": false,
-            "SecurityOpt": null,
-            "UTSMode": "",
-            "UsernsMode": "",
-            "ShmSize": 67108864,
-            "Runtime": "runc",
-            "ConsoleSize": [
-                0,
-                0
-            ],
-            "Isolation": "",
-            "CpuShares": 0,
-            "Memory": 0,
-            "NanoCpus": 0,
-            "CgroupParent": "",
-            "BlkioWeight": 0,
-            "BlkioWeightDevice": [],
-            "BlkioDeviceReadBps": null,
-            "BlkioDeviceWriteBps": null,
-            "BlkioDeviceReadIOps": null,
-            "BlkioDeviceWriteIOps": null,
-            "CpuPeriod": 0,
-            "CpuQuota": 0,
-            "CpuRealtimePeriod": 0,
-            "CpuRealtimeRuntime": 0,
-            "CpusetCpus": "",
-            "CpusetMems": "",
-            "Devices": [],
-            "DeviceCgroupRules": null,
-            "DeviceRequests": null,
-            "KernelMemory": 0,
-            "KernelMemoryTCP": 0,
-            "MemoryReservation": 0,
-            "MemorySwap": 0,
-            "MemorySwappiness": null,
-            "OomKillDisable": false,
-            "PidsLimit": null,
-            "Ulimits": null,
-            "CpuCount": 0,
-            "CpuPercent": 0,
-            "IOMaximumIOps": 0,
-            "IOMaximumBandwidth": 0,
-            "MaskedPaths": [
-                "/proc/asound",
-                "/proc/acpi",
-                "/proc/kcore",
-                "/proc/keys",
-                "/proc/latency_stats",
-                "/proc/timer_list",
-                "/proc/timer_stats",
-                "/proc/sched_debug",
-                "/proc/scsi",
-                "/sys/firmware"
-            ],
-            "ReadonlyPaths": [
-                "/proc/bus",
-                "/proc/fs",
-                "/proc/irq",
-                "/proc/sys",
-                "/proc/sysrq-trigger"
-            ]
-        },
-        "GraphDriver": {
-            "Data": {
-                "LowerDir": "/var/lib/docker/overlay2/5708d3dd20114090174edb999d62b692fdc963afe66a20323bad21aabc1a501f-init/diff:/var/lib/docker/overlay2/a0e058774883b9c4006fe65e1cc5ae5caa24019855e098b89034ec5947f026a4/diff:/var/lib/docker/overlay2/e04a916d32ebcc1ce0d144f95d56c2154a7ecd1ff01017b009702d9855e774ff/diff:/var/lib/docker/overlay2/53c33a0cc3e660ce0b94fe0855719fe99628d20e29d969d69c4ffdfa8d5fac82/diff:/var/lib/docker/overlay2/1f71a9c177917cb707a11bb5e1d4e5689c90b730cddadc614b023cab1fa12bd4/diff:/var/lib/docker/overlay2/8974b259b6c004b5ffd5f6e7aaea7f2cd4a1a608a5b54cebad1b558bb8d43f4e/diff",
-                "MergedDir": "/var/lib/docker/overlay2/5708d3dd20114090174edb999d62b692fdc963afe66a20323bad21aabc1a501f/merged",
-                "UpperDir": "/var/lib/docker/overlay2/5708d3dd20114090174edb999d62b692fdc963afe66a20323bad21aabc1a501f/diff",
-                "WorkDir": "/var/lib/docker/overlay2/5708d3dd20114090174edb999d62b692fdc963afe66a20323bad21aabc1a501f/work"
-            },
-            "Name": "overlay2"
-        },
-        "Mounts": [],
-        "Config": {
-            "Hostname": "86241e4526c7",
-            "Domainname": "",
-            "User": "",
-            "AttachStdin": false,
-            "AttachStdout": false,
-            "AttachStderr": false,
-            "ExposedPorts": {
-                "80/tcp": {}
-            },
-            "Tty": true,
-            "OpenStdin": true,
-            "StdinOnce": false,
-            "Env": [
-                "PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-                "HTTPD_PREFIX=/usr/local/apache2",
-                "HTTPD_VERSION=2.4.51",
-                "HTTPD_SHA256=20e01d81fecf077690a4439e3969a9b22a09a8d43c525356e863407741b838f4",
-                "HTTPD_PATCHES="
-            ],
-            "Cmd": [
-                "httpd-foreground"
-            ],
-            "Image": "httpd:2.4",
-            "Volumes": null,
-            "WorkingDir": "/usr/local/apache2",
-            "Entrypoint": null,
-            "OnBuild": null,
-            "Labels": {},
-            "StopSignal": "SIGWINCH"
-        },
+　　　・
+　　　・
+　　　・
         "NetworkSettings": {
             "Bridge": "",
             "SandboxID": "7e944273457da51e6d9e9c6cfb3a0857f58ddeb3dc7fd383f2e9addb4a52ff7f",
@@ -3103,172 +2764,9 @@ $ docker container inspect bridgeContainer002
         "Path": "httpd-foreground",
         "Args": [],
         "State": {
-            "Status": "running",
-            "Running": true,
-            "Paused": false,
-            "Restarting": false,
-            "OOMKilled": false,
-            "Dead": false,
-            "Pid": 2995,
-            "ExitCode": 0,
-            "Error": "",
-            "StartedAt": "2021-10-16T06:19:19.6515236Z",
-            "FinishedAt": "0001-01-01T00:00:00Z"
-        },
-        "Image": "sha256:be1298ceb0ada15f3e792ca82f1c22564497f2a90747104d821edef0f4c5ec04",
-        "ResolvConfPath": "/var/lib/docker/containers/39093a4e42807350095bd830b087d44c5d4eb02a6b8e50c2d29dd9c4b3b23ac0/resolv.conf",
-        "HostnamePath": "/var/lib/docker/containers/39093a4e42807350095bd830b087d44c5d4eb02a6b8e50c2d29dd9c4b3b23ac0/hostname",
-        "HostsPath": "/var/lib/docker/containers/39093a4e42807350095bd830b087d44c5d4eb02a6b8e50c2d29dd9c4b3b23ac0/hosts",
-        "LogPath": "/var/lib/docker/containers/39093a4e42807350095bd830b087d44c5d4eb02a6b8e50c2d29dd9c4b3b23ac0/39093a4e42807350095bd830b087d44c5d4eb02a6b8e50c2d29dd9c4b3b23ac0-json.log",
-        "Name": "/bridgeContainer002",
-        "RestartCount": 0,
-        "Driver": "overlay2",
-        "Platform": "linux",
-        "MountLabel": "",
-        "ProcessLabel": "",
-        "AppArmorProfile": "",
-        "ExecIDs": null,
-        "HostConfig": {
-            "Binds": null,
-            "ContainerIDFile": "",
-            "LogConfig": {
-                "Type": "json-file",
-                "Config": {}
-            },
-            "NetworkMode": "default",
-            "PortBindings": {
-                "80/tcp": [
-                    {
-                        "HostIp": "",
-                        "HostPort": "8081"
-                    }
-                ]
-            },
-            "RestartPolicy": {
-                "Name": "no",
-                "MaximumRetryCount": 0
-            },
-            "AutoRemove": false,
-            "VolumeDriver": "",
-            "VolumesFrom": null,
-            "CapAdd": null,
-            "CapDrop": null,
-            "CgroupnsMode": "host",
-            "Dns": [],
-            "DnsOptions": [],
-            "DnsSearch": [],
-            "ExtraHosts": null,
-            "GroupAdd": null,
-            "IpcMode": "private",
-            "Cgroup": "",
-            "Links": null,
-            "OomScoreAdj": 0,
-            "PidMode": "",
-            "Privileged": false,
-            "PublishAllPorts": false,
-            "ReadonlyRootfs": false,
-            "SecurityOpt": null,
-            "UTSMode": "",
-            "UsernsMode": "",
-            "ShmSize": 67108864,
-            "Runtime": "runc",
-            "ConsoleSize": [
-                0,
-                0
-            ],
-            "Isolation": "",
-            "CpuShares": 0,
-            "Memory": 0,
-            "NanoCpus": 0,
-            "CgroupParent": "",
-            "BlkioWeight": 0,
-            "BlkioWeightDevice": [],
-            "BlkioDeviceReadBps": null,
-            "BlkioDeviceWriteBps": null,
-            "BlkioDeviceReadIOps": null,
-            "BlkioDeviceWriteIOps": null,
-            "CpuPeriod": 0,
-            "CpuQuota": 0,
-            "CpuRealtimePeriod": 0,
-            "CpuRealtimeRuntime": 0,
-            "CpusetCpus": "",
-            "CpusetMems": "",
-            "Devices": [],
-            "DeviceCgroupRules": null,
-            "DeviceRequests": null,
-            "KernelMemory": 0,
-            "KernelMemoryTCP": 0,
-            "MemoryReservation": 0,
-            "MemorySwap": 0,
-            "MemorySwappiness": null,
-            "OomKillDisable": false,
-            "PidsLimit": null,
-            "Ulimits": null,
-            "CpuCount": 0,
-            "CpuPercent": 0,
-            "IOMaximumIOps": 0,
-            "IOMaximumBandwidth": 0,
-            "MaskedPaths": [
-                "/proc/asound",
-                "/proc/acpi",
-                "/proc/kcore",
-                "/proc/keys",
-                "/proc/latency_stats",
-                "/proc/timer_list",
-                "/proc/timer_stats",
-                "/proc/sched_debug",
-                "/proc/scsi",
-                "/sys/firmware"
-            ],
-            "ReadonlyPaths": [
-                "/proc/bus",
-                "/proc/fs",
-                "/proc/irq",
-                "/proc/sys",
-                "/proc/sysrq-trigger"
-            ]
-        },
-        "GraphDriver": {
-            "Data": {
-                "LowerDir": "/var/lib/docker/overlay2/1a9c30a23f40d7181d901df70488553ada5c2155ce9784150be26fdf9808bf6a-init/diff:/var/lib/docker/overlay2/a0e058774883b9c4006fe65e1cc5ae5caa24019855e098b89034ec5947f026a4/diff:/var/lib/docker/overlay2/e04a916d32ebcc1ce0d144f95d56c2154a7ecd1ff01017b009702d9855e774ff/diff:/var/lib/docker/overlay2/53c33a0cc3e660ce0b94fe0855719fe99628d20e29d969d69c4ffdfa8d5fac82/diff:/var/lib/docker/overlay2/1f71a9c177917cb707a11bb5e1d4e5689c90b730cddadc614b023cab1fa12bd4/diff:/var/lib/docker/overlay2/8974b259b6c004b5ffd5f6e7aaea7f2cd4a1a608a5b54cebad1b558bb8d43f4e/diff",
-                "MergedDir": "/var/lib/docker/overlay2/1a9c30a23f40d7181d901df70488553ada5c2155ce9784150be26fdf9808bf6a/merged",
-                "UpperDir": "/var/lib/docker/overlay2/1a9c30a23f40d7181d901df70488553ada5c2155ce9784150be26fdf9808bf6a/diff",
-                "WorkDir": "/var/lib/docker/overlay2/1a9c30a23f40d7181d901df70488553ada5c2155ce9784150be26fdf9808bf6a/work"
-            },
-            "Name": "overlay2"
-        },
-        "Mounts": [],
-        "Config": {
-            "Hostname": "39093a4e4280",
-            "Domainname": "",
-            "User": "",
-            "AttachStdin": false,
-            "AttachStdout": false,
-            "AttachStderr": false,
-            "ExposedPorts": {
-                "80/tcp": {}
-            },
-            "Tty": true,
-            "OpenStdin": true,
-            "StdinOnce": false,
-            "Env": [
-                "PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-                "HTTPD_PREFIX=/usr/local/apache2",
-                "HTTPD_VERSION=2.4.51",
-                "HTTPD_SHA256=20e01d81fecf077690a4439e3969a9b22a09a8d43c525356e863407741b838f4",
-                "HTTPD_PATCHES="
-            ],
-            "Cmd": [
-                "httpd-foreground"
-            ],
-            "Image": "httpd:2.4",
-            "Volumes": null,
-            "WorkingDir": "/usr/local/apache2",
-            "Entrypoint": null,
-            "OnBuild": null,
-            "Labels": {},
-            "StopSignal": "SIGWINCH"
-        },
+　　　・
+　　　・
+　　　・
         "NetworkSettings": {
             "Bridge": "",
             "SandboxID": "91e2ae25aa5e5de3ea3beeb4ed39eab4f7ac346f39c9577cd242d0638e3042f4",
@@ -4509,12 +4007,12 @@ $
 ```terminal
 $ docker container ls
 CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                  NAMES
-e4e05c3d352a   mysql:5.7   "docker-entrypoint.s…"  22 minutes ago   Up 22 minutes   3306/tcp, 33060/tcp    testMysql
+e4e05c3d352a   mysql:5.7   "docker-entrypoint.s…"  22 minutes ago   Up 22 minutes   3306/tcp, 33060/tcp    testMysql	←☆これを消す。
 397157b5bbaf   httpd:2.4   "httpd-foreground"       47 hours ago     Up 47 hours     0.0.0.0:8080->80/tcp   web01
 8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago       Up 2 days       0.0.0.0:8081->80/tcp   web02
 $ docker stop testMysql
 testMysql
-$ docker container rm testMysql
+$ docker container rm testMysql	←☆削除。
 testMysql
 $ docker container ls
 CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS        PORTS                  NAMES
@@ -6089,7 +5587,6 @@ $
 `docker image rm httpd`  
 
 
-
 <a id="dockerCloudInfrastructure100002"></a>
 ### Dockerを利用できるサーバーを作る
 AWS([アマゾン ウェブ サービス](https://aws.amazon.com/jp/what-is-aws/?nc1=f_cc))を利用する必要があるようだ。  
@@ -6306,13 +5803,10 @@ Java環境のために、以下の前提知識が必須となる。
 
 * 前提知識  
   * 基本的な[Docker](https://docs.docker.com/get-started/overview/)の概念を理解している。  
+    日本語：[概要説明とセットアップ](#LearnBasicsDocker)  
   * あなたは[Dockerfile](https://docs.docker.com/build/building/packaging/#dockerfile)形式に精通している。
   * マシンで[BuildKit](https://docs.docker.com/build/buildkit/#getting-started)を有効にした。
 
-どれも分からない。  
-3番目のは初めて聞いた。  
-勉強したのが数年前なので、完全に忘れている。  
-どうしよう。  
 
 ---
 ーーー 最終行 ーーー
