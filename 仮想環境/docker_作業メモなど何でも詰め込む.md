@@ -31,7 +31,7 @@ DockerEngineにDockerコンテナを乗せて動かすため、そのDockerコ�
 
 <a name="dockerinstall_knownissue"></a>
 Rosetta2のインストール(`softwareupdate --install-rosetta`)が別途必要になる(複雑なことはしないため、今回は未導入のまま)。  
-* 既知の問題(3点)  
+* 既知の問題(6点)  
   * `docker-compose`が使えないため、`docker compose`を使う。  
     もしくは一般タブの**Use Docker Compose V2**(Docker Compose V2の利用)オプションを有効にする(デフォルトで有効化されている)。  
   * `docker scan`コマンドと、それが依存している**snyk**バイナリが動かない。  
@@ -44,16 +44,17 @@ Rosetta2のインストール(`softwareupdate --install-rosetta`)が別途必要
   * TCPストリームがハーフクローズ(half-closed)した場合に(稀に)データ欠損が発生するようだ。  
     どういう意味なのか全く分からない。  
 
+ARM64アーキテクチャー向けが何か分からないが、[Xbyak_aarch64](https://github.com/fujitsu/xbyak_aarch64)とは無関係？  
 
 <a name="dockerinstall_dmginstall"></a>
 **Docker.dmg**から普通にインストールする。  
-コマンドラインからできるようだが、わざわざ**dmg**ファイルをそんなやり方で導入しようと思わない。  
-しかし、アンインストールする場合にアプリケーションが動かない場合に限り、コマンドラインから強制的に消すことはあるかもしれない(通常ないけど)。  
+コマンドラインからできるようだが、わざわざ**dmg**ファイルがあるなかで、そんなやり方を選んで導入しようと思わない。  
+しかし、アンインストールする時に、アプリケーションが動かない場合に限り、コマンドラインから強制的に消すことはあるかもしれない(通常ないけど)。  
 
 <a name="dockerinstall_guiup"></a>
 * インストール直後の起動画面説明。  
   * **Use recommended settings(Requires password)**  
-    通常はこちらを選ぶ(推奨設定を選んでインストールしてくれるが、端末パスワード入力が必要になる)。  
+    通常はこちらを選ぶ(推奨設定を選んでインストールしてくれる。そのとき端末パスワード入力が必要になる)。  
   * **Use advanced settings**  
     他の人がインストール方法を説明してくれていることだろう。  
 
@@ -61,13 +62,13 @@ Rosetta2のインストール(`softwareupdate --install-rosetta`)が別途必要
 * Containers画面(なぜに日本語化されていない？)  
   1. **Tell us about the work you do**  
      どういう意味か分からないが、JavaのSpringフレームワークの勉強用に使うため、**Student**を選んだ。  
-     * ** What will you use Docker for?**  
+     * **What will you use Docker for?**  
      どういう意味か分からないが、本名も顔も知らない人からの助言をもらって知ったため、**Hobby projects**を選んだ。  
   1. **Your running containers show up here**  
      どういう意味か分からないが、使い方を示してくれた。  
      * [What is a container?](https://docs.docker.com/get-started/what-is-a-container/)  
      * [How do I run a container?](#dockerinstall_operationconfirmationwork)  
-     * 何はともあれ、**Install the Disk Usage extension and reclaim space in one step.**と言う質問がなされ、[マーケットプレイス拡張](https://docs.docker.jp/desktop/extentions/marketplace.html)からの[インストール](https://open.docker.com/extensions/marketplace?extensionId=docker/disk-usage-extension)を聞かれた(一応承諾)。  
+     * 何はともあれ、**Install the Disk Usage extension and reclaim space in one step.** と言う質問がなされ、[マーケットプレイス拡張](https://docs.docker.jp/desktop/extentions/marketplace.html)からの[インストール](https://open.docker.com/extensions/marketplace?extensionId=docker/disk-usage-extension)を聞かれた(一応承諾)。  
        Dockerイメージ(**docker/disk-usage-extension:0.2.5**)としてインストールされるってこと？  
 
 <a name="dockerinstall_guisettings"></a>
@@ -236,9 +237,26 @@ $ #	を開き、「Congratulations!!!」のメッセージが現れていれば�
   * [Node.js言語の環境構築](https://docs.docker.com/language/nodejs/build-images/)  
   * [Python言語の環境構築](https://docs.docker.com/language/python/build-images/)  
   * [Go言語の環境構築](https://docs.docker.com/language/golang/build-images/)  
-  * [Java言語の環境構築](https://docs.docker.com/language/java/build-images/)  
-    * [Spring Boot Docker](https://spring.pleiades.io/guides/topicals/spring-boot-docker/)  
+  * [Java言語の環境構築](#javalanguageBuildimage)  
+    * 環境構築方法：[Spring Boot Docker](https://spring.pleiades.io/guides/topicals/spring-boot-docker/)  
   * [C#(.NET)言語の環境構築](https://docs.docker.com/language/dotnet/build-images/)  
+
+以下、私の環境。
+```terminal
+$ docker --version
+Docker version 20.10.24, build 297e128
+$
+```
+
+[Twitter@Docker](https://twitter.com/Docker/status/1432739340266913797)
+```text
+We're updating and extending our product subscriptions! New subscription tiers include Personal, Pro, Team, and Business. Details here: https://buff.ly/2Y4bHNM #Docker #Subscriptions
+```
+250名以上であり、年間売り上げ1千万ドル以上の組織の場合は、有料になるそうだ。  
+令和4年1月31日(月)までは無料枠で使えるようだ。  
+もちろん、私は[個人利用(Personal)](https://www.docker.com/blog/updating-product-subscriptions/)だ。  
+誰からも利用されないのは当然だと思ったが、何回かダウンロードされているようだ？  
+私がダウンロードしたのも回数に含まれる？  
 
 
 ---
@@ -253,23 +271,6 @@ ASIN：B089VZXX63
 出版社：日経BP  
 関連先URL：<https://shop.nikkeibp.co.jp/front/commodity/0000/279230/>  
 形式：単行本  
-
-以下、私の環境。
-```terminal
-$ docker --version
-Docker version 20.10.8, build 3967b7d
-$
-```
-
-[Twitter@Docker](https://twitter.com/Docker/status/1432739340266913797)
-```text
-We're updating and extending our product subscriptions! New subscription tiers include Personal, Pro, Team, and Business. Details here: https://buff.ly/2Y4bHNM #Docker #Subscriptions
-```
-250名以上であり、年間売り上げ1千万ドル以上の組織の場合は、有料になるそうだ。  
-令和4年1月31日(月)までは無料枠で使えるようだ。  
-もちろん、私は[個人利用(Personal)](https://www.docker.com/blog/updating-product-subscriptions/)です。  
-誰からも利用されないのは当然だと思ったが、何回かダウンロードされているようだ？  
-私がダウンロードしたのも回数に含まれる？  
 
 
 <!-- 目次部分(リンクになるところ) -->
@@ -2083,14 +2084,12 @@ WordPressコンテナの作成(コンテナ名：**wordpress-app**)
 |WORDPRESS\_DB\_NAME|接続データベース名|databaseWordpress|
 |WORDPRESS\_DB\_USER|データベース接続者名|[MySqlのユーザ名](#dockerCloudInfrastructure100007mysqlcontainercreate)|
 |WORDPRESS\_DB\_PASSWORD|接続者名に紐付くパスワード|[MySqlのパスワード](#dockerCloudInfrastructure100007mysqlcontainercreate)|
+
 ※書籍のMySQLコンテナ名間違っているよね(解説部分)。  
 正字：wordpress\_db  
 誤字：wordpress-db  
-どちらが正しいのか分からないが、~~最初の設定を正にするよね・・・きっと。~~
-後者を使うのが正しい。  
 
 ここでのワードプレスコンテナ作成時のDBホストに、MySQLコンテナ名を割り当てる必要がある。  
-その名前が後者で使っている。  
 ※要は、ワードプレスコンテナ作成時のDBホスト名は、MySQLコンテナ作成時の名前・ユーザ名・パスワードを一致させる必要があると言うこと。  
 
 <details><summary>失敗作業。</summary>
@@ -4028,6 +4027,7 @@ DockerホストとDockerコンテナ間でのファイルコピー様式：
 |----------|----|
 |`-a`・`--archive`|ユーザIDとグループIDを保ったままコピーする|
 |`-L`・`--follow-link`|コピー元のシンボリックリンクをたどる|
+
 ※システムファイルのコピーはできないため、標準入出力経由などの回避が必要。  
 
 [バックアップ方法](#dockerCloudInfrastructure100005backupoptionvolumesfrom)
@@ -6298,6 +6298,21 @@ DockerHubに登録する場合、公開と非公開を選べる。
 <a id="memo2999"></a>
 ### 個人メモ
 
+
+---
+<a id="javalanguageBuildimage"></a>
+## Build your Java image([Java言語の環境構築](https://docs.docker.com/language/java/build-images/))
+Java環境のために、以下の前提知識が必須となる。
+
+* 前提知識  
+  * 基本的な[Docker](https://docs.docker.com/get-started/overview/)の概念を理解している。  
+  * あなたは[Dockerfile](https://docs.docker.com/build/building/packaging/#dockerfile)形式に精通している。
+  * マシンで[BuildKit](https://docs.docker.com/build/buildkit/#getting-started)を有効にした。
+
+どれも分からない。  
+3番目のは初めて聞いた。  
+勉強したのが数年前なので、完全に忘れている。  
+どうしよう。  
 
 ---
 ーーー 最終行 ーーー
