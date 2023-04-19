@@ -842,9 +842,50 @@ public class GreetingController {
 greeting.htmlは、変更無し。  
 
 その結果、ブラウザには、**Hello, null!** が表示された。  
-意図したとおり・・・かな。  
+意図したとおり。  
+結局、どのような紐付きになっているのかまだ分からない。  
+
+1回目で完全なエラーになった理由は、単純に引き数名とは違う名前を使っていたのが原因かもしれない(そこはjavaゆえのエラーなのだろうと推測している)。  
 
 </details>
+
+> `name`パラメーターの値が`[Model](https://spring.pleiades.io/spring-framework/docs/current/javadoc-api/org/springframework/ui/Model.html)`オブジェクトに追加され、最終的にビューテンプレートからアクセスできるようになります。
+
+の説明に紐付くのだろうか。  
+
+以下、**/Users/asakunotomohiro/eclipse/eclipse-workspace/gs-serving-web-content/complete/src/main/java/com/example/servingwebcontent/ServingWebContentApplication.java**ファイル内容。
+```java
+package com.example.servingwebcontent;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class ServingWebContentApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(ServingWebContentApplication.class, args);
+    }
+
+}
+```
+これらについて説明はあるが、何を言っているのか分からない。  
+なぜXMLファイルの話が出てきたのだろう。  
+
+そして、**/Users/asakunotomohiro/eclipse/eclipse-workspace/gs-serving-web-content/complete/src/main/resources/static/index.html**にあるファイルが<http://localhost:8080>に紐付いており、ブラウザ上で、**Get your greeting [here](http://localhost:8080/greeting)** の文字が表示される。  
+```html
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Getting Started: Serving Web Content</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+</head>
+<body>
+    <p>Get your greeting <a href="/greeting">here</a></p>
+</body>
+</html>
+```
+
 
 <details><summary>参考文献</summary>
 
