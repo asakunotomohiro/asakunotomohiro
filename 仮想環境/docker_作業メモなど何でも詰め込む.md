@@ -309,6 +309,20 @@ Status: Downloaded newer image for docker/getting-started:latest
 $
 ```
 
+* 引数説明  
+  * `-d`：バックグラウンド実行。  
+  * `-p 80:80`：80ポート番号で動く。  
+    起動後：<http://localhost:80>にて、今回の立ち上げたDockerイメージをブラウザで確認できる。  <
+  * `docker/getting-started`：使用Dockerイメージの指定名。  
+
+ちなみに、上記のコマンドを短くすることもできる。  
+`docker run -dp 80:80 docker/getting-started`  
+
+上記のローカルURLを開いた場合、<http://localhost/tutorial/>に書き換わった。  
+まさに、いまネット接続で開いているものがそのままローカルで開ける(日本語化されず、英語のままだけど)。  
+
+DockerDesktopのImagesには、**docker/getting-started**という名前で表示されている(開けば、その末尾に**:latest**と言う文言が付く)。  
+
 
 ---
 <a name="docker1streferencebook"></a>
