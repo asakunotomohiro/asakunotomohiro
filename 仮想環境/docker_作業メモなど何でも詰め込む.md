@@ -389,7 +389,7 @@ $
 
 ここでやりたいことは、Node.jsで動作するシンプルなTodoリストマネージャを扱うことのようだ。  
 
-上記のディレクトリにいるまま、ファイルを作成する。
+上記のディレクトリにいる状態で、以下のファイルを作成する。
 以下、その作業。
 ```terminal
 $ pwd
@@ -411,6 +411,53 @@ $ cat -n Dockerfile
      7  EXPOSE 3000
 $
 ```
+これは、アプリケーション構築ファイルを作成したことになる。  
+
+以下、実際に構築をする。
+```terminal
+$ pwd
+/Users/asakunotomohiro/getting-started-master/app
+$ docker build -t getting-started .
+[+] Building 62.8s (13/13) FINISHED
+ => [internal] load build definition from Dockerfile                                                                             0.0s
+ => => transferring dockerfile: 186B                                                                                             0.0s
+ => [internal] load .dockerignore                                                                                                0.0s
+ => => transferring context: 2B                                                                                                  0.0s
+ => resolve image config for docker.io/docker/dockerfile:1                                                                       2.5s
+ => CACHED docker-image://docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14  0.0s
+ => [internal] load .dockerignore                                                                                                0.0s
+ => [internal] load build definition from Dockerfile                                                                             0.0s
+ => [internal] load metadata for docker.io/library/node:18-alpine                                                                3.4s
+ => [1/4] FROM docker.io/library/node:18-alpine@sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61          7.9s
+ => => resolve docker.io/library/node:18-alpine@sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61          0.0s
+ => => sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61 1.43kB / 1.43kB                                   0.0s
+ => => sha256:46f34dda633f5708462f6d6ee7ef829535bd0ee04b82cbe28dcccb5df74b3eb1 1.16kB / 1.16kB                                   0.0s
+ => => sha256:a966e12937d2cdbf1cf501f972673875426566c53820a3fe54c2a15b0ad93639 6.50kB / 6.50kB                                   0.0s
+ => => sha256:762c2470eea4dfd0e37925b903f27172a7b89fd8b11bb8cf61554941c3293636 47.28MB / 47.28MB                                 6.9s
+ => => sha256:fefc7d195eee885e1f309ca2b5eff078b537b766f6bd949f8eb69fe895088821 2.41MB / 2.41MB                                   5.3s
+ => => sha256:06fc22ed341f1d0c400e6972828f8731f3544007cda80ea1d333fe15acf0a28b 448B / 448B                                       1.8s
+ => => extracting sha256:762c2470eea4dfd0e37925b903f27172a7b89fd8b11bb8cf61554941c3293636                                        0.8s
+ => => extracting sha256:fefc7d195eee885e1f309ca2b5eff078b537b766f6bd949f8eb69fe895088821                                        0.1s
+ => => extracting sha256:06fc22ed341f1d0c400e6972828f8731f3544007cda80ea1d333fe15acf0a28b                                        0.0s
+ => [internal] load build context                                                                                                0.1s
+ => => transferring context: 4.60MB                                                                                              0.0s
+ => [2/4] WORKDIR /app                                                                                                           0.1s
+ => [3/4] COPY . .                                                                                                               0.0s
+ => [4/4] RUN yarn install --production                                                                                          7.9s
+ => exporting to image                                                                                                           0.6s
+ => => exporting layers                                                                                                          0.6s
+ => => writing image sha256:05391e87fdca3727e1a1c4ec6dc2b5025fd2bebacdae0de3fc6b0464cff1e066                                     0.0s
+ => => naming to docker.io/library/getting-started                                                                               0.0s
+$ ll
+total 304
+-rw-r--r--  1 asakunotomohiro  staff     142  4 19 16:53 Dockerfile
+-rw-rw-r--@ 1 asakunotomohiro  staff     645  1 10 05:00 package.json
+drwxrwxr-x@ 4 asakunotomohiro  staff     128  1 10 05:00 spec/
+drwxrwxr-x@ 6 asakunotomohiro  staff     192  1 10 05:00 src/
+-rw-rw-r--@ 1 asakunotomohiro  staff  147266  1 10 05:00 yarn.lock
+$
+```
+何だか、[過去作業](#dockerinstall_operationconfirmationwork)と同じ結果になるとか？  
 
 
 ---
