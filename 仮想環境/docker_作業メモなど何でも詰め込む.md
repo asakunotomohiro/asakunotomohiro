@@ -322,6 +322,72 @@ $
 まさに、いまネット接続で開いているものがそのままローカルで開ける(日本語化されず、英語のままだけど)。  
 
 DockerDesktopのImagesには、**docker/getting-started**という名前で表示されている(開けば、その末尾に**:latest**と言う文言が付く)。  
+チュートリアル説明には、コンテナを開くことで、自動的に名前が付くことになっているのだが、そもそも今回取得したイメージが表示されない。  
+
+
+<a id="LearnBasicsDocker_sampleget"></a>
+### サンプル取得。
+上記の作業とどのように関わるのか分からず、上記の作業が結局何だったのか全く説明がなかった。  
+それはさておき、[getting-started](https://github.com/docker/getting-started/tree/master)の中身を取得する必要がある(本当に上記の作業は何だったんだ？)。  
+
+その中身。
+```terminal
+$ ll
+total 72
+-rw-rw-r--@ 1 asakunotomohiro  staff   1183  1 10 05:00 Dockerfile
+-rw-rw-r--@ 1 asakunotomohiro  staff  11356  1 10 05:00 LICENSE
+-rw-rw-r--@ 1 asakunotomohiro  staff   1695  1 10 05:00 README.md
+drwxrwxr-x@ 6 asakunotomohiro  staff    192  1 10 05:00 app/	←☆ここに移動。
+-rwxr-xr-x@ 1 asakunotomohiro  staff    253  1 10 05:00 build.sh*
+-rw-rw-r--@ 1 asakunotomohiro  staff    167  1 10 05:00 docker-compose.yml
+drwxrwxr-x@ 7 asakunotomohiro  staff    224  1 10 05:00 docs/
+-rw-rw-r--@ 1 asakunotomohiro  staff   1995  1 10 05:00 mkdocs.yml
+-rw-rw-r--@ 1 asakunotomohiro  staff    105  1 10 05:00 requirements.txt
+$ cd app
+$ ll
+total 296
+-rw-rw-r--@ 1 asakunotomohiro  staff     645  1 10 05:00 package.json	←☆このファイルの中身を確認する。
+drwxrwxr-x@ 4 asakunotomohiro  staff     128  1 10 05:00 spec/
+drwxrwxr-x@ 6 asakunotomohiro  staff     192  1 10 05:00 src/
+-rw-rw-r--@ 1 asakunotomohiro  staff  147266  1 10 05:00 yarn.lock
+$ cat package.json
+{
+  "name": "101-app",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": {
+    "prettify": "prettier -l --write \"**/*.js\"",
+    "test": "jest",
+    "dev": "nodemon src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mysql2": "^2.3.3",
+    "sqlite3": "^5.1.2",
+    "uuid": "^9.0.0",
+    "wait-port": "^1.0.4"
+  },
+  "resolutions": {
+    "ansi-regex": "5.0.1"
+  },
+  "prettier": {
+    "trailingComma": "all",
+    "tabWidth": 4,
+    "useTabs": false,
+    "semi": true,
+    "singleQuote": true
+  },
+  "devDependencies": {
+    "jest": "^29.3.1",
+    "nodemon": "^2.0.20",
+    "prettier": "^2.7.1"
+  }
+}
+$
+```
+
+ここでやりたいことは、Node.jsで動作するシンプルなTodoリストマネージャを扱うことのようだ。  
 
 
 ---
