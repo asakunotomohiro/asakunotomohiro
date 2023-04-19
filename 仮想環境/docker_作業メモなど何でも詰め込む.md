@@ -54,12 +54,12 @@ Rosetta2のインストール(`softwareupdate --install-rosetta`)が別途必要
   * TCPストリームがハーフクローズ(half-closed)した場合に(稀に)データ欠損が発生するようだ。  
     どういう意味なのか全く分からない。  
 
-ARM64アーキテクチャー向けが何か分からないが、[Xbyak_aarch64](https://github.com/fujitsu/xbyak_aarch64)とは無関係？  
+ARM64アーキテクチャー向けが何か分からないが、[Xbyak\_aarch64](https://github.com/fujitsu/xbyak_aarch64)とは無関係？  
 
 <a name="dockerinstall_dmginstall"></a>
 **Docker.dmg**から普通にインストールする。  
-コマンドラインからできるようだが、わざわざ**dmg**ファイルがあるなかで、そんなやり方を選んで導入しようと思わない。  
-しかし、アンインストールする時に、アプリケーションが動かない場合に限り、コマンドラインから強制的に消すことはあるかもしれない(通常ないけど)。  
+[コマンドライン](https://docs.docker.jp/desktop/install/mac-install.html#id6)からできるようだが、わざわざ**dmg**ファイルがあるなかで、そんなやり方を選んで導入しようと思わない。  
+しかし、[アンインストール](https://docs.docker.jp/desktop/install/mac-install.html#docker-desktop)する時に、アプリケーションが動かない場合に限り、コマンドラインから強制的に消すことはあるかもしれない(通常ないけど)。  
 
 <a name="dockerinstall_guiup"></a>
 * インストール直後の起動画面説明。  
@@ -273,6 +273,16 @@ We're updating and extending our product subscriptions! New subscription tiers i
 <a id="LearnBasicsDocker"></a>
 ## 基礎学習
 ドッカーのチュートリアル開始。  
+
+当たり前だが、**Docker Desktop**を起動しておくこと。  
+以下、起動せずにコマンド実行した結果。
+```terminal
+$ docker run -d -p 80:80 docker/getting-started
+docker: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?.
+See 'docker run --help'.
+$
+```
+エラーになる。  
 
 
 ---
