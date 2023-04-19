@@ -322,7 +322,11 @@ $
 まさに、いまネット接続で開いているものがそのままローカルで開ける(日本語化されず、英語のままだけど)。  
 
 DockerDesktopのImagesには、**docker/getting-started**という名前で表示されている(開けば、その末尾に**:latest**と言う文言が付く)。  
-チュートリアル説明には、コンテナを開くことで、自動的に名前が付くことになっているのだが、そもそも今回取得したイメージが表示されない。  
+チュートリアル説明には、DockerDesktopのContainersを開くことで、自動的に名前が付くとのこと(今回は**infallible_meninsky**だった)。  
+
+* 作業手順  
+  1. [サンプル取得](#LearnBasicsDocker_sampleget)  
+  1. [アプリケーション コンテナの起動](#LearnBasicsDocker_applistartup)  
 
 
 <a id="LearnBasicsDocker_sampleget"></a>
@@ -496,6 +500,71 @@ $ docker run -dp 3000:3000 getting-started	←☆実際の起動。
 $
 ```
 **Docker Desktop**のImagesにて、ステータスが、**Unused**から**In use**に変わった。  
+
+ブラウザ上で、<http://localhost:3000>を開く。  
+そうすることで、入力ボックス(**New Item**)・ボタン(**Add Item**)・状況説明(**No items yet! Add one above!**)の3種類が画面に現れる(あまりにも質素なので、エラーかと思ってしまった)。  
+DockerDesktopのContainersを開くことで、(今回は)**vigorous_volhard**という名前が確認できる(ここでのステータスは、**Running**になっている)。  
+
+
+<a id="LearnBasicsDocker_applirefurbishment"></a>
+### アプリケーションの更新。
+ここでは、状況説明の文言を変更する。  
+変更前：No items yet! Add one above!  
+変更後：You have no todo items yet! Add one above!  
+
+以下、ファイルの確認。
+```terminal
+$ pwd
+/Users/asakunotomohiro/getting-started-master/app/src/static/js
+$ ll
+total 2888
+-rw-rw-r--@ 1 asakunotomohiro  staff    5371  1 10 05:00 app.js	←☆このファイルを編集する。
+-rw-rw-r--@ 1 asakunotomohiro  staff  791236  1 10 05:00 babel.min.js
+-rw-rw-r--@ 1 asakunotomohiro  staff  545877  1 10 05:00 react-bootstrap.js
+-rw-rw-r--@ 1 asakunotomohiro  staff  108002  1 10 05:00 react-dom.production.min.js
+-rw-rw-r--@ 1 asakunotomohiro  staff   12682  1 10 05:00 react.production.min.js
+$ vi +56 app.js
+$
+```
+変更前の文字列で検索し、変更後の文字列で置き換えればいい(56行目が検索にかかる)。  
+
+編集後は、コンパイルを掛ける・・・という表現は語弊がある？  
+しかし、構築だからコンパイルでもずれていないと思うのだが・・・。  
+コマンド：`docker build -t getting-started .`  
+以下、その作業。
+```terminal
+$ docker build -t getting-started .	←☆ディレクトリを移動したため、エラーになった。
+[+] Building 0.0s (1/2)
+
+ => [internal] load build definition from Dockerfile           0.0s
+ => => transferring dockerfile: 2B                             0.0s
+failed to solve with frontend dockerfile.v0: failed to read dockerfile: open /var/lib/docker/tmp/buildkit-mount2299113006/Dockerfile: no such file or directory
+$ pwd
+/Users/asakunotomohiro/getting-started-master/app/src/static/js
+$ docker build -t getting-started ../../..	←☆Dockerfileがある場所を指定して、再実行。
+[+] Building 30.1s (13/13) FINISHED
+
+ => [internal] load build definition from Dockerfile                                                                             0.0s
+ => => transferring dockerfile: 186B                                                                                             0.0s
+ => [internal] load .dockerignore                                                                                                0.0s
+ => => transferring context: 2B                                                                                                  0.0s
+ => resolve image config for docker.io/docker/dockerfile:1                                                                       2.5s
+ => CACHED docker-image://docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14  0.0s
+ => [internal] load .dockerignore                                                                                                0.0s
+ => [internal] load build definition from Dockerfile                                                                             0.0s
+ => [internal] load metadata for docker.io/library/node:18-alpine                                                                1.8s
+ => [1/4] FROM docker.io/library/node:18-alpine@sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61          0.0s
+ => [internal] load build context                                                                                                0.1s
+ => => transferring context: 4.60MB                                                                                              0.0s
+ => CACHED [2/4] WORKDIR /app                                                                                                    0.0s
+ => [3/4] COPY . .                                                                                                               0.0s
+ => [4/4] RUN yarn install --production                                                                                          4.8s
+ => exporting to image                                                                                                           0.6s
+ => => exporting layers                                                                                                          0.6s
+ => => writing image sha256:0c69ac85f5a08c8e0132c449a288583a4128985ab3dff8fd1c840bf5d316e0a4                                     0.0s
+ => => naming to docker.io/library/getting-started                                                                               0.0s
+$
+```
 
 
 ---
