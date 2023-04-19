@@ -511,6 +511,8 @@ DockerDesktopのContainersを開くことで、(今回は)**vigorous_volhard**�
 ここでは、状況説明の文言を変更する。  
 変更前：No items yet! Add one above!  
 変更後：You have no todo items yet! Add one above!  
+※今回の作業で、ブラウザからtodoリストマネージャに何かを登録しておく。  
+そして、作業完了後に、その追加分が消えていることを確認すること(本来消えてほしくないが、その回避方法を知らない)。  
 
 以下、ファイルの確認。
 ```terminal
@@ -581,14 +583,14 @@ $
 * 削除手順(2種類)  
   * 1種類目：コマンドライン上で実施する。  
     1. 動いているコンテナの確認：`docker ps`  
-    1. 動いているコンテナの停止：`docker stop vigorous_volhard`	←☆引数は、コンテナID。  
-    1. 停止したコンテナの削除：`docker rm vigorous_volhard`  
+    1. 動いているコンテナの停止：`docker stop [コンテナID]`  
+    1. 停止したコンテナの削除：`docker rm [コンテナID]`  
   * 2種類目：GUI上で実施する。  
-    1. DockerDesktopのContainers画面を開く。  
+    1. DockerDesktop画面のContainersタブ(?)を選択。  
     1. 削除したいコンテナを目視確認する。  
-    1. その右側にゴミマークおよびマウスホーバに**Delete**が現れている。  
+    1. その右側にゴミマークおよびマウスホバー時に**Delete**が現れる。  
     1. それをクリックすることで削除できる。  
-       実際には、**Delete container?**ダイアログが出てくるため、**Delete forever**ボタンをクリックすることで消える。  
+       実際には、**Delete container?**ダイアログが出てくるため、**Delete forever**ボタンをクリック後、消える。  
 
 以下、コマンドライン上での作業記録。
 ```terminal
@@ -611,6 +613,21 @@ $
 プロセスIDを引数に渡すことで削除まで作業できる。  
 また、強制フラグ(`-f`)を付けることにより、上記の停止と削除を1度で済ますことができる。  
 コマンド：`docker rm -f [コンテナID]`  
+
+既存のコンテナを削除したことで、再構築後のコンテナを改めて起動する。
+```terminal
+$ docker run -dp 3000:3000 getting-started
+1e7aa7205e8bfd286253b485ab24cb0d7e3b73acedb277ef131ebc85642dfc9f
+$ echo $?
+0
+$
+```
+DockerDesktopのContainersには、今回起動したコンテナとして、**magical_galileo**という名前のコンテナが鎮座した。  
+そして、<http://localhost:3000>を開いているブラウザを更新することで、状況説明の文言変更が確認できる。  
+文言：**You have no todo items yet! Add one above!**  
+
+事前に知っていれば試せたのだが、今更ながらブラウザ上で登録したデータは消えているようだ。  
+TODO: チュートリアルをやり直したときに確認する。  
 
 
 ---
