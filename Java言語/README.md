@@ -889,8 +889,7 @@ public class ServingWebContentApplication {
 ここまでの作業にて、[Springを使用してWebページ開発](https://spring.pleiades.io/guides/gs/serving-web-content/#initial)ができたことになる。  
 何の実感もわかないが・・・。  
 
-この1時間ちょっとの作業を終えるために、環境構築に十数倍の時間を使ったという・・・。  
-アホだよね。  
+次の段階は[Spring Boot アプリケーションの構築](https://spring.pleiades.io/guides/gs/spring-boot/)のようだが、私が知りたかったのはBootではないため、作業はここまでとする。  
 
 
 <details><summary>参考文献</summary>
