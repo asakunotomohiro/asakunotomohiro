@@ -240,6 +240,8 @@ $
     * [IntelliJ IDEA](https://spring.pleiades.io/guides/gs/intellij-idea/)  
     * [VSCode](https://spring.pleiades.io/guides/gs/guides-with-vscode/)  
 
+<details><summary>IDE(Spring Tools 4 for Eclipse)利用失敗。</summary>
+
 今回は、[Spring Tools 4 for Eclipse](https://spring.io/tools)を使う。  
 当たり前だが、これだけでは、
 **'Import Getting Started Content' has encounterd a proble. BindException: Can't assign requested address**
@@ -272,6 +274,10 @@ $ brew list gradle
 Error: No such keg: /opt/homebrew/Cellar/gradle
 $
 ```
+
+</details>
+
+以下、事前にインストールしておくこと。  
 
 <details><summary>グラドルインストール。</summary>
 
@@ -408,10 +414,10 @@ $
 
 </details>
 
-<details><summary>グラドルプロセス起動。</summary>
+<details><summary>グラドルプロセス起動方法不明。</summary>
 
 上記インストールをするだけではエラーを解消できない。  
-しかし、グラドルを起動する方法が分からない。  
+そして、グラドルを起動する方法も分からない。  
 
 以下、環境変数上でのステータス確認。
 ```terminal
@@ -460,58 +466,6 @@ $
 
 上記の方法ではエラーのままになっていたため、[`clone`コマンド](https://spring.pleiades.io/guides/gs/serving-web-content/)にて作業を進める。
 
-<details><summary>cloneコマンド。</summary>
-
-```terminal
-$ git clone https://github.com/spring-guides/gs-serving-web-content.git
-Cloning into 'gs-serving-web-content'...
-remote: Enumerating objects: 1242, done.
-remote: Counting objects: 100% (92/92), done.
-remote: Compressing objects: 100% (48/48), done.
-remote: Total 1242 (delta 54), reused 78 (delta 41), pack-reused 1150
-Receiving objects: 100% (1242/1242), 1.13 MiB | 4.32 MiB/s, done.
-Resolving deltas: 100% (776/776), done.
-$ cd gs-serving-web-content
-$ ll
-total 72
-drwxr-xr-x   3 asakunotomohiro  staff     96  4 18 18:04 test/
-drwxr-xr-x  12 asakunotomohiro  staff    384  4 18 18:04 initial/
-drwxr-xr-x  12 asakunotomohiro  staff    384  4 18 18:04 complete/
--rw-r--r--   1 asakunotomohiro  staff   9138  4 18 18:04 README.adoc
--rw-r--r--   1 asakunotomohiro  staff    105  4 18 18:04 LICENSE.writing.txt
--rw-r--r--   1 asakunotomohiro  staff  11360  4 18 18:04 LICENSE.txt
--rw-r--r--   1 asakunotomohiro  staff   1106  4 18 18:04 Jenkinsfile
--rw-r--r--   1 asakunotomohiro  staff    133  4 18 18:04 CONTRIBUTING.adoc
-$ cd initial
-$ ll
-total 88
-drwxr-xr-x  4 asakunotomohiro  staff   128  4 18 18:04 src/
--rw-r--r--  1 asakunotomohiro  staff    41  4 18 18:04 settings.gradle
--rw-r--r--  1 asakunotomohiro  staff  1590  4 18 18:04 pom.xml
--rwxr-xr-x  1 asakunotomohiro  staff  6301  4 18 18:04 mvnw.cmd*
--rwxr-xr-x  1 asakunotomohiro  staff  9895  4 18 18:04 mvnw*
--rw-r--r--  1 asakunotomohiro  staff  2763  4 18 18:04 gradlew.bat
--rwxr-xr-x  1 asakunotomohiro  staff  8070  4 18 18:04 gradlew*
-drwxr-xr-x  3 asakunotomohiro  staff    96  4 18 18:04 gradle/
--rw-r--r--  1 asakunotomohiro  staff   560  4 18 18:04 build.gradle
-$
-```
-このディレクトリをEclipseで読み込む。  
-そして、Eclipseの`eclipse/eclipse-workspace/gs-serving-web-content/complete/src/main/java/com/example/servingwebcontent/GreetingController.java`に対して、コンパイルを掛ける(実際には、コンパイルというのか分からないが、javaファイルに対してなので間違ってはないだろう)。  
-
-* コンパイル手順  
-  1. メニュー---\>**Run**---\>**Run Configurations...**  
-  1. 左ペイン---\>**Java Application**  
-  1. **Main**タブ---\>**Project:**---\>**Browse...**クリック  
-  1. **complete**ディレクトリを選び、確定。  
-  1. 同画面(**Run Configurations**)---\>Mainタブ---\>**Main Class:**---\>**Search...**クリック  
-  1. **Select Main Type**画面にて、**ServingWebContentApplication - com.example.servingwebcontent**を選び、確定。  
-     入力後画面に**com.example.servingwebcontent.ServingWebContentApplication**が入力されていること。  
-  1. **Run**ボタンクリック(コンパイル完了)。  
-  1. ブラウザ上のURL欄に、<http://localhost:8080/greeting>を入力後、確定。  
-  1. **Hello, World!**が表示されれば動作確認完了。  
-
-</details>
 
 <details><summary>エラー解消できず。</summary>
 
@@ -617,7 +571,7 @@ $
 
 </details>
 
-<details><summary>通常のEclipseから導入。</summary>
+<details><summary>通常のEclipseからの導入も失敗。</summary>
 
 * インストール手順  
   1. メニュー---\>Help---\>Eclipse Marketplace...  
@@ -729,8 +683,54 @@ Caused by: java.net.BindException: Can't assign requested address
 	... 29 more
 ```
 
-
 </details>
+
+以下、cloneコマンドを利用した作業。
+```terminal
+$ git clone https://github.com/spring-guides/gs-serving-web-content.git
+Cloning into 'gs-serving-web-content'...
+remote: Enumerating objects: 1242, done.
+remote: Counting objects: 100% (92/92), done.
+remote: Compressing objects: 100% (48/48), done.
+remote: Total 1242 (delta 54), reused 78 (delta 41), pack-reused 1150
+Receiving objects: 100% (1242/1242), 1.13 MiB | 4.32 MiB/s, done.
+Resolving deltas: 100% (776/776), done.
+$ cd gs-serving-web-content/initial
+$ ll
+total 88
+drwxr-xr-x  4 asakunotomohiro  staff   128  4 18 18:04 src/
+-rw-r--r--  1 asakunotomohiro  staff    41  4 18 18:04 settings.gradle
+-rw-r--r--  1 asakunotomohiro  staff  1590  4 18 18:04 pom.xml
+-rwxr-xr-x  1 asakunotomohiro  staff  6301  4 18 18:04 mvnw.cmd*
+-rwxr-xr-x  1 asakunotomohiro  staff  9895  4 18 18:04 mvnw*
+-rw-r--r--  1 asakunotomohiro  staff  2763  4 18 18:04 gradlew.bat
+-rwxr-xr-x  1 asakunotomohiro  staff  8070  4 18 18:04 gradlew*
+drwxr-xr-x  3 asakunotomohiro  staff    96  4 18 18:04 gradle/
+-rw-r--r--  1 asakunotomohiro  staff   560  4 18 18:04 build.gradle
+$
+```
+このディレクトリをEclipseで読み込む。  
+そして、Eclipseの`eclipse/eclipse-workspace/gs-serving-web-content/complete/src/main/java/com/example/servingwebcontent/GreetingController.java`に対して、コンパイルを掛ける(実際には、コンパイルというのか分からないが、javaファイルに対してなので間違ってはないだろう)。  
+
+* コンパイル手順  
+  1. メニュー---\>**Run**---\>**Run Configurations...**  
+  1. 左ペイン---\>**Java Application**  
+  1. **Main**タブ---\>**Project:**---\>**Browse...** クリック  
+  1. **complete**ディレクトリを選び、確定。  
+  1. 同画面(**Run Configurations**)---\>Mainタブ---\>**Main Class:**---\>**Search...** クリック  
+  1. **Select Main Type**画面にて、**ServingWebContentApplication - com.example.servingwebcontent**を選び、確定。  
+     入力後画面に**com.example.servingwebcontent.ServingWebContentApplication**が入力されていること。  
+  1. **Run**ボタンクリック(コンパイル完了)。  
+  1. ブラウザ上のURL欄に、<http://localhost:8080/greeting>を入力後、確定。  
+  1. **Hello, World!** が表示されれば動作確認完了。  
+
+* 別の確認手順  
+  * URLの引数に任意の文字を渡し、**World**の文字を書き換える。  
+  1. URLを<http://localhost:8080/greeting?name=User>とする。  
+  * そうすることにより、**Hello, User!** がブラウザ上に表示される。  
+  1. <http://localhost:8080/greeting?name=asakunotomohiro>であれば、**Hello, asakunotomohiro!** が表示される。  
+
+ここまでが最低限の環境構築手順になる。  
 
 <details><summary>参考文献</summary>
 
