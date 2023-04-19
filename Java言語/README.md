@@ -774,6 +774,51 @@ public class GreetingController {
 上記をコンパイルした結果、ブラウザには、**Hello, World!** の表記がなされた。  
 ※理解できておらず。  
 
+<details><summary>javaファイルの書き換え再挑戦。</summary>
+
+以下、GreetingController.java
+```java
+package com.example.servingwebcontent;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+@Controller
+public class GreetingController {
+
+	@GetMapping("/greeting")
+	public String greeting(@RequestParam(name="hoge", required=false, defaultValue="World") String name, Model model) {	←☆ここだ、えnameをhogeに変更。
+		model.addAttribute("name", name);
+		return "greeting";
+	}
+
+}
+```
+
+以下、greeting.html
+```html
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Getting Started: Serving Web Content</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+</head>
+<body>
+    <p th:text="'Hello, ' + ${name} + '!'" />	←☆nameのまま。
+</body>
+</html>
+```
+
+しかし、普通にブラウザに**Hello, World!** の文字が表示されている。  
+どのようなつながりがあるのか全く分からない。  
+
+javaファイルでは、nameとhogeの組み合わせで、どのように紐付いているつもりなのだろう。  
+
+
+</details>
+
 <details><summary>参考文献</summary>
 
 #### 日本語解説サイト
