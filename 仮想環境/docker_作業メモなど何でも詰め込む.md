@@ -584,32 +584,33 @@ $
     1. 動いているコンテナの停止：`docker stop vigorous_volhard`	←☆引数は、コンテナID。  
     1. 停止したコンテナの削除：`docker rm vigorous_volhard`  
   * 2種類目：GUI上で実施する。  
+    1. DockerDesktopのContainers画面を開く。  
+    1. 削除したいコンテナを目視確認する。  
+    1. その右側にゴミマークおよびマウスホーバに**Delete**が現れている。  
+    1. それをクリックすることで削除できる。  
+       実際には、**Delete container?**ダイアログが出てくるため、**Delete forever**ボタンをクリックすることで消える。  
 
 以下、コマンドライン上での作業記録。
 ```terminal
 $ docker ps	←☆プロセス確認。
-CONTAINER ID   IMAGE                    COMMAND                  CREATED          STATUS         PORTS                    NAMES
-85d3cac0b1e9   getting-started          "docker-entrypoint.s…"   20 minutes ago   Up 7 seconds   0.0.0.0:3000->3000/tcp   recursing_bhabha	←☆これを削除する。
-14a9b1949de5   docker/getting-started   "/docker-entrypoint.…"   7 hours ago      Up 7 hours     0.0.0.0:80->80/tcp       infallible_meninsky
-$ docker stop 85d3cac0b1e9	←☆プロセス停止。
-85d3cac0b1e9
+CONTAINER ID   IMAGE                    COMMAND                  CREATED       STATUS       PORTS                    NAMES
+7b981bf9b992   05391e87fdca             "docker-entrypoint.s…"   6 hours ago   Up 6 hours   0.0.0.0:3000->3000/tcp   vigorous_volhard	←☆これを削除する。
+14a9b1949de5   docker/getting-started   "/docker-entrypoint.…"   7 hours ago   Up 7 hours   0.0.0.0:80->80/tcp       infallible_meninsky
+$ docker stop 7b981bf9b992	←☆プロセス停止。
+7b981bf9b992
 $ docker ps
 CONTAINER ID   IMAGE                    COMMAND                  CREATED       STATUS       PORTS                NAMES
 14a9b1949de5   docker/getting-started   "/docker-entrypoint.…"   7 hours ago   Up 7 hours   0.0.0.0:80->80/tcp   infallible_meninsky
-$ docker rm 85d3cac0b1e9	←☆コンテナ削除。
-85d3cac0b1e9
+$ docker rm 7b981bf9b992	←☆コンテナ削除。
+7b981bf9b992
 $ docker ps
 CONTAINER ID   IMAGE                    COMMAND                  CREATED       STATUS       PORTS                NAMES
 14a9b1949de5   docker/getting-started   "/docker-entrypoint.…"   7 hours ago   Up 7 hours   0.0.0.0:80->80/tcp   infallible_meninsky
 $
 ```
-間違えた。  
-コンテナ名ではなく、プロセスIDを引数に渡すんだった。  
-だからGUI上でのステータス表記がおかしいのかもしれない。  
-あぁ下手こいたぁ〜。  
-
-と言うことで、やり直したことで、問題なく削除できた。  
-GUI上からも完全に削除されている(ステータスどころの話ではない)。  
+プロセスIDを引数に渡すことで削除まで作業できる。  
+また、強制フラグ(`-f`)を付けることにより、上記の停止と削除を1度で済ますことができる。  
+コマンド：`docker rm -f [コンテナID]`  
 
 
 ---
