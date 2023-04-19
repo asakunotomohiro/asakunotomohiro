@@ -389,6 +389,29 @@ $
 
 ここでやりたいことは、Node.jsで動作するシンプルなTodoリストマネージャを扱うことのようだ。  
 
+上記のディレクトリにいるまま、ファイルを作成する。
+以下、その作業。
+```terminal
+$ pwd
+/Users/asakunotomohiro/getting-started-master/app
+$ ll
+total 296
+-rw-rw-r--@ 1 asakunotomohiro  staff     645  1 10 05:00 package.json
+drwxrwxr-x@ 4 asakunotomohiro  staff     128  1 10 05:00 spec/
+drwxrwxr-x@ 6 asakunotomohiro  staff     192  1 10 05:00 src/
+-rw-rw-r--@ 1 asakunotomohiro  staff  147266  1 10 05:00 yarn.lock
+$ vi Dockerfile	←☆このファイルを新規作成する(中身は以下)。
+$ cat -n Dockerfile
+     1  # syntax=docker/dockerfile:1
+     2  FROM node:18-alpine
+     3  WORKDIR /app
+     4  COPY . .
+     5  RUN yarn install --production
+     6  CMD ["node", "src/index.js"]
+     7  EXPOSE 3000
+$
+```
+
 
 ---
 <a name="docker1streferencebook"></a>
