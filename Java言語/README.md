@@ -625,8 +625,39 @@ This application has no explicit mapping for /error, so you are seeing this as a
 Wed Apr 19 09:46:01 JST 2023
 There was an unexpected error (type=Internal Server Error, status=500).
 Unresolved compilation problem: The attribute hoge is undefined for the annotation type RequestParam
-java.lang.Error: Unresolved compilation problem: 
+java.lang.Error: Unresolved compilation problem:
+    The attribute hoge is undefined for the annotation type RequestParam
+
+    at com.example.servingwebcontent.GreetingController.greeting(GreetingController.java:12)
+　　　・
+　　　・
+　　　・
+    at java.base/java.lang.Thread.run(Thread.java:833)
+```
+javaファイルを編集保存直後に、勝手にコンパイルが走るのは便利なのか迷惑なのか・・・。  
+
+> `GreetingController`は[`View`](https://spring.pleiades.io/spring-framework/docs/current/javadoc-api/org/springframework/web/servlet/View.html)(この場合は`greeting`)の名前を返すことにより、`/greeting`のGETリクエストを処理します。
+
+のことだと思うのだが、何を言っているのか全く理解できない。  
+
+今度は、上記2カ所を書き換えた(以下、変更後)。  
+```java
+    public String greeting(@RequestParam(hoge="name", required=false, defaultValue="World") String name, Model model) {
+        model.addAttribute("name", hoge);
+```
+どちらも**name**タグを**hoge**に変更。  
+その結果、ブラウザには、以下のエラーが表示された。
+```text
+Whitelabel Error Page
+
+This application has no explicit mapping for /error, so you are seeing this as a fallback.
+
+Wed Apr 19 09:59:44 JST 2023
+There was an unexpected error (type=Internal Server Error, status=500).
+Unresolved compilation problems: The attribute hoge is undefined for the annotation type RequestParam hoge cannot be resolved to a variable
+java.lang.Error: Unresolved compilation problems: 
 	The attribute hoge is undefined for the annotation type RequestParam
+	hoge cannot be resolved to a variable
 
 	at com.example.servingwebcontent.GreetingController.greeting(GreetingController.java:12)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
@@ -680,11 +711,13 @@ java.lang.Error: Unresolved compilation problem:
 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
 	at java.base/java.lang.Thread.run(Thread.java:833)
 ```
-javaファイルを編集保存直後に、勝手にコンパイルが走るのは便利なのか迷惑なのか・・・。  
+HTMLで受け取るべき文字列がjavaから渡されないからだと思うのだが、こんなエラーになるものなのか!?  
+そもそもの認識も合っているか分からないのだが・・・。  
 
-> `GreetingController`は[`View`](https://spring.pleiades.io/spring-framework/docs/current/javadoc-api/org/springframework/web/servlet/View.html)(この場合は`greeting`)の名前を返すことにより、`/greeting`のGETリクエストを処理します。
+このエラーは、
+> [@RequestParam](https://spring.pleiades.io/spring-framework/docs/current/javadoc-api/org/springframework/web/bind/annotation/RequestParam.html)は、クエリ文字列パラメーター`name`の値を`greeting()`メソッドの`name`パラメーターにバインドします。
 
-のことだと思うのだが、何を言っているのか全く理解できない。  
+のことに紐付いているからだと思っているが・・・何を言っているのか分からない。  
 
 <details><summary>参考文献</summary>
 
