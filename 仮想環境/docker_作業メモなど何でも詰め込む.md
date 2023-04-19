@@ -327,6 +327,14 @@ DockerDesktopのImagesには、**docker/getting-started**という名前で表�
 * 作業手順  
   1. [サンプル取得](#LearnBasicsDocker_sampleget)  
   1. [アプリケーション コンテナの起動](#LearnBasicsDocker_applistartup)  
+  1. [アプリケーションの更新](#LearnBasicsDocker_applirefurbishment)  
+  1. [アプリケーションの共有](#LearnBasicsDocker_applisharing)  
+  1. [DBの保持](#LearnBasicsDocker_dbretention)  
+  1. [バインドマウントの使用](#LearnBasicsDocker_bindmount)  
+  1. [複数コンテナのアプリ](#LearnBasicsDocker_containersappli)  
+  1. [DockerComposeを使う](#LearnBasicsDocker_usedockercompose)  
+  1. [イメージ構築のベストプラクティス](#LearnBasicsDocker_imagebuildingbestpractices)  
+  1. [次にすること](#LearnBasicsDocker_whatnext)  
 
 
 <a id="LearnBasicsDocker_sampleget"></a>
@@ -628,6 +636,34 @@ DockerDesktopのContainersには、今回起動したコンテナとして、**m
 
 事前に知っていれば試せたのだが、今更ながらブラウザ上で登録したデータは消えているようだ。  
 TODO: チュートリアルをやり直したときに確認する。  
+
+
+<a id="LearnBasicsDocker_applisharing"></a>
+### アプリケーションの共有
+
+
+<a id="LearnBasicsDocker_dbretention"></a>
+### DBの保持
+
+
+<a id="LearnBasicsDocker_bindmount"></a>
+### バインドマウントの使用
+
+
+<a id="LearnBasicsDocker_containersappli"></a>
+### 複数コンテナのアプリ
+
+
+<a id="LearnBasicsDocker_usedockercompose"></a>
+### DockerComposeを使う
+
+
+<a id="LearnBasicsDocker_imagebuildingbestpractices"></a>
+### イメージ構築のベストプラクティス
+
+
+<a id="LearnBasicsDocker_whatnext"></a>
+### 次にすること
 
 
 ---
