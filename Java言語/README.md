@@ -459,7 +459,7 @@ $
 
 <a name="practicaluseSpringFramework_springGuidesStart"></a>
 #### 入門ガイド通りに勉強開始
-メニューから「**Import Spring Getting Started Content**」を選ぶ(日本語では**Spring入門コンテンツのインポート**)。  
+Spring Tools 4 for Eclipseのメニューから「**Import Spring Getting Started Content**」を選ぶ(日本語では**Spring入門コンテンツのインポート**)。  
 あとは、解説通りに、検索ボックスに**rest**と入力し、**Rest Service**を選択後、BuildType(ビルドタイプ)に**Gradle**を選び、CodeSets(コードセット)に**initial**(初期)および**complete**(完全)を選択する。  
 ホームページ<https://spring.io/guides/gs/rest-service/>は、開いたまま(チェックを入れたまま)。  
 **Finishi**(完了)ボタン押下。  
@@ -710,7 +710,7 @@ drwxr-xr-x  3 asakunotomohiro  staff    96  4 18 18:04 gradle/
 $
 ```
 このディレクトリをEclipseで読み込む。  
-そして、Eclipseの`eclipse/eclipse-workspace/gs-serving-web-content/complete/src/main/java/com/example/servingwebcontent/GreetingController.java`に対して、コンパイルを掛ける(実際には、コンパイルというのか分からないが、javaファイルに対してなので間違ってはないだろう)。  
+そして、Eclipseの`/Users/asakunotomohiro/eclipse/eclipse-workspace/gs-serving-web-content/complete/src/main/java/com/example/servingwebcontent/GreetingController.java`に対して、コンパイルを掛ける(実際には、コンパイルというのか分からないが、javaファイルに対してなので間違ってはないだろう)。  
 
 * コンパイル手順  
   1. メニュー---\>**Run**---\>**Run Configurations...**  
@@ -731,6 +731,36 @@ $
   1. <http://localhost:8080/greeting?name=asakunotomohiro>であれば、**Hello, asakunotomohiro!** が表示される。  
 
 ここまでが最低限の環境構築手順になる。  
+
+<details><summary>Gradleのプロセス確認</summary>
+
+以下、ブラウザで**Hello, User!**が表示されている状態でプロセス確認。
+```terminal
+$ pwd
+/Users/asakunotomohiro/eclipse/eclipse-workspace/gs-serving-web-content/complete
+$ ./gradlew --status	←☆プロジェクト内での確認。
+
+Welcome to Gradle 7.4.2!
+
+Here are the highlights of this release:
+ - Aggregated test and JaCoCo reports
+ - Marking additional test source directories as tests in IntelliJ
+ - Support for Adoptium JDKs in Java toolchains
+
+For more details see https://docs.gradle.org/7.4.2/release-notes.html
+
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. See https://docs.gradle.org/7.4.2/userguide/gradle_daemon.html#sec:status
+$ gradle --status	←☆環境変数全般確認。
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. See https://docs.gradle.org/8.1/userguide/gradle_daemon.html#sec:status
+$
+```
+どちらも起動していないようだが、なぜブラウザで文字列が表示されるのか分からない。  
+
+</details>
 
 <details><summary>参考文献</summary>
 
