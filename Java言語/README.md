@@ -953,6 +953,9 @@ class ComponentEventHandler implements ComponentListener {
 そう思ったのもつかの間で、[オブジェクト指向](#practicaluseObjectorientation)で速攻使うことになった。  
 そして、日本語化することはできないが、誰が作ったか分からないプラグイン導入で日本語化できた(それでも使い方が分からない)。  
 
+### 課題
+10個の入力ボックスから消費税を出すと思っていたが、それぞれ計算させる必要があった。  
+
 </details>
 
 
