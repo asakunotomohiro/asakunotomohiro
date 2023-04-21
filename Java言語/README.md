@@ -772,12 +772,12 @@ ComponentEvent発生後に、ComponentListenerを実装しているクラスの�
 
 |ComponentEvent|ComponentListenerメソッド|説明|備考|
 |-----------|----------------------|----|----|
-|COMPONENT_MOVED|`public void componentMoved(ComponentEvent e)`|コンポーネントの位置が変更されたときに通知される。|非表示状態でも通知される(`setLocation()`・`setBounds()`メソッド)。|
-|COMPONENT_RESIZED|`public void componentResized(ComponentEvent e)`|コンポーネントのサイズが変更されたときに通知される。|非表示状態でも通知される(`setLocation()`・`setBounds()`メソッド)。|
-|COMPONENT_SHOWN|`public void componentShown(ComponentEvent e)`|コンポーネントが可視になったときに通知される。|表示状態に通知される(最初にウィンドウが開く時・`setVisible(true)`が実行されたとき)。|
-|COMPONENT_HIDDEN|`public void componentHidden(ComponentEvent e)`|コンポーネントが不可視になったときに通知される。|非表示状態に通知される(`setVisible(false)`が実行されたとき)。|
-|COMPONENT_FIRST|`public void componentFirst(ComponentEvent e)`|コンポーネントイベントに使用されるIDの範囲内の最初の番号||
-|COMPONENT_LAST|`public void componentLast(ComponentEvent e)`|コンポーネントイベントに使用されるIDの範囲内の最後の番号||
+|COMPONENT\_MOVED|`public void componentMoved(ComponentEvent e)`|コンポーネントの位置が変更されたときに通知される。|非表示状態でも通知される(`setLocation()`・`setBounds()`メソッド)。|
+|COMPONENT\_RESIZED|`public void componentResized(ComponentEvent e)`|コンポーネントのサイズが変更されたときに通知される。|非表示状態でも通知される(`setLocation()`・`setBounds()`メソッド)。|
+|COMPONENT\_SHOWN|`public void componentShown(ComponentEvent e)`|コンポーネントが可視になったときに通知される。|表示状態に通知される(最初にウィンドウが開く時・`setVisible(true)`が実行されたとき)。|
+|COMPONENT\_HIDDEN|`public void componentHidden(ComponentEvent e)`|コンポーネントが不可視になったときに通知される。|非表示状態に通知される(`setVisible(false)`が実行されたとき)。|
+|COMPONENT\_FIRST|`public void componentFirst(ComponentEvent e)`|コンポーネントイベントに使用されるIDの範囲内の最初の番号||
+|COMPONENT\_LAST|`public void componentLast(ComponentEvent e)`|コンポーネントイベントに使用されるIDの範囲内の最後の番号||
 
 ・`getComponent()`メソッド  
 ComponentEvent自体には、コンポーネントの状態を調べるメソッドはない。  
@@ -844,6 +844,46 @@ class ComponentEventHandler implements ComponentListener {
 }
 ```
 
+<a name="practicaluseGUIJavaSwing1Chapter_jMenubarContentpaneTooltip"></a>
+JMenuBar・ContentPane・ツールチップとは。  
+メニューバー(JMenuBar)：コンテンツパネルを使わずに、唯一JFrameに直接配置できる。  
+コンテンツパネル(ContentPane)：ここに各々のコンポーネントを配置する(強制)。  
+ツールチップ(ToolTip)：ヘルプ機能の一種(マウスホバーにて説明文が出る)。  
+
+以下、メニューバー(JMenuBar)について。  
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class menuBarの利用 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		new menuBarの利用( "GUI メニューバーの利用" );
+	}
+
+	public menuBarの利用(String title) {
+		super(title);
+		setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+
+		JMenuBar menuBar = new JMenuBar();	// 今回の目的の処理確認(インスタンス生成)。要はオブジェクト。
+		super.setJMenuBar(menuBar);	// そのオブジェクトを引数に渡したことにより、タイトルバー直下に配置する。
+
+		JMenu file = new JMenu("ファイル");	// メニューバー上の各項目インスタンス生成
+		JMenu edit = new JMenu("編集");
+		JMenu help = new JMenu("ヘルプ");
+
+		menuBar.add(file);	// メニューバーオブジェクトの引数に渡すことにより、メニューバー上に項目として並べることができる。
+		menuBar.add(edit);
+		menuBar.add(help);
+
+		super.setSize( 400, 300 );
+		super.setVisible( true );
+	}
+}
+```
+
 
 <a name="practicaluseGUIJavaSwingBibliography"></a>
 <details><summary>参考文献</summary>
@@ -868,7 +908,7 @@ class ComponentEventHandler implements ComponentListener {
     * 1-8 [シャットダウンフック](#practicaluseGUIJavaSwing1Chapter_shutdownhook)  
     * 1-9 [コンポーネント位置の変更・サイズの変更・占有矩形の変更](#practicaluseGUIJavaSwing1Chapter_componentLocationSizeBound)  
     * 1-10 [ComponentEventとComponentListener](#practicaluseGUIJavaSwing1Chapter_componenteventandcomponentlistener)  
-    * 1-11 JMenuBar、ContentPane、ツールチップ  
+    * 1-11 [JMenuBar、ContentPane、ツールチップ](#practicaluseGUIJavaSwing1Chapter_jMenubarContentpaneTooltip)  
     * 1-12 ルックアンドフィール  
     * 1-13 アプレット  
     * 1-14 レイアウト  
