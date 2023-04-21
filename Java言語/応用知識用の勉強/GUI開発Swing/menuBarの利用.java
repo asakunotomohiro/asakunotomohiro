@@ -14,7 +14,7 @@ public class menuBarの利用 extends JFrame {
 		setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );	// 即終了引数の処理。
 
 		JMenuBar menuBar = new JMenuBar();	// 今回の目的の処理確認(インスタンス生成)。要はオブジェクト。
-		super.setJMenuBar(menuBar);	// そのオブジェクトを引数に渡したことにより、タイトルバー直下に配置する。
+		setJMenuBar(menuBar);	// そのオブジェクトを引数に渡したことにより、タイトルバー直下に配置する。
 
 		JMenu file = new JMenu("ファイル");	// メニューバー上の各項目インスタンス生成
 		JMenu edit = new JMenu("編集");
@@ -24,8 +24,8 @@ public class menuBarの利用 extends JFrame {
 		menuBar.add(edit);
 		menuBar.add(help);
 
-		super.setSize( 400, 300 );	// ウィンドウの大きさ
-		super.setVisible( true );	// 可視化
+		setSize( 400, 300 );	// ウィンドウの大きさ
+		setVisible( true );	// 可視化
 	}
 }
 

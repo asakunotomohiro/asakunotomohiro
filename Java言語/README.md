@@ -846,11 +846,13 @@ class ComponentEventHandler implements ComponentListener {
 
 <a name="practicaluseGUIJavaSwing1Chapter_jMenubarContentpaneTooltip"></a>
 JMenuBar・ContentPane・ツールチップとは。  
-メニューバー(JMenuBar)：コンテンツパネルを使わずに、唯一JFrameに直接配置できる。  
-コンテンツパネル(ContentPane)：ここに各々のコンポーネントを配置する(強制)。  
+メニューバー([JMenuBar](#practicaluseGUIJavaSwing1Chapter_jmenubarprogram))：コンテンツパネルを使わずに、唯一JFrameに直接配置できる。  
+コンテンツパネル([ContentPane](#practicaluseGUIJavaSwing1Chapter_contentpaneprogram))：ここに各々のコンポーネントを配置する(強制)。  
 ツールチップ(ToolTip)：ヘルプ機能の一種(マウスホバーにて説明文が出る)。  
 
+<a name="practicaluseGUIJavaSwing1Chapter_jmenubarprogram"></a>
 以下、メニューバー(JMenuBar)について。  
+このオブジェクトのみ、コンテンツパネルを利用せずに直接**JFrame**に配置できる。  
 ```java
 import java.awt.*;
 import java.awt.event.*;
@@ -883,6 +885,23 @@ public class menuBarの利用 extends JFrame {
 	}
 }
 ```
+
+<a name="practicaluseGUIJavaSwing1Chapter_contentpaneprogram"></a>
+以下、コンテンツパネル(ContentPane)について。  
+上記のメニューバー以外のオブジェクトを任意の場所に配置する場合、今回のコンテンツパネル上に配置することが強制されている。  
+その理由は、座標原点を**(0, 0)**にするためであり、もし使わない場合、ウィンドウの左上が座標原点になってしまい、タイトルバーやメニューバの高さを考慮した上で配置するプログラム作成が必要になってくる。  
+そのため、コンテンツパネルを使うことで、その煩わしさから解放される。
+```java
+他のプログラム参照のこと。
+JPanel contentPanel = (JPanel)this.getContentPane();
+contentPanel.add( jToolBar, BorderLayout.North );
+など。
+```
+正確には、コンテントパネルと言うべきか？  
+1つしかないと断言できるから複数形の**s**が付かないのだろうな。  
+
+JPanelから生成されたオブジェクトは、JPanel型とのこと。  
+当たり前のように思うが、本来の**JFrame.getContentPane**は、Container型を返却することになっている。  
 
 
 <a name="practicaluseGUIJavaSwingBibliography"></a>
