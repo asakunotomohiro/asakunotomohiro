@@ -848,7 +848,7 @@ class ComponentEventHandler implements ComponentListener {
 JMenuBar・ContentPane・ツールチップとは。  
 メニューバー([JMenuBar](#practicaluseGUIJavaSwing1Chapter_jmenubarprogram))：コンテンツパネルを使わずに、唯一JFrameに直接配置できる。  
 コンテンツパネル([ContentPane](#practicaluseGUIJavaSwing1Chapter_contentpaneprogram))：ここに各々のコンポーネントを配置する(強制)。  
-ツールチップ(ToolTip)：ヘルプ機能の一種(マウスホバーにて説明文が出る)。  
+ツールチップ([ToolTip](#practicaluseGUIJavaSwing1Chapter_tooltipprogram))：ヘルプ機能の一種(マウスホバーにて説明文が出る)。  
 
 <a name="practicaluseGUIJavaSwing1Chapter_jmenubarprogram"></a>
 以下、メニューバー(JMenuBar)について。  
@@ -902,6 +902,47 @@ contentPanel.add( jToolBar, BorderLayout.North );
 
 JPanelから生成されたオブジェクトは、JPanel型とのこと。  
 当たり前のように思うが、本来の**JFrame.getContentPane**は、Container型を返却することになっている。  
+
+<a name="practicaluseGUIJavaSwing1Chapter_tooltipprogram"></a>
+以下、ツールチップ(ToolTip)について。  
+マウスカーソルをコンポーネント(オブジェクト・部品)の上にとどめた場合、事前設定の説明文が表示される(ヘルプ機能の一種)。  
+様式：`public void setToolTipText(String text)`  
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class toolTipの利用 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+	JPanel contentPanel = (JPanel)getContentPane();	// 今回の目的とはずれるが、今回に大事(ここにツールチップを配置する)。
+
+	public static void main(String[] args){
+		new toolTipの利用( "GUI ツールチップの利用" );
+	}
+
+	public toolTipの利用(String title) {
+		super(title);
+		super.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );	// 即終了引数の処理。
+
+		JMenuBar menuBar = new JMenuBar();	// 今回の目的の処理確認のために、利用するオブジェクト。
+		super.setJMenuBar(menuBar);
+
+		JMenu file = new JMenu("ファイル");
+		JMenu edit = new JMenu("編集");
+		JMenu help = new JMenu("ヘルプ");
+
+		menuBar.add(file);
+		menuBar.add(edit);
+		menuBar.add(help);
+
+		menuBar.setToolTipText("ここはメニューバです。");	// ファイル・編集・ヘルプ上では表示されない。
+		contentPanel.setToolTipText("ContentPaneはSwingコンポーネントです。");
+
+		super.setSize( 400, 300 );
+		super.setVisible( true );
+	}
+}
+```
 
 
 <a name="practicaluseGUIJavaSwingBibliography"></a>

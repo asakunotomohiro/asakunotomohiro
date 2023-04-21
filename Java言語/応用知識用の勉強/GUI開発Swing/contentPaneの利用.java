@@ -14,8 +14,8 @@ public class contentPaneの利用 extends JFrame {
 		super(title);
 		setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );	// 即終了引数の処理。
 
-		super.setSize( 400, 300 );	// ウィンドウの大きさ
-		super.setVisible( true );	// 可視化
+		setSize( 400, 300 );	// ウィンドウの大きさ
+		setVisible( true );	// 可視化
 	}
 }
 
