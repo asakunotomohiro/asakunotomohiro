@@ -944,6 +944,50 @@ public class toolTipの利用 extends JFrame {
 }
 ```
 
+<a name="practicaluseGUIJavaSwing1Chapter_MyContentPaneprogram"></a>
+以下、ContentPaneを自作する。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class setContentPanelの利用 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		new setContentPanelの利用("GUI コンテンツパネルの自作" );
+	}
+
+	public setContentPanelの利用(String title) {
+		super(title);
+		super.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+
+		super.setContentPane(new MyContentPanel());	// 今回の目的の処理確認のために、利用するオブジェクト。
+
+		super.setSize( 400, 300 );
+		super.setVisible( true );
+	}
+
+	class MyContentPanel extends JPanel{
+		// 自作したコンテンツパネル(こいつをコンテンツパネルとして利用する)。
+		private static final long serialVersionUID = 1L;
+
+		MyContentPanel() {
+			super.setLayout(null);
+			JLabel label = new JLabel("自作パネルをContentPaneにする。");
+			label.setBounds(0, 0, 300, 28);
+			JButton b1 = new JButton("ボタン1");
+			b1.setBounds(0, 30, 100, 28);
+			JButton b2 = new JButton("ボタン2");
+			b2.setBounds(0, 60, 100, 28);
+			super.add(label);
+			super.add(b1);
+			super.add(b2);
+		}
+	}
+}
+```
+
 
 <a name="practicaluseGUIJavaSwingBibliography"></a>
 <details><summary>参考文献</summary>
@@ -969,6 +1013,7 @@ public class toolTipの利用 extends JFrame {
     * 1-9 [コンポーネント位置の変更・サイズの変更・占有矩形の変更](#practicaluseGUIJavaSwing1Chapter_componentLocationSizeBound)  
     * 1-10 [ComponentEventとComponentListener](#practicaluseGUIJavaSwing1Chapter_componenteventandcomponentlistener)  
     * 1-11 [JMenuBar、ContentPane、ツールチップ](#practicaluseGUIJavaSwing1Chapter_jMenubarContentpaneTooltip)  
+           [**ContentPane**の自作](#practicaluseGUIJavaSwing1Chapter_MyContentPaneprogram)。  
     * 1-12 ルックアンドフィール  
     * 1-13 アプレット  
     * 1-14 レイアウト  
