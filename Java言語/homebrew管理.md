@@ -229,6 +229,89 @@ $ brew list java
 $
 ```
 
+どうでもいいのか悪いのか分からないが、HomebrewのJavaでは、~~[minecraft](https://www.minecraft.net/ja-jp)を動かせないように思う~~。  
+HomebrewJavaPath：`/opt/homebrew/opt/openjdk/bin/java`  
+以下、エラー。
+```text
+お使いのJavaランタイムとの互換性がありません。付属のJavaランタイムを使用するように起動構成を変更してください。
+```
+付属していないように思うのだが、どういうこと？  
+付属はしないようだ。  
+~~解決方法が分からない~~。  
+~~OracleのJavaを使うしかない？~~  
+[Java 8 17 20 ](https://www.oracle.com/java/technologies/downloads/)  
+逆に、~~[minecraft](https://formulae.brew.sh/cask/minecraft)をbrew管理？~~  
+
+<details><summary>Java@11インストール記録(ゲーム起動失敗)。</summary>
+
+```terminal
+$ brew install java11
+==> Downloading https://formulae.brew.sh/api/formula.jws.json
+##O=-#    #
+==> Fetching openjdk@11
+==> Downloading https://ghcr.io/v2/homebrew/core/openjdk/11/manifests/11.0.19
+##################################################################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/openjdk/11/blobs/sha256:bdd02ba57b1fef869bca1f123c273b34dbe1984eb8d8e95962eb90dacd5d556f
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:bdd02ba57b1fef869bca1f123c273b34dbe1984eb8d8e95962eb90dacd5d556f?se=2023-04-24T05%3A35%
+##################################################################################################################################################################### 100.0%
+==> Pouring openjdk@11--11.0.19.arm64_monterey.bottle.tar.gz
+==> Caveats
+For the system Java wrappers to find this JDK, symlink it with
+  sudo ln -sfn /opt/homebrew/opt/openjdk@11/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk-11.jdk
+
+openjdk@11 is keg-only, which means it was not symlinked into /opt/homebrew,
+because this is an alternate version of another formula.
+
+If you need to have openjdk@11 first in your PATH, run:
+  echo 'export PATH="/opt/homebrew/opt/openjdk@11/bin:$PATH"' >> ~/.zshrc
+
+For compilers to find openjdk@11 you may need to set:
+  export CPPFLAGS="-I/opt/homebrew/opt/openjdk@11/include"
+==> Summary
+🍺  /opt/homebrew/Cellar/openjdk@11/11.0.19: 667 files, 296MB
+==> Running `brew cleanup openjdk@11`...
+Disable this behaviour by setting HOMEBREW_NO_INSTALL_CLEANUP.
+Hide these hints with HOMEBREW_NO_ENV_HINTS (see `man brew`).
+$
+```
+
+</details>
+
+<details><summary>Java@17存在確認(ゲーム起動成功)。</summary>
+
+```terminal
+$ find /opt/homebrew/Cellar/ -type f -name "java"
+/opt/homebrew/Cellar//openjdk@11/11.0.19/libexec/openjdk.jdk/Contents/Home/bin/java
+/opt/homebrew/Cellar//openjdk@17/17.0.7/libexec/openjdk.jdk/Contents/Home/bin/java	←☆これ。
+/opt/homebrew/Cellar//openjdk/20/libexec/openjdk.jdk/Contents/Home/bin/java
+$ ll /opt/homebrew/Cellar//openjdk@17/17.0.7/libexec/openjdk.jdk/Contents/Home/bin/java
+-rwxr-xr-x  1 asakunotomohiro  admin  69888  4 13 05:11 /opt/homebrew/Cellar//openjdk@17/17.0.7/libexec/openjdk.jdk/Contents/Home/bin/java*
+$ /opt/homebrew/Cellar//openjdk@17/17.0.7/libexec/openjdk.jdk/Contents/Home/bin/java --version	←☆このバイナリファイルを「JAVAのパスの指定」欄に入力する。
+openjdk 17.0.7 2023-04-18
+OpenJDK Runtime Environment Homebrew (build 17.0.7+0)
+OpenJDK 64-Bit Server VM Homebrew (build 17.0.7+0, mixed mode, sharing)
+$
+```
+ゲーム起動に成功したが、インストールした記録がない。  
+
+以下、インストールしようとしたが、そんなものないと言われてエラーになった。
+```terminal
+[~] $ brew install java@17
+==> Downloading https://formulae.brew.sh/api/formula.jws.json
+##O=-#    #
+Warning: No available formula with the name "java@17". Did you mean javacc?
+==> Searching for similarly named formulae and casks...
+==> Downloading https://formulae.brew.sh/api/cask.jws.json
+##O=-#    #
+==> Formulae
+javacc
+
+To install javacc, run:
+  brew install javacc
+[~] $
+```
+
+</details>
 
 <a name="homebrewjavaversion"></a>
 ### バージョン確認。
