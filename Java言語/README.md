@@ -1003,7 +1003,36 @@ public class setContentPanelの利用 extends JFrame {
 省略。  
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout"></a>
-以下、レイアウトについて。  
+##### 第1章 ウィンドウ-レイアウトについて。  
+レイアウトはコンテントパネル(ContentPane)に設定することが多い。  
+しかし、Swingコンポーネントの祖先クラスのJComponentはコンテナなので、どのSwingコンポーネントに対しても設定できる。  
+
+* レイアウトの種類  
+  * BorderLayout  
+  * FlowLayout  
+  * GridLayout  
+  * BoxLayout  
+  * SpringLayout  
+  * GroupLayout  
+
+<a name="practicaluseGUIJavaSwing1Chapter_layout_borderlayout"></a>
+###### レイアウトのBorderLayoutについて。  
+
+<a name="practicaluseGUIJavaSwing1Chapter_layout_flowlayout"></a>
+###### レイアウトのFlowLayoutについて。  
+
+<a name="practicaluseGUIJavaSwing1Chapter_layout_gridlayout"></a>
+###### レイアウトのGridLayoutについて。  
+
+<a name="practicaluseGUIJavaSwing1Chapter_layout_boxlayout"></a>
+###### レイアウトのBoxLayoutについて。  
+
+<a name="practicaluseGUIJavaSwing1Chapter_layout_springlayout"></a>
+###### レイアウトのSpringLayoutについて。  
+
+<a name="practicaluseGUIJavaSwing1Chapter_layout_grouplayout"></a>
+###### レイアウトのGroupLayoutについて。  
+
 
 <a name="practicaluseGUIJavaSwingBibliography"></a>
 <details><summary>参考文献</summary>
@@ -1032,7 +1061,7 @@ public class setContentPanelの利用 extends JFrame {
            [**ContentPane**の自作](#practicaluseGUIJavaSwing1Chapter_MyContentPaneprogram)。  
     * 1-12 ルックアンドフィール  
     * 1-13 アプレット  
-    * 1-14 レイアウト  
+    * 1-14 [レイアウト](#practicaluseGUIJavaSwing1Chapter_layout)  
   * 第2章 ラベル・ボタン・メニュー・ツールバー  
     * 2-1 Swingコンポーネントと画像（イメージ）  
     * 2-2 ラベルでのテキストとアイコンの位置  
