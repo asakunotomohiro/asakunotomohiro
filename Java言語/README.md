@@ -36,17 +36,23 @@ Java難しい(他のもだけど)。
   * 勉強環境のコンパイルバージョン：javac 17  
 ```terminal
 $ javac --version
-javac 19.0.2
+javac 20
 $ java --version
-openjdk 19.0.2 2023-01-17
-OpenJDK Runtime Environment Homebrew (build 19.0.2)
-OpenJDK 64-Bit Server VM Homebrew (build 19.0.2, mixed mode, sharing)
+openjdk 20 2023-03-21
+OpenJDK Runtime Environment Homebrew (build 20)
+OpenJDK 64-Bit Server VM Homebrew (build 20, mixed mode, sharing)
 $
 ```
-今回のアルゴリズムの勉強以降このバージョンを使う。  
+今回のアルゴリズムの勉強以降このバージョンを~~使う~~。  
 ※それまでは、openjdk16とOracleVer13を使っていた。  
-Javaを16にしてから補完が効かなくなったように思う。  
-そもそも公式の17を避ける理由もないしな・・・個人勉強範囲内だし・・・。  
+Homebrew管理では、勝手にバージョンが上がるため、その都度変化があり、ここに記録付けできない。  
+```terminal
+$ /usr/libexec/java_home -V
+Matching Java Virtual Machines (1):
+    20 (arm64) "Homebrew" - "OpenJDK 20" /opt/homebrew/Cellar/openjdk/20/libexec/openjdk.jdk/Contents/Home
+/opt/homebrew/Cellar/openjdk/20/libexec/openjdk.jdk/Contents/Home
+$
+```
 
   * プログラムファイルの拡張子：`*.java`  
   * 実行方式：コンパイラ方式  
@@ -988,6 +994,16 @@ public class setContentPanelの利用 extends JFrame {
 }
 ```
 
+<a name="practicaluseGUIJavaSwing1Chapter_lookandfeel"></a>
+以下、ルックアンドフィールについて。  
+省略。  
+
+<a name="practicaluseGUIJavaSwing1Chapter_applet"></a>
+以下、アプレットについて。  
+省略。  
+
+<a name="practicaluseGUIJavaSwing1Chapter_layout"></a>
+以下、レイアウトについて。  
 
 <a name="practicaluseGUIJavaSwingBibliography"></a>
 <details><summary>参考文献</summary>
