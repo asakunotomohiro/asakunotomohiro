@@ -1243,6 +1243,36 @@ public class レイアウトGridLayout基本 extends JFrame {
 1行目の3列目に配置が終わった時に、次の行に移動し、配置が始まる。  
 それは、ウィンドウの大きさを変更する場合に、コンポーネントの配置が換わらないことを意味する。  
 
+以下、ボタンを縦1列に配置するプログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトGridLayout基本の縦1列 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトGridLayout基本の縦1列 layout = new レイアウトGridLayout基本の縦1列( "GUI レイアウトgridLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトGridLayout基本の縦1列(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
+		pane.setLayout( new GridLayout( 10, 1) );	// ここでレイアウトを決める(8行1列)。	←☆要は、縦に長い。
+
+		for( int ii = 0; ii < 10; ii++ ) {
+			pane.add( new JButton( Integer.toString(ii)));	// ボタン生成および配置。
+		}
+	}
+}
+```
+
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_boxlayout"></a>
 ###### BoxLayoutについて。  
