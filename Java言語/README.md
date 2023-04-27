@@ -1012,7 +1012,8 @@ public class setContentPanelの利用 extends JFrame {
     ウィンドウいっぱい(東西南北中)にまでコンポーネント配置をする。  
   * [FlowLayout](#practicaluseGUIJavaSwing1Chapter_layout_flowlayout)  
     コンポーネントを大雑把に配置する。  
-  * GridLayout  
+  * [GridLayout](#practicaluseGUIJavaSwing1Chapter_layout_gridlayout)  
+    行列指定の格子状にコンポーネントを配置する。  
   * BoxLayout  
   * SpringLayout  
   * GroupLayout  
@@ -1119,15 +1120,15 @@ public class レイアウトborderLayoutの均等縦1列 extends JFrame {
 		JPanel pane = (JPanel)getContentPane();
 
 		JButton centerButton = new JButton("Center");	// 中央配置のボタン。
-		centerButton.setPreferredSize( new Dimension( 300, 50 ));	// 表示サイズ変更(幅300ピクセル・高さ50ピクセル)。
+		centerButton.setPreferredSize( new Dimension( 300, 50 ));	// ボタンサイズ変更(幅300ピクセル・高さ50ピクセル)。
 		pane.add( centerButton, BorderLayout.CENTER );	// 実際の配置。
 
 		JButton northButton = new JButton("北(North)");	// 北配置のボタン。
-		northButton.setPreferredSize( new Dimension( 300, 50 ));	// 表示サイズ変更(幅300ピクセル・高さ50ピクセル)。
+		northButton.setPreferredSize( new Dimension( 300, 50 ));	// ボタンサイズ変更(幅300ピクセル・高さ50ピクセル)。
 		pane.add( northButton, BorderLayout.NORTH );	// 実際の配置。
 
 		JButton southButton = new JButton("南(South)");	// 南配置のボタン。
-		southButton.setPreferredSize( new Dimension( 300, 50 ));	// 表示サイズ変更(幅300ピクセル・高さ50ピクセル)。
+		southButton.setPreferredSize( new Dimension( 300, 50 ));	// ボタンサイズ変更(幅300ピクセル・高さ50ピクセル)。
 		pane.add( southButton, BorderLayout.SOUTH );	// 実際の配置。
 	}
 }
@@ -1197,15 +1198,51 @@ public class レイアウトFlowLayoutの縦1列 extends JFrame {
 
 		for( int ii = 0; ii < 16; ii++ ) {
 			JButton bt = new JButton( Integer.toString(ii));	// ボタン生成。
-			bt.setPreferredSize( new Dimension( 240, 25));	// ボタンの大きさ決め。
+			bt.setPreferredSize( new Dimension( 240, 25));	// ボタンサイズ変更(幅240ピクセル・高さ25ピクセル)。
 			pane.add( bt );	// ボタン配置。
 		}
 	}
 }
 ```
+今回のボタンサイズ変更は、指定通りの大きさに変わる。
+
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_gridlayout"></a>
 ###### GridLayoutについて。  
+行と列をそれぞれ数を指定し、格子状にコンポーネントを配置する。  
+
+以下、そのプログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトGridLayout基本 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトGridLayout基本 layout = new レイアウトGridLayout基本( "GUI レイアウトgridLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトGridLayout基本(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
+		pane.setLayout( new GridLayout( 4, 3) );	// ここでレイアウトを決める(4行3列)。
+
+		for( int ii = 0; ii < 10; ii++ ) {
+			pane.add( new JButton( Integer.toString(ii)));	// ボタン生成および配置。
+		}
+	}
+}
+```
+1行目の3列目に配置が終わった時に、次の行に移動し、配置が始まる。  
+それは、ウィンドウの大きさを変更する場合に、コンポーネントの配置が換わらないことを意味する。  
+
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_boxlayout"></a>
 ###### BoxLayoutについて。  
