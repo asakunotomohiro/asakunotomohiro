@@ -1008,7 +1008,8 @@ public class setContentPanelの利用 extends JFrame {
 しかし、Swingコンポーネントの祖先クラスのJComponentはコンテナなので、どのSwingコンポーネントに対しても設定できる。  
 
 * レイアウトの種類  
-  * BorderLayout  
+  * [BorderLayout](#practicaluseGUIJavaSwing1Chapter_layout_borderlayout)  
+    ウィンドウいっぱい(東西南北中)にまでコンポーネント配置をする。  
   * FlowLayout  
   * GridLayout  
   * BoxLayout  
@@ -1016,22 +1017,63 @@ public class setContentPanelの利用 extends JFrame {
   * GroupLayout  
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_borderlayout"></a>
-###### レイアウトのBorderLayoutについて。  
+###### BorderLayoutについて。  
+ウィンドウへの配置を東西南北中の5つに分割して配置する。  
+
+以下、基本配置のプログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトborderLayout基本 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトborderLayout基本 layout = new レイアウトborderLayout基本( "GUI レイアウトborderLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトborderLayout基本(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		JButton centerButton = new JButton("Center");	// 中央配置のボタン。	←☆他のに比べて中央にあるコンポーネントが大きく割り当てられる。
+		pane.add( centerButton, BorderLayout.CENTER );	// 実際の配置。
+
+		JButton northButton = new JButton("北(North)");	// 北配置のボタン。
+		pane.add( northButton, BorderLayout.NORTH );	// 実際の配置。
+
+		JButton eastButton = new JButton("東(East)");	// 東配置のボタン。
+		pane.add( eastButton, BorderLayout.EAST );	// 実際の配置。
+
+		JButton southButton = new JButton("南(South)");	// 南配置のボタン。
+		pane.add( southButton, BorderLayout.SOUTH );	// 実際の配置。
+
+		JButton westButton = new JButton("西(West)");	// 西配置のボタン。
+		pane.add( westButton, BorderLayout.WEST );	// 実際の配置。
+	}
+}
+```
+`add`メソッドの第2引数で配置場所を指定する。  
+
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_flowlayout"></a>
-###### レイアウトのFlowLayoutについて。  
+###### FlowLayoutについて。  
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_gridlayout"></a>
-###### レイアウトのGridLayoutについて。  
+###### GridLayoutについて。  
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_boxlayout"></a>
-###### レイアウトのBoxLayoutについて。  
+###### BoxLayoutについて。  
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_springlayout"></a>
-###### レイアウトのSpringLayoutについて。  
+###### SpringLayoutについて。  
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_grouplayout"></a>
-###### レイアウトのGroupLayoutについて。  
+###### GroupLayoutについて。  
 
 
 <a name="practicaluseGUIJavaSwingBibliography"></a>
