@@ -1097,6 +1097,43 @@ public class レイアウトborderLayoutの縦1列 extends JFrame {
 
 </details>
 
+以下、縦1列に並べる場合の大きさ均等配置プログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトborderLayoutの均等縦1列 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトborderLayoutの均等縦1列 layout = new レイアウトborderLayoutの均等縦1列( "GUI レイアウトborderLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトborderLayoutの均等縦1列(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		JButton centerButton = new JButton("Center");	// 中央配置のボタン。
+		centerButton.setPreferredSize( new Dimension( 300, 50 ));	// 表示サイズ変更。
+		pane.add( centerButton, BorderLayout.CENTER );	// 実際の配置。
+
+		JButton northButton = new JButton("北(North)");	// 北配置のボタン。
+		northButton.setPreferredSize( new Dimension( 300, 50 ));	// 表示サイズ変更。
+		pane.add( northButton, BorderLayout.NORTH );	// 実際の配置。
+
+		JButton southButton = new JButton("南(South)");	// 南配置のボタン。
+		southButton.setPreferredSize( new Dimension( 300, 50 ));	// 表示サイズ変更。
+		pane.add( southButton, BorderLayout.SOUTH );	// 実際の配置。
+	}
+}
+```
+`setPreferredSize`メソッドにより、レイアウトマネージャの指定表示サイズを変更することができる。  
+しかし、中央のコンポーネントが他に比べて極端に大きくなったままに見える。  
+
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_flowlayout"></a>
 ###### FlowLayoutについて。  
