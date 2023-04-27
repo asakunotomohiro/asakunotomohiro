@@ -1010,7 +1010,8 @@ public class setContentPanelの利用 extends JFrame {
 * レイアウトの種類  
   * [BorderLayout](#practicaluseGUIJavaSwing1Chapter_layout_borderlayout)  
     ウィンドウいっぱい(東西南北中)にまでコンポーネント配置をする。  
-  * FlowLayout  
+  * [FlowLayout](#practicaluseGUIJavaSwing1Chapter_layout_flowlayout)  
+    コンポーネントを大雑把に配置する。  
   * GridLayout  
   * BoxLayout  
   * SpringLayout  
@@ -1118,15 +1119,15 @@ public class レイアウトborderLayoutの均等縦1列 extends JFrame {
 		JPanel pane = (JPanel)getContentPane();
 
 		JButton centerButton = new JButton("Center");	// 中央配置のボタン。
-		centerButton.setPreferredSize( new Dimension( 300, 50 ));	// 表示サイズ変更。
+		centerButton.setPreferredSize( new Dimension( 300, 50 ));	// 表示サイズ変更(幅300ピクセル・高さ50ピクセル)。
 		pane.add( centerButton, BorderLayout.CENTER );	// 実際の配置。
 
 		JButton northButton = new JButton("北(North)");	// 北配置のボタン。
-		northButton.setPreferredSize( new Dimension( 300, 50 ));	// 表示サイズ変更。
+		northButton.setPreferredSize( new Dimension( 300, 50 ));	// 表示サイズ変更(幅300ピクセル・高さ50ピクセル)。
 		pane.add( northButton, BorderLayout.NORTH );	// 実際の配置。
 
 		JButton southButton = new JButton("南(South)");	// 南配置のボタン。
-		southButton.setPreferredSize( new Dimension( 300, 50 ));	// 表示サイズ変更。
+		southButton.setPreferredSize( new Dimension( 300, 50 ));	// 表示サイズ変更(幅300ピクセル・高さ50ピクセル)。
 		pane.add( southButton, BorderLayout.SOUTH );	// 実際の配置。
 	}
 }
@@ -1137,6 +1138,40 @@ public class レイアウトborderLayoutの均等縦1列 extends JFrame {
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_flowlayout"></a>
 ###### FlowLayoutについて。  
+コンポーネントを追加順に、大雑把に配置する。  
+また、コンポーネントの大きさを指定しない場合、必要最小限の大きさで配置される(今回はボタンを使うが、そのボタンへの表記分の大きさになる)。  
+
+以下、プログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトFlowLayout基本 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトFlowLayout基本 layout = new レイアウトFlowLayout基本( "GUI レイアウトflowLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトFlowLayout基本(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// ここ以降が、今回の目的の処理確認のために、利用するオブジェクト。
+		pane.setLayout( new FlowLayout() );	// ここでレイアウトを決めるようだ(以下のボタン配置をベタにするためかな)。
+		for( int ii = 0; ii < 16; ii++ ) {
+			pane.add( new JButton( Integer.toString(ii)));	// ボタン生成および配置。
+		}
+	}
+}
+```
+ウィンドウの大きさを変更するたびに配置が変わる。  
+どうなるかはそのときのウィンドウの大きさによるため、使いづらいレイアウトだろう。  
+
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_gridlayout"></a>
 ###### GridLayoutについて。  
