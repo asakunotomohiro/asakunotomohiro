@@ -1040,7 +1040,7 @@ public class レイアウトborderLayout基本 extends JFrame {
 		super(title);
 		JPanel pane = (JPanel)getContentPane();
 
-		JButton centerButton = new JButton("Center");	// 中央配置のボタン。	←☆他のに比べて中央にあるコンポーネントが大きく割り当てられる。
+		JButton centerButton = new JButton("Center");	// 中央配置のボタン。	←☆他のに比べて中央にあるコンポーネントが大きめに割り当てられる。
 		pane.add( centerButton, BorderLayout.CENTER );	// 実際の配置。
 
 		JButton northButton = new JButton("北(North)");	// 北配置のボタン。
@@ -1058,6 +1058,44 @@ public class レイアウトborderLayout基本 extends JFrame {
 }
 ```
 `add`メソッドの第2引数で配置場所を指定する。  
+
+<details><summary>縦1列に並べる場合の単純配置。</summary>
+
+以下、プログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトborderLayoutの縦1列 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトborderLayoutの縦1列 layout = new レイアウトborderLayoutの縦1列( "GUI レイアウトborderLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトborderLayoutの縦1列(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
+		JButton centerButton = new JButton("Center");	// 中央配置のボタン。
+		pane.add( centerButton, BorderLayout.CENTER );	// 実際の配置。
+
+		JButton northButton = new JButton("北(North)");	// 北配置のボタン。
+		pane.add( northButton, BorderLayout.NORTH );	// 実際の配置。
+
+		JButton southButton = new JButton("南(South)");	// 南配置のボタン。
+		pane.add( southButton, BorderLayout.SOUTH );	// 実際の配置。
+	}
+}
+```
+何も指定をせずに配置するだけの場合、中央のコンポーネントが他に比べて極端に大きくなる。  
+
+</details>
 
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_flowlayout"></a>
