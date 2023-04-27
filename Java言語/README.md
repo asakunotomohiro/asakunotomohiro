@@ -1172,6 +1172,37 @@ public class レイアウトFlowLayout基本 extends JFrame {
 ウィンドウの大きさを変更するたびに配置が変わる。  
 どうなるかはそのときのウィンドウの大きさによるため、使いづらいレイアウトだろう。  
 
+以下、ボタンを縦1列に配置するプログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトFlowLayoutの縦1列 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトFlowLayoutの縦1列 layout = new レイアウトFlowLayoutの縦1列( "GUI レイアウトflowLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトFlowLayoutの縦1列(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
+		pane.setLayout( new FlowLayout() );	// ここでレイアウトを決めるようだ。
+
+		for( int ii = 0; ii < 16; ii++ ) {
+			JButton bt = new JButton( Integer.toString(ii));	// ボタン生成。
+			bt.setPreferredSize( new Dimension( 240, 25));	// ボタンの大きさ決め。
+			pane.add( bt );	// ボタン配置。
+		}
+	}
+}
+```
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_gridlayout"></a>
 ###### GridLayoutについて。  
