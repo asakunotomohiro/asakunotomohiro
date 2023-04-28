@@ -1301,7 +1301,6 @@ public class レイアウトBoxLayout基本の縦1列 extends JFrame {
 
 		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
 		pane.setLayout( new BoxLayout( pane, BoxLayout.Y_AXIS));	// ここでレイアウトを決める(縦1列)。
-
 		for( int ii = 0; ii < 10; ii++ ) {
 			JButton bt = new JButton( Integer.toString(ii));	// ボタン生成。
 			// 縦ではsetPreferredSize指定が無視される。
@@ -1312,6 +1311,39 @@ public class レイアウトBoxLayout基本の縦1列 extends JFrame {
 ```
 縦配置の場合は、コンポーネント(今回はボタン)が最小限の大きさにされる(大きさ指定が無視される)。  
 そのため、縦に並べる場合は、[GridLayout](#practicaluseGUIJavaSwing1Chapter_layout_gridlayout)を利用するのがいいかもしれない。  
+
+以下、横1行配列プログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトBoxLayout基本の横1行 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトBoxLayout基本の横1行 layout = new レイアウトBoxLayout基本の横1行( "GUI レイアウトboxLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトBoxLayout基本の横1行(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
+		pane.setLayout( new BoxLayout( pane, BoxLayout.X_AXIS));	// ここでレイアウトを決める(横1行)。
+		for( int ii = 0; ii < 10; ii++ ) {
+			JButton bt = new JButton( Integer.toString(ii));	// ボタン生成。
+			bt.setPreferredSize( new Dimension( 240, 25));	// ボタンの大きさ決めるが効果があるように見えない。
+			pane.add( bt );	// ボタン配置。
+		}
+	}
+}
+```
+横に並べる場合は、ウィンドウの真ん中に移動するため、上寄せしたい場合は、[FlowLayout](#practicaluseGUIJavaSwing1Chapter_layout_flowlayout)を使うのが吉？  
+横並びの場合は、ボタンの大きさを指定できるはずだが、変わっているように見えなかった。  
 
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_springlayout"></a>
