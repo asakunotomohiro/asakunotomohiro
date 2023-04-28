@@ -1017,8 +1017,8 @@ public class setContentPanelの利用 extends JFrame {
   * [BoxLayout](#practicaluseGUIJavaSwing1Chapter_layout_boxlayout)  
     縦横どちらか1列に並べて配置する。  
   * [SpringLayout](#practicaluseGUIJavaSwing1Chapter_layout_springlayout)  
-    コンポーネントにつっかえ棒を付けて調整して配置する。  
-  * GroupLayout  
+    コンポーネントにつっかえ棒を付けて配置する。  
+  * [GroupLayout](#practicaluseGUIJavaSwing1Chapter_layout_grouplayout)  
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_borderlayout"></a>
 ###### BorderLayoutについて。  
@@ -1414,6 +1414,20 @@ public class レイアウトspringLayout基本 extends JFrame {
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_grouplayout"></a>
 ###### GroupLayoutについて。  
+JavaSE6に追加されたレイアウト。  
+NetBeans用のため、GUI上からフォーム操作により、利用するレイアウト。  
+ゆえにソースコードは自動生成されるのだが、手動開発でも問題なく利用できる。  
+
+しかし、理解するのはかなりしんどい。  
+そのため、BeansIDEを使ってみたが・・・グループレイアウトはどうすれば選べる？  
+
+オラクル解説の[クラスGroupLayout.Group](https://docs.oracle.com/javase/jp/8/docs/api/index.html?javax/swing/GroupLayout.ParallelGroup.html)  
+こっち？⇒[クラスGroupLayout](https://docs.oracle.com/javase/jp/8/docs/api/javax/swing/GroupLayout.html)  
+アパッチネットビンズの[GUIビルドの概要](https://netbeans.apache.org/kb/docs/java/gui-functionality_ja.html)  
+[NetBeans IDEでのSwing GUIのデザイン](https://netbeans.apache.org/kb/docs/java/quickstart-gui_ja.html)  
+
+IDEを使って作る方法が見つからない。  
+どういうこと？  
 
 
 <a name="practicaluseGUIJavaSwingBibliography"></a>
