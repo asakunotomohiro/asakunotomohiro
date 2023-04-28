@@ -1015,8 +1015,9 @@ public class setContentPanelの利用 extends JFrame {
   * [GridLayout](#practicaluseGUIJavaSwing1Chapter_layout_gridlayout)  
     行列指定の格子状にコンポーネントを配置する。  
   * [BoxLayout](#practicaluseGUIJavaSwing1Chapter_layout_boxlayout)  
-    縦横どちらか1列に並べる。  
-  * SpringLayout  
+    縦横どちらか1列に並べて配置する。  
+  * [SpringLayout](#practicaluseGUIJavaSwing1Chapter_layout_springlayout)  
+    コンポーネントにつっかえ棒を付けて調整して配置する。  
   * GroupLayout  
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_borderlayout"></a>
@@ -1348,6 +1349,68 @@ public class レイアウトBoxLayout基本の横1行 extends JFrame {
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_springlayout"></a>
 ###### SpringLayoutについて。  
+コンポーネントにバネ(つっかえ棒)を付けて調整して配置する。  
+
+基準コンポーネントから相対配置すると思っていいのだろうか。  
+ただし、ウィンドウを基準に配置する場合だけは、直接距離を測ると考えた方がいいかな。  
+この2行だけで何を言っているのか分かるならば、ここの説明はそもそも見ていないだろう(それぐらいプログラムを動かさなければ、どのような動きをするか想像しにくい)。  
+
+以下、プログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+/*	インポートにより、記述量を減らした。 */
+import static javax.swing.SpringLayout.EAST;	// 東
+import static javax.swing.SpringLayout.WEST;	// 西
+import static javax.swing.SpringLayout.SOUTH;	// 南
+import static javax.swing.SpringLayout.NORTH;	// 北
+
+public class レイアウトspringLayout基本 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトspringLayout基本 layout = new レイアウトspringLayout基本( "GUI レイアウトspringLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトspringLayout基本(String title) {
+		super(title);
+
+		SpringLayout layout = new SpringLayout();	// 今回の目的の処理(宣言)。
+		Container con = getContentPane();	// なぜ他と宣言方法が異なる？
+
+		con.setLayout( layout );	// 利用レイアウト決め。
+
+		JButton bt1 = new JButton( "1つ目" );	// ボタン生成。
+		JButton bt2 = new JButton( "2つ目" );	// ボタン生成。
+		JButton bt3 = new JButton( "3つ目" );	// ボタン生成。
+		con.add( bt1 );	// ボタン配置。
+		con.add( bt2 );	// ボタン配置。
+		con.add( bt3 );	// ボタン配置。
+
+		// 以下が、今回の目的の処理確認のために、コンテナに配置するオブジェクト。
+		layout.putConstraint( NORTH, bt1, 50, NORTH, con );	// ここで配置を決める(ウィンドウから50ピクセル下)。
+		layout.putConstraint( WEST, bt1, 80, WEST, con );	// ここで配置を決める(ウィンドウから80ピクセル右)。
+
+		layout.putConstraint( NORTH, bt2, 20, NORTH, con );	// ここで配置を決める(ウィンドウから20ピクセル下)。
+		layout.putConstraint( WEST, bt2, 30, WEST, bt1 );	// ここで配置を決める(ボタン1の左辺から30ピクセル右)。
+
+		layout.putConstraint( NORTH, bt3, 70, SOUTH, bt2 );	// ここで配置を決める(ボタン2の下辺から70ピクセル下)。
+		layout.putConstraint( WEST, bt3, 0, WEST, bt2 );	// ここで配置を決める(ボタン2の左辺の位置と同じ)。
+	}
+}
+```
+配置方法がわかりにくい。  
+`putConstraint`メソッドの第1引数と第2引数が同じオブジェクトを指す。  
+`putConstraint`メソッドの第3引数と第4引数が同じオブジェクトを指す。  
+そのため、第4引数のコンポーネントの第3引数の辺を基準に、第2引数のコンポーネントの第1引数の辺を配置する。  
+そう思っているのだが、合っているだろうか。  
+紙に方角を書いて理解に努めているが、不安。  
+
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_grouplayout"></a>
 ###### GroupLayoutについて。  
