@@ -1014,7 +1014,8 @@ public class setContentPanelの利用 extends JFrame {
     コンポーネントを大雑把に配置する。  
   * [GridLayout](#practicaluseGUIJavaSwing1Chapter_layout_gridlayout)  
     行列指定の格子状にコンポーネントを配置する。  
-  * BoxLayout  
+  * [BoxLayout](#practicaluseGUIJavaSwing1Chapter_layout_boxlayout)  
+    縦横どちらか1列に並べる。  
   * SpringLayout  
   * GroupLayout  
 
@@ -1276,6 +1277,42 @@ public class レイアウトGridLayout基本の縦1列 extends JFrame {
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_boxlayout"></a>
 ###### BoxLayoutについて。  
+縦1列もしくは横1行に並べる(複数はできない)。  
+
+以下、縦1列配列プログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトBoxLayout基本の縦1列 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトBoxLayout基本の縦1列 layout = new レイアウトBoxLayout基本の縦1列( "GUI レイアウトboxLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトBoxLayout基本の縦1列(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
+		pane.setLayout( new BoxLayout( pane, BoxLayout.Y_AXIS));	// ここでレイアウトを決める(縦1列)。
+
+		for( int ii = 0; ii < 10; ii++ ) {
+			JButton bt = new JButton( Integer.toString(ii));	// ボタン生成。
+			// 縦ではsetPreferredSize指定が無視される。
+			pane.add( bt );	// ボタン配置。
+		}
+	}
+}
+```
+縦配置の場合は、コンポーネント(今回はボタン)が最小限の大きさにされる(大きさ指定が無視される)。  
+そのため、縦に並べる場合は、[GridLayout](#practicaluseGUIJavaSwing1Chapter_layout_gridlayout)を利用するのがいいかもしれない。  
+
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_springlayout"></a>
 ###### SpringLayoutについて。  
