@@ -223,6 +223,8 @@ CUIと違い、GUIはそれなりにインポート作業が必須になる。
 [Eclipse](https://www.eclipse.org/downloads/)を使う場合、プラグイン導入が必要になる。  
 Appleシリコン向け(と思う)：**Download AArch64**  
 
+オラクルの[Swing](https://docs.oracle.com/javase/jp/7/api/javax/swing/package-summary.html)仕様書。  
+
 <details><summary>Eclipseへのプラグイン導入手順。</summary>
 
 * プラグインの導入手順  
@@ -530,7 +532,7 @@ public class dialog_In_window_closingEvent4jframe extends JFrame {
 この警告を消すために試行錯誤したが、解決せず(実行できないと思っていたが、警告なので一応動く)。  
 クラス名の長さは無関係だった(とはいえ、長いのは迷惑だよね)。  
 
-TODO: この警告が何かを調べること。  
+TODO: この警告が何かを調べること(解決したと思ったが、ルックアンドフィールにて発生)。  
 
 <a name="practicaluseGUIJavaSwing1Chapter_iconize"></a>
 JFrameのアイコン化として、2種類ある。  
@@ -995,8 +997,77 @@ public class setContentPanelの利用 extends JFrame {
 ```
 
 <a name="practicaluseGUIJavaSwing1Chapter_lookandfeel"></a>
-以下、ルックアンドフィールについて。  
-省略。  
+以下、[ルックアンドフィール](https://docs.oracle.com/javase/jp/7/api/javax/swing/LookAndFeel.html)について。  
+
+```java
+import java.awt.*;
+import java.awt.event.*;
+import java.util.*;
+import javax.swing.*;
+import javax.swing.plaf.metal.*;
+
+public class ルックフィール表示切り替え extends JFrame implements ActionListener {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	UIManager.LookAndFeelInfo[] laf;	// error| 警告: [serial] 直列化可能なクラスの常駐インスタンス・フィールドは、直列不可のベース・コンポーネント・タイプLookAndFeelInfoを持つ配列で宣言されています
+
+	public static void main(String[] args){
+		ルックフィール表示切り替え w = new ルックフィール表示切り替え("ルックフィール表示切り替え");
+		w.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);	// 即終了引数の処理。
+		w.setSize( 400, 300 );	// ウィンドウの大きさ
+		w.setVisible(true);
+	}
+
+	ルックフィール表示切り替え(String title) {
+		super(title);
+		JToolBar toolBar = new JToolBar();
+		getContentPane().add(toolBar, BorderLayout.NORTH);
+		JSlider slider = new JSlider();
+		getContentPane().add(slider, BorderLayout.SOUTH);
+
+		laf = UIManager.getInstalledLookAndFeels();
+
+		JButton[] button = new JButton[laf.length];
+		for( int ii = 0; ii < laf.length; ii++ ) {
+			String text = ii + " " + laf[ii].getName();
+			button[ii] = new JButton(text); // ボタン押下を判明しやすくするために、識別番号を埋め込む。
+			toolBar.add(button[ii]);
+			button[ii].addActionListener(this);
+		}
+	}
+
+	public void actionPerformed(ActionEvent ev) {
+		JButton button = (JButton)ev.getSource();
+		String text = button.getText();
+		int index = (int)(text.charAt(0)) - '0';	// 事前に仕込んだ識別番号を取り出す。
+
+		try {
+			UIManager.setLookAndFeel(laf[index].getClassName());	// ルックアンドフィールのクラス名を指定するが、変化はまだ起こらない。
+			SwingUtilities.updateComponentTreeUI(this);	// 上記のクラス名指定がここで反映される。
+		}
+		// 以下の4種類でルックアンドフィールの指定時に発生する可能性のある例外を処理する(この4種類を用いるのは必須)。
+		catch(UnsupportedLookAndFeelException ex) {
+			System.out.println( ex );
+		}
+		catch(ClassNotFoundException ex) {
+			System.out.println( ex );
+		}
+		catch(InstantiationException ex) {
+			System.out.println( ex );
+		}
+		catch(IllegalAccessException ex) {
+			System.out.println( ex );
+		}
+	}
+}
+```
+
+コンポーネント単位でルックアンドフィール利用可否を選べる。  
+
+TODO: 上記警告が何かを調べること。  
+※書籍上では、WindowsOS以外で実行した場合例外発生する説明だったが、私の環境では発生していない。  
+4つ目のボタン表記が**3 Windows Classic**ではなく、**3 Mac OS X**だったのも気になる(だからこそ、例外が発生しなかったのだろうが・・・)。  
+
 
 <a name="practicaluseGUIJavaSwing1Chapter_applet"></a>
 以下、アプレットについて。  
@@ -1008,20 +1079,228 @@ public class setContentPanelの利用 extends JFrame {
 しかし、Swingコンポーネントの祖先クラスのJComponentはコンテナなので、どのSwingコンポーネントに対しても設定できる。  
 
 * レイアウトの種類  
-  * [BorderLayout](#practicaluseGUIJavaSwing1Chapter_layout_borderlayout)  
-    ウィンドウいっぱい(東西南北中)にまでコンポーネント配置をする。  
-  * [FlowLayout](#practicaluseGUIJavaSwing1Chapter_layout_flowlayout)  
-    コンポーネントを大雑把に配置する。  
   * [GridLayout](#practicaluseGUIJavaSwing1Chapter_layout_gridlayout)  
     行列指定の格子状にコンポーネントを配置する。  
+  * [FlowLayout](#practicaluseGUIJavaSwing1Chapter_layout_flowlayout)  
+    コンポーネントを大雑把に配置する。  
   * [BoxLayout](#practicaluseGUIJavaSwing1Chapter_layout_boxlayout)  
     縦横どちらか1列に並べて配置する。  
+  * [BorderLayout](#practicaluseGUIJavaSwing1Chapter_layout_borderlayout)  
+    ウィンドウいっぱい(東西南北中)にまでコンポーネント配置をする。  
   * [SpringLayout](#practicaluseGUIJavaSwing1Chapter_layout_springlayout)  
     コンポーネントにつっかえ棒を付けて配置する。  
   * GroupLayout  
 
+<a name="practicaluseGUIJavaSwing1Chapter_layout_gridlayout"></a>
+###### [GridLayout](https://docs.oracle.com/javase/jp/7/api/java/awt/GridLayout.html)について。  
+行と列をそれぞれ数を指定し、格子状にコンポーネントを配置する。  
+
+以下、そのプログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトGridLayout基本 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトGridLayout基本 layout = new レイアウトGridLayout基本( "GUI レイアウトgridLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトGridLayout基本(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
+		pane.setLayout( new GridLayout( 4, 3) );	// ここでレイアウトを決める(4行3列)。
+
+		for( int ii = 0; ii < 10; ii++ ) {
+			pane.add( new JButton( Integer.toString(ii)));	// ボタン生成および配置。
+		}
+	}
+}
+```
+1行目の3列目に配置が終わった時に、次の行に移動し、配置が始まる。  
+それは、ウィンドウの大きさを変更する場合に、コンポーネントの配置が換わらないことを意味する。  
+
+以下、ボタンを縦1列に配置するプログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトGridLayout基本の縦1列 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトGridLayout基本の縦1列 layout = new レイアウトGridLayout基本の縦1列( "GUI レイアウトgridLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトGridLayout基本の縦1列(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
+		pane.setLayout( new GridLayout( 10, 1) );	// ここでレイアウトを決める(8行1列)。	←☆要は、縦に長い。
+
+		for( int ii = 0; ii < 10; ii++ ) {
+			pane.add( new JButton( Integer.toString(ii)));	// ボタン生成および配置。
+		}
+	}
+}
+```
+
+
+<a name="practicaluseGUIJavaSwing1Chapter_layout_flowlayout"></a>
+###### [FlowLayout](https://docs.oracle.com/javase/jp/7/api/java/awt/FlowLayout.html)について。  
+コンポーネントを追加順に、大雑把に配置する。  
+また、コンポーネントの大きさを指定しない場合、必要最小限の大きさで配置される(今回はボタンを使うが、そのボタンへの表記分の大きさになる)。  
+
+以下、プログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトFlowLayout基本 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトFlowLayout基本 layout = new レイアウトFlowLayout基本( "GUI レイアウトflowLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトFlowLayout基本(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// ここ以降が、今回の目的の処理確認のために、利用するオブジェクト。
+		pane.setLayout( new FlowLayout() );	// ここでレイアウトを決めるようだ(以下のボタン配置をベタにするためかな)。
+		for( int ii = 0; ii < 16; ii++ ) {
+			pane.add( new JButton( Integer.toString(ii)));	// ボタン生成および配置。
+		}
+	}
+}
+```
+ウィンドウの大きさを変更するたびに配置が変わる。  
+どうなるかはそのときのウィンドウの大きさによるため、使いづらいレイアウトだろう。  
+
+以下、ボタンを縦1列に配置するプログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトFlowLayoutの縦1列 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトFlowLayoutの縦1列 layout = new レイアウトFlowLayoutの縦1列( "GUI レイアウトflowLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトFlowLayoutの縦1列(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
+		pane.setLayout( new FlowLayout() );	// ここでレイアウトを決めるようだ。
+
+		for( int ii = 0; ii < 16; ii++ ) {
+			JButton bt = new JButton( Integer.toString(ii));	// ボタン生成。
+			bt.setPreferredSize( new Dimension( 240, 25));	// ボタンサイズ変更(幅240ピクセル・高さ25ピクセル)。
+			pane.add( bt );	// ボタン配置。
+		}
+	}
+}
+```
+今回のボタンサイズ変更は、指定通りの大きさに変わる。
+
+
+<a name="practicaluseGUIJavaSwing1Chapter_layout_boxlayout"></a>
+###### [BoxLayout](https://docs.oracle.com/javase/jp/7/api/javax/swing/BoxLayout.html)について。  
+縦1列もしくは横1行に並べる(複数はできない)。  
+
+以下、縦1列配列プログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトBoxLayout基本の縦1列 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトBoxLayout基本の縦1列 layout = new レイアウトBoxLayout基本の縦1列( "GUI レイアウトboxLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトBoxLayout基本の縦1列(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
+		pane.setLayout( new BoxLayout( pane, BoxLayout.Y_AXIS));	// ここでレイアウトを決める(縦1列)。
+		for( int ii = 0; ii < 10; ii++ ) {
+			JButton bt = new JButton( Integer.toString(ii));	// ボタン生成。
+			// 縦ではsetPreferredSize指定が無視される。
+			pane.add( bt );	// ボタン配置。
+		}
+	}
+}
+```
+縦配置の場合は、コンポーネント(今回はボタン)が最小限の大きさにされる(大きさ指定が無視される)。  
+そのため、縦に並べる場合は、[GridLayout](#practicaluseGUIJavaSwing1Chapter_layout_gridlayout)を利用するのがいいかもしれない。  
+
+以下、横1行配列プログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトBoxLayout基本の横1行 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトBoxLayout基本の横1行 layout = new レイアウトBoxLayout基本の横1行( "GUI レイアウトboxLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトBoxLayout基本の横1行(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
+		pane.setLayout( new BoxLayout( pane, BoxLayout.X_AXIS));	// ここでレイアウトを決める(横1行)。
+		for( int ii = 0; ii < 10; ii++ ) {
+			JButton bt = new JButton( Integer.toString(ii));	// ボタン生成。
+			bt.setPreferredSize( new Dimension( 240, 25));	// ボタンの大きさ決めるが効果があるように見えない。
+			pane.add( bt );	// ボタン配置。
+		}
+	}
+}
+```
+横に並べる場合は、ウィンドウの真ん中に移動するため、上寄せしたい場合は、[FlowLayout](#practicaluseGUIJavaSwing1Chapter_layout_flowlayout)を使うのが吉？  
+横並びの場合は、ボタンの大きさを指定できるはずだが、変わっているように見えなかった。  
+
+
 <a name="practicaluseGUIJavaSwing1Chapter_layout_borderlayout"></a>
-###### BorderLayoutについて。  
+###### [BorderLayout](https://docs.oracle.com/javase/jp/7/api/java/awt/BorderLayout.html)について。  
 ウィンドウへの配置を東西南北中の5つに分割して配置する。  
 
 以下、基本配置のプログラム。
@@ -1139,216 +1418,8 @@ public class レイアウトborderLayoutの均等縦1列 extends JFrame {
 しかし、中央のコンポーネントが他に比べて極端に大きくなったままに見える。  
 
 
-<a name="practicaluseGUIJavaSwing1Chapter_layout_flowlayout"></a>
-###### FlowLayoutについて。  
-コンポーネントを追加順に、大雑把に配置する。  
-また、コンポーネントの大きさを指定しない場合、必要最小限の大きさで配置される(今回はボタンを使うが、そのボタンへの表記分の大きさになる)。  
-
-以下、プログラム。
-```java
-import java.awt.*;
-import java.awt.event.*;
-import javax.swing.*;
-
-public class レイアウトFlowLayout基本 extends JFrame {
-	private static final long serialVersionUID = 1L;	// 不要か？
-
-	public static void main(String[] args){
-		レイアウトFlowLayout基本 layout = new レイアウトFlowLayout基本( "GUI レイアウトflowLayout" );
-		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
-		layout.setSize( 400, 300 );
-		layout.setVisible( true );
-	}
-
-	public レイアウトFlowLayout基本(String title) {
-		super(title);
-		JPanel pane = (JPanel)getContentPane();
-
-		// ここ以降が、今回の目的の処理確認のために、利用するオブジェクト。
-		pane.setLayout( new FlowLayout() );	// ここでレイアウトを決めるようだ(以下のボタン配置をベタにするためかな)。
-		for( int ii = 0; ii < 16; ii++ ) {
-			pane.add( new JButton( Integer.toString(ii)));	// ボタン生成および配置。
-		}
-	}
-}
-```
-ウィンドウの大きさを変更するたびに配置が変わる。  
-どうなるかはそのときのウィンドウの大きさによるため、使いづらいレイアウトだろう。  
-
-以下、ボタンを縦1列に配置するプログラム。
-```java
-import java.awt.*;
-import java.awt.event.*;
-import javax.swing.*;
-
-public class レイアウトFlowLayoutの縦1列 extends JFrame {
-	private static final long serialVersionUID = 1L;	// 不要か？
-
-	public static void main(String[] args){
-		レイアウトFlowLayoutの縦1列 layout = new レイアウトFlowLayoutの縦1列( "GUI レイアウトflowLayout" );
-		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
-		layout.setSize( 400, 300 );
-		layout.setVisible( true );
-	}
-
-	public レイアウトFlowLayoutの縦1列(String title) {
-		super(title);
-		JPanel pane = (JPanel)getContentPane();
-
-		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
-		pane.setLayout( new FlowLayout() );	// ここでレイアウトを決めるようだ。
-
-		for( int ii = 0; ii < 16; ii++ ) {
-			JButton bt = new JButton( Integer.toString(ii));	// ボタン生成。
-			bt.setPreferredSize( new Dimension( 240, 25));	// ボタンサイズ変更(幅240ピクセル・高さ25ピクセル)。
-			pane.add( bt );	// ボタン配置。
-		}
-	}
-}
-```
-今回のボタンサイズ変更は、指定通りの大きさに変わる。
-
-
-<a name="practicaluseGUIJavaSwing1Chapter_layout_gridlayout"></a>
-###### GridLayoutについて。  
-行と列をそれぞれ数を指定し、格子状にコンポーネントを配置する。  
-
-以下、そのプログラム。
-```java
-import java.awt.*;
-import java.awt.event.*;
-import javax.swing.*;
-
-public class レイアウトGridLayout基本 extends JFrame {
-	private static final long serialVersionUID = 1L;	// 不要か？
-
-	public static void main(String[] args){
-		レイアウトGridLayout基本 layout = new レイアウトGridLayout基本( "GUI レイアウトgridLayout" );
-		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
-		layout.setSize( 400, 300 );
-		layout.setVisible( true );
-	}
-
-	public レイアウトGridLayout基本(String title) {
-		super(title);
-		JPanel pane = (JPanel)getContentPane();
-
-		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
-		pane.setLayout( new GridLayout( 4, 3) );	// ここでレイアウトを決める(4行3列)。
-
-		for( int ii = 0; ii < 10; ii++ ) {
-			pane.add( new JButton( Integer.toString(ii)));	// ボタン生成および配置。
-		}
-	}
-}
-```
-1行目の3列目に配置が終わった時に、次の行に移動し、配置が始まる。  
-それは、ウィンドウの大きさを変更する場合に、コンポーネントの配置が換わらないことを意味する。  
-
-以下、ボタンを縦1列に配置するプログラム。
-```java
-import java.awt.*;
-import java.awt.event.*;
-import javax.swing.*;
-
-public class レイアウトGridLayout基本の縦1列 extends JFrame {
-	private static final long serialVersionUID = 1L;	// 不要か？
-
-	public static void main(String[] args){
-		レイアウトGridLayout基本の縦1列 layout = new レイアウトGridLayout基本の縦1列( "GUI レイアウトgridLayout" );
-		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
-		layout.setSize( 400, 300 );
-		layout.setVisible( true );
-	}
-
-	public レイアウトGridLayout基本の縦1列(String title) {
-		super(title);
-		JPanel pane = (JPanel)getContentPane();
-
-		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
-		pane.setLayout( new GridLayout( 10, 1) );	// ここでレイアウトを決める(8行1列)。	←☆要は、縦に長い。
-
-		for( int ii = 0; ii < 10; ii++ ) {
-			pane.add( new JButton( Integer.toString(ii)));	// ボタン生成および配置。
-		}
-	}
-}
-```
-
-
-<a name="practicaluseGUIJavaSwing1Chapter_layout_boxlayout"></a>
-###### BoxLayoutについて。  
-縦1列もしくは横1行に並べる(複数はできない)。  
-
-以下、縦1列配列プログラム。
-```java
-import java.awt.*;
-import java.awt.event.*;
-import javax.swing.*;
-
-public class レイアウトBoxLayout基本の縦1列 extends JFrame {
-	private static final long serialVersionUID = 1L;	// 不要か？
-
-	public static void main(String[] args){
-		レイアウトBoxLayout基本の縦1列 layout = new レイアウトBoxLayout基本の縦1列( "GUI レイアウトboxLayout" );
-		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
-		layout.setSize( 400, 300 );
-		layout.setVisible( true );
-	}
-
-	public レイアウトBoxLayout基本の縦1列(String title) {
-		super(title);
-		JPanel pane = (JPanel)getContentPane();
-
-		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
-		pane.setLayout( new BoxLayout( pane, BoxLayout.Y_AXIS));	// ここでレイアウトを決める(縦1列)。
-		for( int ii = 0; ii < 10; ii++ ) {
-			JButton bt = new JButton( Integer.toString(ii));	// ボタン生成。
-			// 縦ではsetPreferredSize指定が無視される。
-			pane.add( bt );	// ボタン配置。
-		}
-	}
-}
-```
-縦配置の場合は、コンポーネント(今回はボタン)が最小限の大きさにされる(大きさ指定が無視される)。  
-そのため、縦に並べる場合は、[GridLayout](#practicaluseGUIJavaSwing1Chapter_layout_gridlayout)を利用するのがいいかもしれない。  
-
-以下、横1行配列プログラム。
-```java
-import java.awt.*;
-import java.awt.event.*;
-import javax.swing.*;
-
-public class レイアウトBoxLayout基本の横1行 extends JFrame {
-	private static final long serialVersionUID = 1L;	// 不要か？
-
-	public static void main(String[] args){
-		レイアウトBoxLayout基本の横1行 layout = new レイアウトBoxLayout基本の横1行( "GUI レイアウトboxLayout" );
-		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
-		layout.setSize( 400, 300 );
-		layout.setVisible( true );
-	}
-
-	public レイアウトBoxLayout基本の横1行(String title) {
-		super(title);
-		JPanel pane = (JPanel)getContentPane();
-
-		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
-		pane.setLayout( new BoxLayout( pane, BoxLayout.X_AXIS));	// ここでレイアウトを決める(横1行)。
-		for( int ii = 0; ii < 10; ii++ ) {
-			JButton bt = new JButton( Integer.toString(ii));	// ボタン生成。
-			bt.setPreferredSize( new Dimension( 240, 25));	// ボタンの大きさ決めるが効果があるように見えない。
-			pane.add( bt );	// ボタン配置。
-		}
-	}
-}
-```
-横に並べる場合は、ウィンドウの真ん中に移動するため、上寄せしたい場合は、[FlowLayout](#practicaluseGUIJavaSwing1Chapter_layout_flowlayout)を使うのが吉？  
-横並びの場合は、ボタンの大きさを指定できるはずだが、変わっているように見えなかった。  
-
-
 <a name="practicaluseGUIJavaSwing1Chapter_layout_springlayout"></a>
-###### SpringLayoutについて。  
+###### [SpringLayout](https://docs.oracle.com/javase/jp/7/api/javax/swing/SpringLayout.html)について。  
 コンポーネントにバネ(つっかえ棒)を付けて調整して配置する。  
 
 基準コンポーネントから相対配置すると思っていいのだろうか。  
@@ -1413,7 +1484,7 @@ public class レイアウトspringLayout基本 extends JFrame {
 
 
 <a name="practicaluseGUIJavaSwing1Chapter_layout_grouplayout"></a>
-###### GroupLayoutについて。  
+###### [GroupLayout](https://docs.oracle.com/javase/jp/7/api/javax/swing/GroupLayout.html)について。  
 JavaSE6に追加されたレイアウト。  
 NetBeans用のため、GUI上からフォーム操作により、利用するレイアウト。  
 ゆえにソースコードは自動生成されるのだが、手動開発でも問題なく利用できる。  
@@ -1455,21 +1526,23 @@ IDEを使って作る方法が見つからない。
     * 1-10 [ComponentEventとComponentListener](#practicaluseGUIJavaSwing1Chapter_componenteventandcomponentlistener)  
     * 1-11 [JMenuBar、ContentPane、ツールチップ](#practicaluseGUIJavaSwing1Chapter_jMenubarContentpaneTooltip)  
            [**ContentPane**の自作](#practicaluseGUIJavaSwing1Chapter_MyContentPaneprogram)。  
-    * 1-12 ルックアンドフィール  
+    * 1-12 [ルックアンドフィール](#practicaluseGUIJavaSwing1Chapter_lookandfeel)  
     * 1-13 アプレット  
     * 1-14 [レイアウト](#practicaluseGUIJavaSwing1Chapter_layout)  
       * Nullレイアウト  
-        レイアウトを使わない。  
+        レイアウトを使わない(使わないことを明示する必要がある)。  
+      * [オーバーレイレイアウト](https://docs.oracle.com/javase/jp/7/api/javax/swing/OverlayLayout.html)  
+      * [カードレイアウト](https://docs.oracle.com/javase/jp/7/api/java/awt/CardLayout.html)  
+      * [グリッドバッグレイアウト](https://docs.oracle.com/javase/jp/7/api/java/awt/GridBagLayout.html)  
+      * [グリッドレイアウト(GridLayout)](#practicaluseGUIJavaSwing1Chapter_layout_gridlayout)  
+      * [フローレイアウト(FlowLayout)](#practicaluseGUIJavaSwing1Chapter_layout_flowlayout)  
+      * [ボックスレイアウト(BoxLayout)](#practicaluseGUIJavaSwing1Chapter_layout_boxlayout)  
       * [境界線レイアウト(ボーダーレイアウト)](#practicaluseGUIJavaSwing1Chapter_layout_borderlayout)  
-      * [フロー・レイアウト(FlowLayout)](#practicaluseGUIJavaSwing1Chapter_layout_flowlayout)  
-      * [グリッド・レイアウト(GridLayout)](#practicaluseGUIJavaSwing1Chapter_layout_gridlayout)  
-      * [ボックス・レイアウト(BoxLayout)](#practicaluseGUIJavaSwing1Chapter_layout_boxlayout)  
+      * 絶対レイアウト  
+        これは、Nullレイアウトのこと？  
       * [スプリングレイアウト](#practicaluseGUIJavaSwing1Chapter_layout_springlayout)  
       * GroupLayout  
-      * オーバーレイ・レイアウト  
-      * カード・レイアウト  
-      * グリッド・バッグ・レイアウト  
-      * 絶対レイアウト  
+      * [スクロールパネレイアウト](https://docs.oracle.com/javase/jp/7/api/javax/swing/ScrollPaneLayout.html)  
   * 第2章 ラベル・ボタン・メニュー・ツールバー  
     * 2-1 Swingコンポーネントと画像（イメージ）  
     * 2-2 ラベルでのテキストとアイコンの位置  
