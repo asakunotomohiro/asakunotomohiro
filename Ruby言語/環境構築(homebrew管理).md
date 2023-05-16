@@ -10,15 +10,17 @@
   * ソースからのビルド  
 
 
+<a id="currentstateRubyenvironment"></a>
 ## 現在の状況
 インストール済みの確認。  
 ```terminal
 $ ruby --version
-ruby 2.3.7p456 (2018-03-28 revision 63024) [universal.x86_64-darwin18]
+ruby 2.6.8p205 (2021-07-07 revision 67951) [universal.arm64e-darwin21]
 $
 ```
 
 
+<a id="currentstateRubyhomebrew"></a>
 ## Homebrew作業
 インストール済みの確認。
 ```terminal
@@ -27,7 +29,10 @@ ruby
 $
 ```
 インストールした覚えはないのだが・・・元からMacに入っているRubyを使っていると思っていた。  
+これも他のインストールに引きずられてインストールされたのだろう。  
 
+
+<a id="currentstateRubyvirtualenvironmentconfirmation"></a>
 ### 仮想環境確認
 Rubyでの仮想環境は、**rbenv**とのこと。  
 ```terminal
@@ -35,7 +40,10 @@ $ rbenv versions
 -bash: rbenv: command not found
 $
 ```
+私の[ドットファイルズ](https://github.com/asakunotomohiro/dotfiles)でのzshなどで普通にRubyの仮想環境を使う前提があるため、導入しておく必要がある。  
 
+
+<a id="currentstateRubyvirtualrbenvinstall"></a>
 ### 仮想環境インストール
 [**pyenv**](https://docs.python.org/ja/3/library/venv.html)と違い、Ruby用の仮想環境の[**rbenv**](https://github.com/rbenv/rbenv)は使って良いんだよね・・・きっとね・・・。
 
@@ -71,6 +79,8 @@ $ rbenv versions
 $
 ```
 
+
+<a id="currentstateRubyvirtualrbenvinit"></a>
 ### 仮想環境インストール後の作業
 
 ```terminal
@@ -101,6 +111,8 @@ $
 なぜだめなの!?  
 まぁしゃ〜んめぇ。  
 
+
+<a id="currentstateRubyvirtualrbenvinitrubyinstall"></a>
 ### rbenvでのRubyインストール。
 現段階の最新版をインストール。
 ```terminal
@@ -137,6 +149,8 @@ $ rbenv versions	←☆インストールが確認できた(切り替えはま�
 $
 ```
 
+
+<a id="currentstateRubyvirtualrbenvinitnewrubychange"></a>
 ### 最新版のRubyに切り替え。
 
 ```terminal
