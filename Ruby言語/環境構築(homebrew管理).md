@@ -123,15 +123,22 @@ $
 
 
 <a id="currentstateRubyvirtualrbenvinit"></a>
-### 仮想環境インストール後の作業
+### 仮想環境インストール後の作業(ではない)
 
+そもそもこの作業は必要なのか？  
+
+<details><summary>不要と判断した作業。</summary>
+
+使用しているシェルに関係なく[bash](https://github.com/rbenv/rbenv-installer)に渡すようだな。
 ```terminal
 $ rbenv init
 # Load rbenv automatically by appending
-# the following to ~/.bash_profile:
+# the following to ~/.zshrc:
 
-eval "$(rbenv init -)"
+eval "$(rbenv init - zsh)"	←☆実行するシェルで結果が変わる。
 
+$ rbenv --version
+rbenv 1.2.0
 $ curl -fsSL https://github.com/rbenv/rbenv-installer/raw/master/bin/rbenv-doctor | bash
 curl: (22) The requested URL returned error: 404
 $ vi ~/.profile_common_EnvironmentVariable	←☆eval行を書き込んだが、なぜかエラーになった(ターミナルの再起動ではなく端末の再起動が必要？)。
@@ -152,6 +159,10 @@ $
 ```
 なぜだめなの!?  
 まぁしゃ〜んめぇ。  
+
+</details>
+
+普通にrbenvをインストールするための作業であって、すでに入っている場合は無関係だろうな。  
 
 
 <a id="currentstateRubyvirtualrbenvinitrubyinstall"></a>
