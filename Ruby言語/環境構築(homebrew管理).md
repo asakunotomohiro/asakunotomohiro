@@ -171,36 +171,63 @@ $
 ### rbenvでのRubyインストール。
 現段階の最新版をインストール。
 ```terminal
+$ rbenv --version
+rbenv 1.2.0
+$ rbenv versions
+* system
+$ which ruby
+/usr/bin/ruby
+$ /usr/bin/ruby --version
+ruby 2.6.8p205 (2021-07-07 revision 67951) [universal.arm64e-darwin21]
+$ ruby --version
+ruby 2.6.8p205 (2021-07-07 revision 67951) [universal.arm64e-darwin21]
 $ rbenv install -l	←☆インストール可能一覧・・・4行目以降のは何？
-2.6.8
-2.7.4
-3.0.2
-jruby-9.2.19.0
-mruby-3.0.0
-rbx-5.0
-truffleruby-21.2.0.1
-truffleruby+graalvm-21.2.0
+3.0.6
+3.1.4
+3.2.2
+jruby-9.4.2.0
+mruby-3.2.0
+picoruby-3.0.0
+truffleruby-22.3.1
+truffleruby+graalvm-22.3.1
 
 Only latest stable releases for each Ruby implementation are shown.
 Use 'rbenv install --list-all / -L' to show all local versions.
-$ rbenv install 3.0.2	←☆最新版のインストール
-Downloading openssl-1.1.1l.tar.gz...
--> https://dqw8nmjcqpjn7.cloudfront.net/0b7a3e5e59c34827fe0c3a74b7ec8baef302b98fa80088d7f9153aa16fa76bd1
-Installing openssl-1.1.1l...
-Installed openssl-1.1.1l to /Users/asakunotomohiro/.rbenv/versions/3.0.2
+$ rbenv install 3.2.2	←☆最新版のインストール
+To follow progress, use 'tail -f /var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T/ruby-build.20230517082837.94032.log' or pass --verbose
+Downloading openssl-3.1.0.tar.gz...
+-> https://dqw8nmjcqpjn7.cloudfront.net/aaa925ad9828745c4cad9d9efeb273deca820f2cdcf2c3ac7d7c1212b7c497b4
+Installing openssl-3.1.0...
+Installed openssl-3.1.0 to /Users/asakunotomohiro/.rbenv/versions/3.2.2
 
-Downloading ruby-3.0.2.tar.gz...
--> https://cache.ruby-lang.org/pub/ruby/3.0/ruby-3.0.2.tar.gz
-Installing ruby-3.0.2...
-ruby-build: using readline from homebrew
-Installed ruby-3.0.2 to /Users/asakunotomohiro/.rbenv/versions/3.0.2
+Downloading ruby-3.2.2.tar.gz...
+-> https://cache.ruby-lang.org/pub/ruby/3.2/ruby-3.2.2.tar.gz
+Installing ruby-3.2.2...
+mkdir: /usr/local/opt: Permission denied
 
+BUILD FAILED (macOS 12.6 using ruby-build 20230512)
+
+Inspect or clean up the working tree at /var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T/ruby-build.20230517082837.94032.iFMvOn
+Results logged to /var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T/ruby-build.20230517082837.94032.log
+
+Last 10 log lines:
+install apps/tsget.pl -> /Users/asakunotomohiro/.rbenv/versions/3.2.2/openssl/ssl/misc/tsget.pl
+link /Users/asakunotomohiro/.rbenv/versions/3.2.2/openssl/ssl/misc/tsget -> /Users/asakunotomohiro/.rbenv/versions/3.2.2/openssl/ssl/misc/tsget.pl
+install ./apps/openssl.cnf -> /Users/asakunotomohiro/.rbenv/versions/3.2.2/openssl/ssl/openssl.cnf.dist
+install ./apps/openssl.cnf -> /Users/asakunotomohiro/.rbenv/versions/3.2.2/openssl/ssl/openssl.cnf
+install ./apps/ct_log_list.cnf -> /Users/asakunotomohiro/.rbenv/versions/3.2.2/openssl/ssl/ct_log_list.cnf.dist
+install ./apps/ct_log_list.cnf -> /Users/asakunotomohiro/.rbenv/versions/3.2.2/openssl/ssl/ct_log_list.cnf
+/var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T/ruby-build.20230517082837.94032.iFMvOn ~
+~
+/var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T/ruby-build.20230517082837.94032.iFMvOn ~
+/var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T/ruby-build.20230517082837.94032.iFMvOn/ruby-3.2.2 /var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T/ruby-build.20230517082837.94032.iFMvOn ~
+$ echo $?	←☆失敗したようだ。
+1
 $ brew list | grep ruby	←☆build行は何？
 ruby
 ruby-build
-$ rbenv versions	←☆インストールが確認できた(切り替えはまだ)。
-* system (set by /Users/asakunotomohiro/.rbenv/version)
-  3.0.2
+$ rbenv versions	←☆インストールされていない。
+* system
 $
 ```
 
