@@ -123,11 +123,9 @@ $
 
 
 <a id="currentstateRubyvirtualrbenvinit"></a>
-### 仮想環境インストール後の作業(ではない)
+### 仮想環境インストール後の作業
+この作業は、rbenvが正常にインストールされているか確認するために必要。  
 
-そもそもこの作業は必要なのか？  
-
-<details><summary>不要と判断した作業。</summary>
 
 使用しているシェルに関係なく[bash](https://github.com/rbenv/rbenv-installer)に渡すようだな。
 ```terminal
@@ -139,30 +137,34 @@ eval "$(rbenv init - zsh)"	←☆実行するシェルで結果が変わる。
 
 $ rbenv --version
 rbenv 1.2.0
-$ curl -fsSL https://github.com/rbenv/rbenv-installer/raw/master/bin/rbenv-doctor | bash
-curl: (22) The requested URL returned error: 404
-$ vi ~/.profile_common_EnvironmentVariable	←☆eval行を書き込んだが、なぜかエラーになった(ターミナルの再起動ではなく端末の再起動が必要？)。
-$ curl -fsSL https://github.com/rbenv/rbenv-installer/raw/master/bin/rbenv-doctor | bash
-curl: (22) The requested URL returned error: 404
-$
-``
+$ curl -fsSL https://github.com/rbenv/rbenv-installer/raw/HEAD/bin/rbenv-installer | bash	←☆動作確認実施。
+rbenv already seems installed in `/opt/homebrew/bin/rbenv'.
+Trying to update with Homebrew...
+Updated 1 tap (homebrew/cask).
+==> New Casks
+llamachat                                uhk-agent
+==> Outdated Formulae
+lua                                      nettle
 
-以下、再度の確認。
-```terminal
-$ cat ~/.profile_common_EnvironmentVariable | grep eval
-#if which pyenv > /dev/null; then eval "$(pyenv init -)"; fi
-eval "$(rbenv init -)"
-$ . ~/.profile_common_EnvironmentVariable
-$ curl -fsSL https://github.com/rbenv/rbenv-installer/raw/master/bin/rbenv-doctor | bash
-curl: (22) The requested URL returned error: 404
+You have 2 outdated formulae installed.
+You can upgrade them with brew upgrade
+or list them with brew outdated.
+Warning: rbenv 1.2.0 already installed
+
+`rbenv install' command already available in `/opt/homebrew/bin/rbenv-install'.
+Trying to update with Homebrew...
+Warning: ruby-build 20230512 already installed
+
+All done!
+Note that this installer does NOT edit your shell configuration files:
+1. Run `rbenv init' to view instructions on how to configure rbenv for your shell.
+2. Launch a new terminal window after editing shell configuration files.
+
+$ echo $?
+0
 $
 ```
-なぜだめなの!?  
-まぁしゃ〜んめぇ。  
-
-</details>
-
-普通にrbenvをインストールするための作業であって、すでに入っている場合は無関係だろうな。  
+昔構築したときはエラーになっていたが、今回は正常に終わった。  
 
 
 <a id="currentstateRubyvirtualrbenvinitrubyinstall"></a>
