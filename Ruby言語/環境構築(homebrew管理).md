@@ -48,36 +48,78 @@ $
 [**pyenv**](https://docs.python.org/ja/3/library/venv.html)と違い、Ruby用の仮想環境の[**rbenv**](https://github.com/rbenv/rbenv)は使って良いんだよね・・・きっとね・・・。
 
 ```terminal
-$ brew install rbenv
-Updating Homebrew...
+$ brew install rbenv	←☆インストール実施。
+Running `brew update --auto-update`...
 ==> Auto-updated Homebrew!
-Updated 1 tap (homebrew/core).
-==> Updated Formulae
-Updated 1 formula.
+==> Updated Homebrew from 4.0.17 (b0dc84b11) to 4.0.18 (6f7f8eaf8).
+Updated 2 taps (homebrew/core and homebrew/cask).
+==> New Formulae
+convco      debugbreak      dzr     libclc
+==> New Casks
+llamachat       uhk-agent
 
-==> Downloading https://ghcr.io/v2/homebrew/core/ruby-build/manifests/20210825-1
-######################################################################## 100.0%
-==> Downloading https://ghcr.io/v2/homebrew/core/ruby-build/blobs/sha256:848eb5c828ca3572926d7c938dbf1ce6911fd76dadd0748aefc95dcc
-==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:848eb5c828ca3572926d7c938dbf1ce6911fd76dadd0
-######################################################################## 100.0%
-==> Downloading https://ghcr.io/v2/homebrew/core/rbenv/manifests/1.1.2
-######################################################################## 100.0%
-==> Downloading https://ghcr.io/v2/homebrew/core/rbenv/blobs/sha256:d1019098dee8d037587069398e5ad04e6d736f834dc44ae73943bec46b10b
-==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:d1019098dee8d037587069398e5ad04e6d736f834dc4
-######################################################################## 100.0%
-==> Installing dependencies for rbenv: ruby-build
+You have 2 outdated formulae installed.
+
+
+The 4.0.18 changelog can be found at:
+  https://github.com/Homebrew/brew/releases/tag/4.0.18
+==> Fetching dependencies for rbenv: m4, autoconf, pkg-config and ruby-build
+==> Fetching m4
+==> Downloading https://ghcr.io/v2/homebrew/core/m4/manifests/1.4.19
+##################################################################################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/m4/blobs/sha256:8e9fa0d7d946f7c38e1a6f596aab3169d2440fccd34ec321b9a032d903ec951c
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:8e9fa0d7d946f7c38e1a6f596aab3169d2440fccd34ec321b9a032d903ec951c?se=2023-05-16T22%3A40%3A00Z&sig=lxPTU5
+##################################################################################################################################################################################### 100.0%
+==> Fetching autoconf
+==> Downloading https://ghcr.io/v2/homebrew/core/autoconf/manifests/2.71
+##################################################################################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/autoconf/blobs/sha256:a3d366c98b0da7a0a4f352eef49af9d612ac7aea4ffe420d49ff12bd90007415
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:a3d366c98b0da7a0a4f352eef49af9d612ac7aea4ffe420d49ff12bd90007415?se=2023-05-16T22%3A40%3A00Z&sig=kfUrYM
+##################################################################################################################################################################################### 100.0%
+==> Fetching pkg-config
+==> Downloading https://ghcr.io/v2/homebrew/core/pkg-config/manifests/0.29.2_3
+##################################################################################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/pkg-config/blobs/sha256:2af9bceb60b70a259f236f1d46d2bb24c4d0a4af8cd63d974dde4d76313711e0
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:2af9bceb60b70a259f236f1d46d2bb24c4d0a4af8cd63d974dde4d76313711e0?se=2023-05-16T22%3A40%3A00Z&sig=qm5Jn1
+##################################################################################################################################################################################### 100.0%
+==> Fetching ruby-build
+==> Downloading https://ghcr.io/v2/homebrew/core/ruby-build/manifests/20230512
+##################################################################################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/ruby-build/blobs/sha256:12c03f322da585e27cd35667a53c57f4fc552564fecd6aa04603f1ab77d3df9b
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:12c03f322da585e27cd35667a53c57f4fc552564fecd6aa04603f1ab77d3df9b?se=2023-05-16T22%3A40%3A00Z&sig=pQoUDy
+##################################################################################################################################################################################### 100.0%
+==> Fetching rbenv
+==> Downloading https://ghcr.io/v2/homebrew/core/rbenv/manifests/1.2.0
+##################################################################################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/rbenv/blobs/sha256:dede9454bc8a665ac2b1858a0522fb77d95deebb5db7437918cfb056ff119b16
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:dede9454bc8a665ac2b1858a0522fb77d95deebb5db7437918cfb056ff119b16?se=2023-05-16T22%3A40%3A00Z&sig=3mUclx
+##################################################################################################################################################################################### 100.0%
+==> Installing dependencies for rbenv: m4, autoconf, pkg-config and ruby-build
+==> Installing rbenv dependency: m4
+==> Pouring m4--1.4.19.arm64_monterey.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/m4/1.4.19: 13 files, 742.5KB
+==> Installing rbenv dependency: autoconf
+==> Pouring autoconf--2.71.arm64_monterey.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/autoconf/2.71: 71 files, 3.2MB
+==> Installing rbenv dependency: pkg-config
+==> Pouring pkg-config--0.29.2_3.arm64_monterey.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/pkg-config/0.29.2_3: 11 files, 676.5KB
 ==> Installing rbenv dependency: ruby-build
-==> Pouring ruby-build--20210825.all.bottle.1.tar.gz
-🍺  /usr/local/Cellar/ruby-build/20210825: 540 files, 270.6KB
+==> Pouring ruby-build--20230512.all.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/ruby-build/20230512: 581 files, 303.2KB
 ==> Installing rbenv
-==> Pouring rbenv--1.1.2.mojave.bottle.tar.gz
-🍺  /usr/local/Cellar/rbenv/1.1.2: 36 files, 65.6KB
+==> Pouring rbenv--1.2.0.arm64_monterey.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/rbenv/1.2.0: 35 files, 125.2KB
+==> Running `brew cleanup rbenv`...
+Disable this behaviour by setting HOMEBREW_NO_INSTALL_CLEANUP.
+Hide these hints with HOMEBREW_NO_ENV_HINTS (see `man brew`).
 $ echo $?
 0
 $ rbenv versions
-* system (set by /Users/asakunotomohiro/.rbenv/version)
+* system (set by /Users/asakunotomohiro/.rbenv/version)	←☆最新版は括弧表記がない？
 $
 ```
+最新版のバージョン確認は、`* system`とだけ表示された。  
 
 
 <a id="currentstateRubyvirtualrbenvinit"></a>
