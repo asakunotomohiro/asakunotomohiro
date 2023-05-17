@@ -3,10 +3,12 @@
 [構築方法](https://www.ruby-lang.org/ja/documentation/installation/)は様々あるようだ。  
 
 * macOS  
-  * rbenv  
+  * [rbenv](#currentstateRubyvirtualenvironmentconfirmation)  
+    これを使う。  
   * RVM  
   * chruby  
   * Homebrew  
+    上記のrbenvをインストールするためのツール。  
   * ソースからのビルド  
 
 
@@ -66,34 +68,34 @@ The 4.0.18 changelog can be found at:
 ==> Fetching dependencies for rbenv: m4, autoconf, pkg-config and ruby-build
 ==> Fetching m4
 ==> Downloading https://ghcr.io/v2/homebrew/core/m4/manifests/1.4.19
-##################################################################################################################################################################################### 100.0%
+########################################################################################################################## 100.0%
 ==> Downloading https://ghcr.io/v2/homebrew/core/m4/blobs/sha256:8e9fa0d7d946f7c38e1a6f596aab3169d2440fccd34ec321b9a032d903ec951c
-==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:8e9fa0d7d946f7c38e1a6f596aab3169d2440fccd34ec321b9a032d903ec951c?se=2023-05-16T22%3A40%3A00Z&sig=lxPTU5
-##################################################################################################################################################################################### 100.0%
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:8e9fa0d7d946f7c38e1a6f596aab3169d2440fccd34e
+########################################################################################################################## 100.0%
 ==> Fetching autoconf
 ==> Downloading https://ghcr.io/v2/homebrew/core/autoconf/manifests/2.71
-##################################################################################################################################################################################### 100.0%
-==> Downloading https://ghcr.io/v2/homebrew/core/autoconf/blobs/sha256:a3d366c98b0da7a0a4f352eef49af9d612ac7aea4ffe420d49ff12bd90007415
-==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:a3d366c98b0da7a0a4f352eef49af9d612ac7aea4ffe420d49ff12bd90007415?se=2023-05-16T22%3A40%3A00Z&sig=kfUrYM
-##################################################################################################################################################################################### 100.0%
+########################################################################################################################## 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/autoconf/blobs/sha256:a3d366c98b0da7a0a4f352eef49af9d612ac7aea4ffe420d49ff12bd90
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:a3d366c98b0da7a0a4f352eef49af9d612ac7aea4ffe
+########################################################################################################################## 100.0%
 ==> Fetching pkg-config
 ==> Downloading https://ghcr.io/v2/homebrew/core/pkg-config/manifests/0.29.2_3
-##################################################################################################################################################################################### 100.0%
-==> Downloading https://ghcr.io/v2/homebrew/core/pkg-config/blobs/sha256:2af9bceb60b70a259f236f1d46d2bb24c4d0a4af8cd63d974dde4d76313711e0
-==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:2af9bceb60b70a259f236f1d46d2bb24c4d0a4af8cd63d974dde4d76313711e0?se=2023-05-16T22%3A40%3A00Z&sig=qm5Jn1
-##################################################################################################################################################################################### 100.0%
+########################################################################################################################## 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/pkg-config/blobs/sha256:2af9bceb60b70a259f236f1d46d2bb24c4d0a4af8cd63d974dde4d76
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:2af9bceb60b70a259f236f1d46d2bb24c4d0a4af8cd6
+########################################################################################################################## 100.0%
 ==> Fetching ruby-build
 ==> Downloading https://ghcr.io/v2/homebrew/core/ruby-build/manifests/20230512
-##################################################################################################################################################################################### 100.0%
-==> Downloading https://ghcr.io/v2/homebrew/core/ruby-build/blobs/sha256:12c03f322da585e27cd35667a53c57f4fc552564fecd6aa04603f1ab77d3df9b
-==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:12c03f322da585e27cd35667a53c57f4fc552564fecd6aa04603f1ab77d3df9b?se=2023-05-16T22%3A40%3A00Z&sig=pQoUDy
-##################################################################################################################################################################################### 100.0%
+########################################################################################################################## 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/ruby-build/blobs/sha256:12c03f322da585e27cd35667a53c57f4fc552564fecd6aa04603f1ab
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:12c03f322da585e27cd35667a53c57f4fc552564fecd
+########################################################################################################################## 100.0%
 ==> Fetching rbenv
 ==> Downloading https://ghcr.io/v2/homebrew/core/rbenv/manifests/1.2.0
-##################################################################################################################################################################################### 100.0%
-==> Downloading https://ghcr.io/v2/homebrew/core/rbenv/blobs/sha256:dede9454bc8a665ac2b1858a0522fb77d95deebb5db7437918cfb056ff119b16
-==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:dede9454bc8a665ac2b1858a0522fb77d95deebb5db7437918cfb056ff119b16?se=2023-05-16T22%3A40%3A00Z&sig=3mUclx
-##################################################################################################################################################################################### 100.0%
+########################################################################################################################## 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/rbenv/blobs/sha256:dede9454bc8a665ac2b1858a0522fb77d95deebb5db7437918cfb056ff119
+==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:dede9454bc8a665ac2b1858a0522fb77d95deebb5db7
+########################################################################################################################## 100.0%
 ==> Installing dependencies for rbenv: m4, autoconf, pkg-config and ruby-build
 ==> Installing rbenv dependency: m4
 ==> Pouring m4--1.4.19.arm64_monterey.bottle.tar.gz
@@ -195,11 +197,6 @@ Only latest stable releases for each Ruby implementation are shown.
 Use 'rbenv install --list-all / -L' to show all local versions.
 $ rbenv install 3.2.2	←☆最新版のインストール
 To follow progress, use 'tail -f /var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T/ruby-build.20230517082837.94032.log' or pass --verbose
-Downloading openssl-3.1.0.tar.gz...
--> https://dqw8nmjcqpjn7.cloudfront.net/aaa925ad9828745c4cad9d9efeb273deca820f2cdcf2c3ac7d7c1212b7c497b4
-Installing openssl-3.1.0...
-Installed openssl-3.1.0 to /Users/asakunotomohiro/.rbenv/versions/3.2.2
-
 Downloading ruby-3.2.2.tar.gz...
 -> https://cache.ruby-lang.org/pub/ruby/3.2/ruby-3.2.2.tar.gz
 Installing ruby-3.2.2...
@@ -210,13 +207,6 @@ BUILD FAILED (macOS 12.6 using ruby-build 20230512)
 Inspect or clean up the working tree at /var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T/ruby-build.20230517082837.94032.iFMvOn
 Results logged to /var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T/ruby-build.20230517082837.94032.log
 
-Last 10 log lines:
-install apps/tsget.pl -> /Users/asakunotomohiro/.rbenv/versions/3.2.2/openssl/ssl/misc/tsget.pl
-link /Users/asakunotomohiro/.rbenv/versions/3.2.2/openssl/ssl/misc/tsget -> /Users/asakunotomohiro/.rbenv/versions/3.2.2/openssl/ssl/misc/tsget.pl
-install ./apps/openssl.cnf -> /Users/asakunotomohiro/.rbenv/versions/3.2.2/openssl/ssl/openssl.cnf.dist
-install ./apps/openssl.cnf -> /Users/asakunotomohiro/.rbenv/versions/3.2.2/openssl/ssl/openssl.cnf
-install ./apps/ct_log_list.cnf -> /Users/asakunotomohiro/.rbenv/versions/3.2.2/openssl/ssl/ct_log_list.cnf.dist
-install ./apps/ct_log_list.cnf -> /Users/asakunotomohiro/.rbenv/versions/3.2.2/openssl/ssl/ct_log_list.cnf
 /var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T/ruby-build.20230517082837.94032.iFMvOn ~
 ~
 /var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T/ruby-build.20230517082837.94032.iFMvOn ~
@@ -261,6 +251,7 @@ ruby-build
 $ rbenv versions
 * system
   3.2.2	←☆インストールしたバージョンが表示されている(インストール成功ということ)。
+$ rbenv rehash	←☆インストール後の作業。
 $
 ```
 
@@ -272,15 +263,21 @@ $
 
 ```terminal
 $ rbenv rehash	←☆インストール後の作業。
-$ rbenv global 3.0.2	←☆最新版に切り替え。
-$ rbenv versions	←☆切り替え確認その1
-  system
-* 3.0.2 (set by /Users/asakunotomohiro/.rbenv/version)
-$ ruby --version	←☆切り替え確認その2
-ruby 3.0.2p107 (2021-07-07 revision 0db68f0233) [x86_64-darwin18]
+$ rbenv versions
+* system
+  3.2.2
+$ rbenv global 3.2.2	←☆最新版に切り替え。
+$ rbenv versions	←☆切り替え確認その1。
+  system	←☆仮想環境ではなく、端末に元から入っているRuby。
+* 3.2.2 (set by /Users/asakunotomohiro/.rbenv/version)
+$ rbenv version	←☆仮想環境で動いているカレントバージョン確認。
+3.2.2 (set by /Users/asakunotomohiro/.rbenv/version)
+$ ruby --version	←☆切り替え確認その2。
+ruby 3.2.2 (2023-03-30 revision e51014f9c0) [arm64-darwin21]
 $
 ```
 今後は、3系で作業すると言うことだ。  
+※仮想環境を切り、元から端末に入っているRubyに戻す方法は後日調べる。  
 
 
 以上。
