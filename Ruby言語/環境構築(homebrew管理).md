@@ -229,7 +229,42 @@ ruby-build
 $ rbenv versions	←☆インストールされていない。
 * system
 $
+$ ll /usr/local/opt
+ls: /usr/local/opt: No such file or directory
+$ mkdir /usr/local/opt
+mkdir: /usr/local/opt: Permission denied
+$
 ```
+
+<details><summary>管理者権限ユーザによるインストール成功。</summary>
+
+```terminal
+$ sudo rbenv install 3.2.2	←☆スーパユーザでのインストール。
+Password:
+To follow progress, use 'tail -f /tmp/ruby-build.20230517090224.5501.log' or pass --verbose
+Installing openssl-3.1.0...
+Installed openssl-3.1.0 to /Users/asakunotomohiro/.rbenv/versions/3.2.2
+
+Installing ruby-3.2.2...
+ruby-build: using readline from homebrew
+ruby-build: using libyaml from homebrew
+ruby-build: using gmp from homebrew
+Installed ruby-3.2.2 to /Users/asakunotomohiro/.rbenv/versions/3.2.2
+
+
+NOTE: to activate this Ruby version as the new default, run: rbenv global 3.2.2
+$ echo $?
+0
+$ brew list | grep ruby
+ruby
+ruby-build
+$ rbenv versions
+* system
+  3.2.2	←☆インストールしたバージョンが表示されている(インストール成功ということ)。
+$
+```
+
+</details>
 
 
 <a id="currentstateRubyvirtualrbenvinitnewrubychange"></a>
