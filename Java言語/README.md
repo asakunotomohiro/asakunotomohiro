@@ -224,6 +224,745 @@ $
 
 
 
+<a name="practicaluseSpringFramework"></a>
+<details><summary>応用知識-フレームワークSpring</summary>
+
+<a name="practicaluseSpringFramework_whatissts"></a>
+### SpringFrameworkとは
+[ガイド](https://spring.pleiades.io/guides)  
+[Spring Framework](https://spring.io/projects/spring-framework)(英語ページ)を使う目的は、変更に強いWebアプリケーションを作るため。  
+[Spring Framework Documentation](https://spring.pleiades.io/spring-framework/docs/current/reference/html/overview.html)  
+[Spring Initializr でプロジェクトの作成](https://spring.pleiades.io/quickstart)  
+[Spring Boot アプリケーションの構築](https://spring.pleiades.io/guides/gs/spring-boot/)  
+[Thymeleaf Web 画面の作成](https://spring.pleiades.io/guides/gs/serving-web-content/)  
+
+* [必要条件](https://spring.pleiades.io/guides/gs/serving-web-content/)(最低限の環境)  
+  * [Eclipse STS](https://spring.io/tools)や[IntelliJ IDEA](https://www.jetbrains.com/ja-jp/idea/download)のような任意のIDEまたは[VSCode](https://code.visualstudio.com/download)([日本語化パック](https://marketplace.visualstudio.com/items?itemName=MS-CEINTL.vscode-language-pack-ja))のようなテキストエディター  
+  * [Java](https://www.oracle.com/jp/java/)1.8以降  
+  * [Gradle 7.5+(英語)](https://gradle.org)または[Maven 3.5+[Apache](英語)](https://maven.apache.org/index.html)  
+  * コードを直接IDEにインポートすることもできます。  
+    * [Eclipse Spring Tool Suite (STS)](https://spring.pleiades.io/guides/gs/sts/)  
+    * [IntelliJ IDEA](https://spring.pleiades.io/guides/gs/intellij-idea/)  
+    * [VSCode](https://spring.pleiades.io/guides/gs/guides-with-vscode/)  
+
+* 仮想環境で勉強するのがいい？  
+  [Docker for Java developers lab](https://docs.docker.jp/develop/index.html)  
+  [Build your Java image](https://docs.docker.com/language/java/build-images/)  
+  [Eclipse Spring Tool Suite](https://spring.pleiades.io/guides/gs/sts/)  
+
+* 開発案件  
+  * [ニンテンドーアカウント刷新プロジェクトの裏側　27カ月にわたる試行錯誤、キーパーソンが語る](https://www.itmedia.co.jp/news/articles/2305/11/news048.html)  
+> PerlからJavaへの書き換えは現在も進行中  
+
+<details><summary>IDE(Spring Tools 4 for Eclipse)利用失敗。</summary>
+
+今回は、[Spring Tools 4 for Eclipse](https://spring.io/tools)を使う。  
+当たり前だが、これだけでは、
+**'Import Getting Started Content' has encounterd a proble. BindException: Can't assign requested address**
+と言うエラーが出る。  
+<https://start.spring.io>からプロジェクトを作成できるようだが、これもエラーになる(インポートに失敗するため、どこに問題があるのか分からない)。  
+これは、
+> **BindException**の意味的に、SpringToolSuite4が何かしらのサーバを建てようとして、ポートが既存プロセスに使われてて、そこで止まるという現象っぽいんですよね...
+
+通常の利用ポートは**8080**だが、今回は全く無関係な番号がログに出力された。  
+ちなみに、ポート番号を任意に変更する場合、**プロジェクトディレクトリ---\>src---\>main---\>resources---\>**の**application.properties**に、`server.port=80`もしくは、**application.yml**ファイルに
+```text
+server:
+  port: 80
+```
+を記載する。  
+
+この原因は、環境整備が不十分というのが1つの原因。  
+以下、SpringToolSuite4を起動している状態でポート番号が使われているかを確認する。
+```terminal
+$ lsof -i:62679
+$
+```
+その結果、何も出てきていない。  
+その理由は、
+> ただ単に、ライブラリが足りないかバインドに失敗している
+
+IDEだけではなく、他にもインストールする必要があるのを完全に見落としていた。
+```terminal
+$ brew list gradle
+Error: No such keg: /opt/homebrew/Cellar/gradle
+$
+```
+
+</details>
+
+以下、事前にインストールしておくこと。  
+
+<details><summary>グラドルインストール。</summary>
+
+以下、[gradle](https://gradle.org)を[インストール](https://gradle.org/install/)する。
+```terminal
+$ brew install gradle	←☆インストール実施。
+==> Fetching dependencies for gradle: openjdk@17
+==> Fetching openjdk@17
+==> Downloading https://ghcr.io/v2/homebrew/core/openjdk/17/manifests/17.0.6
+######################################################################## 100.0%
+　　　・
+　　　・
+　　　・
+==> Running `brew cleanup gradle`...
+Disable this behaviour by setting HOMEBREW_NO_INSTALL_CLEANUP.
+Hide these hints with HOMEBREW_NO_ENV_HINTS (see `man brew`).
+asakunotomohiro has logged off s022 from .
+$ brew cleanup gradle
+$ brew list gradle	←☆インストールされていることを確認。
+/opt/homebrew/Cellar/gradle/8.0.2/bin/gradle
+/opt/homebrew/Cellar/gradle/8.0.2/libexec/bin/gradle
+/opt/homebrew/Cellar/gradle/8.0.2/libexec/docs/ (2568 files)
+/opt/homebrew/Cellar/gradle/8.0.2/libexec/lib/ (238 files)
+/opt/homebrew/Cellar/gradle/8.0.2/libexec/src/ (8775 files)
+$
+$ gradle -v	←☆バージョン確認。
+
+Welcome to Gradle 8.0.2!
+
+Here are the highlights of this release:
+ - Improvements to the Kotlin DSL
+ - Fine-grained parallelism from the first build with configuration cache
+ - Configurable Gradle user home cache cleanup
+
+For more details see https://docs.gradle.org/8.0.2/release-notes.html
+
+
+------------------------------------------------------------
+Gradle 8.0.2
+------------------------------------------------------------
+
+Build time:   2023-03-03 16:41:37 UTC
+Revision:     7d6581558e226a580d91d399f7dfb9e3095c2b1d
+
+Kotlin:       1.8.10
+Groovy:       3.0.13
+Ant:          Apache Ant(TM) version 1.10.11 compiled on July 10 2021
+JVM:          17.0.6 (Homebrew 17.0.6+0)
+OS:           Mac OS X 12.6 aarch64
+
+$
+```
+
+</details>
+
+<details><summary>メイヴンインストール。</summary>
+
+マーヴェンと呼びそうになる。  
+[Maven](https://maven.apache.org/index.html)は不要だが、また整備不良で詰まった場合困るため、都合よく今回インストールする。  
+しかし、[Homebrew](https://brew.sh/index_ja)がない？  
+[インストール方法](https://maven.apache.org/download.cgi)にファイルダウンロードからのインストールのみの説明しか見当たらない。  
+そして、brewコマンドにて、状況を以下確認した。
+```terminal
+$ brew search maven	←☆コマンドの確認
+Warning: Error searching on GitHub: GitHub API Error: Requires authentication	←☆何の警告？
+The GitHub credentials in the macOS keychain may be invalid.
+Clear them with:
+  printf "protocol=https\nhost=github.com\n" | git credential-osxkeychain erase
+Create a GitHub personal access token:
+https://github.com/settings/tokens/new?scopes=gist,repo,workflow&description=Homebrew
+echo 'export HOMEBREW_GITHUB_API_TOKEN=your_token_here' >> ~/.zshrc
+
+
+==> Formulae	←☆ある。
+maven       maven-completion        maven-shell     maven@3.2       maven@3.3       maven@3.5
+
+==> Casks	←☆これらはスペル違いだが関係あるのか？
+marvel      marvin      mauve       mavensmate
+$
+```
+3.8.xが新しいはずなのに、なさそうだ？  
+
+以下、インストール実施。
+```terminal
+$ brew install maven
+==> Downloading https://formulae.brew.sh/api/formula.jws.json
+######################################################################## 100.0%
+==> Downloading https://formulae.brew.sh/api/cask.jws.json
+　　　・
+　　　・
+　　　・
+==> Running `brew cleanup maven`...
+Disable this behaviour by setting HOMEBREW_NO_INSTALL_CLEANUP.
+Hide these hints with HOMEBREW_NO_ENV_HINTS (see `man brew`).
+$ brew cleanup maven
+$ brew list maven
+/opt/homebrew/Cellar/maven/3.9.1/bin/mvn
+/opt/homebrew/Cellar/maven/3.9.1/bin/mvnDebug
+/opt/homebrew/Cellar/maven/3.9.1/bin/mvnyjp
+/opt/homebrew/Cellar/maven/3.9.1/libexec/bin/ (4 files)
+/opt/homebrew/Cellar/maven/3.9.1/libexec/boot/ (2 files)
+/opt/homebrew/Cellar/maven/3.9.1/libexec/conf/ (3 files)
+/opt/homebrew/Cellar/maven/3.9.1/libexec/lib/ (75 files)
+$
+$ maven --version
+zsh: command not found: maven
+$ mvn --version	←☆コマンド名を省略しないでほしいね(焦るわ)。
+Apache Maven 3.9.1 (2e178502fcdbffc201671fb2537d0cb4b4cc58f8)
+Maven home: /opt/homebrew/Cellar/maven/3.9.1/libexec
+Java version: 20, vendor: Homebrew, runtime: /opt/homebrew/Cellar/openjdk/20/libexec/openjdk.jdk/Contents/Home
+Default locale: ja_JP, platform encoding: UTF-8
+OS name: "mac os x", version: "12.6", arch: "aarch64", family: "mac"
+$
+```
+
+</details>
+
+<details><summary>グラドルプロセス起動方法不明。</summary>
+
+上記インストールをするだけではエラーを解消できない。  
+そして、グラドルを起動する方法も分からない。  
+
+以下、環境変数上でのステータス確認。
+```terminal
+$ gradle --status
+No Gradle daemons are running.
+   PID STATUS   INFO
+ 59061 STOPPED  (after the daemon was no longer found in the daemon registry)
+
+Only Daemons for the current Gradle version are displayed. See https://docs.gradle.org/8.0.2/userguide/gradle_daemon.html#sec:status
+$
+```
+
+以下、プロジェクト上でのステータス確認。
+```terminal
+$ ./gradlew --status
+
+Welcome to Gradle 7.6.1!
+
+Here are the highlights of this release:
+ - Added support for Java 19.
+ - Introduced `--rerun` flag for individual task rerun.
+ - Improved dependency block for test suites to be strongly typed.
+ - Added a pluggable system for Java toolchains provisioning.
+
+For more details see https://docs.gradle.org/7.6.1/release-notes.html
+
+No Gradle daemons are running.
+   PID STATUS   INFO
+ 59147 STOPPED  (after the daemon was no longer found in the daemon registry)
+
+Only Daemons for the current Gradle version are displayed. See https://docs.gradle.org/7.6.1/userguide/gradle_daemon.html#sec:status
+$
+```
+どちらもプロセスが止まっている。  
+プロジェクトはSpringToolSuite4を起動した状態で確認したが、それでも動いていないという・・・。  
+完全にお手上げ。  
+
+</details>
+
+<a name="practicaluseSpringFramework_springGuidesStart"></a>
+#### 入門ガイド通りに勉強開始
+Spring Tools 4 for Eclipseのメニューから「**Import Spring Getting Started Content**」を選ぶ(日本語では**Spring入門コンテンツのインポート**)。  
+あとは、解説通りに、検索ボックスに**rest**と入力し、**Rest Service**を選択後、BuildType(ビルドタイプ)に**Gradle**を選び、CodeSets(コードセット)に**initial**(初期)および**complete**(完全)を選択する。  
+ホームページ<https://spring.io/guides/gs/rest-service/>は、開いたまま(チェックを入れたまま)。  
+**Finishi**(完了)ボタン押下。  
+
+上記の方法ではエラーのままになっていたため、[`clone`コマンド](https://spring.pleiades.io/guides/gs/serving-web-content/)にて作業を進める。
+
+
+<details><summary>エラー解消できず。</summary>
+
+以下、ホームディレクトリの.gradleディレクトリ削除すること。
+```terminal
+$ ll -d ~/.gradle	←☆このディレクトリを消すことで、プロジェクト作成がうまくいく。
+drwxr-xr-x  5 asakunotomohiro  staff  160  3 22 13:37 /Users/asakunotomohiro/.gradle/
+$
+```
+駄目だった。  
+
+以下のエラーが再発した(ポート番号変更後は中身が変わるもののエラーが出ることに変わりない)。
+```text
+2023-04-12T16:20:25.193+0900 [DEBUG] [org.gradle.launcher.daemon.bootstrap.DaemonMain] Assuming the daemon was started with following jvm opts: [--add-opens, java.base/java.util=ALL-UNNAMED, --add-opens, java.base/java.lang=ALL-UNNAMED, --add-opens, java.base/java.lang.invoke=ALL-UNNAMED, --add-opens, java.base/java.util=ALL-UNNAMED, --add-opens, java.prefs/java.util.prefs=ALL-UNNAMED, --add-opens, java.prefs/java.util.prefs=ALL-UNNAMED, --add-opens, java.base/java.nio.charset=ALL-UNNAMED, --add-opens, java.base/java.net=ALL-UNNAMED, --add-opens, java.base/java.util.concurrent.atomic=ALL-UNNAMED, -XX:MaxMetaspaceSize=256m, -XX:+HeapDumpOnOutOfMemoryError, -Xms256m, -Xmx512m, -Dfile.encoding=UTF-8, -Duser.country=JP, -Duser.language=ja, -Duser.variant]
+2023-04-12T16:20:25.275+0900 [INFO] [org.gradle.launcher.daemon.server.Daemon] start() called on daemon - DefaultDaemonContext[uid=3049c44c-404b-40b8-839a-6dcea1910bbf,javaHome=/opt/homebrew/Cellar/openjdk/19.0.2/libexec/openjdk.jdk/Contents/Home,daemonRegistryDir=/Users/asakunotomohiro/.gradle/daemon,pid=44180,idleTimeout=10800000,priority=NORMAL,daemonOpts=--add-opens,java.base/java.util=ALL-UNNAMED,--add-opens,java.base/java.lang=ALL-UNNAMED,--add-opens,java.base/java.lang.invoke=ALL-UNNAMED,--add-opens,java.base/java.util=ALL-UNNAMED,--add-opens,java.prefs/java.util.prefs=ALL-UNNAMED,--add-opens,java.prefs/java.util.prefs=ALL-UNNAMED,--add-opens,java.base/java.nio.charset=ALL-UNNAMED,--add-opens,java.base/java.net=ALL-UNNAMED,--add-opens,java.base/java.util.concurrent.atomic=ALL-UNNAMED,-XX:MaxMetaspaceSize=256m,-XX:+HeapDumpOnOutOfMemoryError,-Xms256m,-Xmx512m,-Dfile.encoding=UTF-8,-Duser.country=JP,-Duser.language=ja,-Duser.variant]
+　　　・
+　　　・
+　　　・
+```
+
+以下、プロセスが完全に終了後にディレクトリ削除してやり直しても駄目だった。
+```terminal
+$ ps -ef | grep eclipse
+501 42703 42675   0  2:31PM ttys022    0:00.00 grep --color=always -EHin eclipse
+$
+```
+
+</details>
+
+<details><summary>通常のEclipseからの導入も失敗。</summary>
+
+* インストール手順  
+  1. メニュー---\>Help---\>Eclipse Marketplace...  
+  1. Find---\>**Spring Tools 4**を検索。  
+     最新版を選ぶ(私は[Spring Tools 4 (aka Spring Tool Suite 4) 4.18.0.RELEASE](https://marketplace.eclipse.org/content/spring-tools-4-aka-spring-tool-suite-4)を選んだ)。  
+  1. よく分からないが、全部選んでインストールを継続(デフォルトでは2個ほどチェックが外れていたが、すべて付けた)。  
+  1. ライセンスに同意して終了。  
+
+* プロジェクト作成手順  
+  1. メニューから新規プロジェクトを選ぶ。  
+  1. Gradle---\>Gradle Projectを選ぶ。  
+  1. **How to experience the best Gradle integration**画面が何か分からないが、次の画面に進む。  
+  1. プロジェクト名を決める(**Working sets**が何か分からないので放置)。  
+  1. オプション画面は何もしない。  
+  1. プロジェクト完了するはず？  
+
+しかし、失敗。
+```text
+org.gradle.tooling.GradleConnectionException: Could not execute build using connection to Gradle distribution 'https://services.gradle.org/distributions/gradle-7.4.2-bin.zip'.
+　　　・
+　　　・
+　　　・
+  log file: /Users/asakunotomohiro/.gradle/daemon/7.4.2/daemon-43259.out.log
+----- Last  20 lines from daemon log file - daemon-43259.out.log -----
+2023-04-12T15:05:19.644+0900 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding remote address /fe80:0:0:0:18df:e5c3:299e:5bcc%en0
+　　　・
+　　　・
+　　　・
+----- End of the daemon log -----
+
+　　　・
+　　　・
+　　　・
+    ... 29 more
+```
+
+</details>
+
+以下、cloneコマンドを利用した作業。
+```terminal
+$ git clone https://github.com/spring-guides/gs-serving-web-content.git
+Cloning into 'gs-serving-web-content'...
+remote: Enumerating objects: 1242, done.
+remote: Counting objects: 100% (92/92), done.
+remote: Compressing objects: 100% (48/48), done.
+remote: Total 1242 (delta 54), reused 78 (delta 41), pack-reused 1150
+Receiving objects: 100% (1242/1242), 1.13 MiB | 4.32 MiB/s, done.
+Resolving deltas: 100% (776/776), done.
+$ cd gs-serving-web-content/initial
+$ ll
+total 88
+drwxr-xr-x  4 asakunotomohiro  staff   128  4 18 18:04 src/
+-rw-r--r--  1 asakunotomohiro  staff    41  4 18 18:04 settings.gradle
+-rw-r--r--  1 asakunotomohiro  staff  1590  4 18 18:04 pom.xml
+-rwxr-xr-x  1 asakunotomohiro  staff  6301  4 18 18:04 mvnw.cmd*
+-rwxr-xr-x  1 asakunotomohiro  staff  9895  4 18 18:04 mvnw*
+-rw-r--r--  1 asakunotomohiro  staff  2763  4 18 18:04 gradlew.bat
+-rwxr-xr-x  1 asakunotomohiro  staff  8070  4 18 18:04 gradlew*
+drwxr-xr-x  3 asakunotomohiro  staff    96  4 18 18:04 gradle/
+-rw-r--r--  1 asakunotomohiro  staff   560  4 18 18:04 build.gradle
+$
+```
+このディレクトリをEclipseで読み込む。  
+そして、Eclipseの`/Users/asakunotomohiro/eclipse/eclipse-workspace/gs-serving-web-content/complete/src/main/java/com/example/servingwebcontent/GreetingController.java`に対して、コンパイルを掛ける(実際には、コンパイルというのか分からないが、javaファイルに対してなので間違ってはないだろう)。  
+
+* コンパイル手順  
+  1. メニュー---\>**Run**---\>**Run Configurations...**  
+  1. 左ペイン---\>**Java Application**  
+  1. **Main**タブ---\>**Project:**---\>**Browse...** クリック  
+  1. **complete**ディレクトリを選び、確定。  
+  1. 同画面(**Run Configurations**)---\>Mainタブ---\>**Main Class:**---\>**Search...** クリック  
+  1. **Select Main Type**画面にて、**ServingWebContentApplication - com.example.servingwebcontent**を選び、確定。  
+     入力後画面に**com.example.servingwebcontent.ServingWebContentApplication**が入力されていること。  
+  1. **Run**ボタンクリック(コンパイル完了)。  
+  1. ブラウザ上のURL欄に、<http://localhost:8080/greeting>を入力後、確定。  
+  1. **Hello, World!** が表示されれば動作確認完了。  
+
+* 別の確認手順  
+  * URLの引数に任意の文字を渡し、**World**の文字を書き換える。  
+  1. URLを<http://localhost:8080/greeting?name=User>とする。  
+  * そうすることにより、**Hello, User!** がブラウザ上に表示される。  
+  1. <http://localhost:8080/greeting?name=asakunotomohiro>であれば、**Hello, asakunotomohiro!** が表示される。  
+
+ここまでが最低限の環境構築手順になる。  
+
+<details><summary>Gradleのプロセス起動せず。</summary>
+
+以下、ブラウザで**Hello, User!**が表示されている状態でプロセス確認。
+```terminal
+$ pwd
+/Users/asakunotomohiro/eclipse/eclipse-workspace/gs-serving-web-content/complete
+$ ./gradlew --status	←☆プロジェクト内での確認。
+
+Welcome to Gradle 7.4.2!
+
+Here are the highlights of this release:
+ - Aggregated test and JaCoCo reports
+ - Marking additional test source directories as tests in IntelliJ
+ - Support for Adoptium JDKs in Java toolchains
+
+For more details see https://docs.gradle.org/7.4.2/release-notes.html
+
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. See https://docs.gradle.org/7.4.2/userguide/gradle_daemon.html#sec:status
+$ gradle --status	←☆環境変数全般確認。
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. See https://docs.gradle.org/8.1/userguide/gradle_daemon.html#sec:status
+$
+```
+どちらも起動していないようだが、なぜブラウザで文字列が表示されるのか分からない。  
+
+</details>
+
+以下、**GreetingController.java**の中身。
+```java
+package com.example.servingwebcontent;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+@Controller
+public class GreetingController {
+
+	@GetMapping("/greeting")
+	public String greeting(@RequestParam(name="name", required=false, defaultValue="World") String name, Model model) {	←☆1.ここのnameタグと
+		model.addAttribute("name", name);	←☆2.ここのnameタグが紐付いている。
+		return "greeting";
+	}
+
+}
+```
+
+<details><summary>書き換える場所の間違い。</summary>
+
+上記1つ目のnameタグを変更する。  
+`public String greeting(@RequestParam(hoge="name", required=false, defaultValue="World") String name, Model model) {`  
+**name**から**hoge**に変更。  
+
+それにより、ブラウザにてエラーが返ってきた。
+```text
+Whitelabel Error Page
+
+This application has no explicit mapping for /error, so you are seeing this as a fallback.
+
+Wed Apr 19 09:46:01 JST 2023
+There was an unexpected error (type=Internal Server Error, status=500).
+Unresolved compilation problem: The attribute hoge is undefined for the annotation type RequestParam
+java.lang.Error: Unresolved compilation problem:
+    The attribute hoge is undefined for the annotation type RequestParam
+
+    at com.example.servingwebcontent.GreetingController.greeting(GreetingController.java:12)
+　　　・
+　　　・
+　　　・
+    at java.base/java.lang.Thread.run(Thread.java:833)
+```
+javaファイルを編集保存直後に、勝手にコンパイルが走るのは便利なのか迷惑なのか・・・。  
+
+> `GreetingController`は[`View`](https://spring.pleiades.io/spring-framework/docs/current/javadoc-api/org/springframework/web/servlet/View.html)(この場合は`greeting`)の名前を返すことにより、`/greeting`のGETリクエストを処理します。
+
+のことだと思うのだが、何を言っているのか全く理解できない。  
+
+今度は、上記2カ所を書き換えた(以下、変更後)。  
+```java
+    public String greeting(@RequestParam(hoge="name", required=false, defaultValue="World") String name, Model model) {
+        model.addAttribute("name", hoge);
+```
+どちらも**name**タグを**hoge**に変更。  
+その結果、ブラウザには、以下のエラーが表示された。
+```text
+Whitelabel Error Page
+
+This application has no explicit mapping for /error, so you are seeing this as a fallback.
+
+Wed Apr 19 09:59:44 JST 2023
+There was an unexpected error (type=Internal Server Error, status=500).
+Unresolved compilation problems: The attribute hoge is undefined for the annotation type RequestParam hoge cannot be resolved to a variable
+java.lang.Error: Unresolved compilation problems:
+    The attribute hoge is undefined for the annotation type RequestParam
+    hoge cannot be resolved to a variable
+
+    at com.example.servingwebcontent.GreetingController.greeting(GreetingController.java:12)
+　　　・
+　　　・
+　　　・
+    at java.base/java.lang.Thread.run(Thread.java:833)
+```
+HTMLで受け取るべき文字列がjavaから渡されないからだと思うのだが、こんなエラーになるものなのか!?  
+そもそもの認識も合っているか分からないのだが・・・。  
+
+このエラーは、
+> [@RequestParam](https://spring.pleiades.io/spring-framework/docs/current/javadoc-api/org/springframework/web/bind/annotation/RequestParam.html)は、クエリ文字列パラメーター`name`の値を`greeting()`メソッドの`name`パラメーターにバインドします。
+
+のことに紐付いているからだと思っているが・・・何を言っているのか分からない。  
+
+以下、**/Users/asakunotomohiro/eclipse/eclipse-workspace/gs-serving-web-content/complete/src/main/resources/templates/greeting.html**のファイル。
+```html
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Getting Started: Serving Web Content</title> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+</head>
+<body>
+    <p th:text="'Hello, ' + ${name} + '!'" />
+</body>
+</html>
+```
+上記の**name**を**hoge**に変更する。  
+`<p th:text="'Hello, ' + ${hoge} + '!'" />`  
+
+編集したときに、コンパイルエラーが出ているため、**Errors in Workspace**ダイアログにて、どうするのか聞かれる。  
+**Proceed**ボタンクリックにて、コンパイルが走る。  
+
+そして、ブラウザには、エラーになったまま。
+```text
+Whitelabel Error Page
+
+This application has no explicit mapping for /error, so you are seeing this as a fallback.
+
+Wed Apr 19 10:14:40 JST 2023
+There was an unexpected error (type=Internal Server Error, status=500).
+Unresolved compilation problems: The attribute hoge is undefined for the annotation type RequestParam hoge cannot be resolved to a variable
+java.lang.Error: Unresolved compilation problems: 
+    The attribute hoge is undefined for the annotation type RequestParam
+    hoge cannot be resolved to a variable
+
+    at com.example.servingwebcontent.GreetingController.greeting(GreetingController.java:12)
+　　　・
+　　　・
+　　　・
+    at java.base/java.lang.Thread.run(Thread.java:833)
+```
+
+そして、Eclipse上でもエラーになったまま。
+```text
+2023-04-19T10:17:49.877+09:00 ERROR 7419 --- [nio-8080-exec-6] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Handler dispatch failed: java.lang.Error: Unresolved compilation problems:
+	The attribute hoge is undefined for the annotation type RequestParam
+	hoge cannot be resolved to a variable
+] with root cause
+
+java.lang.Error: Unresolved compilation problems:
+    The attribute hoge is undefined for the annotation type RequestParam
+    hoge cannot be resolved to a variable
+
+    at com.example.servingwebcontent.GreetingController.greeting(GreetingController.java:12) ~[classes/:na]
+　　　・
+　　　・
+　　　・
+    at java.base/java.lang.Thread.run(Thread.java:833) ~[na:na]
+```
+
+</details>
+
+ということで、書き換える場所を変更した。  
+以下、書き換え後のjavaファイル。
+```java
+package com.example.servingwebcontent;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+@Controller
+public class GreetingController {
+
+	@GetMapping("/greeting")
+	public String greeting(@RequestParam(name="hoge", required=false, defaultValue="World") String name, Model model) {	←☆nameをhogeに書き換える。
+		model.addAttribute("hoge", name);	←☆nameをhogeに書き換える。
+		return "greeting";
+	}
+
+}
+```
+
+以下、書き換え後のhtmlファイル。
+```html
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Getting Started: Serving Web Content</title> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+</head>
+<body>
+    <p th:text="'Hello, ' + ${hoge} + '!'" />	←☆nameをhogeに書き換える。
+</body>
+</html>
+```
+
+上記をコンパイルした結果、ブラウザには、**Hello, World!** の表記がなされた。  
+※理解できておらず。  
+
+<details><summary>javaファイルの書き換え再挑戦。</summary>
+
+・再挑戦1回目。  
+以下、GreetingController.java
+```java
+package com.example.servingwebcontent;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+@Controller
+public class GreetingController {
+
+	@GetMapping("/greeting")
+	public String greeting(@RequestParam(name="hoge", required=false, defaultValue="World") String name, Model model) {	←☆ここだけnameをhogeに変更。
+		model.addAttribute("name", name);
+		return "greeting";
+	}
+
+}
+```
+
+以下、greeting.html
+```html
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Getting Started: Serving Web Content</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+</head>
+<body>
+    <p th:text="'Hello, ' + ${name} + '!'" />	←☆nameのまま。
+</body>
+</html>
+```
+
+しかし、普通にブラウザに**Hello, World!** の文字が表示されている。  
+どのようなつながりがあるのか全く分からない。  
+
+javaファイルでは、nameとhogeの組み合わせで、どのように紐付いているつもりなのだろう。  
+
+・再挑戦2回目。  
+以下、GreetingController.java
+```java
+package com.example.servingwebcontent;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+@Controller
+public class GreetingController {
+
+	@GetMapping("/greeting")
+	public String greeting(@RequestParam(name="name", required=false, defaultValue="World") String name, Model model) {
+		model.addAttribute("hoge", name);	←☆ここだけnameをhogeに変更。
+		return "greeting";
+	}
+
+}
+```
+
+greeting.htmlは、変更無し。  
+
+その結果、ブラウザには、**Hello, null!** が表示された。  
+意図したとおり。  
+結局、どのような紐付きになっているのかまだ分からない。  
+
+1回目で完全なエラーになった理由は、単純に引き数名とは違う名前を使っていたのが原因かもしれない(そこはjavaゆえのエラーなのだろうと推測している)。  
+
+</details>
+
+> `name`パラメーターの値が`[Model](https://spring.pleiades.io/spring-framework/docs/current/javadoc-api/org/springframework/ui/Model.html)`オブジェクトに追加され、最終的にビューテンプレートからアクセスできるようになります。
+
+の説明に紐付くのだろうか。  
+
+以下、**/Users/asakunotomohiro/eclipse/eclipse-workspace/gs-serving-web-content/complete/src/main/java/com/example/servingwebcontent/ServingWebContentApplication.java**ファイル内容。
+```java
+package com.example.servingwebcontent;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class ServingWebContentApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(ServingWebContentApplication.class, args);
+    }
+
+}
+```
+これらについて説明はあるが、何を言っているのか分からない。  
+なぜXMLファイルの話が出てきたのだろう。  
+
+そして、**/Users/asakunotomohiro/eclipse/eclipse-workspace/gs-serving-web-content/complete/src/main/resources/static/index.html**にあるファイルが<http://localhost:8080>に紐付いており、ブラウザ上で、**Get your greeting [here](http://localhost:8080/greeting)** の文字が表示される。  
+```html
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Getting Started: Serving Web Content</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+</head>
+<body>
+    <p>Get your greeting <a href="/greeting">here</a></p>
+</body>
+</html>
+```
+
+ここまでの作業にて、[Springを使用してWebページ開発](https://spring.pleiades.io/guides/gs/serving-web-content/#initial)ができたことになる。  
+何の実感もわかないが・・・。  
+
+次の段階は[Spring Boot アプリケーションの構築](https://spring.pleiades.io/guides/gs/spring-boot/)のようだが、私が知りたかったのはBootではないため、作業はここまでとする。  
+
+
+<details><summary>参考文献</summary>
+
+#### 日本語解説サイト
+[JetBrains](https://pleiades.io)では、日本語で[Spring Framework](https://spring.pleiades.io/spring-framework/docs/current/reference/html/overview.html)を解説している。  
+> Spring Framework 6.0 の時点で、Spring には Java 17+ が必要です。  
+
+以下、現時点のJavaバージョン確認作業。  
+```terminal
+$ javac --version
+javac 19.0.2
+$ java --version
+openjdk 19.0.2 2023-01-17
+OpenJDK Runtime Environment Homebrew (build 19.0.2)
+OpenJDK 64-Bit Server VM Homebrew (build 19.0.2, mixed mode, sharing)
+$
+```
+この確認無駄。  
+Eclipse搭載のJavaを使うため、ローカル環境意味ない。  
+
+> Spring プロジェクトを作成する場合は、[Spring Boot](https://spring.pleiades.io/projects/spring-boot) を使用しましょう。  
+
+[Spring Tools 4 for Eclipse](https://spring.io/tools)(英語版のみ)から個別取得することで、既存のEclipseと併用することにした。  
+注意点は、以下の通り、すべてが揃えられていないということ。  
+> STS は Spring 公式のツールで、Eclipse ベースの IDE として単体でインストールしたり、プラグインとして Eclipse に追加することができます。  
+
+All in One版のEclipseを使うことで、SpringToolを介さずに日本語版として使えるだろう(オブジェクト指向の勉強もしているため、いまの環境を崩したくないため、無理)。  
+何より、Appleシリコン版は、日本語化できないという制約がある。  
+
+
+#### 以下、挫折。  
+
+書籍名：Hibernate入門: JPAModelGen、MetaModel、QueryDsl、Criteria API、HQL、Envers、Spring Framework、JMS/MQトランザクション対応：第２版 Javaフレームワーク入門  
+    出版社：個人出版？  
+    著者：小松正樹  
+    発売：2015年10月30日  
+Java版のフレームワーク開発勉強本はこれしか持っていない。  
+
+・内容  
+> Hibernateによるドメイン設計に関するトピックを広くカバーします。後半の章はモデルソースコードの自動生成（MetaModel）、大量の同時アクセス処理対策（JMS）についてもカバーします。  
+
+・前提  
+> SQLとRDBMS（MySQL/PostgreSQL/Oracleのいずれか）の知識と経験は必須です。Mavenは少なくともpom.xmlを編集した経験があることを前提とします。  
+
+とりあえず安いから購入したが、前提知識がなかった。  
+読みこなせないわ。  
+よくよく見れば、Hibernateの解説をするための手段としてSpringを使っているのであって、Spring主体ではなかった。  
+1章のみ読もう。  
+1章の1ページ目に、**SpringFramework所見者向けではない**ことがかかれてある(駄目じゃん)。  
+で、1章をざっと数秒間眺めた限り、新人教育でやったことがある内容だ(実務でもちょこっと触ったため、ちょこっっっっっっっっっっっと思い出してきたが・・・)。  
+
+</details>
+
+
+</details>
+
+
+
 </details>
 
 
