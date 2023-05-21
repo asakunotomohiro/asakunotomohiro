@@ -229,7 +229,12 @@ $
 
 <a name="practicaluseSpringFramework_whatissts"></a>
 ### SpringFrameworkとは
+[ガイド](https://spring.pleiades.io/guides)  
 [Spring Framework](https://spring.io/projects/spring-framework)(英語ページ)を使う目的は、変更に強いWebアプリケーションを作るため。  
+[Spring Framework Documentation](https://spring.pleiades.io/spring-framework/docs/current/reference/html/overview.html)  
+[Spring Initializr でプロジェクトの作成](https://spring.pleiades.io/quickstart)  
+[Spring Boot アプリケーションの構築](https://spring.pleiades.io/guides/gs/spring-boot/)  
+[Thymeleaf Web 画面の作成](https://spring.pleiades.io/guides/gs/serving-web-content/)  
 
 * [必要条件](https://spring.pleiades.io/guides/gs/serving-web-content/)(最低限の環境)  
   * [Eclipse STS](https://spring.io/tools)や[IntelliJ IDEA](https://www.jetbrains.com/ja-jp/idea/download)のような任意のIDEまたは[VSCode](https://code.visualstudio.com/download)([日本語化パック](https://marketplace.visualstudio.com/items?itemName=MS-CEINTL.vscode-language-pack-ja))のようなテキストエディター  
@@ -239,6 +244,15 @@ $
     * [Eclipse Spring Tool Suite (STS)](https://spring.pleiades.io/guides/gs/sts/)  
     * [IntelliJ IDEA](https://spring.pleiades.io/guides/gs/intellij-idea/)  
     * [VSCode](https://spring.pleiades.io/guides/gs/guides-with-vscode/)  
+
+* 仮想環境で勉強するのがいい？  
+  [Docker for Java developers lab](https://docs.docker.jp/develop/index.html)  
+  [Build your Java image](https://docs.docker.com/language/java/build-images/)  
+  [Eclipse Spring Tool Suite](https://spring.pleiades.io/guides/gs/sts/)  
+
+* 開発案件  
+  * [ニンテンドーアカウント刷新プロジェクトの裏側　27カ月にわたる試行錯誤、キーパーソンが語る](https://www.itmedia.co.jp/news/articles/2305/11/news048.html)  
+> PerlからJavaへの書き換えは現在も進行中  
 
 <details><summary>IDE(Spring Tools 4 for Eclipse)利用失敗。</summary>
 
