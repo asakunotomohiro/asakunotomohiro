@@ -131,113 +131,113 @@ $
 
 <a name="dockerinstall_operationconfirmationwork"></a>
 以下、[動作確認作業](https://docs.docker.com/get-started/run-your-own-container/)。
-```terminal
-$ ll
-total 0
-$ git clone https://github.com/docker/welcome-to-docker	←☆クローン実施(ネットから必要なものを取得するが、これは何？)。
-Cloning into 'welcome-to-docker'...
-remote: Enumerating objects: 90, done.
-remote: Counting objects: 100% (90/90), done.
-remote: Compressing objects: 100% (65/65), done.
-remote: Total 90 (delta 41), reused 68 (delta 23), pack-reused 0
-Receiving objects: 100% (90/90), 311.42 KiB | 2.09 MiB/s, done.
-Resolving deltas: 100% (41/41), done.
-$ ll
-total 0
-drwxr-xr-x  11 asakunotomohiro  staff  352  4 13 12:43 welcome-to-docker/
-$ cd welcome-to-docker
-$
-$ vi Dockerfile	←☆説明通りにファイルを作成した。
-$ cat Dockerfile
-# syntax=docker/dockerfile:1
 
-# Start your image with a node base image
-FROM node:18-alpine
+    $ ll
+    total 0
+    $ git clone https://github.com/docker/welcome-to-docker	←☆クローン実施(ネットから必要なものを取得するが、これは何？)。
+    Cloning into 'welcome-to-docker'...
+    remote: Enumerating objects: 90, done.
+    remote: Counting objects: 100% (90/90), done.
+    remote: Compressing objects: 100% (65/65), done.
+    remote: Total 90 (delta 41), reused 68 (delta 23), pack-reused 0
+    Receiving objects: 100% (90/90), 311.42 KiB | 2.09 MiB/s, done.
+    Resolving deltas: 100% (41/41), done.
+    $ ll
+    total 0
+    drwxr-xr-x  11 asakunotomohiro  staff  352  4 13 12:43 welcome-to-docker/
+    $ cd welcome-to-docker
+    $
+    $ vi Dockerfile	←☆説明通りにファイルを作成した。
+    $ cat Dockerfile
+    # syntax=docker/dockerfile:1
 
-# Create an application directory
-RUN mkdir -p /app
+    # Start your image with a node base image
+    FROM node:18-alpine
 
-# Set the /app directory as the working directory for any command that follows
-WORKDIR /app
+    # Create an application directory
+    RUN mkdir -p /app
 
-# Copy the local app package and package-lock.json file to the container
-COPY package*.json ./
+    # Set the /app directory as the working directory for any command that follows
+    WORKDIR /app
 
-# Copy local directories to the working directory of our docker image (/app)
-COPY ./src ./src
-COPY ./public ./public
+    # Copy the local app package and package-lock.json file to the container
+    COPY package*.json ./
 
-# Install node packages, install serve, build the app, and remove dependencies at the end
-RUN npm install \
-    && npm install -g serve \
-    && npm run build \
-    && rm -fr node_modules
+    # Copy local directories to the working directory of our docker image (/app)
+    COPY ./src ./src
+    COPY ./public ./public
 
-# Specify that the application in the container listens on port 3000
-EXPOSE 3000
+    # Install node packages, install serve, build the app, and remove dependencies at the end
+    RUN npm install \
+        && npm install -g serve \
+        && npm run build \
+        && rm -fr node_modules
 
-# Start the app using serve command
-CMD [ "serve", "-s", "build" ]
-$
-$ docker build -t welcome-to-docker .	←☆上記作成のファイルをビルドした。
-[+] Building 41.3s (16/16) FINISHED
- => [internal] load build definition from Dockerfile                                                                        0.0s
- => => transferring dockerfile: 835B                                                                                        0.0s
- => [internal] load .dockerignore                                                                                           0.0s
- => => transferring context: 52B                                                                                            0.0s
- => resolve image config for docker.io/docker/dockerfile:1                                                                  3.1s
- => docker-image://docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14    0.8s
- => => resolve docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14        0.0s
- => => sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14 8.40kB / 8.40kB                              0.0s
- => => sha256:7f44e51970d0422c2cbff3b20b6b5ef861f6244c396a06e1a96f7aa4fa83a4e6 482B / 482B                                  0.0s
- => => sha256:a28edb2041b8f23c38382d8be273f0239f51ff1f510f98bccc8d0e7f42249e97 2.90kB / 2.90kB                              0.0s
- => => sha256:9d0cd65540a143ce38aa0be7c5e9efeed30d3580d03667f107cd76354f2bee65 10.82MB / 10.82MB                            0.7s
- => => extracting sha256:9d0cd65540a143ce38aa0be7c5e9efeed30d3580d03667f107cd76354f2bee65                                   0.1s
- => [internal] load build definition from Dockerfile                                                                        0.0s
- => [internal] load .dockerignore                                                                                           0.0s
- => [internal] load metadata for docker.io/library/node:18-alpine                                                           2.3s
- => [1/7] FROM docker.io/library/node:18-alpine@sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d     2.7s
- => => resolve docker.io/library/node:18-alpine@sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d     0.0s
- => => sha256:eef8c5727bcaf118e0a2496ecf95736e5398fa0287cb4ad62e6cce47e6b3b49a 6.50kB / 6.50kB                              0.0s
- => => sha256:c41833b44d910632b415cd89a9cdaa4d62c9725dc56c99a7ddadafd6719960f9 3.26MB / 3.26MB                              0.5s
- => => sha256:81f6a0834130c13021a8c15962b9a471ba9c6b0650adbcf10a2b38202528a6e3 47.36MB / 47.36MB                            1.6s
- => => sha256:aa1d735907bcf7391aae13109442305ecde66573fc5c08015929144948f3cb10 2.41MB / 2.41MB                              0s
- => => sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d 1.43kB / 1.43kB                              0.0s
- => => sha256:b72efe9f0095ca57468b4819027821ad7ffdf41d6f29bc4a5f60d6e57b668ee1 1.16kB / 1.16kB                              0.0s
- => => extracting sha256:c41833b44d910632b415cd89a9cdaa4d62c9725dc56c99a7ddadafd6719960f9                                   0.1s
- => => sha256:465dcb965cfbe29db48105551b722c68494b7c3b6f364ee2da8a4a378c2d0230 446B / 446B                                  0s
- => => extracting sha256:81f6a0834130c13021a8c15962b9a471ba9c6b0650adbcf10a2b38202528a6e3                                   0.8s
- => => extracting sha256:aa1d735907bcf7391aae13109442305ecde66573fc5c08015929144948f3cb10                                   0.1s
- => => extracting sha256:465dcb965cfbe29db48105551b722c68494b7c3b6f364ee2da8a4a378c2d0230                                   0.0s
- => [internal] load build context                                                                                           0.0s
- => => transferring context: 690.94kB                                                                                       0.0s
- => [2/7] RUN mkdir -p /app                                                                                                 0.2s
- => [3/7] WORKDIR /app                                                                                                      0.0s
- => [4/7] COPY package*.json ./                                                                                             0.0s
- => [5/7] COPY ./src ./src                                                                                                  0.0s
- => [6/7] COPY ./public ./public                                                                                            0.0s
- => [7/7] RUN npm install     && npm install -g serve     && npm run build     && rm -fr node_modules                       31.4s
- => exporting to image                                                                                                      0.4s
- => => exporting layers                                                                                                     0.4s
- => => writing image sha256:24d268da3306be77341fab21ec25b03fedbaf1da2fbbd2fa760cdb002461605e                                0.0s
- => => naming to docker.io/library/welcome-to-docker                                                                        0.0s
-$ ll
-total 1336
--rw-r--r--  1 asakunotomohiro  staff     791  4 13 12:45 Dockerfile
-drwxr-xr-x  7 asakunotomohiro  staff     224  4 13 12:43 src/
-drwxr-xr-x  5 asakunotomohiro  staff     160  4 13 12:43 public/
--rw-r--r--  1 asakunotomohiro  staff     723  4 13 12:43 package.json
--rw-r--r--  1 asakunotomohiro  staff  665563  4 13 12:43 package-lock.json
--rw-r--r--  1 asakunotomohiro  staff     282  4 13 12:43 README.md
--rw-r--r--  1 asakunotomohiro  staff     571  4 13 12:43 MAINTAINERS.md
-$
-$ # この後、GUIから操作をする(以下の文字での説明がかなり間抜けに見える)。
-$ #	DockerDesktopのImagesタブの中からLocal上で、今回作成したwelcom-to-dockerを探し、Actions項目内容の右向き三角記号(Run)を叩く。
-$ #		Run a new container画面上のOptional settings項目内容のPortsにて、8089を入力する。
-$ #	ブラウザで、
-$ #		http://localhost:8089/
-$ #	を開き、「Congratulations!!!」のメッセージが現れていれば成功。
-```
+    # Specify that the application in the container listens on port 3000
+    EXPOSE 3000
+
+    # Start the app using serve command
+    CMD [ "serve", "-s", "build" ]
+    $
+    $ docker build -t welcome-to-docker .	←☆上記作成のファイルをビルドした。
+    [+] Building 41.3s (16/16) FINISHED
+     => [internal] load build definition from Dockerfile                                                                        0.0s
+     => => transferring dockerfile: 835B                                                                                        0.0s
+     => [internal] load .dockerignore                                                                                           0.0s
+     => => transferring context: 52B                                                                                            0.0s
+     => resolve image config for docker.io/docker/dockerfile:1                                                                  3.1s
+     => docker-image://docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14    0.8s
+     => => resolve docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14        0.0s
+     => => sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14 8.40kB / 8.40kB                              0.0s
+     => => sha256:7f44e51970d0422c2cbff3b20b6b5ef861f6244c396a06e1a96f7aa4fa83a4e6 482B / 482B                                  0.0s
+     => => sha256:a28edb2041b8f23c38382d8be273f0239f51ff1f510f98bccc8d0e7f42249e97 2.90kB / 2.90kB                              0.0s
+     => => sha256:9d0cd65540a143ce38aa0be7c5e9efeed30d3580d03667f107cd76354f2bee65 10.82MB / 10.82MB                            0.7s
+     => => extracting sha256:9d0cd65540a143ce38aa0be7c5e9efeed30d3580d03667f107cd76354f2bee65                                   0.1s
+     => [internal] load build definition from Dockerfile                                                                        0.0s
+     => [internal] load .dockerignore                                                                                           0.0s
+     => [internal] load metadata for docker.io/library/node:18-alpine                                                           2.3s
+     => [1/7] FROM docker.io/library/node:18-alpine@sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d     2.7s
+     => => resolve docker.io/library/node:18-alpine@sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d     0.0s
+     => => sha256:eef8c5727bcaf118e0a2496ecf95736e5398fa0287cb4ad62e6cce47e6b3b49a 6.50kB / 6.50kB                              0.0s
+     => => sha256:c41833b44d910632b415cd89a9cdaa4d62c9725dc56c99a7ddadafd6719960f9 3.26MB / 3.26MB                              0.5s
+     => => sha256:81f6a0834130c13021a8c15962b9a471ba9c6b0650adbcf10a2b38202528a6e3 47.36MB / 47.36MB                            1.6s
+     => => sha256:aa1d735907bcf7391aae13109442305ecde66573fc5c08015929144948f3cb10 2.41MB / 2.41MB                              0s
+     => => sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d 1.43kB / 1.43kB                              0.0s
+     => => sha256:b72efe9f0095ca57468b4819027821ad7ffdf41d6f29bc4a5f60d6e57b668ee1 1.16kB / 1.16kB                              0.0s
+     => => extracting sha256:c41833b44d910632b415cd89a9cdaa4d62c9725dc56c99a7ddadafd6719960f9                                   0.1s
+     => => sha256:465dcb965cfbe29db48105551b722c68494b7c3b6f364ee2da8a4a378c2d0230 446B / 446B                                  0s
+     => => extracting sha256:81f6a0834130c13021a8c15962b9a471ba9c6b0650adbcf10a2b38202528a6e3                                   0.8s
+     => => extracting sha256:aa1d735907bcf7391aae13109442305ecde66573fc5c08015929144948f3cb10                                   0.1s
+     => => extracting sha256:465dcb965cfbe29db48105551b722c68494b7c3b6f364ee2da8a4a378c2d0230                                   0.0s
+     => [internal] load build context                                                                                           0.0s
+     => => transferring context: 690.94kB                                                                                       0.0s
+     => [2/7] RUN mkdir -p /app                                                                                                 0.2s
+     => [3/7] WORKDIR /app                                                                                                      0.0s
+     => [4/7] COPY package*.json ./                                                                                             0.0s
+     => [5/7] COPY ./src ./src                                                                                                  0.0s
+     => [6/7] COPY ./public ./public                                                                                            0.0s
+     => [7/7] RUN npm install     && npm install -g serve     && npm run build     && rm -fr node_modules                       31.4s
+     => exporting to image                                                                                                      0.4s
+     => => exporting layers                                                                                                     0.4s
+     => => writing image sha256:24d268da3306be77341fab21ec25b03fedbaf1da2fbbd2fa760cdb002461605e                                0.0s
+     => => naming to docker.io/library/welcome-to-docker                                                                        0.0s
+    $ ll
+    total 1336
+    -rw-r--r--  1 asakunotomohiro  staff     791  4 13 12:45 Dockerfile
+    drwxr-xr-x  7 asakunotomohiro  staff     224  4 13 12:43 src/
+    drwxr-xr-x  5 asakunotomohiro  staff     160  4 13 12:43 public/
+    -rw-r--r--  1 asakunotomohiro  staff     723  4 13 12:43 package.json
+    -rw-r--r--  1 asakunotomohiro  staff  665563  4 13 12:43 package-lock.json
+    -rw-r--r--  1 asakunotomohiro  staff     282  4 13 12:43 README.md
+    -rw-r--r--  1 asakunotomohiro  staff     571  4 13 12:43 MAINTAINERS.md
+    $
+    $ # この後、GUIから操作をする(以下の文字での説明がかなり間抜けに見える)。
+    $ #	DockerDesktopのImagesタブの中からLocal上で、今回作成したwelcom-to-dockerを探し、Actions項目内容の右向き三角記号(Run)を叩く。
+    $ #		Run a new container画面上のOptional settings項目内容のPortsにて、8089を入力する。
+    $ #	ブラウザで、
+    $ #		http://localhost:8089/
+    $ #	を開き、「Congratulations!!!」のメッセージが現れていれば成功。
+
 後日、今回のイメージを削除するつもりだった。  
 しかし、**Images**タブ内のイメージを消すことができない。  
 **Containers**タブ内のイメージを消すのが先のようだ(イメージ名と名前が異なっているのは気になる)。  
@@ -431,35 +431,35 @@ $ pwd
 /Users/asakunotomohiro/getting-started-master/app
 $ docker build -t getting-started .
 [+] Building 62.8s (13/13) FINISHED
- => [internal] load build definition from Dockerfile                                                                             0.0s
- => => transferring dockerfile: 186B                                                                                             0.0s
- => [internal] load .dockerignore                                                                                                0.0s
- => => transferring context: 2B                                                                                                  0.0s
- => resolve image config for docker.io/docker/dockerfile:1                                                                       2.5s
- => CACHED docker-image://docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14  0.0s
- => [internal] load .dockerignore                                                                                                0.0s
- => [internal] load build definition from Dockerfile                                                                             0.0s
- => [internal] load metadata for docker.io/library/node:18-alpine                                                                3.4s
- => [1/4] FROM docker.io/library/node:18-alpine@sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61          7.9s
- => => resolve docker.io/library/node:18-alpine@sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61          0.0s
- => => sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61 1.43kB / 1.43kB                                   0.0s
- => => sha256:46f34dda633f5708462f6d6ee7ef829535bd0ee04b82cbe28dcccb5df74b3eb1 1.16kB / 1.16kB                                   0.0s
- => => sha256:a966e12937d2cdbf1cf501f972673875426566c53820a3fe54c2a15b0ad93639 6.50kB / 6.50kB                                   0.0s
- => => sha256:762c2470eea4dfd0e37925b903f27172a7b89fd8b11bb8cf61554941c3293636 47.28MB / 47.28MB                                 6.9s
- => => sha256:fefc7d195eee885e1f309ca2b5eff078b537b766f6bd949f8eb69fe895088821 2.41MB / 2.41MB                                   5.3s
- => => sha256:06fc22ed341f1d0c400e6972828f8731f3544007cda80ea1d333fe15acf0a28b 448B / 448B                                       1.8s
- => => extracting sha256:762c2470eea4dfd0e37925b903f27172a7b89fd8b11bb8cf61554941c3293636                                        0.8s
- => => extracting sha256:fefc7d195eee885e1f309ca2b5eff078b537b766f6bd949f8eb69fe895088821                                        0.1s
- => => extracting sha256:06fc22ed341f1d0c400e6972828f8731f3544007cda80ea1d333fe15acf0a28b                                        0.0s
- => [internal] load build context                                                                                                0.1s
- => => transferring context: 4.60MB                                                                                              0.0s
- => [2/4] WORKDIR /app                                                                                                           0.1s
- => [3/4] COPY . .                                                                                                               0.0s
- => [4/4] RUN yarn install --production                                                                                          7.9s
- => exporting to image                                                                                                           0.6s
- => => exporting layers                                                                                                          0.6s
- => => writing image sha256:05391e87fdca3727e1a1c4ec6dc2b5025fd2bebacdae0de3fc6b0464cff1e066                                     0.0s
- => => naming to docker.io/library/getting-started                                                                               0.0s
+ => [internal] load build definition from Dockerfile                                                                       0.0s
+ => => transferring dockerfile: 186B                                                                                       0.0s
+ => [internal] load .dockerignore                                                                                          0.0s
+ => => transferring context: 2B                                                                                            0.0s
+ => resolve image config for docker.io/docker/dockerfile:1                                                                 2.5s
+ => CACHED docker-image://docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a778    0.0s
+ => [internal] load .dockerignore                                                                                          0.0s
+ => [internal] load build definition from Dockerfile                                                                       0.0s
+ => [internal] load metadata for docker.io/library/node:18-alpine                                                          3.4s
+ => [1/4] FROM docker.io/library/node:18-alpine@sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61    7.9s
+ => => resolve docker.io/library/node:18-alpine@sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61    0.0s
+ => => sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61 1.43kB / 1.43kB                             0.0s
+ => => sha256:46f34dda633f5708462f6d6ee7ef829535bd0ee04b82cbe28dcccb5df74b3eb1 1.16kB / 1.16kB                             0.0s
+ => => sha256:a966e12937d2cdbf1cf501f972673875426566c53820a3fe54c2a15b0ad93639 6.50kB / 6.50kB                             0.0s
+ => => sha256:762c2470eea4dfd0e37925b903f27172a7b89fd8b11bb8cf61554941c3293636 47.28MB / 47.28MB                           6.9s
+ => => sha256:fefc7d195eee885e1f309ca2b5eff078b537b766f6bd949f8eb69fe895088821 2.41MB / 2.41MB                             5.3s
+ => => sha256:06fc22ed341f1d0c400e6972828f8731f3544007cda80ea1d333fe15acf0a28b 448B / 448B                                 1.8s
+ => => extracting sha256:762c2470eea4dfd0e37925b903f27172a7b89fd8b11bb8cf61554941c3293636                                  0.8s
+ => => extracting sha256:fefc7d195eee885e1f309ca2b5eff078b537b766f6bd949f8eb69fe895088821                                  0.1s
+ => => extracting sha256:06fc22ed341f1d0c400e6972828f8731f3544007cda80ea1d333fe15acf0a28b                                  0.0s
+ => [internal] load build context                                                                                          0.1s
+ => => transferring context: 4.60MB                                                                                        0.0s
+ => [2/4] WORKDIR /app                                                                                                     0.1s
+ => [3/4] COPY . .                                                                                                         0.0s
+ => [4/4] RUN yarn install --production                                                                                    7.9s
+ => exporting to image                                                                                                     0.6s
+ => => exporting layers                                                                                                    0.6s
+ => => writing image sha256:05391e87fdca3727e1a1c4ec6dc2b5025fd2bebacdae0de3fc6b0464cff1e066                               0.0s
+ => => naming to docker.io/library/getting-started                                                                         0.0s
 $ ll
 total 304
 -rw-r--r--  1 asakunotomohiro  staff     142  4 19 16:53 Dockerfile
@@ -554,25 +554,25 @@ $ pwd
 $ docker build -t getting-started ../../..	←☆Dockerfileがある場所を指定して、再実行。
 [+] Building 30.1s (13/13) FINISHED
 
- => [internal] load build definition from Dockerfile                                                                             0.0s
- => => transferring dockerfile: 186B                                                                                             0.0s
- => [internal] load .dockerignore                                                                                                0.0s
- => => transferring context: 2B                                                                                                  0.0s
- => resolve image config for docker.io/docker/dockerfile:1                                                                       2.5s
- => CACHED docker-image://docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14  0.0s
- => [internal] load .dockerignore                                                                                                0.0s
- => [internal] load build definition from Dockerfile                                                                             0.0s
- => [internal] load metadata for docker.io/library/node:18-alpine                                                                1.8s
- => [1/4] FROM docker.io/library/node:18-alpine@sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61          0.0s
- => [internal] load build context                                                                                                0.1s
- => => transferring context: 4.60MB                                                                                              0.0s
- => CACHED [2/4] WORKDIR /app                                                                                                    0.0s
- => [3/4] COPY . .                                                                                                               0.0s
- => [4/4] RUN yarn install --production                                                                                          4.8s
- => exporting to image                                                                                                           0.6s
- => => exporting layers                                                                                                          0.6s
- => => writing image sha256:0c69ac85f5a08c8e0132c449a288583a4128985ab3dff8fd1c840bf5d316e0a4                                     0.0s
- => => naming to docker.io/library/getting-started                                                                               0.0s
+ => [internal] load build definition from Dockerfile                                                                       0.0s
+ => => transferring dockerfile: 186B                                                                                       0.0s
+ => [internal] load .dockerignore                                                                                          0.0s
+ => => transferring context: 2B                                                                                            0.0s
+ => resolve image config for docker.io/docker/dockerfile:1                                                                 2.5s
+ => CACHED docker-image://docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a778    0.0s
+ => [internal] load .dockerignore                                                                                          0.0s
+ => [internal] load build definition from Dockerfile                                                                       0.0s
+ => [internal] load metadata for docker.io/library/node:18-alpine                                                          1.8s
+ => [1/4] FROM docker.io/library/node:18-alpine@sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61    0.0s
+ => [internal] load build context                                                                                          0.1s
+ => => transferring context: 4.60MB                                                                                        0.0s
+ => CACHED [2/4] WORKDIR /app                                                                                              0.0s
+ => [3/4] COPY . .                                                                                                         0.0s
+ => [4/4] RUN yarn install --production                                                                                    4.8s
+ => exporting to image                                                                                                     0.6s
+ => => exporting layers                                                                                                    0.6s
+ => => writing image sha256:0c69ac85f5a08c8e0132c449a288583a4128985ab3dff8fd1c840bf5d316e0a4                               0.0s
+ => => naming to docker.io/library/getting-started                                                                         0.0s
 $
 ```
 
@@ -812,23 +812,24 @@ Mac用DockerDesktop上からの設定
 </details>
 
 唯一の解決方法は、ウィルス対策ソフトを無効化したら成功したと言うこと・・・この数時間を返して欲しい。  
-[busybox](https://hub.docker.com/_/busybox)
-[centos](https://hub.docker.com/_/centos)
-[debian](https://hub.docker.com/_/debian)
-[gcc](https://hub.docker.com/_/gcc)
-[golang](https://hub.docker.com/_/golang)
-[httpd](https://hub.docker.com/_/httpd)
-[mariadb](https://hub.docker.com/_/mariadb)
-[mongo](https://hub.docker.com/_/mongo)
-[mysql](https://hub.docker.com/_/mysql)
-[openjdk](https://hub.docker.com/_/openjdk)
-[perl](https://hub.docker.com/_/perl)
-[postgres](https://hub.docker.com/_/postgres)
-[python](https://hub.docker.com/_/python)
-[ruby](https://hub.docker.com/_/ruby)
-[rust](https://hub.docker.com/_/rust)
-[tomcat](https://hub.docker.com/_/tomcat)
-[ubuntu](https://hub.docker.com/_/ubuntu)
+[busybox](https://hub.docker.com/_/busybox)・
+[centos](https://hub.docker.com/_/centos)・
+[debian](https://hub.docker.com/_/debian)・
+[gcc](https://hub.docker.com/_/gcc)・
+[golang](https://hub.docker.com/_/golang)・
+[httpd](https://hub.docker.com/_/httpd)・
+[mariadb](https://hub.docker.com/_/mariadb)・
+[mongo](https://hub.docker.com/_/mongo)・
+[mysql](https://hub.docker.com/_/mysql)・
+[openjdk](https://hub.docker.com/_/openjdk)・
+[perl](https://hub.docker.com/_/perl)・
+[postgres](https://hub.docker.com/_/postgres)・
+[python](https://hub.docker.com/_/python)・
+[ruby](https://hub.docker.com/_/ruby)・
+[rust](https://hub.docker.com/_/rust)・
+[tomcat](https://hub.docker.com/_/tomcat)・
+[ubuntu](https://hub.docker.com/_/ubuntu)・
+[gitea](https://hub.docker.com/r/gitea/gitea)・
 ~~[opensuse](https://hub.docker.com/_/opensuse)~~
 
 <details><summary>上記のイメージ取得作業</summary>
@@ -1987,7 +1988,7 @@ RUN \
     && rm -rf /var/lib/apt/lists/* \
         # 以下、自前で用意する*.phpファイルを優先するため、既存ファイルを削除する。
     && rm /var/www/html/index.html
-# 用意したPHPファイルを配置する。
+ # 用意したPHPファイルを配置する。
 COPY index.php /var/www/html/
     # フォアグラウンド実行指示。
 CMD /usr/sbin/apachect1 -DFOREGROUND
@@ -2062,10 +2063,10 @@ $
 以下、`RUN`を分割したがだめだった。
 ```terminal
 $ cat Dockerfile
-# 以下、デビアンイメージを使う。
+ # 以下、デビアンイメージを使う。
 FROM debian
 
-# 以下、ポート80番を使って通信する。
+ # 以下、ポート80番を使って通信する。
 EXPOSE 80
 
     # 以下、5つのコマンドを1行にまとめて実行する。
@@ -6170,9 +6171,9 @@ DockerHubに登録する場合、公開と非公開を選べる。
 
 * 通常利用  
   1コンテナに1アプリケーション運用が基本になる。  
-  そのときの繰り替えに[**Docker Compose**](https://docs.docker.jp/compose/toc.html)を使う？  
+  そのときの切り替えに[**Docker Compose**](https://docs.docker.jp/compose/toc.html)を使う？  
   * 思惑。  
-    個人的には、1コンテナのに、私がやりたいことを実現するアプリケーションをすべて詰め込もうと思い、一足飛びにイメージ作成方法を調べていたのだが・・・思惑とズレた？  
+    個人的には、1コンテナに、私がやりたいことを実現するアプリケーションをすべて詰め込もうと思い、一足飛びにイメージ作成方法を調べていたのだが・・・思惑とズレた？  
     それともイメージとコンテナは違う？  
     そんなわけないよね。  
 
