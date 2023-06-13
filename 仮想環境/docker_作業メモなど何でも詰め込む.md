@@ -54,12 +54,12 @@ Rosetta2のインストール(`softwareupdate --install-rosetta`)が別途必要
   * TCPストリームがハーフクローズ(half-closed)した場合に(稀に)データ欠損が発生するようだ。  
     どういう意味なのか全く分からない。  
 
-ARM64アーキテクチャー向けが何か分からないが、[Xbyak_aarch64](https://github.com/fujitsu/xbyak_aarch64)とは無関係？  
+ARM64アーキテクチャー向けが何か分からないが、[Xbyak\_aarch64](https://github.com/fujitsu/xbyak_aarch64)とは無関係？  
 
 <a name="dockerinstall_dmginstall"></a>
 **Docker.dmg**から普通にインストールする。  
-コマンドラインからできるようだが、わざわざ**dmg**ファイルがあるなかで、そんなやり方を選んで導入しようと思わない。  
-しかし、アンインストールする時に、アプリケーションが動かない場合に限り、コマンドラインから強制的に消すことはあるかもしれない(通常ないけど)。  
+[コマンドライン](https://docs.docker.jp/desktop/install/mac-install.html#id6)からできるようだが、わざわざ**dmg**ファイルがあるなかで、そんなやり方を選んで導入しようと思わない。  
+しかし、[アンインストール](https://docs.docker.jp/desktop/install/mac-install.html#docker-desktop)する時に、アプリケーションが動かない場合に限り、コマンドラインから強制的に消すことはあるかもしれない(通常ないけど)。  
 
 <a name="dockerinstall_guiup"></a>
 * インストール直後の起動画面説明。  
@@ -131,113 +131,113 @@ $
 
 <a name="dockerinstall_operationconfirmationwork"></a>
 以下、[動作確認作業](https://docs.docker.com/get-started/run-your-own-container/)。
-```terminal
-$ ll
-total 0
-$ git clone https://github.com/docker/welcome-to-docker	←☆クローン実施(ネットから必要なものを取得するが、これは何？)。
-Cloning into 'welcome-to-docker'...
-remote: Enumerating objects: 90, done.
-remote: Counting objects: 100% (90/90), done.
-remote: Compressing objects: 100% (65/65), done.
-remote: Total 90 (delta 41), reused 68 (delta 23), pack-reused 0
-Receiving objects: 100% (90/90), 311.42 KiB | 2.09 MiB/s, done.
-Resolving deltas: 100% (41/41), done.
-$ ll
-total 0
-drwxr-xr-x  11 asakunotomohiro  staff  352  4 13 12:43 welcome-to-docker/
-$ cd welcome-to-docker
-$
-$ vi Dockerfile	←☆説明通りにファイルを作成した。
-$ cat Dockerfile
-# syntax=docker/dockerfile:1
 
-# Start your image with a node base image
-FROM node:18-alpine
+    $ ll
+    total 0
+    $ git clone https://github.com/docker/welcome-to-docker	←☆クローン実施(ネットから必要なものを取得するが、これは何？)。
+    Cloning into 'welcome-to-docker'...
+    remote: Enumerating objects: 90, done.
+    remote: Counting objects: 100% (90/90), done.
+    remote: Compressing objects: 100% (65/65), done.
+    remote: Total 90 (delta 41), reused 68 (delta 23), pack-reused 0
+    Receiving objects: 100% (90/90), 311.42 KiB | 2.09 MiB/s, done.
+    Resolving deltas: 100% (41/41), done.
+    $ ll
+    total 0
+    drwxr-xr-x  11 asakunotomohiro  staff  352  4 13 12:43 welcome-to-docker/
+    $ cd welcome-to-docker
+    $
+    $ vi Dockerfile	←☆説明通りにファイルを作成した。
+    $ cat Dockerfile
+    # syntax=docker/dockerfile:1
 
-# Create an application directory
-RUN mkdir -p /app
+    # Start your image with a node base image
+    FROM node:18-alpine
 
-# Set the /app directory as the working directory for any command that follows
-WORKDIR /app
+    # Create an application directory
+    RUN mkdir -p /app
 
-# Copy the local app package and package-lock.json file to the container
-COPY package*.json ./
+    # Set the /app directory as the working directory for any command that follows
+    WORKDIR /app
 
-# Copy local directories to the working directory of our docker image (/app)
-COPY ./src ./src
-COPY ./public ./public
+    # Copy the local app package and package-lock.json file to the container
+    COPY package*.json ./
 
-# Install node packages, install serve, build the app, and remove dependencies at the end
-RUN npm install \
-    && npm install -g serve \
-    && npm run build \
-    && rm -fr node_modules
+    # Copy local directories to the working directory of our docker image (/app)
+    COPY ./src ./src
+    COPY ./public ./public
 
-# Specify that the application in the container listens on port 3000
-EXPOSE 3000
+    # Install node packages, install serve, build the app, and remove dependencies at the end
+    RUN npm install \
+        && npm install -g serve \
+        && npm run build \
+        && rm -fr node_modules
 
-# Start the app using serve command
-CMD [ "serve", "-s", "build" ]
-$
-$ docker build -t welcome-to-docker .	←☆上記作成のファイルをビルドした。
-[+] Building 41.3s (16/16) FINISHED
- => [internal] load build definition from Dockerfile                                                                        0.0s
- => => transferring dockerfile: 835B                                                                                        0.0s
- => [internal] load .dockerignore                                                                                           0.0s
- => => transferring context: 52B                                                                                            0.0s
- => resolve image config for docker.io/docker/dockerfile:1                                                                  3.1s
- => docker-image://docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14    0.8s
- => => resolve docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14        0.0s
- => => sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14 8.40kB / 8.40kB                              0.0s
- => => sha256:7f44e51970d0422c2cbff3b20b6b5ef861f6244c396a06e1a96f7aa4fa83a4e6 482B / 482B                                  0.0s
- => => sha256:a28edb2041b8f23c38382d8be273f0239f51ff1f510f98bccc8d0e7f42249e97 2.90kB / 2.90kB                              0.0s
- => => sha256:9d0cd65540a143ce38aa0be7c5e9efeed30d3580d03667f107cd76354f2bee65 10.82MB / 10.82MB                            0.7s
- => => extracting sha256:9d0cd65540a143ce38aa0be7c5e9efeed30d3580d03667f107cd76354f2bee65                                   0.1s
- => [internal] load build definition from Dockerfile                                                                        0.0s
- => [internal] load .dockerignore                                                                                           0.0s
- => [internal] load metadata for docker.io/library/node:18-alpine                                                           2.3s
- => [1/7] FROM docker.io/library/node:18-alpine@sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d     2.7s
- => => resolve docker.io/library/node:18-alpine@sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d     0.0s
- => => sha256:eef8c5727bcaf118e0a2496ecf95736e5398fa0287cb4ad62e6cce47e6b3b49a 6.50kB / 6.50kB                              0.0s
- => => sha256:c41833b44d910632b415cd89a9cdaa4d62c9725dc56c99a7ddadafd6719960f9 3.26MB / 3.26MB                              0.5s
- => => sha256:81f6a0834130c13021a8c15962b9a471ba9c6b0650adbcf10a2b38202528a6e3 47.36MB / 47.36MB                            1.6s
- => => sha256:aa1d735907bcf7391aae13109442305ecde66573fc5c08015929144948f3cb10 2.41MB / 2.41MB                              0s
- => => sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d 1.43kB / 1.43kB                              0.0s
- => => sha256:b72efe9f0095ca57468b4819027821ad7ffdf41d6f29bc4a5f60d6e57b668ee1 1.16kB / 1.16kB                              0.0s
- => => extracting sha256:c41833b44d910632b415cd89a9cdaa4d62c9725dc56c99a7ddadafd6719960f9                                   0.1s
- => => sha256:465dcb965cfbe29db48105551b722c68494b7c3b6f364ee2da8a4a378c2d0230 446B / 446B                                  0s
- => => extracting sha256:81f6a0834130c13021a8c15962b9a471ba9c6b0650adbcf10a2b38202528a6e3                                   0.8s
- => => extracting sha256:aa1d735907bcf7391aae13109442305ecde66573fc5c08015929144948f3cb10                                   0.1s
- => => extracting sha256:465dcb965cfbe29db48105551b722c68494b7c3b6f364ee2da8a4a378c2d0230                                   0.0s
- => [internal] load build context                                                                                           0.0s
- => => transferring context: 690.94kB                                                                                       0.0s
- => [2/7] RUN mkdir -p /app                                                                                                 0.2s
- => [3/7] WORKDIR /app                                                                                                      0.0s
- => [4/7] COPY package*.json ./                                                                                             0.0s
- => [5/7] COPY ./src ./src                                                                                                  0.0s
- => [6/7] COPY ./public ./public                                                                                            0.0s
- => [7/7] RUN npm install     && npm install -g serve     && npm run build     && rm -fr node_modules                       31.4s
- => exporting to image                                                                                                      0.4s
- => => exporting layers                                                                                                     0.4s
- => => writing image sha256:24d268da3306be77341fab21ec25b03fedbaf1da2fbbd2fa760cdb002461605e                                0.0s
- => => naming to docker.io/library/welcome-to-docker                                                                        0.0s
-$ ll
-total 1336
--rw-r--r--  1 asakunotomohiro  staff     791  4 13 12:45 Dockerfile
-drwxr-xr-x  7 asakunotomohiro  staff     224  4 13 12:43 src/
-drwxr-xr-x  5 asakunotomohiro  staff     160  4 13 12:43 public/
--rw-r--r--  1 asakunotomohiro  staff     723  4 13 12:43 package.json
--rw-r--r--  1 asakunotomohiro  staff  665563  4 13 12:43 package-lock.json
--rw-r--r--  1 asakunotomohiro  staff     282  4 13 12:43 README.md
--rw-r--r--  1 asakunotomohiro  staff     571  4 13 12:43 MAINTAINERS.md
-$
-$ # この後、GUIから操作をする(以下の文字での説明がかなり間抜けに見える)。
-$ #	DockerDesktopのImagesタブの中からLocal上で、今回作成したwelcom-to-dockerを探し、Actions項目内容の右向き三角記号(Run)を叩く。
-$ #		Run a new container画面上のOptional settings項目内容のPortsにて、8089を入力する。
-$ #	ブラウザで、
-$ #		http://localhost:8089/
-$ #	を開き、「Congratulations!!!」のメッセージが現れていれば成功。
-```
+    # Specify that the application in the container listens on port 3000
+    EXPOSE 3000
+
+    # Start the app using serve command
+    CMD [ "serve", "-s", "build" ]
+    $
+    $ docker build -t welcome-to-docker .	←☆上記作成のファイルをビルドした。
+    [+] Building 41.3s (16/16) FINISHED
+     => [internal] load build definition from Dockerfile                                                                        0.0s
+     => => transferring dockerfile: 835B                                                                                        0.0s
+     => [internal] load .dockerignore                                                                                           0.0s
+     => => transferring context: 52B                                                                                            0.0s
+     => resolve image config for docker.io/docker/dockerfile:1                                                                  3.1s
+     => docker-image://docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14    0.8s
+     => => resolve docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14        0.0s
+     => => sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14 8.40kB / 8.40kB                              0.0s
+     => => sha256:7f44e51970d0422c2cbff3b20b6b5ef861f6244c396a06e1a96f7aa4fa83a4e6 482B / 482B                                  0.0s
+     => => sha256:a28edb2041b8f23c38382d8be273f0239f51ff1f510f98bccc8d0e7f42249e97 2.90kB / 2.90kB                              0.0s
+     => => sha256:9d0cd65540a143ce38aa0be7c5e9efeed30d3580d03667f107cd76354f2bee65 10.82MB / 10.82MB                            0.7s
+     => => extracting sha256:9d0cd65540a143ce38aa0be7c5e9efeed30d3580d03667f107cd76354f2bee65                                   0.1s
+     => [internal] load build definition from Dockerfile                                                                        0.0s
+     => [internal] load .dockerignore                                                                                           0.0s
+     => [internal] load metadata for docker.io/library/node:18-alpine                                                           2.3s
+     => [1/7] FROM docker.io/library/node:18-alpine@sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d     2.7s
+     => => resolve docker.io/library/node:18-alpine@sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d     0.0s
+     => => sha256:eef8c5727bcaf118e0a2496ecf95736e5398fa0287cb4ad62e6cce47e6b3b49a 6.50kB / 6.50kB                              0.0s
+     => => sha256:c41833b44d910632b415cd89a9cdaa4d62c9725dc56c99a7ddadafd6719960f9 3.26MB / 3.26MB                              0.5s
+     => => sha256:81f6a0834130c13021a8c15962b9a471ba9c6b0650adbcf10a2b38202528a6e3 47.36MB / 47.36MB                            1.6s
+     => => sha256:aa1d735907bcf7391aae13109442305ecde66573fc5c08015929144948f3cb10 2.41MB / 2.41MB                              0s
+     => => sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d 1.43kB / 1.43kB                              0.0s
+     => => sha256:b72efe9f0095ca57468b4819027821ad7ffdf41d6f29bc4a5f60d6e57b668ee1 1.16kB / 1.16kB                              0.0s
+     => => extracting sha256:c41833b44d910632b415cd89a9cdaa4d62c9725dc56c99a7ddadafd6719960f9                                   0.1s
+     => => sha256:465dcb965cfbe29db48105551b722c68494b7c3b6f364ee2da8a4a378c2d0230 446B / 446B                                  0s
+     => => extracting sha256:81f6a0834130c13021a8c15962b9a471ba9c6b0650adbcf10a2b38202528a6e3                                   0.8s
+     => => extracting sha256:aa1d735907bcf7391aae13109442305ecde66573fc5c08015929144948f3cb10                                   0.1s
+     => => extracting sha256:465dcb965cfbe29db48105551b722c68494b7c3b6f364ee2da8a4a378c2d0230                                   0.0s
+     => [internal] load build context                                                                                           0.0s
+     => => transferring context: 690.94kB                                                                                       0.0s
+     => [2/7] RUN mkdir -p /app                                                                                                 0.2s
+     => [3/7] WORKDIR /app                                                                                                      0.0s
+     => [4/7] COPY package*.json ./                                                                                             0.0s
+     => [5/7] COPY ./src ./src                                                                                                  0.0s
+     => [6/7] COPY ./public ./public                                                                                            0.0s
+     => [7/7] RUN npm install     && npm install -g serve     && npm run build     && rm -fr node_modules                       31.4s
+     => exporting to image                                                                                                      0.4s
+     => => exporting layers                                                                                                     0.4s
+     => => writing image sha256:24d268da3306be77341fab21ec25b03fedbaf1da2fbbd2fa760cdb002461605e                                0.0s
+     => => naming to docker.io/library/welcome-to-docker                                                                        0.0s
+    $ ll
+    total 1336
+    -rw-r--r--  1 asakunotomohiro  staff     791  4 13 12:45 Dockerfile
+    drwxr-xr-x  7 asakunotomohiro  staff     224  4 13 12:43 src/
+    drwxr-xr-x  5 asakunotomohiro  staff     160  4 13 12:43 public/
+    -rw-r--r--  1 asakunotomohiro  staff     723  4 13 12:43 package.json
+    -rw-r--r--  1 asakunotomohiro  staff  665563  4 13 12:43 package-lock.json
+    -rw-r--r--  1 asakunotomohiro  staff     282  4 13 12:43 README.md
+    -rw-r--r--  1 asakunotomohiro  staff     571  4 13 12:43 MAINTAINERS.md
+    $
+    $ # この後、GUIから操作をする(以下の文字での説明がかなり間抜けに見える)。
+    $ #	DockerDesktopのImagesタブの中からLocal上で、今回作成したwelcom-to-dockerを探し、Actions項目内容の右向き三角記号(Run)を叩く。
+    $ #		Run a new container画面上のOptional settings項目内容のPortsにて、8089を入力する。
+    $ #	ブラウザで、
+    $ #		http://localhost:8089/
+    $ #	を開き、「Congratulations!!!」のメッセージが現れていれば成功。
+
 後日、今回のイメージを削除するつもりだった。  
 しかし、**Images**タブ内のイメージを消すことができない。  
 **Containers**タブ内のイメージを消すのが先のようだ(イメージ名と名前が異なっているのは気になる)。  
@@ -273,6 +273,397 @@ We're updating and extending our product subscriptions! New subscription tiers i
 <a id="LearnBasicsDocker"></a>
 ## 基礎学習
 ドッカーのチュートリアル開始。  
+
+当たり前だが、**Docker Desktop**を起動しておくこと。  
+
+<details><summary>起動せずにコマンド実行した結果。</summary>
+
+以下、その作業。
+```terminal
+$ docker run -d -p 80:80 docker/getting-started
+docker: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?.
+See 'docker run --help'.
+$
+```
+エラーになる。  
+
+</details>
+
+以下、通常実行。
+```terminal
+$ docker run -d -p 80:80 docker/getting-started	←☆初コマンド実行。
+Unable to find image 'docker/getting-started:latest' locally
+latest: Pulling from docker/getting-started
+261da4162673: Pull complete
+a60aada4c44a: Pull complete
+2f61404bb4b8: Pull complete
+fa3f58a317be: Pull complete
+476bb2a1cc22: Pull complete
+33a28b928e89: Pull complete
+a879581b8e12: Pull complete
+d0193f05f10f: Pull complete
+14f901bbf056: Pull complete
+Digest: sha256:d79336f4812b6547a53e735480dde67f8f8f7071b414fbd9297609ffb989abc1
+Status: Downloaded newer image for docker/getting-started:latest
+14a9b1949de5d9fa62b199812b3eec76c8e4cd1a9f55475f10645c4b051ebf3b
+$
+```
+
+* 引数説明  
+  * `-d`：バックグラウンド実行。  
+  * `-p 80:80`：80ポート番号で動く。  
+    起動後：<http://localhost:80>にて、今回の立ち上げたDockerイメージをブラウザで確認できる。  <
+  * `docker/getting-started`：使用Dockerイメージの指定名。  
+
+ちなみに、上記のコマンドを短くすることもできる。  
+`docker run -dp 80:80 docker/getting-started`  
+
+上記のローカルURLを開いた場合、<http://localhost/tutorial/>に書き換わった。  
+まさに、いまネット接続で開いているものがそのままローカルで開ける(日本語化されず、英語のままだけど)。  
+
+DockerDesktopのImagesには、**docker/getting-started**という名前で表示されている(開けば、その末尾に**:latest**と言う文言が付く)。  
+チュートリアル説明には、DockerDesktopのContainersを開くことで、自動的に名前が付くとのこと(今回は**infallible_meninsky**だった)。  
+
+* 作業手順  
+  1. [サンプル取得](#LearnBasicsDocker_sampleget)  
+  1. [アプリケーション コンテナの起動](#LearnBasicsDocker_applistartup)  
+  1. [アプリケーションの更新](#LearnBasicsDocker_applirefurbishment)  
+  1. [アプリケーションの共有](#LearnBasicsDocker_applisharing)  
+  1. [DBの保持](#LearnBasicsDocker_dbretention)  
+  1. [バインドマウントの使用](#LearnBasicsDocker_bindmount)  
+  1. [複数コンテナのアプリ](#LearnBasicsDocker_containersappli)  
+  1. [DockerComposeを使う](#LearnBasicsDocker_usedockercompose)  
+  1. [イメージ構築のベストプラクティス](#LearnBasicsDocker_imagebuildingbestpractices)  
+  1. [次にすること](#LearnBasicsDocker_whatnext)  
+
+
+<a id="LearnBasicsDocker_sampleget"></a>
+### サンプル取得。
+上記の作業とどのように関わるのか分からず、上記の作業が結局何だったのか全く説明がなかった。  
+それはさておき、[getting-started](https://github.com/docker/getting-started/tree/master)の中身を取得する必要がある(本当に上記の作業は何だったんだ？)。  
+
+その中身。
+```terminal
+$ ll
+total 72
+-rw-rw-r--@ 1 asakunotomohiro  staff   1183  1 10 05:00 Dockerfile
+-rw-rw-r--@ 1 asakunotomohiro  staff  11356  1 10 05:00 LICENSE
+-rw-rw-r--@ 1 asakunotomohiro  staff   1695  1 10 05:00 README.md
+drwxrwxr-x@ 6 asakunotomohiro  staff    192  1 10 05:00 app/	←☆ここに移動。
+-rwxr-xr-x@ 1 asakunotomohiro  staff    253  1 10 05:00 build.sh*
+-rw-rw-r--@ 1 asakunotomohiro  staff    167  1 10 05:00 docker-compose.yml
+drwxrwxr-x@ 7 asakunotomohiro  staff    224  1 10 05:00 docs/
+-rw-rw-r--@ 1 asakunotomohiro  staff   1995  1 10 05:00 mkdocs.yml
+-rw-rw-r--@ 1 asakunotomohiro  staff    105  1 10 05:00 requirements.txt
+$ cd app
+$ ll
+total 296
+-rw-rw-r--@ 1 asakunotomohiro  staff     645  1 10 05:00 package.json	←☆このファイルの中身を確認する。
+drwxrwxr-x@ 4 asakunotomohiro  staff     128  1 10 05:00 spec/
+drwxrwxr-x@ 6 asakunotomohiro  staff     192  1 10 05:00 src/
+-rw-rw-r--@ 1 asakunotomohiro  staff  147266  1 10 05:00 yarn.lock
+$ cat package.json
+{
+  "name": "101-app",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": {
+    "prettify": "prettier -l --write \"**/*.js\"",
+    "test": "jest",
+    "dev": "nodemon src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mysql2": "^2.3.3",
+    "sqlite3": "^5.1.2",
+    "uuid": "^9.0.0",
+    "wait-port": "^1.0.4"
+  },
+  "resolutions": {
+    "ansi-regex": "5.0.1"
+  },
+  "prettier": {
+    "trailingComma": "all",
+    "tabWidth": 4,
+    "useTabs": false,
+    "semi": true,
+    "singleQuote": true
+  },
+  "devDependencies": {
+    "jest": "^29.3.1",
+    "nodemon": "^2.0.20",
+    "prettier": "^2.7.1"
+  }
+}
+$
+```
+
+ここでやりたいことは、Node.jsで動作するシンプルなTodoリストマネージャを扱うことのようだ。  
+
+上記のディレクトリにいる状態で、以下のファイルを作成する。
+以下、その作業。
+```terminal
+$ pwd
+/Users/asakunotomohiro/getting-started-master/app
+$ ll
+total 296
+-rw-rw-r--@ 1 asakunotomohiro  staff     645  1 10 05:00 package.json
+drwxrwxr-x@ 4 asakunotomohiro  staff     128  1 10 05:00 spec/
+drwxrwxr-x@ 6 asakunotomohiro  staff     192  1 10 05:00 src/
+-rw-rw-r--@ 1 asakunotomohiro  staff  147266  1 10 05:00 yarn.lock
+$ vi Dockerfile	←☆このファイルを新規作成する(中身は以下)。
+$ cat -n Dockerfile
+     1  # syntax=docker/dockerfile:1
+     2  FROM node:18-alpine
+     3  WORKDIR /app
+     4  COPY . .
+     5  RUN yarn install --production
+     6  CMD ["node", "src/index.js"]
+     7  EXPOSE 3000
+$
+```
+これは、アプリケーション構築ファイルを作成したことになる。  
+
+以下、実際に構築をする。
+```terminal
+$ pwd
+/Users/asakunotomohiro/getting-started-master/app
+$ docker build -t getting-started .
+[+] Building 62.8s (13/13) FINISHED
+ => [internal] load build definition from Dockerfile                                                                       0.0s
+ => => transferring dockerfile: 186B                                                                                       0.0s
+ => [internal] load .dockerignore                                                                                          0.0s
+ => => transferring context: 2B                                                                                            0.0s
+ => resolve image config for docker.io/docker/dockerfile:1                                                                 2.5s
+ => CACHED docker-image://docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a778    0.0s
+ => [internal] load .dockerignore                                                                                          0.0s
+ => [internal] load build definition from Dockerfile                                                                       0.0s
+ => [internal] load metadata for docker.io/library/node:18-alpine                                                          3.4s
+ => [1/4] FROM docker.io/library/node:18-alpine@sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61    7.9s
+ => => resolve docker.io/library/node:18-alpine@sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61    0.0s
+ => => sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61 1.43kB / 1.43kB                             0.0s
+ => => sha256:46f34dda633f5708462f6d6ee7ef829535bd0ee04b82cbe28dcccb5df74b3eb1 1.16kB / 1.16kB                             0.0s
+ => => sha256:a966e12937d2cdbf1cf501f972673875426566c53820a3fe54c2a15b0ad93639 6.50kB / 6.50kB                             0.0s
+ => => sha256:762c2470eea4dfd0e37925b903f27172a7b89fd8b11bb8cf61554941c3293636 47.28MB / 47.28MB                           6.9s
+ => => sha256:fefc7d195eee885e1f309ca2b5eff078b537b766f6bd949f8eb69fe895088821 2.41MB / 2.41MB                             5.3s
+ => => sha256:06fc22ed341f1d0c400e6972828f8731f3544007cda80ea1d333fe15acf0a28b 448B / 448B                                 1.8s
+ => => extracting sha256:762c2470eea4dfd0e37925b903f27172a7b89fd8b11bb8cf61554941c3293636                                  0.8s
+ => => extracting sha256:fefc7d195eee885e1f309ca2b5eff078b537b766f6bd949f8eb69fe895088821                                  0.1s
+ => => extracting sha256:06fc22ed341f1d0c400e6972828f8731f3544007cda80ea1d333fe15acf0a28b                                  0.0s
+ => [internal] load build context                                                                                          0.1s
+ => => transferring context: 4.60MB                                                                                        0.0s
+ => [2/4] WORKDIR /app                                                                                                     0.1s
+ => [3/4] COPY . .                                                                                                         0.0s
+ => [4/4] RUN yarn install --production                                                                                    7.9s
+ => exporting to image                                                                                                     0.6s
+ => => exporting layers                                                                                                    0.6s
+ => => writing image sha256:05391e87fdca3727e1a1c4ec6dc2b5025fd2bebacdae0de3fc6b0464cff1e066                               0.0s
+ => => naming to docker.io/library/getting-started                                                                         0.0s
+$ ll
+total 304
+-rw-r--r--  1 asakunotomohiro  staff     142  4 19 16:53 Dockerfile
+-rw-rw-r--@ 1 asakunotomohiro  staff     645  1 10 05:00 package.json
+drwxrwxr-x@ 4 asakunotomohiro  staff     128  1 10 05:00 spec/
+drwxrwxr-x@ 6 asakunotomohiro  staff     192  1 10 05:00 src/
+-rw-rw-r--@ 1 asakunotomohiro  staff  147266  1 10 05:00 yarn.lock
+$
+```
+何だか、[過去作業](#dockerinstall_operationconfirmationwork)と同じ結果になるとか？  
+
+* 上記手順説明  
+  1. ファイル2行目：`node:18-alpine`を起動するつもりがないため、(ファイル4行目)ダウンロードする。  
+  1. ファイル5行目：`yarn`コマンドにて、アプリケーションの依存関係を解決する。  
+  1. ファイル6行目：`CMD`コマンドにて、このイメージでコンテナ起動するデフォルト引数を示している。  
+  1. ターミナル上でのコマンド実行時に渡した引数：`-t`にて、**getting-started**という名前を付けている。  
+     そのため、DockerDesktopのImagesに、その名前のイメージが確認できる。  
+  1. ターミナル上でのコマンド実行時に渡した引数：末尾のピリオドは、ローカル上からDockerfileを探して実行することを示している。  
+
+
+<a id="LearnBasicsDocker_applistartup"></a>
+### アプリケーション コンテナの起動
+チュートリアル開始時の[コマンド](#LearnBasicsDocker)を使う。  
+
+以下、その作業。
+```terminal
+$ pwd	←☆起動場所はどこでもいいはず。
+/Users/asakunotomohiro/getting-started-master/app
+$ ll
+total 304
+-rw-r--r--  1 asakunotomohiro  staff     142  4 19 16:53 Dockerfile	←☆このファイルを使って環境を構築した。
+-rw-rw-r--@ 1 asakunotomohiro  staff     645  1 10 05:00 package.json
+drwxrwxr-x@ 4 asakunotomohiro  staff     128  1 10 05:00 spec/
+drwxrwxr-x@ 6 asakunotomohiro  staff     192  1 10 05:00 src/
+-rw-rw-r--@ 1 asakunotomohiro  staff  147266  1 10 05:00 yarn.lock
+$ cat -n Dockerfile	←☆構築内容。
+     1  # syntax=docker/dockerfile:1
+     2  FROM node:18-alpine
+     3  WORKDIR /app
+     4  COPY . .
+     5  RUN yarn install --production
+     6  CMD ["node", "src/index.js"]
+     7  EXPOSE 3000
+$ docker run -dp 3000:3000 getting-started	←☆実際の起動。
+7b981bf9b9925d6a73b7213c614faba50f9346ed41acae7ddec4a6d2b6401df1
+$
+```
+**Docker Desktop**のImagesにて、ステータスが、**Unused**から**In use**に変わった。  
+
+ブラウザ上で、<http://localhost:3000>を開く。  
+そうすることで、入力ボックス(**New Item**)・ボタン(**Add Item**)・状況説明(**No items yet! Add one above!**)の3種類が画面に現れる(あまりにも質素なので、エラーかと思ってしまった)。  
+DockerDesktopのContainersを開くことで、(今回は)**vigorous_volhard**という名前が確認できる(ここでのステータスは、**Running**になっている)。  
+
+
+<a id="LearnBasicsDocker_applirefurbishment"></a>
+### アプリケーションの更新。
+ここでは、状況説明の文言を変更する。  
+変更前：No items yet! Add one above!  
+変更後：You have no todo items yet! Add one above!  
+※今回の作業で、ブラウザからtodoリストマネージャに何かを登録しておく。  
+そして、作業完了後に、その追加分が消えていることを確認すること(本来消えてほしくないが、その回避方法を知らない)。  
+
+以下、ファイルの確認。
+```terminal
+$ pwd
+/Users/asakunotomohiro/getting-started-master/app/src/static/js
+$ ll
+total 2888
+-rw-rw-r--@ 1 asakunotomohiro  staff    5371  1 10 05:00 app.js	←☆このファイルを編集する。
+-rw-rw-r--@ 1 asakunotomohiro  staff  791236  1 10 05:00 babel.min.js
+-rw-rw-r--@ 1 asakunotomohiro  staff  545877  1 10 05:00 react-bootstrap.js
+-rw-rw-r--@ 1 asakunotomohiro  staff  108002  1 10 05:00 react-dom.production.min.js
+-rw-rw-r--@ 1 asakunotomohiro  staff   12682  1 10 05:00 react.production.min.js
+$ vi +56 app.js
+$
+```
+変更前の文字列で検索し、変更後の文字列で置き換えればいい(56行目が検索にかかる)。  
+
+編集後は、コンパイルを掛ける・・・という表現は語弊がある？  
+しかし、構築だからコンパイルでもずれていないと思うのだが・・・。  
+コマンド：`docker build -t getting-started .`  
+以下、その作業。
+```terminal
+$ docker build -t getting-started .	←☆ディレクトリを移動したため、エラーになった。
+[+] Building 0.0s (1/2)
+
+ => [internal] load build definition from Dockerfile           0.0s
+ => => transferring dockerfile: 2B                             0.0s
+failed to solve with frontend dockerfile.v0: failed to read dockerfile: open /var/lib/docker/tmp/buildkit-mount2299113006/Dockerfile: no such file or directory
+$ pwd
+/Users/asakunotomohiro/getting-started-master/app/src/static/js
+$ docker build -t getting-started ../../..	←☆Dockerfileがある場所を指定して、再実行。
+[+] Building 30.1s (13/13) FINISHED
+
+ => [internal] load build definition from Dockerfile                                                                       0.0s
+ => => transferring dockerfile: 186B                                                                                       0.0s
+ => [internal] load .dockerignore                                                                                          0.0s
+ => => transferring context: 2B                                                                                            0.0s
+ => resolve image config for docker.io/docker/dockerfile:1                                                                 2.5s
+ => CACHED docker-image://docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a778    0.0s
+ => [internal] load .dockerignore                                                                                          0.0s
+ => [internal] load build definition from Dockerfile                                                                       0.0s
+ => [internal] load metadata for docker.io/library/node:18-alpine                                                          1.8s
+ => [1/4] FROM docker.io/library/node:18-alpine@sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61    0.0s
+ => [internal] load build context                                                                                          0.1s
+ => => transferring context: 4.60MB                                                                                        0.0s
+ => CACHED [2/4] WORKDIR /app                                                                                              0.0s
+ => [3/4] COPY . .                                                                                                         0.0s
+ => [4/4] RUN yarn install --production                                                                                    4.8s
+ => exporting to image                                                                                                     0.6s
+ => => exporting layers                                                                                                    0.6s
+ => => writing image sha256:0c69ac85f5a08c8e0132c449a288583a4128985ab3dff8fd1c840bf5d316e0a4                               0.0s
+ => => naming to docker.io/library/getting-started                                                                         0.0s
+$
+```
+
+以下、上記の結果を基に、起動する。
+```terminal
+$ docker run -dp 3000:3000 getting-started
+85d3cac0b1e99eed6eecf702c54d5d2bdbe30b2a4859d91e74cce9719f6bb597
+docker: Error response from daemon: driver failed programming external connectivity on endpoint recursing_bhabha (75fac382a5733296b67989507781fabe6e0b52118734a5a4cca4dd6af5bdf0fd): Bind for 0.0.0.0:3000 failed: port is already allocated.
+$ echo $?
+125
+$
+```
+しかし、すでに指定したポートは起動済みであるため、エラーになる。  
+既存の起動中コンテナを削除する必要がある(停止だけでは駄目？)。  
+
+* 削除手順(2種類)  
+  * 1種類目：コマンドライン上で実施する。  
+    1. 動いているコンテナの確認：`docker ps`  
+    1. 動いているコンテナの停止：`docker stop [コンテナID]`  
+    1. 停止したコンテナの削除：`docker rm [コンテナID]`  
+  * 2種類目：GUI上で実施する。  
+    1. DockerDesktop画面のContainersタブ(?)を選択。  
+    1. 削除したいコンテナを目視確認する。  
+    1. その右側にゴミマークおよびマウスホバー時に**Delete**が現れる。  
+    1. それをクリックすることで削除できる。  
+       実際には、**Delete container?**ダイアログが出てくるため、**Delete forever**ボタンをクリック後、消える。  
+
+以下、コマンドライン上での作業記録。
+```terminal
+$ docker ps	←☆プロセス確認。
+CONTAINER ID   IMAGE                    COMMAND                  CREATED       STATUS       PORTS                    NAMES
+7b981bf9b992   05391e87fdca             "docker-entrypoint.s…"   6 hours ago   Up 6 hours   0.0.0.0:3000->3000/tcp   vigorous_volhard	←☆これを削除する。
+14a9b1949de5   docker/getting-started   "/docker-entrypoint.…"   7 hours ago   Up 7 hours   0.0.0.0:80->80/tcp       infallible_meninsky
+$ docker stop 7b981bf9b992	←☆プロセス停止。
+7b981bf9b992
+$ docker ps
+CONTAINER ID   IMAGE                    COMMAND                  CREATED       STATUS       PORTS                NAMES
+14a9b1949de5   docker/getting-started   "/docker-entrypoint.…"   7 hours ago   Up 7 hours   0.0.0.0:80->80/tcp   infallible_meninsky
+$ docker rm 7b981bf9b992	←☆コンテナ削除。
+7b981bf9b992
+$ docker ps
+CONTAINER ID   IMAGE                    COMMAND                  CREATED       STATUS       PORTS                NAMES
+14a9b1949de5   docker/getting-started   "/docker-entrypoint.…"   7 hours ago   Up 7 hours   0.0.0.0:80->80/tcp   infallible_meninsky
+$
+```
+プロセスIDを引数に渡すことで削除まで作業できる。  
+また、強制フラグ(`-f`)を付けることにより、上記の停止と削除を1度で済ますことができる。  
+コマンド：`docker rm -f [コンテナID]`  
+
+既存のコンテナを削除したことで、再構築後のコンテナを改めて起動する。
+```terminal
+$ docker run -dp 3000:3000 getting-started
+1e7aa7205e8bfd286253b485ab24cb0d7e3b73acedb277ef131ebc85642dfc9f
+$ echo $?
+0
+$
+```
+DockerDesktopのContainersには、今回起動したコンテナとして、**magical_galileo**という名前のコンテナが鎮座した。  
+そして、<http://localhost:3000>を開いているブラウザを更新することで、状況説明の文言変更が確認できる。  
+文言：**You have no todo items yet! Add one above!**  
+
+事前に知っていれば試せたのだが、今更ながらブラウザ上で登録したデータは消えているようだ。  
+TODO: チュートリアルをやり直したときに確認する。  
+
+
+<a id="LearnBasicsDocker_applisharing"></a>
+### アプリケーションの共有
+
+
+<a id="LearnBasicsDocker_dbretention"></a>
+### DBの保持
+
+
+<a id="LearnBasicsDocker_bindmount"></a>
+### バインドマウントの使用
+
+
+<a id="LearnBasicsDocker_containersappli"></a>
+### 複数コンテナのアプリ
+
+
+<a id="LearnBasicsDocker_usedockercompose"></a>
+### DockerComposeを使う
+
+
+<a id="LearnBasicsDocker_imagebuildingbestpractices"></a>
+### イメージ構築のベストプラクティス
+
+
+<a id="LearnBasicsDocker_whatnext"></a>
+### 次にすること
 
 
 ---
@@ -421,23 +812,24 @@ Mac用DockerDesktop上からの設定
 </details>
 
 唯一の解決方法は、ウィルス対策ソフトを無効化したら成功したと言うこと・・・この数時間を返して欲しい。  
-[busybox](https://hub.docker.com/_/busybox)
-[centos](https://hub.docker.com/_/centos)
-[debian](https://hub.docker.com/_/debian)
-[gcc](https://hub.docker.com/_/gcc)
-[golang](https://hub.docker.com/_/golang)
-[httpd](https://hub.docker.com/_/httpd)
-[mariadb](https://hub.docker.com/_/mariadb)
-[mongo](https://hub.docker.com/_/mongo)
-[mysql](https://hub.docker.com/_/mysql)
-[openjdk](https://hub.docker.com/_/openjdk)
-[perl](https://hub.docker.com/_/perl)
-[postgres](https://hub.docker.com/_/postgres)
-[python](https://hub.docker.com/_/python)
-[ruby](https://hub.docker.com/_/ruby)
-[rust](https://hub.docker.com/_/rust)
-[tomcat](https://hub.docker.com/_/tomcat)
-[ubuntu](https://hub.docker.com/_/ubuntu)
+[busybox](https://hub.docker.com/_/busybox)・
+[centos](https://hub.docker.com/_/centos)・
+[debian](https://hub.docker.com/_/debian)・
+[gcc](https://hub.docker.com/_/gcc)・
+[golang](https://hub.docker.com/_/golang)・
+[httpd](https://hub.docker.com/_/httpd)・
+[mariadb](https://hub.docker.com/_/mariadb)・
+[mongo](https://hub.docker.com/_/mongo)・
+[mysql](https://hub.docker.com/_/mysql)・
+[openjdk](https://hub.docker.com/_/openjdk)・
+[perl](https://hub.docker.com/_/perl)・
+[postgres](https://hub.docker.com/_/postgres)・
+[python](https://hub.docker.com/_/python)・
+[ruby](https://hub.docker.com/_/ruby)・
+[rust](https://hub.docker.com/_/rust)・
+[tomcat](https://hub.docker.com/_/tomcat)・
+[ubuntu](https://hub.docker.com/_/ubuntu)・
+[gitea](https://hub.docker.com/r/gitea/gitea)・
 ~~[opensuse](https://hub.docker.com/_/opensuse)~~
 
 <details><summary>上記のイメージ取得作業</summary>
@@ -1596,7 +1988,7 @@ RUN \
     && rm -rf /var/lib/apt/lists/* \
         # 以下、自前で用意する*.phpファイルを優先するため、既存ファイルを削除する。
     && rm /var/www/html/index.html
-# 用意したPHPファイルを配置する。
+ # 用意したPHPファイルを配置する。
 COPY index.php /var/www/html/
     # フォアグラウンド実行指示。
 CMD /usr/sbin/apachect1 -DFOREGROUND
@@ -1671,10 +2063,10 @@ $
 以下、`RUN`を分割したがだめだった。
 ```terminal
 $ cat Dockerfile
-# 以下、デビアンイメージを使う。
+ # 以下、デビアンイメージを使う。
 FROM debian
 
-# 以下、ポート80番を使って通信する。
+ # 以下、ポート80番を使って通信する。
 EXPOSE 80
 
     # 以下、5つのコマンドを1行にまとめて実行する。
@@ -5779,9 +6171,9 @@ DockerHubに登録する場合、公開と非公開を選べる。
 
 * 通常利用  
   1コンテナに1アプリケーション運用が基本になる。  
-  そのときの繰り替えに[**Docker Compose**](https://docs.docker.jp/compose/toc.html)を使う？  
+  そのときの切り替えに[**Docker Compose**](https://docs.docker.jp/compose/toc.html)を使う？  
   * 思惑。  
-    個人的には、1コンテナのに、私がやりたいことを実現するアプリケーションをすべて詰め込もうと思い、一足飛びにイメージ作成方法を調べていたのだが・・・思惑とズレた？  
+    個人的には、1コンテナに、私がやりたいことを実現するアプリケーションをすべて詰め込もうと思い、一足飛びにイメージ作成方法を調べていたのだが・・・思惑とズレた？  
     それともイメージとコンテナは違う？  
     そんなわけないよね。  
 
