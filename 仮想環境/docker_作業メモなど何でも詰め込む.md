@@ -9,12 +9,20 @@
 公式ページ：
 [docker](https://www.docker.com)  
 [ドッカーイメージ](https://hub.docker.com)  
-※[フ](https://twitter.com/search?q=%23フリーガイ)[リ](https://www.youtube.com/watch?v=OB3JeOMlB2s)[ー](https://eiga.com/movie/91247/)[ガイ](https://twitter.com/20thcenturyjp/status/1422391780671205397)が活躍できる場所を作るために、[アカウント](https://hub.docker.com/u/asakunotomohiro)を作成した。  
+
+* 目次  
+  * [dockerの概要](#dockersummary)  
+  * [Docker Desktopのインストール(Mac)](#dockerinstall)  
+  * [Windows用の環境構築(作業途中)](#memo99999environmentConstructionWindows)  
+  * [参考書籍(1冊目)](#nikkeibpDocker9784296106424)：[さわって学ぶクラウドインフラ　docker基礎からのコンテナ構築](#docker1streferencebook)  
+  * [Java言語の環境構築(Build your Java image)](#javalanguageBuildimage)  
+
 
 ---
 <a name="dockersummary"></a>
 ## dockerの概要
 DockerEngineにDockerコンテナを乗せて動かすため、そのDockerコンテナはすべてのOSで共通のものを動かすことができる。  
+日本語：[概要説明とセットアップ](https://docs.docker.jp/get-started/index.html)	←☆これの[習得](#LearnBasicsDocker)。  
 
 * Dockerコンテナ概要。  
   * Docker Engineインストール済みLinux環境にて動作(これを**Dockerホスト**という)。  
@@ -31,7 +39,7 @@ DockerEngineにDockerコンテナを乗せて動かすため、そのDockerコ�
 
 <a name="dockerinstall_knownissue"></a>
 Rosetta2のインストール(`softwareupdate --install-rosetta`)が別途必要になる(複雑なことはしないため、今回は未導入のまま)。  
-* 既知の問題(3点)  
+* 既知の問題(6点)  
   * `docker-compose`が使えないため、`docker compose`を使う。  
     もしくは一般タブの**Use Docker Compose V2**(Docker Compose V2の利用)オプションを有効にする(デフォルトで有効化されている)。  
   * `docker scan`コマンドと、それが依存している**snyk**バイナリが動かない。  
@@ -44,30 +52,31 @@ Rosetta2のインストール(`softwareupdate --install-rosetta`)が別途必要
   * TCPストリームがハーフクローズ(half-closed)した場合に(稀に)データ欠損が発生するようだ。  
     どういう意味なのか全く分からない。  
 
+ARM64アーキテクチャー向けが何か分からないが、[Xbyak\_aarch64](https://github.com/fujitsu/xbyak_aarch64)とは無関係？  
 
 <a name="dockerinstall_dmginstall"></a>
 **Docker.dmg**から普通にインストールする。  
-コマンドラインからできるようだが、わざわざ**dmg**ファイルをそんなやり方で導入しようと思わない。  
-しかし、アンインストールする場合にアプリケーションが動かない場合に限り、コマンドラインから強制的に消すことはあるかもしれない(通常ないけど)。  
+[コマンドライン](https://docs.docker.jp/desktop/install/mac-install.html#id6)からできるようだが、わざわざ**dmg**ファイルがあるなかで、そんなやり方を選んで導入しようと思わない。  
+しかし、[アンインストール](https://docs.docker.jp/desktop/install/mac-install.html#docker-desktop)する時に、アプリケーションが動かない場合に限り、コマンドラインから強制的に消すことはあるかもしれない(通常ないけど)。  
 
 <a name="dockerinstall_guiup"></a>
 * インストール直後の起動画面説明。  
   * **Use recommended settings(Requires password)**  
-    通常はこちらを選ぶ(推奨設定を選んでインストールしてくれるが、端末パスワード入力が必要になる)。  
+    通常はこちらを選ぶ(推奨設定を選んでインストールしてくれる。そのとき端末パスワード入力が必要になる)。  
   * **Use advanced settings**  
     他の人がインストール方法を説明してくれていることだろう。  
 
 <a name="dockerinstall_containers"></a>
 * Containers画面(なぜに日本語化されていない？)  
   1. **Tell us about the work you do**  
-     どういう意味か分からないが、JavaのSpringフレームワークの勉強用に使うため、**Student**を選んだ。  
-     * ** What will you use Docker for?**  
-     どういう意味か分からないが、本名も顔も知らない人からの助言をもらって知ったため、**Hobby projects**を選んだ。  
+     どういう意味か分からないが、適切なものを選ぶ。  
+     * **What will you use Docker for?**  
+     どういう意味か分からないが、適切なものを選ぶ。  
   1. **Your running containers show up here**  
      どういう意味か分からないが、使い方を示してくれた。  
      * [What is a container?](https://docs.docker.com/get-started/what-is-a-container/)  
      * [How do I run a container?](#dockerinstall_operationconfirmationwork)  
-     * 何はともあれ、**Install the Disk Usage extension and reclaim space in one step.**と言う質問がなされ、[マーケットプレイス拡張](https://docs.docker.jp/desktop/extentions/marketplace.html)からの[インストール](https://open.docker.com/extensions/marketplace?extensionId=docker/disk-usage-extension)を聞かれた(一応承諾)。  
+     * 何はともあれ、**Install the Disk Usage extension and reclaim space in one step.** と言う質問がなされ、[マーケットプレイス拡張](https://docs.docker.jp/desktop/extentions/marketplace.html)からの[インストール](https://open.docker.com/extensions/marketplace?extensionId=docker/disk-usage-extension)を聞かれた(一応承諾)。  
        Dockerイメージ(**docker/disk-usage-extension:0.2.5**)としてインストールされるってこと？  
 
 <a name="dockerinstall_guisettings"></a>
@@ -120,113 +129,113 @@ $
 
 <a name="dockerinstall_operationconfirmationwork"></a>
 以下、[動作確認作業](https://docs.docker.com/get-started/run-your-own-container/)。
-```terminal
-$ ll
-total 0
-$ git clone https://github.com/docker/welcome-to-docker	←☆クローン実施(ネットから必要なものを取得するが、これは何？)。
-Cloning into 'welcome-to-docker'...
-remote: Enumerating objects: 90, done.
-remote: Counting objects: 100% (90/90), done.
-remote: Compressing objects: 100% (65/65), done.
-remote: Total 90 (delta 41), reused 68 (delta 23), pack-reused 0
-Receiving objects: 100% (90/90), 311.42 KiB | 2.09 MiB/s, done.
-Resolving deltas: 100% (41/41), done.
-$ ll
-total 0
-drwxr-xr-x  11 asakunotomohiro  staff  352  4 13 12:43 welcome-to-docker/
-$ cd welcome-to-docker
-$
-$ vi Dockerfile	←☆説明通りにファイルを作成した。
-$ cat Dockerfile
-# syntax=docker/dockerfile:1
 
-# Start your image with a node base image
-FROM node:18-alpine
+    $ ll
+    total 0
+    $ git clone https://github.com/docker/welcome-to-docker	←☆クローン実施(ネットから必要なものを取得するが、これは何？)。
+    Cloning into 'welcome-to-docker'...
+    remote: Enumerating objects: 90, done.
+    remote: Counting objects: 100% (90/90), done.
+    remote: Compressing objects: 100% (65/65), done.
+    remote: Total 90 (delta 41), reused 68 (delta 23), pack-reused 0
+    Receiving objects: 100% (90/90), 311.42 KiB | 2.09 MiB/s, done.
+    Resolving deltas: 100% (41/41), done.
+    $ ll
+    total 0
+    drwxr-xr-x  11 asakunotomohiro  staff  352  4 13 12:43 welcome-to-docker/
+    $ cd welcome-to-docker
+    $
+    $ vi Dockerfile	←☆説明通りにファイルを作成した。
+    $ cat Dockerfile
+    # syntax=docker/dockerfile:1
 
-# Create an application directory
-RUN mkdir -p /app
+    # Start your image with a node base image
+    FROM node:18-alpine
 
-# Set the /app directory as the working directory for any command that follows
-WORKDIR /app
+    # Create an application directory
+    RUN mkdir -p /app
 
-# Copy the local app package and package-lock.json file to the container
-COPY package*.json ./
+    # Set the /app directory as the working directory for any command that follows
+    WORKDIR /app
 
-# Copy local directories to the working directory of our docker image (/app)
-COPY ./src ./src
-COPY ./public ./public
+    # Copy the local app package and package-lock.json file to the container
+    COPY package*.json ./
 
-# Install node packages, install serve, build the app, and remove dependencies at the end
-RUN npm install \
-    && npm install -g serve \
-    && npm run build \
-    && rm -fr node_modules
+    # Copy local directories to the working directory of our docker image (/app)
+    COPY ./src ./src
+    COPY ./public ./public
 
-# Specify that the application in the container listens on port 3000
-EXPOSE 3000
+    # Install node packages, install serve, build the app, and remove dependencies at the end
+    RUN npm install \
+        && npm install -g serve \
+        && npm run build \
+        && rm -fr node_modules
 
-# Start the app using serve command
-CMD [ "serve", "-s", "build" ]
-$
-$ docker build -t welcome-to-docker .	←☆上記作成のファイルをビルドした。
-[+] Building 41.3s (16/16) FINISHED
- => [internal] load build definition from Dockerfile                                                                        0.0s
- => => transferring dockerfile: 835B                                                                                        0.0s
- => [internal] load .dockerignore                                                                                           0.0s
- => => transferring context: 52B                                                                                            0.0s
- => resolve image config for docker.io/docker/dockerfile:1                                                                  3.1s
- => docker-image://docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14    0.8s
- => => resolve docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14        0.0s
- => => sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14 8.40kB / 8.40kB                              0.0s
- => => sha256:7f44e51970d0422c2cbff3b20b6b5ef861f6244c396a06e1a96f7aa4fa83a4e6 482B / 482B                                  0.0s
- => => sha256:a28edb2041b8f23c38382d8be273f0239f51ff1f510f98bccc8d0e7f42249e97 2.90kB / 2.90kB                              0.0s
- => => sha256:9d0cd65540a143ce38aa0be7c5e9efeed30d3580d03667f107cd76354f2bee65 10.82MB / 10.82MB                            0.7s
- => => extracting sha256:9d0cd65540a143ce38aa0be7c5e9efeed30d3580d03667f107cd76354f2bee65                                   0.1s
- => [internal] load build definition from Dockerfile                                                                        0.0s
- => [internal] load .dockerignore                                                                                           0.0s
- => [internal] load metadata for docker.io/library/node:18-alpine                                                           2.3s
- => [1/7] FROM docker.io/library/node:18-alpine@sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d     2.7s
- => => resolve docker.io/library/node:18-alpine@sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d     0.0s
- => => sha256:eef8c5727bcaf118e0a2496ecf95736e5398fa0287cb4ad62e6cce47e6b3b49a 6.50kB / 6.50kB                              0.0s
- => => sha256:c41833b44d910632b415cd89a9cdaa4d62c9725dc56c99a7ddadafd6719960f9 3.26MB / 3.26MB                              0.5s
- => => sha256:81f6a0834130c13021a8c15962b9a471ba9c6b0650adbcf10a2b38202528a6e3 47.36MB / 47.36MB                            1.6s
- => => sha256:aa1d735907bcf7391aae13109442305ecde66573fc5c08015929144948f3cb10 2.41MB / 2.41MB                              0s
- => => sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d 1.43kB / 1.43kB                              0.0s
- => => sha256:b72efe9f0095ca57468b4819027821ad7ffdf41d6f29bc4a5f60d6e57b668ee1 1.16kB / 1.16kB                              0.0s
- => => extracting sha256:c41833b44d910632b415cd89a9cdaa4d62c9725dc56c99a7ddadafd6719960f9                                   0.1s
- => => sha256:465dcb965cfbe29db48105551b722c68494b7c3b6f364ee2da8a4a378c2d0230 446B / 446B                                  0s
- => => extracting sha256:81f6a0834130c13021a8c15962b9a471ba9c6b0650adbcf10a2b38202528a6e3                                   0.8s
- => => extracting sha256:aa1d735907bcf7391aae13109442305ecde66573fc5c08015929144948f3cb10                                   0.1s
- => => extracting sha256:465dcb965cfbe29db48105551b722c68494b7c3b6f364ee2da8a4a378c2d0230                                   0.0s
- => [internal] load build context                                                                                           0.0s
- => => transferring context: 690.94kB                                                                                       0.0s
- => [2/7] RUN mkdir -p /app                                                                                                 0.2s
- => [3/7] WORKDIR /app                                                                                                      0.0s
- => [4/7] COPY package*.json ./                                                                                             0.0s
- => [5/7] COPY ./src ./src                                                                                                  0.0s
- => [6/7] COPY ./public ./public                                                                                            0.0s
- => [7/7] RUN npm install     && npm install -g serve     && npm run build     && rm -fr node_modules                       31.4s
- => exporting to image                                                                                                      0.4s
- => => exporting layers                                                                                                     0.4s
- => => writing image sha256:24d268da3306be77341fab21ec25b03fedbaf1da2fbbd2fa760cdb002461605e                                0.0s
- => => naming to docker.io/library/welcome-to-docker                                                                        0.0s
-$ ll
-total 1336
--rw-r--r--  1 asakunotomohiro  staff     791  4 13 12:45 Dockerfile
-drwxr-xr-x  7 asakunotomohiro  staff     224  4 13 12:43 src/
-drwxr-xr-x  5 asakunotomohiro  staff     160  4 13 12:43 public/
--rw-r--r--  1 asakunotomohiro  staff     723  4 13 12:43 package.json
--rw-r--r--  1 asakunotomohiro  staff  665563  4 13 12:43 package-lock.json
--rw-r--r--  1 asakunotomohiro  staff     282  4 13 12:43 README.md
--rw-r--r--  1 asakunotomohiro  staff     571  4 13 12:43 MAINTAINERS.md
-$
-$ # この後、GUIから操作をする(以下の文字での説明がかなり間抜けに見える)。
-$ #	DockerDesktopのImagesタブの中からLocal上で、今回作成したwelcom-to-dockerを探し、Actions項目内容の右向き三角記号(Run)を叩く。
-$ #		Run a new container画面上のOptional settings項目内容のPortsにて、8089を入力する。
-$ #	ブラウザで、
-$ #		http://localhost:8089/
-$ #	を開き、「Congratulations!!!」のメッセージが現れていれば成功。
-```
+    # Specify that the application in the container listens on port 3000
+    EXPOSE 3000
+
+    # Start the app using serve command
+    CMD [ "serve", "-s", "build" ]
+    $
+    $ docker build -t welcome-to-docker .	←☆上記作成のファイルをビルドした。
+    [+] Building 41.3s (16/16) FINISHED
+     => [internal] load build definition from Dockerfile                                                                        0.0s
+     => => transferring dockerfile: 835B                                                                                        0.0s
+     => [internal] load .dockerignore                                                                                           0.0s
+     => => transferring context: 52B                                                                                            0.0s
+     => resolve image config for docker.io/docker/dockerfile:1                                                                  3.1s
+     => docker-image://docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14    0.8s
+     => => resolve docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14        0.0s
+     => => sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a7782a409b14 8.40kB / 8.40kB                              0.0s
+     => => sha256:7f44e51970d0422c2cbff3b20b6b5ef861f6244c396a06e1a96f7aa4fa83a4e6 482B / 482B                                  0.0s
+     => => sha256:a28edb2041b8f23c38382d8be273f0239f51ff1f510f98bccc8d0e7f42249e97 2.90kB / 2.90kB                              0.0s
+     => => sha256:9d0cd65540a143ce38aa0be7c5e9efeed30d3580d03667f107cd76354f2bee65 10.82MB / 10.82MB                            0.7s
+     => => extracting sha256:9d0cd65540a143ce38aa0be7c5e9efeed30d3580d03667f107cd76354f2bee65                                   0.1s
+     => [internal] load build definition from Dockerfile                                                                        0.0s
+     => [internal] load .dockerignore                                                                                           0.0s
+     => [internal] load metadata for docker.io/library/node:18-alpine                                                           2.3s
+     => [1/7] FROM docker.io/library/node:18-alpine@sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d     2.7s
+     => => resolve docker.io/library/node:18-alpine@sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d     0.0s
+     => => sha256:eef8c5727bcaf118e0a2496ecf95736e5398fa0287cb4ad62e6cce47e6b3b49a 6.50kB / 6.50kB                              0.0s
+     => => sha256:c41833b44d910632b415cd89a9cdaa4d62c9725dc56c99a7ddadafd6719960f9 3.26MB / 3.26MB                              0.5s
+     => => sha256:81f6a0834130c13021a8c15962b9a471ba9c6b0650adbcf10a2b38202528a6e3 47.36MB / 47.36MB                            1.6s
+     => => sha256:aa1d735907bcf7391aae13109442305ecde66573fc5c08015929144948f3cb10 2.41MB / 2.41MB                              0s
+     => => sha256:47d97b93629d9461d64197773966cc49081cf4463b1b07de5a38b6bd5acfbe9d 1.43kB / 1.43kB                              0.0s
+     => => sha256:b72efe9f0095ca57468b4819027821ad7ffdf41d6f29bc4a5f60d6e57b668ee1 1.16kB / 1.16kB                              0.0s
+     => => extracting sha256:c41833b44d910632b415cd89a9cdaa4d62c9725dc56c99a7ddadafd6719960f9                                   0.1s
+     => => sha256:465dcb965cfbe29db48105551b722c68494b7c3b6f364ee2da8a4a378c2d0230 446B / 446B                                  0s
+     => => extracting sha256:81f6a0834130c13021a8c15962b9a471ba9c6b0650adbcf10a2b38202528a6e3                                   0.8s
+     => => extracting sha256:aa1d735907bcf7391aae13109442305ecde66573fc5c08015929144948f3cb10                                   0.1s
+     => => extracting sha256:465dcb965cfbe29db48105551b722c68494b7c3b6f364ee2da8a4a378c2d0230                                   0.0s
+     => [internal] load build context                                                                                           0.0s
+     => => transferring context: 690.94kB                                                                                       0.0s
+     => [2/7] RUN mkdir -p /app                                                                                                 0.2s
+     => [3/7] WORKDIR /app                                                                                                      0.0s
+     => [4/7] COPY package*.json ./                                                                                             0.0s
+     => [5/7] COPY ./src ./src                                                                                                  0.0s
+     => [6/7] COPY ./public ./public                                                                                            0.0s
+     => [7/7] RUN npm install     && npm install -g serve     && npm run build     && rm -fr node_modules                       31.4s
+     => exporting to image                                                                                                      0.4s
+     => => exporting layers                                                                                                     0.4s
+     => => writing image sha256:24d268da3306be77341fab21ec25b03fedbaf1da2fbbd2fa760cdb002461605e                                0.0s
+     => => naming to docker.io/library/welcome-to-docker                                                                        0.0s
+    $ ll
+    total 1336
+    -rw-r--r--  1 asakunotomohiro  staff     791  4 13 12:45 Dockerfile
+    drwxr-xr-x  7 asakunotomohiro  staff     224  4 13 12:43 src/
+    drwxr-xr-x  5 asakunotomohiro  staff     160  4 13 12:43 public/
+    -rw-r--r--  1 asakunotomohiro  staff     723  4 13 12:43 package.json
+    -rw-r--r--  1 asakunotomohiro  staff  665563  4 13 12:43 package-lock.json
+    -rw-r--r--  1 asakunotomohiro  staff     282  4 13 12:43 README.md
+    -rw-r--r--  1 asakunotomohiro  staff     571  4 13 12:43 MAINTAINERS.md
+    $
+    $ # この後、GUIから操作をする(以下の文字での説明がかなり間抜けに見える)。
+    $ #	DockerDesktopのImagesタブの中からLocal上で、今回作成したwelcom-to-dockerを探し、Actions項目内容の右向き三角記号(Run)を叩く。
+    $ #		Run a new container画面上のOptional settings項目内容のPortsにて、8089を入力する。
+    $ #	ブラウザで、
+    $ #		http://localhost:8089/
+    $ #	を開き、「Congratulations!!!」のメッセージが現れていれば成功。
+
 後日、今回のイメージを削除するつもりだった。  
 しかし、**Images**タブ内のイメージを消すことができない。  
 **Containers**タブ内のイメージを消すのが先のようだ(イメージ名と名前が異なっているのは気になる)。  
@@ -236,9 +245,408 @@ $ #	を開き、「Congratulations!!!」のメッセージが現れていれば�
   * [Node.js言語の環境構築](https://docs.docker.com/language/nodejs/build-images/)  
   * [Python言語の環境構築](https://docs.docker.com/language/python/build-images/)  
   * [Go言語の環境構築](https://docs.docker.com/language/golang/build-images/)  
-  * [Java言語の環境構築](https://docs.docker.com/language/java/build-images/)  
-    * [Spring Boot Docker](https://spring.pleiades.io/guides/topicals/spring-boot-docker/)  
+  * [Java言語の環境構築](#javalanguageBuildimage)  
+    * 環境構築方法：[Spring Boot Docker](https://spring.pleiades.io/guides/topicals/spring-boot-docker/)  
   * [C#(.NET)言語の環境構築](https://docs.docker.com/language/dotnet/build-images/)  
+
+以下、私の環境。
+```terminal
+$ docker --version
+Docker version 20.10.24, build 297e128
+$
+```
+
+[Twitter@Docker](https://twitter.com/Docker/status/1432739340266913797)
+```text
+We're updating and extending our product subscriptions! New subscription tiers include Personal, Pro, Team, and Business. Details here: https://buff.ly/2Y4bHNM #Docker #Subscriptions
+```
+250名以上であり、年間売り上げ1千万ドル以上の組織の場合は、有料になるそうだ。  
+令和4年1月31日(月)までは無料枠で使えるようだ。  
+もちろん、私は[個人利用(Personal)](https://www.docker.com/blog/updating-product-subscriptions/)だ。  
+誰からも利用されないのは当然だと思ったが、何回かダウンロードされているようだ？  
+私がダウンロードしたのも回数に含まれる？  
+
+
+---
+<a id="LearnBasicsDocker"></a>
+## 基礎学習
+ドッカーのチュートリアル開始。  
+
+当たり前だが、**Docker Desktop**を起動しておくこと。  
+
+<details><summary>起動せずにコマンド実行した結果。</summary>
+
+以下、その作業。
+```terminal
+$ docker run -d -p 80:80 docker/getting-started
+docker: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?.
+See 'docker run --help'.
+$
+```
+エラーになる。  
+
+</details>
+
+以下、通常実行。
+```terminal
+$ docker run -d -p 80:80 docker/getting-started	←☆初コマンド実行。
+Unable to find image 'docker/getting-started:latest' locally
+latest: Pulling from docker/getting-started
+Digest: sha256:d79336f4812b6547a53e735480dde67f8f8f7071b414fbd9297609ffb989abc1
+Status: Downloaded newer image for docker/getting-started:latest
+14a9b1949de5d9fa62b199812b3eec76c8e4cd1a9f55475f10645c4b051ebf3b
+$
+```
+
+* 引数説明  
+  * `-d`：バックグラウンド実行。  
+  * `-p 80:80`：80ポート番号で動く。  
+    起動後：<http://localhost:80>にて、今回の立ち上げたDockerイメージをブラウザで確認できる。  <
+  * `docker/getting-started`：使用Dockerイメージの指定名。  
+
+ちなみに、上記のコマンドを短くすることもできる。  
+`docker run -dp 80:80 docker/getting-started`  
+
+上記のローカルURLを開いた場合、<http://localhost/tutorial/>に書き換わった。  
+まさに、いまネット接続で開いているものがそのままローカルで開ける(日本語化されず、英語のままだけど)。  
+
+DockerDesktopのImagesには、**docker/getting-started**という名前で表示されている(開けば、その末尾に**:latest**と言う文言が付く)。  
+チュートリアル説明には、DockerDesktopのContainersを開くことで、自動的に名前が付くとのこと(今回は**infallible_meninsky**だった)。  
+
+* 作業手順  
+  1. [サンプル取得](#LearnBasicsDocker_sampleget)  
+  1. [アプリケーション コンテナの起動](#LearnBasicsDocker_applistartup)  
+  1. [アプリケーションの更新](#LearnBasicsDocker_applirefurbishment)  
+  1. [アプリケーションの共有](#LearnBasicsDocker_applisharing)  
+  1. [DBの保持](#LearnBasicsDocker_dbretention)  
+  1. [バインドマウントの使用](#LearnBasicsDocker_bindmount)  
+  1. [複数コンテナのアプリ](#LearnBasicsDocker_containersappli)  
+  1. [DockerComposeを使う](#LearnBasicsDocker_usedockercompose)  
+  1. [イメージ構築のベストプラクティス](#LearnBasicsDocker_imagebuildingbestpractices)  
+  1. [次にすること](#LearnBasicsDocker_whatnext)  
+
+
+<a id="LearnBasicsDocker_sampleget"></a>
+### サンプル取得。
+上記の作業とどのように関わるのか分からず、上記の作業が結局何だったのか全く説明がなかった。  
+それはさておき、[getting-started](https://github.com/docker/getting-started/tree/master)の中身を取得する必要がある(本当に上記の作業は何だったんだ？)。  
+
+その中身。
+```terminal
+$ ll
+total 72
+-rw-rw-r--@ 1 asakunotomohiro  staff   1183  1 10 05:00 Dockerfile
+-rw-rw-r--@ 1 asakunotomohiro  staff  11356  1 10 05:00 LICENSE
+-rw-rw-r--@ 1 asakunotomohiro  staff   1695  1 10 05:00 README.md
+drwxrwxr-x@ 6 asakunotomohiro  staff    192  1 10 05:00 app/	←☆ここに移動。
+-rwxr-xr-x@ 1 asakunotomohiro  staff    253  1 10 05:00 build.sh*
+-rw-rw-r--@ 1 asakunotomohiro  staff    167  1 10 05:00 docker-compose.yml
+drwxrwxr-x@ 7 asakunotomohiro  staff    224  1 10 05:00 docs/
+-rw-rw-r--@ 1 asakunotomohiro  staff   1995  1 10 05:00 mkdocs.yml
+-rw-rw-r--@ 1 asakunotomohiro  staff    105  1 10 05:00 requirements.txt
+$ cd app
+$ ll
+total 296
+-rw-rw-r--@ 1 asakunotomohiro  staff     645  1 10 05:00 package.json	←☆このファイルの中身を確認する。
+drwxrwxr-x@ 4 asakunotomohiro  staff     128  1 10 05:00 spec/
+drwxrwxr-x@ 6 asakunotomohiro  staff     192  1 10 05:00 src/
+-rw-rw-r--@ 1 asakunotomohiro  staff  147266  1 10 05:00 yarn.lock
+$ cat package.json
+{
+  "name": "101-app",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": {
+    "prettify": "prettier -l --write \"**/*.js\"",
+    "test": "jest",
+    "dev": "nodemon src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mysql2": "^2.3.3",
+    "sqlite3": "^5.1.2",
+    "uuid": "^9.0.0",
+    "wait-port": "^1.0.4"
+  },
+  "resolutions": {
+    "ansi-regex": "5.0.1"
+  },
+  "prettier": {
+    "trailingComma": "all",
+    "tabWidth": 4,
+    "useTabs": false,
+    "semi": true,
+    "singleQuote": true
+  },
+  "devDependencies": {
+    "jest": "^29.3.1",
+    "nodemon": "^2.0.20",
+    "prettier": "^2.7.1"
+  }
+}
+$
+```
+
+ここでやりたいことは、Node.jsで動作するシンプルなTodoリストマネージャを扱うことのようだ。  
+
+上記のディレクトリにいる状態で、以下のファイルを作成する。
+以下、その作業。
+```terminal
+$ pwd
+/Users/asakunotomohiro/getting-started-master/app
+$ ll
+total 296
+-rw-rw-r--@ 1 asakunotomohiro  staff     645  1 10 05:00 package.json
+drwxrwxr-x@ 4 asakunotomohiro  staff     128  1 10 05:00 spec/
+drwxrwxr-x@ 6 asakunotomohiro  staff     192  1 10 05:00 src/
+-rw-rw-r--@ 1 asakunotomohiro  staff  147266  1 10 05:00 yarn.lock
+$ vi Dockerfile	←☆このファイルを新規作成する(中身は以下)。
+$ cat -n Dockerfile
+     1  # syntax=docker/dockerfile:1
+     2  FROM node:18-alpine
+     3  WORKDIR /app
+     4  COPY . .
+     5  RUN yarn install --production
+     6  CMD ["node", "src/index.js"]
+     7  EXPOSE 3000
+$
+```
+これは、アプリケーション構築ファイルを作成したことになる。  
+
+以下、実際に構築をする。
+```terminal
+$ pwd
+/Users/asakunotomohiro/getting-started-master/app
+$ docker build -t getting-started .
+[+] Building 62.8s (13/13) FINISHED
+ => [internal] load build definition from Dockerfile                                                                       0.0s
+ => => transferring dockerfile: 186B                                                                                       0.0s
+ => [internal] load .dockerignore                                                                                          0.0s
+ => => transferring context: 2B                                                                                            0.0s
+ => resolve image config for docker.io/docker/dockerfile:1                                                                 2.5s
+ => CACHED docker-image://docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a778    0.0s
+ => [internal] load .dockerignore                                                                                          0.0s
+ => [internal] load build definition from Dockerfile                                                                       0.0s
+ => [internal] load metadata for docker.io/library/node:18-alpine                                                          3.4s
+ => [1/4] FROM docker.io/library/node:18-alpine@sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61    7.9s
+ => => resolve docker.io/library/node:18-alpine@sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61    0.0s
+ => => sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61 1.43kB / 1.43kB                             0.0s
+ => => sha256:46f34dda633f5708462f6d6ee7ef829535bd0ee04b82cbe28dcccb5df74b3eb1 1.16kB / 1.16kB                             0.0s
+ => => sha256:a966e12937d2cdbf1cf501f972673875426566c53820a3fe54c2a15b0ad93639 6.50kB / 6.50kB                             0.0s
+ => => sha256:762c2470eea4dfd0e37925b903f27172a7b89fd8b11bb8cf61554941c3293636 47.28MB / 47.28MB                           6.9s
+ => => sha256:fefc7d195eee885e1f309ca2b5eff078b537b766f6bd949f8eb69fe895088821 2.41MB / 2.41MB                             5.3s
+ => => sha256:06fc22ed341f1d0c400e6972828f8731f3544007cda80ea1d333fe15acf0a28b 448B / 448B                                 1.8s
+ => => extracting sha256:762c2470eea4dfd0e37925b903f27172a7b89fd8b11bb8cf61554941c3293636                                  0.8s
+ => => extracting sha256:fefc7d195eee885e1f309ca2b5eff078b537b766f6bd949f8eb69fe895088821                                  0.1s
+ => => extracting sha256:06fc22ed341f1d0c400e6972828f8731f3544007cda80ea1d333fe15acf0a28b                                  0.0s
+ => [internal] load build context                                                                                          0.1s
+ => => transferring context: 4.60MB                                                                                        0.0s
+ => [2/4] WORKDIR /app                                                                                                     0.1s
+ => [3/4] COPY . .                                                                                                         0.0s
+ => [4/4] RUN yarn install --production                                                                                    7.9s
+ => exporting to image                                                                                                     0.6s
+ => => exporting layers                                                                                                    0.6s
+ => => writing image sha256:05391e87fdca3727e1a1c4ec6dc2b5025fd2bebacdae0de3fc6b0464cff1e066                               0.0s
+ => => naming to docker.io/library/getting-started                                                                         0.0s
+$ ll
+total 304
+-rw-r--r--  1 asakunotomohiro  staff     142  4 19 16:53 Dockerfile
+-rw-rw-r--@ 1 asakunotomohiro  staff     645  1 10 05:00 package.json
+drwxrwxr-x@ 4 asakunotomohiro  staff     128  1 10 05:00 spec/
+drwxrwxr-x@ 6 asakunotomohiro  staff     192  1 10 05:00 src/
+-rw-rw-r--@ 1 asakunotomohiro  staff  147266  1 10 05:00 yarn.lock
+$
+```
+何だか、[過去作業](#dockerinstall_operationconfirmationwork)と同じ結果になるとか？  
+
+* 上記手順説明  
+  1. ファイル2行目：`node:18-alpine`を起動するつもりがないため、(ファイル4行目)ダウンロードする。  
+  1. ファイル5行目：`yarn`コマンドにて、アプリケーションの依存関係を解決する。  
+  1. ファイル6行目：`CMD`コマンドにて、このイメージでコンテナ起動するデフォルト引数を示している。  
+  1. ターミナル上でのコマンド実行時に渡した引数：`-t`にて、**getting-started**という名前を付けている。  
+     そのため、DockerDesktopのImagesに、その名前のイメージが確認できる。  
+  1. ターミナル上でのコマンド実行時に渡した引数：末尾のピリオドは、ローカル上からDockerfileを探して実行することを示している。  
+
+
+<a id="LearnBasicsDocker_applistartup"></a>
+### アプリケーション コンテナの起動
+チュートリアル開始時の[コマンド](#LearnBasicsDocker)を使う。  
+
+以下、その作業。
+```terminal
+$ pwd	←☆起動場所はどこでもいいはず。
+/Users/asakunotomohiro/getting-started-master/app
+$ ll
+total 304
+-rw-r--r--  1 asakunotomohiro  staff     142  4 19 16:53 Dockerfile	←☆このファイルを使って環境を構築した。
+-rw-rw-r--@ 1 asakunotomohiro  staff     645  1 10 05:00 package.json
+drwxrwxr-x@ 4 asakunotomohiro  staff     128  1 10 05:00 spec/
+drwxrwxr-x@ 6 asakunotomohiro  staff     192  1 10 05:00 src/
+-rw-rw-r--@ 1 asakunotomohiro  staff  147266  1 10 05:00 yarn.lock
+$ cat -n Dockerfile	←☆構築内容。
+     1  # syntax=docker/dockerfile:1
+     2  FROM node:18-alpine
+     3  WORKDIR /app
+     4  COPY . .
+     5  RUN yarn install --production
+     6  CMD ["node", "src/index.js"]
+     7  EXPOSE 3000
+$ docker run -dp 3000:3000 getting-started	←☆実際の起動。
+7b981bf9b9925d6a73b7213c614faba50f9346ed41acae7ddec4a6d2b6401df1
+$
+```
+**Docker Desktop**のImagesにて、ステータスが、**Unused**から**In use**に変わった。  
+
+ブラウザ上で、<http://localhost:3000>を開く。  
+そうすることで、入力ボックス(**New Item**)・ボタン(**Add Item**)・状況説明(**No items yet! Add one above!**)の3種類が画面に現れる(あまりにも質素なので、エラーかと思ってしまった)。  
+DockerDesktopのContainersを開くことで、(今回は)**vigorous_volhard**という名前が確認できる(ここでのステータスは、**Running**になっている)。  
+
+
+<a id="LearnBasicsDocker_applirefurbishment"></a>
+### アプリケーションの更新。
+ここでは、状況説明の文言を変更する。  
+変更前：No items yet! Add one above!  
+変更後：You have no todo items yet! Add one above!  
+※今回の作業で、ブラウザからtodoリストマネージャに何かを登録しておく。  
+そして、作業完了後に、その追加分が消えていることを確認すること(本来消えてほしくないが、その回避方法を知らない)。  
+
+以下、ファイルの確認。
+```terminal
+$ pwd
+/Users/asakunotomohiro/getting-started-master/app/src/static/js
+$ ll
+total 2888
+-rw-rw-r--@ 1 asakunotomohiro  staff    5371  1 10 05:00 app.js	←☆このファイルを編集する。
+-rw-rw-r--@ 1 asakunotomohiro  staff  791236  1 10 05:00 babel.min.js
+-rw-rw-r--@ 1 asakunotomohiro  staff  545877  1 10 05:00 react-bootstrap.js
+-rw-rw-r--@ 1 asakunotomohiro  staff  108002  1 10 05:00 react-dom.production.min.js
+-rw-rw-r--@ 1 asakunotomohiro  staff   12682  1 10 05:00 react.production.min.js
+$ vi +56 app.js
+$
+```
+変更前の文字列で検索し、変更後の文字列で置き換えればいい(56行目が検索にかかる)。  
+
+編集後は、コンパイルを掛ける・・・という表現は語弊がある？  
+しかし、構築だからコンパイルでもずれていないと思うのだが・・・。  
+コマンド：`docker build -t getting-started .`  
+以下、その作業。
+```terminal
+$ pwd
+/Users/asakunotomohiro/getting-started-master/app/src/static/js
+$ docker build -t getting-started ../../..	←☆Dockerfileがある場所を指定して、再実行。
+[+] Building 30.1s (13/13) FINISHED
+
+ => [internal] load build definition from Dockerfile                                                                       0.0s
+ => => transferring dockerfile: 186B                                                                                       0.0s
+ => [internal] load .dockerignore                                                                                          0.0s
+ => => transferring context: 2B                                                                                            0.0s
+ => resolve image config for docker.io/docker/dockerfile:1                                                                 2.5s
+ => CACHED docker-image://docker.io/docker/dockerfile:1@sha256:39b85bbfa7536a5feceb7372a0817649ecb2724562a38360f4d6a778    0.0s
+ => [internal] load .dockerignore                                                                                          0.0s
+ => [internal] load build definition from Dockerfile                                                                       0.0s
+ => [internal] load metadata for docker.io/library/node:18-alpine                                                          1.8s
+ => [1/4] FROM docker.io/library/node:18-alpine@sha256:ca5d399560a9d239cbfa28eec00417f1505e5e108f3ec6938d230767eaa81f61    0.0s
+ => [internal] load build context                                                                                          0.1s
+ => => transferring context: 4.60MB                                                                                        0.0s
+ => CACHED [2/4] WORKDIR /app                                                                                              0.0s
+ => [3/4] COPY . .                                                                                                         0.0s
+ => [4/4] RUN yarn install --production                                                                                    4.8s
+ => exporting to image                                                                                                     0.6s
+ => => exporting layers                                                                                                    0.6s
+ => => writing image sha256:0c69ac85f5a08c8e0132c449a288583a4128985ab3dff8fd1c840bf5d316e0a4                               0.0s
+ => => naming to docker.io/library/getting-started                                                                         0.0s
+$
+```
+
+以下、上記の結果を基に、起動する。
+```terminal
+$ docker run -dp 3000:3000 getting-started
+85d3cac0b1e99eed6eecf702c54d5d2bdbe30b2a4859d91e74cce9719f6bb597
+docker: Error response from daemon: driver failed programming external connectivity on endpoint recursing_bhabha (75fac382a5733296b67989507781fabe6e0b52118734a5a4cca4dd6af5bdf0fd): Bind for 0.0.0.0:3000 failed: port is already allocated.
+$ echo $?
+125
+$
+```
+しかし、すでに指定したポートは起動済みであるため、エラーになる。  
+既存の起動中コンテナを削除する必要がある(停止だけでは駄目？)。  
+
+* 削除手順(2種類)  
+  * 1種類目：コマンドライン上で実施する。  
+    1. 動いているコンテナの確認：`docker ps`  
+    1. 動いているコンテナの停止：`docker stop [コンテナID]`  
+    1. 停止したコンテナの削除：`docker rm [コンテナID]`  
+  * 2種類目：GUI上で実施する。  
+    1. DockerDesktop画面のContainersタブ(?)を選択。  
+    1. 削除したいコンテナを目視確認する。  
+    1. その右側にゴミマークおよびマウスホバー時に**Delete**が現れる。  
+    1. それをクリックすることで削除できる。  
+       実際には、**Delete container?**ダイアログが出てくるため、**Delete forever**ボタンをクリック後、消える。  
+
+以下、コマンドライン上での作業記録。
+```terminal
+$ docker ps	←☆プロセス確認。
+CONTAINER ID   IMAGE                    COMMAND                  CREATED       STATUS       PORTS                    NAMES
+7b981bf9b992   05391e87fdca             "docker-entrypoint.s…"   6 hours ago   Up 6 hours   0.0.0.0:3000->3000/tcp   vigorous_volhard	←☆これを削除する。
+14a9b1949de5   docker/getting-started   "/docker-entrypoint.…"   7 hours ago   Up 7 hours   0.0.0.0:80->80/tcp       infallible_meninsky
+$ docker stop 7b981bf9b992	←☆プロセス停止。
+7b981bf9b992
+$ docker ps
+CONTAINER ID   IMAGE                    COMMAND                  CREATED       STATUS       PORTS                NAMES
+14a9b1949de5   docker/getting-started   "/docker-entrypoint.…"   7 hours ago   Up 7 hours   0.0.0.0:80->80/tcp   infallible_meninsky
+$ docker rm 7b981bf9b992	←☆コンテナ削除。
+7b981bf9b992
+$ docker ps
+CONTAINER ID   IMAGE                    COMMAND                  CREATED       STATUS       PORTS                NAMES
+14a9b1949de5   docker/getting-started   "/docker-entrypoint.…"   7 hours ago   Up 7 hours   0.0.0.0:80->80/tcp   infallible_meninsky
+$
+```
+プロセスIDを引数に渡すことで削除まで作業できる。  
+また、強制フラグ(`-f`)を付けることにより、上記の停止と削除を1度で済ますことができる。  
+コマンド：`docker rm -f [コンテナID]`  
+
+既存のコンテナを削除したことで、再構築後のコンテナを改めて起動する。
+```terminal
+$ docker run -dp 3000:3000 getting-started
+1e7aa7205e8bfd286253b485ab24cb0d7e3b73acedb277ef131ebc85642dfc9f
+$ echo $?
+0
+$
+```
+DockerDesktopのContainersには、今回起動したコンテナとして、**magical_galileo**という名前のコンテナが鎮座した。  
+そして、<http://localhost:3000>を開いているブラウザを更新することで、状況説明の文言変更が確認できる。  
+文言：**You have no todo items yet! Add one above!**  
+
+事前に知っていれば試せたのだが、今更ながらブラウザ上で登録したデータは消えているようだ。  
+TODO: チュートリアルをやり直したときに確認する。  
+
+
+<a id="LearnBasicsDocker_applisharing"></a>
+### アプリケーションの共有
+
+
+<a id="LearnBasicsDocker_dbretention"></a>
+### DBの保持
+
+
+<a id="LearnBasicsDocker_bindmount"></a>
+### バインドマウントの使用
+
+
+<a id="LearnBasicsDocker_containersappli"></a>
+### 複数コンテナのアプリ
+
+
+<a id="LearnBasicsDocker_usedockercompose"></a>
+### DockerComposeを使う
+
+
+<a id="LearnBasicsDocker_imagebuildingbestpractices"></a>
+### イメージ構築のベストプラクティス
+
+
+<a id="LearnBasicsDocker_whatnext"></a>
+### 次にすること
 
 
 ---
@@ -253,23 +661,6 @@ ASIN：B089VZXX63
 出版社：日経BP  
 関連先URL：<https://shop.nikkeibp.co.jp/front/commodity/0000/279230/>  
 形式：単行本  
-
-以下、私の環境。
-```terminal
-$ docker --version
-Docker version 20.10.8, build 3967b7d
-$
-```
-
-[Twitter@Docker](https://twitter.com/Docker/status/1432739340266913797)
-```text
-We're updating and extending our product subscriptions! New subscription tiers include Personal, Pro, Team, and Business. Details here: https://buff.ly/2Y4bHNM #Docker #Subscriptions
-```
-250名以上であり、年間売り上げ1千万ドル以上の組織の場合は、有料になるそうだ。  
-令和4年1月31日(月)までは無料枠で使えるようだ。  
-もちろん、私は[個人利用(Personal)](https://www.docker.com/blog/updating-product-subscriptions/)です。  
-誰からも利用されないのは当然だと思ったが、何回かダウンロードされているようだ？  
-私がダウンロードしたのも回数に含まれる？  
 
 
 <!-- 目次部分(リンクになるところ) -->
@@ -404,23 +795,24 @@ Mac用DockerDesktop上からの設定
 </details>
 
 唯一の解決方法は、ウィルス対策ソフトを無効化したら成功したと言うこと・・・この数時間を返して欲しい。  
-[busybox](https://hub.docker.com/_/busybox)
-[centos](https://hub.docker.com/_/centos)
-[debian](https://hub.docker.com/_/debian)
-[gcc](https://hub.docker.com/_/gcc)
-[golang](https://hub.docker.com/_/golang)
-[httpd](https://hub.docker.com/_/httpd)
-[mariadb](https://hub.docker.com/_/mariadb)
-[mongo](https://hub.docker.com/_/mongo)
-[mysql](https://hub.docker.com/_/mysql)
-[openjdk](https://hub.docker.com/_/openjdk)
-[perl](https://hub.docker.com/_/perl)
-[postgres](https://hub.docker.com/_/postgres)
-[python](https://hub.docker.com/_/python)
-[ruby](https://hub.docker.com/_/ruby)
-[rust](https://hub.docker.com/_/rust)
-[tomcat](https://hub.docker.com/_/tomcat)
-[ubuntu](https://hub.docker.com/_/ubuntu)
+[busybox](https://hub.docker.com/_/busybox)・
+[centos](https://hub.docker.com/_/centos)・
+[debian](https://hub.docker.com/_/debian)・
+[gcc](https://hub.docker.com/_/gcc)・
+[golang](https://hub.docker.com/_/golang)・
+[httpd](https://hub.docker.com/_/httpd)・
+[mariadb](https://hub.docker.com/_/mariadb)・
+[mongo](https://hub.docker.com/_/mongo)・
+[mysql](https://hub.docker.com/_/mysql)・
+[openjdk](https://hub.docker.com/_/openjdk)・
+[perl](https://hub.docker.com/_/perl)・
+[postgres](https://hub.docker.com/_/postgres)・
+[python](https://hub.docker.com/_/python)・
+[ruby](https://hub.docker.com/_/ruby)・
+[rust](https://hub.docker.com/_/rust)・
+[tomcat](https://hub.docker.com/_/tomcat)・
+[ubuntu](https://hub.docker.com/_/ubuntu)・
+[gitea](https://hub.docker.com/r/gitea/gitea)・
 ~~[opensuse](https://hub.docker.com/_/opensuse)~~
 
 <details><summary>上記のイメージ取得作業</summary>
@@ -429,184 +821,84 @@ Mac用DockerDesktop上からの設定
 $ docker pull wordpress	←☆ワードプレス。
 Using default tag: latest
 latest: Pulling from library/wordpress
-7d63c13d9b9b: Pull complete
-24b15dfd3cfa: Pull complete
-64625c2e355f: Pull complete
-275a8dd8f358: Pull complete
-eb1c8ccc797a: Pull complete
-0aaf98f0c33a: Pull complete
-e6e7c544c3e3: Pull complete
-6049112f6ab8: Pull complete
-cb4370ac6241: Pull complete
-94b9953d7180: Pull complete
-82cadcac0b61: Pull complete
-bbffe31ba123: Pull complete
-79a925de8e81: Pull complete
-ca5ebfc3add0: Pull complete
-e2e96c952e5e: Pull complete
-1ba5d4264b43: Pull complete
-984a9b538f60: Pull complete
-a6c1c45892e9: Pull complete
-f68efc5b47ce: Pull complete
-d8d859969c01: Pull complete
-65ca59e39a7e: Pull complete
 Digest: sha256:a80cbb45d7ced22564434104439b721bf41c20e54c05db5308a8c78ee34d5a66
 Status: Downloaded newer image for wordpress:latest
 docker.io/library/wordpress:latest
 $ docker pull python	←☆パイソン
 Using default tag: latest
 latest: Pulling from library/python
-bb7d5a84853b: Pull complete
-f02b617c6a8c: Pull complete
-d32e17419b7e: Pull complete
-c9d2d81226a4: Pull complete
-3c24ae8b6604: Pull complete
-8a4322d1621d: Pull complete
-2412fd0e5000: Pull complete
-0c700e8025db: Pull complete
-6e1cb03c0153: Pull complete
 Digest: sha256:d0075399d5663b0d8619d0260dddccee7b2ee8e6c66be441ba088607d3cc7e05
 Status: Downloaded newer image for python:latest
 docker.io/library/python:latest
 $ docker pull golang	←☆ゴー
 Using default tag: latest
 latest: Pulling from library/golang
-bb7d5a84853b: Already exists
-f02b617c6a8c: Already exists
-d32e17419b7e: Already exists
-c9d2d81226a4: Already exists
-7bd370e02e50: Pull complete
-d51542c3a854: Pull complete
-a7be4545b9d7: Pull complete
 Digest: sha256:124966f5d54a41317ee81ccfe5f849d4f0deef4ed3c5c32c20be855c51c15027
 Status: Downloaded newer image for golang:latest
 docker.io/library/golang:latest
 $ docker pull perl	←☆パール
 Using default tag: latest
 latest: Pulling from library/perl
-07471e81507f: Pull complete
-c6cef1aa2170: Pull complete
-13a51f13be8e: Pull complete
-def39d67a1a7: Pull complete
-a8367252e08e: Pull complete
-2e88f25c42fc: Pull complete
-d0d8acbb95eb: Pull complete
 Digest: sha256:5a36534ad4ee3229500ee17639db2b546f3dbf48dfdbd56b553447b63fb3a33b
 Status: Downloaded newer image for perl:latest
 docker.io/library/perl:latest
 $ docker pull openjdk	←☆オープンジャバ
 Using default tag: latest
 latest: Pulling from library/openjdk
-58c4eaffce77: Pull complete
-e6a22c806ee8: Pull complete
-4a88e5590ad1: Pull complete
 Digest: sha256:26ba405e50bea674fcab934c209e001c28e3da22a8678eabc73544655ff26734
 Status: Downloaded newer image for openjdk:latest
 docker.io/library/openjdk:latest
 $ docker pull rust	←☆ラスト
 Using default tag: latest
 latest: Pulling from library/rust
-bb7d5a84853b: Already exists
-f02b617c6a8c: Already exists
-d32e17419b7e: Already exists
-c9d2d81226a4: Already exists
-3c24ae8b6604: Already exists
-f64e18715287: Pull complete
 Digest: sha256:ad035009b0e1633dc85e7bdd5dc0a761f7f1bd93730b0c4027c5c9cec33ee693
 Status: Downloaded newer image for rust:latest
 docker.io/library/rust:latest
 $ docker pull ruby	←☆ルビー
 Using default tag: latest
 latest: Pulling from library/ruby
-bb7d5a84853b: Already exists
-f02b617c6a8c: Already exists
-d32e17419b7e: Already exists
-c9d2d81226a4: Already exists
-3c24ae8b6604: Already exists
-0746d5733312: Pull complete
-2cfcc1a5f148: Pull complete
-192717d51e95: Pull complete
 Digest: sha256:179ae4287b6bb0b9f03d09cd1f10c2aba7e34c60183c838b2ea00bcdd85c43d7
 Status: Downloaded newer image for ruby:latest
 docker.io/library/ruby:latest
 $ docker pull postgres	←☆ポスグレス
 Using default tag: latest
 latest: Pulling from library/postgres
-7d63c13d9b9b: Already exists
-cad0f9d5f5fe: Pull complete
-ff74a7a559cb: Pull complete
-c43dfd845683: Pull complete
-e554331369f5: Pull complete
-d25d54a3ac3a: Pull complete
-bbc6df00588c: Pull complete
-d4deb2e86480: Pull complete
-cb59c7cc00aa: Pull complete
-80c65de48730: Pull complete
-1525521889be: Pull complete
-38df9e245e81: Pull complete
-380030b85e81: Pull complete
 Digest: sha256:eb83331cc518946d8ee1b52e6d9e97d0cdef6195b7bf25323004f2968e91a825
 Status: Downloaded newer image for postgres:latest
 docker.io/library/postgres:latest
 $ docker pull mysql	←☆マイエスキューエル
 Using default tag: latest
 latest: Pulling from library/mysql
-b380bbd43752: Pull complete
-f23cbf2ecc5d: Pull complete
-30cfc6c29c0a: Pull complete
-b38609286cbe: Pull complete
-8211d9e66cd6: Pull complete
-2313f9eeca4a: Pull complete
-7eb487d00da0: Pull complete
-a5d2b117a938: Pull complete
-1f6cb474cd1c: Pull complete
-896b3fd2ab07: Pull complete
-532e67ebb376: Pull complete
-233c7958b33f: Pull complete
 Digest: sha256:5d52dc010398db422949f079c76e98f6b62230e5b59c0bf7582409d2c85abacb
 Status: Downloaded newer image for mysql:latest
 docker.io/library/mysql:latest
 $ docker pull busybox	←☆ビジーボックス
 Using default tag: latest
 latest: Pulling from library/busybox
-24fb2886d6f6: Pull complete
 Digest: sha256:f7ca5a32c10d51aeda3b4d01c61c6061f497893d7f6628b92f822f7117182a57
 Status: Downloaded newer image for busybox:latest
 docker.io/library/busybox:latest
 $ docker pull ubuntu	←☆ウブンチュ
 Using default tag: latest
 latest: Pulling from library/ubuntu
-7b1a6ab2e44d: Pull complete
 Digest: sha256:626ffe58f6e7566e00254b638eb7e0f3b11d4da9675088f4781a50ae288f3322
 Status: Downloaded newer image for ubuntu:latest
 docker.io/library/ubuntu:latest
 $ docker pull centos	←☆セントオーエス
 Using default tag: latest
 latest: Pulling from library/centos
-a1d0c7532777: Pull complete
 Digest: sha256:a27fd8080b517143cbbbab9dfb7c8571c40d67d534bbdee55bd6c473f432b177
 Status: Downloaded newer image for centos:latest
 docker.io/library/centos:latest
 $ docker pull debian	←☆デビアン
 Using default tag: latest
 latest: Pulling from library/debian
-bb7d5a84853b: Already exists
 Digest: sha256:4d6ab716de467aad58e91b1b720f0badd7478847ec7a18f66027d0f8a329a43c
 Status: Downloaded newer image for debian:latest
 docker.io/library/debian:latest
 $ docker pull mongo	←☆モンゴ
 Using default tag: latest
 latest: Pulling from library/mongo
-7b1a6ab2e44d: Already exists
-90eb44ebc60b: Pull complete
-5085b59f2efb: Pull complete
-c7499923d022: Pull complete
-019496b6c44a: Pull complete
-c0df4f407f69: Pull complete
-351daa315b6c: Pull complete
-557b07ecd9d7: Pull complete
-a2dff157a5e3: Pull complete
-07d83e88231b: Pull complete
 Digest: sha256:07212fb304ea36b8c5a9e5694527f16deeb0b99f87fc60162dc15ab260bf8a2a
 Status: Downloaded newer image for mongo:latest
 docker.io/library/mongo:latest
@@ -616,58 +908,24 @@ Error response from daemon: manifest for opensuse:latest not found: manifest unk
 $ docker pull tomcat	←☆トムキャット
 Using default tag: latest
 latest: Pulling from library/tomcat
-bb7d5a84853b: Already exists
-f02b617c6a8c: Already exists
-d32e17419b7e: Already exists
-c9d2d81226a4: Already exists
-fab4960f9cd2: Pull complete
-da1c1e7baf6d: Pull complete
-79b231561270: Pull complete
-7d337880d8b4: Pull complete
-2df65a31be06: Pull complete
-10cbf519de23: Pull complete
 Digest: sha256:7c30d3c92b191ec2b84f64be99326f9c83a4a4e079c899ee4d0a9a41abca8406
 Status: Downloaded newer image for tomcat:latest
 docker.io/library/tomcat:latest
 $ docker pull httpd	←☆エイチティティピーデ
 Using default tag: latest
 latest: Pulling from library/httpd
-b380bbd43752: Already exists
-d0c6942edac3: Pull complete
-d027638c026c: Pull complete
-17082a2122d5: Pull complete
-0b7d42e498cc: Pull complete
 Digest: sha256:f03a63735d3653045a3b1f5490367415e9534d8abfe0b21252454dc85ca09800
 Status: Downloaded newer image for httpd:latest
 docker.io/library/httpd:latest
 $ docker pull gcc	←☆ジーシーシー
 Using default tag: latest
 latest: Pulling from library/gcc
-bb7d5a84853b: Already exists
-f02b617c6a8c: Already exists
-d32e17419b7e: Already exists
-c9d2d81226a4: Already exists
-3c24ae8b6604: Already exists
-27d9ffa07330: Pull complete
-3f4a0482d464: Pull complete
-36d8a24726e6: Pull complete
-859b1e8aa414: Pull complete
 Digest: sha256:1709f76ec05f8c5399569d93de6754451423d092c2044422df6f405936cee207
 Status: Downloaded newer image for gcc:latest
 docker.io/library/gcc:latest
 $ docker pull mariadb	←☆マリアデービー
 Using default tag: latest
 latest: Pulling from library/mariadb
-7b1a6ab2e44d: Already exists
-034655750c88: Pull complete
-f0b757a2a0f0: Pull complete
-5c37daf8b6b5: Pull complete
-b4cd9409b0f6: Pull complete
-dbcda06785eb: Pull complete
-a34cd90f184c: Pull complete
-fd6cef4ce489: Pull complete
-3cb89a1550ea: Pull complete
-df9f153bd930: Pull complete
 Digest: sha256:c014ba1efc5dbd711d0520c7762d57807f35549de3414eb31e942a420c8a2ed2
 Status: Downloaded newer image for mariadb:latest
 docker.io/library/mariadb:latest
@@ -698,15 +956,13 @@ CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
 $
 ```
 
-残念なのは、~~C言語・C++言語~~・C#言語・sphinxなどがないことだった。  
-C言語はそもそも検索できない(よく考えたらgccがあった)。  
-最低でも2文字以上で検索する必要があるため、**clang**の単語が正しいかも分からず、見つけられないだけなのかもしれないし・・・。  
-困る。  
+残念なのは、C#言語・sphinxなどがないことだった。  
 opensuseは、そもそも何も用意されていないという・・・版権の問題か!?  
 
 </details>
 
 
+<a id="memo99999environmentConstructionWindows"></a>
 ### Windows用の環境構築
 WSL2(Windows Subsystem for Linux 2)をWindows10に導入することで、Dockerを使いやすくする。  
 それ以前は、処理が遅い環境を使うことを強いられていたようだ。  
@@ -732,7 +988,6 @@ WSL2(Windows Subsystem for Linux 2)をWindows10に導入することで、Docker
   Ubuntu    Stopped         1
 >
 ```
-やばくね？  
 ※上記のチェック項目にチェックを入れたらだめな奴・・・Windowsに環境構築する気が無いのでどうでもいいけど。  
 バージョンを2に変更する場合`wsl --set-default-version 2`にて切り替える。  
 バージョン確認時の2行目に表示された**Ubuntu**を使う場合、`wsl --set-version Ubuntu 2`とするようだ。  
@@ -842,27 +1097,9 @@ Updated 1 tap (homebrew/core).
 clang-format@11
 ==> Updated Formulae
 Updated 5 formulae.
-
-Warning: You are using macOS 10.14.
-We (and Apple) do not provide support for this old version.
-You will encounter build failures with some formulae.
-Please create pull requests instead of asking for help on Homebrew's GitHub,
-Twitter or any other official channels. You are responsible for resolving
-any issues you experience while you are running this
-old version.
-
-==> Downloading https://ghcr.io/v2/homebrew/core/kubernetes-cli/manifests/1.22.2
-######################################################################## 100.0%
-==> Downloading https://ghcr.io/v2/homebrew/core/kubernetes-cli/blobs/sha256:5a36702c6abeb05683b5c0dc57255c7dfcc49191c0bae0b35b29
-==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:5a36702c6abeb05683b5c0dc57255c7dfcc49191c0ba
-######################################################################## 100.0%
-==> Downloading https://ghcr.io/v2/homebrew/core/minikube/manifests/1.23.2
-######################################################################## 100.0%
-==> Downloading https://ghcr.io/v2/homebrew/core/minikube/blobs/sha256:0103f2958d7609a9157e7de9c69b24bcc86e858a912080063aec594d0e
-==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:0103f2958d7609a9157e7de9c69b24bcc86e858a9120
-######################################################################## 100.0%
-==> Installing dependencies for minikube: kubernetes-cli
-==> Installing minikube dependency: kubernetes-cli
+　　　・
+　　　・
+　　　・
 ==> Pouring kubernetes-cli--1.22.2.mojave.bottle.tar.gz
 Error: The `brew link` step did not complete successfully
 The formula built, but is not symlinked into /usr/local
@@ -892,7 +1129,7 @@ Bash completion has been installed to:
 ==> minikube
 Bash completion has been installed to:
   /usr/local/etc/bash_completion.d
-$ echo $?
+$ echo $?	←☆失敗している。
 1
 $
 $ brew link	←☆どうやって使う？
@@ -1095,12 +1332,12 @@ $
 
 <a name="dockerCloudInfrastructure100009kubectlmanifest"></a>
 #### マニフェスト
-todo: 作業後日。  
+TODO: 作業後日。  
 
 
 <a name="dockerCloudInfrastructure100009pod"></a>
 #### Pod
-todo: 作業後日。  
+TODO: 作業後日。  
 
 
 <a id="dockerCloudInfrastructure100008"></a>
@@ -1150,23 +1387,18 @@ todo: 作業後日。
 $ docker pull alpine	←☆レイヤが1層しかない。
 Using default tag: latest
 latest: Pulling from library/alpine
-a0d0a0d46f8b: Pull complete
 Digest: sha256:e1c082e3d3c45cccac829840a25941e679c25d438cc8412c2fa221cf1a824e6a
 Status: Downloaded newer image for alpine:latest
 docker.io/library/alpine:latest
 $ docker pull fedora	←☆レイヤが1層しかない。
 Using default tag: latest
 latest: Pulling from library/fedora
-70fb9965a23f: Pull complete
 Digest: sha256:9d71386ce04de67b68519d55ca3926cb960a7768d631e6d215eca69b6bb7c2a3
 Status: Downloaded newer image for fedora:latest
 docker.io/library/fedora:latest
 $ docker pull bash
 Using default tag: latest
 latest: Pulling from library/bash
-a0d0a0d46f8b: Already exists	←☆レイヤ
-ae2d64a5f3ef: Pull complete	←☆レイヤ
-1e5367194cc8: Pull complete	←☆レイヤ
 Digest: sha256:91767623eb341f1717bb37b059e77e8de439c8044064808f6f9bfdc942e8d30c
 Status: Downloaded newer image for bash:latest
 docker.io/library/bash:latest
@@ -1176,9 +1408,6 @@ openjdk      latest    744cf265878b   6 days ago     471MB
 $ docker pull openjdk
 Using default tag: latest
 latest: Pulling from library/openjdk
-58c4eaffce77: Already exists
-e6a22c806ee8: Already exists
-e24190594061: Pull complete
 Digest: sha256:c841c22e8f9de75a637f9850952ea89a931bdb437af6c2d943ab337cdb299a5e
 Status: Downloaded newer image for openjdk:latest
 docker.io/library/openjdk:latest
@@ -1275,8 +1504,6 @@ $
 ```terminal
 $ docker image ls | grep custome
 mycustome    1.0       92e2af6deec2   2 minutes ago   138MB
-$ docker image history mycustome
-Error response from daemon: No such image: mycustome:latest
 $ docker image history mycustome:1.0	←☆タグ付きで作成したのであれば、今後の利用もタグ付き必須。
 IMAGE          CREATED         CREATED BY                                      SIZE      COMMENT
 92e2af6deec2   3 minutes ago   httpd-foreground                                59B
@@ -1596,7 +1823,7 @@ RUN \
     && rm -rf /var/lib/apt/lists/* \
         # 以下、自前で用意する*.phpファイルを優先するため、既存ファイルを削除する。
     && rm /var/www/html/index.html
-# 用意したPHPファイルを配置する。
+ # 用意したPHPファイルを配置する。
 COPY index.php /var/www/html/
     # フォアグラウンド実行指示。
 CMD /usr/sbin/apachect1 -DFOREGROUND
@@ -1671,10 +1898,10 @@ $
 以下、`RUN`を分割したがだめだった。
 ```terminal
 $ cat Dockerfile
-# 以下、デビアンイメージを使う。
+ # 以下、デビアンイメージを使う。
 FROM debian
 
-# 以下、ポート80番を使って通信する。
+ # 以下、ポート80番を使って通信する。
 EXPOSE 80
 
     # 以下、5つのコマンドを1行にまとめて実行する。
@@ -1764,7 +1991,7 @@ $
 
 </details>
 
-todo: Dockerfileから複雑なイメージ作成を再挑戦する。  
+TODO: Dockerfileから複雑なイメージ作成に再挑戦する。  
 
 
 <a name="dockerCloudInfrastructure100008imagesaveload"></a>
@@ -1944,8 +2171,6 @@ mycustome    latest    894638b0e4d0   24 hours ago  7.78MB
 $ docker pull asakunotomohiro/example	←☆プル実施。
 Using default tag: latest
 latest: Pulling from asakunotomohiro/example
-a0d0a0d46f8b: Already exists
-24bbb5e8d8a3: Pull complete
 Digest: sha256:0d84f63e6184faae76a62e489507beac2f0a9a3b1dd195847b7eee4ecd39a054
 Status: Downloaded newer image for asakunotomohiro/example:latest
 docker.io/asakunotomohiro/example:latest
@@ -1986,7 +2211,6 @@ $
 作成見送り。  
 私には永遠に訪れないであろう価値観だと思う。  
 仕事で関わることもなさそう。  
-仕事で(いつ働き始める前提よ)？  
 
 
 <a id="dockerCloudInfrastructure100007"></a>
@@ -2083,14 +2307,12 @@ WordPressコンテナの作成(コンテナ名：**wordpress-app**)
 |WORDPRESS\_DB\_NAME|接続データベース名|databaseWordpress|
 |WORDPRESS\_DB\_USER|データベース接続者名|[MySqlのユーザ名](#dockerCloudInfrastructure100007mysqlcontainercreate)|
 |WORDPRESS\_DB\_PASSWORD|接続者名に紐付くパスワード|[MySqlのパスワード](#dockerCloudInfrastructure100007mysqlcontainercreate)|
+
 ※書籍のMySQLコンテナ名間違っているよね(解説部分)。  
 正字：wordpress\_db  
 誤字：wordpress-db  
-どちらが正しいのか分からないが、~~最初の設定を正にするよね・・・きっと。~~
-後者を使うのが正しい。  
 
 ここでのワードプレスコンテナ作成時のDBホストに、MySQLコンテナ名を割り当てる必要がある。  
-その名前が後者で使っている。  
 ※要は、ワードプレスコンテナ作成時のDBホスト名は、MySQLコンテナ作成時の名前・ユーザ名・パスワードを一致させる必要があると言うこと。  
 
 <details><summary>失敗作業。</summary>
@@ -2099,27 +2321,6 @@ WordPressコンテナの作成(コンテナ名：**wordpress-app**)
 $ docker pull wordpress
 Using default tag: latest
 latest: Pulling from library/wordpress
-7d63c13d9b9b: Pull complete
-24b15dfd3cfa: Pull complete
-64625c2e355f: Pull complete
-275a8dd8f358: Pull complete
-eb1c8ccc797a: Pull complete
-0aaf98f0c33a: Pull complete
-e6e7c544c3e3: Pull complete
-6049112f6ab8: Pull complete
-cb4370ac6241: Pull complete
-94b9953d7180: Pull complete
-82cadcac0b61: Pull complete
-bbffe31ba123: Pull complete
-79a925de8e81: Pull complete
-ca5ebfc3add0: Pull complete
-e2e96c952e5e: Pull complete
-1ba5d4264b43: Pull complete
-984a9b538f60: Pull complete
-a6c1c45892e9: Pull complete
-f68efc5b47ce: Pull complete
-d8d859969c01: Pull complete
-65ca59e39a7e: Pull complete
 Digest: sha256:a80cbb45d7ced22564434104439b721bf41c20e54c05db5308a8c78ee34d5a66
 Status: Downloaded newer image for wordpress:latest
 docker.io/library/wordpress:latest
@@ -2136,17 +2337,6 @@ wordpressvolume
 $ docker run --name wordpressdatabase -dit --mount type=volume,src=wordpressvolume,dst=/var/lib/mysql -e MYSQL_ROOT_PASSWORD=pass -e MYSQL_DATABASE=wordpressdatabase -e MYSQL_USER=wpuser -e MYSQL_PASSWORD=wpass --net wordpressnetwork mysql:5.7
 Unable to find image 'mysql:5.7' locally
 5.7: Pulling from library/mysql
-b380bbd43752: Already exists
-f23cbf2ecc5d: Already exists
-30cfc6c29c0a: Already exists
-b38609286cbe: Already exists
-8211d9e66cd6: Already exists
-2313f9eeca4a: Already exists
-7eb487d00da0: Already exists
-bb9cc5c700e7: Pull complete
-88676eb32344: Pull complete
-8fea0b38a348: Pull complete
-3dc585bfc693: Pull complete
 Digest: sha256:b8814059bbd9c80b78fe4b2b0b70cd70fe3772b3c5d8ee1edfa46791db3224f9
 Status: Downloaded newer image for mysql:5.7
 afde5d3f4c5d6a69504bab338c23a2792654c9ca109fa57d762ef5d8ddebda8c
@@ -2251,13 +2441,12 @@ $
 <http://localhost:8080/wp-admin/install.php>  
 
 失敗理由：まさか、MySQLコンテナ作成時のユーザ名・パスワードまで一致させる必要があるとは思わなかった。  
-それらしいことは、書籍に記載してあったけどね・・・。  
+書籍に記載してあったけどね・・・。  
 
 Safariブラウザの場合以下のエラーになった。  
 > パスワードが一致しません。もう一度お試しください。  
 
 Google Chromeでは成功した。  
-
 
 
 <details><summary>後始末(上記作成物を全て削除)作業</summary>
@@ -2367,101 +2556,9 @@ DEPRECATION: Configuring installation scheme with distutils config files is depr
 Looking in indexes: https://pypi.python.org/simple/
 Collecting docker-compose
   Downloading docker_compose-1.29.2-py2.py3-none-any.whl (114 kB)
-     |████████████████████████████████| 114 kB 3.2 MB/s
-Collecting distro<2,>=1.5.0
-  Downloading distro-1.6.0-py2.py3-none-any.whl (19 kB)
-Collecting jsonschema<4,>=2.5.1
-  Using cached jsonschema-3.2.0-py2.py3-none-any.whl (56 kB)
-Collecting python-dotenv<1,>=0.13.0
-  Downloading python_dotenv-0.19.1-py2.py3-none-any.whl (17 kB)
-Collecting requests<3,>=2.20.0
-  Downloading requests-2.26.0-py2.py3-none-any.whl (62 kB)
-     |████████████████████████████████| 62 kB 1.5 MB/s
-Collecting docopt<1,>=0.6.1
-  Downloading docopt-0.6.2.tar.gz (25 kB)
-Collecting PyYAML<6,>=3.10
-  Downloading PyYAML-5.4.1-cp39-cp39-macosx_10_9_x86_64.whl (259 kB)
-     |████████████████████████████████| 259 kB 18.8 MB/s
-Collecting websocket-client<1,>=0.32.0
-  Downloading websocket_client-0.59.0-py2.py3-none-any.whl (67 kB)
-     |████████████████████████████████| 67 kB 9.0 MB/s
-Collecting docker[ssh]>=5
-  Downloading docker-5.0.3-py2.py3-none-any.whl (146 kB)
-     |████████████████████████████████| 146 kB 10.2 MB/s
-Collecting dockerpty<1,>=0.4.1
-  Downloading dockerpty-0.4.1.tar.gz (13 kB)
-Collecting texttable<2,>=0.9.0
-  Downloading texttable-1.6.4-py2.py3-none-any.whl (10 kB)
-Collecting paramiko>=2.4.2
-  Downloading paramiko-2.8.0-py2.py3-none-any.whl (206 kB)
-     |████████████████████████████████| 206 kB 4.9 MB/s
-Collecting six>=1.3.0
-  Downloading six-1.16.0-py2.py3-none-any.whl (11 kB)
-Collecting attrs>=17.4.0
-  Downloading attrs-21.2.0-py2.py3-none-any.whl (53 kB)
-     |████████████████████████████████| 53 kB 3.3 MB/s
-Collecting pyrsistent>=0.14.0
-  Downloading pyrsistent-0.18.0-cp39-cp39-macosx_10_9_x86_64.whl (68 kB)
-     |████████████████████████████████| 68 kB 7.2 MB/s
-Requirement already satisfied: setuptools in /usr/local/lib/python3.9/site-packages (from jsonschema<4,>=2.5.1->docker-compose) (57.4.0)
-Collecting cryptography>=2.5
-  Downloading cryptography-35.0.0-cp36-abi3-macosx_10_10_x86_64.whl (2.5 MB)
-     |████████████████████████████████| 2.5 MB 12.7 MB/s
-Collecting bcrypt>=3.1.3
-  Downloading bcrypt-3.2.0-cp36-abi3-macosx_10_9_x86_64.whl (31 kB)
-Collecting pynacl>=1.0.1
-  Downloading PyNaCl-1.4.0-cp35-abi3-macosx_10_10_x86_64.whl (380 kB)
-     |████████████████████████████████| 380 kB 10.1 MB/s
-Collecting cffi>=1.1
-  Downloading cffi-1.15.0-cp39-cp39-macosx_10_9_x86_64.whl (178 kB)
-     |████████████████████████████████| 178 kB 12.0 MB/s
-Collecting pycparser
-  Downloading pycparser-2.20-py2.py3-none-any.whl (112 kB)
-     |████████████████████████████████| 112 kB 12.5 MB/s
-Collecting idna<4,>=2.5
-  Downloading idna-3.3-py3-none-any.whl (61 kB)
-     |████████████████████████████████| 61 kB 8.6 MB/s
-Collecting charset-normalizer~=2.0.0
-  Downloading charset_normalizer-2.0.7-py3-none-any.whl (38 kB)
-Collecting certifi>=2017.4.17
-  Downloading certifi-2021.10.8-py2.py3-none-any.whl (149 kB)
-     |████████████████████████████████| 149 kB 13.3 MB/s
-Collecting urllib3<1.27,>=1.21.1
-  Downloading urllib3-1.26.7-py2.py3-none-any.whl (138 kB)
-     |████████████████████████████████| 138 kB 17.7 MB/s
-Building wheels for collected packages: dockerpty, docopt
-  Building wheel for dockerpty (setup.py) ... done
-  Created wheel for dockerpty: filename=dockerpty-0.4.1-py3-none-any.whl size=16614 sha256=49f377ea3d1e4b2aeece5012ec4e2545334bc1178ab78af130be3ed1e12a6b57
-  Stored in directory: /Users/asakunotomohiro/Library/Caches/pip/wheels/54/c7/ff/ead8e8870db7e414df11981d8fb6d0d09b51f467c34791bde4
-  Building wheel for docopt (setup.py) ... done
-  Created wheel for docopt: filename=docopt-0.6.2-py2.py3-none-any.whl size=13724 sha256=430859d8e5c41c6edc8e962cacd54cd281bebb7144e1b438e822dcb789338be8
-  Stored in directory: /Users/asakunotomohiro/Library/Caches/pip/wheels/70/4a/46/1309fc853b8d395e60bafaf1b6df7845bdd82c95fd59dd8d2b
-Successfully built dockerpty docopt
-Installing collected packages: pycparser, urllib3, six, idna, charset-normalizer, cffi, certifi, websocket-client, requests, pynacl, cryptography, bcrypt, pyrsistent, paramiko, docker, attrs, texttable, PyYAML, python-dotenv, jsonschema, docopt, dockerpty, distro, docker-compose
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
-  DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
+　　　・
+　　　・
+　　　・
 DEPRECATION: Configuring installation scheme with distutils config files is deprecated and will no longer work in the near future. If you are using a Homebrew or Linuxbrew Python, please see discussion at https://github.com/Homebrew/homebrew-core/issues/76621
 Successfully installed PyYAML-5.4.1 attrs-21.2.0 bcrypt-3.2.0 certifi-2021.10.8 cffi-1.15.0 charset-normalizer-2.0.7 cryptography-35.0.0 distro-1.6.0 docker-5.0.3 docker-compose-1.29.2 dockerpty-0.4.1 docopt-0.6.2 idna-3.3 jsonschema-3.2.0 paramiko-2.8.0 pycparser-2.20 pynacl-1.4.0 pyrsistent-0.18.0 python-dotenv-0.19.1 requests-2.26.0 six-1.16.0 texttable-1.6.4 urllib3-1.26.7 websocket-client-0.59.0
 WARNING: You are using pip version 21.2.4; however, version 21.3 is available.
@@ -2471,7 +2568,7 @@ $ echo $?
 $
 ```
 
-brewを使えとのことなので、今回のインストールは削除する。
+**brewを使え**とのことなので、今回のインストールは削除する。
 ```terminal
 $ pip3 uninstall docker-compose
 Found existing installation: docker-compose 1.29.2
@@ -2497,92 +2594,9 @@ Updating Homebrew...
 Updated Homebrew from 4e6919b73 to ff2985c6a.
 Updated 5 taps (osx-cross/avr, homebrew/core, homebrew/cask, homebrew/cask-fonts and homebrew/services).
 ==> New Formulae
-aws-sso-util      cmake-docs     fheroes2      lilypond    mmtabbarview      qwt-qt5           tfk8s
-ca-certificates   colima         g2o           liqoctl     postgresql@13     rbw               tfupdate
-cassandra@3       cpufetch       k2tf          llvm@12     python-tk@3.10    terraform-rover   toml11
-clickhouse-odbc   feroxbuster    libnghttp2    ly          python@3.10       texlive
-==> Updated Formulae
-Updated 1072 formulae.
-==> Renamed Formulae
-selenium-server-standalone -> selenium-server
-==> Deleted Formulae
-pandoc-citeproc
-==> New Casks
-ankama     coarchi             google-chat-electron    pdfify         ricochet-refresh
-bespoke    djl-bench           immersed                pensela        sdm
-biglybt    fig                 informant               playcover      semeru-jdk-open
-cirrus     google-assistant    lycheeslicer            plistedplus    uvtools
-==> Updated Casks
-Updated 719 casks.
-==> Deleted Casks
-font-neodunggeunmo              qqbrowser                    spek                   tidepool-uploader
-font-neodunggeunmo-code         qtvlm                        squadanimatorgaa       transtype
-google-backup-and-sync          quickkeyextension            squadanimatorrugby     uc-one
-google-photos-backup-and-sync   rpvoip                       squadanimatorsoccer    vivi
-hbuilder                        sigilium-email-signatures    stashcat               wavtap
-nosqlclient                     sigviewer                    strange-flesh          wercker-cli
-phocus                          skreenics                    tbe                    windocd
-pluralsight                     smallpdf                     teamwire               xlink-kai
-
-
-==> Homebrew was updated to version 3.2.17
-The changelog can be found at:
-  https://github.com/Homebrew/brew/releases/tag/3.2.17
-==> Downloading https://ghcr.io/v2/homebrew/core/docker-compose/manifests/2.0.1
-######################################################################## 100.0%
-==> Downloading https://ghcr.io/v2/homebrew/core/docker-compose/blobs/sha256:0c4315002e6aa8883201184b52828bb3627e7e2a9fba4e6e1871
-==> Downloading from https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:0c4315002e6aa8883201184b52828bb3627e7e2a9fba
-######################################################################## 100.0%
-==> Pouring docker-compose--2.0.1.mojave.bottle.tar.gz
-==> Caveats
-Compose is now a Docker plugin. For Docker to find this plugin, symlink it:
-  mkdir -p ~/.docker/cli-plugins
-  ln -sfn /usr/local/opt/docker-compose/bin/docker-compose ~/.docker/cli-plugins/docker-compose
-==> Summary
-🍺  /usr/local/Cellar/docker-compose/2.0.1: 6 files, 25.9MB
-==> `brew cleanup` has not been run in the last 30 days, running now...
-Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/automake--1.16.4... (967.1KB)
-Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/clang-format--12.0.1... (877.9KB)
-Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/git--2.33.0... (15.0MB)
-Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/git-gui--2.33.0... (479.8KB)
-Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/go--1.17.1... (165.0MB)
-Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/hidapi--0.10.1... (54.3KB)
-Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/pcre2--10.37_1... (2.0MB)
-Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/pyenv--2.0.7... (639.2KB)
-Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/rbenv--1.1.2... (19KB)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/avrdude... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/pyenv... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/wget... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/git-gui... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/xorgproto... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/libidn2... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/go... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/ncurses... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/qmk... (21 files, 228.6KB)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/pango... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/libyaml... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/libogg... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/perl... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/harfbuzz... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/glib... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/webp... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/ruby-build... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/gobject-introspection... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/dfu-util... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/lua... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/openjdk... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/make... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/m4... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/pcre2... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/openssl@1.1... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/sdl2... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/python@3.8... (3 files, 184.8KB)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/ruby... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/rbenv... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/automake... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/git... (64B)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/python@3.9... (2 files, 2.5KB)
-Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/berkeley-db... (64B)
+　　　・
+　　　・
+　　　・
 Pruned 0 symbolic links and 2 directories from /usr/local
 $ docker-compose --version	←☆バージョン確認。
 Docker Compose version 2.0.1
@@ -2885,172 +2899,9 @@ $ docker container inspect bridgeContainer001
         "Path": "httpd-foreground",
         "Args": [],
         "State": {
-            "Status": "running",
-            "Running": true,
-            "Paused": false,
-            "Restarting": false,
-            "OOMKilled": false,
-            "Dead": false,
-            "Pid": 2817,
-            "ExitCode": 0,
-            "Error": "",
-            "StartedAt": "2021-10-16T06:17:35.6931259Z",
-            "FinishedAt": "0001-01-01T00:00:00Z"
-        },
-        "Image": "sha256:be1298ceb0ada15f3e792ca82f1c22564497f2a90747104d821edef0f4c5ec04",
-        "ResolvConfPath": "/var/lib/docker/containers/86241e4526c79ec4d9190317a0eff8998c408a4eb1b8fc1d7786ec6ee5c01737/resolv.conf",
-        "HostnamePath": "/var/lib/docker/containers/86241e4526c79ec4d9190317a0eff8998c408a4eb1b8fc1d7786ec6ee5c01737/hostname",
-        "HostsPath": "/var/lib/docker/containers/86241e4526c79ec4d9190317a0eff8998c408a4eb1b8fc1d7786ec6ee5c01737/hosts",
-        "LogPath": "/var/lib/docker/containers/86241e4526c79ec4d9190317a0eff8998c408a4eb1b8fc1d7786ec6ee5c01737/86241e4526c79ec4d9190317a0eff8998c408a4eb1b8fc1d7786ec6ee5c01737-json.log",
-        "Name": "/bridgeContainer001",
-        "RestartCount": 0,
-        "Driver": "overlay2",
-        "Platform": "linux",
-        "MountLabel": "",
-        "ProcessLabel": "",
-        "AppArmorProfile": "",
-        "ExecIDs": null,
-        "HostConfig": {
-            "Binds": null,
-            "ContainerIDFile": "",
-            "LogConfig": {
-                "Type": "json-file",
-                "Config": {}
-            },
-            "NetworkMode": "default",
-            "PortBindings": {
-                "80/tcp": [
-                    {
-                        "HostIp": "",
-                        "HostPort": "8080"
-                    }
-                ]
-            },
-            "RestartPolicy": {
-                "Name": "no",
-                "MaximumRetryCount": 0
-            },
-            "AutoRemove": false,
-            "VolumeDriver": "",
-            "VolumesFrom": null,
-            "CapAdd": null,
-            "CapDrop": null,
-            "CgroupnsMode": "host",
-            "Dns": [],
-            "DnsOptions": [],
-            "DnsSearch": [],
-            "ExtraHosts": null,
-            "GroupAdd": null,
-            "IpcMode": "private",
-            "Cgroup": "",
-            "Links": null,
-            "OomScoreAdj": 0,
-            "PidMode": "",
-            "Privileged": false,
-            "PublishAllPorts": false,
-            "ReadonlyRootfs": false,
-            "SecurityOpt": null,
-            "UTSMode": "",
-            "UsernsMode": "",
-            "ShmSize": 67108864,
-            "Runtime": "runc",
-            "ConsoleSize": [
-                0,
-                0
-            ],
-            "Isolation": "",
-            "CpuShares": 0,
-            "Memory": 0,
-            "NanoCpus": 0,
-            "CgroupParent": "",
-            "BlkioWeight": 0,
-            "BlkioWeightDevice": [],
-            "BlkioDeviceReadBps": null,
-            "BlkioDeviceWriteBps": null,
-            "BlkioDeviceReadIOps": null,
-            "BlkioDeviceWriteIOps": null,
-            "CpuPeriod": 0,
-            "CpuQuota": 0,
-            "CpuRealtimePeriod": 0,
-            "CpuRealtimeRuntime": 0,
-            "CpusetCpus": "",
-            "CpusetMems": "",
-            "Devices": [],
-            "DeviceCgroupRules": null,
-            "DeviceRequests": null,
-            "KernelMemory": 0,
-            "KernelMemoryTCP": 0,
-            "MemoryReservation": 0,
-            "MemorySwap": 0,
-            "MemorySwappiness": null,
-            "OomKillDisable": false,
-            "PidsLimit": null,
-            "Ulimits": null,
-            "CpuCount": 0,
-            "CpuPercent": 0,
-            "IOMaximumIOps": 0,
-            "IOMaximumBandwidth": 0,
-            "MaskedPaths": [
-                "/proc/asound",
-                "/proc/acpi",
-                "/proc/kcore",
-                "/proc/keys",
-                "/proc/latency_stats",
-                "/proc/timer_list",
-                "/proc/timer_stats",
-                "/proc/sched_debug",
-                "/proc/scsi",
-                "/sys/firmware"
-            ],
-            "ReadonlyPaths": [
-                "/proc/bus",
-                "/proc/fs",
-                "/proc/irq",
-                "/proc/sys",
-                "/proc/sysrq-trigger"
-            ]
-        },
-        "GraphDriver": {
-            "Data": {
-                "LowerDir": "/var/lib/docker/overlay2/5708d3dd20114090174edb999d62b692fdc963afe66a20323bad21aabc1a501f-init/diff:/var/lib/docker/overlay2/a0e058774883b9c4006fe65e1cc5ae5caa24019855e098b89034ec5947f026a4/diff:/var/lib/docker/overlay2/e04a916d32ebcc1ce0d144f95d56c2154a7ecd1ff01017b009702d9855e774ff/diff:/var/lib/docker/overlay2/53c33a0cc3e660ce0b94fe0855719fe99628d20e29d969d69c4ffdfa8d5fac82/diff:/var/lib/docker/overlay2/1f71a9c177917cb707a11bb5e1d4e5689c90b730cddadc614b023cab1fa12bd4/diff:/var/lib/docker/overlay2/8974b259b6c004b5ffd5f6e7aaea7f2cd4a1a608a5b54cebad1b558bb8d43f4e/diff",
-                "MergedDir": "/var/lib/docker/overlay2/5708d3dd20114090174edb999d62b692fdc963afe66a20323bad21aabc1a501f/merged",
-                "UpperDir": "/var/lib/docker/overlay2/5708d3dd20114090174edb999d62b692fdc963afe66a20323bad21aabc1a501f/diff",
-                "WorkDir": "/var/lib/docker/overlay2/5708d3dd20114090174edb999d62b692fdc963afe66a20323bad21aabc1a501f/work"
-            },
-            "Name": "overlay2"
-        },
-        "Mounts": [],
-        "Config": {
-            "Hostname": "86241e4526c7",
-            "Domainname": "",
-            "User": "",
-            "AttachStdin": false,
-            "AttachStdout": false,
-            "AttachStderr": false,
-            "ExposedPorts": {
-                "80/tcp": {}
-            },
-            "Tty": true,
-            "OpenStdin": true,
-            "StdinOnce": false,
-            "Env": [
-                "PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-                "HTTPD_PREFIX=/usr/local/apache2",
-                "HTTPD_VERSION=2.4.51",
-                "HTTPD_SHA256=20e01d81fecf077690a4439e3969a9b22a09a8d43c525356e863407741b838f4",
-                "HTTPD_PATCHES="
-            ],
-            "Cmd": [
-                "httpd-foreground"
-            ],
-            "Image": "httpd:2.4",
-            "Volumes": null,
-            "WorkingDir": "/usr/local/apache2",
-            "Entrypoint": null,
-            "OnBuild": null,
-            "Labels": {},
-            "StopSignal": "SIGWINCH"
-        },
+　　　・
+　　　・
+　　　・
         "NetworkSettings": {
             "Bridge": "",
             "SandboxID": "7e944273457da51e6d9e9c6cfb3a0857f58ddeb3dc7fd383f2e9addb4a52ff7f",
@@ -3104,172 +2955,9 @@ $ docker container inspect bridgeContainer002
         "Path": "httpd-foreground",
         "Args": [],
         "State": {
-            "Status": "running",
-            "Running": true,
-            "Paused": false,
-            "Restarting": false,
-            "OOMKilled": false,
-            "Dead": false,
-            "Pid": 2995,
-            "ExitCode": 0,
-            "Error": "",
-            "StartedAt": "2021-10-16T06:19:19.6515236Z",
-            "FinishedAt": "0001-01-01T00:00:00Z"
-        },
-        "Image": "sha256:be1298ceb0ada15f3e792ca82f1c22564497f2a90747104d821edef0f4c5ec04",
-        "ResolvConfPath": "/var/lib/docker/containers/39093a4e42807350095bd830b087d44c5d4eb02a6b8e50c2d29dd9c4b3b23ac0/resolv.conf",
-        "HostnamePath": "/var/lib/docker/containers/39093a4e42807350095bd830b087d44c5d4eb02a6b8e50c2d29dd9c4b3b23ac0/hostname",
-        "HostsPath": "/var/lib/docker/containers/39093a4e42807350095bd830b087d44c5d4eb02a6b8e50c2d29dd9c4b3b23ac0/hosts",
-        "LogPath": "/var/lib/docker/containers/39093a4e42807350095bd830b087d44c5d4eb02a6b8e50c2d29dd9c4b3b23ac0/39093a4e42807350095bd830b087d44c5d4eb02a6b8e50c2d29dd9c4b3b23ac0-json.log",
-        "Name": "/bridgeContainer002",
-        "RestartCount": 0,
-        "Driver": "overlay2",
-        "Platform": "linux",
-        "MountLabel": "",
-        "ProcessLabel": "",
-        "AppArmorProfile": "",
-        "ExecIDs": null,
-        "HostConfig": {
-            "Binds": null,
-            "ContainerIDFile": "",
-            "LogConfig": {
-                "Type": "json-file",
-                "Config": {}
-            },
-            "NetworkMode": "default",
-            "PortBindings": {
-                "80/tcp": [
-                    {
-                        "HostIp": "",
-                        "HostPort": "8081"
-                    }
-                ]
-            },
-            "RestartPolicy": {
-                "Name": "no",
-                "MaximumRetryCount": 0
-            },
-            "AutoRemove": false,
-            "VolumeDriver": "",
-            "VolumesFrom": null,
-            "CapAdd": null,
-            "CapDrop": null,
-            "CgroupnsMode": "host",
-            "Dns": [],
-            "DnsOptions": [],
-            "DnsSearch": [],
-            "ExtraHosts": null,
-            "GroupAdd": null,
-            "IpcMode": "private",
-            "Cgroup": "",
-            "Links": null,
-            "OomScoreAdj": 0,
-            "PidMode": "",
-            "Privileged": false,
-            "PublishAllPorts": false,
-            "ReadonlyRootfs": false,
-            "SecurityOpt": null,
-            "UTSMode": "",
-            "UsernsMode": "",
-            "ShmSize": 67108864,
-            "Runtime": "runc",
-            "ConsoleSize": [
-                0,
-                0
-            ],
-            "Isolation": "",
-            "CpuShares": 0,
-            "Memory": 0,
-            "NanoCpus": 0,
-            "CgroupParent": "",
-            "BlkioWeight": 0,
-            "BlkioWeightDevice": [],
-            "BlkioDeviceReadBps": null,
-            "BlkioDeviceWriteBps": null,
-            "BlkioDeviceReadIOps": null,
-            "BlkioDeviceWriteIOps": null,
-            "CpuPeriod": 0,
-            "CpuQuota": 0,
-            "CpuRealtimePeriod": 0,
-            "CpuRealtimeRuntime": 0,
-            "CpusetCpus": "",
-            "CpusetMems": "",
-            "Devices": [],
-            "DeviceCgroupRules": null,
-            "DeviceRequests": null,
-            "KernelMemory": 0,
-            "KernelMemoryTCP": 0,
-            "MemoryReservation": 0,
-            "MemorySwap": 0,
-            "MemorySwappiness": null,
-            "OomKillDisable": false,
-            "PidsLimit": null,
-            "Ulimits": null,
-            "CpuCount": 0,
-            "CpuPercent": 0,
-            "IOMaximumIOps": 0,
-            "IOMaximumBandwidth": 0,
-            "MaskedPaths": [
-                "/proc/asound",
-                "/proc/acpi",
-                "/proc/kcore",
-                "/proc/keys",
-                "/proc/latency_stats",
-                "/proc/timer_list",
-                "/proc/timer_stats",
-                "/proc/sched_debug",
-                "/proc/scsi",
-                "/sys/firmware"
-            ],
-            "ReadonlyPaths": [
-                "/proc/bus",
-                "/proc/fs",
-                "/proc/irq",
-                "/proc/sys",
-                "/proc/sysrq-trigger"
-            ]
-        },
-        "GraphDriver": {
-            "Data": {
-                "LowerDir": "/var/lib/docker/overlay2/1a9c30a23f40d7181d901df70488553ada5c2155ce9784150be26fdf9808bf6a-init/diff:/var/lib/docker/overlay2/a0e058774883b9c4006fe65e1cc5ae5caa24019855e098b89034ec5947f026a4/diff:/var/lib/docker/overlay2/e04a916d32ebcc1ce0d144f95d56c2154a7ecd1ff01017b009702d9855e774ff/diff:/var/lib/docker/overlay2/53c33a0cc3e660ce0b94fe0855719fe99628d20e29d969d69c4ffdfa8d5fac82/diff:/var/lib/docker/overlay2/1f71a9c177917cb707a11bb5e1d4e5689c90b730cddadc614b023cab1fa12bd4/diff:/var/lib/docker/overlay2/8974b259b6c004b5ffd5f6e7aaea7f2cd4a1a608a5b54cebad1b558bb8d43f4e/diff",
-                "MergedDir": "/var/lib/docker/overlay2/1a9c30a23f40d7181d901df70488553ada5c2155ce9784150be26fdf9808bf6a/merged",
-                "UpperDir": "/var/lib/docker/overlay2/1a9c30a23f40d7181d901df70488553ada5c2155ce9784150be26fdf9808bf6a/diff",
-                "WorkDir": "/var/lib/docker/overlay2/1a9c30a23f40d7181d901df70488553ada5c2155ce9784150be26fdf9808bf6a/work"
-            },
-            "Name": "overlay2"
-        },
-        "Mounts": [],
-        "Config": {
-            "Hostname": "39093a4e4280",
-            "Domainname": "",
-            "User": "",
-            "AttachStdin": false,
-            "AttachStdout": false,
-            "AttachStderr": false,
-            "ExposedPorts": {
-                "80/tcp": {}
-            },
-            "Tty": true,
-            "OpenStdin": true,
-            "StdinOnce": false,
-            "Env": [
-                "PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-                "HTTPD_PREFIX=/usr/local/apache2",
-                "HTTPD_VERSION=2.4.51",
-                "HTTPD_SHA256=20e01d81fecf077690a4439e3969a9b22a09a8d43c525356e863407741b838f4",
-                "HTTPD_PATCHES="
-            ],
-            "Cmd": [
-                "httpd-foreground"
-            ],
-            "Image": "httpd:2.4",
-            "Volumes": null,
-            "WorkingDir": "/usr/local/apache2",
-            "Entrypoint": null,
-            "OnBuild": null,
-            "Labels": {},
-            "StopSignal": "SIGWINCH"
-        },
+　　　・
+　　　・
+　　　・
         "NetworkSettings": {
             "Bridge": "",
             "SandboxID": "91e2ae25aa5e5de3ea3beeb4ed39eab4f7ac346f39c9577cd242d0638e3042f4",
@@ -3445,7 +3133,6 @@ $
 $ docker run --rm -it ubuntu /bin/bash
 Unable to find image 'ubuntu:latest' locally
 latest: Pulling from library/ubuntu
-7b1a6ab2e44d: Pull complete
 Digest: sha256:626ffe58f6e7566e00254b638eb7e0f3b11d4da9675088f4781a50ae288f3322
 Status: Downloaded newer image for ubuntu:latest
 root@63576e6a6a16:/# apt update
@@ -4028,6 +3715,7 @@ DockerホストとDockerコンテナ間でのファイルコピー様式：
 |----------|----|
 |`-a`・`--archive`|ユーザIDとグループIDを保ったままコピーする|
 |`-L`・`--follow-link`|コピー元のシンボリックリンクをたどる|
+
 ※システムファイルのコピーはできないため、標準入出力経由などの回避が必要。  
 
 [バックアップ方法](#dockerCloudInfrastructure100005backupoptionvolumesfrom)
@@ -4419,17 +4107,6 @@ CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS        POR
 $ docker run --name testMysql -dit -v mysqlvolumeTest:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=testPass mysql:5.7
 Unable to find image 'mysql:5.7' locally
 5.7: Pulling from library/mysql
-b380bbd43752: Pull complete
-f23cbf2ecc5d: Pull complete
-30cfc6c29c0a: Pull complete
-b38609286cbe: Pull complete
-8211d9e66cd6: Pull complete
-2313f9eeca4a: Pull complete
-7eb487d00da0: Pull complete
-bb9cc5c700e7: Pull complete
-88676eb32344: Pull complete
-8fea0b38a348: Pull complete
-3dc585bfc693: Pull complete
 Digest: sha256:b8814059bbd9c80b78fe4b2b0b70cd70fe3772b3c5d8ee1edfa46791db3224f9
 Status: Downloaded newer image for mysql:5.7
 e4e05c3d352ab7117a9646dde87973af247c510c2d35471f6447c2903e9b9927
@@ -4509,12 +4186,12 @@ $
 ```terminal
 $ docker container ls
 CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS          PORTS                  NAMES
-e4e05c3d352a   mysql:5.7   "docker-entrypoint.s…"  22 minutes ago   Up 22 minutes   3306/tcp, 33060/tcp    testMysql
+e4e05c3d352a   mysql:5.7   "docker-entrypoint.s…"  22 minutes ago   Up 22 minutes   3306/tcp, 33060/tcp    testMysql	←☆これを消す。
 397157b5bbaf   httpd:2.4   "httpd-foreground"       47 hours ago     Up 47 hours     0.0.0.0:8080->80/tcp   web01
 8f58dc66d0ef   httpd:2.4   "httpd-foreground"       2 days ago       Up 2 days       0.0.0.0:8081->80/tcp   web02
 $ docker stop testMysql
 testMysql
-$ docker container rm testMysql
+$ docker container rm testMysql	←☆削除。
 testMysql
 $ docker container ls
 CONTAINER ID   IMAGE       COMMAND              CREATED        STATUS        PORTS                  NAMES
@@ -4668,7 +4345,6 @@ ls: backup.tar.gz: No such file or directory
 $ docker run --rm -v mysqlvolumeTest:/src -v "$PWD":/dest busybox tar czvf /dest/backup.tar.gz -C /src .	←☆実行したディレクトリに作成される(実行後はコンテナが削除される)。
 Unable to find image 'busybox:latest' locally
 latest: Pulling from library/busybox
-24fb2886d6f6: Pull complete
 Digest: sha256:f7ca5a32c10d51aeda3b4d01c61c6061f497893d7f6628b92f822f7117182a57
 Status: Downloaded newer image for busybox:latest
 ./
@@ -5359,13 +5035,6 @@ CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
 $ docker run --rm -v "$PWD":/usr/src/myapp -w /usr/src/myapp golang:1.17 go build -v
 Unable to find image 'golang:1.17' locally
 1.17: Pulling from library/golang
-df5590a8898b: Pull complete
-705bb4cb554e: Pull complete
-519df5fceacd: Pull complete
-ccc287cbeddc: Pull complete
-488a7bb840e0: Pull complete
-220955445d29: Pull complete
-529cb2bb9db3: Pull complete
 Digest: sha256:45d45a39258425b0386643efc863b3b3c1481173d64ec6151b18d48b565df9a0
 Status: Downloaded newer image for golang:1.17
 go: cannot find main module, but found .git/config in /usr/src/myapp
@@ -5381,13 +5050,6 @@ httpd        latest    be1298ceb0ad   42 hours ago   138MB
 $ docker run --rm -v "$PWD":/usr/src/myapp -w /usr/src/myapp golang:1.13 go build -v
 Unable to find image 'golang:1.13' locally
 1.13: Pulling from library/golang
-d6ff36c9ec48: Pull complete
-c958d65b3090: Pull complete
-edaf0a6b092f: Pull complete
-80931cf68816: Pull complete
-813643441356: Pull complete
-799f41bb59c9: Pull complete
-16b5038bccc8: Pull complete
 Digest: sha256:8ebb6d5a48deef738381b56b1d4cd33d99a5d608e0d03c5fe8dfa3f68d41a1f8
 Status: Downloaded newer image for golang:1.13
 can't load package: package .: no Go files in /usr/src/myapp
@@ -5784,11 +5446,6 @@ CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
 $ docker run -dit --name my-apacheapp -p 8080:80 -v "$PWD":/usr/local/apache2/htdocs/ httpd:2.4	←☆コンテナ取得・起動。
 Unable to find image 'httpd:2.4' locally
 2.4: Pulling from library/httpd
-07aded7c29c6: Pull complete
-05bb40c8f148: Pull complete
-0827b74117da: Pull complete
-6fdb4ffeaccd: Pull complete
-91182adb0e79: Pull complete
 Digest: sha256:b73a8591d3f1f170568b501ce645dc900f8f1c4c697fbc2420cae3502ab5e02c
 Status: Downloaded newer image for httpd:2.4
 8c672719db67afe50f8bb0b581dffbd7b825dc823448bd187eda2b990cf5f8a6
@@ -6089,7 +5746,6 @@ $
 `docker image rm httpd`  
 
 
-
 <a id="dockerCloudInfrastructure100002"></a>
 ### Dockerを利用できるサーバーを作る
 AWS([アマゾン ウェブ サービス](https://aws.amazon.com/jp/what-is-aws/?nc1=f_cc))を利用する必要があるようだ。  
@@ -6104,14 +5760,6 @@ AWS([アマゾン ウェブ サービス](https://aws.amazon.com/jp/what-is-aws/
 $ docker run -d -p 80:80 docker/getting-started
 Unable to find image 'docker/getting-started:latest' locally
 latest: Pulling from docker/getting-started
-540db60ca938: Pull complete
-0ae30075c5da: Pull complete
-9da81141e74e: Pull complete
-b2e41dd2ded0: Pull complete
-7f40e809fb2d: Pull complete
-758848c48411: Pull complete
-23ded5c3e3fe: Pull complete
-38a847d4d941: Pull complete
 Digest: sha256:10555bb0c50e13fc4dd965ddb5f00e948ffa53c13ff15dcdc85b7ab65e1f240b
 Status: Downloaded newer image for docker/getting-started:latest
 fd6eccf949f1200940e4bd39f6bc959ece69f0cb3d907616923ef7a60a733e6c
@@ -6138,7 +5786,6 @@ $
 $ docker run hello-world
 Unable to find image 'hello-world:latest' locally
 latest: Pulling from library/hello-world
-2db29710123e: Pull complete
 Digest: sha256:9ade9cc2e26189a19c2e8854b9c8f1e14829b51c55a630ee675a5a9540ef6ccf
 Status: Downloaded newer image for hello-world:latest
 
@@ -6282,9 +5929,9 @@ DockerHubに登録する場合、公開と非公開を選べる。
 
 * 通常利用  
   1コンテナに1アプリケーション運用が基本になる。  
-  そのときの繰り替えに[**Docker Compose**](https://docs.docker.jp/compose/toc.html)を使う？  
+  そのときの切り替えに[**Docker Compose**](https://docs.docker.jp/compose/toc.html)を使う？  
   * 思惑。  
-    個人的には、1コンテナのに、私がやりたいことを実現するアプリケーションをすべて詰め込もうと思い、一足飛びにイメージ作成方法を調べていたのだが・・・思惑とズレた？  
+    個人的には、1コンテナに、私がやりたいことを実現するアプリケーションをすべて詰め込もうと思い、一足飛びにイメージ作成方法を調べていたのだが・・・思惑とズレた？  
     それともイメージとコンテナは違う？  
     そんなわけないよね。  
 
@@ -6297,6 +5944,18 @@ DockerHubに登録する場合、公開と非公開を選べる。
 
 <a id="memo2999"></a>
 ### 個人メモ
+
+
+---
+<a id="javalanguageBuildimage"></a>
+## Build your Java image([Java言語の環境構築](https://docs.docker.com/language/java/build-images/))
+Java環境のために、以下の前提知識が必須となる。
+
+* 前提知識  
+  * 基本的な[Docker](https://docs.docker.com/get-started/overview/)の概念を理解している。  
+    日本語：[概要説明とセットアップ](#LearnBasicsDocker)  
+  * あなたは[Dockerfile](https://docs.docker.com/build/building/packaging/#dockerfile)形式に精通している。
+  * マシンで[BuildKit](https://docs.docker.com/build/buildkit/#getting-started)を有効にした。
 
 
 ---
