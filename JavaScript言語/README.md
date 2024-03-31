@@ -20,8 +20,11 @@
 
 * 参考書籍。  
   * [これから学ぶJavaScript](https://book.impress.co.jp/books/1117101136)  
+  * [JavaScript Primer 迷わないための入門書](https://tatsu-zine.com/books/javascript-primer)  
+    Node.jsについて学ぶ。  
 
 * 解説サイト。  
+  * [JavaScript Primer 迷わないための入門書](https://jsprimer.net)  
   基礎知識の勉強では、結局どれも使わずじまい。  
   * [Microsoft-JScript](https://docs.microsoft.com/ja-jp/previous-versions/windows/scripting/cc427807(v=msdn.10))  
     最終更新日が2009年？  
@@ -279,11 +282,11 @@ Kindle本で購入したのに、訂正されていない。
   * ~~勉強環境のコンパイルバージョン：~~  
   * 勉強環境の実行バージョン  
     * Firefox  
-      **Firefox Version93.0(October 5, 2021)** 以上。  
+      **Firefox Version93.0(October 5, 2021)** 以降。  
     * Safari  
-      **バージョン14.1.2 (14611.3.10.1.7)** 以上。  
+      **バージョン14.1.2 (14611.3.10.1.7)** 以降。  
     * Google Chrome(以降Chrome)  
-      **バージョン: 96.0.4664.55（Official Build） （x86_64）** 以上。  
+      **バージョン: 96.0.4664.55（Official Build） （x86_64）** 以降。  
   * HTMLプログラムファイルの拡張子：`*.html`  
   * JavaScriptプログラムファイルの拡張子：`*.js`  
   * 実行方式：インタプリタ方式  
@@ -319,7 +322,7 @@ Kindle本で購入したのに、訂正されていない。
 ```html
 <!DOCTYPE html>
 <html lang="ja">
-<head>	←☆この中でJavaScriptを記述する。
+<head>	←☆この中にJavaScriptを記述する。
     <meta charset="utf-8">
     <title>Hello World!</title>
 </head>
@@ -331,10 +334,10 @@ Kindle本で購入したのに、訂正されていない。
 </body>	←☆ここの直前にJavaScriptを記述する(通常)。
 </html>
 ```
-インデントの付け方に悩むよね。  
+インデントの付け方に悩む。  
 
 上記は、HTMLファイルにJavaScriptを埋め込んでいる。  
-それでは使い回しが悪いため、以下分ける。  
+それでは使い回しが悪いため、分けた記述が以下になる。  
 
 以下、HTMLファイル(これをブラウザで表示させ、JavaScriptを別途読み込む形にする)。
 ```html
@@ -360,6 +363,8 @@ Kindle本で購入したのに、訂正されていない。
 window.alert("Hello World!");
 ```
 これがJavaScriptとして実行される。  
+基本はこの形式をとる。  
+※今後のプログラムはブラウザのデバッグ機能にあるコンソール上に出力するやり方をしている。  
 
 
 <a name="algorithmNotes"></a>
@@ -414,18 +419,19 @@ window.alert("Hello World!");
 様式：
 `let 変数名;`  
 ※宣言だけでは、未定義(undefined)になる。  
-`let`や`var`など付けずにいきなり変数を使うことはできるが、バグの基になるため、`"use strict";`を1行目に付けておくのが吉。  
+`let`を付けずにいきなり変数を使うことはできるが、バグの基になるため、`"use strict";`を1行目に付けておくのが吉。  
 
 * 変数  
   * 変数宣言`let`  
-    無くても問題ないが、付ける癖を無意識に行えるようにすること。  
-    旧式は、`var`だったが、古いため、使わないこと(グローバル変数扱いになる)。  
+    ~~無くても問題ないが、~~ 付ける癖を無意識に行えるようにすること(ブロックスコープになるため)。  
+    旧式宣言方法は`var`だったが、関数内のグローバル変数になるため、使わないこと。  
+    ちなみに、何も付けずに変数を使う場合、完璧なグローバル変数になる。  
   * 命名規則：キャメル記法  
     * 大小文字の区別あり。
     * 先頭に数字を使わない。  
     * 利用可能文字、**アルファベット**・**数字**・**アンダースコア`_`**・**ドル記号`$`** のみ。  
     * キャメル記法とは、  
-      * 複数単語を繋げるが、そのときの単語の先頭は大文字を使う。  
+      * 複数単語を繋げるが、2つ目以降の単語の先頭は大文字を使う。  
         * 2つ目の単語の先頭を大文字にする記法。  
           **ローワーキャメル記法(LCC)** と言う。  
           キャメル記法と言えば、LCCを指す。  
@@ -436,19 +442,45 @@ window.alert("Hello World!");
         * スネーク記法というのがある(単語の区切りをアンダースコア`_`を用いる)。  
           定数の場合、この記法を用いる。  
         * チェイン記法というのがある(単語の区切りをハイフン`-`を用いる)。  
-  * 値の代入で初期化。  
-  * const付与時は定数になる。  
-  * データ型が存在する(意識無用で使える)。  
+          JavaScriptでは使えない。  
+    * パスカル記法とは、  
+      先頭大文字の単語を用いる。  
+      主にクラス命名に使う。  
+  * 値の代入で初期化(?)。  
+  * const付与時は定数になる(利用バージョンによる)。  
+  * データ型が存在する(意識無用で使えるゆえにバグの温床)。  
 
 * 定数  
   様式：
   `const 定数名 = 値;`  
+  ※ブロックスコープ(本当にブロックか？どういう意味のブロックスコープ？)。  
+  ※再代入禁止だけなので、変更可能(配列の個別要素など)。  
+
+```javascript
+const hogeConst = "定数宣言された変数";
+function constNotGlobaleVariableFunc() {
+//	hogeConst = '書き換え確認(const)';	←☆書き換え不可(Uncaught TypeError: invalid assignment to const 'hogeConst')
+	console.log('関数の外部のconst宣言された変数を呼び出す：' + hogeConst);	// 定数宣言された変数
+}
+constNotGlobaleVariableFunc();
+```
+関数内部でconst宣言された場合は、持ち出せない(外部で呼び出せない)。  
 
 
 <a name="subVariable2"></a>
 #### 変数への代入方法及び変数の利用
 様式：
 `変数名 = 値;`  
+
+以下、宣言無しの唐突変数利用プログラム。
+```javascript
+let notGlobale = 20231010;	←☆この代入が無効化されている。
+function notGlobaleFunc() {
+	notGlobale = '上書き(グローバル変数)';	←☆ここが宣言無しの唐突変数利用になる(ここで上書く)。
+}
+notGlobaleFunc();
+console.log(notGlobale);	// 上書き(グローバル変数)	←☆数列が表示されない(上書きされている)。
+```
 
 
 <a name="subVariable3"></a>
@@ -458,9 +490,10 @@ window.alert("Hello World!");
 以下、JavaScriptプログラム。
 ```javascript
 // 以下、テンプレート文字列。
-let now = "本日は晴天なり。";
-let str  = `昨日は、
-${now}
+const now = "本日は晴天なり。";
+const won = '本日は晴天なり。';	←☆ダブルクォーテーションとシングルクォーテーションに違いはない。
+const str = `昨日は、
+${now}	←☆バッククォーテーションで変数を埋め込める。
 雨だった。`;
 console.log(str);
 ```
@@ -478,6 +511,9 @@ console.log(str);
 特に気にしなくていい。  
 ※一応内部的にはデータ型を意識して処理しているようだ。  
 
+オブジェクト型は気にしなければならない。  
+そして、オブジェクト型を配列型に[変換](#subVariable6)するのは使いこなせるようになっておくべき(型変換の説明は未実装)。  
+
 |データ型|サイズ|備考|
 |--------|------|----|
 |int||整数型|
@@ -487,8 +523,8 @@ console.log(str);
 
 
 * boolean型  
-  bool-->true	←☆1  
-  bool-->false	←☆0  
+  bool--\>true	←☆1  
+  bool--\>false	←☆0  
 
 
 <a name="subVariable5"></a>
@@ -585,6 +621,9 @@ console.log(str);	// 15	←☆括弧を付けて優先順位を変えたこと�
 
 </details>
 
+意識して型変換するのは数値計算になるだろう。  
+そして、オブジェクト型を配列型に変換すること。  
+
 
 <a name="subVariable999"></a>
 #### 変数での説明しない項目。
@@ -639,11 +678,12 @@ console.log(str);	// 15	←☆括弧を付けて優先順位を変えたこと�
 <a name="subArrangement1"></a>
 #### 配列
 様式：
-`let 配列名 = [0, 1, 2, 3, ・・・値が続く, ];`  
+`const 配列名 = [0, 1, 2, 3, ・・・値が続く, ];`  
+※波括弧`{}`の場合は、オブジェクト扱い(`let オブジェクト名 = {hoge: boo, name: hoge};`)。  
 
 以下、プログラム。
 ```javascript
-let hoge = [20220129, ];
+const hoge = [20220129, ];
 console.log("配列要素1番目：" + hoge[0]);
 console.log("配列要素2番目：" + hoge[1]);
 ```
@@ -654,7 +694,7 @@ console.log("配列要素2番目：" + hoge[1]);
 配列要素2番目：undefined
 ```
 
-空配列の場合は、`let boo = [];`と宣言する。  
+空配列の場合は、`const boo = [];`と宣言する。  
 
 
 <a name="subArrangement2"></a>
@@ -664,12 +704,16 @@ console.log("配列要素2番目：" + hoge[1]);
 
 以下、プログラム。
 ```javascript
-let hoge = [20220129, ];
+let hoge = [20220129, ];	←☆リテラル生成の配列作成。
 console.log("配列要素1番目：" + hoge[0]);	←☆書き換え前。
 hoge[0] = "本日は晴天なり。";
 hoge[1] = "happy";	←☆存在しない要素数に追加。
 console.log("配列要素変更1番目：" + hoge[0]);	←☆書き換え後。
 console.log("配列要素追加2番目：" + hoge[1]);	←☆新規追加されている。
+
+let boo = new Array(20231015,);	←☆コンストラクタ利用の配列作成。
+		// new Array();	←☆この場合は、空の配列生成になる。
+		// new Array(10);	←☆この場合は、長さ10の配列生成をする(10個の要素を持つ)。
 ```
 
 以下、出力結果。
@@ -677,6 +721,25 @@ console.log("配列要素追加2番目：" + hoge[1]);	←☆新規追加され�
 配列要素1番目：20220129
 配列要素変更1番目：本日は晴天なり。
 配列要素追加7番目：happy
+```
+
+Perl言語のように、`unshift`メソッドで先頭に追加・`push`メソッドで末尾に追加・`shift`メソッドで先頭を取得・`pop`メソッドで末尾を取得する。  
+配列そのものに影響するため、破壊メソッドと言うそうだ(他にも`splice`・`copyWithin`・`fill`・`reverse`・`sort`がある)。  
+
+
+<a name="subArrangement2_frommethod"></a>
+##### 配列.fromメソッドの利用方法
+様式：
+`Array.from(オブジェクト [, 関数 [, 関数でthisが示す値]]);`
+
+```javascript
+const asakunoFrom = Array.from(
+		{length: 5},	// 要素数5個の配列作成
+		(value, index=10) => {	// デフォルト値の設定はできないようだな。
+			return (index+10) * 10;	// ゆえに、(0+10)*10	が最初の計算になる。
+		}
+	);
+console.log('Array.fromの結果：' + asakunoFrom);	// 100,110,120,130,140
 ```
 
 
@@ -885,8 +948,8 @@ for繰り返し2
 
 以下プログラム例）
 ```javascript
-for( let ii = 0; asakuno.length > ii; ii++ ) {
-	for( let jj = 0; asakuno.length > jj; jj++ ) {
+for( let ii = 0; hoge.length > ii; ii++ ) {
+	for( let jj = 0; hoge.length > jj; jj++ ) {
 		console.log("ii[" + ii + "], jj[" + jj + "]" );
 	}
 }
@@ -918,7 +981,7 @@ ii[2], jj[2]
 <a name="subRepetition5break"></a>
 以下、`break`処理。
 ```javascript
-for( let ii = 0; asakuno.length > ii; ii++ ) {
+for( let ii = 0; hoge.length > ii; ii++ ) {
 	if( ii === 2 ) {
 		break;
 	}
@@ -936,7 +999,7 @@ ii[1]
 <a name="subRepetition5continue"></a>
 以下、`continue`処理。
 ```javascript
-for( let ii = 0; asakuno.length > ii; ii++ ) {
+for( let ii = 0; hoge.length > ii; ii++ ) {
 	if( ii === 1 ) {
 		continue;
 	}
