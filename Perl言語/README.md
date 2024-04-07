@@ -14313,7 +14313,7 @@ sub showEditor() {
 
 <a name="objectorientedPerl4894713004threesetterreadonly"></a>
 読み取り専用メソッドだと判明するのは呼び出してから判明するのは煩わしいため、最初からメソッド名で示しておけば良い。  
-と言うことで、以下のように、**set**と言う文字を付けることで、設定することがわかる。  
+と言うことで、以下のように**set**と言う文字を付けることで、メソッドの利用時に引数設定を意識させることができる。
 ```perl
 sub set_editor() {
 	my ($self, $editor, @option) = @_;
@@ -14328,7 +14328,7 @@ sub set_editor() {
 以下、オブジェクト指向プログラミングに反したデータ取得。
 ```perl
 sub main() {
-	my $object = child::tomohiro->new();
+	my $object = child::hoge->new();
 
 	say $object->{_editor};	# vi	←☆データを直接触れるのはオブジェクト指向プログラミングに反している。
 }

@@ -8,8 +8,18 @@ my @asakuno = qw( 朝来野 智博 朝来野智博 );
 
 say "オブジェクト指向プログラミング-オブジェクト";
 
-#use asakunoParent;
+#use lib './応用知識用の勉強/オブジェクト指向/3章用プログラム';	# asakunoParent.pmファイルがあるディレクトリごとファイルを読み込む。
+use lib './応用知識用の勉強/オブジェクト指向/chapterThreeProgram';	# asakunoParent.pmファイルがあるディレクトリごとファイルを読み込む。
+
+print "カレントディレクトリ：", `pwd`;	# ←☆ここを起点に、上記の相対Pathがつながる。
+
+#use asakunoParent;	←☆親クラス。
+use tomohiroChild;	# 子クラス。
 #use chapterThreeProgram;
+#use chapterThreeProgram::asakunoParent;
+#use objectOrientedProgramming::parent;
+#use parent::asakuno;
+
 
 #package instancePackage::asakuno;
 #sub asakuno() {
@@ -66,6 +76,24 @@ sub main() {
 #	say $object->get_tomohiro();	# [<>]
 #	say $object->classname();	# [<>]
 
+	#my $object = chapterThreeProgram->new;
+	#my $object = chapterThreeProgram::tomohiroChild->new;
+	#
+	#my $object = tomohiroChild->new;	←☆呼び出せず、エラーになった(継承できていないのが原因だろう)。
+	#my $object = asakunoParent->new;	←☆呼び出せた。
+	# 以下、use parent -norequire, 'Animal';を追記後の実施。
+	my $object = tomohiroChild->new;
+	say $object->showEditor();	# read/write
+	$object->set_editor('vim');	#	←☆引数に名前を渡す。
+	say $object->showEditor();	# vim
+#	say $object->_count();	# 不明メソッド：tomohiroChild::_count at 〜
+	say $object->_accessible();	# 1
+	say $object->get_count();	# 1
+	say $object->{_editor};	# vim	←☆直接値を触れるようになっているのは製造失敗(隠蔽ができていない)。
+#	$object->set_test('2024/04/07(日)');	# 不明メソッド：tomohiroChild::set_test at 〜
+#	say $object->get_test();	# 不明メソッド：tomohiroChild::get_test at 〜
+	undef $object;	# プログラム終了。
+#	say $object->showEditor();	# Can't call method "showEditor" on an undefined value at 〜
 }
 main();
 

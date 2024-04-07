@@ -1,7 +1,7 @@
-package chapterThreeProgram;
+package asakunoParent;
 $VERSION = "0.003";
 use v5.24;
-BEGIN { push @INC, "."; };
+#BEGIN { push @INC, "."; };
 
 
 my $asakuno = "朝来野智博";
@@ -13,7 +13,7 @@ use Carp;	# パッケージ外に出した場合、利用できなくなる。
 use vars '$AUTOLOAD';	# strictの検査対象外。
 
 {
-	my %hash = (	# ここでの宣言はほぼ無駄(機能していない？)。
+	my %hash = (	# ここでの宣言はほぼ無駄(機能しているだけでなく、直接触れるようになっている)。
 		_name => 'read',
 		_editor => 'read/write',
 		@_,
@@ -28,7 +28,7 @@ use vars '$AUTOLOAD';	# strictの検査対象外。
 	}
 
 	sub AUTOLOAD() {
-		# ここでゲッターメソッドを定義する。
+		# ここでゲッターメソッドを定義する。	←☆私にはまだ早かった実装のようで、全く使い方が理解できていない。
 		my ($self, $newval) = @_;
 
 		# 以下、ゲッター
