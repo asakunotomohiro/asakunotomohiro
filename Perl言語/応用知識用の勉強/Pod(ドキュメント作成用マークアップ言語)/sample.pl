@@ -29,11 +29,11 @@ PODを利用するための簡易プログラム。
 # C<=head1 DESCRIPTION>詳細説明。
 
 本ファイル(簡易プログラム)にPODを埋め込み、どのような使い方をするのが一般的なのかを示すためのプログラムとして作成した。  
-プログラムそのものは無意味なものになっている。  
+B<※>プログラムそのものは無意味なものになっている。  
 
 =head1 EXAMPLES
 
-C<=head1 EXAMPLES>使用例。
+# C<=head1 EXAMPLES>使用例。
 
 本ファイルが例であり、PODで変換して確認するよりは、プログラムファイルとして開くのがいいだろう。  
 
@@ -46,7 +46,7 @@ C<=head1 EXAMPLES>使用例。
 
 =head2 asakunoPod()
 
-	my none = asakunoPod($arg1)
+	asakunoPod($arg1)
 
 この関数は、引数C<$arg1>に<>記号を挟んで出力する。
 
@@ -73,15 +73,15 @@ sub asakunoPod() {
 
 =head2 asakunoNotPod()
 
-	my none = asakunoNotPod($arg1, $arg2)
+	asakunoNotPod($arg1, $arg2)
 
 この関数は、引数に{}記号を挟んで出力する。
 
 =over 4
 
-=item 1. C<$arg1> - {}挟むための引数1つ目。
+=item 1. C<$arg1> - {}で挟むための引数1つ目。
 
-=item 2. C<$arg2> - {}挟むための引数2つ目。
+=item 2. C<$arg2> - {}で挟むための引数2つ目。
 
 =back
 
@@ -105,22 +105,29 @@ sub asakunoNotPod() {
 
 =head1 SEE ALSO
 
-<公式PerlPOD解説ページ|https://perldoc.jp/docs/perl/5.38.0/perlpod.pod>  
+# C<=head1 SEE ALSO>他リンク。
+
+L<公式PerlPOD解説ページ|https://perldoc.jp/docs/perl/5.38.0/perlpod.pod>
 
 =head1 BUGS
+
+# C<=head1 BUGS>残作業。
 
 残作業としては詳細な説明をすることだが、、、未定なまま。  
 
 =head1 AUTHOR
 
+# C<=head1 AUTHOR>著者名。
+
 asakunotomohiro
 
 =head1 COPYRIGHT AND LICENSE
 
+# C<=head1 COPYRIGHT AND LICENSE>使用許可証。
+
 copyright (c) 2024 asakunotomohiro
 
-ライセンス内容：自由に使うのはかまわないが、改変後も必ずコピーライトを付けて公開すること。  
-
+ライセンス内容：自由に使うのはかまわないが、改変後も必ずコピーライトを付けて公開すること。
 
 =cut
 
