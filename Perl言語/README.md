@@ -5104,6 +5104,82 @@ beginとendは対のように使うこと。
   1. LICENSE  
      * 本ファイルの使用許可証。  
 
+<details><summary>実際のPOD生成</summary>
+
+```terminal
+$ perldoc sample.pl | cat
+NAME
+    # "=head1 NAME"題名(このファイルについての説明)
+
+    sample.pl - PODの利用勉強プログラム。
+
+SYNOPSIS
+    # "=head1 SYNOPSIS"簡易説明。
+
+    PODを利用するための簡易プログラム。
+
+DESCRIPTION
+    # "=head1 DESCRIPTION"詳細説明。
+
+    本ファイル(簡易プログラム)にPODを埋め込み、どのような使い方をするのが一般的なのかを示すためのプログラムとして作成した。
+    ※プログラムそのものは無意味なものになっている。
+
+EXAMPLES
+    # "=head1 EXAMPLES"使用例。
+
+    本ファイルが例であり、PODで変換して確認するよりは、プログラムファイルとして開くのがいいだろう。
+
+  asakunoPod()
+            asakunoPod($arg1)
+
+    この関数は、引数$arg1に<>記号を挟んで出力する。
+
+    1. $arg1 - <>で挟むための引数。
+
+  asakunoNotPod()
+            asakunoNotPod($arg1, $arg2)
+
+    この関数は、引数に{}記号を挟んで出力する。
+
+    1. $arg1 - {}で挟むための引数1つ目。
+    2. $arg2 - {}で挟むための引数2つ目。
+
+SEE ALSO
+    # "=head1 SEE ALSO"他リンク。
+
+    公式PerlPOD解説ページ <https://perldoc.jp/docs/perl/5.38.0/perlpod.pod>
+
+BUGS
+    # "=head1 BUGS"残作業。
+
+    残作業としては詳細な説明をすることだが、、、未定なまま。
+
+AUTHOR
+    # "=head1 AUTHOR"著者名。
+
+    asakunotomohiro
+
+COPYRIGHT AND LICENSE
+    # "=head1 COPYRIGHT AND LICENSE"使用許可証。
+
+    copyright (c) 2024 asakunotomohiro
+
+    ライセンス内容：自由に使うのはかまわないが、改変後も必ずコピーライトを付けて公開すること。
+
+$
+```
+
+</details>
+
+PODを記述するときに、記述間違いがないかを確認するのが望ましい。  
+そのためのコマンドが`podchecker`として用意されている。  
+
+```terminal
+$ podchecker sample.pl
+sample.pl pod syntax OK.
+$
+```
+
 </details>
 
 
