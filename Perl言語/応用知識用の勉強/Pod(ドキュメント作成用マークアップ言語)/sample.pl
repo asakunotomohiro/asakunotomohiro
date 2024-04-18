@@ -16,13 +16,26 @@ say "Pod開始";
 
 # C<=head1 NAME>題名(このファイルについての説明)
 
+=for comment
+PODのなかに出力したくないコメントアウト部分は、この形式を使う。
+
 sample.pl - PODの利用勉強プログラム。
 
 =head1 SYNOPSIS
 
 # C<=head1 SYNOPSIS>簡易説明。
 
-PODを利用するための簡易プログラム。
+=begin text
+
+PODを利用するための簡易プログラム(テキスト表記)。
+
+=end text
+
+=begin html
+
+<strong>PODを利用するための簡易プログラム(HTML表記)。</strong>
+
+=end html
 
 =head1 DESCRIPTION
 
