@@ -155,6 +155,7 @@ $
 基礎知識5種類に納められない範囲の勉強に手を広げる。  
 
 * [応用知識](#appliedknowledge)  
+  * [ ] [Pod(ドキュメント作成用マークアップ言語)](#practicalusepodmarkup)  
   * [ ] [整形・フォーマッタ](#practicalusefmtTidy)  
   * [ ] [ポインタ・リファレンス](#practicalusePointer)  
     * [x] リファレンス  
@@ -3171,6 +3172,7 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 
 <a name="appliedknowledgeContents"></a>
 * 応用部分  
+  * [Pod(ドキュメント作成用マークアップ言語)](#practicalusepodmarkup)  
   * [整形・フォーマッタ](#practicalusefmtTidy)  
   * [リファレンス](#practicalusePointer)  
   * [ハッシュ(連想配列)](#practicaluseHash)  
@@ -5022,6 +5024,162 @@ for (1..1000000) {
 **760493回目**直後にキー入力を行い、**760500回目**直後に反応した。  
 
 [応用知識の目次に戻る](#appliedknowledgeContents)  
+
+</details>
+
+
+<a name="practicalusepodmarkup"></a>
+<details><summary>応用知識-Pod(ドキュメント作成用マークアップ言語)</summary>
+
+### Pod(ドキュメント作成用マークアップ言語)
+[Pod](https://perldoc.jp/docs/perl/5.38.0/perlpod.pod)とは、Perl・Perlプログラム・Perlモジュールのためのドキュメントを簡単に作成するためのマークアップ言語。  
+
+~~マークダウンに似た感じだろうか~~。  
+
+以下、コマンド段落だが、その右側にマークダウン記法を載せ・・・たい。
+```perl
+=pod	←☆POD記法が始まることを示す。
+=head1 [Heading Text]	←☆#のこと(マークダウン記法)。
+=head2 [Heading Text]	←☆##のこと(マークダウン記法)。
+=head3 [Heading Text]	←☆###のこと(マークダウン記法)。
+=head4 [Heading Text]	←☆####のこと(マークダウン記法)。
+=head5 [Heading Text]	←☆#####のこと(マークダウン記法)。
+=head6 [Heading Text]	←☆######のこと(マークダウン記法)。
+=over [indentlevel]	←☆*や1.のこと(マークダウン記法)の開始(引数に以下のitemで使うフォーマッタを指定する)。
+=item [stuff]	←☆フォーマッティングコードの指定。
+=back	←☆*や1.(上記over)の終了。
+=begin [format]	←☆```のこと(マークダウン記法)開始。そして、roff・man・latex・tex・text・htmlのみ指定ができる(前後に空行必須)。
+=end [format]	←☆```のこと(マークダウン記法)終了(前後に空行必須)。
+=for [format text...]	←☆1行で```perl```を完結する(マークダウン記法)。
+=encoding [type]	←☆文字コード指定(ファイル全域に影響する)。
+=cut	←☆POD記法が終わることを示す(前後に空行が必要)。
+```
+題名(`=head`)に日本語を使う場合、`=encoding`に**utf-8**を指定する必要がある。  
+over(インデント開始)とback(インデント終了)は対で使う(インデント個数を指定する必要がある)。
+また、itemは、overの直後に宣言するのが一般であり、最初のitemで宣言したことを一貫すること。  
+beginとendは対のように使うこと(制限があるとはいえ、フォーマット変換切り替え)。
+そのため、フォーマットによっては、表や画像を配置することが可能になる。  
+また、その1行版がfor(`=for フォーマット テキスト`)にあたる。  
+
+実際に変換させるコマンド：`perldoc sample.pl`  
+ただし、標準出力するだけであり、ファイル出力は別途必要。  
+また、HTMLへの変換も別コマンド(`pod2html`)を使う必要がある。  
+
+* 題名  
+  * `=head??`の前後には空行が必須。  
+  * **??**には、1から4を指定することで、見出しとして扱われる。  
+  * 5と6は？  
+    古いバージョンでは未対応なようだ。  
+
+* 箇条書き  
+  * `=over [インデントサイズ]`箇条書き開始。  
+  * `=item [印]`箇条書きの先頭につける印(数字を付けた場合は順序有りの箇条書きになる)。  
+    ただし、順序有無は統一すべきであり、混在は**不可**。  
+  * `Z<>`空行。  
+  * `=bacck`箇条書き終了。  
+
+* 文字装飾  
+  * `B<[太字にする文字列]>`括弧内の文字を太字にする。  
+  * `I<[斜体にする文字列]>`括弧内の文字を斜体にする。  
+  * `C<[コードにする文字列]>`括弧内の文字をコードにする(関数名などのソースコードの一部を説明するために使う)。  
+  * `L<[PODへのリンク]>`括弧内のPODをリンク扱いする。  
+  * `L<[文字列]|[URL]>`括弧内の左側にリンク表記の文字列を表し、右側にURLを記載する。  
+
+* 見出しレベル1の項目。  
+  基本は、以下の順番(使用例の次にレベル2の見出しを付けてプログラムへの説明を加え、他リンク以降はファイル末尾に記載する)。  
+  1. NAME  
+     * プログラム・ライブラリ・その他などの名前。  
+  1. SYNOPSIS  
+     * 使い方の簡易説明。  
+  1. DESCRIPTION  
+     * 使い方の詳細説明。  
+  1. EXAMPLES  
+     * 使用例。  
+  1. SEE ALSO  
+     * 参考文献？  
+  1. BUGS  
+     * 残作業。  
+  1. AUTHOR  
+     * 著者名<連絡先>。  
+  1. LICENSE  
+     * 本ファイルの使用許可証。  
+
+<details><summary>実際のPOD生成</summary>
+
+```terminal
+$ perldoc sample.pl | cat
+NAME
+    # "=head1 NAME"題名(このファイルについての説明)
+
+    sample.pl - PODの利用勉強プログラム。
+
+SYNOPSIS
+    # "=head1 SYNOPSIS"簡易説明。
+
+PODを利用するための簡易プログラム(テキスト表記)。
+DESCRIPTION
+    # "=head1 DESCRIPTION"詳細説明。
+
+    本ファイル(簡易プログラム)にPODを埋め込み、どのような使い方をするのが一般的なのかを示すためのプログラムとして作成した。
+    ※プログラムそのものは無意味なものになっている。
+
+EXAMPLES
+    # "=head1 EXAMPLES"使用例。
+
+    本ファイルが例であり、PODで変換して確認するよりは、プログラムファイルとして開くのがいいだろう。
+
+  asakunoPod()
+            asakunoPod($arg1)
+
+    この関数は、引数$arg1に<>記号を挟んで出力する。
+
+    1. $arg1 - <>で挟むための引数。
+
+  asakunoNotPod()
+            asakunoNotPod($arg1, $arg2)
+
+    この関数は、引数に{}記号を挟んで出力する。
+
+    1. $arg1 - {}で挟むための引数1つ目。
+    2. $arg2 - {}で挟むための引数2つ目。
+
+SEE ALSO
+    # "=head1 SEE ALSO"他リンク。
+
+    公式PerlPOD解説ページ <https://perldoc.jp/docs/perl/5.38.0/perlpod.pod>
+
+BUGS
+    # "=head1 BUGS"残作業。
+
+    残作業としては詳細な説明をすることだが、、、未定なまま。
+
+AUTHOR
+    # "=head1 AUTHOR"著者名。
+
+    asakunotomohiro
+
+COPYRIGHT AND LICENSE
+    # "=head1 COPYRIGHT AND LICENSE"使用許可証。
+
+    copyright (c) 2024 asakunotomohiro
+
+    ライセンス内容：自由に使うのはかまわないが、改変後も必ずコピーライトを付けて公開すること。
+
+$
+```
+
+</details>
+
+PODを記述するときに、記述間違いがないかを確認するのが望ましい。  
+そのためのコマンドが`podchecker`として用意されている。  
+
+```terminal
+$ podchecker sample.pl
+sample.pl pod syntax OK.
+$
+```
+
+また、変換にHTML化・MANページ化・LaTeX化などが選べる。  
 
 </details>
 
