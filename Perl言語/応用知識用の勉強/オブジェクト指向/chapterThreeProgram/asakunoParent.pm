@@ -46,8 +46,25 @@ use vars '$AUTOLOAD';	# strictの検査対象外。
 		$_count
 	}
 	my $_incrementCount = sub {
-		# クロージャにより、関数の存在を隠蔽している。
+		# クロージャにより、関数の存在を隠蔽している(隠蔽できているとは思っていない)。
 		++$_count
+	};
+
+	my $_decrementCount = sub {
+		# クロージャにより、関数の存在を隠蔽している。
+		$_count--;
+		say '_decrementCount', $_count;
+	};
+
+	sub release{
+		$_count--;
+		my $self = shift;
+		$self = ref($self) || $self;
+		$self->DESTROY();
+		undef $self;	# 破棄。	←☆無駄な処理(やりたいことは実態となったオブジェクトであり、クラス名ではない・・・と思っている)。
+				# 本来は、undefで破棄できるのだが、確実に手動で破棄させる方法は用意されていない。
+#		say 'release', $_count, $self;
+#		'破棄失敗';
 	};
 
 	sub new() {
@@ -57,6 +74,11 @@ use vars '$AUTOLOAD';	# strictの検査対象外。
 
 		# インスタンス生成。
 		bless \%hash, $self;
+	}
+
+	sub DESTROY() {	#	←☆単体で呼ばないような関数の説明書が必須になるだろう。
+		say 'say';
+#		$_decrementCount->();	#	←☆呼び出され、実行されるのだが、なぜか減らない(破棄は、実装依存のようで、確実に実行される保証がないようだ)。
 	}
 }
 

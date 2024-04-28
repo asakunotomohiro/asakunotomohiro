@@ -8,14 +8,14 @@ my @asakuno = qw( 朝来野 智博 朝来野智博 );
 
 say "オブジェクト指向プログラミング(子)-オブジェクト(インスタンス)ver3.plから参照される。";
 
-use Carp;
+use Carp 'verbose';
 #BEGIN { push @INC, "."; };
 #use asakunoParent;
 #use parent -norequire, 'asakunoParent';	# 継承作業(norequireオプション付きでは継承失敗)。
 use parent 'asakunoParent';	# 継承作業。
 #use parent -norequire, 'asakunoParent';	# 継承作業(子クラスにnewメソッドを追加していないことが原因で利用失敗していた。そう思っていたが、違った。すでに親クラスが読み込まれていた場合に限って、有効なオプションだった。読み込まれていない場合、同時に読み込む必要があるため、オプション付きでは失敗する)。
 #our @ISA = qw( chapterThreeProgram );	# 継承作業(指定あっているのか？とりあえず、コメントアウト)。
-#our @ISA = qw( asakunoParent );	# 継承作業(完全に失敗な用だ)。
+#our @ISA = qw( asakunoParent );	# 継承作業(完全に失敗なようだ)。
 
 sub new() {
 #	my $self = shift;
@@ -29,6 +29,8 @@ sub new() {
 }
 
 sub DESTROY() {
+	my $self = shift;
+	$self->SUPER::DESTROY();
 	say 'プログラム終了。';
 }
 
