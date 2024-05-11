@@ -11803,12 +11803,7 @@ $
 
 以下、検証用のPerlプログラム。
 ```perl
-use utf8;
-use v5.24;
-use strict;
-use warnings;
 #err	use LWP::UserAgent;
-binmode STDOUT, ':encoding(UTF-8)';
 
 # モジュールが導入されているか確認する。
 my $module_name = "Text::Balanced";
@@ -11816,11 +11811,27 @@ my $module_name = "Text::Balanced";
 # 指定されたモジュールをロードしてエラーが発生した場合には、モジュールが存在しないと判断します
 eval "use $module_name";
 if ($@) {
-    print "モジュール('$module_name')未導入。\n";
+	print "モジュール('$module_name')未導入。\n";
 } else {
-    print "モジュール('$module_name')導入済み。\n";
+	print "モジュール('$module_name')導入済み。\n";
 }
 ```
+出力結果：`モジュール('Text::Balanced')導入済み。`  
+
+以下、未導入モジュール時のプログラム。
+```perl
+# モジュールが導入されているか確認する。
+my $module_name = "Term::ReadLine::Perl";
+
+# 指定されたモジュールをロードしてエラーが発生した場合には、モジュールが存在しないと判断します
+eval "use $module_name";
+if ($@) {
+	print "モジュール('$module_name')未導入。\n";
+} else {
+	print "モジュール('$module_name')導入済み。\n";
+}
+```
+出力結果：`モジュール('Term::ReadLine::Perl')未導入。`  
 
 </details>
 
