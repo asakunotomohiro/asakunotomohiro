@@ -11722,6 +11722,7 @@ say %{*$hoge}{3};	# 3hoge
   * [CPANでのモジュールインストール](#practicalusecpan_install)  
   * [CPANそのもののアップグレード](#practicalusecpan_cpanupgrade)  
   * [CPAN経由モジュールのアップデート](#practicalusecpan_update)  
+  * [CPANでのモジュールアンインストール](#practicalusecpan_uninstall)  
 
 <a name="practicalusecpan_install"></a>
 #### CPANからモジュールのインストール方法。
@@ -11888,6 +11889,35 @@ $ date
 $
 ```
 [インストール](#practicalusecpan_install)方法と同じ(`cpanm <モジュール>`)。  
+
+[応用知識の目次に戻る](#appliedknowledgeContents)  
+
+<a name="practicalusecpan_uninstall"></a>
+#### CPANからモジュールのアンインストール方法。
+
+<details><summary>アンインストール失敗</summary>
+
+```terminal
+$ perl -MCPAN -e shell
+Terminal does not support AddHistory.
+
+To fix that, maybe try>  install Term::ReadLine::Perl
+
+
+cpan shell -- CPAN exploration and modules installation (v2.36)
+Enter 'h' for help.
+
+cpan[1]> uninstall Text::Balanced
+Unknown shell command 'uninstall'. Type ? for help.
+
+cpan[2]> q
+Terminal does not support GetHistory.
+Lockfile removed.
+$
+```
+そんなコマンドないと言われてしまった。  
+
+</details>
 
 [応用知識の目次に戻る](#appliedknowledgeContents)  
 
