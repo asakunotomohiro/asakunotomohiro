@@ -11809,7 +11809,7 @@ $
 my $module_name = "Text::Balanced";
 
 # 指定されたモジュールをロードしてエラーが発生した場合には、モジュールが存在しないと判断します
-eval "use $module_name";
+eval "use $module_name qw(extract_bracketed)";
 if ($@) {
 	print "モジュール('$module_name')未導入。\n";
 } else {
