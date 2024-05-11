@@ -11895,7 +11895,7 @@ $
 <a name="practicalusecpan_uninstall"></a>
 #### CPANからモジュールのアンインストール方法。
 
-<details><summary>アンインストール失敗</summary>
+<details><summary>cpanでのアンインストール失敗</summary>
 
 ```terminal
 $ perl -MCPAN -e shell
@@ -11916,6 +11916,48 @@ Lockfile removed.
 $
 ```
 そんなコマンドないと言われてしまった。  
+
+</details>
+
+<details><summary>cpanmでのアンインストール失敗</summary>
+
+```terminal
+$ cpan
+Loading internal logger. Log::Log4perl recommended for better logging
+Terminal does not support AddHistory.
+
+To fix that, maybe try>  install Term::ReadLine::Perl
+
+
+cpan shell -- CPAN exploration and modules installation (v2.36)
+Enter 'h' for help.
+
+cpan[1]> i Text::Balanced
+Reading '/Users/asakunotomohiro/.cpan/Metadata'
+  Database was generated on Sat, 11 May 2024 12:52:42 GMT
+Module id = Text::Balanced
+    CPAN_USERID  SHAY (Steve Hay <shay@cpan.org>)
+    CPAN_VERSION 2.06
+    CPAN_FILE    S/SH/SHAY/Text-Balanced-2.06.tar.gz
+    UPLOAD_DATE  2022-06-05
+    MANPAGE      Text::Balanced - Extract delimited text sequences from strings.
+    INST_FILE    /opt/homebrew/opt/perl/lib/perl5/5.38/Text/Balanced.pm
+    INST_VERSION 2.06
+
+
+cpan[2]> q
+Terminal does not support GetHistory.
+Lockfile removed.
+$ cpanm -L local -U Text::Balanced
+! Text::Balanced is not found in the following directories and can't be uninstalled.
+
+  /Users/asakunotomohiro/local/lib/perl5/darwin-thread-multi-2level  	←☆なぜ上記とPathが異なる？
+  /Users/asakunotomohiro/local/lib/perl5
+
+$
+```
+cpanとcpanmは互換性がない？  
+cpanmを使う方がいいようだな。  
 
 </details>
 
