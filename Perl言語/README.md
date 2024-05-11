@@ -11716,9 +11716,12 @@ say %{*$hoge}{3};	# 3hoge
 [meta-CPAN](https://metacpan.org)というのもある。  
 また、サンプルスクリプトなどもあるようだ。  
 
+私は**cpan**コマンドを使っていたが、**cpanm**の方がよかったのか？  
+
 * 目次  
   * [CPANでのモジュールインストール](#practicalusecpan_install)  
   * [CPANそのもののアップグレード](#practicalusecpan_cpanupgrade)  
+  * [CPAN経由モジュールのアップデート](#practicalusecpan_update)  
 
 <a name="practicalusecpan_install"></a>
 #### CPANからモジュールのインストール方法。
@@ -11774,7 +11777,7 @@ $
 以下、モジュールインストール。
 ```terminal
 $ perl -MCPAN -e shell
-Terminal does not support AddHistory.
+Terminal does not support AddHistory.	←☆これは何？
 
 To fix that, maybe try>  install Term::ReadLine::Perl
 
@@ -11818,11 +11821,40 @@ $ date
 $
 ```
 本当にアップグレードできたのか？  
-正確には最新版になっているのか？  
+この表記は新規インストールじゃないのか？  
 
 
 [応用知識の目次に戻る](#appliedknowledgeContents)  
 
+<a name="practicalusecpan_update"></a>
+#### CPANからのモジュールをアップデート。
+
+以下、アップデート方法。
+```terminal
+$ perl -MCPAN -e shell
+Terminal does not support AddHistory.
+
+To fix that, maybe try>  install Term::ReadLine::Perl
+
+
+cpan shell -- CPAN exploration and modules installation (v2.36)
+Enter 'h' for help.
+
+cpan[1]> upgrade Text::Balanced
+Reading '/Users/asakunotomohiro/.cpan/Metadata'
+  Database was generated on Sat, 11 May 2024 12:52:42 GMT
+All modules are up to date for Text::Balanced
+
+cpan[2]> q
+Terminal does not support GetHistory.
+Lockfile removed.
+$ date
+2024年 5月11日 土曜日 23時47分03秒 JST
+$
+```
+[インストール](#practicalusecpan_install)方法と同じ(`cpanm <モジュール>`)。  
+
+[応用知識の目次に戻る](#appliedknowledgeContents)  
 
 </details>
 
