@@ -11716,7 +11716,10 @@ say %{*$hoge}{3};	# 3hoge
 [meta-CPAN](https://metacpan.org)というのもある。  
 また、サンプルスクリプトなどもあるようだ。  
 
+* 目次  
+  * [CPANでのモジュールインストール](#practicalusecpan_install)  
 
+<a name="practicalusecpan_install"></a>
 #### CPANからモジュールのインストール方法。
 CPAN.pmモジュール利用が一般的らしい。  
 
@@ -11792,6 +11795,86 @@ $
 インストール失敗。  
 これを`use`する？  
 手作業でのインストールは大変とのこと。  
+
+[応用知識の目次に戻る](#appliedknowledgeContents)  
+
+<a name="practicalusecpan_cpanupgrade"></a>
+#### CPANそのもののアップグレード
+モジュールの管理ツール(CPAN)のアップグレード方法について。  
+
+<details><summary>cpanのヘルプ表示</summary>
+
+```terminal
+$ perlbrew
+Usage:
+    perlbrew command syntax:
+
+        perlbrew <command> [options] [arguments]
+
+    Commands:
+
+        init           Initialize perlbrew environment.
+        info           Show useful information about the perlbrew installation
+
+        install        Install perl
+        uninstall      Uninstall the given installation
+        available      List perls available to install
+        lib            Manage local::lib directories.
+        alias          Give perl installations a new name
+        upgrade-perl   Upgrade the current perl
+
+        list           List perl installations
+        use            Use the specified perl in current shell
+        off            Turn off perlbrew in current shell
+        switch         Permanently use the specified perl as default
+        switch-off     Permanently turn off perlbrew (revert to system perl)
+        exec           exec programs with specified perl environments.
+        clone-modules  re-installs all CPAN modules from one installation to another
+
+        self-install       Install perlbrew itself under PERLBREW_ROOT/bin
+        self-upgrade       Upgrade perlbrew itself.	←☆今回はコレ。
+
+        install-patchperl  Install patchperl
+        install-cpanm      Install cpanm, a friendly companion.
+        install-cpm        Install cpm, a faster but still friendly companion.
+        install-multiple   Install multiple versions and flavors of perl
+
+        download       Download the specified perl distribution tarball.
+        clean          Purge tarballs and build directories
+        version        Display version
+        help           Read more detailed instructions
+
+    Generic command options:
+
+        -q --quiet     Be quiet on informative output message.
+        -v --verbose   Tell me more about it.
+
+    See `perlbrew help` for the full documentation of perlbrew, or
+
+    See `perlbrew help <command>` for detail description of the command.
+
+$ perlbrew --version
+/Users/asakunotomohiro/perl5/perlbrew/bin/perlbrew  - App::perlbrew/0.98
+$
+$ brew list | grep perl
+(standard input):95:perl
+$
+```
+
+</details>
+
+以下、アップグレード実施。
+```terminal
+$ perlbrew self-upgrade
+Upgrading from 0.96 to 0.98
+perlbrew is installed: ~/perl5/perlbrew/bin/perlbrew
+
+perlbrew root (~/perl5/perlbrew) is initialized.
+$
+```
+本当にアップグレードできたのか？  
+正確には最新版になっているのか？  
+
 
 [応用知識の目次に戻る](#appliedknowledgeContents)  
 
