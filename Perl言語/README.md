@@ -11795,10 +11795,34 @@ Terminal does not support GetHistory.
 Lockfile removed.
 $
 ```
-~~簡単に終わったが、インストールしたことをどのように検証すればいいのだろう。~~  
-インストール失敗。  
-これを`use`する？  
-手作業でのインストールは大変とのこと。  
+簡単に終わった~~が、インストールしたことをどのように検証すればいいのだろう~~。  
+~~インストール失敗~~。  
+
+<a name="practicalusecpan_verification"></a>
+<details><summary>モジュール導入済みの確認方法</summary>
+
+以下、検証用のPerlプログラム。
+```perl
+use utf8;
+use v5.24;
+use strict;
+use warnings;
+#err	use LWP::UserAgent;
+binmode STDOUT, ':encoding(UTF-8)';
+
+# モジュールが導入されているか確認する。
+my $module_name = "Text::Balanced";
+
+# 指定されたモジュールをロードしてエラーが発生した場合には、モジュールが存在しないと判断します
+eval "use $module_name";
+if ($@) {
+    print "モジュール('$module_name')未導入。\n";
+} else {
+    print "モジュール('$module_name')導入済み。\n";
+}
+```
+
+</details>
 
 [応用知識の目次に戻る](#appliedknowledgeContents)  
 
