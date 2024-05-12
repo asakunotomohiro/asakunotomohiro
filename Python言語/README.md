@@ -3140,6 +3140,19 @@ $
 <a name="practicalusecpanm_install"></a>
 #### pipxからモジュールのインストール方法。
 
+以下、実際のインストール作業。
+```terminal
+$ pipx install openai
+  installed package openai 1.28.1, installed using Python 3.12.3
+  These apps are now globally available
+    - openai
+⚠️  Note: '/Users/asakunotomohiro/.local/bin' is not on your PATH environment variable. These apps will not be globally accessible until your PATH is updated. Run `pipx ensurepath` to
+    automatically add it, or manually modify your PATH in your shell's config file (i.e. ~/.bashrc).
+done! ✨ 🌟 ✨
+$
+```
+このままでは使えないため、環境変数にPathを設定する必要があるとのこと。  
+
 <details><summary>インストール失敗。</summary>
 
 以下、実際のインストール作業。
