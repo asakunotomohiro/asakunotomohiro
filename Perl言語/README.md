@@ -11776,10 +11776,39 @@ $
 [応用知識の目次に戻る](#appliedknowledgeContents)  
 
 
-<a name="practicalusecpanm_cpanupgrade"></a>
-#### CPANMからのモジュールをアップデート。
+<a name="practicalusecpan_update"></a>
+#### CPANからのモジュールをアップデート。
 
 以下、アップデート方法。
+```terminal
+$ cpanm LWP::UserAgent	←☆何も考えずにモジュール名を指定することで、最新版を取得するようだ。
+LWP::UserAgent is up to date. (6.77)
+$
+```
+
+<details><summary>ちなみに、インストールし直し。</summary>
+
+アップデートをするはずが、何を勘違いしたのか、アンインストールを先にしてしまった。  
+そのため、アップデートを試すためにインストールしたのだが、1回目のインストールより、2回目のインストールの方がログの出方が少ないため、まだ何かしら残骸が端末に残ったままなのを予想している。  
+
+以下、インストール実施(2回目)。
+```terminal
+$ cpanm LWP::UserAgent
+--> Working on LWP::UserAgent
+Fetching http://www.cpan.org/authors/id/O/OA/OALDERS/libwww-perl-6.77.tar.gz ... OK
+Configuring libwww-perl-6.77 ... OK
+Building and testing libwww-perl-6.77 ... OK
+Successfully installed libwww-perl-6.77
+1 distribution installed
+$
+```
+
+</details>
+
+<a name="practicalusecpanm_uninstall"></a>
+#### CPANMからモジュールのアンインストール方法。
+
+以下、アンインストール方法。
 ```terminal
 $ cpanm --uninstall LWP::UserAgent
 LWP::UserAgent contains the following files:
