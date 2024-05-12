@@ -3153,6 +3153,20 @@ $
 ```
 このままでは使えないため、環境変数にPathを設定する必要があるとのこと。  
 
+以下、環境ファイルにPathを追加。
+```terminal
+$ pipx ensurepath
+Success! Added /Users/asakunotomohiro/.local/bin to the PATH environment variable.
+
+Consider adding shell completions for pipx. Run 'pipx completions' for instructions.
+
+You will need to open a new terminal or re-login for the PATH changes to take effect.
+
+Otherwise pipx is ready to go! ✨ 🌟 ✨
+$
+```
+読み込んでくれないぞ？  
+
 <details><summary>インストール失敗。</summary>
 
 以下、実際のインストール作業。
