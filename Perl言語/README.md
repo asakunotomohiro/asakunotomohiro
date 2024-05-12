@@ -11743,6 +11743,214 @@ Successfully installed libwww-perl-6.77
 18 distributions installed
 $
 ```
+インストールができない場合、30分間接続を試みるが、それでも失敗するようならばタイムアウトとして終了する。  
+`! Timed out (> 1800s). Use --verbose to retry.`  
+
+
+<details><summary>手動インストール</summary>
+
+    $ wget2 http://www.cpan.org/authors/id/O/OA/OALDERS/LWP-Protocol-https-6.14.tar.gz	←☆取得。
+    LWP-Protocol-https-6 100% [=============================================================================================================================================>]   32.92K    --.-KB/s
+                              [Files: 1  Bytes: 32.92K [272.09KB/s] Redirects: 0  Todo: 0  Errors: 0                                                                         ]
+    $ ll LWP-Protocol-https-6.14.tar.gz
+    -rw-r--r--  1 asakunotomohiro  staff  33714  3 11 10:09 LWP-Protocol-https-6.14.tar.gz
+    $ tar -xvf LWP-Protocol-https-6.14.tar.gz	←☆解凍。
+    x LWP-Protocol-https-6.14/
+    x LWP-Protocol-https-6.14/perlcriticrc
+    x LWP-Protocol-https-6.14/tidyall.ini
+    x LWP-Protocol-https-6.14/t/
+    x LWP-Protocol-https-6.14/t/diag.t
+    x LWP-Protocol-https-6.14/t/https_proxy.t
+    x LWP-Protocol-https-6.14/t/00-report-prereqs.dd
+    x LWP-Protocol-https-6.14/t/00-report-prereqs.t
+    x LWP-Protocol-https-6.14/t/example.t
+    x LWP-Protocol-https-6.14/LICENSE
+    x LWP-Protocol-https-6.14/MANIFEST
+    x LWP-Protocol-https-6.14/perltidyrc
+    x LWP-Protocol-https-6.14/Makefile.PL
+    x LWP-Protocol-https-6.14/dist.ini
+    x LWP-Protocol-https-6.14/CONTRIBUTING.md
+    x LWP-Protocol-https-6.14/cpanfile
+    x LWP-Protocol-https-6.14/META.json
+    x LWP-Protocol-https-6.14/Install
+    x LWP-Protocol-https-6.14/xt/
+    x LWP-Protocol-https-6.14/xt/author/
+    x LWP-Protocol-https-6.14/xt/author/portability.t
+    x LWP-Protocol-https-6.14/xt/author/minimum-version.t
+    x LWP-Protocol-https-6.14/xt/author/distmeta.t
+    x LWP-Protocol-https-6.14/xt/author/kwalitee.t
+    x LWP-Protocol-https-6.14/xt/author/00-compile.t
+    x LWP-Protocol-https-6.14/xt/author/pod-coverage.t
+    x LWP-Protocol-https-6.14/xt/author/pod-spell.t
+    x LWP-Protocol-https-6.14/xt/author/pod-syntax.t
+    x LWP-Protocol-https-6.14/xt/author/clean-namespaces.t
+    x LWP-Protocol-https-6.14/xt/author/mojibake.t
+    x LWP-Protocol-https-6.14/xt/author/test-version.t
+    x LWP-Protocol-https-6.14/xt/author/eol.t
+    x LWP-Protocol-https-6.14/META.yml
+    x LWP-Protocol-https-6.14/lib/
+    x LWP-Protocol-https-6.14/lib/LWP/
+    x LWP-Protocol-https-6.14/lib/LWP/Protocol/
+    x LWP-Protocol-https-6.14/lib/LWP/Protocol/https.pm
+    x LWP-Protocol-https-6.14/Changes
+    $ cd LWP-Protocol-https-6.14
+    $ perl Makefile.PL	←☆これは何？
+    Checking if your kit is complete...
+    Looks good
+    Warning: prerequisite IO::Socket::SSL 1.970 not found.
+    Warning: prerequisite IO::Socket::SSL::Utils 0 not found.
+    Generating a Unix-style Makefile
+    Writing Makefile for LWP::Protocol::https
+    Writing MYMETA.yml and MYMETA.json
+    $ make	←☆準備？
+    cp lib/LWP/Protocol/https.pm blib/lib/LWP/Protocol/https.pm
+    Manifying 1 pod document
+    $ make test	←☆何のテスト？
+    PERL_DL_NONLAZY=1 "/opt/homebrew/Cellar/perl/5.38.2_1/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+    t/00-report-prereqs.t .. #
+    # Versions for all modules listed in MYMETA.json (including optional ones):
+    #
+    # === Configure Requires ===
+    #
+    #     Module                  Want     Have
+    #     ------------------- -------- --------
+    #     ExtUtils::MakeMaker      any     7.70
+    #     perl                5.008001 5.038002
+    #
+    # === Configure Suggests ===
+    #
+    #     Module      Want Have
+    #     -------- ------- ----
+    #     JSON::PP 2.27300 4.16
+    #
+    # === Build Requires ===
+    #
+    #     Module              Want Have
+    #     ------------------- ---- ----
+    #     ExtUtils::MakeMaker  any 7.70
+    #
+    # === Test Requires ===
+    #
+    #     Module                     Want     Have
+    #     ---------------------- -------- --------
+    #     ExtUtils::MakeMaker         any     7.70
+    #     File::Spec                  any     3.88
+    #     File::Temp                  any   0.2311
+    #     IO::Select                  any     1.55
+    #     IO::Socket::INET            any     1.55
+    #     IO::Socket::SSL           1.970  missing
+    #     IO::Socket::SSL::Utils      any  missing
+    #     LWP::UserAgent             6.06     6.77
+    #     Socket                      any    2.038
+    #     Test::More                 0.96 1.302199
+    #     Test::Needs            0.002010 0.002010
+    #     Test::RequiresInternet      any     0.05
+    #     perl                   5.008001 5.038002
+    #     warnings                    any     1.65
+    #
+    # === Test Recommends ===
+    #
+    #     Module         Want     Have
+    #     ---------- -------- --------
+    #     CPAN::Meta 2.120900 2.150010
+    #
+    # === Runtime Requires ===
+    #
+    #     Module                  Want     Have
+    #     ------------------- -------- --------
+    #     IO::Socket::SSL        1.970  missing
+    #     LWP::Protocol::http      any     6.77
+    #     LWP::UserAgent          6.06     6.77
+    #     Net::HTTPS                 6     6.23
+    #     base                     any     2.27
+    #     perl                5.008001 5.038002
+    #     strict                   any     1.12
+    #
+    # === Other Modules ===
+    #
+    #     Module      Have
+    #     ----------- ----
+    #     Net::SSLeay 1.94
+    #
+    t/00-report-prereqs.t .. 1/1 #
+    # *** WARNING WARNING WARNING WARNING WARNING WARNING WARNING WARNING ***	←☆インストール前提モジュールだったのか？
+    #
+    # The following REQUIRED prerequisites were not satisfied:
+    #
+    # IO::Socket::SSL is not installed (version '1.970' required)
+    # IO::Socket::SSL::Utils is not installed (any version required)
+    # IO::Socket::SSL is not installed (version '1.970' required)
+    #
+    t/00-report-prereqs.t .. ok
+    t/diag.t ............... Can't locate IO/Socket/SSL.pm in @INC (you may need to install the IO::Socket::SSL module) (@INC entries checked: /Users/asakunotomohiro/LWP-Protocol-https-6.14/blib/lib /Users/asakunotomohiro/LWP-Protocol-https-6.14/blib/arch /opt/homebrew/opt/perl/lib/perl5/site_perl/5.38/darwin-thread-multi-2level /opt/homebrew/opt/perl/lib/perl5/site_perl/5.38 /opt/homebrew/opt/perl/lib/perl5/5.38/darwin-thread-multi-2level /opt/homebrew/opt/perl/lib/perl5/5.38 /opt/homebrew/lib/perl5/site_perl/5.38 .) at t/diag.t line 8.
+    BEGIN failed--compilation aborted at t/diag.t line 8.
+    t/diag.t ............... Dubious, test returned 2 (wstat 512, 0x200)
+    No subtests run
+    t/example.t ............
+        #   Failed test 'success status'
+        #   at t/example.t line 19.
+
+        #   Failed test 'have header Client-SSL-Socket-Class'
+        #   at t/example.t line 29.
+
+        #   Failed test 'have header Client-SSL-Cipher'
+        #   at t/example.t line 44.
+
+        #   Failed test 'found expected document content'
+        #   at t/example.t line 46.
+        #                   'LWP will support https URLs if the LWP::Protocol::https module
+        # is installed.
+        # '
+        #     doesn't match '(?^:Example Domain)'
+        # Looks like you failed 4 tests of 6.
+    t/example.t ............ 1/2
+#   Failed test 'Request GET https://www.example.com'
+#   at t/example.t line 47.
+
+        #   Failed test 'success status'
+        #   at t/example.t line 54.
+        # Looks like you failed 1 test of 2.
+
+    #   Failed test 'Check for warnings from GET https://www.example.com (RT #81948)'
+    #   at t/example.t line 57.
+    # Looks like you failed 2 tests of 2.
+    t/example.t ............ Dubious, test returned 2 (wstat 512, 0x200)
+    Failed 2/2 subtests
+    t/https_proxy.t ........ Can't locate IO/Socket/SSL.pm in @INC (you may need to install the IO::Socket::SSL module) (@INC entries checked: /Users/asakunotomohiro/LWP-Protocol-https-6.14/blib/lib /Users/asakunotomohiro/LWP-Protocol-https-6.14/blib/arch /opt/homebrew/opt/perl/lib/perl5/site_perl/5.38/darwin-thread-multi-2level /opt/homebrew/opt/perl/lib/perl5/site_perl/5.38 /opt/homebrew/opt/perl/lib/perl5/5.38/darwin-thread-multi-2level /opt/homebrew/opt/perl/lib/perl5/5.38 /opt/homebrew/lib/perl5/site_perl/5.38 .) at /opt/homebrew/opt/perl/lib/perl5/site_perl/5.38/Net/HTTPS.pm line 25.
+    Can't locate Net/SSL.pm in @INC (you may need to install the Net::SSL module) (@INC entries checked: /Users/asakunotomohiro/LWP-Protocol-https-6.14/blib/lib /Users/asakunotomohiro/LWP-Protocol-https-6.14/blib/arch /opt/homebrew/opt/perl/lib/perl5/site_perl/5.38/darwin-thread-multi-2level /opt/homebrew/opt/perl/lib/perl5/site_perl/5.38 /opt/homebrew/opt/perl/lib/perl5/5.38/darwin-thread-multi-2level /opt/homebrew/opt/perl/lib/perl5/5.38 /opt/homebrew/lib/perl5/site_perl/5.38 .) at /opt/homebrew/opt/perl/lib/perl5/site_perl/5.38/Net/HTTPS.pm line 29.
+    Compilation failed in require at /Users/asakunotomohiro/LWP-Protocol-https-6.14/blib/lib/LWP/Protocol/https.pm line 9.
+    Compilation failed in require at t/https_proxy.t line 14.
+    BEGIN failed--compilation aborted at t/https_proxy.t line 14.
+    t/https_proxy.t ........ Dubious, test returned 2 (wstat 512, 0x200)
+    No subtests run
+
+    Test Summary Report
+    -------------------
+    t/diag.t             (Wstat: 512 (exited 2) Tests: 0 Failed: 0)
+      Non-zero exit status: 2
+      Parse errors: No plan found in TAP output
+    t/example.t          (Wstat: 512 (exited 2) Tests: 2 Failed: 2)
+      Failed tests:  1-2
+      Non-zero exit status: 2
+    t/https_proxy.t      (Wstat: 512 (exited 2) Tests: 0 Failed: 0)
+      Non-zero exit status: 2
+      Parse errors: No plan found in TAP output
+    Files=4, Tests=3,  0 wallclock secs ( 0.01 usr  0.01 sys +  0.22 cusr  0.04 csys =  0.28 CPU)
+    Result: FAIL
+    Failed 3/4 test programs. 2/3 subtests failed.
+    make: *** [test_dynamic] Error 2
+    $ make install	←☆インストール。
+    Manifying 1 pod document
+    Installing /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/https.pm
+    Installing /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::Protocol::https.3
+    Appending installation info to /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/5.38/darwin-thread-multi-2level/perllocal.pod
+    $ echo $?
+    0
+    $
+
+成功しているのに、認識してくれていないぞ？  
+
+</details>
 
 [応用知識の目次に戻る](#appliedknowledgeContents)  
 
