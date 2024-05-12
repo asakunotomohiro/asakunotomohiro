@@ -11776,6 +11776,118 @@ $
 [応用知識の目次に戻る](#appliedknowledgeContents)  
 
 
+<a name="practicalusecpanm_cpanupgrade"></a>
+#### CPANMからのモジュールをアップデート。
+
+以下、アップデート方法。
+```terminal
+$ cpanm --uninstall LWP::UserAgent
+LWP::UserAgent contains the following files:
+
+  /opt/homebrew/Cellar/perl/5.38.2_1/bin/lwp-download
+  /opt/homebrew/Cellar/perl/5.38.2_1/bin/lwp-dump
+  /opt/homebrew/Cellar/perl/5.38.2_1/bin/lwp-mirror
+  /opt/homebrew/Cellar/perl/5.38.2_1/bin/lwp-request
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Authen/Basic.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Authen/Digest.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Authen/Ntlm.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/ConnCache.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Debug.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Debug/TraceHTTP.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/DebugFile.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/MemberMixin.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/cpan.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/data.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/file.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/ftp.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/gopher.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/http.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/loopback.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/mailto.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/nntp.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/nogo.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/RobotUA.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Simple.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/UserAgent.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/lwpcook.pod
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/lwptut.pod
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man1/lwp-download.1
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man1/lwp-dump.1
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man1/lwp-mirror.1
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man1/lwp-request.1
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::Authen::Ntlm.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::ConnCache.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::Debug.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::MemberMixin.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::Protocol.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::RobotUA.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::Simple.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::UserAgent.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/lwpcook.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/lwptut.3
+
+Are you sure you want to uninstall LWP::UserAgent? [y] y
+
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/bin/lwp-download
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/bin/lwp-dump
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/bin/lwp-mirror
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/bin/lwp-request
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Authen/Basic.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Authen/Digest.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Authen/Ntlm.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/ConnCache.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Debug.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Debug/TraceHTTP.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/DebugFile.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/MemberMixin.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/cpan.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/data.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/file.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/ftp.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/gopher.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/http.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/loopback.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/mailto.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/nntp.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/nogo.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/RobotUA.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Simple.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/UserAgent.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/lwpcook.pod
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/lwptut.pod
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man1/lwp-download.1
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man1/lwp-dump.1
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man1/lwp-mirror.1
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man1/lwp-request.1
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::Authen::Ntlm.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::ConnCache.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::Debug.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::MemberMixin.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::Protocol.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::RobotUA.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::Simple.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::UserAgent.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/lwpcook.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/lwptut.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/darwin-thread-multi-2level/auto/LWP/.packlist
+
+Successfully uninstalled LWP::UserAgent
+$
+```
+よく分からないが、関係ない(指定していない)モジュールまで消していないか？  
+依存関係を巻き込んでの削除なのか・・・ありがた迷惑になるかな。  
+そんなことはないのか、もし、消さないモジュールが必要としている場合は消さないはず・・・検証方法思いつかないが(思いつくがめんどくさいので後回し)。  
+todo: 検証。  
+
+[応用知識の目次に戻る](#appliedknowledgeContents)  
+
+
 </details>
 
 <a name="practicalusecpan"></a>
@@ -11958,9 +12070,9 @@ $ date
 2024年 5月11日 土曜日 23時47分03秒 JST
 $
 ```
-[インストール](#practicalusecpan_install)方法と同じ(`cpanm <モジュール>`)。  
 
 [応用知識の目次に戻る](#appliedknowledgeContents)  
+
 
 <a name="practicalusecpan_uninstall"></a>
 #### CPANからモジュールのアンインストール方法。
