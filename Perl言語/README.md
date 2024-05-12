@@ -11715,9 +11715,13 @@ say %{*$hoge}{3};	# 3hoge
 
 ※[cpan](#practicalusecpan)は古いため、使わないようにすること。  
 ただし、cpanで導入済みのモジュールがあるため、それらは[アップグレード](#practicalusecpan_cpanupgrade)する必要がある。  
+※cpanを使わない理由は、アンインストール方法が分からないため(コマンドを駆使すれば可能だが、めんどくさい)。  
 
 * 目次  
   * [CPANMでのモジュールインストール](#practicalusecpanm_install)  
+  * [CPANMそのもののアップグレード](#practicalusecpanm_cpanupgrade)  
+  * [CPANM経由モジュールのアップデート](#practicalusecpanm_update)  
+  * [CPANMでのモジュールアンインストール](#practicalusecpanm_uninstall)  
 
 <a name="practicalusecpanm_install"></a>
 #### CPANからモジュールのインストール方法。
@@ -11728,91 +11732,7 @@ $ cpanm LWP::UserAgent
 --> Working on LWP::UserAgent
 Fetching http://www.cpan.org/authors/id/O/OA/OALDERS/libwww-perl-6.77.tar.gz ... OK
 Configuring libwww-perl-6.77 ... OK
-==> Found dependencies: HTTP::Cookies, HTTP::Negotiate, Net::HTTP, HTTP::CookieJar::LWP, File::Listing, HTML::Entities, HTTP::Daemon, HTML::HeadParser, WWW::RobotRules, Test::RequiresInternet
---> Working on HTTP::Cookies
-Fetching http://www.cpan.org/authors/id/O/OA/OALDERS/HTTP-Cookies-6.11.tar.gz ... OK
-Configuring HTTP-Cookies-6.11 ... OK
-Building and testing HTTP-Cookies-6.11 ... OK
-Successfully installed HTTP-Cookies-6.11
---> Working on HTTP::Negotiate
-Fetching http://www.cpan.org/authors/id/G/GA/GAAS/HTTP-Negotiate-6.01.tar.gz ... OK
-Configuring HTTP-Negotiate-6.01 ... OK
-Building and testing HTTP-Negotiate-6.01 ... OK
-Successfully installed HTTP-Negotiate-6.01
---> Working on Net::HTTP
-Fetching http://www.cpan.org/authors/id/O/OA/OALDERS/Net-HTTP-6.23.tar.gz ... OK
-Configuring Net-HTTP-6.23 ... OK
-Building and testing Net-HTTP-6.23 ... OK
-Successfully installed Net-HTTP-6.23
---> Working on HTTP::CookieJar::LWP
-Fetching http://www.cpan.org/authors/id/D/DA/DAGOLDEN/HTTP-CookieJar-0.014.tar.gz ... OK
-Configuring HTTP-CookieJar-0.014 ... OK
-==> Found dependencies: Test::Requires, Test::Deep
---> Working on Test::Requires
-Fetching http://www.cpan.org/authors/id/T/TO/TOKUHIROM/Test-Requires-0.11.tar.gz ... OK
-Configuring Test-Requires-0.11 ... OK
-Building and testing Test-Requires-0.11 ... OK
-Successfully installed Test-Requires-0.11
---> Working on Test::Deep
-Fetching http://www.cpan.org/authors/id/R/RJ/RJBS/Test-Deep-1.204.tar.gz ... OK
-Configuring Test-Deep-1.204 ... OK
-Building and testing Test-Deep-1.204 ... OK
-Successfully installed Test-Deep-1.204
-Building and testing HTTP-CookieJar-0.014 ... OK
-Successfully installed HTTP-CookieJar-0.014
---> Working on File::Listing
-Fetching http://www.cpan.org/authors/id/P/PL/PLICEASE/File-Listing-6.16.tar.gz ... OK
-Configuring File-Listing-6.16 ... OK
-Building and testing File-Listing-6.16 ... OK
-Successfully installed File-Listing-6.16
---> Working on HTML::Entities
-Fetching http://www.cpan.org/authors/id/O/OA/OALDERS/HTML-Parser-3.82.tar.gz ... OK
-Configuring HTML-Parser-3.82 ... OK
-Building and testing HTML-Parser-3.82 ... OK
-Successfully installed HTML-Parser-3.82
---> Working on HTTP::Daemon
-Fetching http://www.cpan.org/authors/id/O/OA/OALDERS/HTTP-Daemon-6.16.tar.gz ... OK
-==> Found dependencies: Module::Build::Tiny
---> Working on Module::Build::Tiny
-Fetching http://www.cpan.org/authors/id/L/LE/LEONT/Module-Build-Tiny-0.048.tar.gz ... OK
-==> Found dependencies: ExtUtils::Config, ExtUtils::InstallPaths, ExtUtils::Helpers, CPAN::Requirements::Dynamic
---> Working on ExtUtils::Config
-Fetching http://www.cpan.org/authors/id/L/LE/LEONT/ExtUtils-Config-0.009.tar.gz ... OK
-Configuring ExtUtils-Config-0.009 ... OK
-Building and testing ExtUtils-Config-0.009 ... OK
-Successfully installed ExtUtils-Config-0.009
---> Working on ExtUtils::InstallPaths
-Fetching http://www.cpan.org/authors/id/L/LE/LEONT/ExtUtils-InstallPaths-0.013.tar.gz ... OK
-Configuring ExtUtils-InstallPaths-0.013 ... OK
-Building and testing ExtUtils-InstallPaths-0.013 ... OK
-Successfully installed ExtUtils-InstallPaths-0.013
---> Working on ExtUtils::Helpers
-Fetching http://www.cpan.org/authors/id/L/LE/LEONT/ExtUtils-Helpers-0.026.tar.gz ... OK
-Configuring ExtUtils-Helpers-0.026 ... OK
-Building and testing ExtUtils-Helpers-0.026 ... OK
-Successfully installed ExtUtils-Helpers-0.026
---> Working on CPAN::Requirements::Dynamic
-Fetching http://www.cpan.org/authors/id/L/LE/LEONT/CPAN-Requirements-Dynamic-0.001.tar.gz ... OK
-Configuring CPAN-Requirements-Dynamic-0.001 ... OK
-==> Found dependencies: ExtUtils::HasCompiler
---> Working on ExtUtils::HasCompiler
-Fetching http://www.cpan.org/authors/id/L/LE/LEONT/ExtUtils-HasCompiler-0.025.tar.gz ... OK
-Configuring ExtUtils-HasCompiler-0.025 ... OK
-Building and testing ExtUtils-HasCompiler-0.025 ... OK
-Successfully installed ExtUtils-HasCompiler-0.025
-Building and testing CPAN-Requirements-Dynamic-0.001 ... OK
-Successfully installed CPAN-Requirements-Dynamic-0.001
-Configuring Module-Build-Tiny-0.048 ... OK
-Building and testing Module-Build-Tiny-0.048 ... OK
-Successfully installed Module-Build-Tiny-0.048
-Configuring HTTP-Daemon-6.16 ... OK
-Building and testing HTTP-Daemon-6.16 ... OK
-Successfully installed HTTP-Daemon-6.16
---> Working on WWW::RobotRules
-Fetching http://www.cpan.org/authors/id/G/GA/GAAS/WWW-RobotRules-6.02.tar.gz ... OK
-Configuring WWW-RobotRules-6.02 ... OK
-Building and testing WWW-RobotRules-6.02 ... OK
-Successfully installed WWW-RobotRules-6.02
+　　　略
 --> Working on Test::RequiresInternet
 Fetching http://www.cpan.org/authors/id/M/MA/MALLEN/Test-RequiresInternet-0.05.tar.gz ... OK
 Configuring Test-RequiresInternet-0.05 ... OK
@@ -11826,7 +11746,35 @@ $
 
 [応用知識の目次に戻る](#appliedknowledgeContents)  
 
-</details>
+
+<a name="practicalusecpanm_cpanupgrade"></a>
+#### CPANMそのもののアップグレード
+
+以下、アップグレード実施。
+```terminal
+$ cpanm --self-upgrade
+It appears your cpanm executable was installed via `perlbrew install-cpanm`.
+cpanm --self-upgrade won't upgrade the version of cpanm you're running.
+
+Run the following command to get it upgraded.
+
+  perlbrew install-cpanm
+
+$ perlbrew install-cpanm	←☆実施。
+
+/Users/asakunotomohiro/perl5/perlbrew/bin/cpanm already exists, are you sure to override ? [y/N] [N] y
+
+cpanm is installed to
+
+    /Users/asakunotomohiro/perl5/perlbrew/bin/cpanm
+
+$
+```
+私の場合は、**perlbrew**からインストールしたことにより、インストールし直すことで最新化するようだ。  
+わざわざインストール手段を教えてくれるとは思わなかった。  
+
+[応用知識の目次に戻る](#appliedknowledgeContents)  
+
 
 </details>
 
