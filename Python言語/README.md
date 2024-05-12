@@ -3095,7 +3095,7 @@ Python限定にしたくなかったが、他のプログラミング言語に�
   * [eval(例外処理)](#practicaluseevalexceptionhandling)  
   * [SQL/DBI](#practicalusesqlDBI)  
   * [Perl/Tk(GUI)](#practicaluseGUIPerlTk)  
-  * [モジュール利用(pip3)](#practicalusepip)  
+  * [モジュール利用(pip)](#practicalusepip)  
   * 今後も機会があれば増やしていく。  
 
 
@@ -3103,10 +3103,42 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 <details><summary>応用知識-PIP(モジュール利用)</summary>
 
 * 目次  
-  * [PIP3でのモジュールインストール](#practicalusecpanm_install)  
+  * [pipxのインストール](#practicaluse_pipxInstall)  
+  * [pipxでのモジュールインストール](#practicalusecpanm_install)  
+
+<a name="practicaluse_pipxInstall"></a>
+#### pipxのインストール
+
+以下、実際のインストール作業。
+```terminal
+$ brew install pipx	←☆仮想環境のインストール。
+==> Auto-updating Homebrew...
+Adjust how often this is run with HOMEBREW_AUTO_UPDATE_SECS or disable with
+HOMEBREW_NO_AUTO_UPDATE. Hide these hints with HOMEBREW_NO_ENV_HINTS (see `man brew`).
+==> Auto-updated Homebrew!
+==> Updated Homebrew from 71c4bfae79 to 1e4d119f6b.
+No changes to formulae or casks.
+
+==> Downloading https://ghcr.io/v2/homebrew/core/pipx/manifests/1.5.0
+######################################################################################################################################################################################### 100.0%
+==> Fetching pipx
+==> Downloading https://ghcr.io/v2/homebrew/core/pipx/blobs/sha256:4eeb10e6e0f2c20257b16b6120ed28eb7aa385c5ccb945c96afd1ba19eadcbd3
+######################################################################################################################################################################################### 100.0%
+==> Pouring pipx--1.5.0.arm64_ventura.bottle.tar.gz
+==> Caveats
+zsh completions have been installed to:
+  /opt/homebrew/share/zsh/site-functions
+==> Summary
+🍺  /opt/homebrew/Cellar/pipx/1.5.0: 150 files, 1MB
+==> Running `brew cleanup pipx`...
+Disable this behaviour by setting HOMEBREW_NO_INSTALL_CLEANUP.
+Hide these hints with HOMEBREW_NO_ENV_HINTS (see `man brew`).
+$
+```
+
 
 <a name="practicalusecpanm_install"></a>
-#### PIP3からモジュールのインストール方法。
+#### pipxからモジュールのインストール方法。
 
 <details><summary>インストール失敗。</summary>
 
@@ -3153,6 +3185,7 @@ $ echo $?
 $
 ```
 なぜか失敗。  
+homebrewで管理しているため、pipでのインストールは受け付けてくれないようだ。  
 
 </details>
 
