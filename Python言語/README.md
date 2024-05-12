@@ -3230,64 +3230,26 @@ $ source path/to/venv/bin/activate
 (venv) $ python3 -m pip install openai
 Collecting openai
   Using cached openai-1.28.1-py3-none-any.whl.metadata (21 kB)
-Collecting anyio<5,>=3.5.0 (from openai)
-  Using cached anyio-4.3.0-py3-none-any.whl.metadata (4.6 kB)
-Collecting distro<2,>=1.7.0 (from openai)
-  Using cached distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
-Collecting httpx<1,>=0.23.0 (from openai)
-  Using cached httpx-0.27.0-py3-none-any.whl.metadata (7.2 kB)
-Collecting pydantic<3,>=1.9.0 (from openai)
-  Using cached pydantic-2.7.1-py3-none-any.whl.metadata (107 kB)
-Collecting sniffio (from openai)
-  Using cached sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
-Collecting tqdm>4 (from openai)
-  Using cached tqdm-4.66.4-py3-none-any.whl.metadata (57 kB)
-Collecting typing-extensions<5,>=4.7 (from openai)
-  Using cached typing_extensions-4.11.0-py3-none-any.whl.metadata (3.0 kB)
-Collecting idna>=2.8 (from anyio<5,>=3.5.0->openai)
-  Using cached idna-3.7-py3-none-any.whl.metadata (9.9 kB)
-Collecting certifi (from httpx<1,>=0.23.0->openai)
-  Using cached certifi-2024.2.2-py3-none-any.whl.metadata (2.2 kB)
-Collecting httpcore==1.* (from httpx<1,>=0.23.0->openai)
-  Using cached httpcore-1.0.5-py3-none-any.whl.metadata (20 kB)
-Collecting h11<0.15,>=0.13 (from httpcore==1.*->httpx<1,>=0.23.0->openai)
-  Using cached h11-0.14.0-py3-none-any.whl.metadata (8.2 kB)
-Collecting annotated-types>=0.4.0 (from pydantic<3,>=1.9.0->openai)
-  Using cached annotated_types-0.6.0-py3-none-any.whl.metadata (12 kB)
-Collecting pydantic-core==2.18.2 (from pydantic<3,>=1.9.0->openai)
-  Using cached pydantic_core-2.18.2-cp312-cp312-macosx_11_0_arm64.whl.metadata (6.5 kB)
-Using cached openai-1.28.1-py3-none-any.whl (320 kB)
-Using cached anyio-4.3.0-py3-none-any.whl (85 kB)
-Using cached distro-1.9.0-py3-none-any.whl (20 kB)
-Using cached httpx-0.27.0-py3-none-any.whl (75 kB)
-Using cached httpcore-1.0.5-py3-none-any.whl (77 kB)
-Using cached pydantic-2.7.1-py3-none-any.whl (409 kB)
-Using cached pydantic_core-2.18.2-cp312-cp312-macosx_11_0_arm64.whl (1.8 MB)
-Using cached sniffio-1.3.1-py3-none-any.whl (10 kB)
-Using cached tqdm-4.66.4-py3-none-any.whl (78 kB)
-Using cached typing_extensions-4.11.0-py3-none-any.whl (34 kB)
-Using cached annotated_types-0.6.0-py3-none-any.whl (12 kB)
-Using cached idna-3.7-py3-none-any.whl (66 kB)
-Using cached certifi-2024.2.2-py3-none-any.whl (163 kB)
-Using cached h11-0.14.0-py3-none-any.whl (58 kB)
+        略。
 Installing collected packages: typing-extensions, tqdm, sniffio, idna, h11, distro, certifi, annotated-types, pydantic-core, httpcore, anyio, pydantic, httpx, openai
 Successfully installed annotated-types-0.6.0 anyio-4.3.0 certifi-2024.2.2 distro-1.9.0 h11-0.14.0 httpcore-1.0.5 httpx-0.27.0 idna-3.7 openai-1.28.1 pydantic-2.7.1 pydantic-core-2.18.2 sniffio-1.3.1 tqdm-4.66.4 typing-extensions-4.11.0
 (venv) $ python3 -m pip install requests
 Collecting requests
   Using cached requests-2.31.0-py3-none-any.whl.metadata (4.6 kB)
-Collecting charset-normalizer<4,>=2 (from requests)
-  Using cached charset_normalizer-3.3.2-cp312-cp312-macosx_11_0_arm64.whl.metadata (33 kB)
-Requirement already satisfied: idna<4,>=2.5 in ./path/to/venv/lib/python3.12/site-packages (from requests) (3.7)
-Collecting urllib3<3,>=1.21.1 (from requests)
-  Using cached urllib3-2.2.1-py3-none-any.whl.metadata (6.4 kB)
-Requirement already satisfied: certifi>=2017.4.17 in ./path/to/venv/lib/python3.12/site-packages (from requests) (2024.2.2)
-Using cached requests-2.31.0-py3-none-any.whl (62 kB)
-Using cached charset_normalizer-3.3.2-cp312-cp312-macosx_11_0_arm64.whl (119 kB)
+        略。
 Using cached urllib3-2.2.1-py3-none-any.whl (121 kB)
 Installing collected packages: urllib3, charset-normalizer, requests
 Successfully installed charset-normalizer-3.3.2 requests-2.31.0 urllib3-2.2.1
 (venv) $
 ```
+
+以下、プログラム実行。
+```terminal
+(venv) $ python perplexitz.py
+{"id": "b64f9dae-a062-4a1a-9828-c37e202a30b2", "model": "llama-3-sonar-small-32k-online", "created": 1715525139, "usage": {"prompt_tokens": 19, "completion_tokens": 26, "total_tokens": 45}, "object": "chat.completion", "choices": [{"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": "According to the search results, the estimated number of stars in the Milky Way galaxy is between 100 billion and 400 billion."}, "delta": {"role": "assistant", "content": ""}}]}
+(venv) $
+```
+実行できたが、思ったのと違うぞ。  
 
 [応用知識の目次に戻る](#appliedknowledgeContents)  
 
