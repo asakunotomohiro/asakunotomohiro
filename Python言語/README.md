@@ -67,6 +67,100 @@
   * Appendix 2 テキストエディタと統合開発環境
   * Appendix 3 Pythonの記述ルール
 
+<a name="breakingAwayFromBasicKnowledge"></a>
+<details><summary>応用知識の項目</summary>
+
+<a name="expandTheScopeOfBasicKnowledge"></a>
+### 基礎知識5種類の勉強範囲を広げる
+基礎知識5種類の勉強は、アルゴリズムの勉強用に特化していたが、この部分は、通常開発ができる範囲に手を広げる。  
+
+* 基礎知識5種類の範囲を広げる  
+  * [ ] [変数](#practicaluseVariable変数)  
+  * [ ] [配列](#practicaluseArrangement配列)  
+    [ ] 配列の任意の場所へ追加・削除。  
+    [ ] 配列のコピー  
+    [ ] 要素数確認  
+    [ ] 添え字での最大数確認  
+    [ ] 空確認  
+    [ ] リスト演算子([`grep`](#practicalusegrep)・[`map`](#practicalusemap))  
+    [ ] [構造体](#practicaluseArrangementArrayStructure)  
+  * [ ] [条件分岐](#practicaluseConditional条件分岐)  
+    * [ ] [三項演算子](#practicaluseConditionalternary)(`?:`)  
+    * [ ] [if修飾子](#practicaluseConditionalifmodifier)  
+  * [ ] [繰り返し](#practicaluseRepetition繰り返し)  
+  * [ ] [関数](#practicaluseFunction関数)  
+    [ ] [ライブラリ作成(`require`)](#practicaluseFunctionLibrequire)  
+    [ ] [モジュール作成(`use`)](#practicaluseFunctionLibuse)  
+  * [ ] [モジュール利用](#practicalusepip)  
+
+
+<a name="rangeOtherThanBasicKnowledge"></a>
+### 基礎知識5種類の勉強以外の項目
+基礎知識5種類に納められない範囲の勉強に手を広げる。  
+
+* [応用知識](#appliedknowledge)  
+  * [ ] [Pod(ドキュメント作成用マークアップ言語)](#practicalusepodmarkup)  
+  * [ ] [整形・フォーマッタ](#practicalusefmtTidy)  
+  * [ ] [ポインタ・リファレンス](#practicalusePointer)  
+    * [ ] リファレンス  
+      [ ] 変数  
+      [ ] 配列  
+      [ ] ハッシュ  
+      [ ] 関数(サブルーチン)  
+      [ ] OSの環境変数  
+      [ ] ファイルハンドルへのリファレンス  
+    * [ ] [デリファレンス](#practicalusePointerdereference)  
+    * [ ] 入れ子  
+    * [ ] 応用利用  
+  * [ ] [NULL・nil](#practicaluseNull)  
+  * [ ] [ハッシュ(連想配列)](#practicaluseHash)  
+    [ ] 特徴  
+    [ ] 作成方法  
+    [ ] 取得方法  
+    [ ] 変更方法(並べ替え含む)  
+    [ ] キーの重複  
+    [ ] 繰り返し処理。  
+    [ ] 既存キーの確認方法。  
+    [ ] 値の削除方法。  
+    [ ] OSの環境変数  
+    [ ] OSのシグナル  
+  * [ ] [grep](#practicalusegrep)  
+  * [ ] [map](#practicalusemap)  
+  * [ ] [ファイルテスト演算子](#practicaluseFiletest)  
+    [ ] stat関数  
+    [ ] lstat関数  
+    [ ] [ローカルタイム関数変換(エポック経過秒数)](#practicaluseFiletestlocaltime)。  
+    [ ] ビット演算子  
+  * [ ] [ファイル操作](#practicaluseFileoperation)  
+    [ ] 標準入力。  
+    [ ] 標準出力。  
+    [ ] ファイル読み込み。  
+    [ ] ファイル書き込み。  
+    [ ] ファイル削除。  
+    [ ] ファイル名変更(ファイル移動)。  
+    [ ] リンクファイル  
+    [ ] [プロパティ変更(パーミッション・オーナー・タイムスタンプ)](#practicalusePropertymanipulation)  
+  * [ ] [ディレクトリ操作](#practicaluseDirectorymanipulation)  
+    [ ] カレントディレクトリ取得。  
+    [ ] ディレクトリ移動。  
+    [ ] グロブ  
+    [ ] ディレクトリハンドル。  
+    [ ] [プロパティ変更(パーミッション・オーナー・タイムスタンプ)](#practicalusePropertymanipulation)  
+  * [ ] [JSONデータ](#practicalusejsonfile)  
+  * [ ] [オブジェクト指向](#practicaluseObjectorientation)  
+  * [ ] [テスト方法](#practicaluseTester)  
+  * [ ] [標準関数(モジュール)](#practicaluseFunctionLibuse)  
+    [インストール](#practicalusecpan)利用などは別にある。  
+  * [ ] [プロセス管理](#practicaluseSystemfunc)  
+  * [ ] [正規表現](#practicaluseRegularexpression)  
+    別ファイルでの記載が詳細なため、ここでは簡易ながらも説明完了とする。  
+  * [ ] [置換演算子](#practicaluseSubstitutedisplacement)  
+  * [ ] [SQL/DBI](#practicalusesqlDBI)  
+  * [ ] [GUI/Tk](#practicaluseGUIPerlTk)  
+  * [ ] [eval(例外処理)](#practicaluseevalexceptionhandling)  
+
+</details>
+
 
 <a name="algorithmSpecificBasicKnowledge"></a>
 <details><summary>基礎知識5種類の作業手順</summary>
@@ -2960,6 +3054,68 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 
 <a name="letsDrawTheMandelbrotSetChapter8"></a>
 #### マンデルブロー集合を描こう。
+
+
+<a name="appliedknowledge"></a>
+## 応用知識
+基礎知識5種類だけではアルゴリズムの勉強に足りない部分が発生したため、ちょっとだけ手を広げて勉強した。  
+
+<a name="appliedknowledgeContents"></a>
+* 応用部分  
+  todo: 以下のPerl用語をPythonに置き換える。  
+  * [Pod(ドキュメント作成用マークアップ言語)](#practicalusepodmarkup)  
+  * [整形・フォーマッタ](#practicalusefmtTidy)  
+  * [リファレンス](#practicalusePointer)  
+  * [ハッシュ(連想配列)](#practicaluseHash)  
+  * [クロージャ](#practicaluseClosure)  
+  <a name="practicaluseSystemfunc"></a>
+  * プロセス管理。  
+    ※現在大まかな説明に留まり、何よりまだ調査が残っている。  
+    ※[ハッシュ](#practicaluseHash)の[環境変数](#practicaluseHashenv)も関係ある。  
+    * [プロセスをファイルハンドル化](#practicaluseFileoperation)
+    * [system関数(外部コマンド実行)](#practicalusesystem)  
+      子プロセスがコマンドを実行する(Perlプログラムから制御が離れ、勝手に動く)。  
+      出力結果を標準出力などに送る。  
+    * [exec関数(外部コマンド実行)](#practicaluseexec)  
+      Perlプログラムが外部コマンドの手綱を握る(むしろ、存在が入れ替わる)。  
+      出力結果を標準出力などに送る。  
+    * [fork(外部コマンド実行)](#practicalusefork)  
+    * [バッククォート(外部コマンド実行)](#practicalusebackquote)  
+      結果を受け取る。  
+    * [シグナルの送受信](#practicalusesignal)  
+  * [オブジェクト指向](#practicaluseObjectorientation)  
+  * [switchステートメント](#practicaluseGivenwhen)  
+  * [ファイルテスト演算子](#practicaluseFiletest)  
+  * [ファイル操作(入出力・File-I/O)](#practicaluseFileoperation)  
+  * [ディレクトリ操作(入出力・File-I/O)](#practicaluseDirectorymanipulation)  
+  * [正規表現(Regular expression)](#practicaluseRegularexpression)  
+  * [置換演算子(Substitution operator)](#practicaluseSubstitutedisplacement)  
+  * [grep](#practicalusegrep)  
+  * [map](#practicalusemap)  
+  * [eval(例外処理)](#practicaluseevalexceptionhandling)  
+  * [SQL/DBI](#practicalusesqlDBI)  
+  * [Perl/Tk(GUI)](#practicaluseGUIPerlTk)  
+  * [モジュール利用(pip3)](#practicalusepip)  
+  * 今後も機会があれば増やしていく。  
+
+
+<a name="practicalusepip"></a>
+<details><summary>応用知識-PIP(モジュール利用)</summary>
+
+* 目次  
+  * [PIP3でのモジュールインストール](#practicalusecpanm_install)  
+
+<a name="practicalusecpanm_install"></a>
+#### PIP3からモジュールのインストール方法。
+
+以下、実際のインストール作業。
+```terminal
+```
+
+[応用知識の目次に戻る](#appliedknowledgeContents)  
+
+</details>
+
 
 ## ※Gitのマージルール
 study2programmingに取り込むときのマージは、3方向マージ(`--no-ff`)を使う。  
