@@ -99,6 +99,7 @@
 基礎知識5種類に納められない範囲の勉強に手を広げる。  
 
 * [応用知識](#appliedknowledge)  
+  todo: 以下のPerl用語をPythonに置き換える。  
   * [ ] [Pod(ドキュメント作成用マークアップ言語)](#practicalusepodmarkup)  
   * [ ] [整形・フォーマッタ](#practicalusefmtTidy)  
   * [ ] [ポインタ・リファレンス](#practicalusePointer)  
@@ -3062,39 +3063,7 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 
 <a name="appliedknowledgeContents"></a>
 * 応用部分  
-  todo: 以下のPerl用語をPythonに置き換える。  
-  * [Pod(ドキュメント作成用マークアップ言語)](#practicalusepodmarkup)  
-  * [整形・フォーマッタ](#practicalusefmtTidy)  
-  * [リファレンス](#practicalusePointer)  
-  * [ハッシュ(連想配列)](#practicaluseHash)  
-  * [クロージャ](#practicaluseClosure)  
   <a name="practicaluseSystemfunc"></a>
-  * プロセス管理。  
-    ※現在大まかな説明に留まり、何よりまだ調査が残っている。  
-    ※[ハッシュ](#practicaluseHash)の[環境変数](#practicaluseHashenv)も関係ある。  
-    * [プロセスをファイルハンドル化](#practicaluseFileoperation)
-    * [system関数(外部コマンド実行)](#practicalusesystem)  
-      子プロセスがコマンドを実行する(Perlプログラムから制御が離れ、勝手に動く)。  
-      出力結果を標準出力などに送る。  
-    * [exec関数(外部コマンド実行)](#practicaluseexec)  
-      Perlプログラムが外部コマンドの手綱を握る(むしろ、存在が入れ替わる)。  
-      出力結果を標準出力などに送る。  
-    * [fork(外部コマンド実行)](#practicalusefork)  
-    * [バッククォート(外部コマンド実行)](#practicalusebackquote)  
-      結果を受け取る。  
-    * [シグナルの送受信](#practicalusesignal)  
-  * [オブジェクト指向](#practicaluseObjectorientation)  
-  * [switchステートメント](#practicaluseGivenwhen)  
-  * [ファイルテスト演算子](#practicaluseFiletest)  
-  * [ファイル操作(入出力・File-I/O)](#practicaluseFileoperation)  
-  * [ディレクトリ操作(入出力・File-I/O)](#practicaluseDirectorymanipulation)  
-  * [正規表現(Regular expression)](#practicaluseRegularexpression)  
-  * [置換演算子(Substitution operator)](#practicaluseSubstitutedisplacement)  
-  * [grep](#practicalusegrep)  
-  * [map](#practicalusemap)  
-  * [eval(例外処理)](#practicaluseevalexceptionhandling)  
-  * [SQL/DBI](#practicalusesqlDBI)  
-  * [Perl/Tk(GUI)](#practicaluseGUIPerlTk)  
   * [モジュール利用(pip)](#practicalusepip)  
   * 今後も機会があれば増やしていく。  
 
@@ -3121,10 +3090,10 @@ HOMEBREW_NO_AUTO_UPDATE. Hide these hints with HOMEBREW_NO_ENV_HINTS (see `man b
 No changes to formulae or casks.
 
 ==> Downloading https://ghcr.io/v2/homebrew/core/pipx/manifests/1.5.0
-######################################################################################################################################################################################### 100.0%
+#################################################### 100.0%
 ==> Fetching pipx
 ==> Downloading https://ghcr.io/v2/homebrew/core/pipx/blobs/sha256:4eeb10e6e0f2c20257b16b6120ed28eb7aa385c5ccb945c96afd1ba19eadcbd3
-######################################################################################################################################################################################### 100.0%
+#################################################### 100.0%
 ==> Pouring pipx--1.5.0.arm64_ventura.bottle.tar.gz
 ==> Caveats
 zsh completions have been installed to:
@@ -3185,15 +3154,15 @@ error: externally-managed-environment
     If you wish to install a Python library that isn't in Homebrew,
     use a virtual environment:
     
-    python3 -m venv path/to/venv
-    source path/to/venv/bin/activate
-    python3 -m pip install xyz
+    python3 -m venv path/to/venv	←☆ターミナル上のカレントディレクトリに仮想環境を作成する。
+    source path/to/venv/bin/activate	←☆その作成した仮想環境をpythoの実行環境と仮定するように設定する。
+    python3 -m pip install xyz	←☆実行環境にモジュールをインストールする。
     
     If you wish to install a Python application that isn't in Homebrew,
     it may be easiest to use 'pipx install xyz', which will manage a
     virtual environment for you. You can install pipx with
     
-    brew install pipx
+    brew install pipx	←☆全体的な仮想環境(私の環境ではインストールできたが、読み込んでくれなかった)。
     
     You may restore the old behavior of pip by passing
     the '--break-system-packages' flag to pip, or by adding
@@ -3201,7 +3170,7 @@ error: externally-managed-environment
     will permanently disable this error.
     
     If you disable this error, we STRONGLY recommend that you additionally
-    pass the '--user' flag to pip, or set 'user = true' in your pip.conf
+    pass the '--user' flag to pip, or set 'user = true' in your pip.conf	←☆このオプションは何？
     file. Failure to do this can result in a broken Homebrew installation.
     
     Read more about this behavior here: <https://peps.python.org/pep-0668/>
@@ -3242,14 +3211,6 @@ Installing collected packages: urllib3, charset-normalizer, requests
 Successfully installed charset-normalizer-3.3.2 requests-2.31.0 urllib3-2.2.1
 (venv) $
 ```
-
-以下、プログラム実行。
-```terminal
-(venv) $ python perplexitz.py
-{"id": "b64f9dae-a062-4a1a-9828-c37e202a30b2", "model": "llama-3-sonar-small-32k-online", "created": 1715525139, "usage": {"prompt_tokens": 19, "completion_tokens": 26, "total_tokens": 45}, "object": "chat.completion", "choices": [{"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": "According to the search results, the estimated number of stars in the Milky Way galaxy is between 100 billion and 400 billion."}, "delta": {"role": "assistant", "content": ""}}]}
-(venv) $
-```
-実行できたが、思ったのと違うぞ。  
 
 [応用知識の目次に戻る](#appliedknowledgeContents)  
 
