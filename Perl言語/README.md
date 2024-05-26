@@ -146,7 +146,7 @@ $
     [x] [ライブラリ作成(`require`)](#practicaluseFunctionLibrequire)  
     [x] [モジュール作成(`use`)](#practicaluseFunctionLibuse)  
     **todo**あり。  
-  * [x] [モジュール利用](#practicalusecpan)  
+  * [x] [モジュール利用](#practicalusecpanm)  
     インストールなど。  
 
 
@@ -3205,6 +3205,7 @@ Python限定にしたくなかったが、他のプログラミング言語に�
   * [eval(例外処理)](#practicaluseevalexceptionhandling)  
   * [SQL/DBI](#practicalusesqlDBI)  
   * [Perl/Tk(GUI)](#practicaluseGUIPerlTk)  
+  * [モジュール利用(cpanm)](#practicalusecpanm)  
   * 今後も機会があれば増やしていく。  
 
 <a name="practicaluseArrangement配列"></a>
@@ -5200,7 +5201,7 @@ $
 ```terminal
 $ perltidy helloWorld.pl	←☆インストールされていないため、実行失敗。
 -bash: perltidy: command not found
-$ cpan -i Perl::Tidy	←☆インストール失敗。
+$ cpan -i Perl::Tidy	←☆インストール失敗(インストール方法が古い)。
 Loading internal logger. Log::Log4perl recommended for better logging
 Reading '.cpan/Metadata'
   Database was generated on Sat, 15 Jan 2022 03:55:46 GMT
@@ -5329,7 +5330,7 @@ Perlプログラムは、どのようなシステムでも同じ処理を行い�
 動作確認は入念に行う必要があるだろう。  
 また、出力結果は標準出力に送られるため、結果が欲しい場合は、[バッククォート](#practicalusebackquote)を使う必要がある。  
 
-[CPAN](#practicalusecpan)から入手することを厭わないのならば、[IPC::System::Simple](https://metacpan.org/pod/IPC::System::Simple)というモジュールを使うことにより、堅牢なsystem実行が可能になる。  
+[CPANM](#practicalusecpanm)から入手することを厭わないのならば、[IPC::System::Simple](https://metacpan.org/pod/IPC::System::Simple)というモジュールを使うことにより、堅牢なsystem実行が可能になる。  
 ※今回使わないが、可能ならばこのモジュールを用いたsystem関数を利用すべきとのこと(書籍のP272に誤字あり)。  
 
 正確に表現するならば、Perlプログラムが親プロセスを生成し、そこから子プロセスの複製を作成して処理を任せる。  
@@ -11709,14 +11710,359 @@ say %{*$hoge}{3};	# 3hoge
 
 </details>
 
+<a name="practicalusecpanm"></a>
+<details><summary>応用知識-CPANM(モジュール利用)</summary>
+
+※[cpan](#practicalusecpan)は古いため、使わないようにすること。  
+ただし、cpanで導入済みのモジュールがあるため、それらは[アップグレード](#practicalusecpan_cpanupgrade)する必要がある。  
+※cpanを使わない理由は、アンインストール方法が分からないため(コマンドを駆使すれば可能だが、めんどくさい)。  
+
+* 目次  
+  * [CPANMでのモジュールインストール](#practicalusecpanm_install)  
+  * [CPANMそのもののアップグレード](#practicalusecpanm_cpanupgrade)  
+  * [CPANM経由モジュールのアップデート](#practicalusecpanm_update)  
+  * [CPANMでのモジュールアンインストール](#practicalusecpanm_uninstall)  
+
+<a name="practicalusecpanm_install"></a>
+#### CPANからモジュールのインストール方法。
+
+以下、実際のインストール作業。
+```terminal
+$ cpanm LWP::UserAgent
+--> Working on LWP::UserAgent
+Fetching http://www.cpan.org/authors/id/O/OA/OALDERS/libwww-perl-6.77.tar.gz ... OK
+Configuring libwww-perl-6.77 ... OK
+　　　略
+--> Working on Test::RequiresInternet
+Fetching http://www.cpan.org/authors/id/M/MA/MALLEN/Test-RequiresInternet-0.05.tar.gz ... OK
+Configuring Test-RequiresInternet-0.05 ... OK
+Building and testing Test-RequiresInternet-0.05 ... OK
+Successfully installed Test-RequiresInternet-0.05
+Building and testing libwww-perl-6.77 ... OK
+Successfully installed libwww-perl-6.77
+18 distributions installed
+$
+```
+インストールができない場合、30分間接続を試みるが、それでも失敗するようならばタイムアウトとして終了する。  
+`! Timed out (> 1800s). Use --verbose to retry.`  
+
+
+<details><summary>手動インストール</summary>
+
+    $ wget2 http://www.cpan.org/authors/id/O/OA/OALDERS/LWP-Protocol-https-6.14.tar.gz	←☆取得。
+    LWP-Protocol-https-6 100% [=============>]   32.92K    --.-KB/s
+                              [Files: 1  Bytes: 32.92K [272.09KB/s] Redirects: 0  Todo: 0  Errors: 0                                                                         ]
+    $ ll LWP-Protocol-https-6.14.tar.gz
+    -rw-r--r--  1 asakunotomohiro  staff  33714  3 11 10:09 LWP-Protocol-https-6.14.tar.gz
+    $ tar -xvf LWP-Protocol-https-6.14.tar.gz	←☆解凍。
+    x LWP-Protocol-https-6.14/
+    x LWP-Protocol-https-6.14/perlcriticrc
+    x LWP-Protocol-https-6.14/tidyall.ini
+    x LWP-Protocol-https-6.14/t/
+    x LWP-Protocol-https-6.14/lib/LWP/Protocol/
+        略。
+    x LWP-Protocol-https-6.14/lib/LWP/Protocol/https.pm
+    x LWP-Protocol-https-6.14/Changes
+    $ cd LWP-Protocol-https-6.14
+    $ perl Makefile.PL	←☆これは何？
+    Checking if your kit is complete...
+    Looks good
+    Warning: prerequisite IO::Socket::SSL 1.970 not found.
+    Warning: prerequisite IO::Socket::SSL::Utils 0 not found.
+    Generating a Unix-style Makefile
+    Writing Makefile for LWP::Protocol::https
+    Writing MYMETA.yml and MYMETA.json
+    $ make	←☆準備？
+    cp lib/LWP/Protocol/https.pm blib/lib/LWP/Protocol/https.pm
+    Manifying 1 pod document
+    $ make test	←☆何のテスト？
+    PERL_DL_NONLAZY=1 "/opt/homebrew/Cellar/perl/5.38.2_1/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+    t/00-report-prereqs.t .. #
+    # Versions for all modules listed in MYMETA.json (including optional ones):
+    #
+    # === Configure Requires ===
+    #
+    #     Module                  Want     Have
+    #     ------------------- -------- --------
+    #     ExtUtils::MakeMaker      any     7.70
+    #     perl                5.008001 5.038002
+    #
+    # === Configure Suggests ===
+    #
+    #     Module      Want Have
+    #     -------- ------- ----
+    #     JSON::PP 2.27300 4.16
+    #
+    # === Build Requires ===
+    #
+    #     Module              Want Have
+    #     ------------------- ---- ----
+    #     ExtUtils::MakeMaker  any 7.70
+    #
+    # === Test Requires ===
+    #
+    #     Module                     Want     Have
+    #     ---------------------- -------- --------
+    #     ExtUtils::MakeMaker         any     7.70
+    #     File::Spec                  any     3.88
+    #     File::Temp                  any   0.2311
+    #     IO::Select                  any     1.55
+    #     IO::Socket::INET            any     1.55
+    #     IO::Socket::SSL           1.970  missing
+    #     IO::Socket::SSL::Utils      any  missing
+    #     LWP::UserAgent             6.06     6.77
+    #     Socket                      any    2.038
+    #     Test::More                 0.96 1.302199
+    #     Test::Needs            0.002010 0.002010
+    #     Test::RequiresInternet      any     0.05
+    #     perl                   5.008001 5.038002
+    #     warnings                    any     1.65
+    #
+    # === Test Recommends ===
+    #
+    #     Module         Want     Have
+    #     ---------- -------- --------
+    #     CPAN::Meta 2.120900 2.150010
+    #
+    # === Runtime Requires ===
+    #
+    #     Module                  Want     Have
+    #     ------------------- -------- --------
+    #     IO::Socket::SSL        1.970  missing
+    #     LWP::Protocol::http      any     6.77
+    #     LWP::UserAgent          6.06     6.77
+    #     Net::HTTPS                 6     6.23
+    #     base                     any     2.27
+    #     perl                5.008001 5.038002
+    #     strict                   any     1.12
+    #
+    # === Other Modules ===
+    #
+    #     Module      Have
+    #     ----------- ----
+    #     Net::SSLeay 1.94
+    #
+    t/00-report-prereqs.t .. 1/1 #
+    # *** WARNING WARNING WARNING WARNING WARNING WARNING WARNING WARNING ***	←☆インストール前提モジュールだったのか？
+    #
+    # The following REQUIRED prerequisites were not satisfied:
+    #
+    # IO::Socket::SSL is not installed (version '1.970' required)
+    # IO::Socket::SSL::Utils is not installed (any version required)
+    # IO::Socket::SSL is not installed (version '1.970' required)
+    #
+    t/00-report-prereqs.t .. ok
+        略。
+    Result: FAIL
+    Failed 3/4 test programs. 2/3 subtests failed.
+    make: *** [test_dynamic] Error 2
+    $ make install	←☆インストール。
+    Manifying 1 pod document
+    Installing /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/https.pm
+    Installing /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::Protocol::https.3
+    Appending installation info to /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/5.38/darwin-thread-multi-2level/perllocal.pod
+    $ echo $?
+    0
+    $
+
+成功しているのに、~~認識してくれていないぞ？~~  
+何度かインストールを重ねたら認識してくれた。  
+どういうこと？  
+
+</details>
+
+[応用知識の目次に戻る](#appliedknowledgeContents)  
+
+
+<a name="practicalusecpanm_cpanupgrade"></a>
+#### CPANMそのもののアップグレード
+
+以下、アップグレード実施。
+```terminal
+$ cpanm --self-upgrade
+It appears your cpanm executable was installed via `perlbrew install-cpanm`.
+cpanm --self-upgrade won't upgrade the version of cpanm you're running.
+
+Run the following command to get it upgraded.
+
+  perlbrew install-cpanm
+
+$ perlbrew install-cpanm	←☆実施。
+
+/Users/asakunotomohiro/perl5/perlbrew/bin/cpanm already exists, are you sure to override ? [y/N] [N] y
+
+cpanm is installed to
+
+    /Users/asakunotomohiro/perl5/perlbrew/bin/cpanm
+
+$
+```
+私の場合は、**perlbrew**からインストールしたことにより、インストールし直すことで最新化するようだ。  
+わざわざインストール手段を教えてくれるとは思わなかった。  
+
+[応用知識の目次に戻る](#appliedknowledgeContents)  
+
+
+<a name="practicalusecpan_update"></a>
+#### CPANからのモジュールをアップデート。
+
+以下、アップデート方法。
+```terminal
+$ cpanm LWP::UserAgent	←☆何も考えずにモジュール名を指定することで、最新版を取得するようだ。
+LWP::UserAgent is up to date. (6.77)
+$
+```
+
+<details><summary>ちなみに、インストールし直し。</summary>
+
+アップデートをするはずが、何を勘違いしたのか、アンインストールを先にしてしまった。  
+そのため、アップデートを試すためにインストールしたのだが、1回目のインストールより、2回目のインストールの方がログの出方が少ないため、まだ何かしら残骸が端末に残ったままなのを予想している。  
+
+以下、インストール実施(2回目)。
+```terminal
+$ cpanm LWP::UserAgent
+--> Working on LWP::UserAgent
+Fetching http://www.cpan.org/authors/id/O/OA/OALDERS/libwww-perl-6.77.tar.gz ... OK
+Configuring libwww-perl-6.77 ... OK
+Building and testing libwww-perl-6.77 ... OK
+Successfully installed libwww-perl-6.77
+1 distribution installed
+$
+```
+
+</details>
+
+<a name="practicalusecpanm_uninstall"></a>
+#### CPANMからモジュールのアンインストール方法。
+
+以下、アンインストール方法。
+```terminal
+$ cpanm --uninstall LWP::UserAgent
+LWP::UserAgent contains the following files:
+
+  /opt/homebrew/Cellar/perl/5.38.2_1/bin/lwp-download
+  /opt/homebrew/Cellar/perl/5.38.2_1/bin/lwp-dump
+  /opt/homebrew/Cellar/perl/5.38.2_1/bin/lwp-mirror
+  /opt/homebrew/Cellar/perl/5.38.2_1/bin/lwp-request
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Authen/Basic.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Authen/Digest.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Authen/Ntlm.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/ConnCache.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Debug.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Debug/TraceHTTP.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/DebugFile.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/MemberMixin.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/cpan.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/data.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/file.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/ftp.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/gopher.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/http.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/loopback.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/mailto.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/nntp.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/nogo.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/RobotUA.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Simple.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/UserAgent.pm
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/lwpcook.pod
+  /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/lwptut.pod
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man1/lwp-download.1
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man1/lwp-dump.1
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man1/lwp-mirror.1
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man1/lwp-request.1
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::Authen::Ntlm.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::ConnCache.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::Debug.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::MemberMixin.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::Protocol.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::RobotUA.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::Simple.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::UserAgent.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/lwpcook.3
+  /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/lwptut.3
+
+Are you sure you want to uninstall LWP::UserAgent? [y] y
+
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/bin/lwp-download
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/bin/lwp-dump
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/bin/lwp-mirror
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/bin/lwp-request
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Authen/Basic.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Authen/Digest.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Authen/Ntlm.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/ConnCache.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Debug.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Debug/TraceHTTP.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/DebugFile.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/MemberMixin.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/cpan.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/data.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/file.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/ftp.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/gopher.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/http.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/loopback.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/mailto.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/nntp.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Protocol/nogo.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/RobotUA.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/Simple.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/LWP/UserAgent.pm
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/lwpcook.pod
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/lwptut.pod
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man1/lwp-download.1
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man1/lwp-dump.1
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man1/lwp-mirror.1
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man1/lwp-request.1
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::Authen::Ntlm.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::ConnCache.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::Debug.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::MemberMixin.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::Protocol.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::RobotUA.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::Simple.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/LWP::UserAgent.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/lwpcook.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/share/man/man3/lwptut.3
+Unlink: /opt/homebrew/Cellar/perl/5.38.2_1/lib/perl5/site_perl/5.38/darwin-thread-multi-2level/auto/LWP/.packlist
+
+Successfully uninstalled LWP::UserAgent
+$
+```
+よく分からないが、関係ない(指定していない)モジュールまで消していないか？  
+依存関係を巻き込んでの削除なのか・・・ありがた迷惑になるかな。  
+そんなことはないのか、もし、消さないモジュールが必要としている場合は消さないはず・・・検証方法思いつかないが(思いつくがめんどくさいので後回し)。  
+todo: 検証。  
+
+[応用知識の目次に戻る](#appliedknowledgeContents)  
+
+
+</details>
+
 <a name="practicalusecpan"></a>
 <details><summary>応用知識-CPAN(モジュール利用)</summary>
+
+**cpan**コマンドより、[**cpanm**](#practicalusecpanm)の方がよかった。  
+ただし、cpanで導入済みのモジュールがあるため、それらは[アップグレード](#practicalusecpan_cpanupgrade)する必要がある。  
 
 [CPAN](https://www.cpan.org)から欲しいモジュールを探す。  
 [meta-CPAN](https://metacpan.org)というのもある。  
 また、サンプルスクリプトなどもあるようだ。  
 
+* 目次  
+  * [CPANでのモジュールインストール](#practicalusecpan_install)  
+  * [CPANそのもののアップグレード](#practicalusecpan_cpanupgrade)  
+  * [CPAN経由モジュールのアップデート](#practicalusecpan_update)  
+  * [CPANでのモジュールアンインストール](#practicalusecpan_uninstall)  
 
+<a name="practicalusecpan_install"></a>
 #### CPANからモジュールのインストール方法。
 CPAN.pmモジュール利用が一般的らしい。  
 
@@ -11770,7 +12116,7 @@ $
 以下、モジュールインストール。
 ```terminal
 $ perl -MCPAN -e shell
-Terminal does not support AddHistory.
+Terminal does not support AddHistory.	←☆これは何？
 
 To fix that, maybe try>  install Term::ReadLine::Perl
 
@@ -11788,10 +12134,170 @@ Terminal does not support GetHistory.
 Lockfile removed.
 $
 ```
-~~簡単に終わったが、インストールしたことをどのように検証すればいいのだろう。~~  
-インストール失敗。  
-これを`use`する？  
-手作業でのインストールは大変とのこと。  
+簡単に終わった~~が、インストールしたことをどのように検証すればいいのだろう~~。  
+~~インストール失敗~~。  
+
+<a name="practicalusecpan_verification"></a>
+<details><summary>モジュール導入済みの確認方法</summary>
+
+以下、検証用のPerlプログラム。
+```perl
+#err	use LWP::UserAgent;
+
+# モジュールが導入されているか確認する。
+my $module_name = "Text::Balanced";
+
+# 指定されたモジュールをロードしてエラーが発生した場合には、モジュールが存在しないと判断します
+eval "use $module_name qw(extract_bracketed)";
+if ($@) {
+	print "モジュール('$module_name')未導入。\n";
+} else {
+	print "モジュール('$module_name')導入済み。\n";
+}
+```
+出力結果：`モジュール('Text::Balanced')導入済み。`  
+
+以下、未導入モジュール時のプログラム。
+```perl
+# モジュールが導入されているか確認する。
+my $module_name = "Term::ReadLine::Perl";
+
+# 指定されたモジュールをロードしてエラーが発生した場合には、モジュールが存在しないと判断します
+eval "use $module_name";
+if ($@) {
+	print "モジュール('$module_name')未導入。\n";
+} else {
+	print "モジュール('$module_name')導入済み。\n";
+}
+```
+出力結果：`モジュール('Term::ReadLine::Perl')未導入。`  
+
+</details>
+
+[応用知識の目次に戻る](#appliedknowledgeContents)  
+
+<a name="practicalusecpan_cpanupgrade"></a>
+#### CPANそのもののアップグレード
+モジュールの管理ツール(CPAN)のアップグレード方法について。  
+
+以下、アップグレード実施。
+```terminal
+$ perlbrew install-cpanm
+
+cpanm is installed to
+
+    /Users/asakunotomohiro/perl5/perlbrew/bin/cpanm
+
+$ ll /Users/asakunotomohiro/perl5/perlbrew/bin/cpanm
+-rwxr-xr-x  1 asakunotomohiro  staff  302419  5 11 23:27 /Users/asakunotomohiro/perl5/perlbrew/bin/cpanm*
+$ date
+2024年 5月11日 土曜日 23時27分29秒 JST
+$
+```
+本当にアップグレードできたのか？  
+この表記は新規インストールじゃないのか？  
+
+
+[応用知識の目次に戻る](#appliedknowledgeContents)  
+
+<a name="practicalusecpan_update"></a>
+#### CPANからのモジュールをアップデート。
+
+以下、アップデート方法。
+```terminal
+$ perl -MCPAN -e shell
+Terminal does not support AddHistory.
+
+To fix that, maybe try>  install Term::ReadLine::Perl
+
+
+cpan shell -- CPAN exploration and modules installation (v2.36)
+Enter 'h' for help.
+
+cpan[1]> upgrade Text::Balanced
+Reading '/Users/asakunotomohiro/.cpan/Metadata'
+  Database was generated on Sat, 11 May 2024 12:52:42 GMT
+All modules are up to date for Text::Balanced
+
+cpan[2]> q
+Terminal does not support GetHistory.
+Lockfile removed.
+$ date
+2024年 5月11日 土曜日 23時47分03秒 JST
+$
+```
+
+[応用知識の目次に戻る](#appliedknowledgeContents)  
+
+
+<a name="practicalusecpan_uninstall"></a>
+#### CPANからモジュールのアンインストール方法。
+
+<details><summary>cpanでのアンインストール失敗</summary>
+
+```terminal
+$ perl -MCPAN -e shell
+Terminal does not support AddHistory.
+
+To fix that, maybe try>  install Term::ReadLine::Perl
+
+
+cpan shell -- CPAN exploration and modules installation (v2.36)
+Enter 'h' for help.
+
+cpan[1]> uninstall Text::Balanced
+Unknown shell command 'uninstall'. Type ? for help.
+
+cpan[2]> q
+Terminal does not support GetHistory.
+Lockfile removed.
+$
+```
+そんなコマンドないと言われてしまった。  
+
+</details>
+
+<details><summary>cpanmでのアンインストール失敗</summary>
+
+```terminal
+$ cpan
+Loading internal logger. Log::Log4perl recommended for better logging
+Terminal does not support AddHistory.
+
+To fix that, maybe try>  install Term::ReadLine::Perl
+
+
+cpan shell -- CPAN exploration and modules installation (v2.36)
+Enter 'h' for help.
+
+cpan[1]> i Text::Balanced
+Reading '/Users/asakunotomohiro/.cpan/Metadata'
+  Database was generated on Sat, 11 May 2024 12:52:42 GMT
+Module id = Text::Balanced
+    CPAN_USERID  SHAY (Steve Hay <shay@cpan.org>)
+    CPAN_VERSION 2.06
+    CPAN_FILE    S/SH/SHAY/Text-Balanced-2.06.tar.gz
+    UPLOAD_DATE  2022-06-05
+    MANPAGE      Text::Balanced - Extract delimited text sequences from strings.
+    INST_FILE    /opt/homebrew/opt/perl/lib/perl5/5.38/Text/Balanced.pm
+    INST_VERSION 2.06
+
+
+cpan[2]> q
+Terminal does not support GetHistory.
+Lockfile removed.
+$ cpanm -L local -U Text::Balanced
+! Text::Balanced is not found in the following directories and can't be uninstalled.
+
+  /Users/asakunotomohiro/local/lib/perl5/darwin-thread-multi-2level  	←☆なぜ上記とPathが異なる？
+  /Users/asakunotomohiro/local/lib/perl5
+
+$
+```
+cpanとcpanmは互換性がない？  
+[cpanm](#practicalusecpanm)を使う方がいいようだな。  
+
+</details>
 
 [応用知識の目次に戻る](#appliedknowledgeContents)  
 
@@ -11939,9 +12445,9 @@ Perlにおけるオブジェクト指向は、標準的な言語機能(ハッシ
   * [クロージャ](#practicaluseClosure)  
   * [型グロブ](#practicaluseTypeglob)  
 
-* [CPAN](#practicalusecpan)  
+* [CPANM](#practicalusecpanm)  
   * 利用方法  
-  * CPAN内の検索方法  
+  * ~~CPAN内の検索方法~~  
 
 
 <a name="objectorientedPerl4894713004three"></a>
@@ -13429,7 +13935,8 @@ main();
 ※~~私の環境では、DBIがインストールされておらず、呼び出せなかった。~~  
 ようやく長い格闘の末、インストールできた。  
 
-CPANに繋がらない。
+CPANに繋がらない(cpan利用は古い)。  
+※今後は、CPANM(#practicalusecpanm)を使うこと。
 ```terminal
 $ perldoc DBI
 No documentation found for "DBI".
@@ -15807,7 +16314,7 @@ $
 
 せっかくcpanに入れるのに、なぜかインストールが行われない。  
 
-インストール方法はいくつかあるようだが、せっかくなので[CPAN](#practicalusecpan)を利用したい。  
+インストール方法はいくつかあるようだが、せっかくなので[CPANM](#practicalusecpanm)を利用したい。  
 以下、簡易[インストール記録](./環境構築(インストール).md)。
 ```terminal
 $ sudo perl -MCPAN -e shell	←☆sudo権限が必要なのか不明。
