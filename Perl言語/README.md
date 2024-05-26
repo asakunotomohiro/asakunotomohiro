@@ -5201,7 +5201,7 @@ $
 ```terminal
 $ perltidy helloWorld.pl	←☆インストールされていないため、実行失敗。
 -bash: perltidy: command not found
-$ cpan -i Perl::Tidy	←☆インストール失敗。
+$ cpan -i Perl::Tidy	←☆インストール失敗(インストール方法が古い)。
 Loading internal logger. Log::Log4perl recommended for better logging
 Reading '.cpan/Metadata'
   Database was generated on Sat, 15 Jan 2022 03:55:46 GMT
@@ -5330,7 +5330,7 @@ Perlプログラムは、どのようなシステムでも同じ処理を行い�
 動作確認は入念に行う必要があるだろう。  
 また、出力結果は標準出力に送られるため、結果が欲しい場合は、[バッククォート](#practicalusebackquote)を使う必要がある。  
 
-[CPAN](#practicalusecpan)から入手することを厭わないのならば、[IPC::System::Simple](https://metacpan.org/pod/IPC::System::Simple)というモジュールを使うことにより、堅牢なsystem実行が可能になる。  
+[CPANM](#practicalusecpanm)から入手することを厭わないのならば、[IPC::System::Simple](https://metacpan.org/pod/IPC::System::Simple)というモジュールを使うことにより、堅牢なsystem実行が可能になる。  
 ※今回使わないが、可能ならばこのモジュールを用いたsystem関数を利用すべきとのこと(書籍のP272に誤字あり)。  
 
 正確に表現するならば、Perlプログラムが親プロセスを生成し、そこから子プロセスの複製を作成して処理を任せる。  
@@ -11750,7 +11750,7 @@ $
 <details><summary>手動インストール</summary>
 
     $ wget2 http://www.cpan.org/authors/id/O/OA/OALDERS/LWP-Protocol-https-6.14.tar.gz	←☆取得。
-    LWP-Protocol-https-6 100% [=============================================================================================================================================>]   32.92K    --.-KB/s
+    LWP-Protocol-https-6 100% [=============>]   32.92K    --.-KB/s
                               [Files: 1  Bytes: 32.92K [272.09KB/s] Redirects: 0  Todo: 0  Errors: 0                                                                         ]
     $ ll LWP-Protocol-https-6.14.tar.gz
     -rw-r--r--  1 asakunotomohiro  staff  33714  3 11 10:09 LWP-Protocol-https-6.14.tar.gz
@@ -11759,38 +11759,8 @@ $
     x LWP-Protocol-https-6.14/perlcriticrc
     x LWP-Protocol-https-6.14/tidyall.ini
     x LWP-Protocol-https-6.14/t/
-    x LWP-Protocol-https-6.14/t/diag.t
-    x LWP-Protocol-https-6.14/t/https_proxy.t
-    x LWP-Protocol-https-6.14/t/00-report-prereqs.dd
-    x LWP-Protocol-https-6.14/t/00-report-prereqs.t
-    x LWP-Protocol-https-6.14/t/example.t
-    x LWP-Protocol-https-6.14/LICENSE
-    x LWP-Protocol-https-6.14/MANIFEST
-    x LWP-Protocol-https-6.14/perltidyrc
-    x LWP-Protocol-https-6.14/Makefile.PL
-    x LWP-Protocol-https-6.14/dist.ini
-    x LWP-Protocol-https-6.14/CONTRIBUTING.md
-    x LWP-Protocol-https-6.14/cpanfile
-    x LWP-Protocol-https-6.14/META.json
-    x LWP-Protocol-https-6.14/Install
-    x LWP-Protocol-https-6.14/xt/
-    x LWP-Protocol-https-6.14/xt/author/
-    x LWP-Protocol-https-6.14/xt/author/portability.t
-    x LWP-Protocol-https-6.14/xt/author/minimum-version.t
-    x LWP-Protocol-https-6.14/xt/author/distmeta.t
-    x LWP-Protocol-https-6.14/xt/author/kwalitee.t
-    x LWP-Protocol-https-6.14/xt/author/00-compile.t
-    x LWP-Protocol-https-6.14/xt/author/pod-coverage.t
-    x LWP-Protocol-https-6.14/xt/author/pod-spell.t
-    x LWP-Protocol-https-6.14/xt/author/pod-syntax.t
-    x LWP-Protocol-https-6.14/xt/author/clean-namespaces.t
-    x LWP-Protocol-https-6.14/xt/author/mojibake.t
-    x LWP-Protocol-https-6.14/xt/author/test-version.t
-    x LWP-Protocol-https-6.14/xt/author/eol.t
-    x LWP-Protocol-https-6.14/META.yml
-    x LWP-Protocol-https-6.14/lib/
-    x LWP-Protocol-https-6.14/lib/LWP/
     x LWP-Protocol-https-6.14/lib/LWP/Protocol/
+        略。
     x LWP-Protocol-https-6.14/lib/LWP/Protocol/https.pm
     x LWP-Protocol-https-6.14/Changes
     $ cd LWP-Protocol-https-6.14
@@ -11882,60 +11852,7 @@ $
     # IO::Socket::SSL is not installed (version '1.970' required)
     #
     t/00-report-prereqs.t .. ok
-    t/diag.t ............... Can't locate IO/Socket/SSL.pm in @INC (you may need to install the IO::Socket::SSL module) (@INC entries checked: /Users/asakunotomohiro/LWP-Protocol-https-6.14/blib/lib /Users/asakunotomohiro/LWP-Protocol-https-6.14/blib/arch /opt/homebrew/opt/perl/lib/perl5/site_perl/5.38/darwin-thread-multi-2level /opt/homebrew/opt/perl/lib/perl5/site_perl/5.38 /opt/homebrew/opt/perl/lib/perl5/5.38/darwin-thread-multi-2level /opt/homebrew/opt/perl/lib/perl5/5.38 /opt/homebrew/lib/perl5/site_perl/5.38 .) at t/diag.t line 8.
-    BEGIN failed--compilation aborted at t/diag.t line 8.
-    t/diag.t ............... Dubious, test returned 2 (wstat 512, 0x200)
-    No subtests run
-    t/example.t ............
-        #   Failed test 'success status'
-        #   at t/example.t line 19.
-
-        #   Failed test 'have header Client-SSL-Socket-Class'
-        #   at t/example.t line 29.
-
-        #   Failed test 'have header Client-SSL-Cipher'
-        #   at t/example.t line 44.
-
-        #   Failed test 'found expected document content'
-        #   at t/example.t line 46.
-        #                   'LWP will support https URLs if the LWP::Protocol::https module
-        # is installed.
-        # '
-        #     doesn't match '(?^:Example Domain)'
-        # Looks like you failed 4 tests of 6.
-    t/example.t ............ 1/2
-#   Failed test 'Request GET https://www.example.com'
-#   at t/example.t line 47.
-
-        #   Failed test 'success status'
-        #   at t/example.t line 54.
-        # Looks like you failed 1 test of 2.
-
-    #   Failed test 'Check for warnings from GET https://www.example.com (RT #81948)'
-    #   at t/example.t line 57.
-    # Looks like you failed 2 tests of 2.
-    t/example.t ............ Dubious, test returned 2 (wstat 512, 0x200)
-    Failed 2/2 subtests
-    t/https_proxy.t ........ Can't locate IO/Socket/SSL.pm in @INC (you may need to install the IO::Socket::SSL module) (@INC entries checked: /Users/asakunotomohiro/LWP-Protocol-https-6.14/blib/lib /Users/asakunotomohiro/LWP-Protocol-https-6.14/blib/arch /opt/homebrew/opt/perl/lib/perl5/site_perl/5.38/darwin-thread-multi-2level /opt/homebrew/opt/perl/lib/perl5/site_perl/5.38 /opt/homebrew/opt/perl/lib/perl5/5.38/darwin-thread-multi-2level /opt/homebrew/opt/perl/lib/perl5/5.38 /opt/homebrew/lib/perl5/site_perl/5.38 .) at /opt/homebrew/opt/perl/lib/perl5/site_perl/5.38/Net/HTTPS.pm line 25.
-    Can't locate Net/SSL.pm in @INC (you may need to install the Net::SSL module) (@INC entries checked: /Users/asakunotomohiro/LWP-Protocol-https-6.14/blib/lib /Users/asakunotomohiro/LWP-Protocol-https-6.14/blib/arch /opt/homebrew/opt/perl/lib/perl5/site_perl/5.38/darwin-thread-multi-2level /opt/homebrew/opt/perl/lib/perl5/site_perl/5.38 /opt/homebrew/opt/perl/lib/perl5/5.38/darwin-thread-multi-2level /opt/homebrew/opt/perl/lib/perl5/5.38 /opt/homebrew/lib/perl5/site_perl/5.38 .) at /opt/homebrew/opt/perl/lib/perl5/site_perl/5.38/Net/HTTPS.pm line 29.
-    Compilation failed in require at /Users/asakunotomohiro/LWP-Protocol-https-6.14/blib/lib/LWP/Protocol/https.pm line 9.
-    Compilation failed in require at t/https_proxy.t line 14.
-    BEGIN failed--compilation aborted at t/https_proxy.t line 14.
-    t/https_proxy.t ........ Dubious, test returned 2 (wstat 512, 0x200)
-    No subtests run
-
-    Test Summary Report
-    -------------------
-    t/diag.t             (Wstat: 512 (exited 2) Tests: 0 Failed: 0)
-      Non-zero exit status: 2
-      Parse errors: No plan found in TAP output
-    t/example.t          (Wstat: 512 (exited 2) Tests: 2 Failed: 2)
-      Failed tests:  1-2
-      Non-zero exit status: 2
-    t/https_proxy.t      (Wstat: 512 (exited 2) Tests: 0 Failed: 0)
-      Non-zero exit status: 2
-      Parse errors: No plan found in TAP output
-    Files=4, Tests=3,  0 wallclock secs ( 0.01 usr  0.01 sys +  0.22 cusr  0.04 csys =  0.28 CPU)
+        略。
     Result: FAIL
     Failed 3/4 test programs. 2/3 subtests failed.
     make: *** [test_dynamic] Error 2
@@ -11948,7 +11865,9 @@ $
     0
     $
 
-成功しているのに、認識してくれていないぞ？  
+成功しているのに、~~認識してくれていないぞ？~~  
+何度かインストールを重ねたら認識してくれた。  
+どういうこと？  
 
 </details>
 
@@ -12130,12 +12049,12 @@ todo: 検証。
 <a name="practicalusecpan"></a>
 <details><summary>応用知識-CPAN(モジュール利用)</summary>
 
+**cpan**コマンドより、[**cpanm**](#practicalusecpanm)の方がよかった。  
+ただし、cpanで導入済みのモジュールがあるため、それらは[アップグレード](#practicalusecpan_cpanupgrade)する必要がある。  
+
 [CPAN](https://www.cpan.org)から欲しいモジュールを探す。  
 [meta-CPAN](https://metacpan.org)というのもある。  
 また、サンプルスクリプトなどもあるようだ。  
-
-私は**cpan**コマンドを使っていたが、[**cpanm**](#practicalusecpanm)の方がよかった。  
-ただし、cpanで導入済みのモジュールがあるため、それらは[アップグレード](#practicalusecpan_cpanupgrade)する必要がある。  
 
 * 目次  
   * [CPANでのモジュールインストール](#practicalusecpan_install)  
@@ -12376,7 +12295,7 @@ $ cpanm -L local -U Text::Balanced
 $
 ```
 cpanとcpanmは互換性がない？  
-cpanmを使う方がいいようだな。  
+[cpanm](#practicalusecpanm)を使う方がいいようだな。  
 
 </details>
 
@@ -12526,9 +12445,9 @@ Perlにおけるオブジェクト指向は、標準的な言語機能(ハッシ
   * [クロージャ](#practicaluseClosure)  
   * [型グロブ](#practicaluseTypeglob)  
 
-* [CPAN](#practicalusecpan)  
+* [CPANM](#practicalusecpanm)  
   * 利用方法  
-  * CPAN内の検索方法  
+  * ~~CPAN内の検索方法~~  
 
 
 <a name="objectorientedPerl4894713004three"></a>
@@ -14016,7 +13935,8 @@ main();
 ※~~私の環境では、DBIがインストールされておらず、呼び出せなかった。~~  
 ようやく長い格闘の末、インストールできた。  
 
-CPANに繋がらない。
+CPANに繋がらない(cpan利用は古い)。  
+※今後は、CPANM(#practicalusecpanm)を使うこと。
 ```terminal
 $ perldoc DBI
 No documentation found for "DBI".
@@ -16394,7 +16314,7 @@ $
 
 せっかくcpanに入れるのに、なぜかインストールが行われない。  
 
-インストール方法はいくつかあるようだが、せっかくなので[CPAN](#practicalusecpan)を利用したい。  
+インストール方法はいくつかあるようだが、せっかくなので[CPANM](#practicalusecpanm)を利用したい。  
 以下、簡易[インストール記録](./環境構築(インストール).md)。
 ```terminal
 $ sudo perl -MCPAN -e shell	←☆sudo権限が必要なのか不明。
