@@ -11596,7 +11596,7 @@ use v5.24;
 sub closure
 {
 	my $hoge = 20211211 + $_[0];
-	sub {
+	return sub {
 		$hoge += $_[0];	# 変数への加算
 	};
 }
