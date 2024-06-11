@@ -41,58 +41,56 @@ say "-" x 60;
 my $myClosure2;	# ここにクロージャ関数のリファレンスを保存する。
 sub closure2() {
 	my $asakunotomohiro = 3;
-	$myClosure2 = sub {
+	my $myClosure = sub {
 		#	無名関数定義
 		my $arg = shift @_;
 		$asakunotomohiro += $arg;	# 加算し、保存している。
-		return $asakunotomohiro;
+#		return $asakunotomohiro;
 	};
+	return $myClosure;
 }
-say &closure2();
+$myClosure2 = &closure2();
+#	出力結果：3
+
+#呼び出し方不正(そんな関数名は存在しないというエラー)	say &myClosure2();
+say $myClosure2->();
 #	出力結果：CODE(0x143027960)
 
 say "-" x 30;
 
-say "引数なし： ", &closure2->();
-say "引数なし： ", &closure2->();	# 何度呼び出しても結果は変わらない(今回は3)。
+say "引数なし： ", $myClosure2->();	# 3
+say "引数なし： ", $myClosure2->();	# 何度呼び出しても結果は変わらない(今回も3)。
 #	出力結果：3						その理由は、引数に何も渡していないため。
-
-say "-" x 3;
-say $myClosure2->();
-#	出力結果：3
 
 
 say "-" x 30;
 
-say "引数   2： ", &closure2->(2);
-say "引数   2： ", $myClosure2->();
+say "引数   2： ", $myClosure2->(2);	# 5
+say "引数なし： ", $myClosure2->();
 #	出力結果：5	←☆加算した結果を保存している。
-
-say "-" x 6;
-say $myClosure2->();	# 引数に何も渡さない。
-#	出力結果：5	←☆上記で加算した結果が保存されている。
-
 
 say "-" x 3;
 say $myClosure2->(2);
 #	出力結果：7	←☆これも加算する。
 
+say $myClosure2->();
+#	出力結果：7
+
 
 say "-" x 30;
 
-say "引数  -1：", &closure2->(-1);
-say "引数  -1：", $myClosure2->();
-#	出力結果：2
+say "引数  -1：", $myClosure2->(-1);
+say "引数なし：", $myClosure2->();
+#	出力結果：6
 
 say "-" x 30;
 
-say "引数  -2：", &closure2->(-2);
-say "引数  -2：", $myClosure2->();
-#	出力結果：1
+say "引数  -2：", $myClosure2->(-2);
+say "引数なし：", $myClosure2->();
+#	出力結果：4
 
 say "-" x 90;
 
-my $myClosure3;	# ここにクロージャ関数のリファレンスを保存する。
 sub closure3() {
 	my $asakunotomohiro = 3;
 	return sub {
@@ -102,7 +100,7 @@ sub closure3() {
 		return $asakunotomohiro;
 	};
 }
-$myClosure3 = &closure3();	# ここにクロージャ関数のリファレンスを保存する。
+my $myClosure3 = &closure3();	# ここにクロージャ関数のリファレンスを保存する。
 say $myClosure3->();
 #	出力結果：3
 
