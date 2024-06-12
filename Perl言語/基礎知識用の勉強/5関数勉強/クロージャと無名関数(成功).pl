@@ -5,12 +5,12 @@ my @asakuno = ("朝来野", "智博");
 
 say "クロージャと無名関数の正しい関係";
 
-sub closure
-{
-	my $asakunotomohiro = 20211211;
+sub closure() {
+	my $asakunotomohiro = 3;
 	sub {
 		#	無名関数定義
-		return $asakunotomohiro * $_[0];
+		my $arg = shift @_;
+		return $asakunotomohiro * $arg;
 	};
 }
 say &closure();
@@ -18,24 +18,90 @@ say &closure();
 
 say "-" x 30;
 
-say &closure->();
+say "引数なし： ", &closure->();
 #	出力結果：0
 
 say "-" x 30;
 
-say &closure->(2);
-#	出力結果：40422422
+say "引数   2： ", &closure->(2);
+#	出力結果：6
 
 say "-" x 30;
 
-say &closure->(-1);
-#	出力結果：-20211211
+say "引数  -1：", &closure->(-1);
+#	出力結果：-3
 
 say "-" x 30;
 
-say &closure->(-2);
-#	出力結果：-40422422
+say "引数  -2：", &closure->(-2);
+#	出力結果：-6
+
+say "-" x 60;
+
+my $myClosure2;	# ここにクロージャ関数のリファレンスを保存する。
+sub closure2() {
+	my $asakunotomohiro = 3;
+	my $myClosure = sub {
+		#	無名関数定義
+		my $arg = shift @_;
+		$asakunotomohiro += $arg;	# 加算し、保存している。
+#		return $asakunotomohiro;
+	};
+	return $myClosure;
+}
+$myClosure2 = &closure2();
+
+say "-" x 90;
+
+sub closure3() {
+	my $asakunotomohiro = 3;
+	return sub {
+		#	無名関数定義
+		my $arg = shift @_;
+		$asakunotomohiro += $arg;	# 加算し、保存している。
+		return $asakunotomohiro;
+	};
+}
+my $myClosure3 = &closure3();	# ここにクロージャ関数のリファレンスを保存する。
+say $myClosure3->();
+#	出力結果：3
+
+say "-" x 30;
+
+say "引数なし： ", $myClosure3->();
+#	出力結果：3
+
+say "-" x 3;
+say $myClosure3->();
+#	出力結果：3
 
 
-say "以上。"
+say "-" x 30;
+
+say "引数   2： ", $myClosure3->(2);
+#	出力結果：5	←☆加算した結果を保存している。
+
+say "-" x 6;
+say $myClosure3->();	# 引数に何も渡さない。
+#	出力結果：5	←☆上記で加算した結果が保存されている。
+
+
+say "-" x 3;
+say $myClosure3->(2);
+#	出力結果：7	←☆これも加算する。
+
+
+say "-" x 30;
+
+say "引数  -1：", $myClosure3->(-1);
+#	出力結果：6	←☆7+(-1)=6
+
+say "-" x 30;
+
+say "引数  -2：", $myClosure3->(-2);
+#	出力結果：1
+
+
+
+print "以上。"
 # vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=perl noexpandtab:

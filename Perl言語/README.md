@@ -11526,44 +11526,22 @@ use v5.24;
 {	←☆このブロック外から`$hoge`変数を使えない(唯一使う方法は、sample関数経由をすること)。
 	my $hoge = "borhogebar";	←☆関数外で宣言された変数を関数内で使っていることに意味がある。
 	sub sample(){	←☆この関数名がクロージャとして宣言されたことになる。
+		my $arg = shift;
+		$hoge = $arg if $arg;
 		say "$hoge";
 	}
-	&sample();
-	#	出力結果：borhogebar
 }
     #say "$hoge";
     #	出力結果：Global symbol "$hoge" requires explicit package name (did you forget to declare "my $hoge"?) at クロージャの基本.pl line 13.
     #			Execution of クロージャの基本.pl aborted due to compilation errors.
 
-&sample();
-	#	出力結果：borhogebar
+&sample();			# borhogebar
+&sample('hogeArg');	# hogeArg
+&sample();			# hogeArg	←☆前回の引き数値を保持しているのが分かる。
 ```
 
 要は、関数外での変数利用は、関数内からのみにすることがクロージャの役割と言うこと。  
 それをするためには、ブロックで囲む必要があると言うこと。  
-
-以下、変数の生存期間が呼び出され後も生きていることの確認。
-```perl
-use v5.24;
-
-sub closure
-{
-	my $hoge = "borhogebar" . $_[0];
-	sub sample(){
-		say "$hoge";
-	}
-	&sample();
-}
-&sample();
-	# 出力結果：空文字列(undef)
-
-&closure();
-	# 出力結果：borhogebar
-
-&closure("引数");
-	# 出力結果：borhogebar	←☆上記1回目の呼び出しにて、変数が作られているため、今回の呼び出しでは、前回作成した変数を使い回している。
-```
-クロージャで気をつける箇所が、この変数の生存期間(スコープ)部分になる。  
 
 以下、何とか変数の生存期間を無視できるようになった(当たり前だが、クロージャの使い方として間違っているだろう)。
 ```perl
@@ -11595,34 +11573,34 @@ use v5.24;
 
 sub closure
 {
-	my $hoge = 20211211 + $_[0];
-	sub {
-		$hoge += $_[0];	# 変数への加算
+	my $hoge = 1 + $_[0];	# 本来は1度のみ実行される処理。
+	return sub {
+		$hoge += $_[0];	# 変数への加算(絶えず呼び出される処理)
 	};
 }
-my $func = &closure(1);	# 20211212を基準になる。
+my $func = &closure(1);	# リファレンス関数の取得。
 say &closure();
-	# 出力結果：CODE(0x7fbc1a002ba0)
+	# 出力結果：CODE(0x12b027960)
 
-say &closure->();	# 20211212
-	# 出力結果：20211211
+say &closure->();	# 1
+	# 出力結果：1
 
-say &closure->(0);	# 20211212+0
-	# 出力結果：20211211
+say &closure->(0);	# 1+0	←☆普通に関数を呼び出した場合、クロージャの意味がない(引数を保存しない)。
+	# 出力結果：1	←☆2になると思ったが、ならず(単発呼び出しであるため、$hogeには1のみが入っている。それを今回受け取る)。
 
-say &closure->(100);	# 20211212+100
-	# 出力結果：20211311
+say &closure->(100);	# 1+100
+	# 出力結果：101
 
-say &closure->(1);	# 20211212+1
-	# 出力結果：20211212
+say &closure->(1);	# 1+1
+	# 出力結果：2
 
 say "上記は、全て単発呼び出しになっている。以下は、変数を使い回している(変数への加算が行われている)。";
 
-say $func->(111);	# 20211212+111
-	# 出力結果：20211323
+say $func->(111);	# 1+1+111
+	# 出力結果：113	←☆223になると思っていた。しかし、リファレンス関数を作成したときの引数を1度保存しただけで、それ以降は、$hoge変数の宣言がなく、無名関数内の計算結果のみが返ってくるだけだ。
 
-say $func->(5);	# 20211212+111+5
-	# 出力結果：20211328
+say $func->(5);	# (1+1+111)+5
+	# 出力結果：118
 ```
 
 [応用知識の目次に戻る](#appliedknowledgeContents)  
