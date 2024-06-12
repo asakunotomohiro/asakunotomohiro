@@ -11526,44 +11526,22 @@ use v5.24;
 {	←☆このブロック外から`$hoge`変数を使えない(唯一使う方法は、sample関数経由をすること)。
 	my $hoge = "borhogebar";	←☆関数外で宣言された変数を関数内で使っていることに意味がある。
 	sub sample(){	←☆この関数名がクロージャとして宣言されたことになる。
+		my $arg = shift;
+		$hoge = $arg if $arg;
 		say "$hoge";
 	}
-	&sample();
-	#	出力結果：borhogebar
 }
     #say "$hoge";
     #	出力結果：Global symbol "$hoge" requires explicit package name (did you forget to declare "my $hoge"?) at クロージャの基本.pl line 13.
     #			Execution of クロージャの基本.pl aborted due to compilation errors.
 
-&sample();
-	#	出力結果：borhogebar
+&sample();			# borhogebar
+&sample('hogeArg');	# hogeArg
+&sample();			# hogeArg	←☆前回の引き数値を保持しているのが分かる。
 ```
 
 要は、関数外での変数利用は、関数内からのみにすることがクロージャの役割と言うこと。  
 それをするためには、ブロックで囲む必要があると言うこと。  
-
-以下、変数の生存期間が呼び出され後も生きていることの確認。
-```perl
-use v5.24;
-
-sub closure
-{
-	my $hoge = "borhogebar" . $_[0];
-	sub sample(){
-		say "$hoge";
-	}
-	&sample();
-}
-&sample();
-	# 出力結果：空文字列(undef)
-
-&closure();
-	# 出力結果：borhogebar
-
-&closure("引数");
-	# 出力結果：borhogebar	←☆上記1回目の呼び出しにて、変数が作られているため、今回の呼び出しでは、前回作成した変数を使い回している。
-```
-クロージャで気をつける箇所が、この変数の生存期間(スコープ)部分になる。  
 
 以下、何とか変数の生存期間を無視できるようになった(当たり前だが、クロージャの使い方として間違っているだろう)。
 ```perl

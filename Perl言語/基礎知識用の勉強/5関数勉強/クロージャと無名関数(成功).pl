@@ -50,44 +50,6 @@ sub closure2() {
 	return $myClosure;
 }
 $myClosure2 = &closure2();
-#	出力結果：3
-
-#呼び出し方不正(そんな関数名は存在しないというエラー)	say &myClosure2();
-say $myClosure2->();
-#	出力結果：CODE(0x143027960)
-
-say "-" x 30;
-
-say "引数なし： ", $myClosure2->();	# 3
-say "引数なし： ", $myClosure2->();	# 何度呼び出しても結果は変わらない(今回も3)。
-#	出力結果：3						その理由は、引数に何も渡していないため。
-
-
-say "-" x 30;
-
-say "引数   2： ", $myClosure2->(2);	# 5
-say "引数なし： ", $myClosure2->();
-#	出力結果：5	←☆加算した結果を保存している。
-
-say "-" x 3;
-say $myClosure2->(2);
-#	出力結果：7	←☆これも加算する。
-
-say $myClosure2->();
-#	出力結果：7
-
-
-say "-" x 30;
-
-say "引数  -1：", $myClosure2->(-1);
-say "引数なし：", $myClosure2->();
-#	出力結果：6
-
-say "-" x 30;
-
-say "引数  -2：", $myClosure2->(-2);
-say "引数なし：", $myClosure2->();
-#	出力結果：4
 
 say "-" x 90;
 
