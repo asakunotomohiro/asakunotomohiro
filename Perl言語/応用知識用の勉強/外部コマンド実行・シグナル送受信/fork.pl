@@ -9,15 +9,17 @@ say "forkの実行プログラム。";
 
 package fork::sample;
 sub main() {
-	my $date = system 'date';	# 2022年 3月16日 水曜日 08時24分56秒 JST
-	say "<$date>";				# <0>
+	my $date = `'date'`;
+	chomp $date;
+	say "<$date>";			# 2022年 3月16日 水曜日 08時24分56秒 JST
 
 	defined(my $pid = fork) or die "フォーク失敗：$?";
 	unless( $pid ) {
 		# 子プロセス
-		exec 'date';	# 2022年 3月16日 水曜日 08時24分56秒 JST
+		sleep(5);
+		exec 'date';	# 2022年 3月16日 水曜日 08時25分01秒 JST
 		die "失敗(exec date)";	# 上記処理をコメントアウトした場合、ここが実行された。
-								# 失敗(exec date) at fork.pl line 14.
+								# 失敗(exec date) at fork.pl line 21.
 	}
 
 	# 親プロセス
