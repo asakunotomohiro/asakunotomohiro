@@ -1,9 +1,6 @@
 use utf8;
-#binmode STDIN, ':encoding(UTF-8)';
 binmode STDOUT, ':encoding(UTF-8)';
 binmode STDERR, ':encoding(UTF-8)';
-#binmode STDOUT, ':decoding(UTF-8)';
-#binmode STDERR, ':decoding(UTF-8)';
 
 package asakunoParent;
 $VERSION = "0.003";
@@ -28,24 +25,17 @@ BEGIN {
 		my $arg = shift;
 		if( ref($arg) ) {
 			# リファレンスの場合は、処理を飛ばす。
-#print "親リファレンス：($arg)\n";
 		}
 		else {
-#print "親ノンリファレンス：$arg\n";
 			my $org = $_farg->($arg);
-#			my $decodeStr = '';
-#不要			$_farg->($arg) =~ s#\\x\{([0-9a-f]{4,})\}#$1 =~ /([0-9a-f]{4,})/ ? $decodeStr = Encode::decode('UTF-8', $0)||exit : quotemeta pack 'U*', hex $1#egr;
-			#return "\"".$arg."\"";
 			$org =~ s/\\x\{([0-9a-f]+)\}/quotemeta pack 'U*', hex $1/eg;
-#今回不要	my $unicode_string = Encode::decode("UTF-8", $org);
-#my $unicode_string = $org;
-#print $unicode_string, $decodeStr;
-			return $org;
-#			return $unicode_string;
 															# オプション
 															#	e：置換部分をPerlの式として実行。
 															#	g：全てのマッチ箇所に適用。
 															#	r：元の文字列を破壊せずに置換処理を行う。
+#今回不要	my $unicode_string = Encode::decode("UTF-8", $org);
+			return $org;
+#			return $unicode_string;
 		}
 	};
 	use warnings 'redefine';
@@ -217,5 +207,5 @@ sub set_editor() {
 	return ($self->{_editor}, );
 }
 
-"以上(親)。"
+'以上(親)。'
 # vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=perl noexpandtab:
