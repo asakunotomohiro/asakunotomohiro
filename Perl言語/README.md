@@ -14300,9 +14300,7 @@ Perlにおけるオブジェクト指向は、標準的な言語機能(ハッシ
 以下、ユーザへの正しい操作を示すやり方のひとつ。
 ```perl
 use v5.24;	# 現時点でv5.38が端末にある最新版。
-#use Carp 'verbose';
-#use Carp 'croak';
-use Carp qw(verbose croak);
+use Carp 'croak';
 use utf8;
 use Encode;
 
@@ -14316,23 +14314,16 @@ sub readOnly() {
 	print "処理続行(@args)" if @args == 0;
 
 	Dump $args[0];
-	croak "読み取り専用-引数不要(@args)" if @args > 0;	←☆引数値がある場合は、書き換える意図があると判断し、終了する。
-}
-
-sub showEditor() {
-	my ($self, @tmp) = @_;
-	&readOnly;#	←☆読み取り専用のメソッドであることを確認する。
-
-	return $self->{_editor};
+	croak "読み取り専用-引数不要(@args)" if @args > 0;#	←☆引数値がある場合は、書き換える意図があると判断し、終了する。
 }
 
 &readOnly();	# 処理続行()
-&readOnly('引数を渡す', 'その2');	# 読み取り専用-引数不要(その2) at main.pl line 18.
+&readOnly('引数を渡す', 'その2');	# 読み取り専用-引数不要(その2) at main.pl line 16.
 ```
 このやり方でも構わないが、使わない限り判断できないと言うことであり、スムースにコーディングが出来ない。  
 そのため、やり方のひとつではあるが、お勧めではない。  
 
-※croakは、仕様上日本語化することができない(する場合は、モジュール導入が必須になるだろう)。  
+※croakは、仕様上日本語表記することができない(する場合は、モジュール導入が必須になるだろう)。  
 
 <a name="objectorientedPerl4894713004threesetterreadonly"></a>
 読み取り専用メソッドだと判明するのは呼び出してから判明するのは煩わしいため、最初からメソッド名で示しておけば良い。  

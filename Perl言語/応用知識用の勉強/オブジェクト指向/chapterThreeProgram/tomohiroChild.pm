@@ -1,3 +1,10 @@
+use utf8;
+#binmode STDIN, ':encoding(UTF-8)';
+#binmode STDOUT, ':encoding(UTF-8)';
+#binmode STDERR, ':encoding(UTF-8)';
+#binmode STDOUT, ':decoding(UTF-8)';
+#binmode STDERR, ':decoding(UTF-8)';
+
 package tomohiroChild;
 $VERSION = "0.003";
 use v5.24;
@@ -34,5 +41,5 @@ sub DESTROY() {
 	say 'プログラム終了。';
 }
 
-say "以上(子)。"
+"以上(子)。"
 # vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=perl noexpandtab:
