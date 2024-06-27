@@ -13,13 +13,12 @@ sub main() {
 	chomp $date;
 	say "<$date>";			# 2022年 3月16日 水曜日 08時24分56秒 JST
 
-	defined(my $pid = fork) or die "フォーク失敗：$?";
+	defined(my $pid = fork) or die "フォーク失敗：$?";	# undefの時のみフォーク失敗(要は、forkコマンド実行失敗)。
 	unless( $pid ) {
 		# 子プロセス
 		sleep(5);
 		exec 'date';	# 2022年 3月16日 水曜日 08時25分01秒 JST
-		die "失敗(exec date)";	# 上記処理をコメントアウトした場合、ここが実行された。
-								# 失敗(exec date) at fork.pl line 21.
+		die "失敗(exec date)";	# execコマンドが成功した場合、この行以降実行されない。
 	}
 
 	# 親プロセス

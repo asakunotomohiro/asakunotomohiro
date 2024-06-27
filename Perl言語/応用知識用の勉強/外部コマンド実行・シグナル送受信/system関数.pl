@@ -17,8 +17,9 @@ sub main() {
 	#system "ls -d $HOME";	Global symbol "$HOME" requires explicit package name (did you forget to declare "my $HOME"?) at sample.pl line 12.
 						#	Execution of sample.pl aborted due to compilation errors.
 	system 'ls', '-d', '$HOME';	# ls: $HOME: No such file or directory
-	system 'ls', '-d $HOME';	# ls: illegal option --
-								# usage: ls [-ABCFGHLOPRSTUWabcdefghiklmnopqrstuwx1] [file ...]
+	my $ret = system 'ls', '-d $HOME';	# ls: illegal option --
+										# usage: ls [-ABCFGHLOPRSTUWabcdefghiklmnopqrstuwx1] [file ...]
+	say "戻り値：$ret";	# 256
 	system 'ls -d', '$HOME';	# 何も表示されない。
 }
 &main();
