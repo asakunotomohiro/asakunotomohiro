@@ -201,6 +201,7 @@ Kindle本で購入したのに、訂正されていない。
   * [ ] [テスト方法](#practicaluseTester)  
   * [ ] [標準関数(モジュール)](#practicaluseModule)  
   * [ ] [プロセス管理](#practicaluseSystemfunc)  
+  * [ ] [gameテトリス](#practicaluseGameTetris)  
 
 </details>
 
@@ -1569,10 +1570,33 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 基礎知識5種類だけでは不足する知識を補う。  
 
 * 応用部分  
-  * 何を勉強したか記載する。  
+  * [gameテトリス](#practicaluseGameTetris)  
+
+<a name="practicaluseGameTetris"></a>
+<details><summary>ゲーム：テトリス</summary>
+
+<details><summary>参考書籍</summary>
+
+書籍名：javascriptでテトリスを作る一部始終 プログラマーの赤ちゃんシリーズ  
+ASIN：B009XKX7LW  
+著者：中澤健一  
+発行：-  
+発売日：2012/10/26  
+出版社：-  
+※[ASIN](https://kdp.amazon.co.jp/ja_JP/help/topic/G200652190)とは、Amazonグループの独自の管理番号。  
+
+本の概要(以下、私が読みやすいように句点で改行を入れた)。  
+> テキストエディタとブラウザのみを使って、一から段階的にテトリス(tetris)を作成していきます。  
+> プログラミング未経験者でも読める内容にしています。  
+> プログラマーになりたい人の入門としてもお使いください。  
+> すべてのプログラムを省略せず掲載しています。  
+> 実際に動作を確認しながら読み進めることをお勧めします。  
 
 </details>
 
+</details>
+
+</details>
 
 <a name="gitflow"></a>
 ## ※Gitのマージルール
