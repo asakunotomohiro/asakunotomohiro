@@ -1575,6 +1575,7 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 <a name="practicaluseGameTetris"></a>
 <details><summary>ゲーム：テトリス</summary>
 
+<a name="practicaluseGameTetris_ReferenceBooks"></a>
 <details><summary>参考書籍</summary>
 
 書籍名：javascriptでテトリスを作る一部始終 プログラマーの赤ちゃんシリーズ  
@@ -1594,7 +1595,16 @@ ASIN：B009XKX7LW
 
 版権がよく分かっていないため、書籍内容の著作物公開について問い合わせてみたのだが、そもそもそのアカウントが著者なのかどうか不明。  
 
+<a name="practicaluseGameTetris_tableContents"></a>
+### 目次
+
+* 各項目。  
+  * [javascriptでプログラミングをする準備](#practicaluseGameTetris_PreparingProgramming)  
+
 </details>
+
+#### [javascriptでプログラミングをする準備](#practicaluseGameTetris_PreparingProgramming)
+"`tetris.html`"ファイルに**テトリス**を記述し、UTF8の文字コードで保存する。  
 
 </details>
 
