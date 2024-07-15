@@ -28,7 +28,7 @@
 </table>
 
 <script type="text/javascript">
-	// 列10個分の枠を付ける。
+	// 列10個分の枠を付ける(繰り返し処理)。
 	window.onload = function() {
 		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
 		const html = ['<table>'];
@@ -43,7 +43,27 @@
 // markdownで言えば、以下のような感じ・・・ではない(正確には違うが、ブラウザ表示ではそれっぽく見えているはず)。
 //	| - | - | - | - | - | - | - | - | - | - |
 //	|---|---|---|---|---|---|---|---|---|---|
+
+// ※onloadメソッドが以下の入れ子for文で上書きされているようで、ここは動いていないように見える。
 </script>
 <div id="view"></div>
+
+<script type="text/javascript">
+	// 10列20行分の枠を付ける(二重の繰り返し処理)。
+	window.onload = function() {
+		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
+		const html = ['<table>'];
+		for(let ii = 0; ii < 20; ii++) {
+			html.push('<tr>');
+			for(let jj = 0; jj < 10; jj++) {
+				html.push('<td></td>');
+			}
+			html.push('</tr>');
+		}
+		html.push('</table>');
+		document.getElementById('view2').innerHTML = html.join('');
+	}
+</script>
+<div id="view2"></div>
 
 <!-- vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=markdown expandtab: -->

@@ -1604,6 +1604,7 @@ ASIN：B009XKX7LW
   * [じゃんけんプログラム](#practicaluseGameTetris_RockPaperScissors)  
   * [ゲーム画面の表示](#practicaluseGameTetris_ScreenDisplay)  
   * [繰り返し処理](#practicaluseGameTetris_repetition)  
+  * [二重の繰り返し処理](#practicaluseGameTetris_DoubleIteration)  
 
 </details>
 
@@ -1677,6 +1678,51 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 以下のような表示になっているはず。
 |   |   |   |   |   |   |   |   |   |   |
 |---|---|---|---|---|---|---|---|---|---|
+
+#### [二重の繰り返し処理](#practicaluseGameTetris_DoubleIteration)
+縦と横の表表記。
+```javascript
+<script type="text/javascript">
+	// 10列20行分の枠を付ける(二重の繰り返し処理)。
+	window.onload = function() {
+		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
+		const html = ['<table>'];
+		for(let ii = 0; ii < 20; ii++) {
+			html.push('<tr>');
+			for(let jj = 0; jj < 10; jj++) {
+				html.push('<td></td>');
+			}
+			html.push('</tr>');
+		}
+		html.push('</table>');
+		document.getElementById('view2').innerHTML = html.join('');
+	}
+</script>
+<div id="view2"></div>
+```
+
+以下のような表示になっているはず。
+|   |   |   |   |   |   |   |   |   |   |
+|---|---|---|---|---|---|---|---|---|---|
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
 
 </details>
 
