@@ -1605,6 +1605,7 @@ ASIN：B009XKX7LW
 
 #### [javascriptでプログラミングをする準備](#practicaluseGameTetris_PreparingProgramming)
 "`tetris.html`"ファイルに**テトリス**を記述し、UTF8の文字コードで保存する。  
+私の環境では文字化けしていないが、文字化けが発生した場合は、文字コードをUTF8指定であることを示す必要がある。  
 
 </details>
 
