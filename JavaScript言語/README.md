@@ -1603,6 +1603,7 @@ ASIN：B009XKX7LW
   * [javascriptのコードを書く](#practicaluseGameTetris_WriteCode)  
   * [じゃんけんプログラム](#practicaluseGameTetris_RockPaperScissors)  
   * [ゲーム画面の表示](#practicaluseGameTetris_ScreenDisplay)  
+  * [繰り返し処理](#practicaluseGameTetris_repetition)  
 
 </details>
 
@@ -1653,6 +1654,29 @@ ASIN：B009XKX7LW
 
 htmlファイルへの書き込みは、2行目から始める必要がある(1行目は、文字コード指定がされているはず)。  
 
+#### [繰り返し処理](#practicaluseGameTetris_repetition)
+繰り返し処理にて、列を増やす。
+```javascript
+<script type="text/javascript">
+	// 列10個分の枠を付ける。
+	window.onload = function() {
+		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
+		const html = ['<table>'];
+		html.push('<tr>');
+		for(let ii = 0; ii < 10; ii++) {
+			html.push('<td></td>');
+		}
+		html.push('</tr>');
+		html.push('</table>');
+		document.getElementById('view').innerHTML = html.join('');
+	}
+</script>
+<div id="view"></div>
+```
+
+以下のような表示になっているはず。
+|   |   |   |   |   |   |   |   |   |   |
+|---|---|---|---|---|---|---|---|---|---|
 
 </details>
 

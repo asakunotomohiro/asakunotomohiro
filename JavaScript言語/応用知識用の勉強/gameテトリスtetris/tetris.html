@@ -27,4 +27,23 @@
 	<tr><td></td><td></td></tr>
 </table>
 
+<script type="text/javascript">
+	// 列10個分の枠を付ける。
+	window.onload = function() {
+		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
+		const html = ['<table>'];
+		html.push('<tr>');
+		for(let ii = 0; ii < 10; ii++) {
+			html.push('<td></td>');
+		}
+		html.push('</tr>');
+		html.push('</table>');
+		document.getElementById('view').innerHTML = html.join('');
+	}
+// markdownで言えば、以下のような感じ・・・ではない(正確には違うが、ブラウザ表示ではそれっぽく見えているはず)。
+//	| - | - | - | - | - | - | - | - | - | - |
+//	|---|---|---|---|---|---|---|---|---|---|
+</script>
+<div id="view"></div>
+
 <!-- vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=markdown expandtab: -->
