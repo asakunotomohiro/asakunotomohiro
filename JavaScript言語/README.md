@@ -1600,12 +1600,24 @@ ASIN：B009XKX7LW
 
 * 各項目。  
   * [javascriptでプログラミングをする準備](#practicaluseGameTetris_PreparingProgramming)  
+  * [javascriptのコードを書く](#practicaluseGameTetris_WriteCode)  
 
 </details>
 
 #### [javascriptでプログラミングをする準備](#practicaluseGameTetris_PreparingProgramming)
 "`tetris.html`"ファイルに**テトリス**を記述し、UTF8の文字コードで保存する。  
+保存後、同ファイルをブラウザで表示させる(ダブルクリックにて開けるはず)。  
 私の環境では文字化けしていないが、文字化けが発生した場合は、文字コードをUTF8指定であることを示す必要がある。  
+
+#### [javascriptのコードを書く](#practicaluseGameTetris_WriteCode)
+同様に、tetris.htmlファイルにJavaScriptコードを記述する。  
+```javascript
+<script type="text/javascript">
+document.write('hello World.')
+</script>
+```
+
+**テトリス**の文言の前に記述した場合、ブラウザ表示にて、同様の順番で表示される(改行はされずに1行にまとめて表示する)。  
 
 </details>
 
