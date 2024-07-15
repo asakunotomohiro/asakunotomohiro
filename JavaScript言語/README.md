@@ -1602,6 +1602,7 @@ ASIN：B009XKX7LW
   * [javascriptでプログラミングをする準備](#practicaluseGameTetris_PreparingProgramming)  
   * [javascriptのコードを書く](#practicaluseGameTetris_WriteCode)  
   * [じゃんけんプログラム](#practicaluseGameTetris_RockPaperScissors)  
+  * [ゲーム画面の表示](#practicaluseGameTetris_ScreenDisplay)  
 
 </details>
 
@@ -1621,13 +1622,37 @@ ASIN：B009XKX7LW
 **テトリス**の文言の前に記述した場合、ブラウザ表示にて、同様の順番で表示される(改行はされずに1行にまとめて表示する)。  
 
 #### [じゃんけんプログラム](#practicaluseGameTetris_RockPaperScissors)
-ブラウザのページを更新するごとにじゃんけんを出す手を変更するプログラム作成。
+ブラウザのページを更新するごとにじゃんけんするプログラム作成。
 ```javascript
 <script type="text/javascript">
 	const rps = ['グー', 'チョキ', 'パー',];
 	document.write(rps[Math.floor(Math.random() * rps.length)]);
 </script>
 ```
+
+#### [ゲーム画面の表示](#practicaluseGameTetris_ScreenDisplay)
+目に見える場所から手を付けていくのを第1歩として、マス目を画面表示するプログラムを作成する。
+```javascript
+<style type="text/css">
+	table {
+		border-collapse: collapse;
+	}
+	table td {
+		width: 20px;
+		height: 20px;
+		border: 1px solid black;
+	}
+</style>
+<script type="text/javascript">
+</script>
+<table>
+	<tr><td></td><td></td></tr>
+	<tr><td></td><td></td></tr>
+</table>
+```
+
+htmlファイルへの書き込みは、2行目から始める必要がある(1行目は、文字コード指定がされているはず)。  
+
 
 </details>
 
