@@ -1605,6 +1605,7 @@ ASIN：B009XKX7LW
   * [ゲーム画面の表示](#practicaluseGameTetris_ScreenDisplay)  
   * [繰り返し処理](#practicaluseGameTetris_repetition)  
   * [二重の繰り返し処理](#practicaluseGameTetris_DoubleIteration)  
+  * [マス目に色を付ける](#practicaluseGameTetris_ColorSquares)  
 
 </details>
 
@@ -1723,6 +1724,35 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 |   |   |   |   |   |   |   |   |   |   |
 |   |   |   |   |   |   |   |   |   |   |
 |   |   |   |   |   |   |   |   |   |   |
+
+#### [マス目に色を付ける](#practicaluseGameTetris_ColorSquares)
+指定方法に難はあるが、とりあえず、コピペで動く。
+```javascript
+<script type="text/javascript">
+	// マス目に色を付ける。
+	window.onload = function() {
+		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
+		const html = ['<table>'];
+		for(let ii = 0; ii < 20; ii++) {
+			html.push('<tr>');
+			for(let jj = 0; jj < 10; jj++) {
+				html.push('<td></td>');
+			}
+			html.push('</tr>');
+		}
+		html.push('</table>');
+		document.getElementById('view3').innerHTML = html.join('');
+		const cells = document.getElementsByTagName('td');	// このプログラム前後にwindow.onloadを付けなければ問題なく動く。
+		cells[0].style.backgroundColor = 'red';
+		cells[1].style.backgroundColor = 'red';
+		cells[2].style.backgroundColor = 'blue';
+		cells[3].style.backgroundColor = 'red';
+	}
+</script>
+<div id="view3"></div>
+```
+
+もう少し柔軟にしたい。  
 
 </details>
 

@@ -48,6 +48,8 @@
 </script>
 <div id="view"></div>
 
+----------------------------------------------------------------------------------------
+
 <script type="text/javascript">
 	// 10列20行分の枠を付ける(二重の繰り返し処理)。
 	window.onload = function() {
@@ -65,5 +67,42 @@
 	}
 </script>
 <div id="view2"></div>
+
+----------------------------------------------------------------------------------------
+
+<script type="text/javascript">
+	// マス目に色を付ける。
+	window.onload = function() {
+		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
+		const html = ['<table>'];
+		for(let ii = 0; ii < 20; ii++) {
+			html.push('<tr>');
+			for(let jj = 0; jj < 10; jj++) {
+				html.push('<td id=iijj'+ii+jj+'></td>');
+			}
+			html.push('</tr>');
+		}
+		html.push('</table>');
+		document.getElementById('view3').innerHTML = html.join('');
+		const cells = document.getElementsByTagName('td');	// 指定先を失敗(指定方法を絞り込まずに失敗している)。
+		cells[0].style.backgroundColor = 'red';
+		cells[1].style.backgroundColor = 'red';
+		cells[2].style.backgroundColor = 'blue';
+		cells[3].style.backgroundColor = 'red';
+//		const new_cells = document.getElementsById('view3');	// ID指定では、スタイル変更するではできない。
+//		new_cells[0].style.backgroundColor = 'yellow';	// 無効指定。
+//		new_cells[1].style.backgroundColor = 'blue';	// 無効指定。
+//		new_cells[2].style.backgroundColor = 'yellow';	// 無効指定。
+//		new_cells[3].style.backgroundColor = 'yellow';	// 無効指定。
+		console.log(html);
+		const cells00 = document.getElementById('iijj00');
+		const cells01 = document.getElementById('iijj01');
+		const cells02 = document.getElementById('iijj02');
+		cells00.style.backgroundColor = 'yellow';
+		cells01.style.backgroundColor = 'blue';
+		cells02.style.backgroundColor = 'red';
+	}
+</script>
+<div id="view3"></div>
 
 <!-- vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=markdown expandtab: -->
