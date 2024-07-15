@@ -1601,6 +1601,7 @@ ASIN：B009XKX7LW
 * 各項目。  
   * [javascriptでプログラミングをする準備](#practicaluseGameTetris_PreparingProgramming)  
   * [javascriptのコードを書く](#practicaluseGameTetris_WriteCode)  
+  * [じゃんけんプログラム](#practicaluseGameTetris_RockPaperScissors)  
 
 </details>
 
@@ -1610,14 +1611,23 @@ ASIN：B009XKX7LW
 私の環境では文字化けしていないが、文字化けが発生した場合は、文字コードをUTF8指定であることを示す必要がある。  
 
 #### [javascriptのコードを書く](#practicaluseGameTetris_WriteCode)
-同様に、tetris.htmlファイルにJavaScriptコードを記述する。  
+同様に、tetris.htmlファイルにJavaScriptコードを記述する。
 ```javascript
 <script type="text/javascript">
-document.write('hello World.')
+	document.write('hello World.');
 </script>
 ```
 
 **テトリス**の文言の前に記述した場合、ブラウザ表示にて、同様の順番で表示される(改行はされずに1行にまとめて表示する)。  
+
+#### [じゃんけんプログラム](#practicaluseGameTetris_RockPaperScissors)
+ブラウザのページを更新するごとにじゃんけんを出す手を変更するプログラム作成。
+```javascript
+<script type="text/javascript">
+	const rps = ['グー', 'チョキ', 'パー',];
+	document.write(rps[Math.floor(Math.random() * rps.length)]);
+</script>
+```
 
 </details>
 
