@@ -29,7 +29,7 @@
 
 <script type="text/javascript">
 	// 列10個分の枠を付ける(繰り返し処理)。
-	window.onload = function() {
+	window.addEventListener('load', function() {
 		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
 		const html = ['<table>'];
 		html.push('<tr>');
@@ -39,7 +39,7 @@
 		html.push('</tr>');
 		html.push('</table>');
 		document.getElementById('view').innerHTML = html.join('');
-	}
+	});
 // markdownで言えば、以下のような感じ・・・ではない(正確には違うが、ブラウザ表示ではそれっぽく見えているはず)。
 //	| - | - | - | - | - | - | - | - | - | - |
 //	|---|---|---|---|---|---|---|---|---|---|
@@ -52,7 +52,7 @@
 
 <script type="text/javascript">
 	// 10列20行分の枠を付ける(二重の繰り返し処理)。
-	window.onload = function() {
+	window.addEventListener('load', function() {
 		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
 		const html = ['<table>'];
 		for(let ii = 0; ii < 20; ii++) {
@@ -64,7 +64,7 @@
 		}
 		html.push('</table>');
 		document.getElementById('view2').innerHTML = html.join('');
-	}
+	});
 </script>
 <div id="view2"></div>
 
@@ -72,7 +72,7 @@
 
 <script type="text/javascript">
 	// マス目に色を付ける。
-	window.onload = function() {
+	window.addEventListener('load', function() {
 		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
 		const html = ['<table>'];
 		for(let ii = 0; ii < 20; ii++) {
@@ -101,7 +101,7 @@
 		cells00.style.backgroundColor = 'yellow';
 		cells01.style.backgroundColor = 'blue';
 		cells02.style.backgroundColor = 'red';
-	}
+	});
 </script>
 <div id="view3"></div>
 
