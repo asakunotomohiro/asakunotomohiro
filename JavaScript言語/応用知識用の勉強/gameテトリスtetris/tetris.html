@@ -105,4 +105,51 @@
 </script>
 <div id="view3"></div>
 
+----------------------------------------------------------------------------------------
+
+<script type="text/javascript">
+	// ブロックを動かす。
+	window.addEventListener('load', function() {
+		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
+		const width = 10;
+		const height = 20;
+		const html = ['<table id="myMoveTable">'];
+		for(let ii = 0; ii < height; ii++) {
+			html.push('<tr>');
+			for(let jj = 0; jj < width; jj++) {
+				html.push('<td id=move'+ii+jj+'></td>');
+			}
+			html.push('</tr>');
+		}
+		html.push('</table>');
+		document.getElementById('view4').innerHTML = html.join('');
+		console.log(html);
+		const myTable = document.getElementById('myMoveTable');
+		console.log(myTable);
+		let top = 0;
+		let top0 = top;
+		const cellMove = function() {
+//			myTable.rows[top*height+0].cells[top].style.backgroundColor = 'red';
+//			myTable.rows[top*height+1].cells[top].style.backgroundColor = 'blue';
+//			myTable.rows[top*height+2].cells[top].style.backgroundColor = 'black';
+//			myTable.rows[top*height+3].cells[top].style.backgroundColor = 'yellow';
+			myTable.rows[top0].cells[0].style.backgroundColor = '';
+			myTable.rows[top0].cells[1].style.backgroundColor = '';
+			myTable.rows[top0].cells[2].style.backgroundColor = '';
+			myTable.rows[top0].cells[3].style.backgroundColor = '';
+			myTable.rows[top].cells[0].style.backgroundColor = 'red';
+			myTable.rows[top].cells[1].style.backgroundColor = 'blue';
+			myTable.rows[top].cells[2].style.backgroundColor = 'black';
+			myTable.rows[top].cells[3].style.backgroundColor = 'yellow';
+			top0 = top;
+			top++;
+			if(top < height) {
+				setTimeout(cellMove, 1000);
+			}
+		};
+		cellMove();
+	});
+</script>
+<div id="view4"></div>
+
 <!-- vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=markdown expandtab: -->

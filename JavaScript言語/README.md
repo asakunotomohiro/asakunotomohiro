@@ -1606,6 +1606,7 @@ ASIN：B009XKX7LW
   * [繰り返し処理](#practicaluseGameTetris_repetition)  
   * [二重の繰り返し処理](#practicaluseGameTetris_DoubleIteration)  
   * [マス目に色を付ける](#practicaluseGameTetris_ColorSquares)  
+  * [ブロックを動かす](#practicaluseGameTetris_MoveBlock)  
 
 </details>
 
@@ -1753,6 +1754,52 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 ```
 
 もう少し柔軟にしたい。  
+
+#### [ブロックを動かす](#practicaluseGameTetris_MoveBlock)
+時間操作の処理が入るプログラム(ここから難解になっていく)。
+```javascript
+<script type="text/javascript">
+	// ブロックを動かす。
+	window.addEventListener('load', function() {
+		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
+		const width = 10;
+		const height = 20;
+		const html = ['<table id="myMoveTable">'];
+		for(let ii = 0; ii < height; ii++) {
+			html.push('<tr>');
+			for(let jj = 0; jj < width; jj++) {
+				html.push('<td id=move'+ii+jj+'></td>');
+			}
+			html.push('</tr>');
+		}
+		html.push('</table>');
+		document.getElementById('view4').innerHTML = html.join('');
+		console.log(html);
+		const myTable = document.getElementById('myMoveTable');
+		console.log(myTable);
+		let top = 0;
+		let top0 = top;
+		const cellMove = function() {
+			myTable.rows[top0].cells[0].style.backgroundColor = '';
+			myTable.rows[top0].cells[1].style.backgroundColor = '';
+			myTable.rows[top0].cells[2].style.backgroundColor = '';
+			myTable.rows[top0].cells[3].style.backgroundColor = '';
+			myTable.rows[top].cells[0].style.backgroundColor = 'red';
+			myTable.rows[top].cells[1].style.backgroundColor = 'blue';
+			myTable.rows[top].cells[2].style.backgroundColor = 'black';
+			myTable.rows[top].cells[3].style.backgroundColor = 'yellow';
+			top0 = top;
+			top++;
+			if(top < height) {
+				setTimeout(cellMove, 1000);
+			}
+		};
+		cellMove();
+	});
+</script>
+<div id="view4"></div>
+```
+ブロックが1秒ずつ垂直に落ちる。  
 
 </details>
 
