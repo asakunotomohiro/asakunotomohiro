@@ -1607,6 +1607,7 @@ ASIN：B009XKX7LW
   * [二重の繰り返し処理](#practicaluseGameTetris_DoubleIteration)  
   * [マス目に色を付ける](#practicaluseGameTetris_ColorSquares)  
   * [ブロックを動かす](#practicaluseGameTetris_MoveBlock)  
+  * [ブロックを操作する](#practicaluseGameTetris_ManipulatingBlocks)  
 
 </details>
 
@@ -1800,6 +1801,72 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 <div id="view4"></div>
 ```
 ブロックが1秒ずつ垂直に落ちる。  
+
+#### [ブロックを操作する](#practicaluseGameTetris_ManipulatingBlocks)
+1秒ごとにキー押下をブラウザ描写に反映する。
+```javascript
+<script type="text/javascript">
+	// ブロックを操作する。
+	window.addEventListener('load', function() {
+		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
+		const width = 10;
+		const height = 20;
+		const html = ['<table id="myMoveTable5">'];
+		for(let ii = 0; ii < height; ii++) {
+			html.push('<tr>');
+			for(let jj = 0; jj < width; jj++) {
+				html.push('<td id=move'+ii+jj+'></td>');
+			}
+			html.push('</tr>');
+		}
+		html.push('</table>');
+		document.getElementById('view5').innerHTML = html.join('');
+		console.log(html);
+		const myTable = document.getElementById('myMoveTable5');
+		console.log(myTable);
+		let top = 0;
+		let left = 0;
+		let left0 = left;
+		let keys = {};
+		document.onkeydown = function(e) {
+			switch((e || event).keyCode) {
+				case 37:
+//console.log('e37--->' + e.keyCode);
+					keys.left = true;
+					break;
+				case 39:
+//console.log('e39--->' + e.keyCode);
+					keys.right = true;
+					break;
+			}
+		};
+		const cellMove = function() {
+			left0 = left;
+			if( keys.left && left > 0 ) {
+				left--;
+			}
+			if( keys.right && left + 4 < width ) {
+				left++;
+			}
+			keys = {};
+			myTable.rows[top].cells[0+left0].style.backgroundColor = '';
+			myTable.rows[top].cells[1+left0].style.backgroundColor = '';
+			myTable.rows[top].cells[2+left0].style.backgroundColor = '';
+			myTable.rows[top].cells[3+left0].style.backgroundColor = '';
+			top++;
+			myTable.rows[top].cells[0+left].style.backgroundColor = 'red';
+			myTable.rows[top].cells[1+left].style.backgroundColor = 'blue';
+			myTable.rows[top].cells[2+left].style.backgroundColor = 'black';
+			myTable.rows[top].cells[3+left].style.backgroundColor = 'yellow';
+			if(top+1 < height) {
+				setTimeout(cellMove, 1000);
+			}
+		};
+		cellMove();
+	});
+</script>
+<div id="view5"></div>
+```
 
 </details>
 
