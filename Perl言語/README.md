@@ -16288,7 +16288,7 @@ $
 数年前に、試しに入れたはずなのだが・・・他の端末だったかもな。  
 インストールされていない状況が記録に残せるので由としよう。  
 
-<details><summary>CPAN経由のインストール。</summary>
+<details><summary>CPAN経由のインストール(古いやり方)。</summary>
 
 せっかくcpanに入れるのに、なぜかインストールが行われない。  
 
@@ -16332,10 +16332,95 @@ $
 
 </details>
 
-<details><summary>手動のインストール。</summary>
+<details><summary>CPANM経由のインストール。</summary>
+
+以下、cpanmでのインストール。
+```terminal
+$ cpanm Tk
+--> Working on Tk
+Fetching http://www.cpan.org/authors/id/S/SR/SREZIC/Tk-804.036.tar.gz ... OK
+Configuring Tk-804.036 ... N/A
+! Configure failed for Tk-804.036. See /Users/asakunotomohiro/.cpanm/work/1742712969.83057/build.log for details.
+$
+```
+なぜかエラーになる。  
+
+仕方ないため、Homebrew経由で以下インストール(結果的に失敗)。
+```terminal
+$ brew install tk	←☆Perl用のはない。
+
+==> Auto-updating Homebrew...
+Adjust how often this is run with HOMEBREW_AUTO_UPDATE_SECS or disable with
+HOMEBREW_NO_AUTO_UPDATE. Hide these hints with HOMEBREW_NO_ENV_HINTS (see `man brew`).
+==> Auto-updated Homebrew!
+==> Updated Homebrew from 4.4.22 (0e1d945068) to 4.4.25 (fa9f8bd781).
+Updated 2 taps (homebrew/core and homebrew/cask).
+==> New Formulae
+falcosecurity-libs               immich-go                        node-red                         sequoia-sqv
+==> New Casks
+focu                                     font-special-gothic                      nethlink
+
+You have 23 outdated formulae and 1 outdated cask installed.
+
+
+The 4.4.25 changelog can be found at:
+  https://github.com/Homebrew/brew/releases/tag/4.4.25
+Warning: No available formula with the name "tk".
+==> Searching for similarly named formulae and casks...
+==> Formulae
+atkmm@2.28                 gtk+3                      gtkmm                      itk                        python-tk@3.12             tcl-tk ✔
+fltk@1.3                   gtkdatabox                 gtksourceviewmm3           python-tk@3.10             spice-gtk
+
+To install atkmm, run:
+  brew install atkmm
+
+==> Casks
+font-kanchenjunga                font-kdam-thmor-pro              font-kodchasan                   font-krub
+
+To install font-atkinson-hyperlegible, run:
+  brew install --cask font-atkinson-hyperlegible
+$
+```
+なぜかインストールできない。  
+よく考えたら広域範囲でTkを探したら**tcl-tk**が出てくるわな・・・。  
+
+</details>
+
+<details><summary>手動のインストール(cpan利用での導入に失敗したため手作業実施)。</summary>
 
 以下、手動インストール。
 ```terminal
+$ cpanm Tk
+--> Working on Tk
+Fetching http://www.cpan.org/authors/id/S/SR/SREZIC/Tk-804.036.tar.gz ... OK	←☆このURLを使う。
+Configuring Tk-804.036 ... N/A
+! Configure failed for Tk-804.036. See /Users/asakunotomohiro/.cpanm/work/1742715912.87107/build.log for details.	←☆導入失敗。
+$ ll Tk-804.036*
+ls: Tk-804.036*: No such file or directory
+$ curl -O http://www.cpan.org/authors/id/S/SR/SREZIC/Tk-804.036.tar.gz	←☆ローカルディレクトリにダウンロード。
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 6860k  100 6860k    0     0  3516k      0  0:00:01  0:00:01 --:--:-- 3516k
+$ ll Tk-804.036*
+-rw-r--r--  1 asakunotomohiro  staff  7024993  3 23 16:48 Tk-804.036.tar.gz
+$ tar -xvf Tk-804.036.tar.gz
+x Tk-804.036/
+x Tk-804.036/ppport.h
+x Tk-804.036/copydate
+x Tk-804.036/lib/
+x Tk-804.036/lib/Tie/
+x Tk-804.036/lib/Tie/Watch.pm
+x Tk-804.036/uninstall
+x Tk-804.036/add_version
+x Tk-804.036/README.HPUX
+x Tk-804.036/Text/
+　　　・
+　　　・
+　　　・
+x Tk-804.036/Tk/Pretty.pm
+x Tk-804.036/Tk/ErrorDialog.pm
+x Tk-804.036/tkGlue.c
+$ cd Tk-804.036	←☆ディレクトリ移動。
 $ perl Makefile.PL	←☆Makefileの作成。
 perlbrew/perls/perl-5.34.0/bin/perl is installed in perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level okay
 PPM for perl5.034000
