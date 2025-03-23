@@ -16345,6 +16345,90 @@ $
 ```
 なぜかエラーになる。  
 
+仕方ないため、Homebrew経由で以下インストール。
+```terminal
+$ brew install tk
+
+==> Auto-updating Homebrew...
+Adjust how often this is run with HOMEBREW_AUTO_UPDATE_SECS or disable with
+HOMEBREW_NO_AUTO_UPDATE. Hide these hints with HOMEBREW_NO_ENV_HINTS (see `man brew`).
+==> Auto-updated Homebrew!
+==> Updated Homebrew from 4.4.22 (0e1d945068) to 4.4.25 (fa9f8bd781).
+Updated 2 taps (homebrew/core and homebrew/cask).
+==> New Formulae
+ab-av1                           fiona                            jaguar                           nom                              shuttle
+adaptivecpp                      fortitude                        jenkins-cli                      org-formation                    sttr
+algolia                          fortran-stdlib                   kafkactl                         otel-cli                         terraform-iam-policy-validator
+alloy                            fpm                              kapp                             ov                               tml
+anyquery                         gcr                              kbld                             pivy                             todoist
+async_simple                     gersemi                          keyutils                         projectable                      trdsql
+cargo-sort                       git-graph                        krep                             protobuf@29                      typioca
+cargo-spellcheck                 git-who                          largetifftools                   punktf                           umockdev
+cpp-lazy                         gnome-online-accounts            lazyjournal                      ra-multiplex                     unciv
+darklua                          goimports                        leetgo                           rasterio                         veccore
+decompose                        gotz                             libgoa                           restish                          yalantinglibs
+dockcheck                        grafana-alloy                    libgudev                         rhai                             ytt
+dvr-scan                         gtree                            lume                             rpds-py                          yutu
+evans                            gut                              mox                              sdl3_ttf                         zlib-rs
+excalidraw-converter             icu4c@77                         netfetch                         semver
+fabric-ai                        iguana                           nmstatectl                       sentry-native
+falcosecurity-libs               immich-go                        node-red                         sequoia-sqv
+==> New Casks
+ace-studio                               font-maple-mono-normal                   font-special-gothic-condensed-one        nvidia-nsight-compute
+advanced-renamer                         font-maple-mono-normal-cn                font-special-gothic-expanded-one         pareto-security
+agent-tars                               font-maple-mono-normal-nf                font-webdings                            qobuz-downloader
+charles@4                                font-maple-mono-normal-nf-cn             font-winky-rough                         qt-design-studio
+chime@alpha                              font-playpen-sans-arabic                 irpf2025                                 sokim
+cloudflare-warp@beta                     font-playpen-sans-hebrew                 k6-studio                                soundanchor
+consul                                   font-playpen-sans-thai                   kate                                     thelowtechguys-cling
+coterm                                   font-pretendard-gov                      macskk                                   trae-cn
+desktime                                 font-source-han-code-jp                  mouseless@preview                        ua-midi-control
+focu                                     font-special-gothic                      nethlink
+
+You have 23 outdated formulae and 1 outdated cask installed.
+
+
+The 4.4.25 changelog can be found at:
+  https://github.com/Homebrew/brew/releases/tag/4.4.25
+Warning: No available formula with the name "tk".
+==> Searching for similarly named formulae and casks...
+==> Formulae
+atkmm                      gtk+                       gtkglext                   gtkspell3                  python-tk@3.11             stk
+atkmm@2.28                 gtk+3                      gtkmm                      itk                        python-tk@3.12             tcl-tk ✔
+chkrootkit                 gtk-doc                    gtkmm3                     kraftkit                   python-tk@3.13             tcl-tk@8
+cmuclmtk                   gtk-gnutella               gtkmm4                     libgedit-amtk              python-tk@3.9              testkube
+csvtk                      gtk-mac-integration        gtksourceview3             libgedit-gtksourceview     qalculate-gtk              tkdiff
+dcmtk                      gtk-vnc                    gtksourceview4             nuitka                     qtkeychain                 tkey-ssh-agent
+fltk                       gtk4                       gtksourceview5             pdftk-java                 seqtk                      vtk
+fltk@1.3                   gtkdatabox                 gtksourceviewmm3           python-tk@3.10             spice-gtk
+
+To install atkmm, run:
+  brew install atkmm
+
+==> Casks
+font-atkinson-hyperlegible       font-kanit                       font-keania-one                  font-kode-mono                   font-kufam
+font-atkinson-hyperlegible-mono  font-kanjistrokeorders           font-kelly-slab                  font-koh-santepheap              font-kulim-park
+font-atkinson-hyperlegible-next  font-kantumruy-pro               font-kenia                       font-koho                        font-kumar-one
+font-k2d                         font-kapakana                    font-khand                       font-kokoro                      font-kumbh-sans
+font-kablammo                    font-karantina                   font-khmer                       font-kolker-brush                font-kurale
+font-kadwa                       font-karla                       font-khula                       font-konkhmer-sleokchher         gitkraken
+font-kaisei-decol                font-karla-tamil-inclined        font-khyay                       font-kosugi                      gitkraken-cli
+font-kaisei-harunoumi            font-karla-tamil-upright         font-kimberella                  font-kosugi-maru                 gitkraken-on-premise-serverless
+font-kaisei-opti                 font-karma                       font-kings                       font-kotta-one                   gtkwave
+font-kaisei-tokumin              font-katibeh                     font-kirang-haerang              font-koulen                      itk-snap
+font-kaiso                       font-kaushan-script              font-kite-one                    font-kranky                      lightkey
+font-kalam                       font-kavivanar                   font-kiwi-maru                   font-kreative-square             rotki
+font-kalnia                      font-kavoon                      font-klee-one                    font-kreon                       showmeyourhotkeys
+font-kalnia-glaze                font-kawkab-mono                 font-knewave                     font-kristi                      silentknight
+font-kameron                     font-kay-pho-du                  font-ko-pub-batang               font-krona-one
+font-kanchenjunga                font-kdam-thmor-pro              font-kodchasan                   font-krub
+
+To install font-atkinson-hyperlegible, run:
+  brew install --cask font-atkinson-hyperlegible
+$
+```
+なぜかインストールできない。
+
 </details>
 
 <details><summary>手動のインストール(cpan利用での導入に失敗したため手作業実施)。</summary>
