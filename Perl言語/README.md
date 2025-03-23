@@ -16332,6 +16332,21 @@ $
 
 </details>
 
+<details><summary>CPANM経由のインストール。</summary>
+
+以下、cpanmでのインストール。
+```terminal
+$ cpanm Tk
+--> Working on Tk
+Fetching http://www.cpan.org/authors/id/S/SR/SREZIC/Tk-804.036.tar.gz ... OK
+Configuring Tk-804.036 ... N/A
+! Configure failed for Tk-804.036. See /Users/asakunojp/.cpanm/work/1742712969.83057/build.log for details.
+$
+```
+なぜかエラーになる。  
+
+</details>
+
 <details><summary>手動のインストール(cpan利用での導入に失敗したため手作業実施)。</summary>
 
 以下、手動インストール。
