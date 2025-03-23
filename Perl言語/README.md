@@ -16288,7 +16288,7 @@ $
 数年前に、試しに入れたはずなのだが・・・他の端末だったかもな。  
 インストールされていない状況が記録に残せるので由としよう。  
 
-<details><summary>CPAN経由のインストール。</summary>
+<details><summary>CPAN経由のインストール(古いやり方)。</summary>
 
 せっかくcpanに入れるのに、なぜかインストールが行われない。  
 
@@ -16332,7 +16332,7 @@ $
 
 </details>
 
-<details><summary>手動のインストール。</summary>
+<details><summary>手動のインストール(cpan利用での導入に失敗したため手作業実施)。</summary>
 
 以下、手動インストール。
 ```terminal
