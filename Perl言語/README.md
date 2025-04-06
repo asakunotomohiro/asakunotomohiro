@@ -16540,6 +16540,155 @@ CPANでの[Perl/Tkx](https://metacpan.org/dist/Tkx)と言うのも存在する(T
 
 <a name="practicaluseGUIPerlPrimacontents"></a>
 * 目次  
+  * [menuItems](#practicalusePrimaMenuItems) - メニューバー
+  * [Prima::Buttons](#practicalusePrimaButtons) - ボタンとボタンのグループ化ウィジェット
+  * [Prima::Calendar](#practicalusePrimaCalendar) - カレンダーウィジェット
+  * [Prima::ComboBox](#practicalusePrimaComboBox) - コンボボックスウィジェット
+  * [Prima::DetailedList](#practicalusePrimaDetailedList) - 制御ヘッダーウィジェットを備えた複数列リストビューア
+  * [Prima::DetailedOutline](#practicalusePrimaDetailedOutline) - ヘッダーウィジェットを制御するマルチカラムアウトラインビューア
+  * [Prima::DockManager](#practicalusePrimaDockManager) - 高度なドッキング可能なウィジェット
+  * [Prima::Docks](#practicalusePrimaDocks) - ドッキング可能なウィジェット
+  * [Prima::Edit](#practicalusePrimaEdit) - テキストエディターウィジェット
+  * [Prima::ExtLists](#practicalusePrimaExtLists) - チェックボックス付きリストボックス
+  * [Prima::FrameSet](#practicalusePrimaFrameSet) - フレームセットウィジェットクラス
+  * [Prima::Grids](#practicalusePrimaGrids) - グリッドウィジェット
+  * [Prima::Widget::Header](#practicalusePrimaWidget) - マルチカラムヘッダーウィジェット
+  * [Prima::ImageViewer](#practicalusePrimaImageViewer) - ビットマップビューア
+  * [Prima::InputLine](#practicalusePrimaInputLine) - 入力行ウィジェット
+  * [Prima::Label](#practicalusePrimaLabel) - 静的テキストウィジェット
+  * [Prima::Lists](#practicalusePrimaLists) - ユーザーが選択可能なアイテムリストウィジェット
+  * [Prima::MDI](#practicalusePrimaMDI) - トップレベルのウィンドウエミュレーションクラス
+  * [Prima::Notebooks](#practicalusePrimaNotebooks) - マルチページウィジェット
+  * [Prima::Outlines](#practicalusePrimaOutlines) - ツリービューウィジェット
+  * [Prima::PodView](#practicalusePrimaPodView) - PODブラウザウィジェット
+  * [Prima::ScrollBar](#practicalusePrimaScrollBar) - スクロールバー
+  * [Prima::Sliders](#practicalusePrimaSliders) - スライディングバー、スピンボタン、ダイヤルウィジェットなど
+  * [Prima::TextView](#practicalusePrimaTextView) - リッチテキストブラウザウィジェット
+
+
+<a name="practicalusePrimaMenuItems"></a>
+### Perl/Primaのメニューバー
+
+
+
+<a name="practicalusePrimaButtons"></a>
+### Perl/Primaのボタンウィジェット
+
+
+
+<a name="practicalusePrimaCalendar"></a>
+### Perl/Primaのカレンダーウィジェット
+
+
+
+<a name="practicalusePrimaComboBox"></a>
+### Perl/Primaのコンボボックスウィジェット
+
+
+
+<a name="practicalusePrimaDetailedList"></a>
+### Perl/Primaの複数列リストビューア
+※制御ヘッダーウィジェットを備え済み。  
+
+
+
+<a name="practicalusePrimaDetailedOutline"></a>
+### Perl/Primaのマルチカラムアウトラインビューア
+※ヘッダーウィジェット制御を含む。
+
+
+
+<a name="practicalusePrimaDockManager"></a>
+### Perl/Primaの高度なドッキング可能なウィジェット
+
+
+
+<a name="practicalusePrimaDocks"></a>
+### Perl/Primaの標準的なドッキング可能ウィジェット
+
+
+
+<a name="practicalusePrimaEdit"></a>
+### Perl/Primaのテキストエディターウィジェット
+
+
+
+<a name="practicalusePrimaExtLists"></a>
+### Perl/Primaのチェックボックス付きリストボックス
+
+
+
+<a name="practicalusePrimaFrameSet"></a>
+### Perl/Primaのフレームセットウィジェットクラス
+
+
+
+<a name="practicalusePrimaGrids"></a>
+### Perl/Primaのグリッドウィジェット
+
+
+
+<a name="practicalusePrimaWidget"></a>
+### Perl/Primaのマルチカラムヘッダーウィジェット
+
+
+
+<a name="practicalusePrimaImageViewer"></a>
+### Perl/Primaのビットマップビューア
+
+
+
+<a name="practicalusePrimaInputLine"></a>
+### Perl/Primaの入力行ウィジェット
+
+
+
+<a name="practicalusePrimaLabel"></a>
+### Perl/Primaの静的テキストウィジェット
+
+
+
+<a name="practicalusePrimaLists"></a>
+### Perl/Primaのアイテムリストウィジェット
+※ユーザーが選択可能。
+
+
+
+<a name="practicalusePrimaMDI"></a>
+### Perl/Primaのトップレベルのウィンドウエミュレーションクラス
+※急にクラスの話題がぶっ込まれたが、どうなっている？
+
+
+
+<a name="practicalusePrimaNotebooks"></a>
+### Perl/Primaのマルチページウィジェット
+
+
+
+<a name="practicalusePrimaOutlines"></a>
+### Perl/Primaのツリービューウィジェット
+
+
+
+<a name="practicalusePrimaPodView"></a>
+### Perl/PrimaのPODブラウザウィジェット
+
+
+
+<a name="practicalusePrimaScrollBar"></a>
+### Perl/Primaのスクロールバー
+
+
+
+<a name="practicalusePrimaSliders"></a>
+### Perl/Primaのスライディングバー・スピンボタン・ダイヤルウィジェットなど
+
+
+
+<a name="practicalusePrimaTextView"></a>
+### Perl/Primaのリッチテキストブラウザウィジェット
+
+
 
 </details>
 
