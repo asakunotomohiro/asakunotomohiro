@@ -16538,6 +16538,8 @@ CPANでの[Perl/Tkx](https://metacpan.org/dist/Tkx)と言うのも存在する(T
 
 今回のGUI開発はTk環境を取り戻すまでのその場しのぎであるため、上っ面のみ調べる。  
 
+※残念ながら**日本語**を埋め込むことができない(文字化けする)。  
+
 <a name="practicaluseGUIPerlPrimacontents"></a>
 * 目次  
   * [menuItems](#practicalusePrimaMenuItems) - メニューバー
@@ -16567,8 +16569,29 @@ CPANでの[Perl/Tkx](https://metacpan.org/dist/Tkx)と言うのも存在する(T
 
 
 <a name="practicalusePrimaMenuItems"></a>
-### Perl/Primaのメニューバー
+### Perl/Primaのメニューウィジェット
+ツリー形式のメニューバーを付けることができる。  
 
+以下プログラム例）
+```perl
+use Prima qw(Application MsgBox);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(
+		text => 'Hello world!',
+		menuItems => [
+			[ '~File' => [
+				['~Open', 'Ctrl+O', '^O', sub { message('open!') }],
+				['~Save as...', sub { message('save as!') }],
+				[],
+				['~Exit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+			]],
+		],
+	);
+	Prima->run;
+}
+&widget();
+```
 
 
 <a name="practicalusePrimaButtons"></a>
