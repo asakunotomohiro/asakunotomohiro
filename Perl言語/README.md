@@ -233,6 +233,7 @@ $
     * [x] [switch(given-when)](#practicaluseGivenwhen)  
   * [x] [パッケージ](#practicalusePackages)  
   * [ ] [GUI/Tk](#practicaluseGUIPerlTk)  
+  * [ ] [GUI/Prima](#practicaluseGUIPerlPrima)  
 
 </details>
 
@@ -353,7 +354,7 @@ Unix以外のシステムでは、`#!perl`と記述するそうだ(記述した�
 
 
 <a name="practicaluseTkHelloWorld"></a>
-#### ハローワールドプログラム
+#### Tkハローワールドプログラム
 定番だが、今回は[GUI画面](#practicaluseGUIPerlTk)だ。  
 
 以下、プログラム。
@@ -377,6 +378,40 @@ sub gui() {
 ウィンドウの大きさはボタンに合わせているのだろう。  
 
 当たり前だが、プログラムを動かす場合、XQuartzが起動する(そのため、実際にプログラムが動くまでに時間が掛かる)。  
+
+
+<a name="practicalusePrimaHelloWorld"></a>
+#### Primaハローワールドプログラム
+定番だが、今回は[GUI画面](#practicaluseGUIPerlPrima)だ。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Prima qw(Application Buttons MsgBox);
+
+sub gui() {
+	my $window = Prima::MainWindow-> new(
+		text     => 'Hello world!',	←☆タイトルバーに表示する文字列。
+		size     => [ 200, 200],	←☆ウィンドウの大きさ。
+	);
+
+	$window-> insert( Button =>
+		text     => 'Click me',	←☆ボタンに表示する文字列。
+		growMode => gm::Center,	←☆ボタンの配置場所。
+		onClick  => sub {	←☆ボタン押下後の挙動。
+			message("Hello!")
+		}
+	);
+
+	Prima->run;
+}
+&gui();
+```
+小さいウィンドウが開き、その中にボタンがある。  
+今回は、そのボタンをクリックすることでメッセージを出すようにしてある。
+
+当たり前だが、プログラムを動かす場合、XQuartzが起動する(そのため、実際にプログラムが動くまでに時間が掛かる)。  
+※もとはLinuxで動かす前提のモジュールなのだろう。XQuartz不要で動かすGUI環境が欲しい。
 
 
 <a name="algorithmNotes"></a>
@@ -16488,6 +16523,25 @@ sub generalButtonWidget() {
 
 </details>
 
+<a name="practicaluseGUIPerlPrima"></a>
+<details><summary>応用知識-Perl/Prima(GUI)</summary>
+
+過去に、Tkモジュールを用いてGUI開発の勉強をしていた。  
+今の派遣先から生産性が低いということで、2年前の12月にクビになってしまったのだが、自社の社長が派遣先にお願いして延長してもらえた。  
+そのため、社長の期待に応えるためにも頑張って作業をこなしていこうと思い、JavaScript言語の勉強を(ちょろっと)していたため、Perl/Tkに関われなかった。  
+生産性を上げたはずなのに、派遣先から契約内容は変えてもらえず、逆に本当にクビになった。  
+目に見える結果を出しているのに、派遣先から裏切られて社会人生活が終わりを迎えよう通しているが、めげずに勉強を再開しようと思い、Perl/Tkに戻った・・・のだが、起動しない。  
+あぁ私の社会人生活が終わりを迎えたことと同調しなくても・・・そもそも作業の前倒しが仕事って・・・とても知的産業とは思えない価値観を持つ会社だった。  
+何をしても再開できないため、今回[Perl/Prima](https://metacpan.org/dist/Prima/)モジュールを導入することにした。  
+あぁ社会人生活もこの程度の小手先で復活できないかな・・・。  
+CPANでの[Perl/Tkx](https://metacpan.org/dist/Tkx)と言うのも存在する(Tkより新しいが、それでも古く、開発が止まっているようだ)。  
+
+今回のGUI開発はTk環境を取り戻すまでのその場しのぎであるため、上っ面のみ調べる。  
+
+<a name="practicaluseGUIPerlPrimacontents"></a>
+* 目次  
+
+</details>
 
 <a name="gitflow"></a>
 ## ※Gitのマージルール
