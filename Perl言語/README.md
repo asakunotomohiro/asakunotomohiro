@@ -16571,6 +16571,7 @@ CPANでの[Perl/Tkx](https://metacpan.org/dist/Tkx)と言うのも存在する(T
 <a name="practicalusePrimaMenuItems"></a>
 ### Perl/Primaのメニューウィジェット
 ツリー形式のメニューバーを付けることができる。  
+https://metacpan.org/dist/Prima/view/pod/Prima/Menu.pod
 
 以下プログラム例）
 ```perl
@@ -16610,6 +16611,8 @@ sub widget() {
 }
 &widget();
 ```
+できることが多いため、個別に調べる必要がある。  
+また、ウィンドウオブジェクトとメニューアイテムを分けて生成することができない。  
 
 
 <a name="practicalusePrimaButtons"></a>

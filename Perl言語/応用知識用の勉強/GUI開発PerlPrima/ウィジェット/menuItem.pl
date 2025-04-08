@@ -22,6 +22,10 @@ sub asakunoGUImenuItem() {
 			name => 'Arial Unicode MS',
 			size => 14,
 		},
+	);
+
+	my $menu = Prima::Menu->new(
+		owner => $window,
 		menuItems => [
 			[ '~File' => [
 				['~O開く', 'Ctrl+O', '^O', sub { message('open!') }],
@@ -29,24 +33,36 @@ sub asakunoGUImenuItem() {
 				[],
 				['~Exit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
 			]],
-#			['dell_separator'],
-			[ '~Two' => [
-				[ '~subTwomenu' => [
-					['~TwoOpen', 'Ctrl+O', '^O', sub { message('open!') }],
-					['~TwoSave as...', sub { message('save as!') }],
-					[],
-					['~TwoExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
-				]],
-			]],
-			[ '~ThreeFile' => [
-				['~ThreeOpen', 'Ctrl+O', '^O', sub { message('open!') }],
-				['~ThreeSave as...', sub { message('save as!') }],
-				[],
-				['~ThreeExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
-			]],
 		],
 	);
-#	$window->menu->remove('dell_separator');	# 不要になったセパレータを消せるが、画面描写がおかしくなる。
+
+#botu	$window->new(	←☆自身で自身を生成していることになるため、失敗する(エラーになる)。
+#		menuItems => [
+#			[ '~File' => [
+#				['~O開く', 'Ctrl+O', '^O', sub { message('open!') }],
+#				['~Save as...', sub { message('save as!') }],
+#				[],
+#				['~Exit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+#			]],
+##			['dell_separator'],
+#			[ '~Two' => [
+#				[ '~subTwomenu' => [
+#					['~TwoOpen', 'Ctrl+O', '^O', sub { message('open!') }],
+#					['~TwoSave as...', sub { message('save as!') }],
+#					[],
+#					['~TwoExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+#				]],
+#			]],
+#			[ '~ThreeFile' => [
+#				['~ThreeOpen', 'Ctrl+O', '^O', sub { message('open!') }],
+#				['~ThreeSave as...', sub { message('save as!') }],
+#				[],
+#				['~ThreeExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+#			]],
+#		],
+#	);
+##	$window->menu->remove('dell_separator');	# 不要になったセパレータを消せるが、画面描写がおかしくなる。
+	$window->menu($menu);
 	Prima->run;
 	say "終了。";	# 出力されない(exit終了のため)。
 }
