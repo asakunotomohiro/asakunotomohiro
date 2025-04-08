@@ -16586,6 +16586,18 @@ sub widget() {
 				[],
 				['~Exit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
 			]],
+			[ '~Two' => [
+				['~TwoOpen', 'Ctrl+O', '^O', sub { message('open!') }],
+				['~TwoSave as...', sub { message('save as!') }],
+				[],
+				['~TwoExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+			]],
+			[ '~ThreeFile' => [
+				['~ThreeOpen', 'Ctrl+O', '^O', sub { message('open!') }],
+				['~ThreeSave as...', sub { message('save as!') }],
+				[],
+				['~ThreeExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+			]],
 		],
 	);
 	Prima->run;
