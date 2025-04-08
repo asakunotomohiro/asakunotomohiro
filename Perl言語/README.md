@@ -16578,41 +16578,47 @@ https://metacpan.org/dist/Prima/view/pod/Prima/Menu.pod
 use Prima qw(Application MsgBox);
 
 sub widget() {
-	my $window = Prima::MainWindow->new(
+	my $window = Prima::MainWindow->new(	←☆ウィンドウ生成。
 		text => 'Hello world!',
-		menuItems => [
-			[ '~File' => [
-				['~Open', 'Ctrl+O', '^O', sub { message('open!') }],
-				['~Save as...', sub { message('save as!') }],
-				[],
-				['~Exit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
-			]],
-			[ '~Two' => [
-				[ '~subTwo' => [
-					['~TwoOpen', 'Ctrl+O', '^O', sub { message('open!') }],
-					['~TwoSave as...', sub { message('save as!') }],
-					[],
-					['~TwoExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
-				]],
-				[ '~notSubTwo', sub { message('notSubTwo!') }],
-			]],
-			[ '~ThreeFile' => [
-				['separator'],	←☆セパレータに名前を付けることが可能(そうすることで、後から削除可能になる)。
-				['~ThreeOpen', 'Ctrl+O', '^O', sub { message('open!') }],
-				[],
-				['~ThreeSave as...', sub { message('save as!') }],
-				[],
-				['~ThreeExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
-				[],
-			]],
-		],
 	);
-	Prima->run;
+
+	my $menu = Prima::Menu->new(	←☆メニューバーの生成。
+		owner => $window,
+	);
+
+	$menu->items([	←☆メニューバーにアイテムを追加。
+		[ '~File' => [
+			['~Open', 'Ctrl+O', '^O', sub { message('open!') }],
+			['~Save as...', sub { message('save as!') }],
+			[],
+			['~Exit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+		]],
+		[ '~Two' => [
+			[ '~subTwo' => [
+				['~TwoOpen', 'Ctrl+O', '^O', sub { message('open!') }],
+				['~TwoSave as...', sub { message('save as!') }],
+				[],
+				['~TwoExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+			]],
+			[ '~notSubTwo', sub { message('notSubTwo!') }],
+		]],
+		[ '~ThreeFile' => [
+			[],
+			['~ThreeOpen', 'Ctrl+O', '^O', sub { message('open!') }],
+			[],
+			['~ThreeSave as...', sub { message('save as!') }],
+			[],
+			['~ThreeExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+			[],
+		]],
+	]);
+
+	Prima->run;	←☆ウィンドウ実行。
 }
 &widget();
 ```
 できることが多いため、個別に調べる必要がある。  
-また、ウィンドウオブジェクトとメニューアイテムを分けて生成することができない。  
+
 
 
 <a name="practicalusePrimaButtons"></a>

@@ -26,15 +26,18 @@ sub asakunoGUImenuItem() {
 
 	my $menu = Prima::Menu->new(
 		owner => $window,
-		menuItems => [
-			[ '~File' => [
-				['~O開く', 'Ctrl+O', '^O', sub { message('open!') }],
-				['~Save as...', sub { message('save as!') }],
-				[],
-				['~Exit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
-			]],
-		],
+#		menuItems => [
+#		],
 	);
+
+	$menu->items([
+		[ '~File' => [
+			['~O開く', 'Ctrl+O', '^O', sub { message('open!') }],
+			['~Save as...', sub { message('save as!') }],
+			[],
+			['~Exit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+		]],
+	]);
 
 #botu	$window->new(	←☆自身で自身を生成していることになるため、失敗する(エラーになる)。
 #		menuItems => [
@@ -62,7 +65,7 @@ sub asakunoGUImenuItem() {
 #		],
 #	);
 ##	$window->menu->remove('dell_separator');	# 不要になったセパレータを消せるが、画面描写がおかしくなる。
-	$window->menu($menu);
+#	$window->menu($menu);
 	Prima->run;
 	say "終了。";	# 出力されない(exit終了のため)。
 }
