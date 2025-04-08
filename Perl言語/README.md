@@ -16538,6 +16538,8 @@ CPANでの[Perl/Tkx](https://metacpan.org/dist/Tkx)と言うのも存在する(T
 
 今回のGUI開発はTk環境を取り戻すまでのその場しのぎであるため、上っ面のみ調べる。  
 
+※残念ながら**日本語**を埋め込むことができない(文字化けする)。  
+
 <a name="practicaluseGUIPerlPrimacontents"></a>
 * 目次  
   * [menuItems](#practicalusePrimaMenuItems) - メニューバー
@@ -16567,7 +16569,55 @@ CPANでの[Perl/Tkx](https://metacpan.org/dist/Tkx)と言うのも存在する(T
 
 
 <a name="practicalusePrimaMenuItems"></a>
-### Perl/Primaのメニューバー
+### Perl/Primaのメニューウィジェット
+ツリー形式のメニューバーを付けることができる。  
+https://metacpan.org/dist/Prima/view/pod/Prima/Menu.pod
+
+以下プログラム例）
+```perl
+use Prima qw(Application MsgBox);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(	←☆ウィンドウ生成。
+		text => 'Hello world!',
+	);
+
+	my $menu = Prima::Menu->new(	←☆メニューバーの生成。
+		owner => $window,
+	);
+
+	$menu->items([	←☆メニューバーにアイテムを追加。
+		[ '~File' => [
+			['~Open', 'Ctrl+O', '^O', sub { message('open!') }],
+			['~Save as...', sub { message('save as!') }],
+			[],
+			['~Exit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+		]],
+		[ '~Two' => [
+			[ '~subTwo' => [
+				['~TwoOpen', 'Ctrl+O', '^O', sub { message('open!') }],
+				['~TwoSave as...', sub { message('save as!') }],
+				[],
+				['~TwoExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+			]],
+			[ '~notSubTwo', sub { message('notSubTwo!') }],
+		]],
+		[ '~ThreeFile' => [
+			[],
+			['~ThreeOpen', 'Ctrl+O', '^O', sub { message('open!') }],
+			[],
+			['~ThreeSave as...', sub { message('save as!') }],
+			[],
+			['~ThreeExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+			[],
+		]],
+	]);
+
+	Prima->run;	←☆ウィンドウ実行。
+}
+&widget();
+```
+できることが多いため、個別に調べる必要がある。  
 
 
 
