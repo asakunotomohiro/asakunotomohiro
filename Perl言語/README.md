@@ -16587,16 +16587,22 @@ sub widget() {
 				['~Exit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
 			]],
 			[ '~Two' => [
-				['~TwoOpen', 'Ctrl+O', '^O', sub { message('open!') }],
-				['~TwoSave as...', sub { message('save as!') }],
-				[],
-				['~TwoExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+				[ '~subTwo' => [
+					['~TwoOpen', 'Ctrl+O', '^O', sub { message('open!') }],
+					['~TwoSave as...', sub { message('save as!') }],
+					[],
+					['~TwoExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+				]],
+				[ '~notSubTwo', sub { message('notSubTwo!') }],
 			]],
 			[ '~ThreeFile' => [
+				['separator'],	←☆セパレータに名前を付けることが可能(そうすることで、後から削除可能になる)。
 				['~ThreeOpen', 'Ctrl+O', '^O', sub { message('open!') }],
+				[],
 				['~ThreeSave as...', sub { message('save as!') }],
 				[],
 				['~ThreeExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+				[],
 			]],
 		],
 	);

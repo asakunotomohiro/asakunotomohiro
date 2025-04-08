@@ -29,11 +29,14 @@ sub asakunoGUImenuItem() {
 				[],
 				['~Exit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
 			]],
+#			['dell_separator'],
 			[ '~Two' => [
-				['~TwoOpen', 'Ctrl+O', '^O', sub { message('open!') }],
-				['~TwoSave as...', sub { message('save as!') }],
-				[],
-				['~TwoExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+				[ '~subTwomenu' => [
+					['~TwoOpen', 'Ctrl+O', '^O', sub { message('open!') }],
+					['~TwoSave as...', sub { message('save as!') }],
+					[],
+					['~TwoExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+				]],
 			]],
 			[ '~ThreeFile' => [
 				['~ThreeOpen', 'Ctrl+O', '^O', sub { message('open!') }],
@@ -43,6 +46,7 @@ sub asakunoGUImenuItem() {
 			]],
 		],
 	);
+#	$window->menu->remove('dell_separator');	# 不要になったセパレータを消せるが、画面描写がおかしくなる。
 	Prima->run;
 	say "終了。";	# 出力されない(exit終了のため)。
 }
