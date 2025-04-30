@@ -44,7 +44,7 @@ sub asakunoGUImenuItem() {
 		left    => 300,
 		bottom  => 20,
 #		pack => {},
-		growMode => 'gmGrowLoX',
+#err		growMode => 'gmGrowLoX',
 		onClick => sub { print "hey!\n" },
 	);
 	$button-> flat(1);
@@ -54,7 +54,7 @@ sub asakunoGUImenuItem() {
 		left    => 200,
 		bottom  => 180,
 #		pack => {},
-		growMode => 'gmGrowLoX',
+#err		growMode => 'gmGrowLoX',
 		onRadioClick => sub { print $_[1]-> text, "\n"; }
 	);
 	$group-> insert( 'Prima::Radio',
