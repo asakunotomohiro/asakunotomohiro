@@ -407,7 +407,7 @@ $
 この場合、左から右の順番に事前要件が連結されて生成される。  
 
 以下、実際の作業
-```
+```terminal
 $ head -n 2 hoge boo bar Makefile today
 ==> hoge <==
 echo "我はhogeなり。"
@@ -456,7 +456,66 @@ echo "我はbooなり。"
 echo "我はbarなり。"
 $
 ```
-左から右に実行していくならば、上から下に実行していくということなのだろう。  
+左から右に実行していくならば、~~上から下に実行していくということなのだろう~~。  
+そんなことなく、指定した**ターゲット**のみを実行する。  
+
+`make`コマンドだけでは、ファイルの1番上のターゲットを対象にするようだ。  
+
+以下、実際の作業
+```terminal
+$ head -n 6 hoge boo bar Makefile today
+==> hoge <==
+echo "我はhogeなり。"
+
+==> boo <==
+echo "我はbooなり。"
+
+==> bar <==
+echo "我はbarなり。"
+
+==> Makefile <==
+yesterday: hoge bar
+	cat hoge bar > today
+
+boooo: boo
+	cat boo >> today
+head: today: No such file or directory
+$ ll hoge boo bar Makefile today
+ls: today: No such file or directory
+-rw-r--r--  1 asakunotomohiro  staff  72  5  2 00:22 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  26  5  1 23:01 boo
+-rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
+-rw-r--r--@ 1 asakunotomohiro  staff  27  9  4  2021 hoge
+$ make
+cat hoge bar > today
+$ head -n 6 hoge boo bar Makefile today
+==> hoge <==
+echo "我はhogeなり。"
+
+==> boo <==
+echo "我はbooなり。"
+
+==> bar <==
+echo "我はbarなり。"
+
+==> Makefile <==
+yesterday: hoge bar
+	cat hoge bar > today
+
+boooo: boo
+	cat boo >> today
+
+==> today <==
+echo "我はhogeなり。"
+echo "我はbarなり。"
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff  53  5  2 00:23 today
+-rw-r--r--  1 asakunotomohiro  staff  72  5  2 00:22 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  26  5  1 23:01 boo
+-rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
+-rw-r--r--@ 1 asakunotomohiro  staff  27  9  4  2021 hoge
+$
+```
 
 
 <a id="cplusplusEzoeIntroductionEbook12005"></a>
