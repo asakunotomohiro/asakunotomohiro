@@ -1,2 +1,2 @@
-boo:hoge
-	cat hoge > boo
+yesterday:hoge boo bar
+	cat hoge boo bar > today
