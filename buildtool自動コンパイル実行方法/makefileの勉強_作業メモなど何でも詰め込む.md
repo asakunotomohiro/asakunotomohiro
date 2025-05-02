@@ -610,6 +610,34 @@ echo "我はbarなり。"	←☆その次に、yesterdayターゲットが実行
 $
 ```
 
+今度こそファイルが最新状態であるため、実行不要メッセージが確認出来る・・・こともなく、実行された。
+```terminal
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff  55  5  2 09:52 today	←☆ファイル更新ないはず。
+-rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:52 hoge
+-rw-r--r--  1 asakunotomohiro  staff  69  5  2 09:52 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:48 boo
+-rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
+$ make	←☆実行。
+cat hoge bar > today
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff  55  5  2 10:03 today	←☆更新された。
+-rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:52 hoge
+-rw-r--r--  1 asakunotomohiro  staff  69  5  2 09:52 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:48 boo
+-rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
+$ make	←☆実行。
+cat hoge bar > today
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff  55  5  2 10:04 today	←☆またもや更新された。
+-rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:52 hoge
+-rw-r--r--  1 asakunotomohiro  staff  69  5  2 09:52 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:48 boo
+-rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
+$
+```
+どういうこと？  
+
 
 
 <a id="cplusplusEzoeIntroductionEbook12005"></a>
