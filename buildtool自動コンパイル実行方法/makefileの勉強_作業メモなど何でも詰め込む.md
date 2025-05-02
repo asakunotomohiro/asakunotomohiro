@@ -673,6 +673,27 @@ $
 
 <a id="cplusplusEzoeIntroductionEbook12005"></a>
 ##### コメント
+Perl言語のように、#記号を付けることで、それ以降の文字列がすべてコメント扱いされる。  
+
+以下、実際の作業
+```terminal
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff  179  5  2 12:41 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   55  5  2 12:36 today
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 hoge
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ cat Makefile	←☆コメントを付けた。
+today: hoge bar	# ターゲットを指定しなければ、実行される。
+	cat hoge bar > today
+
+hoge: boo	# 依存関係として、先に実行される。
+	cat boo > hoge
+$ make
+make: `today' is up to date.
+$
+```
+
 
 
 <a id="cplusplusEzoeIntroductionEbook12006"></a>
