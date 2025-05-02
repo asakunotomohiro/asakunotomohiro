@@ -63,18 +63,20 @@ ASIN：なし。
 
 <a id="cplusplusEzoeIntroductionTwocontents"></a>
 2. 章 [C++の実行](#cplusplusEzoeIntroductionEbook10002)  
-   1. [Make: ビルドシステム](#cplusplusEzoeIntroductionEbook12001)  
-   1. [~~コンパイルと実行のまとめ~~](#cplusplusEzoeIntroductionEbook12002)  
-   1. [~~依存関係を解決するビルドシステム~~](#cplusplusEzoeIntroductionEbook12003)  
-   1. [依存関係を記述するルール](#cplusplusEzoeIntroductionEbook12004)  
-   1. [コメント](#cplusplusEzoeIntroductionEbook12005)  
-   1. [変数](#cplusplusEzoeIntroductionEbook12006)  
-   1. [自動変数](#cplusplusEzoeIntroductionEbook12007)  
-   1. [$@ ターゲット](#cplusplusEzoeIntroductionEbook12008)  
-   1. [$< 最初の事前要件](#cplusplusEzoeIntroductionEbook12009)  
-   1. [$^ すべての事前要件](#cplusplusEzoeIntroductionEbook12010)  
-   1. [自動変数の組み合わせ](#cplusplusEzoeIntroductionEbook12011)  
-   1. [PHONYターゲット](#cplusplusEzoeIntroductionEbook12012)  
+   2.4. [Make: ビルドシステム](#cplusplusEzoeIntroductionEbook12001)  
+      2.4.1. [~~コンパイルと実行のまとめ~~](#cplusplusEzoeIntroductionEbook12002)  
+      2.4.1. [~~依存関係を解決するビルドシステム~~](#cplusplusEzoeIntroductionEbook12003)  
+      2.4.1. [依存関係を記述するルール](#cplusplusEzoeIntroductionEbook12004)  
+      2.4.1. [コメント](#cplusplusEzoeIntroductionEbook12005)  
+      2.4.1. [変数](#cplusplusEzoeIntroductionEbook12006)  
+      2.4.1. [自動変数](#cplusplusEzoeIntroductionEbook12007)  
+      2.4.1. [$@ ターゲット](#cplusplusEzoeIntroductionEbook12008)  
+      2.4.1. [$< 最初の事前要件](#cplusplusEzoeIntroductionEbook12009)  
+      2.4.1. [$^ すべての事前要件](#cplusplusEzoeIntroductionEbook12010)  
+      2.4.1. [自動変数の組み合わせ](#cplusplusEzoeIntroductionEbook12011)  
+      2.4.1. [PHONYターゲット](#cplusplusEzoeIntroductionEbook12012)  
+
+※意図した連番にならないが、このままにする。  
 
 <details><summary>不要な目次部分</summary>
 
