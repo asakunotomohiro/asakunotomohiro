@@ -737,6 +737,44 @@ $
 
 <a id="cplusplusEzoeIntroductionEbook12007"></a>
 ##### 自動変数
+ターゲット名の自動化：`$@`  
+ファイル名の生成に、自動化を行うことで、ターゲット名として指定した文字列に置き換えられる。  
+
+以下、実際の作業
+```terminal
+$ ll hoge boo bar Makefile today
+ls: hoge: No such file or directory
+ls: today: No such file or directory
+-rw-r--r--  1 asakunojp  staff  282  5  2 14:34 Makefile
+-rw-r--r--  1 asakunojp  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunojp  staff   26  5  2 12:36 bar
+$ cat -n Makefile
+     1	today = today
+     2	variable = hoge	←☆変数の利用及び自動変数として出力ファイルとして付けられる名前。
+     3	
+     4	$(today): hoge bar	# ターゲットを指定しなければ、実行される。
+     5		cat hoge bar > $(today)
+     6	
+     7	$(variable): boo	# 依存関係として、先に実行される。
+     8		cat boo > $@	# 自動変数(ターゲット名に置き換えられる)。
+$ make	←☆実行。
+cat boo > hoge	# 自動変数(ターゲット名に置き換えられる)。
+cat hoge bar > today
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunojp  staff   55  5  2 14:34 today
+-rw-r--r--  1 asakunojp  staff   29  5  2 14:34 hoge
+-rw-r--r--  1 asakunojp  staff  282  5  2 14:34 Makefile
+-rw-r--r--  1 asakunojp  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunojp  staff   26  5  2 12:36 bar
+$ cat -n hoge
+     1	echo "朕は国家なり。"
+$ cat -n today
+     1	echo "朕は国家なり。"
+     2	echo "我はbarなり。"
+$
+```
+問題ない。  
+
 
 
 <a id="cplusplusEzoeIntroductionEbook12008"></a>
