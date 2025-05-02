@@ -517,31 +517,12 @@ $ ll hoge boo bar Makefile today
 $
 ```
 
-上記実行後に、さらに`make`コマンド実行。  
-```terminal
-$ ll hoge boo bar Makefile today
--rw-r--r--  1 asakunotomohiro  staff  53  5  2 00:23 today
--rw-r--r--  1 asakunotomohiro  staff  72  5  2 00:22 Makefile
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 23:01 boo
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
--rw-r--r--@ 1 asakunotomohiro  staff  27  9  4  2021 hoge
-$ make	←☆実行
-cat hoge bar > today
-$ ll hoge boo bar Makefile today
--rw-r--r--  1 asakunotomohiro  staff  53  5  2 09:41 today
--rw-r--r--  1 asakunotomohiro  staff  72  5  2 00:22 Makefile
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 23:01 boo
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
--rw-r--r--@ 1 asakunotomohiro  staff  27  9  4  2021 hoge
-$
-```
-想定では、最新化されているため、更新不要メッセージが出ると思ったのだが・・・。  
-どういうこと？  
+
 
 <a id="cplusplusEzoeIntroductionEbook12004_1"></a>
 ###### 依存関係性の確認
 
-**Makefile**に記載した2番目のターゲットを実行するには、依存関係を作る必用がある。  
+**Makefile**に記載した2番目のターゲットを実行するには、依存関係を作る必要がある。  
 
 以下、実際の作業
 ```terminal
@@ -637,6 +618,56 @@ $ ll hoge boo bar Makefile today
 $
 ```
 どういうこと？  
+
+
+~~コマンド実行にて、ファイルを新規に作成する状態だったため、だろう~~。  
+ターゲットとレシピの実行結果が同じ必要があるようだ。
+```terminal
+$ cat Makefile
+yesterday: hoge bar	←☆ターゲット名と出力結果のファイル名が異なる。
+	cat hoge bar > today
+
+hoge: boo
+	cat boo > hoge
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff  69  5  2 11:43 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  55  5  2 10:10 today
+-rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:52 hoge
+-rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:48 boo
+-rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
+$ make	←☆実行。
+cat hoge bar > today	←☆ファイルが更新される。
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff  55  5  2 11:44 today
+-rw-r--r--  1 asakunotomohiro  staff  69  5  2 11:43 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:52 hoge
+-rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:48 boo
+-rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
+$
+$ vi Makefile	←☆ファイル内容書き換え。
+$ cat Makefile
+today: hoge bar	←☆ターゲット名と出力結果のファイル名が一致する。
+	cat hoge bar > today
+
+hoge: boo
+	cat boo > hoge
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff  65  5  2 11:47 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  55  5  2 11:44 today
+-rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:52 hoge
+-rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:48 boo
+-rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
+$ make	←☆出力ファイルが最新であるため、実行不要メッセージが出る。
+make: `today' is up to date.
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff  65  5  2 11:47 Makefile
+-rw-r--r--  1 asakunotomohiro  staff  55  5  2 11:44 today
+-rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:52 hoge
+-rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:48 boo
+-rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
+$
+```
+~~複雑なこと~~混乱するような運用はできないようだ。  
 
 
 

@@ -1,4 +1,4 @@
-yesterday: hoge bar
+today: hoge bar
 	cat hoge bar > today
 
 hoge: boo
