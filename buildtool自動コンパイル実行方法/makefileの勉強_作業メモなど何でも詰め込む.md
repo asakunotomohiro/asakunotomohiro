@@ -698,6 +698,41 @@ $
 
 <a id="cplusplusEzoeIntroductionEbook12006"></a>
 ##### 変数
+他のプログラミング言語のように`変数 = 格納値`として扱うことができる。  
+使うときは、`$(変数)`とする。  
+
+以下、実際の作業
+```terminal
+$ ll hoge boo bar Makefile today
+ls: hoge: No such file or directory
+ls: today: No such file or directory
+-rw-r--r--  1 asakunotomohiro  staff  217  5  2 13:38 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ cat -n Makefile
+     1	today = today	←☆変数。
+     2	hoge= hoge	←☆変数。
+     3	
+     4	$(today): hoge bar	# ターゲットを指定しなければ、実行される。
+     5		cat hoge bar > $(today)
+     6	
+     7	$(hoge): boo	# 依存関係として、先に実行される。
+     8		cat boo > $(hoge)
+$ make
+cat boo > hoge
+cat hoge bar > today
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff   55  5  2 13:39 today
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 13:39 hoge
+-rw-r--r--  1 asakunotomohiro  staff  217  5  2 13:38 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ make
+make: `today' is up to date.
+$
+```
+きちんと実行できた。  
+
 
 
 <a id="cplusplusEzoeIntroductionEbook12007"></a>
