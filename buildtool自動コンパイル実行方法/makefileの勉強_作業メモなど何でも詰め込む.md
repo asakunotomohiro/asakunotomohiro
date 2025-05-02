@@ -826,6 +826,81 @@ $
 
 <a id="cplusplusEzoeIntroductionEbook12012"></a>
 ##### PHONYターゲット
+他の仕組みに惑わされず、Makefileの仕組みを貫く設定のようだ。  
+
+以下、未設定の場合の作業。
+```terminal
+$ ll hoge boo bar Makefile today
+ls: hoge: No such file or directory
+ls: today: No such file or directory
+-rw-r--r--  1 asakunotomohiro  staff  413  5  2 15:14 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ echo 'hello World!' > hoge	←☆自前でファイルを用意する。
+$ ll hoge
+-rw-r--r--  1 asakunotomohiro  staff  13  5  2 17:04 hoge	←☆ファイルの新規作成。
+$ cat -n Makefile
+     1	today = today
+     2	variable= hoge
+     3	
+     4	$(today): hoge bar
+     5		cat $^ > $(today)
+     6	
+     7	$(variable): boo
+     8		cat $< > $@	# booファイルの中身がhogeファイルに書き出される。
+$ make
+cat hoge bar > today
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff   39  5  2 17:07 today
+-rw-r--r--  1 asakunotomohiro  staff   13  5  2 17:04 hoge	←☆ファイル更新なし。
+-rw-r--r--  1 asakunotomohiro  staff  413  5  2 15:14 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ cat -n boo
+     1	echo "朕は国家なり。"
+$ cat -n today	←☆booファイルの中身が出力されていない。
+     1	hello World!
+     2	echo "我はbarなり。"
+$
+```
+
+以下、設定した作業。
+```terminal
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff  426  5  2 22:02 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   39  5  2 17:07 today
+-rw-r--r--  1 asakunotomohiro  staff   13  5  2 17:04 hoge
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ cat -n boo
+     1	echo "朕は国家なり。"
+$ cat -n hoge	←☆実行前の内容。
+     1	hello World!
+$ cat -n Makefile
+     1	today = today
+     2	variable= hoge
+     3	
+     4	$(today): hoge bar
+     5		cat $^ > $(today)
+     6	
+     7	$(variable): boo
+     8		cat $< > $@
+     9	
+    10	.PHONY: boo	←☆PHONYは、大文字限定。
+$ make	←☆実行。
+cat boo > hoge
+cat hoge bar > today
+$ cat -n hoge	←☆きちんと実行されているのがわかる。
+     1	echo "朕は国家なり。"
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff   55  5  2 22:02 today
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 22:02 hoge
+-rw-r--r--  1 asakunotomohiro  staff  426  5  2 22:02 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$
+```
+
 
 
 <a id="memo1999"></a>
