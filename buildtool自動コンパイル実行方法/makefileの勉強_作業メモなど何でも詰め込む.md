@@ -901,6 +901,46 @@ $ ll hoge boo bar Makefile today
 $
 ```
 
+以下、実際の作業
+```terminal
+$ cat -n Makefile
+     1	today = today
+     2	variable= hoge
+     3	
+     4	$(today): hoge bar
+     5		cat $^ > $(today)
+     6	
+     7	$(variable): boo
+     8		cat $< > $@
+     9	
+    10	.PHONY: boo
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff  449  5  2 22:46 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   55  5  2 22:02 today
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 22:02 hoge
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ make
+cat boo > hoge	# 自動変数(ターゲット名に置き換えられる・事前要件の先頭1つの記入箇所が置き換えられる)。
+cat hoge bar > today	# 自動変数(事前要件のすべての記入が置き換え対象)
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff   55  5  2 22:46 today
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 22:46 hoge
+-rw-r--r--  1 asakunotomohiro  staff  449  5  2 22:46 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ make
+cat boo > hoge
+cat hoge bar > today
+$ make
+cat boo > hoge
+cat hoge bar > today
+$
+```
+最新ファイルに無関係に実行される。  
+何でだよ。  
+それがこの設定の特性なのかもしれない。  
+
 
 
 <a id="memo1999"></a>
