@@ -63,18 +63,20 @@ ASIN：なし。
 
 <a id="cplusplusEzoeIntroductionTwocontents"></a>
 2. 章 [C++の実行](#cplusplusEzoeIntroductionEbook10002)  
-   1. [Make: ビルドシステム](#cplusplusEzoeIntroductionEbook12001)  
-   1. [~~コンパイルと実行のまとめ~~](#cplusplusEzoeIntroductionEbook12002)  
-   1. [~~依存関係を解決するビルドシステム~~](#cplusplusEzoeIntroductionEbook12003)  
-   1. [依存関係を記述するルール](#cplusplusEzoeIntroductionEbook12004)  
-   1. [コメント](#cplusplusEzoeIntroductionEbook12005)  
-   1. [変数](#cplusplusEzoeIntroductionEbook12006)  
-   1. [自動変数](#cplusplusEzoeIntroductionEbook12007)  
-   1. [$@ ターゲット](#cplusplusEzoeIntroductionEbook12008)  
-   1. [$< 最初の事前要件](#cplusplusEzoeIntroductionEbook12009)  
-   1. [$^ すべての事前要件](#cplusplusEzoeIntroductionEbook12010)  
-   1. [自動変数の組み合わせ](#cplusplusEzoeIntroductionEbook12011)  
-   1. [PHONYターゲット](#cplusplusEzoeIntroductionEbook12012)  
+   2.4. [Make: ビルドシステム](#cplusplusEzoeIntroductionEbook12001)  
+      2.4.1. [~~コンパイルと実行のまとめ~~](#cplusplusEzoeIntroductionEbook12002)  
+      2.4.1. [~~依存関係を解決するビルドシステム~~](#cplusplusEzoeIntroductionEbook12003)  
+      2.4.1. [依存関係を記述するルール](#cplusplusEzoeIntroductionEbook12004)  
+      2.4.1. [コメント](#cplusplusEzoeIntroductionEbook12005)  
+      2.4.1. [変数](#cplusplusEzoeIntroductionEbook12006)  
+      2.4.1. [自動変数](#cplusplusEzoeIntroductionEbook12007)  
+      2.4.1. [$@ ターゲット](#cplusplusEzoeIntroductionEbook12008)  
+      2.4.1. [$< 最初の事前要件](#cplusplusEzoeIntroductionEbook12009)  
+      2.4.1. [$^ すべての事前要件](#cplusplusEzoeIntroductionEbook12010)  
+      2.4.1. [自動変数の組み合わせ](#cplusplusEzoeIntroductionEbook12011)  
+      2.4.1. [PHONYターゲット](#cplusplusEzoeIntroductionEbook12012)  
+
+※意図した連番にならないが、このままにする。  
 
 <details><summary>不要な目次部分</summary>
 
@@ -673,34 +675,274 @@ $
 
 <a id="cplusplusEzoeIntroductionEbook12005"></a>
 ##### コメント
+Perl言語のように、#記号を付けることで、それ以降の文字列がすべてコメント扱いされる。  
+
+以下、実際の作業
+```terminal
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff  179  5  2 12:41 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   55  5  2 12:36 today
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 hoge
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ cat Makefile	←☆コメントを付けた。
+today: hoge bar	# ターゲットを指定しなければ、実行される。
+	cat hoge bar > today
+
+hoge: boo	# 依存関係として、先に実行される。
+	cat boo > hoge
+$ make
+make: `today' is up to date.
+$
+```
+
 
 
 <a id="cplusplusEzoeIntroductionEbook12006"></a>
 ##### 変数
+他のプログラミング言語のように`変数 = 格納値`として扱うことができる。  
+使うときは、`$(変数)`とする。  
+
+以下、実際の作業
+```terminal
+$ ll hoge boo bar Makefile today
+ls: hoge: No such file or directory
+ls: today: No such file or directory
+-rw-r--r--  1 asakunotomohiro  staff  217  5  2 13:38 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ cat -n Makefile
+     1	today = today	←☆変数。
+     2	hoge= hoge	←☆変数。
+     3	
+     4	$(today): hoge bar	# ターゲットを指定しなければ、実行される。
+     5		cat hoge bar > $(today)
+     6	
+     7	$(hoge): boo	# 依存関係として、先に実行される。
+     8		cat boo > $(hoge)
+$ make
+cat boo > hoge
+cat hoge bar > today
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff   55  5  2 13:39 today
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 13:39 hoge
+-rw-r--r--  1 asakunotomohiro  staff  217  5  2 13:38 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ make
+make: `today' is up to date.
+$
+```
+きちんと実行できた。  
+
 
 
 <a id="cplusplusEzoeIntroductionEbook12007"></a>
 ##### 自動変数
 
+* 目次  
+  * [$@ ターゲット](#cplusplusEzoeIntroductionEbook12011)  
+  * [$< 最初の事前要件](#cplusplusEzoeIntroductionEbook12009)  
+  * [$^ すべての事前要件](#cplusplusEzoeIntroductionEbook12010)  
+  * 自動変数の組み合わせ  
 
 <a id="cplusplusEzoeIntroductionEbook12008"></a>
-##### $@ ターゲット
+ターゲット名の自動化：`$@`  
+ファイル名の生成に、自動化を行うことで、ターゲット名として指定した文字列に置き換えられる。  
+
+以下、実際の作業
+```terminal
+$ ll hoge boo bar Makefile today
+ls: hoge: No such file or directory
+ls: today: No such file or directory
+-rw-r--r--  1 asakunotomohiro  staff  282  5  2 14:34 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ cat -n Makefile
+     1	today = today
+     2	variable = hoge	←☆変数の利用及び自動変数として出力ファイルとして付けられる名前。
+     3	
+     4	$(today): hoge bar	# ターゲットを指定しなければ、実行される。
+     5		cat hoge bar > $(today)
+     6	
+     7	$(variable): boo	# 依存関係として、先に実行される。
+     8		cat boo > $@	# 自動変数(ターゲット名に置き換えられる)。
+$ make	←☆実行。
+cat boo > hoge	# 自動変数(ターゲット名に置き換えられる)。
+cat hoge bar > today
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff   55  5  2 14:34 today
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 14:34 hoge
+-rw-r--r--  1 asakunotomohiro  staff  282  5  2 14:34 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ cat -n hoge
+     1	echo "朕は国家なり。"
+$ cat -n today
+     1	echo "朕は国家なり。"
+     2	echo "我はbarなり。"
+$
+```
+問題ない。  
 
 
 <a id="cplusplusEzoeIntroductionEbook12009"></a>
-##### $< 最初の事前要件
-
-
 <a id="cplusplusEzoeIntroductionEbook12010"></a>
-##### $^ すべての事前要件
+ターゲット名の自動化：`$<`・`$^`  
+事前要件の先頭のみ置き換え・すべての事前要件を置き換える。  
 
+以下、実際の作業
+```terminal
+$ ll hoge boo bar Makefile today
+ls: hoge: No such file or directory
+ls: today: No such file or directory
+-rw-r--r--  1 asakunotomohiro  staff  413  5  2 15:14 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ cat -n Makefile
+     1	today = today
+     2	variable= hoge
+     3	
+     4	$(today): hoge bar	# ターゲットを指定しなければ、実行される。
+     5		cat $^ > $(today)	# 自動変数(事前要件のすべての記入が置き換え対象)
+     6	
+     7	$(variable): boo	# 依存関係として、先に実行される。
+     8		cat $< > $@	# 自動変数(ターゲット名に置き換えられる・事前要件の先頭1つの記入箇所が置き換えられる)。
+$ make
+cat boo > hoge	# 自動変数(ターゲット名に置き換えられる・事前要件の先頭1つの記入箇所が置き換えられる)。
+cat hoge bar > today	# 自動変数(事前要件のすべての記入が置き換え対象)
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff   55  5  2 15:14 today
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 15:14 hoge
+-rw-r--r--  1 asakunotomohiro  staff  413  5  2 15:14 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$
+$ cat -n today
+     1	echo "朕は国家なり。"
+     2	echo "我はbarなり。"
+$
+```
 
-<a id="cplusplusEzoeIntroductionEbook12011"></a>
-##### 自動変数の組み合わせ
 
 
 <a id="cplusplusEzoeIntroductionEbook12012"></a>
 ##### PHONYターゲット
+他の仕組みに惑わされず、Makefileの仕組みを貫く設定のようだ。  
+
+以下、未設定の場合の作業。
+```terminal
+$ ll hoge boo bar Makefile today
+ls: hoge: No such file or directory
+ls: today: No such file or directory
+-rw-r--r--  1 asakunotomohiro  staff  413  5  2 15:14 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ echo 'hello World!' > hoge	←☆自前でファイルを用意する。
+$ ll hoge
+-rw-r--r--  1 asakunotomohiro  staff  13  5  2 17:04 hoge	←☆ファイルの新規作成。
+$ cat -n Makefile
+     1	today = today
+     2	variable= hoge
+     3	
+     4	$(today): hoge bar
+     5		cat $^ > $(today)
+     6	
+     7	$(variable): boo
+     8		cat $< > $@	# booファイルの中身がhogeファイルに書き出される。
+$ make
+cat hoge bar > today
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff   39  5  2 17:07 today
+-rw-r--r--  1 asakunotomohiro  staff   13  5  2 17:04 hoge	←☆ファイル更新なし。
+-rw-r--r--  1 asakunotomohiro  staff  413  5  2 15:14 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ cat -n boo
+     1	echo "朕は国家なり。"
+$ cat -n today	←☆booファイルの中身が出力されていない。
+     1	hello World!
+     2	echo "我はbarなり。"
+$
+```
+
+以下、設定した作業。
+```terminal
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff  426  5  2 22:02 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   39  5  2 17:07 today
+-rw-r--r--  1 asakunotomohiro  staff   13  5  2 17:04 hoge
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ cat -n boo
+     1	echo "朕は国家なり。"
+$ cat -n hoge	←☆実行前の内容。
+     1	hello World!
+$ cat -n Makefile
+     1	today = today
+     2	variable= hoge
+     3	
+     4	$(today): hoge bar
+     5		cat $^ > $(today)
+     6	
+     7	$(variable): boo
+     8		cat $< > $@
+     9	
+    10	.PHONY: boo	←☆PHONYは、大文字限定。
+$ make	←☆実行。
+cat boo > hoge
+cat hoge bar > today
+$ cat -n hoge	←☆きちんと実行されているのがわかる。
+     1	echo "朕は国家なり。"
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff   55  5  2 22:02 today
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 22:02 hoge
+-rw-r--r--  1 asakunotomohiro  staff  426  5  2 22:02 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$
+```
+
+以下、実際の作業
+```terminal
+$ cat -n Makefile
+     1	today = today
+     2	variable= hoge
+     3	
+     4	$(today): hoge bar
+     5		cat $^ > $(today)
+     6	
+     7	$(variable): boo
+     8		cat $< > $@
+     9	
+    10	.PHONY: boo
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff  449  5  2 22:46 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   55  5  2 22:02 today
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 22:02 hoge
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ make
+cat boo > hoge	# 自動変数(ターゲット名に置き換えられる・事前要件の先頭1つの記入箇所が置き換えられる)。
+cat hoge bar > today	# 自動変数(事前要件のすべての記入が置き換え対象)
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff   55  5  2 22:46 today
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 22:46 hoge
+-rw-r--r--  1 asakunotomohiro  staff  449  5  2 22:46 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 12:36 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ make
+cat boo > hoge
+cat hoge bar > today
+$ make
+cat boo > hoge
+cat hoge bar > today
+$
+```
+最新ファイルに無関係に実行される。  
+何でだよ。  
+それがこの設定の特性なのかもしれない。  
+
 
 
 <a id="memo1999"></a>
