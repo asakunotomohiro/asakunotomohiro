@@ -343,6 +343,8 @@ GNU Makeでは、Makefileファイルにルールがある。
 ターゲット:事前要件
 [TAB文字]レシピ
 ```
+ターゲットを作成するためのレシピを実行指示するのがユーザの役割になる。  
+※文字列として長く続く場合は、バックスラッシュ記号で改行できる。  
 
 ルール運用例用の状況
 ```terminal
@@ -713,7 +715,7 @@ ls: today: No such file or directory
 -rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
 $ cat -n Makefile
      1	today = today	←☆変数。
-     2	hoge= hoge	←☆変数。
+     2	hoge = hoge	←☆変数。
      3	
      4	$(today): hoge bar	# ターゲットを指定しなければ、実行される。
      5		cat hoge bar > $(today)
@@ -736,6 +738,31 @@ $
 きちんと実行できた。  
 
 
+**以下、注意事項など**  
+
+当然だが、変数を使う場合は、宣言及び代入を使用前に行っておく必要がある。  
+また、同じ変数に異なる値を代入する場合、直近の代入値が使われる。  
+
+`hoge = `とした場合は、空文字が代入される(存在しない変数を呼び出した場合も空文字に置き換えられる)。  
+
+以下は、再帰呼び出しとなり、エラーになる。
+```Makefile
+hoge = today
+bar = ${hoge}boo
+```
+その場合は、`bar := ${hoge}boo`とすることで、1度だけ代入が行われるようになる。  
+
+以下、変数の連結。
+```Makefile
+hoge = today
+hoge += yesterday
+hoge += lastYear
+```
+連結するのだが、半角スペース区切りが行われる。  
+
+環境変数が存在する場合は、`hoge = ${LANG}`のように読み込みが可能になる。  
+
+
 
 <a id="cplusplusEzoeIntroductionEbook12007"></a>
 ##### 自動変数
@@ -745,6 +772,12 @@ $
   * [$< 最初の事前要件](#cplusplusEzoeIntroductionEbook12009)  
   * [$^ すべての事前要件](#cplusplusEzoeIntroductionEbook12010)  
   * 自動変数の組み合わせ  
+  * その他(`$?`・`$*`)  
+    以下、自動変数ではないと思う。  
+  * 拡張子置換変数(`$(変数:末尾文字列=置換後)`)  
+  * シェルの実行結果取得(`$(shell ls /hoge/bar)`)。  
+  * ファイル名のワイルドカード(`*`・`?`)  
+  * Makefile間の引き継ぎ(`export`)  
 
 <a id="cplusplusEzoeIntroductionEbook12008"></a>
 ターゲット名の自動化：`$@`  
@@ -903,6 +936,7 @@ $ ll hoge boo bar Makefile today
 $
 ```
 
+最新化した状態から更新するかどうかの確認。  
 以下、実際の作業
 ```terminal
 $ cat -n Makefile
@@ -943,10 +977,20 @@ $
 何でだよ。  
 それがこの設定の特性なのかもしれない。  
 
+本来は、疑似ターゲットと呼ばれており、ファイル作成用に使うのではなく、**clean**ターゲットなどとして、コンパイル後の後始末用だと思って使うのがいいようだ。  
+
 
 
 <a id="memo1999"></a>
 ### 個人メモ
+
+他にもいっぱい有能なものがある。  
+
+* その他
+  * コマンド行の実行表示抑止(`@`)  
+  * エラー中断なし(`-`)  
+  * 条件判断(`ifeq`・`ifneq`・`ifdef`)  
+  * MakefileからMakefile読み込み(`include`)  
 
 
 ---
