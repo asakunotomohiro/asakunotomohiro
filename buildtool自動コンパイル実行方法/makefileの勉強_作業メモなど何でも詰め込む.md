@@ -21,314 +21,36 @@
 翌週からの作業は、帰宅時間が日付変わるというくそみそな状況だった。  
 最終的には、現場のリーダから作業を割り振られなくなり、メンバ全員が定時上がりする結果になるという未来になるとは、そのとき誰が予想しただろうか。  
 なぜか、進捗はほぼ進んでおらず、リーダだけは残業しているのだが、仕事しているわけではないため、やっぱり進捗は進まないという・・・。  
-
-
----
-<a id="cplusplusEzoeIntroduction20191222book"></a>
-## 参考書籍(1冊目)。
-書籍：[江添亮のC++入門](#cplusplusEzoeIntroduction20191222contents)  
-ISBN：978-4048930710  
-ASIN：B07YXNM1Z3  
-著者：江添 亮  
-発行：2019/9/20 発売日  
-出版社：KADOKAWA  
-関連先URL：<https://www.kadokawa.co.jp/product/301908000774/>  
-形式：B5変形判(単行本)  
-
-
-<a id="makefileOreilly20131012book"></a>
-## 参考書籍(2冊目)。
-書籍：[make 改訂版 (A nutshell handbook)](#makefileOreilly20131012contents)  
-ISBN：978-4900900608  
-ASIN：なし。  
-著者：Andrew Oram  
-著者：Steve Talbott  
-訳者：矢吹 道郎  
-訳者：菊池 彰  
-発行：1997/7/1 発売日  
-出版社：オライリー・ジャパン; 改訂版  
-関連先URL：<https://www.oreilly.co.jp/books/4900900605/>  
-形式：大型本  
-
-本書の内容(見にくいため、勝手に改行を加えた)。  
-> makeは、UNIXのプログラム開発や各種ソフトウェアのインストールになくてはならないツールのひとつです。  
-> 本書は、makeの基本操作、サフィックスルールの解説、マクロ、ライブラリの管理方法までを詳しく解説しており、makeの入門書として初心者に役に立つのはもちろんのこと、makeのマニュアルとして、中、上級者にとっても役に立つ本といえます。  
-
+⇒なぜ、ここにこのことを記載するかと言えば、リーダの指示に従い、makefileを作成したのだが、バグっているんだよね。  
+私は、1つのmakefileで配下のディレクトリ内にある資材をコンパイル対象にしようとしたのだが、それを押しのけて、それぞれのディレクトリにmakefileを作成し、コンパイル後の資材を指定の場所に移動するように指示された。  
+本来であれば、makefileでコンパイルした資材は、ファイル更新がなければコンパイルしないのだが、移動させていることにより、最新版の判断ができずじまいで、実行するたびにコンパイル後に移動する仕様になっていた。  
+バグだよね。  
+私は今でも技術力がなく、そのときももちろんなかった。  
+そのため、対処方法がわからず、バグが放置されてしまった。  
+リーダは気にしなかったため、問題ないだろうと判断して、今に至っている。  
 
 ---
-<!-- 目次部分(リンクになるところ) -->
-<a id="cplusplusEzoeIntroduction20191222contents"></a>
-## [江添亮のC++入門-目次](#cplusplusEzoeIntroduction9784048930710)
-※打ち消し線を付けている目次は、私が他の内容と勝手に合わせた。  
+<a id="makefileBuildtool_compile20250505book"></a>
+## 本文。
+本来であれば、書籍内容に合わせた箇所に記載するのだが、今回は見やすいように自分なりの並べ替えを行う。  
 
-<a id="cplusplusEzoeIntroductionTwocontents"></a>
-2. 章 [C++の実行](#cplusplusEzoeIntroductionEbook10002)  
-   2.4. [Make: ビルドシステム](#cplusplusEzoeIntroductionEbook12001)  
-      2.4.1. [~~コンパイルと実行のまとめ~~](#cplusplusEzoeIntroductionEbook12002)  
-      2.4.1. [~~依存関係を解決するビルドシステム~~](#cplusplusEzoeIntroductionEbook12003)  
-      2.4.1. [依存関係を記述するルール](#cplusplusEzoeIntroductionEbook12004)  
-      2.4.1. [コメント](#cplusplusEzoeIntroductionEbook12005)  
-      2.4.1. [変数](#cplusplusEzoeIntroductionEbook12006)  
-      2.4.1. [自動変数](#cplusplusEzoeIntroductionEbook12007)  
-      2.4.1. [$@ ターゲット](#cplusplusEzoeIntroductionEbook12008)  
-      2.4.1. [$< 最初の事前要件](#cplusplusEzoeIntroductionEbook12009)  
-      2.4.1. [$^ すべての事前要件](#cplusplusEzoeIntroductionEbook12010)  
-      2.4.1. [自動変数の組み合わせ](#cplusplusEzoeIntroductionEbook12011)  
-      2.4.1. [PHONYターゲット](#cplusplusEzoeIntroductionEbook12012)  
+* 目次(私が勝手に作成)。  
+  * [依存関係を記述するルール](#makefileBuildtool_compile20250505book1)  
+  * [依存関係性の確認](#makefileBuildtool_compile20250505book2)  
+  * [コメント](#makefileBuildtool_compile20250505book3)  
+  * [変数](#makefileBuildtool_compile20250505book4)  
+  * [自動変数](#makefileBuildtool_compile20250505book5)  
+  * [PHONYターゲット](#makefileBuildtool_compile20250505book6)  
 
-※意図した連番にならないが、このままにする。  
-
-<details><summary>不要な目次部分</summary>
-
-1. 章 [C++の概要](#cplusplusEzoeIntroductionEbook10001)  
-1. [上記。](#cplusplusEzoeIntroductionTwocontents)  
-1. 章 [C++ヒッチハイクガイド](#cplusplusEzoeIntroductionEbook10003)  
-1. 章 [デバッグ：コンパイルエラーメッセージの読み方](#cplusplusEzoeIntroductionEbook10004)  
-1. 章 [条件分岐の果てのレストラン](#cplusplusEzoeIntroductionEbook10005)  
-1. 章 [デバッグ：コンパイル警告メッセージ](#cplusplusEzoeIntroductionEbook10006)  
-1. 章 [最近体重が気になるあなたのための標準入力](#cplusplusEzoeIntroductionEbook10007)  
-1. 章 [ループ](#cplusplusEzoeIntroductionEbook10008)  
-1. 章 [メモリーを無限に確保する](#cplusplusEzoeIntroductionEbook10009)  
-1. 章 [デバッグ：printfデバッグ](#cplusplusEzoeIntroductionEbook10010)  
-1. 章 [整数](#cplusplusEzoeIntroductionEbook10011)  
-1. 章 [浮動小数点数](#cplusplusEzoeIntroductionEbook10012)  
-1. 章 [名前](#cplusplusEzoeIntroductionEbook10013)  
-1. 章 [イテレーターの基礎](#cplusplusEzoeIntroductionEbook10014)  
-1. 章 [lvalueリファレンスとconst](#cplusplusEzoeIntroductionEbook10015)  
-1. 章 [アルゴリズム](#cplusplusEzoeIntroductionEbook10016)  
-1. 章 [ラムダ式](#cplusplusEzoeIntroductionEbook10017)  
-1. 章 [クラスの基本](#cplusplusEzoeIntroductionEbook10018)  
-1. 章 [より自然に振る舞うクラス](#cplusplusEzoeIntroductionEbook10019)  
-1. 章 [std::array](#cplusplusEzoeIntroductionEbook10020)  
-1. 章 [プログラマーの三大美徳](#cplusplusEzoeIntroductionEbook10021)  
-1. 章 [配列](#cplusplusEzoeIntroductionEbook10022)  
-1. 章 [テンプレート](#cplusplusEzoeIntroductionEbook10023)  
-1. 章 [arrayをさらに実装](#cplusplusEzoeIntroductionEbook10024)  
-1. 章 [arrayのイテレーター](#cplusplusEzoeIntroductionEbook10025)  
-1. 章 [傲慢なエラー処理：例外](#cplusplusEzoeIntroductionEbook10026)  
-1. 章 [ポインター](#cplusplusEzoeIntroductionEbook10027)  
-1. 章 [イテレーター詳細](#cplusplusEzoeIntroductionEbook10028)  
-1. 章 [動的メモリー確保](#cplusplusEzoeIntroductionEbook10029)  
-1. 章 [vectorの実装：基礎](#cplusplusEzoeIntroductionEbook10030)  
-1. 章 [vectorの実装：メモリー確保](#cplusplusEzoeIntroductionEbook10031)  
-1. 章 [コピー](#cplusplusEzoeIntroductionEbook10032)  
-1. 章 [ムーブ](#cplusplusEzoeIntroductionEbook10033)  
-1. 章 [rvalueリファレンス](#cplusplusEzoeIntroductionEbook10034)  
-1. 章 [ムーブの実装](#cplusplusEzoeIntroductionEbook10035)  
-1. 章 [スマートポインター](#cplusplusEzoeIntroductionEbook10036)  
-1. 章 [自作の数値クラスで演算をムーブに対応する方法](#cplusplusEzoeIntroductionEbook10037)  
-1. 章 [文字列](#cplusplusEzoeIntroductionEbook10038)  
-1. 章 [乱数](#cplusplusEzoeIntroductionEbook10039)  
-1. 章 [Cプリプロセッサー](#cplusplusEzoeIntroductionEbook10040)  
-1. 章 [分割コンパイル](#cplusplusEzoeIntroductionEbook10041)  
-1. 章 [デバッガー](#cplusplusEzoeIntroductionEbook10042)  
-
-</details>
-
-1. [個人メモ](#memo1999)  
+* その他
+  * コマンド行の実行表示抑止(`@`)  
+  * エラー中断なし(`-`)  
+  * 条件判断(`ifeq`・`ifneq`・`ifdef`)  
+  * MakefileからMakefile読み込み(`include`)  
 
 
----
-<!-- 目次部分(リンクになるところ) -->
-<a id="makefileOreilly20131012contents"></a>
-### [make 改訂版-目次](#makefileOreilly9784900900608)
-* [make 改訂版復刊にむけて](#makefileOreilly19970701)  
-* [序文](#makefileOreilly29970701)  
-
-1. 章　[簡単なメイクファイルを書く](#makefileOreilly10001)  
-   1.1　メイクファイル  
-   1.2　依存関係のチェック  
-   1.3　構築作業の最小化  
-   1.4　makeの実行  
-   1.5　メイクファイルの文法の基礎  
-
-1. 章　[マクロ](#makefileOreilly10002)  
-   2.1　[文法](#makefileOreilly21001)  
-   2.2　[あらかじめ定義されているマクロ](#makefileOreilly21002)  
-   2.3　[コマンドラインでのマクロ定義](#makefileOreilly21003)  
-   2.4　[シェル変数](#makefileOreilly21004)  
-   2.5　[マクロ参照の優先順位](#makefileOreilly21005)  
-   2.6　[マクロ文字列の置換](#makefileOreilly21006)  
-   2.7　[ターゲットやコンポーネントを表わす内部マクロ](#makefileOreilly21007)  
-
-1. 章　[サフィックスルール](#makefileOreilly10003)  
-   3.1　[What is サフィックスルール？](#makefileOreilly31001)  
-   　3.1.1　[コマンドへのオプション](#makefileOreilly32001)  
-   　3.1.2　[サフィックスルール用の内部マクロ](#makefileOreilly32002)  
-   3.2　[サフィックスルールでサポートされるコマンド](#makefileOreilly31002)  
-   　3.2.1　[FortranとPascal](#makefileOreilly32003)  
-   　3.2.2　[SCCSとRCS](#makefileOreilly32004)  
-     　3.2.2.1　[チルダ(~)規則](#makefileOreilly33001)  
-     　3.2.2.2　[サポートされるソースファイルの種類](#makefileOreilly33002)  
-     　3.2.2.3　[RCS用の改良](#makefileOreilly33003)  
-   　3.2.3　[ライブラリ　（アーカイブ）](#makefileOreilly32005)  
-   　3.2.4　[カッコで囲む](#makefileOreilly32006)  
-   　3.2.5　[ライブラリを使った例](#makefileOreilly32007)  
-   　3.2.6　[ライブラリの保守](#makefileOreilly32008)  
-   　3.2.7　[ダブルコロン](#makefileOreilly32009)  
-   　3.2.8　[lexとyacc](#makefileOreilly32010)  
-   　3.2.9　[サフィックスのないファイル](#makefileOreilly32011)  
-   3.3　[デフォルトルールを調べる](#makefileOreilly31003)  
-   　3.3.1　[画面に表示する](#makefileOreilly32012)  
-   　3.3.2　[何が出力されるか](#makefileOreilly32013)  
-     　3.3.2.1　[マクロ定義](#makefileOreilly33004)  
-     　3.3.2.2　[ターゲット](#makefileOreilly33005)  
-     　3.3.2.3　[サフィックスルール](#makefileOreilly33006)  
-   3.4　[.SUFFIXESと優先順位](#makefileOreilly31004)  
-   3.5　[独自のサフィックスルールを作る](#makefileOreilly31005)  
-   　3.5.1　[特殊なプロジェクト用のメイクファイル](#makefileOreilly32014)  
-     　3.5.1.1　[状況設定](#makefileOreilly33007)  
-     　3.5.1.2　[メイクファイル](#makefileOreilly33008)  
-     　3.5.1.3　[新しいサフィックス](#makefileOreilly33009)  
-     　3.5.1.4　[サフィックスルール](#makefileOreilly33010)  
-     　3.5.1.5　[プロジェクト固有の部分](#makefileOreilly33011)  
-     　3.5.1.6　[直接プリントするための変更](#makefileOreilly33012)  
-   　3.5.2　[ルールを無効にする](#makefileOreilly32015)  
-   　3.5.3　[デフォルトルールとの衝突](#makefileOreilly32016)  
-
-1. 章　[コマンド](#makefileOreilly10004)  
-   4.1　[ファイル名パターンマッチング](#makefileOreilly41001)  
-   4.2　[改行の影響](#makefileOreilly41002)  
-   4.3　[エラーと終了コード](#makefileOreilly41003)  
-   4.4　[どのシェルを使うか？](#makefileOreilly41004)  
-   4.5　[パス名と保護](#makefileOreilly41005)  
-
-1. 章　[プロジェクト管理](#makefileOreilly10005)  
-   5.1　[ダミーターゲット](#makefileOreilly51001)  
-   5.2　[ディレクトリにまたがったmakeの再帰呼び出し](#makefileOreilly51002)  
-   5.3　[再帰makeを使う上絵での秘訣](#makefileOreilly51003)  
-   5.4　[複数のディレクトリえを活用するためのテクニック](#makefileOreilly51004)  
-   　5.4.1　[内部マクロのディレクトリ部](#makefileOreilly52001)  
-   　5.4.2　[ビューパス（VPATHマクロ）](#makefileOreilly52002)  
-   5.5　[コンパイラオプションと#ifdef命令](#makefileOreilly51005)  
-   　5.5.1　[強制的な再構築](#makefileOreilly52003)  
-   　5.5.2　[ファイル名によるバージョン管理](#makefileOreilly52004)  
-   　5.5.3　[ディレクトリによるバージョン管理](#makefileOreilly52005)  
-   　5.5.4　[サフィックスルールによるバージョン管理](#makefileOreilly52006)  
-   5.6　[ヘッダファイル](#makefileOreilly51006)  
-   5.7　[共有定義 (include 命令)](#makefileOreilly51007)  
-   5.8　[分散ファイルとNFS の問題](#makefileOreilly51008)  
-
-1. 章　[コマンドラインオプションと特殊なターゲット](#makefileOreilly10006)  
-   6.1　[メイクファイルの名前](#makefileOreilly61001)  
-   6.2　[状況表示とデバック](#makefileOreilly61002)  
-   6.3　[エラーの発生とファイルの消去](#makefileOreilly61003)  
-   6.4　[MAKEFLAGSマクロ](#makefileOreilly61004)  
-   6.5　[デフォルトの設定に影響を与えるその他の機能](#makefileOreilly61005)  
-
-1. 章　[トラブルシューティング](#makefileOreilly10007)  
-   7.1　[構築作業のデバック（`-d`オプション）](#makefileOreilly71001)  
-   7.2　[Syntax Error（文法エラー）](#makefileOreilly71002)  
-   7.3　[Don't Know How to Make（構築方法が規定されていない）](#makefileOreilly71003)  
-   7.4　[Target Up to Date（ターゲットは最新である）](#makefileOreilly71004)  
-   7.5　[Command Not Found or Cannot Load（コマンドが実行されない）](#makefileOreilly71005)  
-   7.6　[複数行コマンドの文法エラー](#makefileOreilly71006)  
-   7.7　[矛盾のある依存関係行、重複しているコマンド行](#makefileOreilly71007)  
-   7.8　[認識されないマクロ](#makefileOreilly71008)  
-   7.9　[デフォルトルールが無視される場合](#makefileOreilly71009)  
-
-* 付録A　[クイックリファレンス](#makefileOreilly9707011)  
-  A.1　[コマンドライン](#makefileOreilly19971001)  
-  A.2　[メイクファイルの文法](#makefileOreilly19971002)  
-  　A.2.1　[依存関係行](#makefileOreilly19971101)  
-  　A.2.2　[サフィックスルール](#makefileOreilly19971102)  
-  　A.2.3　[コマンド行](#makefileOreilly19971103)  
-  　A.2.4　[マクロ定義](#makefileOreilly19971104)  
-  　A.2.5　[インクルード命令](#makefileOreilly19971105)  
-  A.3　[マクロ](#makefileOreilly19971003)  
-  　A.3.1　[内部マクロ](#makefileOreilly19971106)  
-  　A.3.2　[マクロ修飾子](#makefileOreilly19971107)  
-  　A.3.3　[マクロ文字列置換](#makefileOreilly19971108)  
-  　A.3.4　[特別な意味を持つマクロ](#makefileOreilly19971109)  
-  A.4　[特殊なターゲット](#makefileOreilly19971004)  
-
-* 付録B　[make 拡張](#makefileOreilly9707012)  
-  B.1　[mkとnmake](#makefileOreilly19972001)  
-  B.2　[GNU make](#makefileOreilly19972002)  
-  B.3　[imake](#makefileOreilly19972003)  
-  B.4　[makedepend](#makefileOreilly19972004)  
-  B.5　[shape](#makefileOreilly19972005)  
-  B.6　[並列分散実行機能](#makefileOreilly19972006)  
-
-* 付録C　[機能の違い](#makefileOreilly9707013)  
-  C.1　[背景](#makefileOreilly19973001)  
-  C.2　[相違点の一覧](#makefileOreilly19973002)  
-  C.3　[機能のテスト](#makefileOreilly19973003)  
-  　C.3.1　[マクロ文字列置換](#makefileOreilly19973101)  
-  　C.3.2　[ファイル名、ディレクトリ名の切り出し](#makefileOreilly19973102)  
-  　C.3.3　[ライブラリのためのカッコを使った指定](#makefileOreilly19973103)  
-  　C.3.4　[単一サフィックスルールと`.sh`ルール](#makefileOreilly19973104)  
-  　C.3.5　[デフォルトのシェル](#makefileOreilly19973105)  
-  　C.3.6　[MAkEマクロとMAKEFLAGSマクロ](#makefileOreilly19973106)  
-  　C.3.7　[include命令](#makefileOreilly19973107)  
-  　C.3.8　[VPATH](#makefileOreilly19973108)  
-
----
-<!-- 目次部分(リンクになるところ) -->
-<a id="learninggoOreilly20221010contents"></a>
-## [初めてのGo言語-目次](#learninggoOreilly9784814400041)
-参考ページは、[P16](#learninggoOreillyP16)のみ。  
-
-* [索引](#makefileOreilly39970701)  
-* [個人メモ](#memo2999)  
-
-
----
-<a id="learninggoOreilly20221010book"></a>
-## 参考書籍(3冊目)。
-書籍：初めてのGo言語  
-ISBN：978-4814400041  
-ASIN：なし。  
-著者：Jon Bodner  
-訳者：武舎 広幸  
-発行：2022/9/26 発売日  
-出版社：オライリージャパン  
-関連先URL：<https://www.oreilly.co.jp/books/9784814400041/>  
-形式：単行本  
-
-
----
-## 4冊目以降
-書籍：  
-ISBN：  
-ASIN：  
-著者：  
-訳者：  
-発行：YYYY/MM/DD 発売日  
-出版社：  
-関連先URL：<URL>  
-形式：単行本  
-
-### 目次
-1. [個人メモ](#memo3999)  
-
-
----
-<!-- リンク先(目次部分のリンクの飛び先) -->
-## ーーー　上位、後ろの章になり、下側に若い章が来る。  
-
-<a id="memo99999"></a>
-## 個人メモ(総合的な優先度の高いメモ)
-
-
----
-<a name="cplusplusEzoeIntroduction9784048930710"></a>
-## 書籍：**江添亮のC++入門**  
-
-<a id="cplusplusEzoeIntroductionEbook10002"></a>
-### C++の実行
-
-<a id="cplusplusEzoeIntroductionEbook12001"></a>
-#### Make: ビルドシステム
-
-<a id="cplusplusEzoeIntroductionEbook12002"></a>
-
-<a id="cplusplusEzoeIntroductionEbook12003"></a>
-
-<a id="cplusplusEzoeIntroductionEbook12004"></a>
-##### コンパイルと実行のまとめ
-##### 依存関係を解決するビルドシステム
-##### 依存関係を記述するルール
+<a id="makefileBuildtool_compile20250505book1"></a>
+### 依存関係を記述するルール
 GNU Makeでは、Makefileファイルにルールがある。  
 
 * 3つのルール  
@@ -521,11 +243,8 @@ $ ll hoge boo bar Makefile today
 $
 ```
 
-
-
-<a id="cplusplusEzoeIntroductionEbook12004_1"></a>
-###### 依存関係性の確認
-
+<a id="makefileBuildtool_compile20250505book2"></a>
+### 依存関係性の確認
 **Makefile**に記載した2番目のターゲットを実行するには、依存関係を作る必要がある。  
 
 以下、実際の作業
@@ -674,9 +393,8 @@ $
 ~~複雑なこと~~混乱するような運用はできないようだ。  
 
 
-
-<a id="cplusplusEzoeIntroductionEbook12005"></a>
-##### コメント
+<a id="makefileBuildtool_compile20250505book3"></a>
+### コメント
 Perl言語のように、#記号を付けることで、それ以降の文字列がすべてコメント扱いされる。  
 
 以下、実際の作業
@@ -699,9 +417,8 @@ $
 ```
 
 
-
-<a id="cplusplusEzoeIntroductionEbook12006"></a>
-##### 変数
+<a id="makefileBuildtool_compile20250505book4"></a>
+### 変数
 他のプログラミング言語のように`変数 = 格納値`として扱うことができる。  
 使うときは、`$(変数)`とする。  
 
@@ -763,14 +480,13 @@ hoge += lastYear
 環境変数が存在する場合は、`hoge = ${LANG}`のように読み込みが可能になる。  
 
 
-
-<a id="cplusplusEzoeIntroductionEbook12007"></a>
-##### 自動変数
+<a id="makefileBuildtool_compile20250505book5"></a>
+### 自動変数
 
 * 目次  
-  * [$@ ターゲット](#cplusplusEzoeIntroductionEbook12011)  
-  * [$< 最初の事前要件](#cplusplusEzoeIntroductionEbook12009)  
-  * [$^ すべての事前要件](#cplusplusEzoeIntroductionEbook12010)  
+  * [$@ ターゲット](#makefileBuildtool_compile20250505book5-1)  
+  * [$< 最初の事前要件](#makefileBuildtool_compile20250505book5-2)  
+  * [$^ すべての事前要件](#makefileBuildtool_compile20250505book5-3)  
   * 自動変数の組み合わせ  
   * その他(`$?`・`$*`)  
     以下、自動変数ではないと思う。  
@@ -779,7 +495,7 @@ hoge += lastYear
   * ファイル名のワイルドカード(`*`・`?`)  
   * Makefile間の引き継ぎ(`export`)  
 
-<a id="cplusplusEzoeIntroductionEbook12008"></a>
+<a id="makefileBuildtool_compile20250505book5-1"></a>
 ターゲット名の自動化：`$@`  
 ファイル名の生成に、自動化を行うことで、ターゲット名として指定した文字列に置き換えられる。  
 
@@ -819,8 +535,8 @@ $
 問題ない。  
 
 
-<a id="cplusplusEzoeIntroductionEbook12009"></a>
-<a id="cplusplusEzoeIntroductionEbook12010"></a>
+<a id=""makefileBuildtool_compile20250505book5-2></a>
+<a id="makefileBuildtool_compile20250505book5-3"></a>
 ターゲット名の自動化：`$<`・`$^`  
 事前要件の先頭のみ置き換え・すべての事前要件を置き換える。  
 
@@ -858,9 +574,8 @@ $
 ```
 
 
-
-<a id="cplusplusEzoeIntroductionEbook12012"></a>
-##### PHONYターゲット
+<a id="makefileBuildtool_compile20250505book6"></a>
+### PHONYターゲット
 他の仕組みに惑わされず、Makefileの仕組みを貫く設定のようだ。  
 
 以下、未設定の場合の作業。
@@ -981,16 +696,349 @@ $
 
 
 
+
+<a id="makefileBuildtool_compile20250505book6"></a>
+### 
+
+
+
+
+---
+<a id="cplusplusEzoeIntroduction20191222book"></a>
+## 参考書籍(1冊目)。
+書籍：[江添亮のC++入門](#cplusplusEzoeIntroduction20191222contents)  
+ISBN：978-4048930710  
+ASIN：B07YXNM1Z3  
+著者：江添 亮  
+発行：2019/9/20 発売日  
+出版社：KADOKAWA  
+関連先URL：<https://www.kadokawa.co.jp/product/301908000774/>  
+形式：B5変形判(単行本)  
+
+
+<a id="makefileOreilly20131012book"></a>
+## 参考書籍(2冊目)。
+書籍：[make 改訂版 (A nutshell handbook)](#makefileOreilly20131012contents)  
+ISBN：978-4900900608  
+ASIN：なし。  
+著者：Andrew Oram  
+著者：Steve Talbott  
+訳者：矢吹 道郎  
+訳者：菊池 彰  
+発行：1997/7/1 発売日  
+出版社：オライリー・ジャパン; 改訂版  
+関連先URL：<https://www.oreilly.co.jp/books/4900900605/>  
+形式：大型本  
+
+本書の内容(見にくいため、勝手に改行を加えた)。  
+> makeは、UNIXのプログラム開発や各種ソフトウェアのインストールになくてはならないツールのひとつです。  
+> 本書は、makeの基本操作、サフィックスルールの解説、マクロ、ライブラリの管理方法までを詳しく解説しており、makeの入門書として初心者に役に立つのはもちろんのこと、makeのマニュアルとして、中、上級者にとっても役に立つ本といえます。  
+
+
+---
+<!-- 目次部分(リンクになるところ) -->
+<a id="cplusplusEzoeIntroduction20191222contents"></a>
+## [江添亮のC++入門-目次](#cplusplusEzoeIntroduction9784048930710)
+
+<details><summary>目次</summary>
+
+<a id="cplusplusEzoeIntroductionTwocontents"></a>
+2. 章 [C++の実行](#cplusplusEzoeIntroductionEbook10002)  
+   2.4. [Make: ビルドシステム](#cplusplusEzoeIntroductionEbook12001)  
+      2.4.1. [コンパイルと実行のまとめ](#cplusplusEzoeIntroductionEbook12002)  
+      2.4.1. [依存関係を解決するビルドシステム](#cplusplusEzoeIntroductionEbook12003)  
+      2.4.1. [依存関係を記述するルール](#cplusplusEzoeIntroductionEbook12004)  
+      2.4.1. [コメント](#cplusplusEzoeIntroductionEbook12005)  
+      2.4.1. [変数](#cplusplusEzoeIntroductionEbook12006)  
+      2.4.1. [自動変数](#cplusplusEzoeIntroductionEbook12007)  
+      2.4.1. [$@ ターゲット](#cplusplusEzoeIntroductionEbook12008)  
+      2.4.1. [$< 最初の事前要件](#cplusplusEzoeIntroductionEbook12009)  
+      2.4.1. [$^ すべての事前要件](#cplusplusEzoeIntroductionEbook12010)  
+      2.4.1. [自動変数の組み合わせ](#cplusplusEzoeIntroductionEbook12011)  
+      2.4.1. [PHONYターゲット](#cplusplusEzoeIntroductionEbook12012)  
+
+※意図した連番にならないが、このままにする(要するに、書籍内容の番号と食い違うが、自動であわせることができないため、許して欲しいということ)。  
+
+<details><summary>不要な目次部分</summary>
+
+1. 章 [C++の概要](#cplusplusEzoeIntroductionEbook10001)  
+1. [上記。](#cplusplusEzoeIntroductionTwocontents)  
+1. 章 [C++ヒッチハイクガイド](#cplusplusEzoeIntroductionEbook10003)  
+1. 章 [デバッグ：コンパイルエラーメッセージの読み方](#cplusplusEzoeIntroductionEbook10004)  
+1. 章 [条件分岐の果てのレストラン](#cplusplusEzoeIntroductionEbook10005)  
+1. 章 [デバッグ：コンパイル警告メッセージ](#cplusplusEzoeIntroductionEbook10006)  
+1. 章 [最近体重が気になるあなたのための標準入力](#cplusplusEzoeIntroductionEbook10007)  
+1. 章 [ループ](#cplusplusEzoeIntroductionEbook10008)  
+1. 章 [メモリーを無限に確保する](#cplusplusEzoeIntroductionEbook10009)  
+1. 章 [デバッグ：printfデバッグ](#cplusplusEzoeIntroductionEbook10010)  
+1. 章 [整数](#cplusplusEzoeIntroductionEbook10011)  
+1. 章 [浮動小数点数](#cplusplusEzoeIntroductionEbook10012)  
+1. 章 [名前](#cplusplusEzoeIntroductionEbook10013)  
+1. 章 [イテレーターの基礎](#cplusplusEzoeIntroductionEbook10014)  
+1. 章 [lvalueリファレンスとconst](#cplusplusEzoeIntroductionEbook10015)  
+1. 章 [アルゴリズム](#cplusplusEzoeIntroductionEbook10016)  
+1. 章 [ラムダ式](#cplusplusEzoeIntroductionEbook10017)  
+1. 章 [クラスの基本](#cplusplusEzoeIntroductionEbook10018)  
+1. 章 [より自然に振る舞うクラス](#cplusplusEzoeIntroductionEbook10019)  
+1. 章 [std::array](#cplusplusEzoeIntroductionEbook10020)  
+1. 章 [プログラマーの三大美徳](#cplusplusEzoeIntroductionEbook10021)  
+1. 章 [配列](#cplusplusEzoeIntroductionEbook10022)  
+1. 章 [テンプレート](#cplusplusEzoeIntroductionEbook10023)  
+1. 章 [arrayをさらに実装](#cplusplusEzoeIntroductionEbook10024)  
+1. 章 [arrayのイテレーター](#cplusplusEzoeIntroductionEbook10025)  
+1. 章 [傲慢なエラー処理：例外](#cplusplusEzoeIntroductionEbook10026)  
+1. 章 [ポインター](#cplusplusEzoeIntroductionEbook10027)  
+1. 章 [イテレーター詳細](#cplusplusEzoeIntroductionEbook10028)  
+1. 章 [動的メモリー確保](#cplusplusEzoeIntroductionEbook10029)  
+1. 章 [vectorの実装：基礎](#cplusplusEzoeIntroductionEbook10030)  
+1. 章 [vectorの実装：メモリー確保](#cplusplusEzoeIntroductionEbook10031)  
+1. 章 [コピー](#cplusplusEzoeIntroductionEbook10032)  
+1. 章 [ムーブ](#cplusplusEzoeIntroductionEbook10033)  
+1. 章 [rvalueリファレンス](#cplusplusEzoeIntroductionEbook10034)  
+1. 章 [ムーブの実装](#cplusplusEzoeIntroductionEbook10035)  
+1. 章 [スマートポインター](#cplusplusEzoeIntroductionEbook10036)  
+1. 章 [自作の数値クラスで演算をムーブに対応する方法](#cplusplusEzoeIntroductionEbook10037)  
+1. 章 [文字列](#cplusplusEzoeIntroductionEbook10038)  
+1. 章 [乱数](#cplusplusEzoeIntroductionEbook10039)  
+1. 章 [Cプリプロセッサー](#cplusplusEzoeIntroductionEbook10040)  
+1. 章 [分割コンパイル](#cplusplusEzoeIntroductionEbook10041)  
+1. 章 [デバッガー](#cplusplusEzoeIntroductionEbook10042)  
+
+</details>
+</details>
+
+* [個人メモ](#memo1999)  
+
+
+---
+<!-- 目次部分(リンクになるところ) -->
+<a id="makefileOreilly20131012contents"></a>
+### [make 改訂版-目次](#makefileOreilly9784900900608)
+* [make 改訂版復刊にむけて](#makefileOreilly19970701)  
+* [序文](#makefileOreilly29970701)  
+
+<details><summary>目次</summary>
+
+1. 章　[簡単なメイクファイルを書く](#makefileOreilly10001)  
+   1.1　メイクファイル  
+   1.2　依存関係のチェック  
+   1.3　構築作業の最小化  
+   1.4　makeの実行  
+   1.5　メイクファイルの文法の基礎  
+
+1. 章　[マクロ](#makefileOreilly10002)  
+   2.1　[文法](#makefileOreilly21001)  
+   2.2　[あらかじめ定義されているマクロ](#makefileOreilly21002)  
+   2.3　[コマンドラインでのマクロ定義](#makefileOreilly21003)  
+   2.4　[シェル変数](#makefileOreilly21004)  
+   2.5　[マクロ参照の優先順位](#makefileOreilly21005)  
+   2.6　[マクロ文字列の置換](#makefileOreilly21006)  
+   2.7　[ターゲットやコンポーネントを表わす内部マクロ](#makefileOreilly21007)  
+
+1. 章　[サフィックスルール](#makefileOreilly10003)  
+   3.1　[What is サフィックスルール？](#makefileOreilly31001)  
+   　3.1.1　[コマンドへのオプション](#makefileOreilly32001)  
+   　3.1.2　[サフィックスルール用の内部マクロ](#makefileOreilly32002)  
+   3.2　[サフィックスルールでサポートされるコマンド](#makefileOreilly31002)  
+   　3.2.1　[FortranとPascal](#makefileOreilly32003)  
+   　3.2.2　[SCCSとRCS](#makefileOreilly32004)  
+     　3.2.2.1　[チルダ(~)規則](#makefileOreilly33001)  
+     　3.2.2.2　[サポートされるソースファイルの種類](#makefileOreilly33002)  
+     　3.2.2.3　[RCS用の改良](#makefileOreilly33003)  
+   　3.2.3　[ライブラリ　（アーカイブ）](#makefileOreilly32005)  
+   　3.2.4　[カッコで囲む](#makefileOreilly32006)  
+   　3.2.5　[ライブラリを使った例](#makefileOreilly32007)  
+   　3.2.6　[ライブラリの保守](#makefileOreilly32008)  
+   　3.2.7　[ダブルコロン](#makefileOreilly32009)  
+   　3.2.8　[lexとyacc](#makefileOreilly32010)  
+   　3.2.9　[サフィックスのないファイル](#makefileOreilly32011)  
+   3.3　[デフォルトルールを調べる](#makefileOreilly31003)  
+   　3.3.1　[画面に表示する](#makefileOreilly32012)  
+   　3.3.2　[何が出力されるか](#makefileOreilly32013)  
+     　3.3.2.1　[マクロ定義](#makefileOreilly33004)  
+     　3.3.2.2　[ターゲット](#makefileOreilly33005)  
+     　3.3.2.3　[サフィックスルール](#makefileOreilly33006)  
+   3.4　[.SUFFIXESと優先順位](#makefileOreilly31004)  
+   3.5　[独自のサフィックスルールを作る](#makefileOreilly31005)  
+   　3.5.1　[特殊なプロジェクト用のメイクファイル](#makefileOreilly32014)  
+     　3.5.1.1　[状況設定](#makefileOreilly33007)  
+     　3.5.1.2　[メイクファイル](#makefileOreilly33008)  
+     　3.5.1.3　[新しいサフィックス](#makefileOreilly33009)  
+     　3.5.1.4　[サフィックスルール](#makefileOreilly33010)  
+     　3.5.1.5　[プロジェクト固有の部分](#makefileOreilly33011)  
+     　3.5.1.6　[直接プリントするための変更](#makefileOreilly33012)  
+   　3.5.2　[ルールを無効にする](#makefileOreilly32015)  
+   　3.5.3　[デフォルトルールとの衝突](#makefileOreilly32016)  
+
+1. 章　[コマンド](#makefileOreilly10004)  
+   4.1　[ファイル名パターンマッチング](#makefileOreilly41001)  
+   4.2　[改行の影響](#makefileOreilly41002)  
+   4.3　[エラーと終了コード](#makefileOreilly41003)  
+   4.4　[どのシェルを使うか？](#makefileOreilly41004)  
+   4.5　[パス名と保護](#makefileOreilly41005)  
+
+1. 章　[プロジェクト管理](#makefileOreilly10005)  
+   5.1　[ダミーターゲット](#makefileOreilly51001)  
+   5.2　[ディレクトリにまたがったmakeの再帰呼び出し](#makefileOreilly51002)  
+   5.3　[再帰makeを使う上絵での秘訣](#makefileOreilly51003)  
+   5.4　[複数のディレクトリえを活用するためのテクニック](#makefileOreilly51004)  
+   　5.4.1　[内部マクロのディレクトリ部](#makefileOreilly52001)  
+   　5.4.2　[ビューパス（VPATHマクロ）](#makefileOreilly52002)  
+   5.5　[コンパイラオプションと#ifdef命令](#makefileOreilly51005)  
+   　5.5.1　[強制的な再構築](#makefileOreilly52003)  
+   　5.5.2　[ファイル名によるバージョン管理](#makefileOreilly52004)  
+   　5.5.3　[ディレクトリによるバージョン管理](#makefileOreilly52005)  
+   　5.5.4　[サフィックスルールによるバージョン管理](#makefileOreilly52006)  
+   5.6　[ヘッダファイル](#makefileOreilly51006)  
+   5.7　[共有定義 (include 命令)](#makefileOreilly51007)  
+   5.8　[分散ファイルとNFS の問題](#makefileOreilly51008)  
+
+1. 章　[コマンドラインオプションと特殊なターゲット](#makefileOreilly10006)  
+   6.1　[メイクファイルの名前](#makefileOreilly61001)  
+   6.2　[状況表示とデバック](#makefileOreilly61002)  
+   6.3　[エラーの発生とファイルの消去](#makefileOreilly61003)  
+   6.4　[MAKEFLAGSマクロ](#makefileOreilly61004)  
+   6.5　[デフォルトの設定に影響を与えるその他の機能](#makefileOreilly61005)  
+
+1. 章　[トラブルシューティング](#makefileOreilly10007)  
+   7.1　[構築作業のデバック（`-d`オプション）](#makefileOreilly71001)  
+   7.2　[Syntax Error（文法エラー）](#makefileOreilly71002)  
+   7.3　[Don't Know How to Make（構築方法が規定されていない）](#makefileOreilly71003)  
+   7.4　[Target Up to Date（ターゲットは最新である）](#makefileOreilly71004)  
+   7.5　[Command Not Found or Cannot Load（コマンドが実行されない）](#makefileOreilly71005)  
+   7.6　[複数行コマンドの文法エラー](#makefileOreilly71006)  
+   7.7　[矛盾のある依存関係行、重複しているコマンド行](#makefileOreilly71007)  
+   7.8　[認識されないマクロ](#makefileOreilly71008)  
+   7.9　[デフォルトルールが無視される場合](#makefileOreilly71009)  
+
+* 付録A　[クイックリファレンス](#makefileOreilly9707011)  
+  A.1　[コマンドライン](#makefileOreilly19971001)  
+  A.2　[メイクファイルの文法](#makefileOreilly19971002)  
+  　A.2.1　[依存関係行](#makefileOreilly19971101)  
+  　A.2.2　[サフィックスルール](#makefileOreilly19971102)  
+  　A.2.3　[コマンド行](#makefileOreilly19971103)  
+  　A.2.4　[マクロ定義](#makefileOreilly19971104)  
+  　A.2.5　[インクルード命令](#makefileOreilly19971105)  
+  A.3　[マクロ](#makefileOreilly19971003)  
+  　A.3.1　[内部マクロ](#makefileOreilly19971106)  
+  　A.3.2　[マクロ修飾子](#makefileOreilly19971107)  
+  　A.3.3　[マクロ文字列置換](#makefileOreilly19971108)  
+  　A.3.4　[特別な意味を持つマクロ](#makefileOreilly19971109)  
+  A.4　[特殊なターゲット](#makefileOreilly19971004)  
+
+* 付録B　[make 拡張](#makefileOreilly9707012)  
+  B.1　[mkとnmake](#makefileOreilly19972001)  
+  B.2　[GNU make](#makefileOreilly19972002)  
+  B.3　[imake](#makefileOreilly19972003)  
+  B.4　[makedepend](#makefileOreilly19972004)  
+  B.5　[shape](#makefileOreilly19972005)  
+  B.6　[並列分散実行機能](#makefileOreilly19972006)  
+
+* 付録C　[機能の違い](#makefileOreilly9707013)  
+  C.1　[背景](#makefileOreilly19973001)  
+  C.2　[相違点の一覧](#makefileOreilly19973002)  
+  C.3　[機能のテスト](#makefileOreilly19973003)  
+  　C.3.1　[マクロ文字列置換](#makefileOreilly19973101)  
+  　C.3.2　[ファイル名、ディレクトリ名の切り出し](#makefileOreilly19973102)  
+  　C.3.3　[ライブラリのためのカッコを使った指定](#makefileOreilly19973103)  
+  　C.3.4　[単一サフィックスルールと`.sh`ルール](#makefileOreilly19973104)  
+  　C.3.5　[デフォルトのシェル](#makefileOreilly19973105)  
+  　C.3.6　[MAkEマクロとMAKEFLAGSマクロ](#makefileOreilly19973106)  
+  　C.3.7　[include命令](#makefileOreilly19973107)  
+  　C.3.8　[VPATH](#makefileOreilly19973108)  
+
+</details>
+
+* [個人メモ](#memo2999)  
+
+---
+<!-- 目次部分(リンクになるところ) -->
+<a id="learninggoOreilly20221010contents"></a>
+## [初めてのGo言語-目次](#learninggoOreilly9784814400041)
+参考ページは、[P16](#learninggoOreillyP16)のみ。  
+
+* [索引](#makefileOreilly39970701)  
+* [個人メモ](#memo3999)  
+
+
+---
+<a id="learninggoOreilly20221010book"></a>
+## 参考書籍(3冊目)。
+書籍：初めてのGo言語  
+ISBN：978-4814400041  
+ASIN：なし。  
+著者：Jon Bodner  
+訳者：武舎 広幸  
+発行：2022/9/26 発売日  
+出版社：オライリージャパン  
+関連先URL：<https://www.oreilly.co.jp/books/9784814400041/>  
+形式：単行本  
+
+
+---
+## 4冊目以降
+書籍：  
+ISBN：  
+ASIN：  
+著者：  
+訳者：  
+発行：YYYY/MM/DD 発売日  
+出版社：  
+関連先URL：<URL>  
+形式：単行本  
+
+### 目次
+1. [個人メモ](#memo3999)  
+
+
+---
+<!-- リンク先(目次部分のリンクの飛び先) -->
+## ーーー　上位、後ろの章になり、下側に若い章が来る。  
+
+<a id="memo99999"></a>
+## 個人メモ(総合的な優先度の高いメモ)
+
+
+---
+<a name="cplusplusEzoeIntroduction9784048930710"></a>
+## 書籍：**江添亮のC++入門**  
+
+<a id="cplusplusEzoeIntroductionEbook10002"></a>
+### C++の実行
+
+<a id="cplusplusEzoeIntroductionEbook12001"></a>
+#### Make: ビルドシステム
+
+<a id="cplusplusEzoeIntroductionEbook12002"></a>
+<a id="cplusplusEzoeIntroductionEbook12003"></a>
+<a id="cplusplusEzoeIntroductionEbook12004"></a>
+##### コンパイルと実行のまとめ
+##### 依存関係を解決するビルドシステム
+##### 依存関係を記述するルール
+
+
+<a id="cplusplusEzoeIntroductionEbook12004_1"></a>
+###### 依存関係性の確認
+
+
+<a id="cplusplusEzoeIntroductionEbook12005"></a>
+##### コメント
+
+
+<a id="cplusplusEzoeIntroductionEbook12006"></a>
+##### 変数
+
+
+<a id="cplusplusEzoeIntroductionEbook12007"></a>
+##### 自動変数
+
+
+<a id="cplusplusEzoeIntroductionEbook12012"></a>
+##### PHONYターゲット
+
+
 <a id="memo1999"></a>
 ### 個人メモ
-
-他にもいっぱい有能なものがある。  
-
-* その他
-  * コマンド行の実行表示抑止(`@`)  
-  * エラー中断なし(`-`)  
-  * 条件判断(`ifeq`・`ifneq`・`ifdef`)  
-  * MakefileからMakefile読み込み(`include`)  
 
 
 ---
@@ -1413,6 +1461,10 @@ $
 ### make 改訂版復刊にむけて
 
 
+<a id="memo2999"></a>
+### 個人メモ
+
+
 ---
 <a name="learninggoOreilly9784814400041"></a>
 ## 書籍：**初めてのGo言語**
@@ -1584,7 +1636,7 @@ $
 [オライリーmake本](#makefileOreilly9784900900608)のサフィックス部分から勉強を再開する必要があるのだろう。  
 
 
-<a id="memo2999"></a>
+<a id="memo3999"></a>
 ### 個人メモ
 
 
