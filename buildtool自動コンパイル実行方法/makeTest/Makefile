@@ -1,8 +1,15 @@
 yesterday: hoge bar
 	cat hoge bar > today
 
-boooo: boo
-	cat boo >> today
+hoge: boo
+	echo 'boo生成'
+	cat boo > hoge
+
+#gomi	yesterday: hoge bar
+#gomi		cat hoge bar > today
+#gomi	
+#gomi	boooo: boo
+#gomi		cat boo >> today
 
 #gomi	yesterday: hoge boo bar
 #gomi		cat hoge boo bar > today

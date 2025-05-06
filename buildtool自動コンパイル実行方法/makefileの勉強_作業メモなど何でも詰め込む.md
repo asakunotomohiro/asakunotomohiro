@@ -234,7 +234,9 @@ $
 
 <a id="makefileBuildtool_compile20250505book2"></a>
 ### 依存関係性の確認
-**Makefile**に記載した(指定せずに)2番目のターゲットを実行するには、依存関係を作る必要がある。  
+**Makefile**に記載した(指定せずに)2番目のターゲットを実行するには、依存関係から呼び出す必要がある。  
+
+<details><summary>失敗。</summary>
 
 以下、実際の作業
 ```terminal
@@ -265,57 +267,62 @@ make: *** No rule to make target `hoge', needed by `yesterday'.  Stop.
 $
 ```
 
+</details>
+
+依存ファイルは、存在する必用がある。  
+しかし、存在しない場合、ターゲット対象として先に生成することになる。  
+当然ながら依存ファイル名は、ターゲット名と一致している必要がある。  
 
 以下、実際の作業
 ```terminal
 $ ll hoge boo bar Makefile today
 ls: hoge: No such file or directory
--rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:48 boo
--rw-r--r--  1 asakunotomohiro  staff  70  5  2 09:48 Makefile
--rw-r--r--  1 asakunotomohiro  staff  53  5  2 09:41 today	←☆このファイルを新規作成する予定(今回消し忘れ)。
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
-$ head -n 6 hoge boo bar Makefile today
+ls: today: No such file or directory
+-rw-r--r--  1 asakunotomohiro  staff  817  5  6 21:15 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   26  5  6 16:09 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ head -n 7 hoge boo bar Makefile today
 head: hoge: No such file or directory	←☆依存によって生成する予定のファイル。
 ==> boo <==
-echo "朕は国家なり。"
+echo "朕はbooなり。"
 
 ==> bar <==
 echo "我はbarなり。"
 
 ==> Makefile <==
-yesterday: hoge bar	←☆このターゲットが実行対象。
+yesterday: hoge bar	←☆このターゲットが実行対象(makeコマンド実行時に最初に呼び出される)。
 	cat hoge bar > today
 
-boooo: boo	←☆このターゲットが依存で実行されることを想定している。
+hoge: boo	←☆しかし、上記はhogeファイルが存在しないため、ここのターゲットが最初に実行されることになる。
+	echo 'boo生成'
 	cat boo > hoge
 
-==> today <==
-echo "我はhogeなり。"
-echo "我はbarなり。"
+head: today: No such file or directory
 $ make	←☆実行。
-make: *** No rule to make target `hoge', needed by `yesterday'.  Stop.
-$ vi Makefile	←☆書き換え。
-$ head -n 6 Makefile
-yesterday: hoge bar
-	cat hoge bar > today
-
-hoge: boo	←☆先頭のターゲットにある事前要件と紐付けるために、ここのターゲット名を先頭の事前要件に合わせた。
-	cat boo > hoge
-$ make	←☆実行。
+echo 'boo生成'
+boo生成
 cat boo > hoge	←☆依存しているターゲットが先に実行された。
 cat hoge bar > today
 $ ll hoge boo bar Makefile today
--rw-r--r--  1 asakunotomohiro  staff  55  5  2 09:52 today	←☆新規に作られた。
--rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:52 hoge	←☆依存によって生成した。
--rw-r--r--  1 asakunotomohiro  staff  69  5  2 09:52 Makefile
--rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:48 boo
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
-$ head -n 6 hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff   52  5  6 21:15 today	←☆新規に作られた。
+-rw-r--r--  1 asakunotomohiro  staff   26  5  6 21:15 hoge	←☆依存によって生成した。
+-rw-r--r--  1 asakunotomohiro  staff  817  5  6 21:15 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   26  5  6 16:09 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ make	←☆最新版だが、実行される。
+cat hoge bar > today
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff   52  5  6 21:16 today
+-rw-r--r--  1 asakunotomohiro  staff   26  5  6 21:15 hoge
+-rw-r--r--  1 asakunotomohiro  staff  817  5  6 21:15 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   26  5  6 16:09 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ head -n 7 hoge boo bar Makefile today
 ==> hoge <==
-echo "朕は国家なり。"
+echo "朕はbooなり。"
 
 ==> boo <==
-echo "朕は国家なり。"
+echo "朕はbooなり。"
 
 ==> bar <==
 echo "我はbarなり。"
@@ -325,41 +332,14 @@ yesterday: hoge bar
 	cat hoge bar > today
 
 hoge: boo
+	echo 'boo生成'
 	cat boo > hoge
 
 ==> today <==	←☆意図した出力結果。
-echo "朕は国家なり。"	←☆hogeファイルが真っ先に実行されている(2番目記載のhogeターゲット実行)。
+echo "朕はbooなり。"	←☆hogeファイルが真っ先に実行されている(2番目記載のhogeターゲット実行)。
 echo "我はbarなり。"	←☆その次に、yesterdayターゲットが実行されている。
 $
 ```
-
-今度こそファイルが最新状態であるため、実行不要メッセージが確認出来る・・・こともなく、実行された。
-```terminal
-$ ll hoge boo bar Makefile today
--rw-r--r--  1 asakunotomohiro  staff  55  5  2 09:52 today	←☆ファイル更新ないはず。
--rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:52 hoge
--rw-r--r--  1 asakunotomohiro  staff  69  5  2 09:52 Makefile
--rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:48 boo
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
-$ make	←☆実行。
-cat hoge bar > today
-$ ll hoge boo bar Makefile today
--rw-r--r--  1 asakunotomohiro  staff  55  5  2 10:03 today	←☆更新された。
--rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:52 hoge
--rw-r--r--  1 asakunotomohiro  staff  69  5  2 09:52 Makefile
--rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:48 boo
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
-$ make	←☆実行。
-cat hoge bar > today
-$ ll hoge boo bar Makefile today
--rw-r--r--  1 asakunotomohiro  staff  55  5  2 10:04 today	←☆またもや更新された。
--rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:52 hoge
--rw-r--r--  1 asakunotomohiro  staff  69  5  2 09:52 Makefile
--rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:48 boo
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
-$
-```
-どういうこと？  
 
 
 ~~コマンド実行にて、ファイルを新規に作成する状態だったため、だろう~~。  
