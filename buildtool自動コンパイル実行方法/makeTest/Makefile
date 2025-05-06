@@ -1,5 +1,8 @@
-boo:hoge
-	cat hoge > boo
+yesterday: hoge boo bar
+	cat hoge boo bar > today
+
+#gomi	boo:hoge
+#gomi		cat hoge > boo
 
 
 

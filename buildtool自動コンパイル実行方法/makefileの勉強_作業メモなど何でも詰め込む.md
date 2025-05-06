@@ -94,66 +94,77 @@ $
 ```
 
 
+<a id="makefileBuildtool_compile20250505book1-1"></a>
+#### 応用(複数の事前要件について)。
 
-**応用**
-複数の事前要件について。  
 
 ```makefile
 ターゲット:事前要件 事前要件 事前要件
 [TAB文字]レシピ
 ```
-この場合、左から右の順番に事前要件が連結されて生成される。  
+この場合、事前要件が左から右の順番に連結されて生成される。  
 
 以下、実際の作業
 ```terminal
-$ head -n 2 hoge boo bar Makefile today	←☆左のhogeファイルからboo・barと続いて実行される。
+$ head -n 4 hoge boo bar Makefile today
 ==> hoge <==
-echo "我はhogeなり。"
+echo "朕はhoge[国家]なり。"
 
 ==> boo <==
-echo "我はbooなり。"
+echo "朕はbooなり。"
 
 ==> bar <==
 echo "我はbarなり。"
 
 ==> Makefile <==
-yesterday:hoge boo bar
+yesterday: hoge boo bar	←☆左のhogeファイルからboo・barと続いて実行される。
 	cat hoge boo bar > today
+
 head: today: No such file or directory	←☆存在しないファイル。
-$ ll hoge boo bar Makefile today
+$ ll hoge boo bar Makefile today   
 ls: today: No such file or directory
--rw-r--r--  1 asakunotomohiro  staff  49  5  1 23:49 Makefile
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 23:01 boo
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
--rw-r--r--@ 1 asakunotomohiro  staff  27  9  4  2021 hoge
+-rw-r--r--  1 asakunotomohiro  staff  614  5  6 16:04 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   29  5  6 15:33 boo
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 22:47 hoge
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
 $ make	←☆実行。
 cat hoge boo bar > today
 $ ll hoge boo bar Makefile today
--rw-r--r--  1 asakunotomohiro  staff  79  5  1 23:50 today	←☆ファイル生成。
--rw-r--r--  1 asakunotomohiro  staff  49  5  1 23:49 Makefile
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 23:01 boo
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
--rw-r--r--@ 1 asakunotomohiro  staff  27  9  4  2021 hoge
+-rw-r--r--  1 asakunotomohiro  staff   84  5  6 16:05 today	←☆ファイル生成。
+-rw-r--r--  1 asakunotomohiro  staff  614  5  6 16:04 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   29  5  6 15:33 boo
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 22:47 hoge
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
 $ head -n 4 hoge boo bar Makefile today
 ==> hoge <==
-echo "我はhogeなり。"
+echo "朕はhoge[国家]なり。"
 
 ==> boo <==
-echo "我はbooなり。"
+echo "朕はbooなり。"
 
 ==> bar <==
 echo "我はbarなり。"
 
 ==> Makefile <==
-yesterday:hoge boo bar
+yesterday: hoge boo bar
 	cat hoge boo bar > today
 
 ==> today <==	←☆意図した出力結果(出力内容が順番通り)。
-echo "我はhogeなり。"
-echo "我はbooなり。"
+echo "朕はhoge[国家]なり。"
+echo "朕はbooなり。"
 echo "我はbarなり。"
+$ make	←☆最新版のはずだが、実行される。
+cat hoge boo bar > today
+$ ll hoge boo bar Makefile today
+-rw-r--r--  1 asakunotomohiro  staff   84  5  6 16:06 today
+-rw-r--r--  1 asakunotomohiro  staff  614  5  6 16:04 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   29  5  6 15:33 boo
+-rw-r--r--  1 asakunotomohiro  staff   29  5  2 22:47 hoge
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
 $
 ```
+
+
 左から右に実行していくならば、~~上から下に実行していくということなのだろう~~。  
 そんなことなく、指定した**ターゲット**のみを実行する。  
 
