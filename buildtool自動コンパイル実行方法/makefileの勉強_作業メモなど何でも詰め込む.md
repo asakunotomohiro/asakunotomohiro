@@ -55,11 +55,11 @@ GNU Makeでは、Makefileファイルにルールがある。
 
 * 3つのルール  
   * ターゲット(target)  
-    例）生成されるファイル名。  
-  * 事前要件(prerequisites)  
-    例）ターゲットを生成するために必要なファイル名。  
+    説明）生成されるファイル名。  
+  * 事前要件(prerequisites)・依存ファイル  
+    説明）ターゲットを生成するために必要なファイル名。  
   * レシピ(recipes)  
-    例）ターゲットを生成するために必要な動作。  
+    説明）ターゲットを生成するために必要な動作。  
 
 ```makefile
 ターゲット:事前要件
@@ -68,59 +68,31 @@ GNU Makeでは、Makefileファイルにルールがある。
 ターゲットを作成するためのレシピを実行指示するのがユーザの役割になる。  
 ※文字列として長く続く場合は、バックスラッシュ記号で改行できる。  
 
-ルール運用例用の状況
-```terminal
-$ ll
-total 8
--rw-r--r--  1 asakunotomohiro  staff   0  9  4 15:31 hoge
-$ cat hoge	←☆ターゲットを生成するための基になるファイル名が、この事前要件のファイルになる。
-$ cat hoge > boo	←☆事前要件のファイルからターゲットのファイルを生成するための動作として、レシピとなる。
-$ ll
-total 8
--rw-r--r--  1 asakunotomohiro  staff   0  9  4 15:31 boo	←☆booを生成するため、このファイル名がターゲットとなる。
--rw-r--r--  1 asakunotomohiro  staff   0  9  4 15:31 hoge
-$
-```
-
 以下、実際の作業
 ```terminal
-$ ll	←☆現在の状況(booファイルなし)。
-total 24
--rw-r--r--  1 asakunotomohiro  staff  25  9  4 15:40 Makefile
--rw-r--r--  1 asakunotomohiro  staff  27  9  4 15:40 hoge
-$ cat Makefile	←☆booを生成するためのmakeファイルの中身。
-boo:hoge	←☆ターゲット・事前要件
-	cat hoge > boo	←☆レシピ。
+$ ll boo hoge	←☆現在の状況(booファイルなし)。
+ls: boo: No such file or directory
+-rw-r--r--  1 asakunotomohiro  staff  29  5  2 22:47 hoge
+$ cat -n Makefile	←☆booを生成するためのmakeファイルの中身。
+     1	boo:hoge	←☆ターゲット・事前要件
+     2		cat hoge > boo	←☆レシピ。
 $ cat hoge	←☆生成元のhogeファイルの中身。
 echo "我はhogeなり。"
 $ make	←☆メイク実施(レシピの実行)。
 cat hoge > boo
-$ ll	←☆実行後の状況(booファイル生成済み)。
-total 32
--rw-r--r--  1 asakunotomohiro  staff  27  9  4 15:42 boo	←☆これが今回のメイクコマンドで生成されたファイル。
--rw-r--r--  1 asakunotomohiro  staff  25  9  4 15:40 Makefile
--rw-r--r--  1 asakunotomohiro  staff  27  9  4 15:40 hoge
-$ cat boo	←☆生成ファイルの中身。
-echo "我はhogeなり。"
+$ ll boo hoge
+-rw-r--r--  1 asakunotomohiro  staff  29  5  6 15:33 boo	←☆これが今回のメイクコマンドで生成されたファイル。
+-rw-r--r--  1 asakunotomohiro  staff  29  5  2 22:47 hoge
+$ cat -n boo	←☆生成ファイルの中身。
+     1	echo "朕は国家なり。"
+$ make	←☆再実行(最新版であるため、実行不要)。
+make: `boo' is up to date.
+$ ll boo hoge	←☆実行後の状況(booファイル生成済み)。
+-rw-r--r--  1 asakunotomohiro  staff  29  5  6 15:33 boo	←☆前回の状態のまま。
+-rw-r--r--  1 asakunotomohiro  staff  29  5  2 22:47 hoge
 $
 ```
 
-上記の実行後に、再度メイクコマンド実施。
-```terminal
-$ ll
-total 32
--rw-r--r--  1 asakunotomohiro  staff  27  9  4 15:42 boo
--rw-r--r--  1 asakunotomohiro  staff  25  9  4 15:40 Makefile
--rw-r--r--  1 asakunotomohiro  staff  27  9  4 15:40 hoge
-$ make	←☆booは最新だと言われ、メイクコマンドは流された。
-make: `boo' is up to date.
-$ ll	←☆最新版が更新されていないことを確認しようと思ったらあまりにも昔で、時間確認不可(何より、対象ファイルがない)。
-total 72
--rw-r--r--@ 1 asakunotomohiro  staff   25  9  4  2021 Makefile
--rw-r--r--@ 1 asakunotomohiro  staff   27  9  4  2021 hoge
-$
-```
-とりあえず、`make`によって既存を(意味なく)上書きしない仕組みがあるということ。  
 
 
 **応用**
