@@ -168,6 +168,8 @@ $
 
 `make`コマンドだけでは、ファイルの1番上のターゲットを対象にするようだ。  
 
+<details><summary>無駄な検証。</summary>
+
 以下、実際の作業
 ```terminal
 $ head -n 6 hoge boo bar Makefile today
@@ -227,10 +229,42 @@ cat hoge bar > today
 $
 ```
 
+</details>
+
 
 <a id="makefileBuildtool_compile20250505book2"></a>
 ### 依存関係性の確認
-**Makefile**に記載した2番目のターゲットを実行するには、依存関係を作る必要がある。  
+**Makefile**に記載した(指定せずに)2番目のターゲットを実行するには、依存関係を作る必要がある。  
+
+以下、実際の作業
+```terminal
+$ ll hoge boo bar Makefile today
+ls: hoge: No such file or directory
+ls: today: No such file or directory
+-rw-r--r--  1 asakunotomohiro  staff  699  5  6 16:17 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   26  5  6 16:09 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ head -n 6 hoge boo bar Makefile today
+head: hoge: No such file or directory	←☆makefileの先頭記載の依存ファイルが存在していないことになる。
+==> boo <==
+echo "朕はbooなり。"
+
+==> bar <==
+echo "我はbarなり。"
+
+==> Makefile <==
+yesterday: hoge bar	←☆先頭記載のため、ここが先に実行されると思っている(しかし依存ファイルが存在しない)。
+	cat hoge bar > todaky
+
+boooo: boo	←☆todayファイルを作成する必要があるため、実行できると思っている(呼び元がない)。
+	cat boo >> today
+
+head: today: No such file or directory
+$ make	←☆実行するが、ターゲット作成前の依存ファイルhogeが存在しないため、エラーで中断される。
+make: *** No rule to make target `hoge', needed by `yesterday'.  Stop.
+$
+```
+
 
 以下、実際の作業
 ```terminal
