@@ -153,7 +153,7 @@ yesterday: hoge boo bar
 echo "朕はhoge[国家]なり。"
 echo "朕はbooなり。"
 echo "我はbarなり。"
-$ make	←☆最新版のはずだが、実行される。
+$ make	←☆最新版だが、実行される。
 cat hoge boo bar > today
 $ ll hoge boo bar Makefile today
 -rw-r--r--  1 asakunotomohiro  staff   84  5  6 16:06 today
@@ -163,8 +163,6 @@ $ ll hoge boo bar Makefile today
 -rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
 $
 ```
-
-
 左から右に実行していくならば、~~上から下に実行していくということなのだろう~~。  
 そんなことなく、指定した**ターゲット**のみを実行する。  
 
@@ -174,10 +172,10 @@ $
 ```terminal
 $ head -n 6 hoge boo bar Makefile today
 ==> hoge <==
-echo "我はhogeなり。"
+echo "朕はhoge[国家]なり。"
 
 ==> boo <==
-echo "我はbooなり。"
+echo "朕はbooなり。"
 
 ==> bar <==
 echo "我はbarなり。"
@@ -188,21 +186,22 @@ yesterday: hoge bar	←☆これが実行される。
 
 boooo: boo	←☆このターゲットは実行されない。
 	cat boo >> today
+
 head: today: No such file or directory
 $ ll hoge boo bar Makefile today
 ls: today: No such file or directory
--rw-r--r--  1 asakunotomohiro  staff  72  5  2 00:22 Makefile
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 23:01 boo
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
--rw-r--r--@ 1 asakunotomohiro  staff  27  9  4  2021 hoge
+-rw-r--r--  1 asakunotomohiro  staff  699  5  6 16:17 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   26  5  6 16:09 boo
+-rw-r--r--  1 asakunotomohiro  staff   35  5  6 16:09 hoge
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
 $ make	←☆実行。
 cat hoge bar > today
 $ head -n 6 hoge boo bar Makefile today
 ==> hoge <==
-echo "我はhogeなり。"
+echo "朕はhoge[国家]なり。"
 
 ==> boo <==
-echo "我はbooなり。"
+echo "朕はbooなり。"
 
 ==> bar <==
 echo "我はbarなり。"
@@ -215,16 +214,19 @@ boooo: boo
 	cat boo >> today
 
 ==> today <==	←☆先頭記載のターゲットのみが実行された。
-echo "我はhogeなり。"
+echo "朕はhoge[国家]なり。"
 echo "我はbarなり。"
 $ ll hoge boo bar Makefile today
--rw-r--r--  1 asakunotomohiro  staff  53  5  2 00:23 today
--rw-r--r--  1 asakunotomohiro  staff  72  5  2 00:22 Makefile
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 23:01 boo
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
--rw-r--r--@ 1 asakunotomohiro  staff  27  9  4  2021 hoge
+-rw-r--r--  1 asakunotomohiro  staff   61  5  6 16:18 today
+-rw-r--r--  1 asakunotomohiro  staff  699  5  6 16:17 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   26  5  6 16:09 boo
+-rw-r--r--  1 asakunotomohiro  staff   35  5  6 16:09 hoge
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
+$ make	←☆最新版だが、実行される。
+cat hoge bar > today
 $
 ```
+
 
 <a id="makefileBuildtool_compile20250505book2"></a>
 ### 依存関係性の確認
