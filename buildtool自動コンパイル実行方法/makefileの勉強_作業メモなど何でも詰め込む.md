@@ -345,51 +345,65 @@ $
 ~~コマンド実行にて、ファイルを新規に作成する状態だったため、だろう~~。  
 ターゲットとレシピの実行結果が同じ必要があるようだ。
 ```terminal
-$ cat Makefile
-yesterday: hoge bar	←☆ターゲット名と出力結果のファイル名が異なる。
+$ ll hoge boo bar Makefile today
+ls: hoge: No such file or directory
+ls: today: No such file or directory
+-rw-r--r--  1 asakunojp  staff  814  5  6 23:08 Makefile
+-rw-r--r--  1 asakunojp  staff   26  5  6 16:09 boo
+-rw-r--r--  1 asakunojp  staff   26  5  2 12:36 bar
+$ head -n 7 hoge boo bar Makefile today
+head: hoge: No such file or directory
+==> boo <==
+echo "朕はbooなり。"
+
+==> bar <==
+echo "我はbarなり。"
+
+==> Makefile <==
+today: hoge bar	←☆今まではターゲット名と出力結果のファイル名が異なっていたが、今回一致している。
 	cat hoge bar > today
 
 hoge: boo
 	cat boo > hoge
+	@echo 'boo生成'
+
+head: today: No such file or directory
+$ make
+cat boo > hoge
+boo生成	←☆アットマーク記号付きでレシピを用意しているため、コマンド実行時にコマンド実行出力が抑止されている(結果だけが出る)。
+cat hoge bar > today
 $ ll hoge boo bar Makefile today
--rw-r--r--  1 asakunotomohiro  staff  69  5  2 11:43 Makefile
--rw-r--r--  1 asakunotomohiro  staff  55  5  2 10:10 today
--rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:52 hoge
--rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:48 boo
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
-$ make	←☆実行。
-cat hoge bar > today	←☆ファイルが更新される。
-$ ll hoge boo bar Makefile today
--rw-r--r--  1 asakunotomohiro  staff  55  5  2 11:44 today
--rw-r--r--  1 asakunotomohiro  staff  69  5  2 11:43 Makefile
--rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:52 hoge
--rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:48 boo
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
-$
-$ vi Makefile	←☆ファイル内容書き換え。
-$ cat Makefile
-today: hoge bar	←☆ターゲット名と出力結果のファイル名が一致する。
+-rw-r--r--  1 asakunojp  staff   52  5  6 23:09 today	←☆最新版
+-rw-r--r--  1 asakunojp  staff   26  5  6 23:09 hoge
+-rw-r--r--  1 asakunojp  staff  814  5  6 23:08 Makefile
+-rw-r--r--  1 asakunojp  staff   26  5  6 16:09 boo
+-rw-r--r--  1 asakunojp  staff   26  5  2 12:36 bar
+$ head -n 7 hoge boo bar Makefile today
+==> hoge <==
+echo "朕はbooなり。"
+
+==> boo <==
+echo "朕はbooなり。"
+
+==> bar <==
+echo "我はbarなり。"
+
+==> Makefile <==
+today: hoge bar
 	cat hoge bar > today
 
 hoge: boo
 	cat boo > hoge
-$ ll hoge boo bar Makefile today
--rw-r--r--  1 asakunotomohiro  staff  65  5  2 11:47 Makefile
--rw-r--r--  1 asakunotomohiro  staff  55  5  2 11:44 today
--rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:52 hoge
--rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:48 boo
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
-$ make	←☆出力ファイルが最新であるため、実行不要メッセージが出る。
+	@echo 'boo生成'	←☆先頭にアットマーク記号を付けたらコマンド出力抑止。
+
+==> today <==
+echo "朕はbooなり。"
+echo "我はbarなり。"
+$ make	←☆最新版があるため、実行不要メッセージが出た。
 make: `today' is up to date.
-$ ll hoge boo bar Makefile today
--rw-r--r--  1 asakunotomohiro  staff  65  5  2 11:47 Makefile
--rw-r--r--  1 asakunotomohiro  staff  55  5  2 11:44 today
--rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:52 hoge
--rw-r--r--  1 asakunotomohiro  staff  29  5  2 09:48 boo
--rw-r--r--  1 asakunotomohiro  staff  26  5  1 22:52 bar
 $
 ```
-~~複雑なこと~~混乱するような運用はできないようだ。  
+~~複雑なこと~~混乱するような運用はできないようだ(ターゲット名と出力結果のファイル名の相違は駄目)。  
 
 
 <a id="makefileBuildtool_compile20250505book3"></a>

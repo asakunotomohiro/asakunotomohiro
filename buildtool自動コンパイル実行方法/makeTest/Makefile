@@ -1,9 +1,9 @@
-yesterday: hoge bar
+today: hoge bar
 	cat hoge bar > today
 
 hoge: boo
-	echo 'boo生成'
 	cat boo > hoge
+	@echo 'boo生成'
 
 #gomi	yesterday: hoge bar
 #gomi		cat hoge bar > today
