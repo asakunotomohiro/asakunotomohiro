@@ -588,6 +588,9 @@ $
 
 <a id="makefileBuildtool_compile20250505book6"></a>
 ### 拡張子の置換(自動変数ではないと思っている)
+拡張子とは言え、区切られた文字列の末尾部分のみに限定される。  
+
+<details><summary>失敗作業。</summary>
 
 以下、実際の作業
 ```terminal
@@ -612,6 +615,7 @@ $
 ```
 ディレクトリ配下すべてが出力対象なのは、`*.c`を取得後に拡張子置換するの**ではなく**、何もない空変数に対して置換後、`*.c`を取得するのだろう(という予想)。  
 
+</details>
 
 以下、実際の作業
 ```terminal
@@ -636,6 +640,37 @@ $
 ```
 意図した結果が出てきた。  
 
+<details><summary>おまけ</summary>
+
+以下、実際の作業
+```terminal
+$ ll *c *tmp
+-rw-r--r--@ 1 asakunotomohiro  staff  157  9  7  2021 makeTest_cc	←☆区切られていないため、対象外。
+-rw-r--r--@ 1 asakunotomohiro  staff  116  9  7  2021 test-tmp.c.tmp	←☆末尾がc終わりではないため、対象外。
+-rw-r--r--@ 1 asakunotomohiro  staff  116  9  7  2021 test-tmp.tmp.c	←☆今回は、これが対象。
+-rw-r--r--@ 1 asakunotomohiro  staff  116  9  7  2021 test.c	←☆今回は、これが対象。
+-rw-r--r--@ 1 asakunotomohiro  staff   86  9  7  2021 asakuno.c	←☆今回は、これが対象。
+$ cat -n cfile_Makefile
+     1	testcfile=$(wildcard *.c)
+     2	cfile=asakuno.c test.c
+     3	
+     4	test:
+     5		@echo ${testcfile}
+     6		@echo ${testcfile:.c=}
+     7		@echo ---------------
+     8		@echo ${cfile}
+     9		@echo ${cfile:.c=}
+    10	
+$ make
+asakuno.c test-tmp.tmp.c test.c	←☆意図したものが取り出されている。
+asakuno test-tmp.tmp test	←☆意図した拡張子部分が取り除かれている。
+---------------
+asakuno.c test.c
+asakuno test
+$
+```
+
+</details>
 
 
 <a id="makefileBuildtool_compile20250505book7"></a>
