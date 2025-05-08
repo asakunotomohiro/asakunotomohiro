@@ -1,0 +1,10 @@
+testcfile=$(wildcard *.c)
+cfile=asakuno.c test.c
+
+test:
+	@echo ${testcfile}
+	@echo ${testcfile:.c=}
+	@echo ---------------
+	@echo ${cfile}
+	@echo ${cfile:.c=}
+

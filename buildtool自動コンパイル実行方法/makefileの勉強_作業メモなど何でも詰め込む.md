@@ -40,7 +40,8 @@
   * [コメント](#makefileBuildtool_compile20250505book3)  
   * [変数](#makefileBuildtool_compile20250505book4)  
   * [自動変数](#makefileBuildtool_compile20250505book5)  
-  * [PHONYターゲット](#makefileBuildtool_compile20250505book6)  
+  * [拡張子の置換(`$(変数:末尾文字列=置換後)`)](#makefileBuildtool_compile20250505book6)  
+  * [PHONYターゲット](#makefileBuildtool_compile20250505book7)  
 
 * その他
   * コマンド行の実行表示抑止(`@`)  
@@ -348,9 +349,9 @@ $
 $ ll hoge boo bar Makefile today
 ls: hoge: No such file or directory
 ls: today: No such file or directory
--rw-r--r--  1 asakunojp  staff  814  5  6 23:08 Makefile
--rw-r--r--  1 asakunojp  staff   26  5  6 16:09 boo
--rw-r--r--  1 asakunojp  staff   26  5  2 12:36 bar
+-rw-r--r--  1 asakunotomohiro  staff  814  5  6 23:08 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   26  5  6 16:09 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
 $ head -n 7 hoge boo bar Makefile today
 head: hoge: No such file or directory
 ==> boo <==
@@ -373,11 +374,11 @@ cat boo > hoge
 boo生成	←☆アットマーク記号付きでレシピを用意しているため、コマンド実行時にコマンド実行出力が抑止されている(結果だけが出る)。
 cat hoge bar > today
 $ ll hoge boo bar Makefile today
--rw-r--r--  1 asakunojp  staff   52  5  6 23:09 today	←☆最新版
--rw-r--r--  1 asakunojp  staff   26  5  6 23:09 hoge
--rw-r--r--  1 asakunojp  staff  814  5  6 23:08 Makefile
--rw-r--r--  1 asakunojp  staff   26  5  6 16:09 boo
--rw-r--r--  1 asakunojp  staff   26  5  2 12:36 bar
+-rw-r--r--  1 asakunotomohiro  staff   52  5  6 23:09 today	←☆最新版
+-rw-r--r--  1 asakunotomohiro  staff   26  5  6 23:09 hoge
+-rw-r--r--  1 asakunotomohiro  staff  814  5  6 23:08 Makefile
+-rw-r--r--  1 asakunotomohiro  staff   26  5  6 16:09 boo
+-rw-r--r--  1 asakunotomohiro  staff   26  5  2 12:36 bar
 $ head -n 7 hoge boo bar Makefile today
 ==> hoge <==
 echo "朕はbooなり。"
@@ -503,7 +504,6 @@ hoge += lastYear
   * 自動変数の組み合わせ  
   * その他(`$?`・`$*`)  
     以下、自動変数ではないと思う。  
-  * 拡張子置換変数(`$(変数:末尾文字列=置換後)`)  
   * シェルの実行結果取得(`$(shell ls /hoge/bar)`)。  
   * ファイル名のワイルドカード(`*`・`?`)  
   * Makefile間の引き継ぎ(`export`)  
@@ -548,7 +548,7 @@ $
 問題ない。  
 
 
-<a id=""makefileBuildtool_compile20250505book5-2></a>
+<a id="makefileBuildtool_compile20250505book5-2"></a>
 <a id="makefileBuildtool_compile20250505book5-3"></a>
 ターゲット名の自動化：`$<`・`$^`  
 事前要件の先頭のみ置き換え・すべての事前要件を置き換える。  
@@ -586,8 +586,94 @@ $ cat -n today
 $
 ```
 
-
 <a id="makefileBuildtool_compile20250505book6"></a>
+### 拡張子の置換(自動変数ではないと思っている)
+拡張子とは言え、区切られた文字列の末尾部分のみに限定される。  
+
+<details><summary>失敗作業。</summary>
+
+以下、実際の作業
+```terminal
+$ cat -n cfile_Makefile
+     1	testcfile=*.c
+     2	cfile=asakuno.c test.c
+     3	
+     4	test:
+     5		@echo ${testcfile}
+     6		@echo ${testcfile:.c=}
+     7		@echo ---------------
+     8		@echo ${cfile}
+     9		@echo ${cfile:.c=}
+    10	
+$ make -f cfile_Makefile
+asakuno.c test.c	←☆意図した出力結果。
+Makefile asakuno.c bar boo botu_Makefile cfile_Makefile clean hoge makeTest_cc makeTest_echo makeTest_hogeboo makeTest_ls test.c test.o today	←☆なぜディレクトリ配下すべて出力される？
+---------------
+asakuno.c test.c
+asakuno test	←☆意図した出力結果(当たり前)。
+$
+```
+ディレクトリ配下すべてが出力対象なのは、`*.c`を取得後に拡張子置換するの**ではなく**、何もない空変数に対して置換後、`*.c`を取得するのだろう(という予想)。  
+
+</details>
+
+以下、実際の作業
+```terminal
+$ cat -n cfile_Makefile
+     1	testcfile=$(wildcard *.c)
+     2	cfile=asakuno.c test.c
+     3	
+     4	test:
+     5		@echo ${testcfile}
+     6		@echo ${testcfile:.c=}
+     7		@echo ---------------
+     8		@echo ${cfile}
+     9		@echo ${cfile:.c=}
+    10	
+$ make -f cfile_Makefile
+asakuno.c test.c
+asakuno test
+---------------
+asakuno.c test.c
+asakuno test
+$
+```
+意図した結果が出てきた。  
+
+<details><summary>おまけ</summary>
+
+以下、実際の作業
+```terminal
+$ ll *c *tmp
+-rw-r--r--@ 1 asakunotomohiro  staff  157  9  7  2021 makeTest_cc	←☆区切られていないため、対象外。
+-rw-r--r--@ 1 asakunotomohiro  staff  116  9  7  2021 test-tmp.c.tmp	←☆末尾がc終わりではないため、対象外。
+-rw-r--r--@ 1 asakunotomohiro  staff  116  9  7  2021 test-tmp.tmp.c	←☆今回は、これが対象。
+-rw-r--r--@ 1 asakunotomohiro  staff  116  9  7  2021 test.c	←☆今回は、これが対象。
+-rw-r--r--@ 1 asakunotomohiro  staff   86  9  7  2021 asakuno.c	←☆今回は、これが対象。
+$ cat -n cfile_Makefile
+     1	testcfile=$(wildcard *.c)
+     2	cfile=asakuno.c test.c
+     3	
+     4	test:
+     5		@echo ${testcfile}
+     6		@echo ${testcfile:.c=}
+     7		@echo ---------------
+     8		@echo ${cfile}
+     9		@echo ${cfile:.c=}
+    10	
+$ make
+asakuno.c test-tmp.tmp.c test.c	←☆意図したものが取り出されている。
+asakuno test-tmp.tmp test	←☆意図した拡張子部分が取り除かれている。
+---------------
+asakuno.c test.c
+asakuno test
+$
+```
+
+</details>
+
+
+<a id="makefileBuildtool_compile20250505book7"></a>
 ### PHONYターゲット
 他の仕組みに惑わされず、Makefileの仕組みを貫く設定のようだ。  
 
@@ -704,6 +790,8 @@ $
 最新ファイルに無関係に実行される。  
 何でだよ。  
 それがこの設定の特性なのかもしれない。  
+そもそも**boo**ターゲットは存在しないぞ。  
+何が起因になって毎回実行されている？  
 
 本来は、疑似ターゲットと呼ばれており、ファイル作成用に使うのではなく、**clean**ターゲットなどとして、コンパイル後の後始末用だと思って使うのがいいようだ。  
 
@@ -999,7 +1087,6 @@ ASIN：
 
 ---
 <!-- リンク先(目次部分のリンクの飛び先) -->
-## ーーー　上位、後ろの章になり、下側に若い章が来る。  
 
 <a id="memo99999"></a>
 ## 個人メモ(総合的な優先度の高いメモ)
@@ -1049,7 +1136,7 @@ ASIN：
 
 ---
 <a name="makefileOreilly9784900900608"></a>
-## 書籍：**make 改訂版** (A nutshell handbook)  
+## 書籍：make 改訂版 (A nutshell handbook)  
 
 <a id="makefileOreilly9707011"></a>
 ### 付録A　クイックリファレンス
@@ -1319,7 +1406,7 @@ program : ${OBJS} ${LIB}
 
 <a id="makefileOreilly21002"></a>
 #### あらかじめ定義されているマクロ
-予約語のことだろう。  
+~~予約語のことだろう~~。  
 
 * 定義済みマクロ  
   * `${CC}`  
@@ -1417,19 +1504,19 @@ $
 ```
 
 置換無し実行
-```terminal
-$ cat Makefile
-SRCS = test.c
 
-output:
-	ls *.c
-#	ls ${SRCS:.c=.o}
+    $ cat Makefile
+    SRCS = test.c
+    
+    output:
+    	ls *.c
+    #	ls ${SRCS:.c=.o}
+    
+    .SILENT:
+    $ make
+    test.c
+    $
 
-.SILENT:
-$ make
-test.c
-$
-```
 ※SRCSは、ターゲットなどから外で定義させておく必要があるようだ。  
 
 置換あり実行
