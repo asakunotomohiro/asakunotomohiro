@@ -591,7 +591,7 @@ $
 
 以下、実際の作業
 ```terminal
-$ cat -n cfile_Makefile 
+$ cat -n cfile_Makefile
      1	testcfile=*.c
      2	cfile=asakuno.c test.c
      3	
@@ -603,13 +603,14 @@ $ cat -n cfile_Makefile
      9		@echo ${cfile:.c=}
     10	
 $ make -f cfile_Makefile
-asakuno.c test.c
-Makefile asakuno.c bar boo botu_Makefile cfile_Makefile clean hoge makeTest_cc makeTest_echo makeTest_hogeboo makeTest_ls test.c test.o today
+asakuno.c test.c	←☆意図した出力結果。
+Makefile asakuno.c bar boo botu_Makefile cfile_Makefile clean hoge makeTest_cc makeTest_echo makeTest_hogeboo makeTest_ls test.c test.o today	←☆なぜディレクトリ配下すべて出力される？
 ---------------
 asakuno.c test.c
-asakuno test
+asakuno test	←☆意図した出力結果(当たり前)。
 $
 ```
+ディレクトリ配下すべてが出力対象なのは、`*.c`を取得後に拡張子置換するの**ではなく**、何もない空変数に対して置換後、`*.c`を取得するのだろう(という予想)。  
 
 
 <a id="makefileBuildtool_compile20250505book7"></a>

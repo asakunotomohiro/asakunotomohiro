@@ -12,7 +12,8 @@ cfile=asakuno.c test.c
 test:
 #botu	$(testcfile:.c=):
 	@echo ${testcfile}
-	@echo ${testcfile:.c=}
+#	@echo ${testcfile:.c=}
+	@echo ${testcfile:.c=.o}
 	@echo ---------------
 	@echo ${cfile}
 	@echo ${cfile:.c=}
