@@ -3,7 +3,7 @@ variable= hoge
 dependent = ${variable}
 dependent += bar
 #testcfile=$(shell ./*.c)
-testcfile=*.c
+testcfile=$(wildcard *.c)
 cfile=asakuno.c test.c
 
 # ターゲット:事前要件 事前要件 事前要件
@@ -12,8 +12,7 @@ cfile=asakuno.c test.c
 test:
 #botu	$(testcfile:.c=):
 	@echo ${testcfile}
-#	@echo ${testcfile:.c=}
-	@echo ${testcfile:.c=.o}
+	@echo ${testcfile:.c=}
 	@echo ---------------
 	@echo ${cfile}
 	@echo ${cfile:.c=}

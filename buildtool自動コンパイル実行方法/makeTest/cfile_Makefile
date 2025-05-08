@@ -1,4 +1,4 @@
-testcfile=*.c
+testcfile=$(wildcard *.c)
 cfile=asakuno.c test.c
 
 test:

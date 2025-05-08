@@ -613,6 +613,31 @@ $
 ディレクトリ配下すべてが出力対象なのは、`*.c`を取得後に拡張子置換するの**ではなく**、何もない空変数に対して置換後、`*.c`を取得するのだろう(という予想)。  
 
 
+以下、実際の作業
+```terminal
+$ cat -n cfile_Makefile
+     1	testcfile=$(wildcard *.c)
+     2	cfile=asakuno.c test.c
+     3	
+     4	test:
+     5		@echo ${testcfile}
+     6		@echo ${testcfile:.c=}
+     7		@echo ---------------
+     8		@echo ${cfile}
+     9		@echo ${cfile:.c=}
+    10	
+$ make -f cfile_Makefile
+asakuno.c test.c
+asakuno test
+---------------
+asakuno.c test.c
+asakuno test
+$
+```
+意図した結果が出てきた。  
+
+
+
 <a id="makefileBuildtool_compile20250505book7"></a>
 ### PHONYターゲット
 他の仕組みに惑わされず、Makefileの仕組みを貫く設定のようだ。  
