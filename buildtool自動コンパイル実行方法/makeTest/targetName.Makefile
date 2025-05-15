@@ -6,6 +6,7 @@ testcfile=$(wildcard *.c)
 test.h:
 	@echo 'ターゲット名：' $@
 	@echo 'ターゲット名から拡張子を除く：' $*
+	@echo '追跡対象事前要件：' $?
 	@echo ---------------
 	@echo '拡張子を除く：' ${testcfile:.c=}
 

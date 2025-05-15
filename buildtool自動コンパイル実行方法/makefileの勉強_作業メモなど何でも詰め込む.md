@@ -502,12 +502,12 @@ hoge += lastYear
   * [$< 先頭の事前要件に置換(する記号)](#makefileBuildtool_compile20250505book5-2)  
   * [$^ すべての事前要件に置換(する記号)](#makefileBuildtool_compile20250505book5-3)  
   * [$* 拡張子を除いたターゲット名に置換(する記号)](#makefileBuildtool_compile20250505book5-4)  
+  * [$? 更新が反映されていない事前要件に置換(する記号)](#makefileBuildtool_compile20250505book5-5)  
   * 自動変数の組み合わせ  
-  * その他(`$?`・`$*`)  
-    以下、自動変数ではないと思う。  
-  * シェルの実行結果取得(`$(shell ls /hoge/bar)`)。  
-  * ファイル名のワイルドカード(`*`・`?`)  
-  * Makefile間の引き継ぎ(`export`)  
+  * 以下、自動変数ではないと思う。  
+    * シェルの実行結果取得(`$(shell ls /hoge/bar)`)。  
+    * ファイル名のワイルドカード(`*`・`?`)  
+    * Makefile間の引き継ぎ(`export`)  
 
 <a id="makefileBuildtool_compile20250505book5-1"></a>
 ターゲット名の自動化：`$@`  
@@ -551,9 +551,7 @@ $
 
 <a id="makefileBuildtool_compile20250505book5-2"></a>
 <a id="makefileBuildtool_compile20250505book5-3"></a>
-<a id="makefileBuildtool_compile20250505book5-4"></a>
-ターゲット名の自動化：`$<`・`$^`・`$*`  
-事前要件の先頭のみ置き換え・すべての事前要件を置き換える。  
+ターゲット名の自動化：`$<`・`$^`・`$*`・`$?`  
 
 以下、実際の作業(`$<`・`$^`)
 ```terminal
@@ -588,6 +586,7 @@ $ cat -n today
 $
 ```
 
+<a id="makefileBuildtool_compile20250505book5-4"></a>
 以下、実際の作業(`$*`)
 ```terminal
 $ cat -n targetName.Makefile
@@ -607,6 +606,60 @@ $ make -f targetName.Makefile
 ターゲット名から拡張子を除く： test	←☆拡張子部分が取り除かれている。
 ---------------
 拡張子を除く： test-tmp.tmp test
+$
+```
+
+<a id="makefileBuildtool_compile20250505book5-5"></a>
+以下、実際の作業(`$?`)
+```terminal
+$ ll asakuno.c test.c test
+ls: test: No such file or directory
+-rw-r--r--@ 1 asakunotomohiro  staff  116  9  7  2021 test.c
+-rw-r--r--@ 1 asakunotomohiro  staff   86  9  7  2021 asakuno.c
+$ cat -n cfile_Makefile
+     1	testcfile=$(wildcard *.c)
+     2	cfile=asakuno.c test.c
+     3	
+     4	# ターゲット:事前要件 事前要件 事前要件
+     5	# [TAB文字]レシピ
+     6	
+     7	test: test.c	←☆ターゲット名及び事前要件
+     8		@echo ${testcfile}
+     9		@echo ${testcfile:.c=}
+    10		@echo ---------------
+    11		@echo $?	←☆ターゲットより新しく更新された事前要件があれば表示する。
+    12		@echo ---------------
+    13		@echo ${cfile}
+    14		@echo ${cfile:.c=}
+    15	
+$ make -f cfile_Makefile
+asakuno.c test-tmp.tmp.c test.c
+asakuno test-tmp.tmp test
+---------------
+test.c	←☆ターゲットがそもそも存在しないため、必ず出力(変数置換)される。
+---------------
+asakuno.c test.c
+asakuno test
+$
+$ ll -tr *c *tmp *h
+ls: *h: No such file or directory
+-rw-r--r--@ 1 asakunojp  staff   86  9  7  2021 asakuno.c	←☆事前要件(ターゲットより古い)。
+-rw-r--r--@ 1 asakunojp  staff  116  9  7  2021 test.c	←☆ターゲット(事前要件より新しい)。
+-rw-r--r--@ 1 asakunojp  staff  116  9  7  2021 test-tmp.c.tmp
+-rw-r--r--@ 1 asakunojp  staff  157  9  7  2021 makeTest_cc
+-rw-r--r--  1 asakunojp  staff  116  5  8 17:13 test-tmp.tmp.c
+$ cat -n cfile_Makefile
+     1	testcfile=$(wildcard *.c)
+     2	cfile=asakuno.c test.c
+     3	
+     4	# ターゲット:事前要件 事前要件 事前要件
+     5	# [TAB文字]レシピ
+     6	
+     7	test.c: asakuno.c
+     8		@echo $?	←☆ターゲットより事前要件が古いため、実行されない想定。
+     9	
+$ make -f cfile_Makefile test.c
+make: `test.c' is up to date.	←☆想定通り、ターゲットが事前要件より新しいため、実行されない。
 $
 ```
 
