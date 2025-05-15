@@ -498,9 +498,10 @@ hoge += lastYear
 ### 自動変数
 
 * 目次  
-  * [$@ ターゲット](#makefileBuildtool_compile20250505book5-1)  
-  * [$< 最初の事前要件](#makefileBuildtool_compile20250505book5-2)  
-  * [$^ すべての事前要件](#makefileBuildtool_compile20250505book5-3)  
+  * [$@ ターゲットに置換(する記号)](#makefileBuildtool_compile20250505book5-1)  
+  * [$< 先頭の事前要件に置換(する記号)](#makefileBuildtool_compile20250505book5-2)  
+  * [$^ すべての事前要件に置換(する記号)](#makefileBuildtool_compile20250505book5-3)  
+  * [$* 拡張子を除いたターゲット名に置換(する記号)](#makefileBuildtool_compile20250505book5-4)  
   * 自動変数の組み合わせ  
   * その他(`$?`・`$*`)  
     以下、自動変数ではないと思う。  
@@ -550,10 +551,11 @@ $
 
 <a id="makefileBuildtool_compile20250505book5-2"></a>
 <a id="makefileBuildtool_compile20250505book5-3"></a>
-ターゲット名の自動化：`$<`・`$^`  
+<a id="makefileBuildtool_compile20250505book5-4"></a>
+ターゲット名の自動化：`$<`・`$^`・`$*`  
 事前要件の先頭のみ置き換え・すべての事前要件を置き換える。  
 
-以下、実際の作業
+以下、実際の作業(`$<`・`$^`)
 ```terminal
 $ ll hoge boo bar Makefile today
 ls: hoge: No such file or directory
@@ -585,6 +587,29 @@ $ cat -n today
      2	echo "我はbarなり。"
 $
 ```
+
+以下、実際の作業(`$*`)
+```terminal
+$ cat -n targetName.Makefile
+     1	testcfile=$(wildcard *.c)
+     2	
+     3	# ターゲット:事前要件 事前要件 事前要件
+     4	# [TAB文字]レシピ
+     5	
+     6	test.h:
+     7		@echo 'ターゲット名：' $@
+     8		@echo 'ターゲット名から拡張子を除く：' $*	←☆確認したい置換記号。
+     9		@echo ---------------
+    10		@echo '拡張子を除く：' ${testcfile:.c=}
+    11	
+$ make -f targetName.Makefile
+ターゲット名： test.h
+ターゲット名から拡張子を除く： test	←☆拡張子部分が取り除かれている。
+---------------
+拡張子を除く： test-tmp.tmp test
+$
+```
+
 
 <a id="makefileBuildtool_compile20250505book6"></a>
 ### 拡張子の置換(自動変数ではないと思っている)
@@ -620,12 +645,12 @@ $
 以下、実際の作業
 ```terminal
 $ cat -n cfile_Makefile
-     1	testcfile=$(wildcard *.c)
+     1	testcfile=$(wildcard *.c)	←☆拡張子が"c"のファイルのみを取り出すには、ワイルドカード関数を使う必要がある。
      2	cfile=asakuno.c test.c
      3	
      4	test:
-     5		@echo ${testcfile}
-     6		@echo ${testcfile:.c=}
+     5		@echo ${testcfile}	←☆拡張子が"c"のファイルを取り出している。
+     6		@echo ${testcfile:.c=}	←☆拡張子が"c"のファイルから拡張子を取り除く。
      7		@echo ---------------
      8		@echo ${cfile}
      9		@echo ${cfile:.c=}
@@ -640,7 +665,7 @@ $
 ```
 意図した結果が出てきた。  
 
-<details><summary>おまけ</summary>
+<details><summary>おまけ(区切りについての確認)</summary>
 
 以下、実際の作業
 ```terminal
