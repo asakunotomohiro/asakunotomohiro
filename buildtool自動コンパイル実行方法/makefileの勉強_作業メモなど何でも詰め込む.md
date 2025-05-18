@@ -43,6 +43,7 @@
   * [拡張子の置換(`$(変数:末尾文字列=置換後)`)](#makefileBuildtool_compile20250505book6)  
   * [PHONYターゲット](#makefileBuildtool_compile20250505book7)  
   * [自動補完](#makefileBuildtool_compile20250505book8)  
+  * [パターンマッチング](#makefileBuildtool_compile20250505book9)  
 
 * その他
   * コマンド行の実行表示抑止(`@`)  
@@ -2097,6 +2098,24 @@ hoge.o: hoge.c
 COMPILE.c = $(CC) $(CFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -c
 ```
 これが自動で記載されているということは、コンパイルフラグだけを個別に設定するだけで、他は標準設定のままコンパイルできるということ。  
+
+<a id="makefileBuildtool_compile20250505book9"></a>
+### パターンマッチング
+今回は、パターン置換について説明する。  
+
+以下のmakeファイルがあったとする。
+```makefile
+$(var:pattern=replacement)
+```
+この場合**pattern**を**%**記号に置き換える。  
+そうすることにより、柔軟に置換が行われる。  
+
+具体的には、以下のmakeファイルを作成できる。
+```makefile
+%.o:%.c	←☆ここに一致するファイル名がパターン置換される。
+	cc -c $< -o $@
+```
+
 
 
 ---
