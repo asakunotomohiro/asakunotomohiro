@@ -896,7 +896,7 @@ hoge.o: hoge.c
 これが上記のユーザ作成に補完されている。  
 補完可能一覧は`make -p -f /dev/null`にて確認出来る。  
 
-以下、私の環境一覧結果。
+<details><summary>私の環境一覧結果。</summary>
 
     $ make -p -f /dev/null
     # GNU Make 3.81
@@ -2089,6 +2089,14 @@ hoge.o: hoge.c
     # Finished Make data base on Fri May 16 01:18:35 2025
     
     $
+
+</details>
+
+以下、C言語に対する標準コンパイル規格。
+```
+COMPILE.c = $(CC) $(CFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -c
+```
+これが自動で記載されているということは、コンパイルフラグだけを個別に設定するだけで、他は標準設定のままコンパイルできるということ。  
 
 
 ---
