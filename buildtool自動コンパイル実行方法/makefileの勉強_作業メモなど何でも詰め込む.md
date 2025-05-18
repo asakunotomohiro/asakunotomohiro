@@ -42,6 +42,7 @@
   * [自動変数](#makefileBuildtool_compile20250505book5)  
   * [拡張子の置換(`$(変数:末尾文字列=置換後)`)](#makefileBuildtool_compile20250505book6)  
   * [PHONYターゲット](#makefileBuildtool_compile20250505book7)  
+  * [自動補完](#makefileBuildtool_compile20250505book8)  
 
 * その他
   * コマンド行の実行表示抑止(`@`)  
@@ -508,6 +509,7 @@ hoge += lastYear
     * シェルの実行結果取得(`$(shell ls /hoge/bar)`)。  
     * ファイル名のワイルドカード(`*`・`?`)  
     * Makefile間の引き継ぎ(`export`)  
+    * エラー抑止続行(コマンド先頭にマイナス記号'例）`-rmdir hoge`')
 
 <a id="makefileBuildtool_compile20250505book5-1"></a>
 ターゲット名の自動化：`$@`  
@@ -643,11 +645,11 @@ asakuno test
 $
 $ ll -tr *c *tmp *h
 ls: *h: No such file or directory
--rw-r--r--@ 1 asakunojp  staff   86  9  7  2021 asakuno.c	←☆事前要件(ターゲットより古い)。
--rw-r--r--@ 1 asakunojp  staff  116  9  7  2021 test.c	←☆ターゲット(事前要件より新しい)。
--rw-r--r--@ 1 asakunojp  staff  116  9  7  2021 test-tmp.c.tmp
--rw-r--r--@ 1 asakunojp  staff  157  9  7  2021 makeTest_cc
--rw-r--r--  1 asakunojp  staff  116  5  8 17:13 test-tmp.tmp.c
+-rw-r--r--@ 1 asakunotomohiro  staff   86  9  7  2021 asakuno.c	←☆事前要件(ターゲットより古い)。
+-rw-r--r--@ 1 asakunotomohiro  staff  116  9  7  2021 test.c	←☆ターゲット(事前要件より新しい)。
+-rw-r--r--@ 1 asakunotomohiro  staff  116  9  7  2021 test-tmp.c.tmp
+-rw-r--r--@ 1 asakunotomohiro  staff  157  9  7  2021 makeTest_cc
+-rw-r--r--  1 asakunotomohiro  staff  116  5  8 17:13 test-tmp.tmp.c
 $ cat -n cfile_Makefile
      1	testcfile=$(wildcard *.c)
      2	cfile=asakuno.c test.c
@@ -873,6 +875,1220 @@ $
 
 本来は、疑似ターゲットと呼ばれており、ファイル作成用に使うのではなく、**clean**ターゲットなどとして、コンパイル後の後始末用だと思って使うのがいいようだ。  
 
+
+<a id="makefileBuildtool_compile20250505book8"></a>
+### 自動補完
+Makefile(makeコマンド)には、ユーザが作成しないルールを勝手に補完する機能が備わっている。  
+
+以下、Makefile作成例。
+```makefile
+hoge: hoge.o
+	cc -o hoge hoge.o
+```
+このファイルで、makeコマンドを実行した場合、**hoge.c**のコンパイルが行われ、**hoge.o**が作成される。  
+これは、内部にあるルールにて補完していることに起因する。  
+
+そのため、全体的な(ユーザ作成以外の)ファイル内容全般は以下になる。
+```makefile
+hoge.o: hoge.c
+	cc -c -o hoge.o hoge.c
+```
+これが上記のユーザ作成に補完されている。  
+補完可能一覧は`make -p -f /dev/null`にて確認出来る。  
+
+以下、私の環境一覧結果。
+
+    $ make -p -f /dev/null
+    # GNU Make 3.81
+    # Copyright (C) 2006  Free Software Foundation, Inc.
+    # This is free software; see the source for copying conditions.
+    # There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A
+    # PARTICULAR PURPOSE.
+    
+    # This program built for i386-apple-darwin11.3.0
+    make: *** No targets.  Stop.
+    
+    # Make data base, printed on Fri May 16 01:18:35 2025
+    
+    # Variables
+    
+    # automatic
+    <D = $(patsubst %/,%,$(dir $<))
+    # automatic
+    ?F = $(notdir $?)
+    # default
+    CWEAVE = cweave
+    # automatic
+    ?D = $(patsubst %/,%,$(dir $?))
+    # environment
+    CPPFLAGS = -I/usr/local/opt/openjdk/include
+    # automatic
+    @D = $(patsubst %/,%,$(dir $@))
+    # automatic
+    @F = $(notdir $@)
+    # default
+    PC = pc
+    # makefile
+    CURDIR := /Users/asakunotomohiro/study勉強用Githubリポジトリ/buildtool/makeTest
+    # makefile
+    SHELL = /bin/sh
+    # default
+    RM = rm -f
+    # default
+    CO = co
+    # environment
+    _ = /usr/bin/make
+    # default
+    PREPROCESS.F = $(FC) $(FFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -F
+    # default
+    LINK.m = $(LINK.c)
+    # default
+    LINK.o = $(CC) $(LDFLAGS) $(TARGET_ARCH)
+    # default
+    OUTPUT_OPTION = -o $@
+    # default
+    COMPILE.cpp = $(COMPILE.cc)
+    # makefile (from `/dev/null', line 1)
+    MAKEFILE_LIST :=  /dev/null
+    # default
+    LINK.p = $(PC) $(PFLAGS) $(CPPFLAGS) $(LDFLAGS) $(TARGET_ARCH)
+    # default
+    COFLAGS = 
+    # default
+    CC = cc
+    # default
+    COMPILE.f = $(FC) $(FFLAGS) $(TARGET_ARCH) -c
+    # environment
+    __CFBundleIdentifier = com.apple.Terminal
+    # environment
+    INFOPATH = /opt/homebrew/share/info:
+    # environment
+    PERLBREW_ROOT = /Users/asakunotomohiro/perl5/perlbrew
+    # default
+    CHECKOUT,v = +$(if $(wildcard $@),,$(CO) $(COFLAGS) $< $@)
+    # default
+    LEX.m = $(LEX) $(LFLAGS) -t
+    # default
+    CPP = $(CC) -E
+    # default
+    LINK.cc = $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(LDFLAGS) $(TARGET_ARCH)
+    # environment
+    PATH = /Users/asakunotomohiro/perl5/perlbrew/bin:/Users/asakunotomohiro/perl5/perlbrew/perls/perl-5.10.1/bin:/Users/asakunotomohiro/go/bin:/Users/asakunotomohiro/.local/bin:/Users/asakunotomohiro/.rbenv/shims:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/bin:/usr/sbin:/bin:/sbin:/usr/local/bin:/Library/Apple/usr/bin:/opt/homebrew/opt/arm-none-eabi-gcc@9/bin:
+    # default
+    LD = ld
+    # default
+    TEXI2DVI = texi2dvi
+    # default
+    YACC = yacc
+    # default
+    COMPILE.mod = $(M2C) $(M2FLAGS) $(MODFLAGS) $(TARGET_ARCH)
+    # default
+    ARFLAGS = rv
+    # default
+    LINK.r = $(FC) $(FFLAGS) $(RFLAGS) $(LDFLAGS) $(TARGET_ARCH)
+    # default
+    LINT = lint
+    # environment
+    PERLBREW_SHELLRC_VERSION = 0.98
+    # environment
+    PYTHON_CONFIGURE_OPTS = --with-tcltk-includes='-I/usr/local/opt/tcl-tk/include' --with-tcltk-libs='-L/usr/local/opt/tcl-tk/lib -ltcl8.6 -ltk8.6'
+    # default
+    YACC.m = $(YACC) $(YFLAGS)
+    # default
+    YACC.y = $(YACC) $(YFLAGS)
+    # environment
+    LaunchInstanceID = BCC2E33A-3B58-40E9-AF8D-312FDFEBC73A
+    # default
+    AR = ar
+    # environment
+    LDFLAGS = -L/opt/homebrew/opt/arm-none-eabi-gcc@9/lib
+    # default
+    .FEATURES := target-specific order-only second-expansion else-if archives jobserver check-symlink
+    # default
+    TANGLE = tangle
+    # environment
+    SSH_AUTH_SOCK = /Users/asakunotomohiro/.gnupg/S.gpg-agent.ssh
+    # default
+    GET = get
+    # automatic
+    %F = $(notdir $%)
+    # environment
+    DISPLAY = /private/tmp/com.apple.launchd.p3wzxx4x8b/org.xquartz:0
+    # default
+    COMPILE.F = $(FC) $(FFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -c
+    # default
+    CTANGLE = ctangle
+    # default
+    .LIBPATTERNS = lib%.so lib%.a
+    # default
+    LINK.C = $(LINK.cc)
+    # environment
+    PWD = /Users/asakunotomohiro/study勉強用Githubリポジトリ/buildtool/makeTest
+    # environment
+    HOMEBREW_CELLAR = /opt/homebrew/Cellar
+    # default
+    LINK.S = $(CC) $(ASFLAGS) $(CPPFLAGS) $(LDFLAGS) $(TARGET_MACH)
+    # default
+    PREPROCESS.r = $(FC) $(FFLAGS) $(RFLAGS) $(TARGET_ARCH) -F
+    # environment
+    PKG_CONFIG_PATH = /usr/local/opt/tcl-tk/lib/pkgconfig
+    # default
+    LINK.c = $(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) $(TARGET_ARCH)
+    # environment
+    MANPATH = /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/share/man:/Library/Developer/CommandLineTools/usr/share/man:/Library/Developer/CommandLineTools/Toolchains/XcodeDefault.xctoolchain/usr/share/man:/Users/asakunotomohiro/perl5/perlbrew/perls/perl-5.10.1/man:/opt/homebrew/share/man:/usr/local/share/man:/System/Cryptexes/App/usr/share/man:/usr/share/man:/opt/X11/share/man:/usr/local/MacGPG2/share/man:/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/share/man:/Library/Developer/CommandLineTools/usr/share/man
+    # default
+    LINK.s = $(CC) $(ASFLAGS) $(LDFLAGS) $(TARGET_MACH)
+    # environment
+    HOME = /Users/asakunotomohiro
+    # default
+    MAKEFILEPATH = $(shell /usr/bin/xcode-select -print-path 2>/dev/null || echo /Developer)/Makefiles
+    # environment
+    LOGNAME = asakunotomohiro
+    # automatic
+    ^D = $(patsubst %/,%,$(dir $^))
+    # default
+    COMPILE.m = $(COMPILE.c)
+    # environment
+    XPC_FLAGS = 0x0
+    # environment
+    HISTFILE = /Users/asakunotomohiro/.zsh_history
+    # default
+    MAKE = $(MAKE_COMMAND)
+    # environment
+    SHLVL = 1
+    # default
+    LINT.c = $(LINT) $(LINTFLAGS) $(CPPFLAGS) $(TARGET_ARCH)
+    # default
+    AS = as
+    # environment
+    COHEREDASHBOARD_API = l5Ug4bpbWc1wQ5QZnUESSeaaVX9lSDrgn38BjHqX
+    # default
+    PREPROCESS.S = $(CC) -E $(CPPFLAGS)
+    # default
+    COMPILE.p = $(PC) $(PFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -c
+    # default
+    MAKE_VERSION := 3.81
+    # environment
+    USER = asakunotomohiro
+    # environment
+    PERPLEXITYAI_API = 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
+    # default
+    FC = f77
+    # makefile
+    .DEFAULT_GOAL := 
+    # environment
+    PERLBREW_VERSION = 0.96
+    # environment
+    TERM_SESSION_ID = 648573A7-9CE1-4E9C-927B-579FF4E7A4AA
+    # environment
+    GOBINPATH = /Users/asakunotomohiro/go/bin
+    # automatic
+    %D = $(patsubst %/,%,$(dir $%))
+    # default
+    WEAVE = weave
+    # default
+    MAKE_COMMAND := /Library/Developer/CommandLineTools/usr/bin/make
+    # default
+    LINK.cpp = $(LINK.cc)
+    # default
+    F77 = $(FC)
+    # environment
+    OLDPWD = /Users/asakunotomohiro/study勉強用Githubリポジトリ/buildtool/makeTest
+    # environment
+    TERM_PROGRAM = Apple_Terminal
+    # default
+    .VARIABLES := 
+    # environment
+    TMPDIR = /var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T/
+    # automatic
+    *F = $(notdir $*)
+    # default
+    COMPILE.def = $(M2C) $(M2FLAGS) $(DEFFLAGS) $(TARGET_ARCH)
+    # default
+    LEX = lex
+    # makefile
+    MAKEFLAGS = p
+    # environment
+    MFLAGS = -p
+    # automatic
+    *D = $(patsubst %/,%,$(dir $*))
+    # environment
+    TERM_PROGRAM_VERSION = 455
+    # default
+    LEX.l = $(LEX) $(LFLAGS) -t
+    # environment
+    XPC_SERVICE_NAME = 0
+    # environment
+    PERLBREW_HOME = /Users/asakunotomohiro/.perlbrew
+    # environment
+    HOMEBREW_PREFIX = /opt/homebrew
+    # automatic
+    +D = $(patsubst %/,%,$(dir $+))
+    # default
+    COMPILE.r = $(FC) $(FFLAGS) $(RFLAGS) $(TARGET_ARCH) -c
+    # automatic
+    +F = $(notdir $+)
+    # default
+    M2C = m2c
+    # environment
+    HOMEBREW_REPOSITORY = /opt/homebrew
+    # environment
+    __CF_USER_TEXT_ENCODING = 0x1F5:0x1:0xE
+    # default
+    MAKEFILES := 
+    # environment
+    RBENV_SHELL = zsh
+    # default
+    COMPILE.cc = $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -c
+    # automatic
+    <F = $(notdir $<)
+    # environment
+    PS1 = [$vcs_info_msg_0_%1~%f] $ 
+    # default
+    CXX = c++
+    # environment
+    PERLBREW_PATH = /Users/asakunotomohiro/perl5/perlbrew/bin:/Users/asakunotomohiro/perl5/perlbrew/perls/perl-5.10.1/bin
+    # environment
+    EDITOR = /Applications/MacVim.app/Contents/MacOS/Vim
+    # default
+    COMPILE.C = $(COMPILE.cc)
+    # environment
+    SECURITYSESSIONID = 186b2
+    # automatic
+    ^F = $(notdir $^)
+    # default
+    COMPILE.S = $(CC) $(ASFLAGS) $(CPPFLAGS) $(TARGET_MACH) -c
+    # default
+    LINK.F = $(FC) $(FFLAGS) $(CPPFLAGS) $(LDFLAGS) $(TARGET_ARCH)
+    # default
+    SUFFIXES := .out .a .ln .o .c .cc .C .cpp .p .f .F .m .r .y .l .ym .lm .s .S .mod .sym .def .h .info .dvi .tex .texinfo .texi .txinfo .w .ch .web .sh .elc .el
+    # default
+    COMPILE.c = $(CC) $(CFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -c
+    # default
+    COMPILE.s = $(AS) $(ASFLAGS) $(TARGET_MACH)
+    # default
+    .INCLUDE_DIRS = /usr/local/include
+    # environment
+    MAKELEVEL := 0
+    # default
+    MAKEINFO = makeinfo
+    # default
+    TEX = tex
+    # environment
+    LANG = ja_JP.UTF-8
+    # environment
+    TERM = xterm-256color
+    # default
+    F77FLAGS = $(FFLAGS)
+    # default
+    LINK.f = $(FC) $(FFLAGS) $(LDFLAGS) $(TARGET_ARCH)
+    # environment
+    PERLBREW_MANPATH = /Users/asakunotomohiro/perl5/perlbrew/perls/perl-5.10.1/man
+    # default
+    GNUMAKE = YES
+    # variable set hash-table stats:
+    # Load=137/1024=13%, Rehash=0, Collisions=16/159=10%
+    
+    # Pattern-specific Variable Values
+    
+    # No pattern-specific variable values.
+    
+    # Directories
+    
+    # SCCS: could not be stat'd.
+    # /dev (device 1752404513, inode 333): 371 files, 20 impossibilities.
+    # /dev/SCCS: could not be stat'd.
+    # /dev/RCS: could not be stat'd.
+    # RCS: could not be stat'd.
+    
+    # 371 files, 20 impossibilities in 5 directories.
+    
+    # Implicit Rules
+    
+    %.out:
+    
+    %.a:
+    
+    %.ln:
+    
+    %.o:
+    
+    %: %.o
+    #  commands to execute (built-in):
+    	$(LINK.o) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    %.c:
+    
+    %: %.c
+    #  commands to execute (built-in):
+    	$(LINK.c) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    %.ln: %.c
+    #  commands to execute (built-in):
+    	$(LINT.c) -C$* $<
+    
+    %.o: %.c
+    #  commands to execute (built-in):
+    	$(COMPILE.c) $(OUTPUT_OPTION) $<
+    
+    %.cc:
+    
+    %: %.cc
+    #  commands to execute (built-in):
+    	$(LINK.cc) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    %.o: %.cc
+    #  commands to execute (built-in):
+    	$(COMPILE.cc) $(OUTPUT_OPTION) $<
+    
+    %.C:
+    
+    %: %.C
+    #  commands to execute (built-in):
+    	$(LINK.C) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    %.o: %.C
+    #  commands to execute (built-in):
+    	$(COMPILE.C) $(OUTPUT_OPTION) $<
+    
+    %.cpp:
+    
+    %: %.cpp
+    #  commands to execute (built-in):
+    	$(LINK.cpp) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    %.o: %.cpp
+    #  commands to execute (built-in):
+    	$(COMPILE.cpp) $(OUTPUT_OPTION) $<
+    
+    %.p:
+    
+    %: %.p
+    #  commands to execute (built-in):
+    	$(LINK.p) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    %.o: %.p
+    #  commands to execute (built-in):
+    	$(COMPILE.p) $(OUTPUT_OPTION) $<
+    
+    %.f:
+    
+    %: %.f
+    #  commands to execute (built-in):
+    	$(LINK.f) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    %.o: %.f
+    #  commands to execute (built-in):
+    	$(COMPILE.f) $(OUTPUT_OPTION) $<
+    
+    %.F:
+    
+    %: %.F
+    #  commands to execute (built-in):
+    	$(LINK.F) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    %.o: %.F
+    #  commands to execute (built-in):
+    	$(COMPILE.F) $(OUTPUT_OPTION) $<
+    
+    %.f: %.F
+    #  commands to execute (built-in):
+    	$(PREPROCESS.F) $(OUTPUT_OPTION) $<
+    
+    %.m:
+    
+    %: %.m
+    #  commands to execute (built-in):
+    	$(LINK.m) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    %.o: %.m
+    #  commands to execute (built-in):
+    	$(COMPILE.m) $(OUTPUT_OPTION) $<
+    
+    %.r:
+    
+    %: %.r
+    #  commands to execute (built-in):
+    	$(LINK.r) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    %.o: %.r
+    #  commands to execute (built-in):
+    	$(COMPILE.r) $(OUTPUT_OPTION) $<
+    
+    %.f: %.r
+    #  commands to execute (built-in):
+    	$(PREPROCESS.r) $(OUTPUT_OPTION) $<
+    
+    %.y:
+    
+    %.ln: %.y
+    #  commands to execute (built-in):
+    	$(YACC.y) $< 
+    	$(LINT.c) -C$* y.tab.c 
+    	$(RM) y.tab.c
+    
+    %.c: %.y
+    #  commands to execute (built-in):
+    	$(YACC.y) $< 
+    	mv -f y.tab.c $@
+    
+    %.l:
+    
+    %.ln: %.l
+    #  commands to execute (built-in):
+    	@$(RM) $*.c
+    	$(LEX.l) $< > $*.c
+    	$(LINT.c) -i $*.c -o $@
+    	$(RM) $*.c
+    
+    %.c: %.l
+    #  commands to execute (built-in):
+    	@$(RM) $@ 
+    	$(LEX.l) $< > $@
+    
+    %.r: %.l
+    #  commands to execute (built-in):
+    	$(LEX.l) $< > $@ 
+    	mv -f lex.yy.r $@
+    
+    %.ym:
+    
+    %.m: %.ym
+    #  commands to execute (built-in):
+    	$(YACC.m) $< 
+    	mv -f y.tab.c $@
+    
+    %.lm:
+    
+    %.m: %.lm
+    #  commands to execute (built-in):
+    	@$(RM) $@ 
+    	$(LEX.m) $< > $@
+    
+    %.s:
+    
+    %: %.s
+    #  commands to execute (built-in):
+    	$(LINK.s) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    %.o: %.s
+    #  commands to execute (built-in):
+    	$(COMPILE.s) -o $@ $<
+    
+    %.S:
+    
+    %: %.S
+    #  commands to execute (built-in):
+    	$(LINK.S) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    %.o: %.S
+    #  commands to execute (built-in):
+    	$(COMPILE.S) -o $@ $<
+    
+    %.s: %.S
+    #  commands to execute (built-in):
+    	$(PREPROCESS.S) $< > $@
+    
+    %.mod:
+    
+    %: %.mod
+    #  commands to execute (built-in):
+    	$(COMPILE.mod) -o $@ -e $@ $^
+    
+    %.o: %.mod
+    #  commands to execute (built-in):
+    	$(COMPILE.mod) -o $@ $<
+    
+    %.sym:
+    
+    %.def:
+    
+    %.sym: %.def
+    #  commands to execute (built-in):
+    	$(COMPILE.def) -o $@ $<
+    
+    %.h:
+    
+    %.info:
+    
+    %.dvi:
+    
+    %.tex:
+    
+    %.dvi: %.tex
+    #  commands to execute (built-in):
+    	$(TEX) $<
+    
+    %.texinfo:
+    
+    %.info: %.texinfo
+    #  commands to execute (built-in):
+    	$(MAKEINFO) $(MAKEINFO_FLAGS) $< -o $@
+    
+    %.dvi: %.texinfo
+    #  commands to execute (built-in):
+    	$(TEXI2DVI) $(TEXI2DVI_FLAGS) $<
+    
+    %.texi:
+    
+    %.info: %.texi
+    #  commands to execute (built-in):
+    	$(MAKEINFO) $(MAKEINFO_FLAGS) $< -o $@
+    
+    %.dvi: %.texi
+    #  commands to execute (built-in):
+    	$(TEXI2DVI) $(TEXI2DVI_FLAGS) $<
+    
+    %.txinfo:
+    
+    %.info: %.txinfo
+    #  commands to execute (built-in):
+    	$(MAKEINFO) $(MAKEINFO_FLAGS) $< -o $@
+    
+    %.dvi: %.txinfo
+    #  commands to execute (built-in):
+    	$(TEXI2DVI) $(TEXI2DVI_FLAGS) $<
+    
+    %.w:
+    
+    %.c: %.w
+    #  commands to execute (built-in):
+    	$(CTANGLE) $< - $@
+    
+    %.tex: %.w
+    #  commands to execute (built-in):
+    	$(CWEAVE) $< - $@
+    
+    %.ch:
+    
+    %.web:
+    
+    %.p: %.web
+    #  commands to execute (built-in):
+    	$(TANGLE) $<
+    
+    %.tex: %.web
+    #  commands to execute (built-in):
+    	$(WEAVE) $<
+    
+    %.sh:
+    
+    %: %.sh
+    #  commands to execute (built-in):
+    	cat $< >$@ 
+    	chmod a+x $@
+    
+    %.elc:
+    
+    %.el:
+    
+    (%): %
+    #  commands to execute (built-in):
+    	$(AR) $(ARFLAGS) $@ $<
+    
+    %.out: %
+    #  commands to execute (built-in):
+    	@rm -f $@ 
+    	cp $< $@
+    
+    %.c: %.w %.ch
+    #  commands to execute (built-in):
+    	$(CTANGLE) $^ $@
+    
+    %.tex: %.w %.ch
+    #  commands to execute (built-in):
+    	$(CWEAVE) $^ $@
+    
+    %:: %,v
+    #  commands to execute (built-in):
+    	$(CHECKOUT,v)
+    
+    %:: RCS/%,v
+    #  commands to execute (built-in):
+    	$(CHECKOUT,v)
+    
+    %:: RCS/%
+    #  commands to execute (built-in):
+    	$(CHECKOUT,v)
+    
+    %:: s.%
+    #  commands to execute (built-in):
+    	$(GET) $(GFLAGS) $(SCCS_OUTPUT_OPTION) $<
+    
+    %:: SCCS/s.%
+    #  commands to execute (built-in):
+    	$(GET) $(GFLAGS) $(SCCS_OUTPUT_OPTION) $<
+    
+    # 93 implicit rules, 5 (5.4%) terminal.
+    
+    # Files
+    
+    # Not a target:
+    .web.p:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(TANGLE) $<
+    
+    # Not a target:
+    .l.r:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(LEX.l) $< > $@ 
+    	mv -f lex.yy.r $@
+    
+    # Not a target:
+    .dvi:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .ym:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .F.o:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(COMPILE.F) $(OUTPUT_OPTION) $<
+    
+    # Not a target:
+    .l:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .m:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(LINK.m) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    # Not a target:
+    .y.ln:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(YACC.y) $< 
+    	$(LINT.c) -C$* y.tab.c 
+    	$(RM) y.tab.c
+    
+    # Not a target:
+    .o:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(LINK.o) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    # Not a target:
+    .y:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .def.sym:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(COMPILE.def) -o $@ $<
+    
+    # Not a target:
+    .p.o:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(COMPILE.p) $(OUTPUT_OPTION) $<
+    
+    # Not a target:
+    .p:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(LINK.p) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    # Not a target:
+    .txinfo.dvi:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(TEXI2DVI) $(TEXI2DVI_FLAGS) $<
+    
+    # Not a target:
+    .a:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .l.ln:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	@$(RM) $*.c
+    	$(LEX.l) $< > $*.c
+    	$(LINT.c) -i $*.c -o $@
+    	$(RM) $*.c
+    
+    # Not a target:
+    .w.c:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(CTANGLE) $< - $@
+    
+    # Not a target:
+    .texi.dvi:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(TEXI2DVI) $(TEXI2DVI_FLAGS) $<
+    
+    # Not a target:
+    .sh:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	cat $< >$@ 
+    	chmod a+x $@
+    
+    # Not a target:
+    .m.o:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(COMPILE.m) $(OUTPUT_OPTION) $<
+    
+    # Not a target:
+    .cc:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(LINK.cc) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    # Not a target:
+    .cc.o:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(COMPILE.cc) $(OUTPUT_OPTION) $<
+    
+    # Not a target:
+    .def:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .SUFFIXES: .out .a .ln .o .c .cc .C .cpp .p .f .F .m .r .y .l .ym .lm .s .S .mod .sym .def .h .info .dvi .tex .texinfo .texi .txinfo .w .ch .web .sh .elc .el
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .c.o:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(COMPILE.c) $(OUTPUT_OPTION) $<
+    
+    # Not a target:
+    .r.o:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(COMPILE.r) $(OUTPUT_OPTION) $<
+    
+    # Not a target:
+    .r:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(LINK.r) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    # Not a target:
+    .lm:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .ym.m:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(YACC.m) $< 
+    	mv -f y.tab.c $@
+    
+    # Not a target:
+    .info:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .elc:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .l.c:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	@$(RM) $@ 
+    	$(LEX.l) $< > $@
+    
+    # Not a target:
+    .out:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .C:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(LINK.C) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    # Not a target:
+    .r.f:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(PREPROCESS.r) $(OUTPUT_OPTION) $<
+    
+    # Not a target:
+    .S:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(LINK.S) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    # Not a target:
+    .texinfo.info:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(MAKEINFO) $(MAKEINFO_FLAGS) $< -o $@
+    
+    # Not a target:
+    .c:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(LINK.c) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    # Not a target:
+    .w.tex:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(CWEAVE) $< - $@
+    
+    # Not a target:
+    .c.ln:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(LINT.c) -C$* $<
+    
+    # Not a target:
+    .s.o:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(COMPILE.s) -o $@ $<
+    
+    # Not a target:
+    .s:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(LINK.s) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    # Not a target:
+    .texinfo.dvi:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(TEXI2DVI) $(TEXI2DVI_FLAGS) $<
+    
+    # Not a target:
+    .el:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .texinfo:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .lm.m:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	@$(RM) $@ 
+    	$(LEX.m) $< > $@
+    
+    # Not a target:
+    .y.c:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(YACC.y) $< 
+    	mv -f y.tab.c $@
+    
+    # Not a target:
+    .web.tex:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(WEAVE) $<
+    
+    # Not a target:
+    .texi.info:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(MAKEINFO) $(MAKEINFO_FLAGS) $< -o $@
+    
+    # Not a target:
+    .DEFAULT:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .h:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .tex.dvi:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(TEX) $<
+    
+    # Not a target:
+    .cpp.o:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(COMPILE.cpp) $(OUTPUT_OPTION) $<
+    
+    # Not a target:
+    .cpp:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(LINK.cpp) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    # Not a target:
+    .C.o:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(COMPILE.C) $(OUTPUT_OPTION) $<
+    
+    # Not a target:
+    .ln:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .texi:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .txinfo:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .tex:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    /dev/null:
+    #  Implicit rule search has been done.
+    #  Last modified 2025-05-16 01:18:25
+    #  File has been updated.
+    #  Successfully updated.
+    # variable set hash-table stats:
+    # Load=0/32=0%, Rehash=0, Collisions=0/0=0%
+    
+    # Not a target:
+    .txinfo.info:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(MAKEINFO) $(MAKEINFO_FLAGS) $< -o $@
+    
+    # Not a target:
+    .ch:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .S.s:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(PREPROCESS.S) $< > $@
+    
+    # Not a target:
+    .mod:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(COMPILE.mod) -o $@ -e $@ $^
+    
+    # Not a target:
+    .mod.o:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(COMPILE.mod) -o $@ $<
+    
+    # Not a target:
+    .F.f:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(PREPROCESS.F) $(OUTPUT_OPTION) $<
+    
+    # Not a target:
+    .w:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .S.o:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(COMPILE.S) -o $@ $<
+    
+    # Not a target:
+    .F:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(LINK.F) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    # Not a target:
+    .web:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .sym:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    
+    # Not a target:
+    .f:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(LINK.f) $^ $(LOADLIBES) $(LDLIBS) -o $@
+    
+    # Not a target:
+    .f.o:
+    #  Implicit rule search has not been done.
+    #  Modification time never checked.
+    #  File has not been updated.
+    #  commands to execute (built-in):
+    	$(COMPILE.f) $(OUTPUT_OPTION) $<
+    
+    # files hash-table stats:
+    # Load=73/1024=7%, Rehash=0, Collisions=388/1471=26%
+    # VPATH Search Paths
+    
+    # No `vpath' search paths.
+    
+    # No general (`VPATH' variable) search path.
+    
+    # # of strings in strcache: 1
+    # # of strcache buffers: 1
+    # strcache size: total = 4096 / max = 4096 / min = 4096 / avg = 4096
+    # strcache free: total = 4086 / max = 4086 / min = 4086 / avg = 4086
+    
+    # Finished Make data base on Fri May 16 01:18:35 2025
+    
+    $
 
 
 ---
