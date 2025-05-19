@@ -897,6 +897,7 @@ hoge.o: hoge.c
 これが上記のユーザ作成に補完されている。  
 補完可能一覧は`make -p -f /dev/null`にて確認出来る。  
 
+<a id="makefileBuildtool_compile20250505book8-1"></a>
 <details><summary>私の環境一覧結果。</summary>
 
     $ make -p -f /dev/null
@@ -2116,6 +2117,26 @@ $(var:pattern=replacement)
 	cc -c $< -o $@
 ```
 
+
+<a id="makefileBuildtool_compile20250505book10"></a>
+### サフィックスルール
+[過去に勉強](#makefileOreilly10003)していたが、挫折していたようだ。  
+
+上記の
+```makefile
+%.o:%.c
+	cc -c $< -o $@
+```
+これが、
+
+以下と同じ。
+```makefile
+.o.c:	←☆ここに一致するファイル名がパターン置換と同様に扱われる。
+	cc -c $< -o $@
+```
+
+また、**.o.c:**部分は、[標準設定](#makefileBuildtool_compile20250505book8)に記載があるため、問題なく動く。  
+記載がないサフィックスを使う場合は、`.SUFFIXES: .x`として、**x**の部分に拡張子を記載することで、未知の拡張子に対応可能になる。  
 
 
 ---
