@@ -1,0 +1,8 @@
+SRCS = test.c
+
+output:
+	ls *.c
+#	ls ${*.c:.c=.o}
+	ls ${SRCS:.c=.o}
+
+.SILENT:
