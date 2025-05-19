@@ -44,6 +44,11 @@
   * [PHONYターゲット](#makefileBuildtool_compile20250505book7)  
   * [自動補完](#makefileBuildtool_compile20250505book8)  
   * [パターンマッチング](#makefileBuildtool_compile20250505book9)  
+  * 知っておく必要がありそうな項目。  
+    * ディレクトリ階層の配下対象のコンパイル。  
+    * 他のmakeファイルへの変数引き継ぎ(`export`)。  
+    * 条件判断文(`ifeq`・`ifneq`・`ifdef`など)。  
+    * 他のファイル内容読み込み。  
 
 * その他
   * コマンド行の実行表示抑止(`@`)  
