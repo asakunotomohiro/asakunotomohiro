@@ -1609,6 +1609,7 @@ ASIN：B009XKX7LW
   * [ブロックを動かす](#practicaluseGameTetris_MoveBlock)  
   * [ブロックを操作する](#practicaluseGameTetris_ManipulatingBlocks)  
   * [操作しやすくする](#practicaluseGameTetris_MakeEasierOperate)  
+  * [ブロックを回転する](#practicaluseGameTetris_RotateBlock)  
 
 </details>
 
@@ -1908,7 +1909,7 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 					break;
 			}
 		};
-		tick = 0;
+		let tick = 0;
 		const cellMove = function() {
 			tick++;
 			left0 = left;
@@ -1940,6 +1941,112 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 </script>
 <div id="info6"></div>
 <div id="view6"></div>
+```
+
+#### [ブロックを回転する](#practicaluseGameTetris_RotateBlock)
+~~思った以上に、落下速度が速く、私のコーディングが失敗しているように思う~~。  
+~~しかし、これ以上、どうしようもないような・・・どうすればいい？~~  
+
+```javascript
+<script type="text/javascript">
+	// ブロックを回転する。
+	window.addEventListener('load', function() {
+		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
+		const width = 10;
+		const height = 20;
+		const speed = 20;	// 1秒間に20回のキー入力を受け付ける。
+		const html = ['<table id="myMoveTable7">'];
+		for(let ii = 0; ii < height; ii++) {
+			html.push('<tr>');
+			for(let jj = 0; jj < width; jj++) {
+				html.push('<td id=move'+ii+jj+'></td>');
+			}
+			html.push('</tr>');
+		}
+		html.push('</table>');
+		document.getElementById('view7').innerHTML = html.join('');
+        const cells = Array.from(document.querySelectorAll('#view7 td'));
+		console.log(html);
+		const myTable = document.getElementById('myMoveTable7');
+		console.log(myTable);
+		let top = 2;
+		let top0 = top;
+		let left = Math.floor(width/2);
+		let left0 = left;
+		let w = width;
+		let angles = [[-1, 1, 2], [-w, w, w+w], [-2, -1, 1], [-w - w, -w, w],];
+		let angle = 0;
+		let parts0 = [];
+		let keys = {};
+		document.onkeydown = function(e) {
+			switch((e || event).keyCode) {
+				case 37:
+//console.log('e37--->' + e.keyCode);
+					keys.left = true;
+					break;
+				case 39:
+//console.log('e39--->' + e.keyCode);
+					keys.right = true;
+					break;
+				case 32:
+//console.log('e32--->' + e.keyCode);
+					keys.rotate = true;
+					break;
+			}
+		};
+		let tick = 0;
+		const cellMove = function() {
+			tick++;
+			left0 = left;
+			if( keys.left && left > 0 ) {
+				left--;	// バグっているよね!?
+			}
+			if( keys.right && left + 4 < width ) {
+				left++;	// バグっているよね!?
+			}
+			if( keys.rotate ) {
+				angle++;
+			}
+			keys = {};
+			for( let ii = -1; ii < parts0.length; ii++ ) {
+				let offset = parts0[ii] || 0;
+//				cells[top0 * width + left0 + offset].style.backgroundColor = '';
+//				myTable.rows[top0].cells[0+left0+offset].style.backgroundColor = '';
+//				myTable.rows[top0].cells[1+left0+offset].style.backgroundColor = '';
+//				myTable.rows[top0].cells[2+left0+offset].style.backgroundColor = '';
+//				myTable.rows[top0].cells[3+left0+offset].style.backgroundColor = '';
+//err				myTable.rows[top0].cells[width+left0+offset].style.backgroundColor = '';
+//botu				myTable.rows[top0].cells[left0+offset].style.backgroundColor = '';
+console.log('1つ目のfor文--->top0：' + top0 + ' --- width：' + width + ' --- left0：' + left0 + ' --- offset：' + offset);
+//動かない				myTable.rows[top0].cells[top0*width+left0+offset].style.backgroundColor = '';
+				cells[top0*width+left0+offset].style.backgroundColor = '';
+			}
+			parts0 = angles[angle % angles.length];
+console.log('parts0：' + parts0 + ' --- angle：' + angle);
+			for( let ii = -1; ii < parts0.length; ii++ ) {
+				let offset = parts0[ii] || 0;
+//				cells[top * width + left + offset].style.backgroundColor = 'red';
+//				myTable.rows[top].cells[0+left+offset].style.backgroundColor = 'red';
+//				myTable.rows[top].cells[1+left+offset].style.backgroundColor = 'blue';
+//				myTable.rows[top].cells[2+left+offset].style.backgroundColor = 'black';
+//				myTable.rows[top].cells[3+left+offset].style.backgroundColor = 'yellow';
+//				myTable.rows[top].cells[width+left+offset].style.backgroundColor = 'red';
+//botu				myTable.rows[top].cells[left+offset].style.backgroundColor = 'red';
+//動かない				myTable.rows[top].cells[top*width+left+offset].style.backgroundColor = 'red';
+				cells[top*width+left+offset].style.backgroundColor = 'red';
+			}
+			top0 = top;
+			if(tick % speed === 0)top++;
+			const info7 = tick + '(' + left + ',' + top + ')';
+			document.getElementById('info7').innerHTML = info7;
+			if(top < height) {
+//				setTimeout(cellMove, 1000);	←☆このままでは移動指示を出しやすくならない。
+				setTimeout(cellMove, 1000/speed);
+			}
+		};
+		cellMove();
+	});
+</script>
 ```
 
 </details>
