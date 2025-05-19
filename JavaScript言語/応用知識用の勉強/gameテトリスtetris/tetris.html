@@ -209,4 +209,114 @@ console.log('parts0：' + parts0 + ' --- angle：' + angle);
 <div id="info7"></div>
 <div id="view7"></div>
 
+----------------------------------------------------------------------------------------
+
+<script type="text/javascript">
+	// 当たり判定
+	window.addEventListener('load', function() {
+		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
+		const width = 12;
+		const height = 21;
+		const speed = 20;	// 1秒間に20回のキー入力を受け付ける。
+		let fills = {};
+		const html = ['<table id="myMoveTable8">'];
+
+		for(let yy = 0; yy < height; yy++) {
+			html.push('<tr>');
+			for(let xx = 0; xx < width; xx++) {
+				if( xx == 0 || xx == width - 1 || yy == height - 1 ) {
+					html.push('<td style="background-color:silver"></td>');
+					fills[xx + yy * width] = 'silver';
+				}
+				else {
+					html.push('<td></td>');
+				}
+			}
+		}
+		html.push('</table>');
+		document.getElementById('view8').innerHTML = html.join('');
+		const myTable = document.getElementById('myMoveTable8');
+		const cells = Array.from(myTable.querySelectorAll('#view8 td'));
+		let top = 2;
+		let top0 = top;
+		let left = Math.floor(width/2);
+		let left0 = left;
+		let w = width;
+		let angles = [[-1, 1, 2], [-w, w, w+w], [-2, -1, 1], [-w - w, -w, w],];
+		let angle = 0;
+		let angle0 = angle;
+		let parts0 = [];
+		let keys = {};
+		document.onkeydown = function(e) {
+			switch((e || event).keyCode) {
+				case 37:
+					keys.left = true;
+					break;
+				case 39:
+					keys.right = true;
+					break;
+				case 32:
+					keys.rotate = true;
+					break;
+			}
+		};
+		let tick = 0;
+		const cellMove = function() {
+			tick++;
+			left0 = left;
+			top0 = top;
+			angle0 = angle;
+			if( keys.left ) {
+				left--;
+			}
+			if( keys.right ) {
+				left++;
+			}
+			if( tick % speed == 0 ) {
+				top++;
+			}
+			if( keys.rotate ) {
+				angle++;
+			}
+			keys = {};
+			let parts = angles[angle % angles.length];
+			for( let ii = -1; ii < parts.length; ii++ ) {
+				let offset = parts[ii] || 0;
+				if( fills[top * width + left + offset] ) {
+					left = left0;
+					top = top0;
+					angle = angle0;
+					parts = parts0;
+				}
+			}
+			for( let ii = -1; ii < parts0.length; ii++ ) {
+				let offset = parts0[ii] || 0;
+//botu				myTable.rows[top0].cells[left0+offset].style.backgroundColor = '';
+console.log('1つ目のfor文--->top0：' + top0 + ' --- width：' + width + ' --- left0：' + left0 + ' --- offset：' + offset);
+//動かない				myTable.rows[top0].cells[top0*width+left0+offset].style.backgroundColor = '';
+				cells[top0*width+left0+offset].style.backgroundColor = '';
+			}
+			parts0 = parts;
+console.log('parts0：' + parts0 + ' --- angle：' + angle);
+			for( let ii = -1; ii < parts0.length; ii++ ) {
+				let offset = parts0[ii] || 0;
+//botu				myTable.rows[top].cells[left+offset].style.backgroundColor = 'red';
+//動かない				myTable.rows[top].cells[top*width+left+offset].style.backgroundColor = 'red';
+				cells[top*width+left+offset].style.backgroundColor = 'red';
+			}
+//			top0 = top;
+//			if(tick % speed === 0)top++;
+			const info8 = tick + '(' + left + ',' + top + ')';
+			document.getElementById('info8').innerHTML = info8;
+//			if(top < height) {
+//				setTimeout(cellMove, 1000);	←☆このままでは移動指示を出しやすくならない。
+				setTimeout(cellMove, 1000/speed);
+//			}
+		};
+		cellMove();
+	});
+</script>
+<div id="info8"></div>
+<div id="view8"></div>
+
 <!-- vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=markdown expandtab: -->

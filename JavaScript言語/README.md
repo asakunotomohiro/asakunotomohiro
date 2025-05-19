@@ -1610,15 +1610,20 @@ ASIN：B009XKX7LW
   * [ブロックを操作する](#practicaluseGameTetris_ManipulatingBlocks)  
   * [操作しやすくする](#practicaluseGameTetris_MakeEasierOperate)  
   * [ブロックを回転する](#practicaluseGameTetris_RotateBlock)  
+  * [当たり判定](#practicaluseGameTetris_)  
 
 </details>
 
-#### [javascriptでプログラミングをする準備](#practicaluseGameTetris_PreparingProgramming)
+
+<a name="practicaluseGameTetris_PreparingProgramming"></a>
+#### javascriptでプログラミングをする準備
 "`tetris.html`"ファイルに**テトリス**を記述し、UTF8の文字コードで保存する。  
 保存後、同ファイルをブラウザで表示させる(ダブルクリックにて開けるはず)。  
 私の環境では文字化けしていないが、文字化けが発生した場合は、文字コードをUTF8指定であることを示す必要がある。  
 
-#### [javascriptのコードを書く](#practicaluseGameTetris_WriteCode)
+
+<a name="practicaluseGameTetris_WriteCode"></a>
+#### javascriptのコードを書く
 同様に、tetris.htmlファイルにJavaScriptコードを記述する。
 ```javascript
 <script type="text/javascript">
@@ -1628,7 +1633,9 @@ ASIN：B009XKX7LW
 
 **テトリス**の文言の前に記述した場合、ブラウザ表示にて、同様の順番で表示される(改行はされずに1行にまとめて表示する)。  
 
-#### [じゃんけんプログラム](#practicaluseGameTetris_RockPaperScissors)
+
+<a name="practicaluseGameTetris_RockPaperScissors"></a>
+#### じゃんけんプログラム
 ブラウザのページを更新するごとにじゃんけんするプログラム作成。
 ```javascript
 <script type="text/javascript">
@@ -1637,7 +1644,9 @@ ASIN：B009XKX7LW
 </script>
 ```
 
-#### [ゲーム画面の表示](#practicaluseGameTetris_ScreenDisplay)
+
+<a name="practicaluseGameTetris_ScreenDisplay"></a>
+#### ゲーム画面の表示
 目に見える場所から手を付けていくのを第1歩として、マス目を画面表示するプログラムを作成する。
 ```javascript
 <style type="text/css">
@@ -1660,7 +1669,9 @@ ASIN：B009XKX7LW
 
 htmlファイルへの書き込みは、2行目から始める必要がある(1行目は、文字コード指定がされているはず)。  
 
-#### [繰り返し処理](#practicaluseGameTetris_repetition)
+
+<a name="practicaluseGameTetris_repetition"></a>
+#### 繰り返し処理
 繰り返し処理にて、列を増やす。
 ```javascript
 <script type="text/javascript">
@@ -1684,7 +1695,9 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 |   |   |   |   |   |   |   |   |   |   |
 |---|---|---|---|---|---|---|---|---|---|
 
-#### [二重の繰り返し処理](#practicaluseGameTetris_DoubleIteration)
+
+<a name="practicaluseGameTetris_DoubleIteration"></a>
+#### 二重の繰り返し処理
 縦と横の表表記。
 ```javascript
 <script type="text/javascript">
@@ -1729,7 +1742,9 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 |   |   |   |   |   |   |   |   |   |   |
 |   |   |   |   |   |   |   |   |   |   |
 
-#### [マス目に色を付ける](#practicaluseGameTetris_ColorSquares)
+
+<a name="practicaluseGameTetris_ColorSquares"></a>
+#### マス目に色を付ける
 指定方法に難はあるが、とりあえず、コピペで動く。
 ```javascript
 <script type="text/javascript">
@@ -1758,7 +1773,9 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 
 もう少し柔軟にしたい。  
 
-#### [ブロックを動かす](#practicaluseGameTetris_MoveBlock)
+
+<a name="practicaluseGameTetris_MoveBlock"></a>
+#### ブロックを動かす
 時間操作の処理が入るプログラム(ここから難解になっていく)。
 ```javascript
 <script type="text/javascript">
@@ -1804,7 +1821,9 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 ```
 ブロックが1秒ずつ垂直に落ちる。  
 
-#### [ブロックを操作する](#practicaluseGameTetris_ManipulatingBlocks)
+
+<a name="practicaluseGameTetris_ManipulatingBlocks"></a>
+#### ブロックを操作する
 1秒ごとにキー押下をブラウザ描写に反映する。
 ```javascript
 <script type="text/javascript">
@@ -1870,7 +1889,9 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 <div id="view5"></div>
 ```
 
-#### [操作しやすくする](#practicaluseGameTetris_MakeEasierOperate)
+
+<a name="practicaluseGameTetris_MakeEasierOperate"></a>
+#### 操作しやすくする
 思った以上に、落下速度が速く、私のコーディングが失敗しているように思う。  
 しかし、これ以上、どうしようもないような・・・どうすればいい？  
 
@@ -1943,7 +1964,9 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 <div id="view6"></div>
 ```
 
-#### [ブロックを回転する](#practicaluseGameTetris_RotateBlock)
+
+<a name="practicaluseGameTetris_RotateBlock"></a>
+#### ブロックを回転する
 ~~思った以上に、落下速度が速く、私のコーディングが失敗しているように思う~~。  
 ~~しかし、これ以上、どうしようもないような・・・どうすればいい？~~  
 
@@ -1965,10 +1988,10 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 		}
 		html.push('</table>');
 		document.getElementById('view7').innerHTML = html.join('');
-        const cells = Array.from(document.querySelectorAll('#view7 td'));
-		console.log(html);
+		cells = Array.from(document.querySelectorAll('#view7 td'));
+//		console.log(html);
 		const myTable = document.getElementById('myMoveTable7');
-		console.log(myTable);
+//		console.log(myTable);
 		let top = 2;
 		let top0 = top;
 		let left = Math.floor(width/2);
@@ -1981,15 +2004,12 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 		document.onkeydown = function(e) {
 			switch((e || event).keyCode) {
 				case 37:
-//console.log('e37--->' + e.keyCode);
 					keys.left = true;
 					break;
 				case 39:
-//console.log('e39--->' + e.keyCode);
 					keys.right = true;
 					break;
 				case 32:
-//console.log('e32--->' + e.keyCode);
 					keys.rotate = true;
 					break;
 			}
@@ -2010,14 +2030,6 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 			keys = {};
 			for( let ii = -1; ii < parts0.length; ii++ ) {
 				let offset = parts0[ii] || 0;
-//				cells[top0 * width + left0 + offset].style.backgroundColor = '';
-//				myTable.rows[top0].cells[0+left0+offset].style.backgroundColor = '';
-//				myTable.rows[top0].cells[1+left0+offset].style.backgroundColor = '';
-//				myTable.rows[top0].cells[2+left0+offset].style.backgroundColor = '';
-//				myTable.rows[top0].cells[3+left0+offset].style.backgroundColor = '';
-//err				myTable.rows[top0].cells[width+left0+offset].style.backgroundColor = '';
-//botu				myTable.rows[top0].cells[left0+offset].style.backgroundColor = '';
-console.log('1つ目のfor文--->top0：' + top0 + ' --- width：' + width + ' --- left0：' + left0 + ' --- offset：' + offset);
 //動かない				myTable.rows[top0].cells[top0*width+left0+offset].style.backgroundColor = '';
 				cells[top0*width+left0+offset].style.backgroundColor = '';
 			}
@@ -2025,13 +2037,6 @@ console.log('1つ目のfor文--->top0：' + top0 + ' --- width：' + width + ' -
 console.log('parts0：' + parts0 + ' --- angle：' + angle);
 			for( let ii = -1; ii < parts0.length; ii++ ) {
 				let offset = parts0[ii] || 0;
-//				cells[top * width + left + offset].style.backgroundColor = 'red';
-//				myTable.rows[top].cells[0+left+offset].style.backgroundColor = 'red';
-//				myTable.rows[top].cells[1+left+offset].style.backgroundColor = 'blue';
-//				myTable.rows[top].cells[2+left+offset].style.backgroundColor = 'black';
-//				myTable.rows[top].cells[3+left+offset].style.backgroundColor = 'yellow';
-//				myTable.rows[top].cells[width+left+offset].style.backgroundColor = 'red';
-//botu				myTable.rows[top].cells[left+offset].style.backgroundColor = 'red';
 //動かない				myTable.rows[top].cells[top*width+left+offset].style.backgroundColor = 'red';
 				cells[top*width+left+offset].style.backgroundColor = 'red';
 			}
@@ -2048,6 +2053,113 @@ console.log('parts0：' + parts0 + ' --- angle：' + angle);
 	});
 </script>
 ```
+
+
+<a name="practicaluseGameTetris_"></a>
+#### 当たり判定
+上記のバグは、すでに認知済みのものであったため、今回対応するのが筋のようだ(先走らなくてよかった)。  
+
+```javascript
+<script type="text/javascript">
+	// 当たり判定
+	window.addEventListener('load', function() {
+		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
+		const width = 12;
+		const height = 21;
+		const speed = 20;	// 1秒間に20回のキー入力を受け付ける。
+		let fills = {};
+		const html = ['<table id="myMoveTable8">'];
+
+		for(let yy = 0; yy < height; yy++) {
+			html.push('<tr>');
+			for(let xx = 0; xx < width; xx++) {
+				if( xx == 0 || xx == width - 1 || yy == height - 1 ) {
+					html.push('<td style="background-color:silver"></td>');
+					fills[xx + yy * width] = 'silver';
+				}
+				else {
+					html.push('<td></td>');
+				}
+			}
+		}
+		html.push('</table>');
+		document.getElementById('view8').innerHTML = html.join('');
+		const myTable = document.getElementById('myMoveTable8');
+		const cells = Array.from(myTable.querySelectorAll('#view8 td'));
+		let top = 2;
+		let top0 = top;
+		let left = Math.floor(width/2);
+		let left0 = left;
+		let w = width;
+		let angles = [[-1, 1, 2], [-w, w, w+w], [-2, -1, 1], [-w - w, -w, w],];
+		let angle = 0;
+		let angle0 = angle;
+		let parts0 = [];
+		let keys = {};
+		document.onkeydown = function(e) {
+			switch((e || event).keyCode) {
+				case 37:
+					keys.left = true;
+					break;
+				case 39:
+					keys.right = true;
+					break;
+				case 32:
+					keys.rotate = true;
+					break;
+			}
+		};
+		let tick = 0;
+		const cellMove = function() {
+			tick++;
+			left0 = left;
+			top0 = top;
+			angle0 = angle;
+			if( keys.left ) {
+				left--;
+			}
+			if( keys.right ) {
+				left++;
+			}
+			if( tick % speed == 0 ) {
+				top++;
+			}
+			if( keys.rotate ) {
+				angle++;
+			}
+			keys = {};
+			let parts = angles[angle % angles.length];
+			for( let ii = -1; ii < parts.length; ii++ ) {
+				let offset = parts[ii] || 0;
+				if( fills[top * width + left + offset] ) {
+					left = left0;
+					top = top0;
+					angle = angle0;
+					parts = parts0;
+				}
+			}
+			for( let ii = -1; ii < parts0.length; ii++ ) {
+				let offset = parts0[ii] || 0;
+				cells[top0*width+left0+offset].style.backgroundColor = '';
+			}
+			parts0 = parts;
+			for( let ii = -1; ii < parts0.length; ii++ ) {
+				let offset = parts0[ii] || 0;
+				cells[top*width+left+offset].style.backgroundColor = 'red';
+			}
+			const info8 = tick + '(' + left + ',' + top + ')';
+			document.getElementById('info8').innerHTML = info8;
+			setTimeout(cellMove, 1000/speed);
+		};
+		cellMove();
+	});
+</script>
+<div id="info8"></div>
+<div id="view8"></div>
+```
+まだバグがある。  
+永遠に落ちていくぞ(描写はない)。  
+
 
 </details>
 
