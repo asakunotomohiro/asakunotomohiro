@@ -4,18 +4,15 @@ dependent = ${variable}
 dependent += bar
 #testcfile=$(shell ./*.c)
 testcfile=$(wildcard *.c)
-cfile=asakuno.c test.c
 
 # ターゲット:事前要件 事前要件 事前要件
 # [TAB文字]レシピ
 
-test:
-#botu	$(testcfile:.c=):
-	@echo ${testcfile}
-	@echo ${testcfile:.c=}
+test.h:
+	@echo 'ターゲット名：' $@
+	@echo 'ターゲット名から拡張子を除く：' $*
 	@echo ---------------
-	@echo ${cfile}
-	@echo ${cfile:.c=}
+	@echo '拡張子を除く：' ${testcfile:.c=}
 
 
 $(today): ${dependent}
