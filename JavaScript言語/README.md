@@ -1610,7 +1610,8 @@ ASIN：B009XKX7LW
   * [ブロックを操作する](#practicaluseGameTetris_ManipulatingBlocks)  
   * [操作しやすくする](#practicaluseGameTetris_MakeEasierOperate)  
   * [ブロックを回転する](#practicaluseGameTetris_RotateBlock)  
-  * [当たり判定](#practicaluseGameTetris_)  
+  * [当たり判定](#practicaluseGameTetris_HitDetection)  
+  * [次々にブロックを出す](#practicaluseGameTetris_ContinuePuttingOutRubble)  
 
 </details>
 
@@ -2055,7 +2056,7 @@ console.log('parts0：' + parts0 + ' --- angle：' + angle);
 ```
 
 
-<a name="practicaluseGameTetris_"></a>
+<a name="practicaluseGameTetris_HitDetection"></a>
 #### 当たり判定
 上記のバグは、すでに認知済みのものであったため、今回対応するのが筋のようだ(先走らなくてよかった)。  
 
@@ -2159,6 +2160,148 @@ console.log('parts0：' + parts0 + ' --- angle：' + angle);
 ```
 まだバグがある。  
 永遠に落ちていくぞ(描写はない)。  
+
+
+<a name="practicaluseGameTetris_ContinuePuttingOutRubble"></a>
+#### 次々にブロックを出す
+出した瞬間から次を出す？  
+そうではなく、底に付いたら次を出す。  
+
+```javascript
+<script type="text/javascript">
+	// 次々にブロックを出す
+	window.addEventListener('load', function() {
+		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
+		const width = 12;
+		const height = 21;
+		const speed = 20;	// 1秒間に20回のキー入力を受け付ける。
+		let fills = {};
+		const html = ['<table id="myMoveTable9">'];
+
+		for(let yy = 0; yy < height; yy++) {
+			html.push('<tr>');
+			for(let xx = 0; xx < width; xx++) {
+				if( xx == 0 || xx == width - 1 || yy == height - 1 ) {
+					html.push('<td style="background-color:silver"></td>');
+					fills[xx + yy * width] = 'silver';
+				}
+				else {
+					html.push('<td></td>');
+				}
+			}
+		}
+		html.push('</table>');
+		document.getElementById('view9').innerHTML = html.join('');
+		const myTable = document.getElementById('myMoveTable9');
+		const cells = Array.from(myTable.querySelectorAll('#view9 td'));
+		let top = 2;
+		let top0 = top;
+		let left = Math.floor(width/2);
+		let left0 = left;
+		let w = width;
+		let blocks = [
+			{ color: 'cyan', angles: [[-1, 1, 2], [-w, w, w+w], [-2, -1, 1], [-w-w, -w, w]] },
+			{ color: 'yellow', angles: [[-w-1, -w, -1]] },
+			{ color: 'green', angles: [[-w, 1-w, -1], [-w, 1, w+1], [1, w-1, w], [-w-1, -1, w]] },
+			{ color: 'red', angles: [[-w-1, -w, 1], [1-w, 1, w], [-1, w, w+1], [-w, -1, w-1]] },
+			{ color: 'blue', angles: [[-w-1, -1, 1], [-w, 1-w, w], [-1, 1, w+1], [-w, w-1, w]] },
+			{ color: 'orange', angles: [[-w, -1, 1], [-w, w, w+1], [-1, 1, w-1], [-w-1, -w, w]] },
+			{ color: 'magenta', angles: [[-w, -1, 1], [-w, 1, w], [-1, 1, w], [-w, -1, w]] },
+		];
+		let block = blocks[Math.floor(Math.random() * blocks.length)];
+		let angle = 0;
+		let angle0 = angle;
+		let parts0 = [];
+		let keys = {};
+		document.onkeydown = function(e) {
+			switch((e || event).keyCode) {
+				case 32:
+					keys.rotate = true;
+					break;
+				case 37:
+					keys.left = true;
+					break;
+				case 39:
+					keys.right = true;
+					break;
+				case 40:
+					keys.down = true;
+					break;
+			}
+		};
+		let tick = 0;
+		const cellMove = function() {
+			tick++;
+			left0 = left;
+			top0 = top;
+			angle0 = angle;
+			if( tick % speed == 0 ) {
+				top++
+			}
+			else {
+				if( keys.left ) {
+					left--;
+				}
+				if( keys.right ) {
+					left++;
+				}
+				if( keys.down ) {
+					top++;
+				}
+				if( keys.rotate ) {
+					angle++;
+				}
+			}
+			keys = {};
+			let parts = block.angles[angle % block.angles.length];
+			for( let ii = -1; ii < parts.length; ii++ ) {
+				let offset = parts[ii] || 0;
+				if( fills[top * width + left + offset] ) {
+					if( tick % speed == 0 ) {
+						for( let jj = -1; jj < parts0.length; jj++ ) {
+							let offset = parts0[jj] || 0;
+							cells[top0*width+left0+offset] = block.color;
+						}
+						block = blocks[Math.floor(Math.random() * blocks.length)];
+						left0 = left = Math.floor(width / 2);
+						top0 = top = 2;
+						angle0 = angle = 0;
+						parts0 = parts = block.angles[angle % block.angles.length];
+					}
+					else {
+						left = left0;
+						left = left0;
+						top = top0;
+						angle = angle0;
+						parts = parts0;
+					}
+					break;
+				}
+			}
+			for( let ii = -1; ii < parts0.length; ii++ ) {
+				let offset = parts0[ii] || 0;
+				cells[top0*width+left0+offset].style.backgroundColor = '';
+			}
+			parts0 = parts;
+			for( let ii = -1; ii < parts0.length; ii++ ) {
+				let offset = parts0[ii] || 0;
+				cells[top*width+left+offset].style.backgroundColor = 'red';
+			}
+			const info9 = tick + '(' + left + ',' + top + ')';
+			document.getElementById('info9').innerHTML = info9;
+			setTimeout(cellMove, 1000/speed);
+		};
+		cellMove();
+	});
+</script>
+<div id="info9"></div>
+<div id="view9"></div>
+```
+どうでもいいこと・・・ではないが、Tab記号を入力したら半角スペース記号に置き換えられた。  
+どんな意図があって設定したのか忘れてしまった(HTMLファイルのくせして、マークダウンファイル扱いをしていたため、単純な間違いだったのだろう)。  
+
+回転させた時に、ブロックの形が全く異なるものになる(種類が変わる)。  
+そして、次のブロックが底に付いたブロックに乗った場合、確実にバグる。  
 
 
 </details>
