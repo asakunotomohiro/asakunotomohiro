@@ -1612,6 +1612,7 @@ ASIN：B009XKX7LW
   * [ブロックを回転する](#practicaluseGameTetris_RotateBlock)  
   * [当たり判定](#practicaluseGameTetris_HitDetection)  
   * [次々にブロックを出す](#practicaluseGameTetris_ContinuePuttingOutRubble)  
+  * [ブロックが揃ったときに消す](#practicaluseGameTetris_TheyDisappearTogether)  
 
 </details>
 
@@ -2260,7 +2261,7 @@ console.log('parts0：' + parts0 + ' --- angle：' + angle);
 					if( tick % speed == 0 ) {
 						for( let jj = -1; jj < parts0.length; jj++ ) {
 							let offset = parts0[jj] || 0;
-							cells[top0*width+left0+offset] = block.color;
+							fills[top0*width+left0+offset] = block.color;
 						}
 						block = blocks[Math.floor(Math.random() * blocks.length)];
 						left0 = left = Math.floor(width / 2);
@@ -2285,7 +2286,7 @@ console.log('parts0：' + parts0 + ' --- angle：' + angle);
 			parts0 = parts;
 			for( let ii = -1; ii < parts0.length; ii++ ) {
 				let offset = parts0[ii] || 0;
-				cells[top*width+left+offset].style.backgroundColor = 'red';
+				cells[top*width+left+offset].style.backgroundColor = block.color;
 			}
 			const info9 = tick + '(' + left + ',' + top + ')';
 			document.getElementById('info9').innerHTML = info9;
@@ -2300,9 +2301,176 @@ console.log('parts0：' + parts0 + ' --- angle：' + angle);
 どうでもいいこと・・・ではないが、Tab記号を入力したら半角スペース記号に置き換えられた。  
 どんな意図があって設定したのか忘れてしまった(HTMLファイルのくせして、マークダウンファイル扱いをしていたため、単純な間違いだったのだろう)。  
 
-回転させた時に、ブロックの形が全く異なるものになる(種類が変わる)。  
-そして、次のブロックが底に付いたブロックに乗った場合、確実にバグる。  
+~~回転させた時に、ブロックの形が全く異なるものになる(種類が変わる)~~。  
+~~そして、次のブロックが底に付いたブロックに乗った場合、確実にエラーが発生する~~。  
+単純に、私が埋め込んだバグだった。  
 
+<a name="practicaluseGameTetris_TheyDisappearTogether"></a>
+#### ブロックが揃ったときに消す
+テトリスの完成までもう少し。  
+
+```javascript
+<script type="text/javascript">
+	// ブロックがそろったときに消す。
+	window.addEventListener('load', function() {
+		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
+		const width = 12;
+		const height = 21;
+		const speed = 20;	// 1秒間に20回のキー入力を受け付ける。
+		let fills = {};
+		const html = ['<table id="myMoveTable10">'];
+
+		for(let yy = 0; yy < height; yy++) {
+			html.push('<tr>');
+			for(let xx = 0; xx < width; xx++) {
+				if( xx == 0 || xx == width - 1 || yy == height - 1 ) {
+					html.push('<td style="background-color:silver"></td>');
+					fills[xx + yy * width] = 'silver';
+				}
+				else {
+					html.push('<td></td>');
+				}
+			}
+		}
+		html.push('</table>');
+		document.getElementById('view10').innerHTML = html.join('');
+		const myTable = document.getElementById('myMoveTable10');
+		const cells = Array.from(myTable.querySelectorAll('#view10 td'));
+		let top = 2;
+		let top0 = top;
+		let left = Math.floor(width/2);
+		let left0 = left;
+		let w = width;
+		let blocks = [
+			{ color: 'cyan', angles: [[-1, 1, 2], [-w, w, w+w], [-2, -1, 1], [-w-w, -w, w]] },
+			{ color: 'yellow', angles: [[-w-1, -w, -1]] },
+			{ color: 'green', angles: [[-w, 1-w, -1], [-w, 1, w+1], [1, w-1, w], [-w-1, -1, w]] },
+			{ color: 'red', angles: [[-w-1, -w, 1], [1-w, 1, w], [-1, w, w+1], [-w, -1, w-1]] },
+			{ color: 'blue', angles: [[-w-1, -1, 1], [-w, 1-w, w], [-1, 1, w+1], [-w, w-1, w]] },
+			{ color: 'orange', angles: [[1-w, -1, 1], [-w, w, w+1], [-1, 1, w-1], [-w-1, -w, w]] },
+			{ color: 'magenta', angles: [[-w, -1, 1], [-w, 1, w], [-1, 1, w], [-w, -1, w]] },
+		];
+		let block = blocks[Math.floor(Math.random() * blocks.length)];
+		let angle = 0;
+		let angle0 = angle;
+		let parts0 = [];
+		let score = 0;
+		let keys = {};
+		document.onkeydown = function(e) {
+			switch((e || event).keyCode) {
+				case 32:
+					keys.rotate = true;
+					break;
+				case 37:
+					keys.left = true;
+					break;
+				case 39:
+					keys.right = true;
+					break;
+				case 40:
+					keys.down = true;
+					break;
+			}
+		};
+		let tick = 0;
+		const cellMove = function() {
+			tick++;
+			left0 = left;
+			top0 = top;
+			angle0 = angle;
+			if( tick % speed == 0 ) {
+				top++
+			}
+			else {
+				if( keys.left ) {
+					left--;
+				}
+				if( keys.right ) {
+					left++;
+				}
+				if( keys.down ) {
+					top++;
+				}
+				if( keys.rotate ) {
+					angle++;
+				}
+			}
+			keys = {};
+			let parts = block.angles[angle % block.angles.length];
+			for( let ii = -1; ii < parts.length; ii++ ) {
+				let offset = parts[ii] || 0;
+				if( fills[top * width + left + offset] ) {
+					if( tick % speed == 0 ) {
+						for( let jj = -1; jj < parts0.length; jj++ ) {
+							let offset = parts0[jj] || 0;
+							fills[top0*width+left0+offset] = block.color;
+						}
+						let cleans = 0;
+						for( let yy = height - 2; yy >= 0; yy-- ) {
+							let filled = true;
+							for( let xx = 1; xx < width - 1; xx++ ) {
+								if( !fills[ yy * width + xx] ) {
+									filled = false;
+									break;
+								}
+							}
+							if( filled ) {
+								for( let y2 = yy; y2 >= 0; y2-- ) {
+									for( let xx = 1; xx < width - 1; xx++ ) {
+										fills[y2 * width + xx] = fills[(y2 - 1) * width + xx];
+									}
+								}
+								yy++;
+								cleans++;
+							}
+						}
+						if( cleans > 0 ) {
+							score += Math.pow(10, cleans) * 10;
+							for( let yy = height -2; yy>= 0; yy--) {
+								for( let xx = height -2; xx>= 0; xx--) {
+									let color = fills[yy * width + xx] || '';
+									cells[yy * width + xx].style.backgroundColor = color;
+								}
+							}
+						}
+						block = blocks[Math.floor(Math.random() * blocks.length)];
+						left0 = left = Math.floor(width / 2);
+						top0 = top = 2;
+						angle0 = angle = 0;
+						parts0 = parts = block.angles[angle % block.angles.length];
+					}
+					else {
+						left = left0;
+						left = left0;
+						top = top0;
+						angle = angle0;
+						parts = parts0;
+					}
+					break;
+				}
+			}
+			if( top != top0 ) {
+				score++;
+			}
+			for( let ii = -1; ii < parts0.length; ii++ ) {
+				let offset = parts0[ii] || 0;
+				cells[top0*width+left0+offset].style.backgroundColor = '';
+			}
+			parts0 = parts;
+			for( let ii = -1; ii < parts0.length; ii++ ) {
+				let offset = parts0[ii] || 0;
+				cells[top*width+left+offset].style.backgroundColor = block.color;
+			}
+			const info10 = tick + '(' + left + ',' + top + ')score: ' + score;
+			document.getElementById('info10').innerHTML = info10;
+			setTimeout(cellMove, 1000/speed);
+		};
+		cellMove();
+	});
+</script>
+<div id="info10"></div>
+<div id="view10"></div>
+```
 
 </details>
 
