@@ -20,8 +20,11 @@
 
 * 参考書籍。  
   * [これから学ぶJavaScript](https://book.impress.co.jp/books/1117101136)  
+  * [JavaScript Primer 迷わないための入門書](https://tatsu-zine.com/books/javascript-primer)  
+    [Node.js](https://jsprimer.net/use-case/nodecli/)について学ぶ。  
 
 * 解説サイト。  
+  * [JavaScript Primer 迷わないための入門書](https://jsprimer.net)  
   基礎知識の勉強では、結局どれも使わずじまい。  
   * [Microsoft-JScript](https://docs.microsoft.com/ja-jp/previous-versions/windows/scripting/cc427807(v=msdn.10))  
     最終更新日が2009年？  
@@ -198,6 +201,8 @@ Kindle本で購入したのに、訂正されていない。
   * [ ] [テスト方法](#practicaluseTester)  
   * [ ] [標準関数(モジュール)](#practicaluseModule)  
   * [ ] [プロセス管理](#practicaluseSystemfunc)  
+  * [x] [Node.js](#practicaluseNodejs)  
+  * [x] [gameテトリス](#practicaluseGameTetris)  
 
 </details>
 
@@ -279,11 +284,11 @@ Kindle本で購入したのに、訂正されていない。
   * ~~勉強環境のコンパイルバージョン：~~  
   * 勉強環境の実行バージョン  
     * Firefox  
-      **Firefox Version93.0(October 5, 2021)** 以上。  
+      **Firefox Version93.0(October 5, 2021)** 以降。  
     * Safari  
-      **バージョン14.1.2 (14611.3.10.1.7)** 以上。  
+      **バージョン14.1.2 (14611.3.10.1.7)** 以降。  
     * Google Chrome(以降Chrome)  
-      **バージョン: 96.0.4664.55（Official Build） （x86_64）** 以上。  
+      **バージョン: 96.0.4664.55（Official Build） （x86_64）** 以降。  
   * HTMLプログラムファイルの拡張子：`*.html`  
   * JavaScriptプログラムファイルの拡張子：`*.js`  
   * 実行方式：インタプリタ方式  
@@ -319,7 +324,7 @@ Kindle本で購入したのに、訂正されていない。
 ```html
 <!DOCTYPE html>
 <html lang="ja">
-<head>	←☆この中でJavaScriptを記述する。
+<head>	←☆この中にJavaScriptを記述する。
     <meta charset="utf-8">
     <title>Hello World!</title>
 </head>
@@ -331,10 +336,10 @@ Kindle本で購入したのに、訂正されていない。
 </body>	←☆ここの直前にJavaScriptを記述する(通常)。
 </html>
 ```
-インデントの付け方に悩むよね。  
+インデントの付け方に悩む。  
 
 上記は、HTMLファイルにJavaScriptを埋め込んでいる。  
-それでは使い回しが悪いため、以下分ける。  
+それでは使い回しが悪いため、分けた記述が以下になる。  
 
 以下、HTMLファイル(これをブラウザで表示させ、JavaScriptを別途読み込む形にする)。
 ```html
@@ -360,6 +365,8 @@ Kindle本で購入したのに、訂正されていない。
 window.alert("Hello World!");
 ```
 これがJavaScriptとして実行される。  
+基本はこの形式をとる。  
+※今後のプログラムはブラウザのデバッグ機能にあるコンソール上に出力するやり方をしている。  
 
 
 <a name="algorithmNotes"></a>
@@ -414,18 +421,19 @@ window.alert("Hello World!");
 様式：
 `let 変数名;`  
 ※宣言だけでは、未定義(undefined)になる。  
-`let`や`var`など付けずにいきなり変数を使うことはできるが、バグの基になるため、`"use strict";`を1行目に付けておくのが吉。  
+`let`を付けずにいきなり変数を使うことはできるが、バグの基になるため、`"use strict";`を1行目に付けておくのが吉。  
 
 * 変数  
   * 変数宣言`let`  
-    無くても問題ないが、付ける癖を無意識に行えるようにすること。  
-    旧式は、`var`だったが、古いため、使わないこと(グローバル変数扱いになる)。  
+    ~~無くても問題ないが、~~ 付ける癖を無意識に行えるようにすること(ブロックスコープになるため)。  
+    旧式宣言方法は`var`だったが、関数内のグローバル変数になるため、使わないこと。  
+    ちなみに、何も付けずに変数を使う場合、完璧なグローバル変数になる。  
   * 命名規則：キャメル記法  
     * 大小文字の区別あり。
     * 先頭に数字を使わない。  
     * 利用可能文字、**アルファベット**・**数字**・**アンダースコア`_`**・**ドル記号`$`** のみ。  
     * キャメル記法とは、  
-      * 複数単語を繋げるが、そのときの単語の先頭は大文字を使う。  
+      * 複数単語を繋げるが、2つ目以降の単語の先頭は大文字を使う。  
         * 2つ目の単語の先頭を大文字にする記法。  
           **ローワーキャメル記法(LCC)** と言う。  
           キャメル記法と言えば、LCCを指す。  
@@ -436,19 +444,45 @@ window.alert("Hello World!");
         * スネーク記法というのがある(単語の区切りをアンダースコア`_`を用いる)。  
           定数の場合、この記法を用いる。  
         * チェイン記法というのがある(単語の区切りをハイフン`-`を用いる)。  
-  * 値の代入で初期化。  
-  * const付与時は定数になる。  
-  * データ型が存在する(意識無用で使える)。  
+          JavaScriptでは使えない。  
+    * パスカル記法とは、  
+      先頭大文字の単語を用いる。  
+      主にクラス命名に使う。  
+  * 値の代入で初期化(?)。  
+  * const付与時は定数になる(利用バージョンによる)。  
+  * データ型が存在する(意識無用で使えるゆえにバグの温床)。  
 
 * 定数  
   様式：
   `const 定数名 = 値;`  
+  ※ブロックスコープ(本当にブロックか？どういう意味のブロックスコープ？)。  
+  ※再代入禁止だけなので、変更可能(配列の個別要素など)。  
+
+```javascript
+const hogeConst = "定数宣言された変数";
+function constNotGlobaleVariableFunc() {
+//	hogeConst = '書き換え確認(const)';	←☆書き換え不可(Uncaught TypeError: invalid assignment to const 'hogeConst')
+	console.log('関数の外部のconst宣言された変数を呼び出す：' + hogeConst);	// 定数宣言された変数
+}
+constNotGlobaleVariableFunc();
+```
+関数内部でconst宣言された場合は、持ち出せない(外部で呼び出せない)。  
 
 
 <a name="subVariable2"></a>
 #### 変数への代入方法及び変数の利用
 様式：
 `変数名 = 値;`  
+
+以下、宣言無しの唐突変数利用プログラム。
+```javascript
+let notGlobale = 20231010;	←☆この代入が無効化されている。
+function notGlobaleFunc() {
+	notGlobale = '上書き(グローバル変数)';	←☆ここが宣言無しの唐突変数利用になる(ここで上書く)。
+}
+notGlobaleFunc();
+console.log(notGlobale);	// 上書き(グローバル変数)	←☆数列が表示されない(上書きされている)。
+```
 
 
 <a name="subVariable3"></a>
@@ -458,9 +492,10 @@ window.alert("Hello World!");
 以下、JavaScriptプログラム。
 ```javascript
 // 以下、テンプレート文字列。
-let now = "本日は晴天なり。";
-let str  = `昨日は、
-${now}
+const now = "本日は晴天なり。";
+const won = '本日は晴天なり。';	←☆ダブルクォーテーションとシングルクォーテーションに違いはない。
+const str = `昨日は、
+${now}	←☆バッククォーテーションで変数を埋め込める。
 雨だった。`;
 console.log(str);
 ```
@@ -478,6 +513,9 @@ console.log(str);
 特に気にしなくていい。  
 ※一応内部的にはデータ型を意識して処理しているようだ。  
 
+オブジェクト型は気にしなければならない。  
+そして、オブジェクト型を配列型に[変換](#subVariable6)するのは使いこなせるようになっておくべき(型変換の説明は未実装)。  
+
 |データ型|サイズ|備考|
 |--------|------|----|
 |int||整数型|
@@ -487,8 +525,8 @@ console.log(str);
 
 
 * boolean型  
-  bool-->true	←☆1  
-  bool-->false	←☆0  
+  bool--\>true	←☆1  
+  bool--\>false	←☆0  
 
 
 <a name="subVariable5"></a>
@@ -585,6 +623,9 @@ console.log(str);	// 15	←☆括弧を付けて優先順位を変えたこと�
 
 </details>
 
+意識して型変換するのは数値計算になるだろう。  
+そして、オブジェクト型を配列型に変換すること。  
+
 
 <a name="subVariable999"></a>
 #### 変数での説明しない項目。
@@ -639,11 +680,12 @@ console.log(str);	// 15	←☆括弧を付けて優先順位を変えたこと�
 <a name="subArrangement1"></a>
 #### 配列
 様式：
-`let 配列名 = [0, 1, 2, 3, ・・・値が続く, ];`  
+`const 配列名 = [0, 1, 2, 3, ・・・値が続く, ];`  
+※波括弧`{}`の場合は、オブジェクト扱い(`let オブジェクト名 = {hoge: boo, name: hoge};`)。  
 
 以下、プログラム。
 ```javascript
-let hoge = [20220129, ];
+const hoge = [20220129, ];
 console.log("配列要素1番目：" + hoge[0]);
 console.log("配列要素2番目：" + hoge[1]);
 ```
@@ -654,7 +696,7 @@ console.log("配列要素2番目：" + hoge[1]);
 配列要素2番目：undefined
 ```
 
-空配列の場合は、`let boo = [];`と宣言する。  
+空配列の場合は、`const boo = [];`と宣言する。  
 
 
 <a name="subArrangement2"></a>
@@ -664,12 +706,16 @@ console.log("配列要素2番目：" + hoge[1]);
 
 以下、プログラム。
 ```javascript
-let hoge = [20220129, ];
+let hoge = [20220129, ];	←☆リテラル生成の配列作成。
 console.log("配列要素1番目：" + hoge[0]);	←☆書き換え前。
 hoge[0] = "本日は晴天なり。";
 hoge[1] = "happy";	←☆存在しない要素数に追加。
 console.log("配列要素変更1番目：" + hoge[0]);	←☆書き換え後。
 console.log("配列要素追加2番目：" + hoge[1]);	←☆新規追加されている。
+
+let boo = new Array(20231015,);	←☆コンストラクタ利用の配列作成。
+		// new Array();	←☆この場合は、空の配列生成になる。
+		// new Array(10);	←☆この場合は、長さ10の配列生成をする(10個の要素を持つ)。
 ```
 
 以下、出力結果。
@@ -677,6 +723,25 @@ console.log("配列要素追加2番目：" + hoge[1]);	←☆新規追加され�
 配列要素1番目：20220129
 配列要素変更1番目：本日は晴天なり。
 配列要素追加7番目：happy
+```
+
+Perl言語のように、`unshift`メソッドで先頭に追加・`push`メソッドで末尾に追加・`shift`メソッドで先頭を取得・`pop`メソッドで末尾を取得する。  
+配列そのものに影響するため、破壊メソッドと言うそうだ(他にも`splice`・`copyWithin`・`fill`・`reverse`・`sort`がある)。  
+
+
+<a name="subArrangement2_frommethod"></a>
+##### 配列.fromメソッドの利用方法
+様式：
+`Array.from(オブジェクト [, 関数 [, 関数でthisが示す値]]);`
+
+```javascript
+const asakunoFrom = Array.from(
+		{length: 5},	// 要素数5個の配列作成
+		(value, index=10) => {	// デフォルト値の設定はできないようだな。
+			return (index+10) * 10;	// ゆえに、(0+10)*10	が最初の計算になる。
+		}
+	);
+console.log('Array.fromの結果：' + asakunoFrom);	// 100,110,120,130,140
 ```
 
 
@@ -885,8 +950,8 @@ for繰り返し2
 
 以下プログラム例）
 ```javascript
-for( let ii = 0; asakuno.length > ii; ii++ ) {
-	for( let jj = 0; asakuno.length > jj; jj++ ) {
+for( let ii = 0; hoge.length > ii; ii++ ) {
+	for( let jj = 0; hoge.length > jj; jj++ ) {
 		console.log("ii[" + ii + "], jj[" + jj + "]" );
 	}
 }
@@ -918,7 +983,7 @@ ii[2], jj[2]
 <a name="subRepetition5break"></a>
 以下、`break`処理。
 ```javascript
-for( let ii = 0; asakuno.length > ii; ii++ ) {
+for( let ii = 0; hoge.length > ii; ii++ ) {
 	if( ii === 2 ) {
 		break;
 	}
@@ -936,7 +1001,7 @@ ii[1]
 <a name="subRepetition5continue"></a>
 以下、`continue`処理。
 ```javascript
-for( let ii = 0; asakuno.length > ii; ii++ ) {
+for( let ii = 0; hoge.length > ii; ii++ ) {
 	if( ii === 1 ) {
 		continue;
 	}
@@ -1506,10 +1571,234 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 基礎知識5種類だけでは不足する知識を補う。  
 
 * 応用部分  
-  * 何を勉強したか記載する。  
+  * [Node.js](#practicaluseNodejs)  
+  * [gameテトリス](#practicaluseGameTetris)  
+
+
+<a name="practicaluseNodejs"></a>
+<details><summary>Node.js</summary>
+
+### Node.jsとは。
+
+[https://ja.wikipedia.org/wiki/Node.js](https://ja.wikipedia.org/wiki/Node.js)
+> [V8 JavaScriptエンジン](https://ja.wikipedia.org/wiki/V8_(JavaScriptエンジン))上に構築されたJavaScript実行環境の1つである。  
+
+サーバサイドJavaScriptの一種とのこと。  
+
+
+### Node.jsのインストール。
+[Homebrew](https://brew.sh/)からのインストール方法。  
+
+以下、インストール作業。
+```terminal
+$ npm --version
+zsh: command not found: npm
+$ brew install node	←☆Node.jsインストール。
+==> Auto-updating Homebrew...
+Adjust how often this is run with HOMEBREW_AUTO_UPDATE_SECS or disable with
+HOMEBREW_NO_AUTO_UPDATE. Hide these hints with HOMEBREW_NO_ENV_HINTS (see `man brew`).
+==> Downloading https://ghcr.io/v2/homebrew/portable-ruby/portable-ruby/blobs/sha256:fd162df7a06190ee800a9e6afd28f4466d33548821a480ba043cd927b44d60f7
+　　　・
+　　　・
+　　　・
+$ npm --version
+10.9.2
+$
+```
+
+
+### Node.jsの動作確認。
+こんにちは世界。  
+
+以下、動作確認。
+```terminal
+$ head -2 nodejs_helloWorld.js
+console.log("Hello World!");
+
+$ node nodejs_helloWorld.js
+Hello World!
+$
+```
+
 
 </details>
 
+
+
+<a name="practicaluseGameTetris"></a>
+<details><summary>ゲーム：テトリス</summary>
+
+<a name="practicaluseGameTetris_ReferenceBooks"></a>
+<details><summary>参考書籍</summary>
+
+書籍名：javascriptでテトリスを作る一部始終 プログラマーの赤ちゃんシリーズ  
+ASIN：B009XKX7LW  
+著者：中澤健一  
+発行：-  
+発売日：2012/10/26  
+出版社：-  
+※[ASIN](https://kdp.amazon.co.jp/ja_JP/help/topic/G200652190)とは、Amazonグループの独自の管理番号。  
+
+本の概要(以下、私が読みやすいように句点で改行を入れた)。  
+> テキストエディタとブラウザのみを使って、一から段階的にテトリス(tetris)を作成していきます。  
+> プログラミング未経験者でも読める内容にしています。  
+> プログラマーになりたい人の入門としてもお使いください。  
+> すべてのプログラムを省略せず掲載しています。  
+> 実際に動作を確認しながら読み進めることをお勧めします。  
+
+版権がよく分かっていないため、書籍内容の著作物公開について問い合わせてみたのだが、そもそもそのアカウントが著者なのかどうか不明。  
+⇒ゆえに、削除。
+
+<a name="practicaluseGameTetris_tableContents"></a>
+### 目次
+
+* 各項目。  
+  * [javascriptでプログラミングをする準備](#practicaluseGameTetris_PreparingProgramming)  
+  * [javascriptのコードを書く](#practicaluseGameTetris_WriteCode)  
+  * [じゃんけんプログラム](#practicaluseGameTetris_RockPaperScissors)  
+  * [ゲーム画面の表示](#practicaluseGameTetris_ScreenDisplay)  
+  * [繰り返し処理](#practicaluseGameTetris_repetition)  
+  * [二重の繰り返し処理](#practicaluseGameTetris_DoubleIteration)  
+  * [マス目に色を付ける](#practicaluseGameTetris_ColorSquares)  
+  * [ブロックを動かす](#practicaluseGameTetris_MoveBlock)  
+  * [ブロックを操作する](#practicaluseGameTetris_ManipulatingBlocks)  
+  * [操作しやすくする](#practicaluseGameTetris_MakeEasierOperate)  
+  * [ブロックを回転する](#practicaluseGameTetris_RotateBlock)  
+  * [当たり判定](#practicaluseGameTetris_HitDetection)  
+  * [次々にブロックを出す](#practicaluseGameTetris_ContinuePuttingOutRubble)  
+  * [ブロックが揃ったときに消す](#practicaluseGameTetris_TheyDisappearTogether)  
+  * [ゲームオーバに対応する](#practicaluseGameTetris_RespondingToGameOver)  
+
+</details>
+
+
+<a name="practicaluseGameTetris_PreparingProgramming"></a>
+#### javascriptでプログラミングをする準備
+"`tetris.html`"ファイルに**テトリス**を記述し、UTF8の文字コードで保存する。  
+保存後、同ファイルをブラウザで表示させる(ダブルクリックにて開けるはず)。  
+私の環境では文字化けしていないが、文字化けが発生した場合は、文字コードをUTF8指定であることを示す必要がある。  
+
+
+<a name="practicaluseGameTetris_WriteCode"></a>
+#### javascriptのコードを書く
+同様に、tetris.htmlファイルにJavaScriptコードを記述する。
+
+**テトリス**の文言の前に記述した場合、ブラウザ表示にて、同様の順番で表示される(改行はされずに1行にまとめて表示する)。  
+
+
+<a name="practicaluseGameTetris_RockPaperScissors"></a>
+#### じゃんけんプログラム
+ブラウザのページを更新するごとにじゃんけんするプログラム作成。
+
+
+<a name="practicaluseGameTetris_ScreenDisplay"></a>
+#### ゲーム画面の表示
+目に見える場所から手を付けていくのを第1歩として、マス目を画面表示するプログラムを作成する。
+
+htmlファイルへの書き込みは、2行目から始める必要がある(1行目は、文字コード指定がされているはず)。  
+
+
+<a name="practicaluseGameTetris_repetition"></a>
+#### 繰り返し処理
+繰り返し処理にて、列を増やす。
+
+以下のような表示になっているはず。
+|   |   |   |   |   |   |   |   |   |   |
+|---|---|---|---|---|---|---|---|---|---|
+
+
+<a name="practicaluseGameTetris_DoubleIteration"></a>
+#### 二重の繰り返し処理
+縦と横の表表記。
+
+以下のような表示になっているはず。
+|   |   |   |   |   |   |   |   |   |   |
+|---|---|---|---|---|---|---|---|---|---|
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+
+
+<a name="practicaluseGameTetris_ColorSquares"></a>
+#### マス目に色を付ける
+指定方法に難はあるが、とりあえず、コピペで動く。
+
+もう少し柔軟にしたい。  
+
+
+<a name="practicaluseGameTetris_MoveBlock"></a>
+#### ブロックを動かす
+時間操作の処理が入るプログラム(ここから難解になっていく)。
+
+ブロックが1秒ずつ垂直に落ちる。  
+
+
+<a name="practicaluseGameTetris_ManipulatingBlocks"></a>
+#### ブロックを操作する
+1秒ごとにキー押下をブラウザ描写に反映する。
+
+
+<a name="practicaluseGameTetris_MakeEasierOperate"></a>
+#### 操作しやすくする
+思った以上に、落下速度が速く、私のコーディングが失敗しているように思う。  
+しかし、これ以上、どうしようもないような・・・どうすればいい？  
+
+
+<a name="practicaluseGameTetris_RotateBlock"></a>
+#### ブロックを回転する
+~~思った以上に、落下速度が速く、私のコーディングが失敗しているように思う~~。  
+~~しかし、これ以上、どうしようもないような・・・どうすればいい？~~  
+
+
+<a name="practicaluseGameTetris_HitDetection"></a>
+#### 当たり判定
+上記のバグは、すでに認知済みのものであったため、今回対応するのが筋のようだ(先走らなくてよかった)。  
+
+まだバグがある。  
+永遠に落ちていくぞ(描写はない)。  
+
+
+<a name="practicaluseGameTetris_ContinuePuttingOutRubble"></a>
+#### 次々にブロックを出す
+出した瞬間から次を出す？  
+そうではなく、底に付いたら次を出す。  
+
+~~回転させた時に、ブロックの形が全く異なるものになる(種類が変わる)~~。  
+~~そして、次のブロックが底に付いたブロックに乗った場合、確実にエラーが発生する~~。  
+単純に、私が埋め込んだバグだった。  
+
+
+<a name="practicaluseGameTetris_TheyDisappearTogether"></a>
+#### ブロックが揃ったときに消す
+テトリスの完成までもう少し。  
+
+
+<a name="practicaluseGameTetris_RespondingToGameOver"></a>
+#### ゲームオーバに対応する。
+テトリスの完成までもう少し。  
+
+上まで積み上がったときに、すべてが真っ黒になる。  
+
+
+</details>
+
+</details>
 
 <a name="gitflow"></a>
 ## ※Gitのマージルール
