@@ -1585,6 +1585,7 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 
 サーバサイドJavaScriptの一種とのこと。  
 
+
 ### Node.jsのインストール。
 [Homebrew](https://brew.sh/)からのインストール方法。  
 
@@ -1606,6 +1607,19 @@ $ npm --version
 $
 ```
 
+
+### Node.jsの動作確認。
+こんにちは世界。  
+
+以下、動作確認。
+```terminal
+$ head -2 nodejs_helloWorld.js
+console.log("Hello World!");
+
+$ node nodejs_helloWorld.js
+Hello World!
+$
+```
 
 
 </details>
