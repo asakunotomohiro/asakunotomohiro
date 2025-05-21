@@ -201,7 +201,7 @@ Kindle本で購入したのに、訂正されていない。
   * [ ] [テスト方法](#practicaluseTester)  
   * [ ] [標準関数(モジュール)](#practicaluseModule)  
   * [ ] [プロセス管理](#practicaluseSystemfunc)  
-  * [ ] [gameテトリス](#practicaluseGameTetris)  
+  * [x] [gameテトリス](#practicaluseGameTetris)  
 
 </details>
 
@@ -1594,6 +1594,7 @@ ASIN：B009XKX7LW
 > 実際に動作を確認しながら読み進めることをお勧めします。  
 
 版権がよく分かっていないため、書籍内容の著作物公開について問い合わせてみたのだが、そもそもそのアカウントが著者なのかどうか不明。  
+⇒ゆえに、削除。
 
 <a name="practicaluseGameTetris_tableContents"></a>
 ### 目次
@@ -1629,9 +1630,6 @@ ASIN：B009XKX7LW
 #### javascriptのコードを書く
 同様に、tetris.htmlファイルにJavaScriptコードを記述する。
 ```javascript
-<script type="text/javascript">
-	document.write('hello World.');
-</script>
 ```
 
 **テトリス**の文言の前に記述した場合、ブラウザ表示にて、同様の順番で表示される(改行はされずに1行にまとめて表示する)。  
@@ -1641,10 +1639,6 @@ ASIN：B009XKX7LW
 #### じゃんけんプログラム
 ブラウザのページを更新するごとにじゃんけんするプログラム作成。
 ```javascript
-<script type="text/javascript">
-	const rps = ['グー', 'チョキ', 'パー',];
-	document.write(rps[Math.floor(Math.random() * rps.length)]);
-</script>
 ```
 
 
@@ -1652,22 +1646,6 @@ ASIN：B009XKX7LW
 #### ゲーム画面の表示
 目に見える場所から手を付けていくのを第1歩として、マス目を画面表示するプログラムを作成する。
 ```javascript
-<style type="text/css">
-	table {
-		border-collapse: collapse;
-	}
-	table td {
-		width: 20px;
-		height: 20px;
-		border: 1px solid black;
-	}
-</style>
-<script type="text/javascript">
-</script>
-<table>
-	<tr><td></td><td></td></tr>
-	<tr><td></td><td></td></tr>
-</table>
 ```
 
 htmlファイルへの書き込みは、2行目から始める必要がある(1行目は、文字コード指定がされているはず)。  
@@ -1677,21 +1655,6 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 #### 繰り返し処理
 繰り返し処理にて、列を増やす。
 ```javascript
-<script type="text/javascript">
-	// 列10個分の枠を付ける。
-	window.onload = function() {
-		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
-		const html = ['<table>'];
-		html.push('<tr>');
-		for(let ii = 0; ii < 10; ii++) {
-			html.push('<td></td>');
-		}
-		html.push('</tr>');
-		html.push('</table>');
-		document.getElementById('view').innerHTML = html.join('');
-	}
-</script>
-<div id="view"></div>
 ```
 
 以下のような表示になっているはず。
@@ -1703,23 +1666,6 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 #### 二重の繰り返し処理
 縦と横の表表記。
 ```javascript
-<script type="text/javascript">
-	// 10列20行分の枠を付ける(二重の繰り返し処理)。
-	window.onload = function() {
-		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
-		const html = ['<table>'];
-		for(let ii = 0; ii < 20; ii++) {
-			html.push('<tr>');
-			for(let jj = 0; jj < 10; jj++) {
-				html.push('<td></td>');
-			}
-			html.push('</tr>');
-		}
-		html.push('</table>');
-		document.getElementById('view2').innerHTML = html.join('');
-	}
-</script>
-<div id="view2"></div>
 ```
 
 以下のような表示になっているはず。
@@ -1750,28 +1696,6 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 #### マス目に色を付ける
 指定方法に難はあるが、とりあえず、コピペで動く。
 ```javascript
-<script type="text/javascript">
-	// マス目に色を付ける。
-	window.onload = function() {
-		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
-		const html = ['<table>'];
-		for(let ii = 0; ii < 20; ii++) {
-			html.push('<tr>');
-			for(let jj = 0; jj < 10; jj++) {
-				html.push('<td></td>');
-			}
-			html.push('</tr>');
-		}
-		html.push('</table>');
-		document.getElementById('view3').innerHTML = html.join('');
-		const cells = document.getElementsByTagName('td');	// このプログラム前後にwindow.onloadを付けなければ問題なく動く。
-		cells[0].style.backgroundColor = 'red';
-		cells[1].style.backgroundColor = 'red';
-		cells[2].style.backgroundColor = 'blue';
-		cells[3].style.backgroundColor = 'red';
-	}
-</script>
-<div id="view3"></div>
 ```
 
 もう少し柔軟にしたい。  
@@ -1781,46 +1705,6 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 #### ブロックを動かす
 時間操作の処理が入るプログラム(ここから難解になっていく)。
 ```javascript
-<script type="text/javascript">
-	// ブロックを動かす。
-	window.addEventListener('load', function() {
-		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
-		const width = 10;
-		const height = 20;
-		const html = ['<table id="myMoveTable">'];
-		for(let ii = 0; ii < height; ii++) {
-			html.push('<tr>');
-			for(let jj = 0; jj < width; jj++) {
-				html.push('<td id=move'+ii+jj+'></td>');
-			}
-			html.push('</tr>');
-		}
-		html.push('</table>');
-		document.getElementById('view4').innerHTML = html.join('');
-		console.log(html);
-		const myTable = document.getElementById('myMoveTable');
-		console.log(myTable);
-		let top = 0;
-		let top0 = top;
-		const cellMove = function() {
-			myTable.rows[top0].cells[0].style.backgroundColor = '';
-			myTable.rows[top0].cells[1].style.backgroundColor = '';
-			myTable.rows[top0].cells[2].style.backgroundColor = '';
-			myTable.rows[top0].cells[3].style.backgroundColor = '';
-			myTable.rows[top].cells[0].style.backgroundColor = 'red';
-			myTable.rows[top].cells[1].style.backgroundColor = 'blue';
-			myTable.rows[top].cells[2].style.backgroundColor = 'black';
-			myTable.rows[top].cells[3].style.backgroundColor = 'yellow';
-			top0 = top;
-			top++;
-			if(top < height) {
-				setTimeout(cellMove, 1000);
-			}
-		};
-		cellMove();
-	});
-</script>
-<div id="view4"></div>
 ```
 ブロックが1秒ずつ垂直に落ちる。  
 
@@ -1829,67 +1713,6 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 #### ブロックを操作する
 1秒ごとにキー押下をブラウザ描写に反映する。
 ```javascript
-<script type="text/javascript">
-	// ブロックを操作する。
-	window.addEventListener('load', function() {
-		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
-		const width = 10;
-		const height = 20;
-		const html = ['<table id="myMoveTable5">'];
-		for(let ii = 0; ii < height; ii++) {
-			html.push('<tr>');
-			for(let jj = 0; jj < width; jj++) {
-				html.push('<td id=move'+ii+jj+'></td>');
-			}
-			html.push('</tr>');
-		}
-		html.push('</table>');
-		document.getElementById('view5').innerHTML = html.join('');
-		console.log(html);
-		const myTable = document.getElementById('myMoveTable5');
-		console.log(myTable);
-		let top = 0;
-		let left = 0;
-		let left0 = left;
-		let keys = {};
-		document.onkeydown = function(e) {
-			switch((e || event).keyCode) {
-				case 37:
-//console.log('e37--->' + e.keyCode);
-					keys.left = true;
-					break;
-				case 39:
-//console.log('e39--->' + e.keyCode);
-					keys.right = true;
-					break;
-			}
-		};
-		const cellMove = function() {
-			left0 = left;
-			if( keys.left && left > 0 ) {
-				left--;
-			}
-			if( keys.right && left + 4 < width ) {
-				left++;
-			}
-			keys = {};
-			myTable.rows[top].cells[0+left0].style.backgroundColor = '';
-			myTable.rows[top].cells[1+left0].style.backgroundColor = '';
-			myTable.rows[top].cells[2+left0].style.backgroundColor = '';
-			myTable.rows[top].cells[3+left0].style.backgroundColor = '';
-			top++;
-			myTable.rows[top].cells[0+left].style.backgroundColor = 'red';
-			myTable.rows[top].cells[1+left].style.backgroundColor = 'blue';
-			myTable.rows[top].cells[2+left].style.backgroundColor = 'black';
-			myTable.rows[top].cells[3+left].style.backgroundColor = 'yellow';
-			if(top+1 < height) {
-				setTimeout(cellMove, 1000);
-			}
-		};
-		cellMove();
-	});
-</script>
-<div id="view5"></div>
 ```
 
 
@@ -1899,72 +1722,6 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 しかし、これ以上、どうしようもないような・・・どうすればいい？  
 
 ```javascript
-<script type="text/javascript">
-	// ブロックを操作しやすくする。
-	window.addEventListener('load', function() {
-		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
-		const width = 10;
-		const height = 20;
-		const speed = 20;	// 1秒間に20回のキー入力を受け付ける。
-		const html = ['<table id="myMoveTable6">'];
-		for(let ii = 0; ii < height; ii++) {
-			html.push('<tr>');
-			for(let jj = 0; jj < width; jj++) {
-				html.push('<td id=move'+ii+jj+'></td>');
-			}
-			html.push('</tr>');
-		}
-		html.push('</table>');
-		document.getElementById('view6').innerHTML = html.join('');
-		console.log(html);
-		const myTable = document.getElementById('myMoveTable6');
-		console.log(myTable);
-		let top = 0;
-		let left = 0;
-		let left0 = left;
-		let keys = {};
-		document.onkeydown = function(e) {
-			switch((e || event).keyCode) {
-				case 37:
-					keys.left = true;
-					break;
-				case 39:
-					keys.right = true;
-					break;
-			}
-		};
-		let tick = 0;
-		const cellMove = function() {
-			tick++;
-			left0 = left;
-			if( keys.left && left > 0 ) {
-				left--;
-			}
-			if( keys.right && left + 4 < width ) {
-				left++;
-			}
-			keys = {};
-			myTable.rows[top].cells[0+left0].style.backgroundColor = '';
-			myTable.rows[top].cells[1+left0].style.backgroundColor = '';
-			myTable.rows[top].cells[2+left0].style.backgroundColor = '';
-			myTable.rows[top].cells[3+left0].style.backgroundColor = '';
-			top++;
-			if(tick % speed === 0)top++;
-			const info6 = tick + '(' + left + ',' + top + ')';
-			document.getElementById('info6').innerHTML = info6;
-			myTable.rows[top].cells[0+left].style.backgroundColor = 'red';
-			myTable.rows[top].cells[1+left].style.backgroundColor = 'blue';
-			myTable.rows[top].cells[2+left].style.backgroundColor = 'black';
-			myTable.rows[top].cells[3+left].style.backgroundColor = 'yellow';
-			if(top+1 < height) {
-				setTimeout(cellMove, 1000/speed);	// ←ここをどうすればいいのかわからない(まさに爆速)。
-			}
-		};
-		cellMove();
-	});
-</script>
-<div id="info6"></div>
-<div id="view6"></div>
 ```
 
 
@@ -1974,87 +1731,6 @@ htmlファイルへの書き込みは、2行目から始める必要がある(1�
 ~~しかし、これ以上、どうしようもないような・・・どうすればいい？~~  
 
 ```javascript
-<script type="text/javascript">
-	// ブロックを回転する。
-	window.addEventListener('load', function() {
-		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
-		const width = 10;
-		const height = 20;
-		const speed = 20;	// 1秒間に20回のキー入力を受け付ける。
-		const html = ['<table id="myMoveTable7">'];
-		for(let ii = 0; ii < height; ii++) {
-			html.push('<tr>');
-			for(let jj = 0; jj < width; jj++) {
-				html.push('<td id=move'+ii+jj+'></td>');
-			}
-			html.push('</tr>');
-		}
-		html.push('</table>');
-		document.getElementById('view7').innerHTML = html.join('');
-		cells = Array.from(document.querySelectorAll('#view7 td'));
-//		console.log(html);
-		const myTable = document.getElementById('myMoveTable7');
-//		console.log(myTable);
-		let top = 2;
-		let top0 = top;
-		let left = Math.floor(width/2);
-		let left0 = left;
-		let w = width;
-		let angles = [[-1, 1, 2], [-w, w, w+w], [-2, -1, 1], [-w - w, -w, w],];
-		let angle = 0;
-		let parts0 = [];
-		let keys = {};
-		document.onkeydown = function(e) {
-			switch((e || event).keyCode) {
-				case 37:
-					keys.left = true;
-					break;
-				case 39:
-					keys.right = true;
-					break;
-				case 32:
-					keys.rotate = true;
-					break;
-			}
-		};
-		let tick = 0;
-		const cellMove = function() {
-			tick++;
-			left0 = left;
-			if( keys.left && left > 0 ) {
-				left--;	// バグっているよね!?
-			}
-			if( keys.right && left + 4 < width ) {
-				left++;	// バグっているよね!?
-			}
-			if( keys.rotate ) {
-				angle++;
-			}
-			keys = {};
-			for( let ii = -1; ii < parts0.length; ii++ ) {
-				let offset = parts0[ii] || 0;
-//動かない				myTable.rows[top0].cells[top0*width+left0+offset].style.backgroundColor = '';
-				cells[top0*width+left0+offset].style.backgroundColor = '';
-			}
-			parts0 = angles[angle % angles.length];
-console.log('parts0：' + parts0 + ' --- angle：' + angle);
-			for( let ii = -1; ii < parts0.length; ii++ ) {
-				let offset = parts0[ii] || 0;
-//動かない				myTable.rows[top].cells[top*width+left+offset].style.backgroundColor = 'red';
-				cells[top*width+left+offset].style.backgroundColor = 'red';
-			}
-			top0 = top;
-			if(tick % speed === 0)top++;
-			const info7 = tick + '(' + left + ',' + top + ')';
-			document.getElementById('info7').innerHTML = info7;
-			if(top < height) {
-//				setTimeout(cellMove, 1000);	←☆このままでは移動指示を出しやすくならない。
-				setTimeout(cellMove, 1000/speed);
-			}
-		};
-		cellMove();
-	});
-</script>
 ```
 
 
@@ -2063,102 +1739,6 @@ console.log('parts0：' + parts0 + ' --- angle：' + angle);
 上記のバグは、すでに認知済みのものであったため、今回対応するのが筋のようだ(先走らなくてよかった)。  
 
 ```javascript
-<script type="text/javascript">
-	// 当たり判定
-	window.addEventListener('load', function() {
-		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
-		const width = 12;
-		const height = 21;
-		const speed = 20;	// 1秒間に20回のキー入力を受け付ける。
-		let fills = {};
-		const html = ['<table id="myMoveTable8">'];
-
-		for(let yy = 0; yy < height; yy++) {
-			html.push('<tr>');
-			for(let xx = 0; xx < width; xx++) {
-				if( xx == 0 || xx == width - 1 || yy == height - 1 ) {
-					html.push('<td style="background-color:silver"></td>');
-					fills[xx + yy * width] = 'silver';
-				}
-				else {
-					html.push('<td></td>');
-				}
-			}
-		}
-		html.push('</table>');
-		document.getElementById('view8').innerHTML = html.join('');
-		const myTable = document.getElementById('myMoveTable8');
-		const cells = Array.from(myTable.querySelectorAll('#view8 td'));
-		let top = 2;
-		let top0 = top;
-		let left = Math.floor(width/2);
-		let left0 = left;
-		let w = width;
-		let angles = [[-1, 1, 2], [-w, w, w+w], [-2, -1, 1], [-w - w, -w, w],];
-		let angle = 0;
-		let angle0 = angle;
-		let parts0 = [];
-		let keys = {};
-		document.onkeydown = function(e) {
-			switch((e || event).keyCode) {
-				case 37:
-					keys.left = true;
-					break;
-				case 39:
-					keys.right = true;
-					break;
-				case 32:
-					keys.rotate = true;
-					break;
-			}
-		};
-		let tick = 0;
-		const cellMove = function() {
-			tick++;
-			left0 = left;
-			top0 = top;
-			angle0 = angle;
-			if( keys.left ) {
-				left--;
-			}
-			if( keys.right ) {
-				left++;
-			}
-			if( tick % speed == 0 ) {
-				top++;
-			}
-			if( keys.rotate ) {
-				angle++;
-			}
-			keys = {};
-			let parts = angles[angle % angles.length];
-			for( let ii = -1; ii < parts.length; ii++ ) {
-				let offset = parts[ii] || 0;
-				if( fills[top * width + left + offset] ) {
-					left = left0;
-					top = top0;
-					angle = angle0;
-					parts = parts0;
-				}
-			}
-			for( let ii = -1; ii < parts0.length; ii++ ) {
-				let offset = parts0[ii] || 0;
-				cells[top0*width+left0+offset].style.backgroundColor = '';
-			}
-			parts0 = parts;
-			for( let ii = -1; ii < parts0.length; ii++ ) {
-				let offset = parts0[ii] || 0;
-				cells[top*width+left+offset].style.backgroundColor = 'red';
-			}
-			const info8 = tick + '(' + left + ',' + top + ')';
-			document.getElementById('info8').innerHTML = info8;
-			setTimeout(cellMove, 1000/speed);
-		};
-		cellMove();
-	});
-</script>
-<div id="info8"></div>
-<div id="view8"></div>
 ```
 まだバグがある。  
 永遠に落ちていくぞ(描写はない)。  
@@ -2170,139 +1750,7 @@ console.log('parts0：' + parts0 + ' --- angle：' + angle);
 そうではなく、底に付いたら次を出す。  
 
 ```javascript
-<script type="text/javascript">
-	// 次々にブロックを出す
-	window.addEventListener('load', function() {
-		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
-		const width = 12;
-		const height = 21;
-		const speed = 20;	// 1秒間に20回のキー入力を受け付ける。
-		let fills = {};
-		const html = ['<table id="myMoveTable9">'];
-
-		for(let yy = 0; yy < height; yy++) {
-			html.push('<tr>');
-			for(let xx = 0; xx < width; xx++) {
-				if( xx == 0 || xx == width - 1 || yy == height - 1 ) {
-					html.push('<td style="background-color:silver"></td>');
-					fills[xx + yy * width] = 'silver';
-				}
-				else {
-					html.push('<td></td>');
-				}
-			}
-		}
-		html.push('</table>');
-		document.getElementById('view9').innerHTML = html.join('');
-		const myTable = document.getElementById('myMoveTable9');
-		const cells = Array.from(myTable.querySelectorAll('#view9 td'));
-		let top = 2;
-		let top0 = top;
-		let left = Math.floor(width/2);
-		let left0 = left;
-		let w = width;
-		let blocks = [
-			{ color: 'cyan', angles: [[-1, 1, 2], [-w, w, w+w], [-2, -1, 1], [-w-w, -w, w]] },
-			{ color: 'yellow', angles: [[-w-1, -w, -1]] },
-			{ color: 'green', angles: [[-w, 1-w, -1], [-w, 1, w+1], [1, w-1, w], [-w-1, -1, w]] },
-			{ color: 'red', angles: [[-w-1, -w, 1], [1-w, 1, w], [-1, w, w+1], [-w, -1, w-1]] },
-			{ color: 'blue', angles: [[-w-1, -1, 1], [-w, 1-w, w], [-1, 1, w+1], [-w, w-1, w]] },
-			{ color: 'orange', angles: [[1-w, -1, 1], [-w, w, w+1], [-1, 1, w-1], [-w-1, -w, w]] },
-			{ color: 'magenta', angles: [[-w, -1, 1], [-w, 1, w], [-1, 1, w], [-w, -1, w]] },
-		];
-		let block = blocks[Math.floor(Math.random() * blocks.length)];
-//		let angles = [[-1, 1, 2], [-w, w, w+w], [-2, -1, 1], [-w - w, -w, w],];
-		let angle = 0;
-		let angle0 = angle;
-		let parts0 = [];
-		let keys = {};
-		document.onkeydown = function(e) {
-			switch((e || event).keyCode) {
-				case 32:
-					keys.rotate = true;
-					break;
-				case 37:
-					keys.left = true;
-					break;
-				case 39:
-					keys.right = true;
-					break;
-				case 40:
-					keys.down = true;
-					break;
-			}
-		};
-		let tick = 0;
-		const cellMove = function() {
-			tick++;
-			left0 = left;
-			top0 = top;
-			angle0 = angle;
-			if( tick % speed == 0 ) {
-				top++
-			}
-			else {
-				if( keys.left ) {
-					left--;
-				}
-				if( keys.right ) {
-					left++;
-				}
-				if( keys.down ) {
-					top++;
-				}
-				if( keys.rotate ) {
-					angle++;
-				}
-			}
-			keys = {};
-			let parts = block.angles[angle % block.angles.length];
-			for( let ii = -1; ii < parts.length; ii++ ) {
-				let offset = parts[ii] || 0;
-				if( fills[top * width + left + offset] ) {
-					if( tick % speed == 0 ) {
-						for( let jj = -1; jj < parts0.length; jj++ ) {
-							let offset = parts0[jj] || 0;
-							fills[top0*width+left0+offset] = block.color;
-						}
-						block = blocks[Math.floor(Math.random() * blocks.length)];
-						left0 = left = Math.floor(width / 2);
-						top0 = top = 2;
-						angle0 = angle = 0;
-						parts0 = parts = block.angles[angle % block.angles.length];
-					}
-					else {
-						left = left0;
-						left = left0;
-						top = top0;
-						angle = angle0;
-						parts = parts0;
-					}
-					break;
-				}
-			}
-			for( let ii = -1; ii < parts0.length; ii++ ) {
-				let offset = parts0[ii] || 0;
-				cells[top0*width+left0+offset].style.backgroundColor = '';
-			}
-			parts0 = parts;
-			for( let ii = -1; ii < parts0.length; ii++ ) {
-				let offset = parts0[ii] || 0;
-				cells[top*width+left+offset].style.backgroundColor = block.color;
-			}
-			const info9 = tick + '(' + left + ',' + top + ')';
-			document.getElementById('info9').innerHTML = info9;
-			setTimeout(cellMove, 1000/speed);
-		};
-		cellMove();
-	});
-</script>
-<div id="info9"></div>
-<div id="view9"></div>
 ```
-どうでもいいこと・・・ではないが、Tab記号を入力したら半角スペース記号に置き換えられた。  
-どんな意図があって設定したのか忘れてしまった(HTMLファイルのくせして、マークダウンファイル扱いをしていたため、単純な間違いだったのだろう)。  
-
 ~~回転させた時に、ブロックの形が全く異なるものになる(種類が変わる)~~。  
 ~~そして、次のブロックが底に付いたブロックに乗った場合、確実にエラーが発生する~~。  
 単純に、私が埋め込んだバグだった。  
@@ -2312,166 +1760,6 @@ console.log('parts0：' + parts0 + ' --- angle：' + angle);
 テトリスの完成までもう少し。  
 
 ```javascript
-<script type="text/javascript">
-	// ブロックが揃ったときに消す
-	window.addEventListener('load', function() {
-		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
-		const width = 12;
-		const height = 21;
-		const speed = 20;	// 1秒間に20回のキー入力を受け付ける。
-		let fills = {};
-		const html = ['<table id="myMoveTable10">'];
-
-		for(let yy = 0; yy < height; yy++) {
-			html.push('<tr>');
-			for(let xx = 0; xx < width; xx++) {
-				if( xx == 0 || xx == width - 1 || yy == height - 1 ) {
-					html.push('<td style="background-color:silver"></td>');
-					fills[xx + yy * width] = 'silver';
-				}
-				else {
-					html.push('<td></td>');
-				}
-			}
-		}
-		html.push('</table>');
-		document.getElementById('view10').innerHTML = html.join('');
-		const myTable = document.getElementById('myMoveTable10');
-		const cells = Array.from(myTable.querySelectorAll('#view10 td'));
-		let top = 2;
-		let top0 = top;
-		let left = Math.floor(width/2);
-		let left0 = left;
-		let w = width;
-		let blocks = [
-			{ color: 'cyan', angles: [[-1, 1, 2], [-w, w, w+w], [-2, -1, 1], [-w-w, -w, w]] },
-			{ color: 'yellow', angles: [[-w-1, -w, -1]] },
-			{ color: 'green', angles: [[-w, 1-w, -1], [-w, 1, w+1], [1, w-1, w], [-w-1, -1, w]] },
-			{ color: 'red', angles: [[-w-1, -w, 1], [1-w, 1, w], [-1, w, w+1], [-w, -1, w-1]] },
-			{ color: 'blue', angles: [[-w-1, -1, 1], [-w, 1-w, w], [-1, 1, w+1], [-w, w-1, w]] },
-			{ color: 'orange', angles: [[1-w, -1, 1], [-w, w, w+1], [-1, 1, w-1], [-w-1, -w, w]] },
-			{ color: 'magenta', angles: [[-w, -1, 1], [-w, 1, w], [-1, 1, w], [-w, -1, w]] },
-		];
-		let block = blocks[Math.floor(Math.random() * blocks.length)];
-		let angle = 0;
-		let angle0 = angle;
-		let parts0 = [];
-		let score = 0;
-		let keys = {};
-		document.onkeydown = function(e) {
-			switch((e || event).keyCode) {
-				case 32:
-					keys.rotate = true;
-					break;
-				case 37:
-					keys.left = true;
-					break;
-				case 39:
-					keys.right = true;
-					break;
-				case 40:
-					keys.down = true;
-					break;
-			}
-		};
-		let tick = 0;
-		const cellMove = function() {
-			tick++;
-			left0 = left;
-			top0 = top;
-			angle0 = angle;
-			if( tick % speed == 0 ) {
-				top++
-			}
-			else {
-				if( keys.left ) {
-					left--;
-				}
-				if( keys.right ) {
-					left++;
-				}
-				if( keys.down ) {
-					top++;
-				}
-				if( keys.rotate ) {
-					angle++;
-				}
-			}
-			keys = {};
-			let parts = block.angles[angle % block.angles.length];
-			for( let ii = -1; ii < parts.length; ii++ ) {
-				let offset = parts[ii] || 0;
-				if( fills[top * width + left + offset] ) {
-					if( tick % speed == 0 ) {
-						for( let jj = -1; jj < parts0.length; jj++ ) {
-							let offset = parts0[jj] || 0;
-							fills[top0*width+left0+offset] = block.color;
-						}
-						let cleans = 0;
-						for( let yy = height - 2; yy >= 0; yy-- ) {
-							let filled = true;
-							for( let xx = 1; xx < width - 1; xx++ ) {
-								if( !fills[ yy * width + xx] ) {
-									filled = false;
-									break;
-								}
-							}
-							if( filled ) {
-								for( let y2 = yy; y2 >= 0; y2-- ) {
-									for( let xx = 1; xx < width - 1; xx++ ) {
-										fills[y2 * width + xx] = fills[(y2 - 1) * width + xx];
-									}
-								}
-								yy++;
-								cleans++;
-							}
-						}
-						if( cleans > 0 ) {
-							score += Math.pow(10, cleans) * 10;
-							for( let yy = height -2; yy>= 0; yy--) {
-								for( let xx = height -2; xx>= 0; xx--) {
-									let color = fills[yy * width + xx] || '';
-									cells[yy * width + xx].style.backgroundColor = color;
-								}
-							}
-						}
-						block = blocks[Math.floor(Math.random() * blocks.length)];
-						left0 = left = Math.floor(width / 2);
-						top0 = top = 2;
-						angle0 = angle = 0;
-						parts0 = parts = block.angles[angle % block.angles.length];
-					}
-					else {
-						left = left0;
-						left = left0;
-						top = top0;
-						angle = angle0;
-						parts = parts0;
-					}
-					break;
-				}
-			}
-			if( top != top0 ) {
-				score++;
-			}
-			for( let ii = -1; ii < parts0.length; ii++ ) {
-				let offset = parts0[ii] || 0;
-				cells[top0*width+left0+offset].style.backgroundColor = '';
-			}
-			parts0 = parts;
-			for( let ii = -1; ii < parts0.length; ii++ ) {
-				let offset = parts0[ii] || 0;
-				cells[top*width+left+offset].style.backgroundColor = block.color;
-			}
-			const info10 = tick + '(' + left + ',' + top + ')score: ' + score;
-			document.getElementById('info10').innerHTML = info10;
-			setTimeout(cellMove, 1000/speed);
-		};
-		cellMove();
-	});
-</script>
-<div id="info10"></div>
-<div id="view10"></div>
 ```
 
 
@@ -2480,176 +1768,6 @@ console.log('parts0：' + parts0 + ' --- angle：' + angle);
 テトリスの完成までもう少し。  
 
 ```javascript
-<script type="text/javascript">
-	// ゲームオーバに対応する。
-	window.addEventListener('load', function() {
-		// HTMLを読み込み後に、JavaScriptプログラムを実行する。
-		const width = 12;
-		const height = 21;
-		const speed = 20;	// 1秒間に20回のキー入力を受け付ける。
-		let fills = {};
-		const html = ['<table id="myMoveTable11">'];
-
-		for(let yy = 0; yy < height; yy++) {
-			html.push('<tr>');
-			for(let xx = 0; xx < width; xx++) {
-				if( xx == 0 || xx == width - 1 || yy == height - 1 ) {
-					html.push('<td style="background-color:silver"></td>');
-					fills[xx + yy * width] = 'silver';
-				}
-				else {
-					html.push('<td></td>');
-				}
-			}
-		}
-		html.push('</table>');
-		document.getElementById('view11').innerHTML = html.join('');
-		const myTable = document.getElementById('myMoveTable11');
-		const cells = Array.from(myTable.querySelectorAll('#view11 td'));
-		let top = 2;
-		let top0 = top;
-		let left = Math.floor(width/2);
-		let left0 = left;
-		let w = width;
-		let blocks = [
-			{ color: 'cyan', angles: [[-1, 1, 2], [-w, w, w+w], [-2, -1, 1], [-w-w, -w, w]] },
-			{ color: 'yellow', angles: [[-w-1, -w, -1]] },
-			{ color: 'green', angles: [[-w, 1-w, -1], [-w, 1, w+1], [1, w-1, w], [-w-1, -1, w]] },
-			{ color: 'red', angles: [[-w-1, -w, 1], [1-w, 1, w], [-1, w, w+1], [-w, -1, w-1]] },
-			{ color: 'blue', angles: [[-w-1, -1, 1], [-w, 1-w, w], [-1, 1, w+1], [-w, w-1, w]] },
-			{ color: 'orange', angles: [[1-w, -1, 1], [-w, w, w+1], [-1, 1, w-1], [-w-1, -w, w]] },
-			{ color: 'magenta', angles: [[-w, -1, 1], [-w, 1, w], [-1, 1, w], [-w, -1, w]] },
-		];
-		let block = blocks[Math.floor(Math.random() * blocks.length)];
-		let angle = 0;
-		let angle0 = angle;
-		let parts0 = [];
-		let score = 0;
-		let score0 = score;
-		let keys = {};
-		document.onkeydown = function(e) {
-			switch((e || event).keyCode) {
-				case 32:
-					keys.rotate = true;
-					break;
-				case 37:
-					keys.left = true;
-					break;
-				case 39:
-					keys.right = true;
-					break;
-				case 40:
-					keys.down = true;
-					break;
-			}
-		};
-		let tick = 0;
-		const cellMove = function() {
-			tick++;
-			left0 = left;
-			top0 = top;
-			angle0 = angle;
-			if( tick % speed == 0 ) {
-				top++
-			}
-			else {
-				if( keys.left ) {
-					left--;
-				}
-				if( keys.right ) {
-					left++;
-				}
-				if( keys.down ) {
-					top++;
-				}
-				if( keys.rotate ) {
-					angle++;
-				}
-			}
-			keys = {};
-			let parts = block.angles[angle % block.angles.length];
-			for( let ii = -1; ii < parts.length; ii++ ) {
-				let offset = parts[ii] || 0;
-				if( fills[top * width + left + offset] ) {
-					if( tick % speed == 0 ) {
-						for( let jj = -1; jj < parts0.length; jj++ ) {
-							let offset = parts0[jj] || 0;
-							fills[top0*width+left0+offset] = block.color;
-						}
-						if( score0 == score ) {
-							for( let ii in fills ) {
-								if( fills[ii] ) {
-									cells[ii].style.backgroundColor = 'black';
-								}
-							}
-							return;
-						}
-						let cleans = 0;
-						for( let yy = height - 2; yy >= 0; yy-- ) {
-							let filled = true;
-							for( let xx = 1; xx < width - 1; xx++ ) {
-								if( !fills[ yy * width + xx] ) {
-									filled = false;
-									break;
-								}
-							}
-							if( filled ) {
-								for( let y2 = yy; y2 >= 0; y2-- ) {
-									for( let xx = 1; xx < width - 1; xx++ ) {
-										fills[y2 * width + xx] = fills[(y2 - 1) * width + xx];
-									}
-								}
-								yy++;
-								cleans++;
-							}
-						}
-						if( cleans > 0 ) {
-							score += Math.pow(10, cleans) * 10;
-							for( let yy = height -2; yy>= 0; yy--) {
-								for( let xx = height -2; xx>= 0; xx--) {
-									let color = fills[yy * width + xx] || '';
-									cells[yy * width + xx].style.backgroundColor = color;
-								}
-							}
-						}
-						block = blocks[Math.floor(Math.random() * blocks.length)];
-						left0 = left = Math.floor(width / 2);
-						top0 = top = 2;
-						angle0 = angle = 0;
-						parts0 = parts = block.angles[angle % block.angles.length];
-						score0 = score;
-					}
-					else {
-						left = left0;
-						left = left0;
-						top = top0;
-						angle = angle0;
-						parts = parts0;
-					}
-					break;
-				}
-			}
-			if( top != top0 ) {
-				score++;
-			}
-			for( let ii = -1; ii < parts0.length; ii++ ) {
-				let offset = parts0[ii] || 0;
-				cells[top0*width+left0+offset].style.backgroundColor = '';
-			}
-			parts0 = parts;
-			for( let ii = -1; ii < parts0.length; ii++ ) {
-				let offset = parts0[ii] || 0;
-				cells[top*width+left+offset].style.backgroundColor = block.color;
-			}
-			const info11 = tick + '(' + left + ',' + top + ')score: ' + score;
-			document.getElementById('info11').innerHTML = info11;
-			setTimeout(cellMove, 1000/speed);
-		};
-		cellMove();
-	});
-</script>
-<div id="info11"></div>
-<div id="view11"></div>
 ```
 上まで積み上がったときに、すべてが真っ黒になる。  
 
