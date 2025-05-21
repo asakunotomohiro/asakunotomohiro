@@ -201,6 +201,7 @@ Kindle本で購入したのに、訂正されていない。
   * [ ] [テスト方法](#practicaluseTester)  
   * [ ] [標準関数(モジュール)](#practicaluseModule)  
   * [ ] [プロセス管理](#practicaluseSystemfunc)  
+  * [x] [gameテトリス](#practicaluseGameTetris)  
 
 </details>
 
@@ -1569,10 +1570,182 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 基礎知識5種類だけでは不足する知識を補う。  
 
 * 応用部分  
-  * 何を勉強したか記載する。  
+  * [gameテトリス](#practicaluseGameTetris)  
+
+<a name="practicaluseGameTetris"></a>
+<details><summary>ゲーム：テトリス</summary>
+
+<a name="practicaluseGameTetris_ReferenceBooks"></a>
+<details><summary>参考書籍</summary>
+
+書籍名：javascriptでテトリスを作る一部始終 プログラマーの赤ちゃんシリーズ  
+ASIN：B009XKX7LW  
+著者：中澤健一  
+発行：-  
+発売日：2012/10/26  
+出版社：-  
+※[ASIN](https://kdp.amazon.co.jp/ja_JP/help/topic/G200652190)とは、Amazonグループの独自の管理番号。  
+
+本の概要(以下、私が読みやすいように句点で改行を入れた)。  
+> テキストエディタとブラウザのみを使って、一から段階的にテトリス(tetris)を作成していきます。  
+> プログラミング未経験者でも読める内容にしています。  
+> プログラマーになりたい人の入門としてもお使いください。  
+> すべてのプログラムを省略せず掲載しています。  
+> 実際に動作を確認しながら読み進めることをお勧めします。  
+
+版権がよく分かっていないため、書籍内容の著作物公開について問い合わせてみたのだが、そもそもそのアカウントが著者なのかどうか不明。  
+⇒ゆえに、削除。
+
+<a name="practicaluseGameTetris_tableContents"></a>
+### 目次
+
+* 各項目。  
+  * [javascriptでプログラミングをする準備](#practicaluseGameTetris_PreparingProgramming)  
+  * [javascriptのコードを書く](#practicaluseGameTetris_WriteCode)  
+  * [じゃんけんプログラム](#practicaluseGameTetris_RockPaperScissors)  
+  * [ゲーム画面の表示](#practicaluseGameTetris_ScreenDisplay)  
+  * [繰り返し処理](#practicaluseGameTetris_repetition)  
+  * [二重の繰り返し処理](#practicaluseGameTetris_DoubleIteration)  
+  * [マス目に色を付ける](#practicaluseGameTetris_ColorSquares)  
+  * [ブロックを動かす](#practicaluseGameTetris_MoveBlock)  
+  * [ブロックを操作する](#practicaluseGameTetris_ManipulatingBlocks)  
+  * [操作しやすくする](#practicaluseGameTetris_MakeEasierOperate)  
+  * [ブロックを回転する](#practicaluseGameTetris_RotateBlock)  
+  * [当たり判定](#practicaluseGameTetris_HitDetection)  
+  * [次々にブロックを出す](#practicaluseGameTetris_ContinuePuttingOutRubble)  
+  * [ブロックが揃ったときに消す](#practicaluseGameTetris_TheyDisappearTogether)  
+  * [ゲームオーバに対応する](#practicaluseGameTetris_RespondingToGameOver)  
 
 </details>
 
+
+<a name="practicaluseGameTetris_PreparingProgramming"></a>
+#### javascriptでプログラミングをする準備
+"`tetris.html`"ファイルに**テトリス**を記述し、UTF8の文字コードで保存する。  
+保存後、同ファイルをブラウザで表示させる(ダブルクリックにて開けるはず)。  
+私の環境では文字化けしていないが、文字化けが発生した場合は、文字コードをUTF8指定であることを示す必要がある。  
+
+
+<a name="practicaluseGameTetris_WriteCode"></a>
+#### javascriptのコードを書く
+同様に、tetris.htmlファイルにJavaScriptコードを記述する。
+
+**テトリス**の文言の前に記述した場合、ブラウザ表示にて、同様の順番で表示される(改行はされずに1行にまとめて表示する)。  
+
+
+<a name="practicaluseGameTetris_RockPaperScissors"></a>
+#### じゃんけんプログラム
+ブラウザのページを更新するごとにじゃんけんするプログラム作成。
+
+
+<a name="practicaluseGameTetris_ScreenDisplay"></a>
+#### ゲーム画面の表示
+目に見える場所から手を付けていくのを第1歩として、マス目を画面表示するプログラムを作成する。
+
+htmlファイルへの書き込みは、2行目から始める必要がある(1行目は、文字コード指定がされているはず)。  
+
+
+<a name="practicaluseGameTetris_repetition"></a>
+#### 繰り返し処理
+繰り返し処理にて、列を増やす。
+
+以下のような表示になっているはず。
+|   |   |   |   |   |   |   |   |   |   |
+|---|---|---|---|---|---|---|---|---|---|
+
+
+<a name="practicaluseGameTetris_DoubleIteration"></a>
+#### 二重の繰り返し処理
+縦と横の表表記。
+
+以下のような表示になっているはず。
+|   |   |   |   |   |   |   |   |   |   |
+|---|---|---|---|---|---|---|---|---|---|
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+
+
+<a name="practicaluseGameTetris_ColorSquares"></a>
+#### マス目に色を付ける
+指定方法に難はあるが、とりあえず、コピペで動く。
+
+もう少し柔軟にしたい。  
+
+
+<a name="practicaluseGameTetris_MoveBlock"></a>
+#### ブロックを動かす
+時間操作の処理が入るプログラム(ここから難解になっていく)。
+
+ブロックが1秒ずつ垂直に落ちる。  
+
+
+<a name="practicaluseGameTetris_ManipulatingBlocks"></a>
+#### ブロックを操作する
+1秒ごとにキー押下をブラウザ描写に反映する。
+
+
+<a name="practicaluseGameTetris_MakeEasierOperate"></a>
+#### 操作しやすくする
+思った以上に、落下速度が速く、私のコーディングが失敗しているように思う。  
+しかし、これ以上、どうしようもないような・・・どうすればいい？  
+
+
+<a name="practicaluseGameTetris_RotateBlock"></a>
+#### ブロックを回転する
+~~思った以上に、落下速度が速く、私のコーディングが失敗しているように思う~~。  
+~~しかし、これ以上、どうしようもないような・・・どうすればいい？~~  
+
+
+<a name="practicaluseGameTetris_HitDetection"></a>
+#### 当たり判定
+上記のバグは、すでに認知済みのものであったため、今回対応するのが筋のようだ(先走らなくてよかった)。  
+
+まだバグがある。  
+永遠に落ちていくぞ(描写はない)。  
+
+
+<a name="practicaluseGameTetris_ContinuePuttingOutRubble"></a>
+#### 次々にブロックを出す
+出した瞬間から次を出す？  
+そうではなく、底に付いたら次を出す。  
+
+~~回転させた時に、ブロックの形が全く異なるものになる(種類が変わる)~~。  
+~~そして、次のブロックが底に付いたブロックに乗った場合、確実にエラーが発生する~~。  
+単純に、私が埋め込んだバグだった。  
+
+
+<a name="practicaluseGameTetris_TheyDisappearTogether"></a>
+#### ブロックが揃ったときに消す
+テトリスの完成までもう少し。  
+
+
+<a name="practicaluseGameTetris_RespondingToGameOver"></a>
+#### ゲームオーバに対応する。
+テトリスの完成までもう少し。  
+
+上まで積み上がったときに、すべてが真っ黒になる。  
+
+
+</details>
+
+</details>
 
 <a name="gitflow"></a>
 ## ※Gitのマージルール
