@@ -21,7 +21,7 @@
 * 参考書籍。  
   * [これから学ぶJavaScript](https://book.impress.co.jp/books/1117101136)  
   * [JavaScript Primer 迷わないための入門書](https://tatsu-zine.com/books/javascript-primer)  
-    Node.jsについて学ぶ。  
+    [Node.js](https://jsprimer.net/use-case/nodecli/)について学ぶ。  
 
 * 解説サイト。  
   * [JavaScript Primer 迷わないための入門書](https://jsprimer.net)  
@@ -201,6 +201,7 @@ Kindle本で購入したのに、訂正されていない。
   * [ ] [テスト方法](#practicaluseTester)  
   * [ ] [標準関数(モジュール)](#practicaluseModule)  
   * [ ] [プロセス管理](#practicaluseSystemfunc)  
+  * [ ] [Node.js](#practicaluseNodejs)  
   * [x] [gameテトリス](#practicaluseGameTetris)  
 
 </details>
@@ -1570,7 +1571,23 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 基礎知識5種類だけでは不足する知識を補う。  
 
 * 応用部分  
+  * [Node.js](#practicaluseNodejs)  
   * [gameテトリス](#practicaluseGameTetris)  
+
+
+<a name="practicaluseNodejs"></a>
+<details><summary>Node.js</summary>
+
+### Node.jsとは。
+
+[https://ja.wikipedia.org/wiki/Node.js](https://ja.wikipedia.org/wiki/Node.js)
+> [V8 JavaScriptエンジン](https://ja.wikipedia.org/wiki/V8_(JavaScriptエンジン))上に構築されたJavaScript実行環境の1つである。  
+
+サーバサイドJavaScriptの一種とのこと。  
+
+</details>
+
+
 
 <a name="practicaluseGameTetris"></a>
 <details><summary>ゲーム：テトリス</summary>
