@@ -1585,6 +1585,29 @@ Python限定にしたくなかったが、他のプログラミング言語に�
 
 サーバサイドJavaScriptの一種とのこと。  
 
+### Node.jsのインストール。
+[Homebrew](https://brew.sh/)からのインストール方法。  
+
+以下、インストール作業。
+```terminal
+$ npm --version
+zsh: command not found: npm
+$ brew install node	←☆Node.jsインストール。
+==> Auto-updating Homebrew...
+Adjust how often this is run with HOMEBREW_AUTO_UPDATE_SECS or disable with
+HOMEBREW_NO_AUTO_UPDATE. Hide these hints with HOMEBREW_NO_ENV_HINTS (see `man brew`).
+==> Downloading https://ghcr.io/v2/homebrew/portable-ruby/portable-ruby/blobs/sha256:fd162df7a06190ee800a9e6afd28f4466d33548821a480ba043cd927b44d60f7
+#####################
+　　　・
+　　　・
+　　　・
+$ npm --version
+10.9.2
+$
+```
+
+
+
 </details>
 
 
