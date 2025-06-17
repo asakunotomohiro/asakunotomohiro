@@ -7,6 +7,9 @@
   * [項羽と劉邦](#xiangyuAndLiukun)  
   * [中国古典](#chineseClassicoldbook)  
   * [日本語(文書作成)](#japaneseMakingdocument)  
+  * [自己啓発シリーズ](#selfEnlightenment)  
+    * チーズはどこへ消えた？  
+    * 誰も教えてくれない計画するスキル  
   * [その他：シリーズ](#seriesOthers)  
 
 ※将棋などは、別途ブランチを設けようと思っている。  
@@ -30,6 +33,29 @@
 
 <a id="japaneseMakingdocument"></a>
 ## 日本語(文書作成)
+
+
+<a id="selfEnlightenment"></a>
+## 自己啓発シリーズ
+
+
+<a id="selfEnlightenmentWhereDidTheCheeseDisappear"></a>
+### 自己啓発：チーズはどこへ消えた？
+「Who Moved My Chees?」の翻訳本。  
+
+感想：ひとつのことに執着するのではなく、常に変化がある前提で行動し、その変化に適応できるように日頃から備えておくべし。  
+そんな内容だった。  
+
+
+<a id="selfEnlightenmentPlanningskillsthatnoonewilltellyou"></a>
+### 自己啓発：誰も教えてくれない計画するスキル
+「誰も教えてくれない(いつの間にか通り過ぎてしまったスキル)」シリーズのひとつ。  
+
+* 読了後の習得技術。  
+  * 計画の目的を理解する。  
+  * 計画方法の全体像を理解する。  
+  * 成果物の役割と作成時期を知る。  
+  * 成果物の作成完了。  
 
 
 <a id="seriesOthers"></a>
