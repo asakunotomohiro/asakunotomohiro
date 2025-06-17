@@ -6,6 +6,7 @@
   * [史記](#chinaHistory)  
   * [項羽と劉邦](#xiangyuAndLiukun)  
   * [中国古典](#chineseClassicoldbook)  
+  * [孫子の兵法](#grandsonsMilitarylaw)  
   * [日本語(文書作成)](#japaneseMakingdocument)  
   * [自己啓発シリーズ](#selfEnlightenment)  
     * チーズはどこへ消えた？  
@@ -29,6 +30,16 @@
 
 <a id="chineseClassicoldbook"></a>
 ## 中国古典
+
+
+<a id="grandsonsMilitarylaw"></a>
+### 中国古典：孫子の兵法
+ニートだった私が社会人になり、~~張遼文遠~~ 張良子房や司馬懿仲達のように参謀や将軍のような立場になれるとは思えないが、だからとて、勉学を疎かにする理由にはならない。  
+何より、三国志好きならば、読まねばならぬ孫子の兵法。  
+避けては通れぬ孫子の兵法。  
+男ならば手に取る孫子の兵法書。  
+
+※よって、自己啓発ではなく、中国古典に分類する。  
 
 
 <a id="japaneseMakingdocument"></a>
