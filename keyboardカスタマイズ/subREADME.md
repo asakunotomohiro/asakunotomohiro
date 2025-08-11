@@ -655,6 +655,8 @@ avrdudeとやらがインストールされていないのが原因？
   1. [zmk環境構築(フォーク)](#keyboard_zmk_forks)  
   1. [zmk環境構築(クローン)](#keyboard_zmk_clone)  
   1. [Kaleidoscopeのzmk環境構築(セットアップ)](#keyboard_zmk_makesetup)  
+  1. [Kaleidoscopeのzmk環境構築(コンパイル)](#keyboard_zmk_makecompile)  
+  1. [Kaleidoscopeのzmk環境構築(焼き付け)](#keyboard_zmk_makeflash)  
 
 
 <a id="keyboard_zmk_forks"></a>
@@ -736,6 +738,13 @@ $
 ファームウェアのコンパイル実施。  
 
 ```terminal
+$ ll
+total 128
+-rwxr-xr-x  1 asakunotomohiro  staff  27191  8  9 23:38 generate_layout.py*
+-rw-r--r--  1 asakunotomohiro  staff  21414  8  9 23:38 Preonic.ino
+-rw-r--r--  1 asakunotomohiro  staff     39  8  9 21:21 sketch.yaml
+-rw-r--r--  1 asakunotomohiro  staff     74  8  9 21:21 sketch.json
+-rw-r--r--  1 asakunotomohiro  staff   1209  8  9 21:21 Makefile
 $ pwd
 /Users/asakunotomohiro/study勉強用Githubリポジトリ/kaleidoscope/plugins/Kaleidoscope-Hardware-Keyboardio-Preonic/examples/Devices/Keyboardio/Preonic
 $ make compile
@@ -746,10 +755,29 @@ Building in quiet mode. For a lot more information, add 'VERBOSE=1' to the begin
 Firmware build at /var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T//kaleidoscope-asakunotomohiro/output/858009756-Preonic.ino/Preonic-v1.99.9-238-g1f8a9a.hex
 $ echo $?
 0
+$ ll
+total 128
+-rwxr-xr-x  1 asakunotomohiro  staff  27191  8  9 23:38 generate_layout.py*
+-rw-r--r--  1 asakunotomohiro  staff  21414  8  9 23:38 Preonic.ino
+-rw-r--r--  1 asakunotomohiro  staff     39  8  9 21:21 sketch.yaml
+-rw-r--r--  1 asakunotomohiro  staff     74  8  9 21:21 sketch.json
+-rw-r--r--  1 asakunotomohiro  staff   1209  8  9 21:21 Makefile
+$ ll /var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T//kaleidoscope-asakunotomohiro/output/858009756-Preonic.ino/Preonic-v1.99.9-238-g1f8a9a.hex
+-rw-r--r--  1 asakunotomohiro  staff  729460  8 11 12:22 /var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T//kaleidoscope-asakunotomohiro/output/858009756-Preonic.ino/Preonic-v1.99.9-238-g1f8a9a.hex
+$ date
+2025年 8月11日 月曜日 12時34分04秒 JST
 $
 ```
 
 
+<a id="keyboard_zmk_makeflash"></a>
+### zmk環境構築(フラッシュ)Kaleidoscopeリポジトリ利用前提。
+上記でコンパイルしたhexファイルを焼き付ける(ファームウェアのインストール)。  
+
+```terminal
+$ make flash
+$
+```
 
 
 
