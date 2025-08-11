@@ -21,12 +21,12 @@
 大本：<https://github.com/qmk/qmk_firmware>  
 正確には、自分専用に作成したキーマップをキーボードに書き込んでいる(結局一緒の表現か？)。  
 
-* 作業手順  
-  1. [大本のブランチをフォークする。](#keyboard_qmk_forks)  
+* ~~作業手順~~  
+  1. [qmk環境構築](#keyboard_qmk_forks)  
 
 
 <a id="keyboard_qmk_forks"></a>
-### qmkブランチフォーク
+### qmk環境構築。
 大本：<https://github.com/qmk/qmk_firmware>  
 ※Githubにログイン前提。  
 
@@ -651,11 +651,12 @@ avrdudeとやらがインストールされていないのが原因？
 正確には、自分専用に作成したキーマップをキーボードに書き込むつもりだ(重複表現)。  
 
 * 作業手順  
-  1. [大本のブランチをフォークする。](#keyboard_qmk_forks)  
+  1. [zmk環境構築(フォーク)](#keyboard_zmk_forks)  
+  1. [zmk環境構築(クローン)](#keyboard_zmk_clone)  
 
 
 <a id="keyboard_zmk_forks"></a>
-### zmkブランチフォーク
+### zmk環境構築(フォーク)。
 大本：<https://github.com/zmkfirmware/zmk/>  
 ※Githubにログイン前提。  
 
@@ -672,12 +673,30 @@ avrdudeとやらがインストールされていないのが原因？
   1. **Create fork**ボタン押下する。  
      フォークが行われる。  
 
-* クローン手順  
+<a id="keyboard_zmk_clone"></a>
+### zmk環境構築(クローン)。
+
+* zmkリポジトリのクローン手順  
   1. ローカルにクローンする(思ったより時間かかる)。  
      `git clone git@github:asakunotomohiro/zmk.git`  
 
+* keyboardioによるKaleidoscopeリポジトリのクローン手順(実際には私のアカウントにフォーク済み)。  
+  1. ローカルにクローンする(思ったより時間かかる)。  
+     `git clone git@github:asakunotomohiro/Kaleidoscope.git`  
+
 ```terminal
+$ git clone git@github:asakunotomohiro/Kaleidoscope.git kaleidoscope	←☆ユビキーのPIV利用。
+Cloning into 'kaleidoscope'...
+Enter PIN for 'asakunotomohiro': 1234	←☆ユビキーのPIV。
+remote: Enumerating objects: 45734, done.
+remote: Counting objects: 100% (295/295), done.
+remote: Compressing objects: 100% (148/148), done.
+remote: Total 45734 (delta 179), reused 147 (delta 147), pack-reused 45439 (from 3)
+Receiving objects: 100% (45734/45734), 22.15 MiB | 6.00 MiB/s, done.
+Resolving deltas: 100% (27679/27679), done.
+$ cd kaleidoscope
 ```
+
 
 以上。
 <!-- vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=markdown expandtab: -->
