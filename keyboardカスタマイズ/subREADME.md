@@ -956,6 +956,7 @@ Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.2 Pillow-11.3.0 PyGithub-2.7.
 <a id="keyboard_zmk_installZephyrsdk"></a>
 ### zmk環境構築用としてZephyr SDKのインストール。
 今回もやっていることは合っているのか？  
+[ツールチェーンZephyr SDK](https://docs.zephyrproject.org/latest/develop/toolchains/zephyr_sdk.html)の導入方法に従うのだろう。  
 
 ```terminal
 $ cd ~/zephyrproject/zephyr
@@ -965,16 +966,7 @@ $ source ~/zephyrproject/.venv/bin/activate
 (.venv) $ west sdk install
 Found '/Users/asakunotomohiro/zephyrproject/zephyr/SDK_VERSION', installing version 0.17.2.
 Fetching Zephyr SDK list...
-Fetching sha256...
-Downloading https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v0.17.2/zephyr-sdk-0.17.2_macos-aarch64_minimal.tar.xz...
-zephyr-sdk-0.17.2_macos-aarch64_minimal.tar.xz: 100%|#####################################|   5.15k 13.7M/s   [00:00]
-
-Downloaded: /Users/asakunotomohiro/tmp2ycsfp_i/zephyr-sdk-0.17.2_macos-aarch64_minimal.tar.xz
-Extract: /Users/asakunotomohiro/tmp2ycsfp_i/zephyr-sdk-0.17.2_macos-aarch64_minimal.tar.xz
-INFO patool: Extracting /Users/asakunotomohiro/tmp2ycsfp_i/zephyr-sdk-0.17.2_macos-aarch64_minimal.tar.xz ...
-INFO patool: running /usr/bin/tar --extract --xz --file /Users/asakunotomohiro/tmp2ycsfp_i/zephyr-sdk-0.17.2_macos-aarch64_minimal.tar.xz --directory /Users/asakunotomohiro/tmp2ycsfp_i
-INFO patool: ... /Users/asakunotomohiro/tmp2ycsfp_i/zephyr-sdk-0.17.2_macos-aarch64_minimal.tar.xz extracted to `/Users/asakunotomohiro/tmp2ycsfp_i'.
-Move: /Users/asakunotomohiro/tmp2ycsfp_i/zephyr-sdk-0.17.2 to /Users/asakunotomohiro/zephyr-sdk-0.17.2.
+Zephyr SDK version 0.17.2 is already installed at /Users/asakunotomohiro/zephyr-sdk-0.17.2. Using it.
 Zephyr SDK 0.17.2 Setup
 
 Registering Zephyr SDK CMake package ...
@@ -986,29 +978,95 @@ has been added to the user package registry in:
 All done.
 Zephyr SDK 0.17.2 Setup
 
-Installing 'aarch64-zephyr-elf' toolchain ...
-toolchain_macos-aarch64_aarch64 100%[====================================================>]  42.59M  10.3MB/s 時間 4.1s
-
-Installing 'arc64-zephyr-elf' toolchain ...
-toolchain_macos-aarch64_arc64-z 100%[====================================================>]  41.03M  8.76MB/s 時間 4.9s
-
-Installing 'arc-zephyr-elf' toolchain ...
-toolchain_macos-aarch64_arc-zep 100%[====================================================>]  70.29M  8.73MB/s 時間 7.1s
-
-Installing 'arm-zephyr-eabi' toolchain ...
-toolchain_macos-aarch64_arm-zep 100%[====================================================>]  95.29M  13.8MB/s 時間 6.2s
-
-Installing 'microblazeel-zephyr-elf' toolchain ...
-toolchain_macos-aarch64_microbl 100%[====================================================>]  50.20M  9.89MB/s 時間 5.2s
-
 Installing 'mips-zephyr-elf' toolchain ...
-ERROR: Toolchain download failed
-FATAL ERROR: command "/Users/asakunotomohiro/zephyr-sdk-0.17.2/setup.sh -t all -h" failed
+toolchain_macos-aarch64_mips-ze 100%[====================================================>]  43.83M  7.46MB/s 時間 5.5s
+
+Installing 'nios2-zephyr-elf' toolchain ...
+toolchain_macos-aarch64_nios2-z 100%[====================================================>]  43.03M  2.55MB/s 時間 11s
+
+Installing 'riscv64-zephyr-elf' toolchain ...
+toolchain_macos-aarch64_riscv64 100%[====================================================>] 110.16M   620KB/s 時間 1m 49s
+
+Installing 'rx-zephyr-elf' toolchain ...
+toolchain_macos-aarch64_rx-zeph 100%[====================================================>]  75.59M  9.59MB/s 時間 8.7s
+
+Installing 'sparc-zephyr-elf' toolchain ...
+toolchain_macos-aarch64_sparc-z 100%[====================================================>]  52.07M  13.3MB/s 時間 4.3s
+
+Installing 'x86_64-zephyr-elf' toolchain ...
+toolchain_macos-aarch64_x86_64- 100%[====================================================>]  49.10M  11.4MB/s 時間 4.3s
+
+Installing 'xtensa-amd_acp_6_0_adsp_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  37.17M  7.70MB/s 時間 5.0s
+
+Installing 'xtensa-dc233c_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  33.67M  12.4MB/s 時間 2.7s
+
+Installing 'xtensa-espressif_esp32_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  33.87M  8.71MB/s 時間 4.0s
+
+Installing 'xtensa-espressif_esp32s2_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  33.85M  9.98MB/s 時間 3.4s
+
+Installing 'xtensa-espressif_esp32s3_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  34.02M  9.97MB/s 時間 3.4s
+
+Installing 'xtensa-intel_ace15_mtpm_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  34.91M  1.13MB/s 時間 10s
+
+Installing 'xtensa-intel_ace30_ptl_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  34.92M  11.4MB/s 時間 3.1s
+
+Installing 'xtensa-intel_tgl_adsp_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  34.12M  8.14MB/s 時間 4.3s
+
+Installing 'xtensa-mtk_mt8195_adsp_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  34.92M  24.1MB/s 時間 1.4s
+
+Installing 'xtensa-mtk_mt818x_adsp_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  37.18M  10.6MB/s 時間 3.5s
+
+Installing 'xtensa-mtk_mt8196_adsp_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  37.19M  12.3MB/s 時間 3.0s
+
+Installing 'xtensa-mtk_mt8365_adsp_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  35.37M  7.01MB/s 時間 4.5s
+
+Installing 'xtensa-nxp_imx_adsp_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  34.97M  7.39MB/s 時間 4.3s
+
+Installing 'xtensa-nxp_imx8m_adsp_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  34.96M  11.8MB/s 時間 3.0s
+
+Installing 'xtensa-nxp_imx8ulp_adsp_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  35.01M  10.9MB/s 時間 3.2s
+
+Installing 'xtensa-nxp_rt500_adsp_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  34.05M  4.90MB/s 時間 5.4s
+
+Installing 'xtensa-nxp_rt600_adsp_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  35.02M  2.97MB/s 時間 9.9s
+
+Installing 'xtensa-nxp_rt700_hifi1_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  34.17M  9.55MB/s 時間 4.0s
+
+Installing 'xtensa-nxp_rt700_hifi4_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  35.02M   801KB/s 時間 41s
+
+Installing 'xtensa-sample_controller_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  33.68M  8.21MB/s 時間 4.0s
+
+Installing 'xtensa-sample_controller32_zephyr-elf' toolchain ...
+toolchain_macos-aarch64_xtensa- 100%[====================================================>]  33.73M  1.52MB/s 時間 11s
+
+Installing host tools ...
+SKIPPED: macOS host tools are not available yet.
+
+All done.
 (.venv) $ echo $?
-1
+0
 (.venv) $
 ```
-どうすればいい？  
 
 
 <a id="keyboard_kaleidoscope_makesetup"></a>
