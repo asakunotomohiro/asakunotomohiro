@@ -650,9 +650,10 @@ avrdudeとやらがインストールされていないのが原因？
 大本：<https://zmk.dev/>  
 正確には、自分専用に作成したキーマップをキーボードに書き込むつもりだ(重複表現)。  
 
-* 作業手順  
+* 作業手順(keyboardioによる**Kaleidoscope**リポジトリ利用が前提)  
   1. [zmk環境構築(フォーク)](#keyboard_zmk_forks)  
   1. [zmk環境構築(クローン)](#keyboard_zmk_clone)  
+  1. [Kaleidoscopeのzmk環境構築(セットアップ)](#keyboard_zmk_makesetup)  
 
 
 <a id="keyboard_zmk_forks"></a>
@@ -681,8 +682,7 @@ avrdudeとやらがインストールされていないのが原因？
      `git clone git@github:asakunotomohiro/zmk.git`  
 
 * keyboardioによるKaleidoscopeリポジトリのクローン手順(実際には私のアカウントにフォーク済み)。  
-  1. ローカルにクローンする(思ったより時間かかる)。  
-     `git clone git@github:asakunotomohiro/Kaleidoscope.git`  
+  * `git clone git@github:asakunotomohiro/Kaleidoscope.git`  
 
 ```terminal
 $ git clone git@github:asakunotomohiro/Kaleidoscope.git kaleidoscope	←☆ユビキーのPIV利用。
@@ -696,6 +696,142 @@ Receiving objects: 100% (45734/45734), 22.15 MiB | 6.00 MiB/s, done.
 Resolving deltas: 100% (27679/27679), done.
 $ cd kaleidoscope
 ```
+
+
+<a id="keyboard_zmk_makesetup"></a>
+### zmk環境構築(セットアップ)Kaleidoscopeリポジトリ利用前提。
+
+
+```terminal
+$ make setup
+Building in quiet mode. For a lot more information, add 'VERBOSE=1' to the beginning of your call to /Library/Developer/CommandLineTools/usr/bin/make
+Error during build: Platform 'keyboardio:avr' not found: platform not installed
+Platform keyboardio:avr is not found in any known index
+Maybe you need to add a 3rd party URL?
+Config file written to: /Users/asakunotomohiro/study勉強用Githubリポジトリ/kaleidoscope/.arduino/data/arduino-cli.yaml
+Downloading index: package_index.tar.bz2 downloaded
+Downloading index: package_kaleidoscope_devel_index.json downloaded
+Downloading index: package_index.tar.bz2 downloaded
+Downloading index: package_kaleidoscope_devel_index.json downloaded
+Downloading packages...
+arduino:arduinoOTA@1.3.0 downloaded
+arduino:avr-gcc@7.3.0-atmel3.6.1-arduino7 downloaded
+arduino:avrdude@6.3.0-arduino17 downloaded
+arduino:avr@1.8.6 downloaded
+Installing arduino:arduinoOTA@1.3.0...
+Configuring tool....
+arduino:arduinoOTA@1.3.0をインストールしました
+Installing arduino:avr-gcc@7.3.0-atmel3.6.1-arduino7...
+Configuring tool....
+arduino:avr-gcc@7.3.0-atmel3.6.1-arduino7をインストールしました
+Installing arduino:avrdude@6.3.0-arduino17...
+Configuring tool....
+arduino:avrdude@6.3.0-arduino17をインストールしました
+Installing platform arduino:avr@1.8.6...
+Configuring platform....
+Platform arduino:avr@1.8.6 installed
+Tool arduino:avr-gcc@7.3.0-atmel3.6.1-arduino7 already installed
+Tool arduino:avrdude@6.3.0-arduino17 already installed
+Downloading packages...
+keyboardio:avr-tools-only@0.0.1 downloaded
+Installing platform keyboardio:avr-tools-only@0.0.1...
+Configuring platform....
+Platform keyboardio:avr-tools-only@0.0.1 installed
+Downloading packages...
+keyboardio:xpack-arm-none-eabi-gcc@9.3.1-1.3 downloaded
+keyboardio:xpack-openocd@0.11.0-1 downloaded
+keyboardio:dfu-util@0.11.0-arduino3 downloaded
+keyboardio:gd32-tools-only@0.0.1 keyboardio:gd32-tools-only@0.0.1はすでにダウンロードされています
+Installing keyboardio:xpack-arm-none-eabi-gcc@9.3.1-1.3...
+Configuring tool....
+keyboardio:xpack-arm-none-eabi-gcc@9.3.1-1.3をインストールしました
+Installing keyboardio:xpack-openocd@0.11.0-1...
+Configuring tool....
+keyboardio:xpack-openocd@0.11.0-1をインストールしました
+Installing keyboardio:dfu-util@0.11.0-arduino3...
+Configuring tool....
+keyboardio:dfu-util@0.11.0-arduino3をインストールしました
+Installing platform keyboardio:gd32-tools-only@0.0.1...
+Configuring platform....
+Platform keyboardio:gd32-tools-only@0.0.1 installed
+git clone -c core.symlinks=true \
+		--recurse-submodules \
+		--shallow-submodules \
+		--recurse-submodules=':(exclude)avr/bootloaders' \
+		--recurse-submodules=':(exclude)avr/libraries/Kaleidoscope' \
+		https://github.com/keyboardio/Kaleidoscope-Bundle-Keyboardio \
+		/Users/asakunotomohiro/study勉強用Githubリポジトリ/kaleidoscope/.arduino/user/hardware/keyboardio
+Cloning into '/Users/asakunotomohiro/study勉強用Githubリポジトリ/kaleidoscope/.arduino/user/hardware/keyboardio'...
+remote: Enumerating objects: 1333, done.
+remote: Counting objects: 100% (319/319), done.
+remote: Compressing objects: 100% (158/158), done.
+remote: Total 1333 (delta 148), reused 300 (delta 139), pack-reused 1014 (from 1)
+Receiving objects: 100% (1333/1333), 395.29 KiB | 373.00 KiB/s, done.
+Resolving deltas: 100% (798/798), done.
+Submodule 'avr/libraries/Model01-Firmware' (https://github.com/Keyboardio/Model01-Firmware) registered for path 'avr/libraries/Model01-Firmware'
+Cloning into '/Users/asakunotomohiro/study勉強用Githubリポジトリ/kaleidoscope/.arduino/user/hardware/keyboardio/avr/libraries/Model01-Firmware'...
+remote: Enumerating objects: 71, done.
+remote: Counting objects: 100% (71/71), done.
+remote: Compressing objects: 100% (58/58), done.
+remote: Total 71 (delta 34), reused 39 (delta 8), pack-reused 0 (from 0)
+Receiving objects: 100% (71/71), 41.81 KiB | 1.90 MiB/s, done.
+Resolving deltas: 100% (34/34), done.
+Submodule path 'avr/libraries/Model01-Firmware': checked out '9cc38674c04287abb94771a923f96a23eda4bcc0'
+git clone -c core.symlinks=true \
+		--recurse-submodules \
+		--shallow-submodules \
+		--recurse-submodules=':(exclude)libraries/Kaleidoscope' \
+		https://github.com/keyboardio/ArduinoCore-GD32-Keyboardio /Users/asakunotomohiro/study勉強用Githubリポジトリ/kaleidoscope/.arduino/user/hardware/keyboardio/gd32
+Cloning into '/Users/asakunotomohiro/study勉強用Githubリポジトリ/kaleidoscope/.arduino/user/hardware/keyboardio/gd32'...
+remote: Enumerating objects: 6014, done.
+remote: Counting objects: 100% (2067/2067), done.
+remote: Compressing objects: 100% (324/324), done.
+remote: Total 6014 (delta 1868), reused 1743 (delta 1743), pack-reused 3947 (from 1)
+Receiving objects: 100% (6014/6014), 3.51 MiB | 6.74 MiB/s, done.
+Resolving deltas: 100% (3750/3750), done.
+cd /Users/asakunotomohiro/study勉強用Githubリポジトリ/kaleidoscope/.arduino/user/hardware/keyboardio; git pull; \
+		git submodule update --init --recursive
+Already up to date.
+cd /Users/asakunotomohiro/study勉強用Githubリポジトリ/kaleidoscope/.arduino/user/hardware/keyboardio/gd32; git pull; \
+		git submodule update --init --recursive
+Already up to date.
+/Library/Developer/CommandLineTools/usr/bin/make -C /Users/asakunotomohiro/study勉強用Githubリポジトリ/kaleidoscope/.arduino/user/hardware/keyboardio prepare-virtual
+perl -p	-e 's/^(.*?).build.core=arduino:arduino/\1.hide=true\n\1.build.core=keyboardio:arduino/' < avr/boards.txt >virtual/boards.txt
+[ -h virtual/platform.txt ] || ln -s platform-real.txt virtual/platform.txt
+Downloading index: package_index.tar.bz2 downloaded
+Downloading index: package_kaleidoscope_master_index.json downloaded
+Downloading index: package_index.tar.bz2 downloaded
+Downloading index: package_kaleidoscope_master_index.json downloaded
+Downloading packages...
+keyboardio:arm-none-eabi-gcc@9-2019q4 downloaded
+keyboardio:nrfjprog@9.4.0 downloaded
+keyboardio:CMSIS@5.7.0 downloaded
+arduino:openocd@0.11.0-arduino2 downloaded
+keyboardio:nrf52@2025.8.7232800 downloaded
+Installing keyboardio:arm-none-eabi-gcc@9-2019q4...
+Configuring tool....
+keyboardio:arm-none-eabi-gcc@9-2019q4をインストールしました
+Installing keyboardio:nrfjprog@9.4.0...
+Configuring tool....
+keyboardio:nrfjprog@9.4.0をインストールしました
+Installing keyboardio:CMSIS@5.7.0...
+Configuring tool....
+keyboardio:CMSIS@5.7.0をインストールしました
+Installing arduino:openocd@0.11.0-arduino2...
+Configuring tool....
+arduino:openocd@0.11.0-arduino2をインストールしました
+Installing platform keyboardio:nrf52@2025.8.7232800...
+Configuring platform....
+Platform keyboardio:nrf52@2025.8.7232800 installed
+$ echo $?
+0
+$
+```
+
+
+
+
+
 
 
 以上。
