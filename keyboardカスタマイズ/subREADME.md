@@ -11,8 +11,8 @@
 * キーマップの設定種類。  
   * [QMK Firmware](#keyboard_qmk)  
     Planckキーボードで利用している。  
-  * [ZMK Firmware](https://zmk.dev/)  
-    まだ、これに対応したキーボードは持っていない。  
+  * [ZMK Firmware](#keyboard_zmk)  
+    Preonicキーボードで利用したい。  
 
 
 <a id="keyboard_qmk"></a>
@@ -26,11 +26,12 @@
 
 
 <a id="keyboard_qmk_forks"></a>
-### ブランチフォーク
+### qmkブランチフォーク
 大本：<https://github.com/qmk/qmk_firmware>  
 ※Githubにログイン前提。  
 
 * フォーク手順  
+  ※フォークする場合、プルリクエストを送る意思があると判断されるため、行わない場合はリポジトリをzipファイル形式でローカルにダウンロードするのがいいかもしれない。  
   1. ブランチ名の右側に「**Fork**」項目があり、その右側の下向き星印をクリックする。  
      プルダウンが表示されること。  
   1. 新しいフォークを選ぶ。  
@@ -642,6 +643,41 @@ avrdudeとやらがインストールされていないのが原因？
 
 </details>
 
+
+<a id="keyboard_zmk"></a>
+## ZMKによるキーマップ変更方法について。
+私は、ZMKを使い、組み立てたキーボードにキーマップを書き込みたいと思っている。  
+大本：<https://zmk.dev/>  
+正確には、自分専用に作成したキーマップをキーボードに書き込むつもりだ(重複表現)。  
+
+* 作業手順  
+  1. [大本のブランチをフォークする。](#keyboard_qmk_forks)  
+
+
+<a id="keyboard_zmk_forks"></a>
+### zmkブランチフォーク
+大本：<https://github.com/zmkfirmware/zmk/>  
+※Githubにログイン前提。  
+
+* フォーク手順  
+  ※フォークする場合、プルリクエストを送る意思があると判断されるため、行わない場合はリポジトリをzipファイル形式でローカルにダウンロードするのがいいかもしれない。  
+  1. ブランチ名の右側に「**Fork**」項目があり、その右側の下向き星印をクリックする。  
+     プルダウンが表示されること。  
+  1. 新しいフォークを選ぶ。  
+     「**Create a new fork**」をクリックすること。  
+  1. フォーク画面にそれぞれ記入する。  
+     * リポジトリ名を付ける(混乱しないためにも同名が望ましいだろう)。  
+     * 一言説明を付ける(**Description**はオプションだが変更せずにそのままで問題ない)。  
+     * マスターブランチのみコピーを選ぶ(私は**Copy the `master` branch only**にチェックしたが、好みで)。  
+  1. **Create fork**ボタン押下する。  
+     フォークが行われる。  
+
+* クローン手順  
+  1. ローカルにクローンする(思ったより時間かかる)。  
+     `git clone git@github:asakunotomohiro/zmk.git`  
+
+```terminal
+```
 
 以上。
 <!-- vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=markdown expandtab: -->
