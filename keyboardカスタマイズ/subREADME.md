@@ -653,10 +653,11 @@ avrdudeとやらがインストールされていないのが原因？
 * 作業手順(keyboardioによる**Kaleidoscope**リポジトリ利用が前提)  
   * 利用URL：<https://github.com/keyboardio/Kaleidoscope>  
   1. [zmk環境構築(フォーク)](#keyboard_zmk_forks)  
-  1. [zmk環境構築(クローン)](#keyboard_zmk_clone)  
-  1. [Kaleidoscopeの環境構築(セットアップ)](#keyboard_kaleidoscope_makesetup)  
-  1. [Kaleidoscopeの環境構築(コンパイル)](#keyboard_kaleidoscope_makecompile)  
-  1. [Kaleidoscopeの環境構築(焼き付け)](#keyboard_kaleidoscope_makeflash)  
+  1. [Kaleidoscopeのzmk環境構築(クローン)](#keyboard_zmk_clone)  
+  1. [zmkに必須のソフトウェアインストール(ZEPHYRプロジェクトの環境構築)](#keyboard_zmk_dependenceInstall)  
+  1. [Kaleidoscope環境構築(セットアップ)](#keyboard_kaleidoscope_makesetup)  
+  1. [Kaleidoscope環境構築(コンパイル)](#keyboard_kaleidoscope_makecompile)  
+  1. [Kaleidoscope環境構築(焼き付け)](#keyboard_kaleidoscope_makeflash)  
 
 
 <a id="keyboard_zmk_forks"></a>
@@ -681,7 +682,7 @@ avrdudeとやらがインストールされていないのが原因？
 ### zmk環境構築(クローン)。
 
 * zmkリポジトリのクローン手順  
-  * `git clone git@github:asakunotomohiro/zmk.git`  
+  * `git clone https://github.com/keyboardio/keyboardio-preonic-zmk-config.git`  
 
 ```terminal
 $ git clone https://github.com/keyboardio/keyboardio-preonic-zmk-config
@@ -692,7 +693,6 @@ remote: Compressing objects: 100% (10/10), done.
 remote: Total 83 (delta 8), reused 11 (delta 6), pack-reused 67 (from 1)
 Receiving objects: 100% (83/83), 15.00 KiB | 1.50 MiB/s, done.
 Resolving deltas: 100% (21/21), done.
-$
 $ cd keyboardio-preonic-zmk-config
 ```
 
@@ -710,6 +710,429 @@ remote: Total 45734 (delta 179), reused 147 (delta 147), pack-reused 45439 (from
 Receiving objects: 100% (45734/45734), 22.15 MiB | 6.00 MiB/s, done.
 Resolving deltas: 100% (27679/27679), done.
 $ cd kaleidoscope
+```
+
+<a id="keyboard_zmk_dependenceInstall"></a>
+### zmk環境構築(必須ソフトウェアのインストール)
+環境構築が入れ子になっており、大変見づらいのだが、ここの作業は、純粋な[zmk](https://zmk.dev/)に必要なソフトウェアをインストールする。  
+純粋なzmkというが、正確には **[ZEPHYRプロジェクト](https://www.zephyrproject.org/)の[zmk](https://github.com/zmkfirmware/zmk/)というキーボードファームウェアであるため、まずは大本のZEPHYRプロジェクトの環境構築をする**という表現が適切になる。  
+[インストール手順書](https://docs.zephyrproject.org/latest/develop/getting_started/index.html)に従う。  
+
+* 必須ソフトウェア一覧。  
+  * cmake  
+  * ninja  
+  * gperf  
+  * python3  
+  * python-tk  
+  * ccache  
+  * qemu  
+  * dtc  
+  * libmagic  
+  * wget  
+  * openocd  
+  * 一括インストール。  
+    `brew install cmake ninja gperf python3 python-tk ccache qemu dtc libmagic wget openocd`  
+
+```terminal
+brew install cmake ninja gperf python3 python-tk ccache qemu dtc libmagic wget openocd
+
+$ ll -d ~/zephyrproject/
+ls: /Users/asakunotomohiro/zephyrproject/: No such file or directory
+$
+$ brew list | grep 'cmake|ninja|gperf|python3|python-tk|ccache|qemu|dtc|libmagic|wget|openocd'	←☆インストール済みのソフトウェアを確認している(1つもないぞ!?)。
+(standard input):128:wget2
+$
+$ cmake --version
+zsh: command not found: cmake
+$ ninja --version
+zsh: command not found: ninja
+$ gperf --version
+GNU gperf 3.0.3
+Copyright (C) 1989-1998, 2000-2004, 2006-2007 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+Written by Douglas C. Schmidt and Bruno Haible.
+$ python3 --version
+Python 3.13.5
+$ python-tk --version
+zsh: command not found: python-tk
+$ ccache --version
+zsh: command not found: ccache
+$ qemu --version
+zsh: command not found: qemu
+$ dtc --version
+zsh: command not found: dtc
+$ libmagic --version
+zsh: command not found: libmagic
+$ wget --version
+zsh: command not found: wget
+$ openocd --version
+zsh: command not found: openocd
+$ brew install cmake ninja python-tk ccache qemu dtc libmagic wget openocd
+==> Fetching downloads for: cmake, ninja, python-tk@3.13, ccache, qemu, dtc, libmagic, wget and open-ocd
+==> Downloading https://ghcr.io/v2/homebrew/core/cmake/manifests/4.1.0
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/ninja/manifests/1.13.1
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/python-tk/3.13/manifests/3.13.5
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/ccache/manifests/4.11.3_1
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/qemu/manifests/10.0.3
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/dtc/manifests/1.7.2
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/libmagic/manifests/5.46
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/wget/manifests/1.25.0
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/open-ocd/manifests/0.12.0_1
+###################################################################################################################### 100.0%
+==> Fetching cmake
+==> Downloading https://ghcr.io/v2/homebrew/core/cmake/blobs/sha256:bb2ee3355e256efa31d82a907265e646d0d48c49cae5b2edd3b578b55
+###################################################################################################################### 100.0%
+==> Fetching ninja
+==> Downloading https://ghcr.io/v2/homebrew/core/ninja/blobs/sha256:873e06703ff0d22140b1683b6272b65a57a3e87b506b7904ad82b6018
+###################################################################################################################### 100.0%
+==> Fetching dependencies for python-tk@3.13: libtommath and tcl-tk
+==> Downloading https://ghcr.io/v2/homebrew/core/libtommath/manifests/1.3.0
+###################################################################################################################### 100.0%
+==> Fetching libtommath
+==> Downloading https://ghcr.io/v2/homebrew/core/libtommath/blobs/sha256:180de0f47bf4ce7ec3a513db509d368e148b42e50cf310666bf9
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/tcl-tk/manifests/9.0.2-1
+###################################################################################################################### 100.0%
+==> Fetching tcl-tk
+==> Downloading https://ghcr.io/v2/homebrew/core/tcl-tk/blobs/sha256:d3ad9d348307b2cbee9008df4f402f52e97e3fd77b67dc790a0f4137
+###################################################################################################################### 100.0%
+==> Fetching python-tk@3.13
+==> Downloading https://ghcr.io/v2/homebrew/core/python-tk/3.13/blobs/sha256:83547b1424b6a70e116cb761800b4502898ea8be846d3ef8
+###################################################################################################################### 100.0%
+==> Fetching dependencies for ccache: blake3, fmt, hiredis and xxhash
+==> Downloading https://ghcr.io/v2/homebrew/core/blake3/manifests/1.8.2
+###################################################################################################################### 100.0%
+==> Fetching blake3
+==> Downloading https://ghcr.io/v2/homebrew/core/blake3/blobs/sha256:601904a1b1f08581bc60847875b444ccd2c23f11aa68acb8d635ae57
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/fmt/manifests/11.2.0
+###################################################################################################################### 100.0%
+==> Fetching fmt
+==> Downloading https://ghcr.io/v2/homebrew/core/fmt/blobs/sha256:2993c31d6b043978465fb9c81571acb7742b064e7da1757d894cde11d38
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/hiredis/manifests/1.3.0
+###################################################################################################################### 100.0%
+==> Fetching hiredis
+==> Downloading https://ghcr.io/v2/homebrew/core/hiredis/blobs/sha256:d3bb6a7fd40584c74321d404d0c459f11e3d612c329a5f95367c372
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/xxhash/manifests/0.8.3
+###################################################################################################################### 100.0%
+==> Fetching xxhash
+==> Downloading https://ghcr.io/v2/homebrew/core/xxhash/blobs/sha256:89bd0369c7033c364428cf03daad6f58ca5e5defd8dc585b8f0bc6a1
+###################################################################################################################### 100.0%
+==> Fetching ccache
+==> Downloading https://ghcr.io/v2/homebrew/core/ccache/blobs/sha256:e99e59f16c682d93fe0b9b5c7681cdce749f0b90291108fa74edcad5
+###################################################################################################################### 100.0%
+==> Fetching dependencies for qemu: gettext, capstone, dtc, unbound, gnutls, libpng, libslirp, libssh, ncurses, pixman, snappy and vde
+==> Downloading https://ghcr.io/v2/homebrew/core/gettext/manifests/0.26
+###################################################################################################################### 100.0%
+==> Fetching gettext
+==> Downloading https://ghcr.io/v2/homebrew/core/gettext/blobs/sha256:b25ac1e62443f8f79eadc3dadf6d3af954d4cbc33a0577fc626aa0c
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/capstone/manifests/5.0.6
+###################################################################################################################### 100.0%
+==> Fetching capstone
+==> Downloading https://ghcr.io/v2/homebrew/core/capstone/blobs/sha256:eb410c79448b4cb73f7b34ad6fd733d60c493d0f884be84ec40cef
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/dtc/manifests/1.7.2
+Already downloaded: /Users/asakunotomohiro/Library/Caches/Homebrew/downloads/ed84da36a88c21945d4e425f140280305e493c750a27bc01887a737260f06105--dtc-1.7.2.bottle_manifest.json
+==> Fetching dtc
+==> Downloading https://ghcr.io/v2/homebrew/core/dtc/blobs/sha256:4b99efbc9d6522d1237038a22fc3417fa282d979e94db58a783a4b0ef93
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/unbound/manifests/1.23.1
+###################################################################################################################### 100.0%
+==> Fetching unbound
+==> Downloading https://ghcr.io/v2/homebrew/core/unbound/blobs/sha256:e11348122c286c37c6264313f202dc3775c26ed15f657dc22846dcb
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/gnutls/manifests/3.8.10
+###################################################################################################################### 100.0%
+==> Fetching gnutls
+==> Downloading https://ghcr.io/v2/homebrew/core/gnutls/blobs/sha256:62b817f56075b97caddec5777728d0851de6d126a12458914e4a90f6
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/libpng/manifests/1.6.50
+###################################################################################################################### 100.0%
+==> Fetching libpng
+==> Downloading https://ghcr.io/v2/homebrew/core/libpng/blobs/sha256:0e84944536d6bf2c7cfd393a4576acf5c0ced03992d156685a7f83c7
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/libslirp/manifests/4.9.1
+###################################################################################################################### 100.0%
+==> Fetching libslirp
+==> Downloading https://ghcr.io/v2/homebrew/core/libslirp/blobs/sha256:12a9e671b10f09a59a51c9eb9010baa5d5a787f8404ff7a3ed7094
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/libssh/manifests/0.11.2
+###################################################################################################################### 100.0%
+==> Fetching libssh
+==> Downloading https://ghcr.io/v2/homebrew/core/libssh/blobs/sha256:8f9af47712038dc23da1618d4a90e73e39f167bbc971a77b1c838445
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/ncurses/manifests/6.5
+###################################################################################################################### 100.0%
+==> Fetching ncurses
+==> Downloading https://ghcr.io/v2/homebrew/core/ncurses/blobs/sha256:4a529cb864994c26766c55ae8e506297523b36319e0f5f5af0faf82
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/pixman/manifests/0.46.4
+###################################################################################################################### 100.0%
+==> Fetching pixman
+==> Downloading https://ghcr.io/v2/homebrew/core/pixman/blobs/sha256:47c77f5ccc98501480075a102c991846fe45743d10aa6ae9618b0e1c
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/snappy/manifests/1.2.2
+###################################################################################################################### 100.0%
+==> Fetching snappy
+==> Downloading https://ghcr.io/v2/homebrew/core/snappy/blobs/sha256:326d8c9a73e0990a43fefe96d2e29355fcd6f42906710017bd1a3baf
+###################################################################################################################### 100.0%
+==> Downloading https://ghcr.io/v2/homebrew/core/vde/manifests/2.3.3
+###################################################################################################################### 100.0%
+==> Fetching vde
+==> Downloading https://ghcr.io/v2/homebrew/core/vde/blobs/sha256:1e3ffe05a0f354b3909f74d3374fc036156c438147f5ac8dd34a8f74707
+###################################################################################################################### 100.0%
+==> Fetching qemu
+==> Downloading https://ghcr.io/v2/homebrew/core/qemu/blobs/sha256:96b93973c0525c02ec320fd8eb68e025df78e163a61a123cccc0e36fb6
+###################################################################################################################### 100.0%
+==> Fetching libmagic
+==> Downloading https://ghcr.io/v2/homebrew/core/libmagic/blobs/sha256:72bb18819cf63d14cdc3c830d586bd93e542f5cf2cdbbc579bfcd5
+###################################################################################################################### 100.0%
+==> Fetching wget
+==> Downloading https://ghcr.io/v2/homebrew/core/wget/blobs/sha256:a93dd95c5d63036e026b526e000d33fae7fb44d9a8fda5afc89bff1124
+###################################################################################################################### 100.0%
+==> Fetching open-ocd
+==> Downloading https://ghcr.io/v2/homebrew/core/open-ocd/blobs/sha256:68476caa858a611c3026458d2d00620c5b9eddcdcf63f6d36e06ca
+###################################################################################################################### 100.0%
+==> Pouring cmake--4.1.0.arm64_sequoia.bottle.tar.gz
+==> Caveats
+To install the CMake documentation, run:
+  brew install cmake-docs
+==> Summary
+🍺  /opt/homebrew/Cellar/cmake/4.1.0: 3,913 files, 58.6MB
+==> Running `brew cleanup cmake`...
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Pouring ninja--1.13.1.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/ninja/1.13.1: 10 files, 439.7KB
+==> Running `brew cleanup ninja`...
+==> Installing dependencies for python-tk@3.13: libtommath and tcl-tk
+==> Installing python-tk@3.13 dependency: libtommath
+==> Downloading https://ghcr.io/v2/homebrew/core/libtommath/manifests/1.3.0
+Already downloaded: /Users/asakunotomohiro/Library/Caches/Homebrew/downloads/ef0348de57a0a05db93896c0262f3ca870cb09716b9ece7572affab5e7e52423--libtommath-1.3.0.bottle_manifest.json
+==> Pouring libtommath--1.3.0.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libtommath/1.3.0: 12 files, 530.6KB
+==> Installing python-tk@3.13 dependency: tcl-tk
+==> Downloading https://ghcr.io/v2/homebrew/core/tcl-tk/manifests/9.0.2-1
+Already downloaded: /Users/asakunotomohiro/Library/Caches/Homebrew/downloads/b0ce47aefec3fd44267564e91c062f7927484013add3b4a5c0a8867696afd355--tcl-tk-9.0.2-1.bottle_manifest.json
+==> Pouring tcl-tk--9.0.2.arm64_sequoia.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/tcl-tk/9.0.2: 3,157 files, 38.1MB
+==> Installing python-tk@3.13
+==> Pouring python-tk@3.13--3.13.5.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/python-tk@3.13/3.13.5: 6 files, 160.9KB
+==> Running `brew cleanup python-tk@3.13`...
+==> Installing dependencies for ccache: blake3, fmt, hiredis and xxhash
+==> Installing ccache dependency: blake3
+==> Downloading https://ghcr.io/v2/homebrew/core/blake3/manifests/1.8.2
+Already downloaded: /Users/asakunotomohiro/Library/Caches/Homebrew/downloads/fd8aa2201dffd4a0db6644c9eff70b8c0d1a0a643ed362fc54f77d3a80fd3478--blake3-1.8.2.bottle_manifest.json
+==> Pouring blake3--1.8.2.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/blake3/1.8.2: 13 files, 94.8KB
+==> Installing ccache dependency: fmt
+==> Downloading https://ghcr.io/v2/homebrew/core/fmt/manifests/11.2.0
+Already downloaded: /Users/asakunotomohiro/Library/Caches/Homebrew/downloads/b2b745c1a4876928bc7e18761de1d83662c2e4a5ac992f8f059579850db6fb36--fmt-11.2.0.bottle_manifest.json
+==> Pouring fmt--11.2.0.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/fmt/11.2.0: 29 files, 1MB
+==> Installing ccache dependency: hiredis
+==> Downloading https://ghcr.io/v2/homebrew/core/hiredis/manifests/1.3.0
+Already downloaded: /Users/asakunotomohiro/Library/Caches/Homebrew/downloads/3b794b72d22c70fbaa25fdada9fa1613da0c754151bdbd9118fb9008b989a1c8--hiredis-1.3.0.bottle_manifest.json
+==> Pouring hiredis--1.3.0.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/hiredis/1.3.0: 53 files, 476KB
+==> Installing ccache dependency: xxhash
+==> Downloading https://ghcr.io/v2/homebrew/core/xxhash/manifests/0.8.3
+Already downloaded: /Users/asakunotomohiro/Library/Caches/Homebrew/downloads/50d7a45c8aca7a38ebe38c4b8fb63fa7404dc4c360092f1e301c275fcc585cf0--xxhash-0.8.3.bottle_manifest.json
+==> Pouring xxhash--0.8.3.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/xxhash/0.8.3: 28 files, 544.0KB
+==> Installing ccache
+==> Pouring ccache--4.11.3_1.arm64_sequoia.bottle.tar.gz
+==> Caveats
+To install symlinks for compilers that will automatically use
+ccache, prepend this directory to your PATH:
+  /opt/homebrew/opt/ccache/libexec
+
+If this is an upgrade and you have previously added the symlinks to
+your PATH, you may need to modify it to the path specified above so
+it points to the current version.
+
+NOTE: ccache can prevent some software from compiling.
+ALSO NOTE: The brew command, by design, will never use ccache.
+==> Summary
+🍺  /opt/homebrew/Cellar/ccache/4.11.3_1: 85 files, 1.4MB
+==> Running `brew cleanup ccache`...
+==> Installing dependencies for qemu: gettext, capstone, dtc, unbound, gnutls, libpng, libslirp, libssh, ncurses, pixman, snappy and vde
+==> Installing qemu dependency: gettext
+==> Downloading https://ghcr.io/v2/homebrew/core/gettext/manifests/0.26
+Already downloaded: /Users/asakunotomohiro/Library/Caches/Homebrew/downloads/d28158ffec04fae757cdbeb46750e8e2ed43b7b17ada49d72a5bda2cff4cd6ed--gettext-0.26.bottle_manifest.json
+==> Pouring gettext--0.26.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/gettext/0.26: 2,428 files, 28.2MB
+==> Installing qemu dependency: capstone
+==> Downloading https://ghcr.io/v2/homebrew/core/capstone/manifests/5.0.6
+Already downloaded: /Users/asakunotomohiro/Library/Caches/Homebrew/downloads/e37f1aeaac48c7927bf63b0f77f747803f569a0d7001d01cc360d43059a32b53--capstone-5.0.6.bottle_manifest.json
+==> Pouring capstone--5.0.6.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/capstone/5.0.6: 31 files, 22.4MB
+==> Installing qemu dependency: dtc
+==> Downloading https://ghcr.io/v2/homebrew/core/dtc/manifests/1.7.2
+Already downloaded: /Users/asakunotomohiro/Library/Caches/Homebrew/downloads/ed84da36a88c21945d4e425f140280305e493c750a27bc01887a737260f06105--dtc-1.7.2.bottle_manifest.json
+==> Pouring dtc--1.7.2.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/dtc/1.7.2: 19 files, 627KB
+==> Installing qemu dependency: unbound
+==> Downloading https://ghcr.io/v2/homebrew/core/unbound/manifests/1.23.1
+Already downloaded: /Users/asakunotomohiro/Library/Caches/Homebrew/downloads/eb9c80f241ee2769d09d033722855010c47e89366271236c043bdf4ce27b87e6--unbound-1.23.1.bottle_manifest.json
+==> Pouring unbound--1.23.1.arm64_sequoia.bottle.tar.gz
+==> Downloading https://formulae.brew.sh/api/formula.jws.json
+🍺  /opt/homebrew/Cellar/unbound/1.23.1: 59 files, 6.2MB
+==> Installing qemu dependency: gnutls
+==> Downloading https://ghcr.io/v2/homebrew/core/gnutls/manifests/3.8.10
+Already downloaded: /Users/asakunotomohiro/Library/Caches/Homebrew/downloads/c898467b88b87dd70e27cf5320bf2eac03bb12867d2741112463128d3af1f639--gnutls-3.8.10.bottle_manifest.json
+==> Pouring gnutls--3.8.10.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/gnutls/3.8.10: 1,296 files, 11.5MB
+==> Installing qemu dependency: libpng
+==> Downloading https://ghcr.io/v2/homebrew/core/libpng/manifests/1.6.50
+Already downloaded: /Users/asakunotomohiro/Library/Caches/Homebrew/downloads/2f04a12c6ccd384325ef3d025d3e5e42fe9cfc1e07c01cd9dd48ad9b57affc4b--libpng-1.6.50.bottle_manifest.json
+==> Pouring libpng--1.6.50.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libpng/1.6.50: 28 files, 1.3MB
+==> Installing qemu dependency: libslirp
+==> Downloading https://ghcr.io/v2/homebrew/core/libslirp/manifests/4.9.1
+Already downloaded: /Users/asakunotomohiro/Library/Caches/Homebrew/downloads/26c6da5c12d5f11ca5b8e2bb40dce3760c180c0e64c5bb6fb4ba4f31ad3c8e63--libslirp-4.9.1.bottle_manifest.json
+==> Pouring libslirp--4.9.1.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libslirp/4.9.1: 12 files, 431.6KB
+==> Installing qemu dependency: libssh
+==> Downloading https://ghcr.io/v2/homebrew/core/libssh/manifests/0.11.2
+Already downloaded: /Users/asakunotomohiro/Library/Caches/Homebrew/downloads/a33d28fa74a9f8f84cf3be90fbe018cd47f2a170a0c6670b79fae9b3308de923--libssh-0.11.2.bottle_manifest.json
+==> Pouring libssh--0.11.2.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libssh/0.11.2: 25 files, 1.5MB
+==> Installing qemu dependency: ncurses
+==> Downloading https://ghcr.io/v2/homebrew/core/ncurses/manifests/6.5
+Already downloaded: /Users/asakunotomohiro/Library/Caches/Homebrew/downloads/b2f8ce4e08b15832435170efd265346225ee388d5baab3d5c50e3a77c5673b5a--ncurses-6.5.bottle_manifest.json
+==> Pouring ncurses--6.5.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/ncurses/6.5: 4,052 files, 9.9MB
+==> Installing qemu dependency: pixman
+==> Downloading https://ghcr.io/v2/homebrew/core/pixman/manifests/0.46.4
+Already downloaded: /Users/asakunotomohiro/Library/Caches/Homebrew/downloads/46f8ebb55ee93ac9c441b90114c800d1281ac1ac5e72933697bf6f3df5b42cfd--pixman-0.46.4.bottle_manifest.json
+==> Pouring pixman--0.46.4.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/pixman/0.46.4: 10 files, 688KB
+==> Installing qemu dependency: snappy
+==> Downloading https://ghcr.io/v2/homebrew/core/snappy/manifests/1.2.2
+Already downloaded: /Users/asakunotomohiro/Library/Caches/Homebrew/downloads/df557ce14572532f881fab983b2733f9309e751f8eb27fed71262a67f828c09d--snappy-1.2.2.bottle_manifest.json
+==> Pouring snappy--1.2.2.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/snappy/1.2.2: 19 files, 174.2KB
+==> Installing qemu dependency: vde
+==> Downloading https://ghcr.io/v2/homebrew/core/vde/manifests/2.3.3
+Already downloaded: /Users/asakunotomohiro/Library/Caches/Homebrew/downloads/4e9503141162571c2cd21e89a9e61f524a7403ffe5ffe269f4a39ce5aef9f210--vde-2.3.3.bottle_manifest.json
+==> Pouring vde--2.3.3.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/vde/2.3.3: 67 files, 1.3MB
+==> Installing qemu
+==> Pouring qemu--10.0.3.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/qemu/10.0.3: 169 files, 681.8MB
+==> Running `brew cleanup qemu`...
+==> Running `brew cleanup dtc`...
+==> Pouring libmagic--5.46.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libmagic/5.46: 360 files, 12.1MB
+==> Running `brew cleanup libmagic`...
+==> Pouring wget--1.25.0.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/wget/1.25.0: 92 files, 4.5MB
+==> Running `brew cleanup wget`...
+==> Pouring open-ocd--0.12.0_1.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/open-ocd/0.12.0_1: 907 files, 7.3MB
+==> Running `brew cleanup open-ocd`...
+==> No outdated dependents to upgrade!
+==> Caveats
+Emacs Lisp files have been installed to:
+  /opt/homebrew/share/emacs/site-lisp/cmake
+zsh completions have been installed to:
+  /opt/homebrew/share/zsh/site-functions
+==> cmake
+To install the CMake documentation, run:
+  brew install cmake-docs
+==> ccache
+To install symlinks for compilers that will automatically use
+ccache, prepend this directory to your PATH:
+  /opt/homebrew/opt/ccache/libexec
+
+If this is an upgrade and you have previously added the symlinks to
+your PATH, you may need to modify it to the path specified above so
+it points to the current version.
+
+NOTE: ccache can prevent some software from compiling.
+ALSO NOTE: The brew command, by design, will never use ccache.
+$ echo $?
+0
+$ ll -d ~/zephyrproject/
+ls: /Users/asakunotomohiro/zephyrproject/: No such file or directory
+$
+$ cmake --version
+cmake version 4.1.0
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+$ ninja --version
+1.13.1
+$ python-tk --version
+zsh: command not found: python-tk
+$ ccache --version
+ccache version 4.11.3
+Features: file-storage http-storage redis+unix-storage redis-storage
+
+Copyright (C) 2002-2007 Andrew Tridgell
+Copyright (C) 2009-2025 Joel Rosdahl and other contributors
+
+See <https://ccache.dev/credits.html> for a complete list of contributors.
+
+This program is free software; you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation; either version 3 of the License, or (at your option) any later
+version.
+$ qemu --version	←☆インストール問題なくできているが？
+zsh: command not found: qemu
+$ dtc --version
+Version: DTC 1.7.2
+$ libmagic --version	←☆インストール問題なくできているが？
+zsh: command not found: libmagic
+$ wget --version
+GNU Wget 1.25.0 built on darwin24.1.0.
+
+-cares +digest -gpgme +https +ipv6 +iri +large-file -metalink +nls 
++ntlm +opie -psl +ssl/openssl 
+
+Wgetrc: 
+    /opt/homebrew/etc/wgetrc (system)
+ロケール: 
+    /opt/homebrew/Cellar/wget/1.25.0/share/locale 
+コンパイル: 
+    clang -DHAVE_CONFIG_H -DSYSTEM_WGETRC="/opt/homebrew/etc/wgetrc" 
+    -DLOCALEDIR="/opt/homebrew/Cellar/wget/1.25.0/share/locale" -I. 
+    -I../lib -I../lib -I/opt/homebrew/opt/openssl@3/include 
+    -I/opt/homebrew/Cellar/libidn2/2.3.7/include -DNDEBUG -g -O2 
+リンク: 
+    clang -I/opt/homebrew/Cellar/libidn2/2.3.7/include -DNDEBUG -g -O2 
+    -L/opt/homebrew/Cellar/libidn2/2.3.7/lib -lidn2 
+    -L/opt/homebrew/opt/openssl@3/lib -lssl -lcrypto -ldl -lz 
+    ../lib/libgnu.a -liconv -lintl -Wl,-framework -Wl,CoreFoundation 
+    -Wl,-framework -Wl,CoreServices -lunistring 
+
+Copyright (C) 2015 Free Software Foundation, Inc.
+ライセンス GPLv3+: GNU GPL バージョン 3 あるいはそれ以降のバージョン
+<http://www.gnu.org/licenses/gpl.html>.
+このソフトウェアはフリーソフトウェアです。自由に変更、再配布ができます。
+法律が許すかぎり、全くの無保証です。
+
+Hrvoje Niksic <hniksic@xemacs.org> によって書かれました。
+バグ報告や質問は<bug-wget@gnu.org>へ
+$ openocd --version
+Open On-Chip Debugger 0.12.0
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+$
 ```
 
 
