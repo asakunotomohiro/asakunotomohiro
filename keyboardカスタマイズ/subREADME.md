@@ -654,9 +654,9 @@ avrdudeとやらがインストールされていないのが原因？
   * 利用URL：<https://github.com/keyboardio/Kaleidoscope>  
   1. [zmk環境構築(フォーク)](#keyboard_zmk_forks)  
   1. [zmk環境構築(クローン)](#keyboard_zmk_clone)  
-  1. [Kaleidoscopeのzmk環境構築(セットアップ)](#keyboard_zmk_makesetup)  
-  1. [Kaleidoscopeのzmk環境構築(コンパイル)](#keyboard_zmk_makecompile)  
-  1. [Kaleidoscopeのzmk環境構築(焼き付け)](#keyboard_zmk_makeflash)  
+  1. [Kaleidoscopeの環境構築(セットアップ)](#keyboard_kaleidoscope_makesetup)  
+  1. [Kaleidoscopeの環境構築(コンパイル)](#keyboard_kaleidoscope_makecompile)  
+  1. [Kaleidoscopeの環境構築(焼き付け)](#keyboard_kaleidoscope_makeflash)  
 
 
 <a id="keyboard_zmk_forks"></a>
@@ -713,8 +713,8 @@ $ cd kaleidoscope
 ```
 
 
-<a id="keyboard_zmk_makesetup"></a>
-### zmk環境構築(セットアップ)Kaleidoscopeリポジトリ利用前提。
+<a id="keyboard_kaleidoscope_makesetup"></a>
+### Kaleidoscope環境構築(セットアップ)
 何のための作業なのかわからないが、公式では、コンパイラツールチェイン(?)・arduino-cli・プラットフォームサポートのためにやるようだ。  
 
 
@@ -745,8 +745,8 @@ $
 ```
 
 
-<a id="keyboard_zmk_makecompile"></a>
-### zmk環境構築(コンパイル)Kaleidoscopeリポジトリ利用前提。
+<a id="keyboard_kaleidoscope_makecompile"></a>
+### Kaleidoscope環境構築(コンパイル)
 ファームウェアのコンパイル実施。  
 
 ```terminal
@@ -782,8 +782,8 @@ $
 ```
 
 
-<a id="keyboard_zmk_makeflash"></a>
-### zmk環境構築(フラッシュ)Kaleidoscopeリポジトリ利用前提。
+<a id="keyboard_kaleidoscope_makeflash"></a>
+### Kaleidoscope環境構築(フラッシュ)
 上記でコンパイルしたhexファイルを焼き付ける(ファームウェアのインストール)。  
 
 ```terminal
