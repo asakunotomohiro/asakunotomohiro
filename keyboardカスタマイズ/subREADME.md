@@ -681,10 +681,22 @@ avrdudeとやらがインストールされていないのが原因？
 ### zmk環境構築(クローン)。
 
 * zmkリポジトリのクローン手順  
-  1. ローカルにクローンする(思ったより時間かかる)。  
-     `git clone git@github:asakunotomohiro/zmk.git`  
+  * `git clone git@github:asakunotomohiro/zmk.git`  
 
-* keyboardioによるKaleidoscopeリポジトリのクローン手順(実際には私のアカウントにフォーク済み)。  
+```terminal
+$ git clone https://github.com/keyboardio/keyboardio-preonic-zmk-config
+Cloning into 'keyboardio-preonic-zmk-config'...
+remote: Enumerating objects: 83, done.
+remote: Counting objects: 100% (16/16), done.
+remote: Compressing objects: 100% (10/10), done.
+remote: Total 83 (delta 8), reused 11 (delta 6), pack-reused 67 (from 1)
+Receiving objects: 100% (83/83), 15.00 KiB | 1.50 MiB/s, done.
+Resolving deltas: 100% (21/21), done.
+$
+$ cd keyboardio-preonic-zmk-config
+```
+
+* keyboardioによるKaleidoscopeリポジトリのクローン手順(私のアカウントにフォーク済み)。  
   * `git clone git@github:asakunotomohiro/Kaleidoscope.git`  
 
 ```terminal
