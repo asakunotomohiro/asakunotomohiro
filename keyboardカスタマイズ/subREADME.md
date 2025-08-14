@@ -935,18 +935,6 @@ Collecting pyelftools>=0.29 (from -r /Users/asakunotomohiro/zephyrproject/zephyr
 　　　・
 　　　・
 　　　・
-  Created wheel for sh: filename=sh-1.14.3-py2.py3-none-any.whl size=39725 sha256=21a303aec10e4e5d496f7ac173e18e717c6300852afbef76bec8ff1240635317
-  Stored in directory: /Users/asakunotomohiro/Library/Caches/pip/wheels/f2/32/10/87b15c1764fc6841056de83c9b36443c568503d4b4762b32d6
-  Building wheel for esptool (pyproject.toml) ... done
-  Created wheel for esptool: filename=esptool-5.0.2-py3-none-any.whl size=464825 sha256=ef0daf20b9f5d82814277fb05875d7de8a472538f9e00a9ab4926a108f9383aa
-  Stored in directory: /Users/asakunotomohiro/Library/Caches/pip/wheels/c9/c0/10/5b2bbe9db921af1833ae7b1f955d07b39b4ff1c7aff484af1f
-Successfully built crcmod hexdump spsdk-mcu-link spsdk-pyocd capstone intervaltree reuse cbor sh esptool
-Installing collected packages: wcwidth, unidiff, t61codec, sortedcontainers, sly, sh, reedsolo, pyserial, pyelftools, polib, ply, intelhex, hexdump, fastjsonschema, crcmod, clang-format, cbor, boolean.py, bitarray, asn1crypto, appdirs, zipp, xmltodict, x690, wrapt, vermin, urllib3, uritools, typing-extensions, tqdm, tomlkit, tabulate, smmap, setuptools, semver, semantic-version, ruff, regex, pyusb, python-magic, pyparsing, pyjwt, pygments, pycparser, pyasn1, psutil, protobuf, prettytable, pluggy, platformdirs, Pillow, patool, pathspec, packaging, oscrypto, natsort, mypy_extensions, mdurl, mccabe, MarkupSafe, lxml, lpc_checksum, license-expression, libusbsio, lark, junitparser, isort, intervaltree, iniconfig, importlib-resources, idna, humanfriendly, grpcio, graphviz, filelock, dill, deepmerge, coverage, colorlog, click, charset_normalizer, chardet, certifi, cbor2, capstone, bitstring, beartype, attrs, astroid, argparse_addons, anytree, yamllint, wasmtime, sphinx-lint, setuptools-scm, requests, rdflib, python-debian, python-can, pytest, pylint, pylink-square, mypy, markdown-it-py, libusb_package, Jinja2, importlib-metadata, hidapi, grpcio-tools, gitdb, click-option-group, click-command-tree, cffi, bincopy, binaryornot, arrow, spsdk-mcu-link, spdx-tools, rich, reuse, pynacl, libuuu, junit2html, gitpython, gitlint-core, gcovr, cryptography, cmsis-pack-manager, canopen, rich_click, pyocd, imgtool, spsdk-pyocd, PyGithub, gitlint, esptool, spsdk
-  Attempting uninstall: packaging
-    Found existing installation: packaging 25.0
-    Uninstalling packaging-25.0:
-      Successfully uninstalled packaging-25.0
-Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.2 Pillow-11.3.0 PyGithub-2.7.0 anytree-2.13.0 appdirs-1.4.4 argparse_addons-0.12.0 arrow-1.2.3 asn1crypto-1.5.1 astroid-3.3.11 attrs-25.3.0 beartype-0.21.0 binaryornot-0.4.4 bincopy-20.1.0 bitarray-3.6.0 bitstring-4.3.1 boolean.py-5.0 canopen-2.4.1 capstone-4.0.2 cbor-1.0.0 cbor2-5.6.5 certifi-2025.8.3 cffi-1.17.1 chardet-5.2.0 charset_normalizer-3.4.3 clang-format-20.1.8 click-8.1.3 click-command-tree-1.2.0 click-option-group-0.5.7 cmsis-pack-manager-0.6.0 colorlog-6.9.0 coverage-7.10.3 crcmod-1.7 cryptography-44.0.3 deepmerge-2.0 dill-0.4.0 esptool-5.0.2 fastjsonschema-2.21.1 filelock-3.17.0 gcovr-8.3 gitdb-4.0.12 gitlint-0.19.1 gitlint-core-0.19.1 gitpython-3.1.45 graphviz-0.21 grpcio-1.74.0 grpcio-tools-1.68.0 hexdump-3.3 hidapi-0.14.0.post4 humanfriendly-10.0 idna-3.10 imgtool-2.2.0 importlib-metadata-6.11.0 importlib-resources-6.5.2 iniconfig-2.1.0 intelhex-2.3.0 intervaltree-3.1.0 isort-6.0.1 junit2html-31.0.2 junitparser-4.0.2 lark-1.2.2 libusb_package-1.0.26.3 libusbsio-2.1.13 libuuu-1.5.220 license-expression-30.4.4 lpc_checksum-3.0.0 lxml-6.0.0 markdown-it-py-4.0.0 mccabe-0.7.0 mdurl-0.1.2 mypy-1.17.1 mypy_extensions-1.1.0 natsort-8.4.0 oscrypto-1.3.0 packaging-24.2 pathspec-0.12.1 patool-4.0.1 platformdirs-4.3.8 pluggy-1.6.0 ply-3.11 polib-1.2.0 prettytable-3.14.0 protobuf-5.29.5 psutil-7.0.0 pyasn1-0.6.1 pycparser-2.22 pyelftools-0.32 pygments-2.19.2 pyjwt-2.10.1 pylink-square-1.6.0 pylint-3.3.8 pynacl-1.5.0 pyocd-0.36.0 pyparsing-3.2.3 pyserial-3.5 pytest-8.4.1 python-can-4.6.0 python-debian-1.0.1 python-magic-0.4.27 pyusb-1.2.1 rdflib-7.1.4 reedsolo-1.7.0 regex-2025.7.34 requests-2.32.4 reuse-5.0.2 rich-14.1.0 rich_click-1.8.9 ruff-0.11.11 semantic-version-2.10.0 semver-3.0.4 setuptools-80.9.0 setuptools-scm-8.1.0 sh-1.14.3 sly-0.5 smmap-5.0.2 sortedcontainers-2.4.0 spdx-tools-0.8.3 sphinx-lint-1.0.0 spsdk-2.6.0 spsdk-mcu-link-0.6.5 spsdk-pyocd-0.3.2 t61codec-1.0.1 tabulate-0.9.0 tomlkit-0.13.3 tqdm-4.67.1 typing-extensions-4.12.2 unidiff-0.7.5 uritools-5.0.0 urllib3-2.5.0 vermin-1.6.0 wasmtime-24.0.0 wcwidth-0.2.13 wrapt-1.17.2 x690-1.0.0.post1 xmltodict-0.14.2 yamllint-1.37.1 zipp-3.23.0
 
 [notice] A new release of pip is available: 25.1.1 -> 25.2
 [notice] To update, run: pip install --upgrade pip
@@ -1164,6 +1152,7 @@ zmkでビルドする方法は諦める。
 <a id="keyboard_kaleidoscope_makesetup"></a>
 ### Kaleidoscope環境構築(セットアップ)
 何のための作業なのかわからないが、公式では、コンパイラツールチェーン(?)・arduino-cli・プラットフォームサポートのためにやるようだ。  
+Arduinoを導入するためなのだろう・・・別でインストールさせればいいように思うが、なぜキーマップ変更作業の一部に組み込んでいるのだろう。  
 
 
 ```terminal
@@ -1237,9 +1226,9 @@ $
 
 ```terminal
 $ make flash
-Using Kaleidoscope from /Users/study勉強用Githubリポジトリ/keyboardio-preonic-zmk-config/
+Using Kaleidoscope from /Users/study勉強用Githubリポジトリ/kaleidoscope/
 Building in quiet mode. For a lot more information, add 'VERBOSE=1' to the beginning of your call to /Library/Developer/CommandLineTools/usr/bin/make
-/Users/study勉強用Githubリポジトリ/keyboardio-preonic-zmk-config/.arduino/data/packages/keyboardio/hardware/nrf52/2025.8.7232800/tools/uf2conv/uf2conv.py:177: SyntaxWarning: invalid escape sequence '\s'
+/Users/study勉強用Githubリポジトリ/kaleidoscope/.arduino/data/packages/keyboardio/hardware/nrf52/2025.8.7232800/tools/uf2conv/uf2conv.py:177: SyntaxWarning: invalid escape sequence '\s'
   words = re.split('\s+', line)
 Firmware build at /var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T//kaleidoscope-asakunotomohiro/output/858009756-Preonic.ino/Preonic-v1.99.9-238-g1f8a9a-dirty.hex
 If your keyboard needs you to do something to put it in flashing mode, do that now.
@@ -1272,17 +1261,26 @@ $ tarview /private/var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T/kaleidoscope-
 -rw-r--r--  0 0      0         470  8 14 19:27 manifest.json
 $
 ```
-いつまでたっても書き込めない。  
-キーマップ変更用ファイルを間違えたと思ったが、そんなこともなかった。  
-<https://chrysalis.keyboard.io/>で**Preonic.ino.zip**ファイルを読み込ませたが焼き付けなかった。  
-書き込みに成功しているのだが、なぜか書き込めていない。  
-なぜだ!?  
+~~いつまでたっても書き込めない~~。  
+~~キーマップ変更用ファイルを間違えたと思ったが、そんなこともなかった~~。  
+~~<https://chrysalis.keyboard.io/>で**Preonic.ino.zip**ファイルを読み込ませたが焼き付けなかった~~。  
+~~書き込みに成功しているのだが、なぜか書き込めていない~~。  
+~~なぜだ!?~~  
 
-書き込み先のポートは合っているんだよ(<https://chrysalis.keyboard.io/>で表示されるポート番号と一致しているため)。  
+~~書き込み先のポートは合っているんだよ(<https://chrysalis.keyboard.io/>で表示されるポート番号と一致しているため)~~。  
 
-キーマップ変更に、zipファイルを使っている。  
-そして、この中身にhexファイルはないが、問題ないのか？  
-それでも、[chrysalis](https://chrysalis.keyboard.io/)サイトでファームウェア更新に使うファイルはzipファイルだから問題なさそうだけど・・・。  
+~~キーマップ変更に、zipファイルを使っている~~。  
+~~そして、この中身にhexファイルはないが、問題ないのか？~~  
+~~それでも、[chrysalis](https://chrysalis.keyboard.io/)サイトでファームウェア更新に使うファイルはzipファイルだから問題なさそうだけど・・・~~。  
+
+Mr(?).Nabi Yangに、手助けしてもらい、何とかファームウェア更新ができた。  
+<https://discord.com/channels/492408953041321984/1214287365967978646/1405573011611844638>  
+やったね。  
+
+それでもちょっとした妥協はあった。  
+それは、上記の`make flash`コマンドで生成した**zipファイル**を手動で[chrysalisサイト](https://chrysalis.keyboard.io/)でファームウェア更新をすること。  
+そのとき、工場出荷状態用の**Erase everything on your keyboard, restoring it to factory defaults.**を有効にしておくことを忘れないようにして、ファームウェア更新する。  
+
 
 
 以上。
