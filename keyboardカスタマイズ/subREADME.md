@@ -1266,6 +1266,10 @@ Device programmed.
 New upload port: /dev/cu.usbmodem1101 (serial)
 $ echo $?
 0
+$ tarview /private/var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T/kaleidoscope-asakunotomohiro/output/2636821494-Preonic.ino/Preonic.ino.zip
+-rw-r--r--  0 0      0          14  8 14 19:27 Preonic.ino.dat
+-rw-r--r--  0 0      0      259312  8 14 19:27 Preonic.ino.bin
+-rw-r--r--  0 0      0         470  8 14 19:27 manifest.json
 $
 ```
 いつまでたっても書き込めない。  
@@ -1275,6 +1279,10 @@ $
 なぜだ!?  
 
 書き込み先のポートは合っているんだよ(<https://chrysalis.keyboard.io/>で表示されるポート番号と一致しているため)。  
+
+キーマップ変更に、zipファイルを使っている。  
+そして、この中身にhexファイルはないが、問題ないのか？  
+それでも、[chrysalis](https://chrysalis.keyboard.io/)サイトでファームウェア更新に使うファイルはzipファイルだから問題なさそうだけど・・・。  
 
 
 以上。
