@@ -1163,7 +1163,7 @@ zmkでビルドする方法は諦める。
 
 <a id="keyboard_kaleidoscope_makesetup"></a>
 ### Kaleidoscope環境構築(セットアップ)
-何のための作業なのかわからないが、公式では、コンパイラツールチェイン(?)・arduino-cli・プラットフォームサポートのためにやるようだ。  
+何のための作業なのかわからないが、公式では、コンパイラツールチェーン(?)・arduino-cli・プラットフォームサポートのためにやるようだ。  
 
 
 ```terminal
@@ -1197,11 +1197,12 @@ $
 ### Kaleidoscope環境構築(コンパイル)
 ファームウェアのコンパイル実施。  
 
+
 ```terminal
 $ ll
 total 128
 -rwxr-xr-x  1 asakunotomohiro  staff  27191  8  9 23:38 generate_layout.py*
--rw-r--r--  1 asakunotomohiro  staff  21414  8  9 23:38 Preonic.ino
+-rw-r--r--  1 asakunotomohiro  staff  21414  8  9 23:38 Preonic.ino	←☆これがキーマップファイル(これを変更する)。
 -rw-r--r--  1 asakunotomohiro  staff     39  8  9 21:21 sketch.yaml
 -rw-r--r--  1 asakunotomohiro  staff     74  8  9 21:21 sketch.json
 -rw-r--r--  1 asakunotomohiro  staff   1209  8  9 21:21 Makefile
@@ -1236,8 +1237,39 @@ $
 
 ```terminal
 $ make flash
+Using Kaleidoscope from /Users/study勉強用Githubリポジトリ/keyboardio-preonic-zmk-config/
+Building in quiet mode. For a lot more information, add 'VERBOSE=1' to the beginning of your call to /Library/Developer/CommandLineTools/usr/bin/make
+/Users/study勉強用Githubリポジトリ/keyboardio-preonic-zmk-config/.arduino/data/packages/keyboardio/hardware/nrf52/2025.8.7232800/tools/uf2conv/uf2conv.py:177: SyntaxWarning: invalid escape sequence '\s'
+  words = re.split('\s+', line)
+Firmware build at /var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T//kaleidoscope-asakunotomohiro/output/858009756-Preonic.ino/Preonic-v1.99.9-238-g1f8a9a-dirty.hex
+If your keyboard needs you to do something to put it in flashing mode, do that now.
+
+When you're ready to proceed, press 'Enter'.
+
+
+Upgrading target on /dev/cu.usbmodem1101 with DFU package /private/var/folders/c3/0s8xw01169qc2x42yn7_7v000000gn/T/kaleidoscope-asakunotomohiro/output/858009756-Preonic.ino/Preonic.ino.zip. Flow control is disabled, Single bank, Touch disabled
+########################################
+########################################
+########################################
+########################################
+########################################
+########################################
+########################################
+########################################
+########################################
+########################################
+########################################
+########################################
+###########################
+Activating new firmware
+Device programmed.
+New upload port: /dev/cu.usbmodem1101 (serial)
+$ echo $?
+0
 $
 ```
+いつまでたっても書き込めない。  
+修正ファイルの間違いと思ったが、そんなこともなかった。  
 
 
 
