@@ -3320,26 +3320,37 @@ zmkでビルドする方法は諦める。
 $ #git clone https://github.com/asakunotomohiro/Kaleidoscope keyboardio.preonic	←☆フォークしたリポジトリ。
 $ pwd
 /Users/asakunotomohiro/study勉強用Githubリポジトリ/Kaleidoscope-Keyboardio-Preonic/
-$ gitll
-* 1f8a9a02 (HEAD -> master) 'github.com/keyboardio/Kaleidoscope'最新化。
-* ce946d00 (origin/master, origin/HEAD) Add an API-compatible version of the Colormap plugin that's designed for the Preonic (and keyboards like it) that have LEDs that don't map 1-to-1 to the keys on the keyboard.
-* 3de90525 BLE/Bluefruit: Clean up debugging and simplify pairing logic
-* c61d313e BLE/Bluefruit: Add intelligent connection validation after extended sleep
-* 7cf53b70 Initial implementation of a Preonic device plugin
-* fab9c183 NRF52Flash: Add filesystem health check and recovery mechanisms
-* 641b2e9b Remove incomplete LED Indicators example
+$ git lol
+*   1f8a9a02 ce946d00 c29ba865 (HEAD -> master) 'github.com/keyboardio/Kaleidoscope'最新化。
+|\
+| * c29ba865 6e2080fb (upstream/master) make format
+| * 6e2080fb 92534df5 Add direction-aware debouncing for Preonic rotary encoders
+| * 92534df5 3941560f Format code
+| * 3941560f aab24db3 Fix BLE mouse button clicks on macOS with platform-specific solution
+| * aab24db3 de010df6 format code
+| * de010df6 3ca1a765 format code
+| * 3ca1a765 51bc26d4 Add rainbow boot greeting effect for Preonic keyboard
+| * 51bc26d4 44b9bf64 Fix Preonic layout rendering for bluetooth
+| * 44b9bf64 c72ecf72 Fix BLE key detection to prevent conflict with consumer brightness down
+| * c72ecf72 248112fc Fix incorrect use of xQueueOverwrite on multi-item queue in BLE HID
+| * 248112fc ce946d00 Fix udev ENV assignment operator syntax
+|/
+* ce946d00 3de90525 (origin/master, origin/HEAD) Add an API-compatible version of the Colormap plugin that's designed for the Preonic (and keyboards like it) that have LEDs that don't map 1-to-1 to the keys on the keyboard.
+* 3de90525 c61d313e BLE/Bluefruit: Clean up debugging and simplify pairing logic
+* c61d313e 7cf53b70 BLE/Bluefruit: Add intelligent connection validation after extended sleep
+* 7cf53b70 fab9c183 Initial implementation of a Preonic device plugin
+* fab9c183 641b2e9b NRF52Flash: Add filesystem health check and recovery mechanisms
+* 641b2e9b d270281f Remove incomplete LED Indicators example
 $ git remote -v
 origin	https://github.com/asakunotomohiro/Kaleidoscope (fetch)
 origin	https://github.com/asakunotomohiro/Kaleidoscope (push)
 upstream	https://github.com/keyboardio/Kaleidoscope.git (fetch)	←☆過去の作業が残っていた。
 upstream	https://github.com/keyboardio/Kaleidoscope.git (push)
-$
-$ cd keyboardio.preonic	←☆クローン後のディレクトリに移動。
-$ git tag
-$ git log -1	←☆私の最新版は古い。
-$ git remote -v
-$ git remote add upstream https://github.com/keyboardio/Kaleidoscope.git	←☆フォーク元を登録。
-$ git remote -v
+$ #cd Kaleidoscope-Keyboardio-Preonic	←☆クローン後のディレクトリに移動(移動済み)。
+$ #git tag	←☆操作不要？
+$ #git log -1	←☆私の最新版は古くなっているはず。
+$ #git remote add upstream https://github.com/keyboardio/Kaleidoscope.git	←☆フォーク元を登録(登録済み)。
+$ #git remote -v	←☆操作省略。
 $ git fetch upstream	←☆リモートリポジトリの最新情報をローカルリポジトリに取得する。
 $ git branch	←☆ローカルブランチ確認。
 $ git branch -avr	←☆現在のブランチ状況の確認。
