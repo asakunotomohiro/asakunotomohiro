@@ -655,6 +655,7 @@ avrdudeとやらがインストールされていないのが原因？
   1. [zmk環境構築(フォーク)](#keyboard_zmk_forks)  
      zmkを用いたビルドは諦める。  
   1. [Kaleidoscopeのzmk環境構築(クローン)](#keyboard_zmk_clone)  
+  1. [Kaleidoscopeのクローンリポジトリの最新化](#keyboard_kaleidoscope_modernization)  
   1. [利用断念---> ~~zmkに必須のソフトウェアインストール(ZEPHYRプロジェクトの環境構築)~~](#keyboard_zmk_dependenceInstall)  
   1. [利用断念---> ~~zmk環境構築用に環境変数設定~~](#keyboard_zmk_environmentVar)  
   1. [利用断念---> ~~zmk環境構築用としてPythonの仮想環境にwestインストール~~](#keyboard_zmk_installwestPythonVirtualEnv)  
@@ -830,7 +831,7 @@ $
 
 </details>
 
-以下、zmkのネイティブ環境の構築作業(仮想環境には構築していない)。
+以下、zmkのネイティブ環境の構築作業(仮想環境への構築ではない)。
 ```terminal
 $ git clone https://github.com/keyboardio/keyboardio-preonic-zmk-module zmk.keyboardio-preonic
 Cloning into 'zmk.keyboardio-preonic'...
@@ -3291,6 +3292,48 @@ $
 ```
 全くわからない。  
 zmkでビルドする方法は諦める。  
+
+
+<a id="keyboard_kaleidoscope_modernization"></a>
+### フォーク内容を最新のフォーク元に合わせる(`git remote add upstream`)。
+基本は、公式の[フォークを同期する](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork)方法をとる。  
+※この記述内容は、[Gitの勉強_作業メモなど何でも詰め込む.md](../Git作業メモ/Gitの勉強_作業メモなど何でも詰め込む.md#gitPocketReference21015gitremoteaddupstream)と同じ(作業結果などは異なるが)。
+
+* 基本同期作業。  
+  1. フォーク元を登録。  
+     `git remote add upstream https://github.com/[プロジェクト(アカウント)名]/[リポジトリ名].git`  
+  1. リモートリポジトリの最新情報をローカルリポジトリに取得する(ローカルブランチは安全)。  
+     `git fetch upstream`  
+  1. 現在のブランチ状況の確認。  
+     `git branch -ar`  
+  1. フォークのデフォルトブランチをアクティブにする。  
+     `git checkout master`  
+     ※フォーク元によっては、**main**になっているはず。  
+  1. フォーク元の最新版コミットを取り込む。  
+     `git merge upstream/master`  
+     ※フォーク元によっては、**upstream/main**になっているはず。  
+     ※ローカルブランチに一意のコミットがなかった場合、Gitは早送りを実行する(はず)。  
+     ※マージによって、競合が発生する場合は、解消する必要がある。  
+
+以下、オプションなしのリモートリポジトリ表示。
+```terminal
+$ git clone https://github.com/asakunotomohiro/Kaleidoscope keyboardio.preonic	←☆フォークしたリポジトリ。
+$ cd keyboardio.preonic	←☆クローン後のディレクトリに移動。
+$ git tag
+$ git log -1	←☆私の最新版は古い。
+$ git remote -v
+$ git remote add upstream https://github.com/keyboardio/Kaleidoscope.git	←☆フォーク元を登録。
+$ git remote -v
+$ git fetch upstream	←☆リモートリポジトリの最新情報をローカルリポジトリに取得する。
+$ git branch	←☆ローカルブランチ確認。
+$ git branch -avr	←☆現在のブランチ状況の確認。
+$ git checkout master	←☆フォークのデフォルトブランチをアクティブにする(すでにアクティブ)。
+$ git merge upstream/master	←☆フォーク元の最新版コミットを取り込む。
+$ git branch
+$ gitll
+$ git log -2
+$
+```
 
 
 <a id="keyboard_kaleidoscope_makesetup"></a>
