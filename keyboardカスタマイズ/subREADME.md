@@ -2994,7 +2994,7 @@ Successfully installed PyYAML-6.0.2 colorama-0.4.6 docopt-0.6.2 packaging-25.0 p
 (.venv) $ cd	←☆移動。
 (.venv) $ ll ~/zephyrproject	←☆ディレクトリ内容の確認。
 total 0
-(.venv) $ west init ~/zephyrproject	←☆初期化作業。
+(.venv) $ west init ~/zephyrproject	←☆初期化作業(初期化先のディレクトリを間違っている)。
 === Initializing in /Users/asakunotomohiro/zephyrproject
 --- Cloning manifest repository from https://github.com/zephyrproject-rtos/zephyr
 Cloning into '/Users/asakunotomohiro/zephyrproject/.west/manifest-tmp'...
@@ -3087,8 +3087,22 @@ Statistics zeroed
 Local storage:
   Cache size (GiB): 0.0 / 5.0 ( 0.00%)
 (.venv) $
+(.venv) $ cd app
+(.venv) $ pwd
+/Users/asakunotomohiro/study勉強用Githubリポジトリ/zmk.zmkfirmware/app
 (.venv) $ west build -p -b planck_rev6	←☆ビルドコマンド例。
+　　　・
+　　　・
+　　　・
+/Users/asakunotomohiro/study勉強用Githubリポジトリ/zmk.zmkfirmware/zephyr/lib/libc/picolibcc/libc-hooks.c:112:16: error: conflicting types for '__lock___libc_recursive_mutex'; have 'struct k_mutex'
+  112 | K_MUTEX_DEFINE(__lock___libc_recursive_mutex);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+　　　・
+　　　・
+　　　・
 ```
+いつまでたってもこのエラーが解消できない。  
+
 
 <details><summary>ボツ。</summary>
 
