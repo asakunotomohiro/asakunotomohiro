@@ -655,6 +655,7 @@ avrdudeとやらがインストールされていないのが原因？
   1. [zmk環境構築(フォーク)](#keyboard_zmk_forks)  
      zmkを用いたビルドは諦める。  
   1. [Kaleidoscopeのzmk環境構築(クローン)](#keyboard_zmk_clone)  
+  1. [Kaleidoscopeのクローンリポジトリの最新化](#keyboard_kaleidoscope_modernization)  
   1. [利用断念---> ~~zmkに必須のソフトウェアインストール(ZEPHYRプロジェクトの環境構築)~~](#keyboard_zmk_dependenceInstall)  
   1. [利用断念---> ~~zmk環境構築用に環境変数設定~~](#keyboard_zmk_environmentVar)  
   1. [利用断念---> ~~zmk環境構築用としてPythonの仮想環境にwestインストール~~](#keyboard_zmk_installwestPythonVirtualEnv)  
@@ -830,7 +831,7 @@ $
 
 </details>
 
-以下、zmkのネイティブ環境の構築作業(仮想環境には構築していない)。
+以下、zmkのネイティブ環境の構築作業(仮想環境への構築ではない)。
 ```terminal
 $ git clone https://github.com/keyboardio/keyboardio-preonic-zmk-module zmk.keyboardio-preonic
 Cloning into 'zmk.keyboardio-preonic'...
@@ -3291,6 +3292,105 @@ $
 ```
 全くわからない。  
 zmkでビルドする方法は諦める。  
+
+
+<a id="keyboard_kaleidoscope_modernization"></a>
+### フォーク内容を最新のフォーク元に合わせる(`git remote add upstream`)。
+基本は、公式の[フォークを同期する](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork)方法をとる。  
+※この記述内容は、[Gitの勉強_作業メモなど何でも詰め込む.md](../Git作業メモ/Gitの勉強_作業メモなど何でも詰め込む.md#gitPocketReference21015gitremoteaddupstream)と同じ(作業結果などは異なるが)。
+
+* 基本同期作業。  
+  1. フォーク元を登録。  
+     `git remote add upstream https://github.com/[プロジェクト(アカウント)名]/[リポジトリ名].git`  
+  1. リモートリポジトリの最新情報をローカルリポジトリに取得する(ローカルブランチは安全)。  
+     `git fetch upstream`  
+  1. 現在のブランチ状況の確認。  
+     `git branch -ar`  
+  1. フォークのデフォルトブランチをアクティブにする。  
+     `git checkout master`  
+     ※フォーク元によっては、**main**になっているはず。  
+  1. フォーク元の最新版コミットを取り込む。  
+     `git merge upstream/master`  
+     ※フォーク元によっては、**upstream/main**になっているはず。  
+     ※ローカルブランチに一意のコミットがなかった場合、Gitは早送りを実行する(はず)。  
+     ※マージによって、競合が発生する場合は、解消する必要がある。  
+
+以下、オプションなしのリモートリポジトリ表示。
+```terminal
+$ #git clone https://github.com/asakunotomohiro/Kaleidoscope keyboardio.preonic	←☆フォークしたリポジトリ。
+$ pwd
+/Users/asakunotomohiro/study勉強用Githubリポジトリ/Kaleidoscope-Keyboardio-Preonic/
+$ git lol
+*   1f8a9a02 ce946d00 c29ba865 (HEAD -> master) 'github.com/keyboardio/Kaleidoscope'最新化。
+|\
+| * c29ba865 6e2080fb (upstream/master) make format
+| * 6e2080fb 92534df5 Add direction-aware debouncing for Preonic rotary encoders
+　　　・
+　　　・
+　　　・
+| * c72ecf72 248112fc Fix incorrect use of xQueueOverwrite on multi-item queue in BLE HID
+| * 248112fc ce946d00 Fix udev ENV assignment operator syntax
+|/
+* ce946d00 3de90525 (origin/master, origin/HEAD) Add an API-compatible version of the Colormap plugin that's designed for the Preonic (and keyboards like it) that have LEDs that don't map 1-to-1 to the keys on the keyboard.
+* 3de90525 c61d313e BLE/Bluefruit: Clean up debugging and simplify pairing logic
+* c61d313e 7cf53b70 BLE/Bluefruit: Add intelligent connection validation after extended sleep
+$ git remote -v
+origin	https://github.com/asakunotomohiro/Kaleidoscope (fetch)
+origin	https://github.com/asakunotomohiro/Kaleidoscope (push)
+upstream	https://github.com/keyboardio/Kaleidoscope.git (fetch)	←☆過去の作業が残っていた。
+upstream	https://github.com/keyboardio/Kaleidoscope.git (push)
+$ #cd Kaleidoscope-Keyboardio-Preonic	←☆クローン後のディレクトリに移動(移動済み)。
+$ #git tag	←☆操作不要？
+$ #git log -1	←☆私の最新版は古くなっているはず。
+$ #git remote add upstream https://github.com/keyboardio/Kaleidoscope.git	←☆フォーク元を登録(登録済み)。
+$ #git remote -v	←☆操作省略。
+$ git fetch upstream	←☆リモートリポジトリの最新情報をローカルリポジトリに取得する。
+remote: Enumerating objects: 312, done.
+remote: Counting objects: 100% (210/210), done.
+remote: Compressing objects: 100% (33/33), done.
+remote: Total 312 (delta 175), reused 181 (delta 174), pack-reused 102 (from 1)
+Receiving objects: 100% (312/312), 50.50 KiB | 630.00 KiB/s, done.
+Resolving deltas: 100% (215/215), completed with 27 local objects.
+From https://github.com/keyboardio/Kaleidoscope
+ * [new branch]        f/preonic-storage-updates          -> upstream/f/preonic-storage-updates
+ * [new branch]        feature/preonic-encoder-debouncing -> upstream/feature/preonic-encoder-debouncing
+   c29ba865..223c9b47  master                             -> upstream/master
+$ git branch	←☆ローカルブランチ確認。
+* master
+$ git branch -avr	←☆現在のブランチ状況の確認。
+  origin/HEAD                                       -> origin/master
+  origin/master                                     ce946d00 Add an API-compatible version of the Colormap plugin that's designed for the Preonic (and keyboards like it) that have LEDs that don't map 1-to-1 to the keys on the keyboard.
+　　　・
+　　　・
+　　　・
+  upstream/master                                   223c9b47 format led indocators
+　　　・
+　　　・
+　　　・
+$ git checkout master	←☆フォークのデフォルトブランチをアクティブにする(すでにアクティブ)。
+Already on 'master'
+Your branch is ahead of 'origin/master' by 12 commits.
+  (use "git push" to publish your local commits)
+$ git merge --ff upstream/master	←☆フォーク元の最新版コミットを取り込む。
+Merge made by the 'ort' strategy.
+ .../examples/Devices/Keyboardio/Preonic/Preonic.ino                             |   9 +-
+　　　・
+　　　・
+　　　・
+ src/kaleidoscope/hooks.h                                                        |   6 +-
+ 16 files changed, 1157 insertions(+), 74 deletions(-)
+ create mode 100644 plugins/Kaleidoscope-Hardware-Keyboardio-Preonic/src/Kaleidoscope-USBAutoSwitcher.h
+ create mode 100644 plugins/Kaleidoscope-Hardware-Keyboardio-Preonic/src/kaleidoscope/plugin/USBAutoSwitcher.cpp
+ create mode 100644 plugins/Kaleidoscope-Hardware-Keyboardio-Preonic/src/kaleidoscope/plugin/USBAutoSwitcher.h
+ create mode 100644 src/kaleidoscope/driver/mcu/nRF52840.cpp
+$ gitll
+* 59e5f48c (HEAD -> master) 'github.com/keyboardio/Kaleidoscope'最新化。	←☆早送りマージにしたはずができていない。
+* 1f8a9a02 'github.com/keyboardio/Kaleidoscope'最新化。
+* ce946d00 (origin/master, origin/HEAD) Add an API-compatible version of the Colormap plugin that's designed for the Preonic (and keyboards like it) that have LEDs that don't map 1-to-1 to the keys on the keyboard.
+* 3de90525 BLE/Bluefruit: Clean up debugging and simplify pairing logic
+* c61d313e BLE/Bluefruit: Add intelligent connection validation after extended sleep
+$ git log -3
+```
 
 
 <a id="keyboard_kaleidoscope_makesetup"></a>
