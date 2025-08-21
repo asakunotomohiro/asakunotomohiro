@@ -3317,7 +3317,23 @@ zmkでビルドする方法は諦める。
 
 以下、オプションなしのリモートリポジトリ表示。
 ```terminal
-$ git clone https://github.com/asakunotomohiro/Kaleidoscope keyboardio.preonic	←☆フォークしたリポジトリ。
+$ #git clone https://github.com/asakunotomohiro/Kaleidoscope keyboardio.preonic	←☆フォークしたリポジトリ。
+$ pwd
+/Users/asakunotomohiro/study勉強用Githubリポジトリ/Kaleidoscope-Keyboardio-Preonic/
+$ gitll
+* 1f8a9a02 (HEAD -> master) 'github.com/keyboardio/Kaleidoscope'最新化。
+* ce946d00 (origin/master, origin/HEAD) Add an API-compatible version of the Colormap plugin that's designed for the Preonic (and keyboards like it) that have LEDs that don't map 1-to-1 to the keys on the keyboard.
+* 3de90525 BLE/Bluefruit: Clean up debugging and simplify pairing logic
+* c61d313e BLE/Bluefruit: Add intelligent connection validation after extended sleep
+* 7cf53b70 Initial implementation of a Preonic device plugin
+* fab9c183 NRF52Flash: Add filesystem health check and recovery mechanisms
+* 641b2e9b Remove incomplete LED Indicators example
+$ git remote -v
+origin	https://github.com/asakunotomohiro/Kaleidoscope (fetch)
+origin	https://github.com/asakunotomohiro/Kaleidoscope (push)
+upstream	https://github.com/keyboardio/Kaleidoscope.git (fetch)	←☆過去の作業が残っていた。
+upstream	https://github.com/keyboardio/Kaleidoscope.git (push)
+$
 $ cd keyboardio.preonic	←☆クローン後のディレクトリに移動。
 $ git tag
 $ git log -1	←☆私の最新版は古い。
