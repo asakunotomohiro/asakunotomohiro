@@ -3325,22 +3325,15 @@ $ git lol
 |\
 | * c29ba865 6e2080fb (upstream/master) make format
 | * 6e2080fb 92534df5 Add direction-aware debouncing for Preonic rotary encoders
-| * 92534df5 3941560f Format code
-| * 3941560f aab24db3 Fix BLE mouse button clicks on macOS with platform-specific solution
-| * aab24db3 de010df6 format code
-| * de010df6 3ca1a765 format code
-| * 3ca1a765 51bc26d4 Add rainbow boot greeting effect for Preonic keyboard
-| * 51bc26d4 44b9bf64 Fix Preonic layout rendering for bluetooth
-| * 44b9bf64 c72ecf72 Fix BLE key detection to prevent conflict with consumer brightness down
+　　　・
+　　　・
+　　　・
 | * c72ecf72 248112fc Fix incorrect use of xQueueOverwrite on multi-item queue in BLE HID
 | * 248112fc ce946d00 Fix udev ENV assignment operator syntax
 |/
 * ce946d00 3de90525 (origin/master, origin/HEAD) Add an API-compatible version of the Colormap plugin that's designed for the Preonic (and keyboards like it) that have LEDs that don't map 1-to-1 to the keys on the keyboard.
 * 3de90525 c61d313e BLE/Bluefruit: Clean up debugging and simplify pairing logic
 * c61d313e 7cf53b70 BLE/Bluefruit: Add intelligent connection validation after extended sleep
-* 7cf53b70 fab9c183 Initial implementation of a Preonic device plugin
-* fab9c183 641b2e9b NRF52Flash: Add filesystem health check and recovery mechanisms
-* 641b2e9b d270281f Remove incomplete LED Indicators example
 $ git remote -v
 origin	https://github.com/asakunotomohiro/Kaleidoscope (fetch)
 origin	https://github.com/asakunotomohiro/Kaleidoscope (push)
@@ -3370,11 +3363,7 @@ $ git branch -avr	←☆現在のブランチ状況の確認。
 　　　・
 　　　・
 　　　・
-  upstream/jesse/space-cadet                        621ebf79 First pass at a build for the spacecadet that compiles
-  upstream/macros/rearchitecture                    46038df0 Macros: Make it possible to read macros from sources other than PROGMEM
   upstream/master                                   223c9b47 format led indocators
-  upstream/plugin/custom-key-labels                 066f2158 [wip] New plugin: CustomKeyLabels
-  upstream/pointing-device                          bb95be48 wip
 　　　・
 　　　・
 　　　・
@@ -3385,20 +3374,9 @@ Your branch is ahead of 'origin/master' by 12 commits.
 $ git merge --ff upstream/master	←☆フォーク元の最新版コミットを取り込む。
 Merge made by the 'ort' strategy.
  .../examples/Devices/Keyboardio/Preonic/Preonic.ino                             |   9 +-
- .../Kaleidoscope-Hardware-Keyboardio-Preonic/src/Kaleidoscope-USBAutoSwitcher.h |  25 ++
- .../src/kaleidoscope/device/keyboardio/Preonic.cpp                              |  24 +-
- .../src/kaleidoscope/device/keyboardio/Preonic.h                                |  61 ++++-
- .../src/kaleidoscope/plugin/PreonicBootGreeting.cpp                             |  66 ++++--
- .../src/kaleidoscope/plugin/PreonicBootGreeting.h                               |   6 +-
- .../src/kaleidoscope/plugin/USBAutoSwitcher.cpp                                 | 156 ++++++++++++
- .../src/kaleidoscope/plugin/USBAutoSwitcher.h                                   | 108 +++++++++
- plugins/Kaleidoscope-LEDIndicators/src/kaleidoscope/plugin/LEDIndicators.cpp    | 474 ++++++++++++++++++++++++++++++++++---
- plugins/Kaleidoscope-LEDIndicators/src/kaleidoscope/plugin/LEDIndicators.h      |  72 +++++-
- src/kaleidoscope/device/Base.h                                                  |   4 +-
- src/kaleidoscope/driver/ble/Bluefruit.cpp                                       |  12 +-
- src/kaleidoscope/driver/led/WS2812.h                                            |  13 +-
- src/kaleidoscope/driver/mcu/nRF52840.cpp                                        | 108 +++++++++
- src/kaleidoscope/driver/mcu/nRF52840.h                                          |  87 +++++++
+　　　・
+　　　・
+　　　・
  src/kaleidoscope/hooks.h                                                        |   6 +-
  16 files changed, 1157 insertions(+), 74 deletions(-)
  create mode 100644 plugins/Kaleidoscope-Hardware-Keyboardio-Preonic/src/Kaleidoscope-USBAutoSwitcher.h
@@ -3411,10 +3389,6 @@ $ gitll
 * ce946d00 (origin/master, origin/HEAD) Add an API-compatible version of the Colormap plugin that's designed for the Preonic (and keyboards like it) that have LEDs that don't map 1-to-1 to the keys on the keyboard.
 * 3de90525 BLE/Bluefruit: Clean up debugging and simplify pairing logic
 * c61d313e BLE/Bluefruit: Add intelligent connection validation after extended sleep
-* 7cf53b70 Initial implementation of a Preonic device plugin
-* fab9c183 NRF52Flash: Add filesystem health check and recovery mechanisms
-* 641b2e9b Remove incomplete LED Indicators example
-* d270281f LEDBrightnessControl: hold shift to invert keys.
 $ git log -3
 ```
 
