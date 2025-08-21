@@ -3367,49 +3367,21 @@ $ git branch	←☆ローカルブランチ確認。
 $ git branch -avr	←☆現在のブランチ状況の確認。
   origin/HEAD                                       -> origin/master
   origin/master                                     ce946d00 Add an API-compatible version of the Colormap plugin that's designed for the Preonic (and keyboards like it) that have LEDs that don't map 1-to-1 to the keys on the keyboard.
-  upstream/atreus2/example-layout                   381f4da6 wip: switch to number rows
-  upstream/b/autoshift/enable-for-the-model100      b37f8299 Model100: Enable the AutoShift & AutoShiftConfig plugins by default
-  upstream/bugfix/quiet-warnings                    d119c2c9 Clean up a couple of warnings related to default colormaps and palettes that were causing warnings when building against a newer compiler.
-  upstream/charshift/configuration                  0cc060e4 wip: focus fix
-  upstream/device/normcore                          d8c5b089 sketch of normcore keyboard
-  upstream/epan/build/cmake                         978097bb Generate device.h to avoid cmake problem with computed includes.
-  upstream/epan/build/justlib                       601bfdba Delete obsolete fake-gtest library.
-  upstream/epan/testing/hello-simulator             25b4ba32 [Broken] gtest-arduino is supposed being build, but the .a is nowhere to be found.
-  upstream/epan/testing/issue-840                   5b178816 Issue #840: Fix verified by test. Regression test added.
-  upstream/epan/testing/main                        ef2b587b Add wrap-up items to testing/TODO.txt.
-  upstream/epan/testing/readable                    def72e6d Remove test dependency on change to KeyboardioHID/src/HIDReportObserver.h.
-  upstream/examples/factory-firmware                b2d4b8b3 ci
-  upstream/f/automatic-build-nightly                ff86fe1e Automatically publish a kaleidoscope bundle on every commit for Arduino users who want to live on the bleading edge
-  upstream/f/device-keyboardio-alto                 88e8d9e2 force a rebuild of our BSPs
-  upstream/f/driver/keyboardiohid                   567a84a7 Document incorporation of KeyboardioHID as a driver in NEWS.md
-  upstream/f/driver/keyboardiohid-orig              290a4db2 The simulator hadn't been updated for these changes
-  upstream/f/exhale-docs                            63f59daa * A first pass at trying to get doxygen and exhale and breathe to play   nice so we can have api-level docs
-  upstream/f/generate-keymap-data-file              b256ff47 Format code
-  upstream/f/keyboardio-model-100                   9d9b16dc Astyle
-  upstream/f/keymap-cache-redesign                  a98074ae Move the live composite keymap cache back into the Layer object
-  upstream/f/layernames/bound-checks                3bee0ae7 wip
-  upstream/f/model101                               7b39908b update copyrights
-  upstream/f/plugin-mixins                          640ef190 port the rest of the 'onNameQuery' implementations over to the mixin
-  upstream/f/preonic-storage-updates                ec4f9b7a Hopefullly fix Kaleidoscope storage corruption by eliminating seek(0) pattern
-  upstream/f/qukeys/timeout-config                  85a7afe4 Qukeys: Add a bare-bones QukeysConfig plugin
-  upstream/f/remove-mixed-eeprom-and-progmem-layers 99ca12e0 A first pass at removing mixed progmem and EEPROM Keymaps
-  upstream/f/samd-testbed                           620fbdb6 For the moment, install the adafruit boards, since that's where we get the compiler and tools we want for the samd
-  upstream/f/sonic-themes                           a13658bc wip sonic themes plugin.
-  upstream/f/testing-event-queue                    ab7e4187 Update Redial testcase to use default keymap
-  upstream/feature/preonic-encoder-debouncing       7f826a7f Hopefullly fix Kaleidoscope storage corruption by eliminating seek(0) pattern
-  upstream/hardware/ploopy                          6db44b88 wip: ploopyenc
-  upstream/idleleds/suspend-resume                  8d0a9ac0 IdleLEDs: Implement a .suspend() and a .resume() method
+　　　・
+　　　・
+　　　・
   upstream/jesse/space-cadet                        621ebf79 First pass at a build for the spacecadet that compiles
   upstream/macros/rearchitecture                    46038df0 Macros: Make it possible to read macros from sources other than PROGMEM
   upstream/master                                   223c9b47 format led indocators
   upstream/plugin/custom-key-labels                 066f2158 [wip] New plugin: CustomKeyLabels
   upstream/pointing-device                          bb95be48 wip
-  upstream/pr_host_keymap                           c929f13d Added all available Linux XKB keymaps
-  upstream/testing                                  736d13bd wip: docker stuff
-  upstream/tmp/zagdul                               ad6f7bb0 remove some debugging
-  upstream/wip/rcm-stm32                            9b6d6595 wip
-  upstream/wip/refactor-focus                       961853e3 A very rough WIP of a potential refactor of focus. It compiles but I haven't even uploaded it to a device.
+　　　・
+　　　・
+　　　・
 $ git checkout master	←☆フォークのデフォルトブランチをアクティブにする(すでにアクティブ)。
+Already on 'master'
+Your branch is ahead of 'origin/master' by 12 commits.
+  (use "git push" to publish your local commits)
 $ git merge upstream/master	←☆フォーク元の最新版コミットを取り込む。
 $ git branch
 $ gitll
