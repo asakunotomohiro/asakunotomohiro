@@ -15,16 +15,19 @@ sub main() {
 	$date = "<$date>";
 	say $date;	# dateコマンドが実行される(これはOS依存)	←☆バッククォート実行結果。
 
-	defined(my $pid = fork) or die "フォーク失敗：$?";	# undefの時のみフォーク失敗(要は、forkコマンド実行失敗)。
-	unless($pid) {
-		# 子プロセス実行(親プロセスは戻り値が0になるため、ここの処理を実行しない)。
+	my $pid = fork;
+	die "フォーク失敗：$?" unless defined $pid;	# undefの時のみフォーク失敗(要は、forkコマンド実行失敗)。
+	if($pid) {
+		# ここを親プロセスが実行する(forkの戻り値が0以外であるため)。
+	}
+	else {
+		# 子プロセス実行(親プロセスはここにはこれない)。
 		sleep 2;
 		exec 'date';
 		die "失敗(exec date)$!";	# execコマンドが成功した場合、この行以降(子プロセスとして)実行されない。
 	}
 
-	# 親プロセス
-	waitpid($pid, 0);
+	waitpid($pid, 0);	# 親プロセスが子プロセス実行終了を待機する。
 
 	say '子プロセス終了';	# 子プロセス実行に無関係で、この行は実行される。
 }
