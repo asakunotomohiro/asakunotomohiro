@@ -43,10 +43,10 @@ sub main() {
 	say $object->get_count();	# 3	←☆なぜ、減らない？	←☆本物の破棄は手動でできない(しかし、手動で破棄しておくことで、あとは待つだけになる)。
 say '-' x 30;
 	my $objec4 = tomohiroChild->new;
-	say $objec4->get_count();	# 4
+	say $objec4->get_count();	# 4	←☆出力されていない。
 	$objec4->release();	# 解放したつもり。
-	say $objec4->get_count();	# 3
-say '-' x 30;
+	say $objec4->get_count();	# 3	←☆出力されていない。
+say '-' x 30; #	←☆出力されていない。
 	say $object->{_editor};	# vim	←☆直接値を触れるようになっているのは製造失敗(隠蔽ができていない)。
 #	$object->set_test('2024/04/07(日)');	# 不明メソッド：tomohiroChild::set_test at 〜
 #	say $object->get_test();	# 不明メソッド：tomohiroChild::get_test at 〜

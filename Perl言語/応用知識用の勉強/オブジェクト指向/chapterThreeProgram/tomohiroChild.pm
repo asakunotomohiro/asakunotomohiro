@@ -31,7 +31,7 @@ sub new() {
 sub DESTROY() {
 	my $self = shift;
 	$self->SUPER::DESTROY();
-	say 'プログラム終了。';
+	say 'プログラム終了(tomohiroChild)。';
 }
 
 '以上(子)。'

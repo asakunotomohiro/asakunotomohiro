@@ -12538,6 +12538,7 @@ sub new() {
 
 	# インスタンス生成。
 	bless $hash, $self;
+	return $hash;
 }
 
 sub output() {
@@ -12564,6 +12565,8 @@ main();
 
 <details><summary>呼び出し方を変えたプログラム。</summary>
 
+<details><summary>エラー(呼び出し失敗)。</summary>
+
 ※意識せずに、ただ呼ぶだけの呼び出し方ではエラーになる。  
 
 以下、呼び出し方を変更するが、エラーになる。
@@ -12588,7 +12591,7 @@ main();
 package main;
 sub main() {
 	my $object = &Package::object::new('引数');	←☆これだけならばエラーは出ない(第1引数にはパッケージ名が必須)。
-	say $object->output('data');	←☆メソッドを呼び出すことでエラーになる。
+	say $object->output('data');	←☆メソッドを呼び出すことでエラーになる(ここでエラーになるのはインスタンス生成も失敗？)。
 	#	Can't locate object method "output" via package "引数" at XXXX.pl line XX.
 }
 main();
@@ -12596,11 +12599,13 @@ main();
 関数呼び出しを関数として認識させることでエラーなく呼び出せた。  
 当然オブジェクト指向呼び出しでは無いため、メソッドという概念はない。  
 
+</details>
+
 以下、関数呼び出し成功。
 ```perl
 package main;
 sub main() {
-	# my $object = &new('Package::object');
+	# my $object = &new('Package::object');	←☆失敗。
 		# Undefined subroutine &main::new called at XXXX.pl line XX.
 	my $object = &Package::object::new('Package::object');
 	say "<$object>";					# <Package::object=HASH(0x7ffba2003448)>

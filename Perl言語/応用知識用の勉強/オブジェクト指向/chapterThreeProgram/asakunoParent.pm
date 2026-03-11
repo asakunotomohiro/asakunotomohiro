@@ -182,7 +182,7 @@ BEGIN {
 	}
 
 	sub DESTROY() {	#	←☆単体で呼ばないような関数の説明書が必須になるだろう。
-		say 'destroy';
+		say 'destroy: asakunoParent';
 #		$_decrementCount->();	#	←☆呼び出され、実行されるのだが、なぜか減らない(破棄は、実装依存のようで、確実に実行される保証がないようだ)。
 	}
 }
