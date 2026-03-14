@@ -12465,7 +12465,7 @@ main();
 オブジェクト指向の基本事項(オブジェクト・クラス・属性・メソッド・継承・ポリモーフィズム・集約・インタフェイス・総称性・永続性)について復習する。  
 
 * オブジェクト指向理論5種類。  
-  この5種類を把握することで、オブジェクト指向の大半を理解したと言い切れる(残りの少しを会得しづらいのだろう)。  
+  この5種類を把握することで、オブジェクト指向の大半を理解したと言い切れる(残った少しを会得しづらいのだろう)。  
   * [オブジェクト(インスタンス)とは](#objectorientedPerl4894713004oneObject)  
     データの特定・アクセス・修正・保護を行う手段の提供。  
   * [クラスとは](#objectorientedPerl4894713004oneClass)  
@@ -12518,7 +12518,7 @@ Perlでは、ハッシュ・配列・スカラー変数などの通常データ�
   * [クラス専用・メソッド専用切り分け方法](#objectorientedPerl4894713004oneObjectclassmethod)  
   * [配列リファレンス](#objectorientedPerl4894713004oneObjectarrayreference)  
 
-<details><summary>簡易なインスタンス生成プログラム例。</summary>
+###### 簡易なインスタンス生成プログラム例。
 
 以下、簡易なインスタンス生成プログラム例）
 ```perl
@@ -12617,8 +12617,6 @@ main();
 普通に関数として呼び出しているが、インスタンス生成扱いされている。  
 むしろ、内部処理で行われているのが、今回の呼び出し方法。  
 要は、new関数内の第1引数に**Package::object**が渡される。  
-
-</details>
 
 </details>
 
@@ -14313,8 +14311,10 @@ use Devel::Peek;	# 組み込みモジュールではない。
 
 binmode STDOUT, ':encoding(UTF-8)';
 
-sub readOnly() {
-	my ($this, @args) = @_;
+package Package::object;	←☆オブジェクト指向プログラミングのルールの1つ(パッケージ作成)。
+sub readOnly() {	←☆オブジェクト指向プログラミングのルールの1つ(関数定義)。
+	my ($this, @args) = @_;	# レキシカルスコープ配列(@args)に(残りの)引数リストをコピーする。
+	$self = ref($self) || $self;	# 既存オブジェクトからインスタンス生成可能にする処理。
 
 	print "処理続行(@args)" if @args == 0;
 
@@ -14326,7 +14326,7 @@ sub readOnly() {
 &readOnly('引数を渡す', 'その2');	# 読み取り専用-引数不要(その2) at main.pl line 16.
 ```
 このやり方でも構わないが、使わない限り判断できないと言うことであり、スムースにコーディングが出来ない。  
-そのため、やり方のひとつではあるが、お勧めではない。  
+~~そのため、やり方のひとつではあるが、お勧めではない~~ (どういう理由で勧められなかったか覚えていない3/13)。  
 
 ※croakは、仕様上日本語表記することができない(する場合は、モジュール導入が必須になるだろう)。  
 
@@ -14355,6 +14355,45 @@ sub main() {
 ```
 なぜか、データが裸になった状態なので、かなり危険なプログラムになっている。  
 しかし、カプセル化する方法が分からない。  
+
+<a name="objectorientedPerl4894713004threeFollowTheRules"></a>
+以下、[冒頭](#objectorientedPerl4894713004three)のルールに従ったオブジェクト指向プログラム。
+```perl
+$VERSION = "0.002";
+use v5.24;	# 現時点で端末に最新版のv5.42.0がある。
+
+package Package::sample;#	←☆オブジェクト指向プログラミングのルールの1つ(パッケージ作成)。
+sub new() {#	←☆オブジェクト指向プログラミングのルールの1つ(関数定義)。
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my ($self, @args) = @_;	# レキシカルスコープ配列(@args)に(残りの)引数リストをコピーする。
+	$self = ref($self) || $self;	# 既存オブジェクトからインスタンス生成可能にする処理。
+
+	# ハッシュリファレンス
+	my $hash = {
+			@args,
+		};
+
+	# インスタンス生成。
+	bless $hash, $self;	#	←☆オブジェクト指向プログラミングのルールの1つ(オブジェクト作成にblessを使う)。
+	return $hash;
+}
+
+sub output() {
+	my ($pkg, $key) = @_;
+
+	return $pkg->{$key};
+}
+
+package main;
+sub main() {
+	my $object = Package::sample->new(data=>"デ\tタ", value=>'バリュ\t' );
+	say $object->output('data');		# 	デ	タ
+	say $object->output('value');		# 	バリュ\t
+	say $object->output();				#	(空行)	←☆croakで処理を中断したかったが、croakを(私の技術がなくて)動かせない。
+}
+main();
+```
+
 
 
 <a name="objectorientedPerl4894713004four"></a>

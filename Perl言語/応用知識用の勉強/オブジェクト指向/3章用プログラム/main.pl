@@ -13,6 +13,7 @@ package main;
 #use child::tomohiro;
 use tomohiroChild;
 #use 'tomohiroChild.pl';
+#use 'tomohiroChild.pm';	syntax error
 #require 'tomohiroChild.pm';
 #require "tomohiroChild.pl";
 
