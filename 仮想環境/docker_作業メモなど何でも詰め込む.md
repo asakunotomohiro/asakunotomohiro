@@ -581,7 +581,7 @@ $
     1. 削除したいコンテナを目視確認する。  
     1. その右側にゴミマークおよびマウスホバー時に**Delete**が現れる。  
     1. それをクリックすることで削除できる。  
-       実際には、**Delete container?**ダイアログが出てくるため、**Delete forever**ボタンをクリック後、消える。  
+       実際には、**Delete container?** ダイアログが出てくるため、**Delete forever**ボタンをクリック後、消える。  
 
 以下、コマンドライン上での作業記録。
 ```terminal
@@ -964,6 +964,99 @@ opensuseは、そもそも何も用意されていないという・・・版権
 
 </details>
 
+<details><summary>Perl環境構築方法(負荷が高い)</summary>
+
+DockerでOS及びPerl環境を用意する。  
+※Perl環境だけの構築は、Perl専用ディレクトリ配下で説明する(**環境構築(インストール).md**)。  
+※また、ここでの説明は、すでにXQuartzをインストール済みであることとする。  
+Dockerfileファイル。
+```text
+FROM debian:stable-slim
+
+	# 基本ツールと Perl/Tk に必要なパッケージ
+RUN apt-get update && \
+    apt-get install -y \
+      perl \
+      perl-tk \
+      build-essential \
+      libx11-6 libx11-dev \
+      libxrender1 libxrender-dev \
+      libxft2 libxft-dev \
+      libxi6 libxss1 libxext6 \
+      xauth \
+      git \
+      curl && \
+    apt-get clean && rm -rf /var/lib/apt/lists/*
+
+	# ワークディレクトリ
+WORKDIR /opt/app
+
+	# サンプル Tk スクリプト
+COPY hello.pl /opt/app/hello.pl
+
+CMD ["perl", "hello.pl"]
+```
+
+docker-compose.ymlファイル。
+```text
+version: '3.8'
+services:
+  perl-tk-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app
+      - /tmp/.X11-unix:/tmp/.X11-unix # XQuartzのUnixドメインソケットをマウント
+    environment:
+      - DISPLAY=:0 # マウントされたソケットを指すようにDISPLAYを設定
+    working_dir: /app
+    command: "tail -f /dev/null" # コンテナを起動状態に保つ
+```
+
+以下、ターミナル作業。
+```terminal
+$ docker build -t perl-tk-dev .
+[+] Building 1.3s (9/9) FINISHED                                                                                                         docker:desktop-linux
+ => [internal] load build definition from Dockerfile                                                                                                     0.0s
+ => => transferring dockerfile: 3.60kB                                                                                                                   0.0s
+ => [internal] load metadata for docker.io/library/debian:stable-slim                                                                                    1.2s
+ => [internal] load .dockerignore                                                                                                                        0.0s
+ => => transferring context: 2B                                                                                                                          0.0s
+ => [1/4] FROM docker.io/library/debian:stable-slim@sha256:85dfcffff3c1e193877f143d05eaba8ae7f3f95cb0a32e0bc04a448077e1ac69                              0.0s
+ => [internal] load build context                                                                                                                        0.0s
+ => => transferring context: 30B                                                                                                                         0.0s
+ => CACHED [2/4] RUN apt-get update &&     apt-get install -y       perl       perl-tk       build-essential       libx11-6 libx11-dev       libxrender  0.0s
+ => CACHED [3/4] WORKDIR /opt/app                                                                                                                        0.0s
+ => CACHED [4/4] COPY hello.pl /opt/app/hello.pl                                                                                                         0.0s
+ => exporting to image                                                                                                                                   0.0s
+ => => exporting layers                                                                                                                                  0.0s
+ => => writing image sha256:05d5a862cfbe987f164514dc4436f3f8d48dcaff73a4f69ab61074aa4c0b2ab3                                                             0.0s
+ => => naming to docker.io/library/perl-tk-dev                                                                                                           0.0s
+
+What's next:
+    View a summary of image vulnerabilities and recommendations → docker scout quickview 
+$ echo $DISPLAY
+host.docker.internal:0
+$ export DISPLAY=:0
+
+$ /opt/X11/bin/xeyes	←☆目のウィンドウはでるが、上記手順の成功判断はできない。
+$ echo $DISPLAY
+:0
+$ /opt/X11/bin/xhost +localhost
+localhost being added to access control list
+$ /opt/X11/bin/xhost +$(hostname)
+macBookPro20220910.local being added to access control list
+$ docker run --rm -it -e DISPLAY=host.docker.internal:0 -v "$PWD":/opt/app perl-tk-dev bash	←☆カレントディレクトリをdockerコンテナつぃて扱う。
+
+root@bb01de9f796b:/opt/app# perl gui_Helloworld.pl
+Perl/TK開発でのハローワールド
+say 'hello World.'
+root@bb01de9f796b:/opt/app#	←☆dockerのコンテナに入っている状態。
+```
+コンテナ操作は、GUIから行うのが手軽だと思う(コンテナ削除など)。
+
+</details>
 
 <a id="memo99999environmentConstructionWindows"></a>
 ### Windows用の環境構築
