@@ -812,8 +812,11 @@ Mac用DockerDesktop上からの設定
 [rust](https://hub.docker.com/_/rust)・
 [tomcat](https://hub.docker.com/_/tomcat)・
 [ubuntu](https://hub.docker.com/_/ubuntu)・
+[gentoo](https://hub.docker.com/r/gentoo/stage3)・
 [gitea](https://hub.docker.com/r/gitea/gitea)・
 ~~[opensuse](https://hub.docker.com/_/opensuse)~~
+
+※[gentoo](https://github.com/gentoo/gentoo-docker-images)の[portage](https://hub.docker.com/r/gentoo/portage)は、Appleシリコンで動かない(AMD64限定)。  
 
 <details><summary>上記のイメージ取得作業</summary>
 
