@@ -5,23 +5,24 @@ my @asakuno = ("朝来野", "智博");
 
 say "クロージャ";
 
+use v5.24;
+
 {
-	my $asakunotomohiro = "asakunotomohiro";
+	my $hoge = "borhogebar";
 	sub sample(){
-		# この関数名がクロージャになる。
-		#	呼び出されているわけでは無いため、定義だけの状態。
-		say "$asakunotomohiro";
+		my $arg = shift;
+		$hoge = $arg if $arg;
+		say "$hoge";
 	}
-	&sample();
-	#	出力結果：asakunotomohiro
 }
-#say "$asakunotomohiro";
-#	出力結果：Global symbol "$asakunotomohiro" requires explicit package name (did you forget to declare "my $asakunotomohiro"?) at クロージャ.pl line 17.
-#			Execution of クロージャ.pl aborted due to compilation errors.
+#say "$hoge";
+#	出力結果：Global symbol "$hoge" requires explicit package name (did you forget to declare "my $hoge"?) at クロージャの基本.pl line 13.
+#			Execution of クロージャの基本.pl aborted due to compilation errors.
 
-&sample();
-#	出力結果：asakunotomohiro
+&sample();			# borhogebar
+&sample('hogeArg');	# hogeArg
+&sample();			# hogeArg	←☆前回の引き数値を保持しているのが分かる。
 
 
-say "以上。"
+"以上。"
 # vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=perl noexpandtab:
