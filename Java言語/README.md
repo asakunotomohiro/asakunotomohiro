@@ -20,6 +20,8 @@
 全体的に、Pythonのアルゴリズムの勉強を今回のJavaに流用するため、ネットを駆使するしか無いように思う。  
 Java難しい(他のもだけど)。  
 
+[個人メモ](#memo99999)  
+
 
 <a name="algorithmDevelopmentEnvironment"></a>
 ## 開発環境
@@ -204,7 +206,1190 @@ $
 <a name="practicaluseObjectorientation"></a>
 <details><summary>応用知識-オブジェクト指向</summary>
 
+<a name="practicaluseObjectorientationHowto"></a>
+### オブジェクト指向とは。
+※ほぼ書籍通りに進めていくことにする。  
+
+
+<a name="practicaluseObjectorientation1Chapter"></a>
+#### 第1章 クラスの作り方
+オブジェクトとしてわかりやすいのは表のようだ。  
+
+<a name="practicaluseObjectorientation1Chapter_table"></a>
+|連番|管理番号|書籍名|価格|発売日|在庫有無|
+|----|--------|------|----|------|--------|
+|1|978-4-79806-500-7|新わかりやすいJava オブジェクト指向徹底解説 第2版|1,485円|2022/01/28|有り|
+|2|978-4-87783-185-1|JavaGUIプログラミング JavaSE6対応 Vol.1|3,800円|2007/10/1|無し|
+|3|978-4-87783-490-6|Java GUIプログラミング|3,200円|2020年 7月10日|有り|
+|4|978-4-87311-824-6|初めてのPerl 第7版|3,960円|2018年01月|有り|
+|5|4894713004|オブジェクト指向Perlマスターコース―オブジェクト指向の概念とPerlによる実装方法|6,200円|2001/2/1|無し|
+
+5件のデータかつ、6項目ある。  
+項目がバラバラの型であり、統一することができない(数値・文字列・日付・論理値)。  
+そのため、それを1つのオブジェクトという塊で管理する必要がある。  
+オブジェクトを作るための土台(ひな形？)としてクラスが必要になる。  
+
+以下、そのひな形(クラス)プログラム。
+```java
+public class Product {
+	String	number;	// 連番
+	String	isbn;	// 管理番号
+	String	book;	// 書籍名
+	int		price;	// 価格
+	LocalDate	date;	// 発売日
+	boolean	stock;	// 在庫有無
+}
+```
+これをフィールド変数という。  
+※どうでもいいことだが、変数名やコメントなどの先頭がそろっていないのは気持ち悪いな。  
+オブジェクトとして管理するため、プログラムの中でずっと存在する(故意に破棄することもできるようだ)。  
+※フィールド変数をオブジェクトの属性(プロパティ)と呼び、代入値を属性値と表現する。  
+
+* クラスの基本機能。  
+  * コンストラクタ  
+    オブジェクトを作るとき、フィールド変数に初期値を代入する。  
+  * ゲッター  
+    オブジェクトからフィールド変数の値を取り出す。  
+    ※この概念古いように思うぞ。  
+  * セッター  
+    オブジェクトのフィールド変数の値を変更する。  
+    ※この概念古いように思うぞ。  
+
+* クラスの作成手順  
+  1. フィールド変数を持つだけのクラスを作る。  
+     ※引数とフィールド変数を同名にできるが、区別するためにフィールド変数側に[**this**](#practicaluseObjectorientation2Chapter_whatthis)をつける(同名変数がない場合は不要)。  
+     ※**static**をつけずに作成する(これらを**インスタンスメンバ**と呼ぶ)。  
+  1. コンストラクタからインスタンスを生成する。  
+  1. ゲッター・セッターを生成する。  
+     Eclipseの出力順序：**First getters, then setters**を選ぶ。  
+
+※フィールド変数を作成した場合、それ以外のゲッター・セッターは自動生成してくれるはずだが、エディタではそれが不可能。  
+そのため、使うのは大分先になるだろうと思っていた~~[NetBeans IDE](https://www.oracle.com/jp/tools/technologies/netbeans-ide.html)~~ [Eclipse](https://www.eclipse.org/downloads/)を使うことにする。  
+GUI開発(Swing)で使うのは大分先だと宣言したばかりなのに、、、(エディタを使いこなす技術力がなくて悲しい)。  
+**Download AArch64**
+というのがAppleシリコン向けだと思う(で、これは日本語化できないようだ)。  
+そして、[Vrapper](https://vrapper.sourceforge.net/home/)と言うプラグインを導入する。  
+
+**The installation cannot be completed as requested.**
+<details><summary>Vrapperインストールのための前提。</summary>
+
+私の場合は、導入にエラーになった。
+
+```text
+Cannot complete the install because one or more required items could not be found.
+  Software being installed: Vrapper - Python Extensions (Optional, requires PyDev) 0.74.0 (net.sourceforge.vrapper.eclipse.pydev.feature.feature.group 0.74.0)
+  Missing requirement: Vrapper - Python Extensions (Optional, requires PyDev) 0.74.0 (net.sourceforge.vrapper.eclipse.pydev.feature.feature.group 0.74.0) requires 'org.eclipse.equinox.p2.iu; org.python.pydev 2.6.0' but it could not be found
+```
+Python側の[手順書](../Python言語/環境構築.md#pydevinstallInEclipse)参照。  
+
+</details>
+
+* プラグインの導入手順  
+  1. Eclipse本体のメニューから**Help---\>Install New Software...**を選ぶ。  
+  1. インストール画面の**Available Software(作業対象)**の右側にある**Add(追加)...**ボタンをクリック。  
+  1. 名前は**Vrapper**にして、ロケーションに**https://vrapper.sourceforge.net/update-site/stable/**を入力する。  
+  1. **Add(追加)**ボタンクリック。  
+  1. インストール対象一覧が出てくるため、好きなのを選ぶ(3種類全部でいいと思う)。  
+  1. **Next(次へ)**ボタンクリックし続ける(ライセンスにも同意する)。  
+     Eclipse本体右下に、進捗バーが出てくる(100%になるまで待つ)。  
+  1. 進捗途中で**Do you trust unsigned content of unknown origin?**画面が出てくるため、信用するしかない。  
+     私の時のバージョンは**0.74.0**だった。  
+  1. 導入完了。  
+  1. Eclipse本体を再起動するが、`-clean`オプションを付けて起動する必要がある(再起動そのものは確認**Restart Now**ダイアログ選択後にしてくれるため、オプションはなくていいのかもしれない)。  
+
+<details><summary>cleanオプション付き手動再起動方法。</summary>
+
+以下、クリーン起動作業。
+```terminal
+$ pwd
+/Users/asakunotomohiro/eclipse/java-2023-03/Eclipse.app/Contents/MacOS
+$ ll
+total 152
+-rwxr-xr-x  1 asakunotomohiro  staff  75344  3  9 16:05 eclipse*
+$ ./eclipse -clean	←☆クリーン起動実施。
+WARNING: Using incubator modules: jdk.incubator.concurrent, jdk.incubator.vector
+19:15:10.160 [main] DEBUG org.eclipse.m2e.core.internal.project.registry.ProjectRegistryRefreshJob - Queued refresh request: [/swingTest/pom.xml]
+$
+```
+再起動後、有効になっている。  
+
+
+</details>
+
+
+※メソッドに**static**をつけない。  
+staticは、**静的作成**の意味があり、プログラムの実行開始前にあらかじめメモリ配置をしておくことを指す。  
+そのため、メソッドには不要だが、main関数は必須となる(必ず呼ばれる関数は事前に作っておく必要があるため)。  
+また、オブジェクトは動的生成をするため、staticをつけるのは御法度になる(同じ理由でフィールド変数にもstaticをつけない)。  
+
+※フィールド変数には**private**をつける。  
+直接変数値を書き換えられるより、段階を踏むことにより、後から変更が生じた場合も元の編集箇所だけの修正で済む。  
+直接代入している場合は、利用箇所をすべて探し出す必要があり、バグを生じさせてしまう。  
+
+
+<a name="practicaluseObjectorientation2Chapter"></a>
+#### 第2章 インスタンスの作り方と使い方
+クラスをコピーして作ったオブジェクトをインスタンスという。  
+そのインスタンス生成について説明する。  
+
+<a name="practicaluseObjectorientation2Chapter_instance"></a>
+* インスタンス生成  
+  以下の2種類を使う。  
+  * new演算子  
+    例）`new Product 〜〜`  
+  * コンストラクタ  
+    例）[上記の表](#practicaluseObjectorientation1Chapter\_table)に書き込んだ内容を**new**の引数に渡す。  
+    `new Product (1, 978-4-79806-500-7, 新わかりやすいJava オブジェクト指向徹底解説 第2版,,,)`  
+
+<a name="practicaluseObjectorientation2Chapter_whatthis"></a>
+* thisとは。  
+  **this == このクラスのオブジェクト**  
+  引数とフィールド変数を紐付けるためにも同名が望ましい。  
+  違う名前を使う場合は、わざわざ**this**をつける必要はない。  
+  しかし、混乱を防ぐためにも同じにした方がいいようだ。  
+
+<a name="practicaluseObjectorientation2Chapter_whatconstructor"></a>
+* コンストラクタとは。  
+  * new演算子と一緒に使う(引数として渡す値がコンストラクタ)。  
+  * クラス名と同名。  
+  * 戻り値型は不要(メソッドではないため)。  
+  * フィールド変数に初期値設定のために存在する。  
+
+<a name="instanceGenerationResultIsAssignedToClassTypeVariable"></a>
+作成したインスタンスはクラス型の変数に代入する。  
+様式：`型 変数 = new コンストラクタ`  
+例）`Product product = new Product(〜〜〜)`  
+
+※既存の型をプリミティブ型(基本データ型)と言い、新しい型をクラス型と表現する。  
+今回で言えば、Product型はクラス型である。  
+
+* 型で宣言した変数に代入する値の呼び方。  
+  * リテラル：プリミティブ型(既存の型)で宣言した変数に代入する値。  
+  * インスタンス：クラス型で宣言した(フィールド)変数に代入する値。  
+
+
+<a name="practicaluseObjectorientation2Chapter_tostringMethod"></a>
+##### 2.toStringメソッドを使ってみる
+`toString`メソッドは、出力系メソッド(**println**・**print**・**printf**)から呼ばれるときに、自動呼び出しをする。  
+そのため、わざわざ明記する必要がない。  
+例）`public String toString() {`というメソッドを宣言していた場合、
+`Product p4 = new Product(〜〜〜);`にてインスタンス生成後、`System.out.println(p4);`として文字列を出力することができる。  
+
+
+<a name="practicaluseObjectorientation3Chapter"></a>
+#### 第3章 クラスの仕組み
+
+* private・public  
+  この2種類のように、制限をつけるキーワードをアクセス修飾子という。  
+  アクセス修飾子をつけない場合、規定の制限が自動付与される(同じパッケージ内で利用可能な制限がかかる)。
+  これをデフォルトアクセスまたは、パッケージアクセスという。  
+
+* private  
+  **private**が付いた変数は、他クラスから参照できないが、同じクラス内であれば自由に使える。  
+
+* public  
+  他クラスからでも使えるようにする(制限無し)。  
+  他のクラスで使えるものにつける(フィールド変数以外につけるのが一般なようだ)。  
+
+* カプセル化  
+  バラバラなデータとメソッドを1つにまとめること。  
+  公開情報の制限により、クラスをデザインすることで、独立性の高いプログラム部品を作ることにつながる(情報隠蔽を適切にすることにより、あとあとの変更にも強くなる)。  
+
+
+<a name="practicaluseObjectorientation3Chapter_HowMembersWork"></a>
+##### メンバの仕組み
+**static**を付けたメンバを**スタティックメンバ**(orクラスメンバor静的メンバ)と言う。  
+
+|\nメンバの名称|staticメンバ\nスタティック変数\nスタティックメソッド|インスタンスメンバ\nインスタンス変数\nインスタンスメソッド|
+|-----------|----|----|
+|メンバの名称|static付き|static無し|
+|メモリへのコピー|JVMが自動実行|プログラマがnew演算子で実施|
+|コピータイミング|プログラム実行前|プログラム実行中|
+|コピー回数|1回だけ|何回でも可能|
+|メソッド実行|いつでも実行可能|インスタンス生成後に実行可能|
+
+
+<a name="practicaluseObjectorientation3Chapter_overload"></a>
+##### オーバーロード
+オーバーロードとは、同名の機能違いを指す。  
+同じ目的のメソッドは同名にすることで、引数の違いから機能に幅を持たせるようにする。  
+
+以下、例）
+```java
+public void add() {	←☆これが元のメソッドの場合、
+    number++;
+}
+
+public void add(int val) {	←☆これがオーバーロードしたメソッドになる(引数に差がある)。
+    number += val;
+}
+```
+
+* 条件  
+  * 引数の数が違う。  
+  * 引数の型が違う。  
+  * (同数・同型でも)引数の並びが違う。  
+
+また、引数のないコンストラクタは、すべてのクラスに共通で最も基本のコンストラクタになるため、**オーバーロード推奨**の処理になる。  
+以下、その例）
+```java
+// 引数のないコンストラクタ
+public Product() {
+    // フィールド変数を後で決める時に作成する(しかし、引数無しコンストラクタは作成必須)。
+}
+```
+ただし、フィールド変数には、規定の初期値が自動代入される。  
+
+* 規定の初期値  
+  * **int**・**double**などの数値型変数：`0`or`0.0`  
+  * **boolean**型の変数：`false`  
+  * **String**やその他のオブジェクト型の変数：`null`  
+
+
+<a name="practicaluseObjectorientation3Chapter_simplificationConstructor"></a>
+##### thisによるコンストラクタの簡単化
+既存のコンストラクタがある場合、簡便用として冗長な記述を短くできる。  
+※**簡便用**とは、糖衣構文が正式名称であり、**シンタックスシュガー**([syntax](https://perldoc.jp/func/-f) [sugar](https://perldoc.jp/docs/perl/5.10.0/perlfunc.pod))が元になっている。  
+何より、簡便用という言葉はそもそも存在しないようだ・・・Perl言語を勉強したときに出てきたと思ったが、勘違いだったようだ。  
+
+以下、例）
+```java
+public Product(String one, int two, boolean three) {
+    // 大本のメソッド。
+    this.one = one;
+    this.two = two;
+    this.three = three;
+}
+
+public Product(String one, boolean three) {
+    // 引数を減らしたオーバーロードコンストラクタ
+    this(one, 123, three);
+}
+```
+大本がなければ、~~簡便用~~ 糖衣構文は使えない。  
+
+
+<a name="practicaluseObjectorientation3Chapter_defaultConstructor"></a>
+##### デフォルトコンストラクタ
+コンストラクタを定義しない場合、自動で作成される。  
+1つでもある場合は、自動作成されない。  
+
+以下、自動作成のコンストラクタを呼び出す。
+```java
+package sample;
+
+public class simpleObject {
+
+	public static void main(String[] args) {
+		simpleObject obj = new simpleObject();	// デフォルトコンストラクタ
+		System.out.println(obj);	// sample.simpleObject@251a69d7
+	}
+}
+```
+フィールド変数がある場合は、規定の初期値が代入される。  
+そもそもコンストラクタは通常自作する。  
+そのため、利用機会はないと思うべし(もしその機会に恵まれた場合、欠陥があると思うべし)。  
+
+
+<a name="practicaluseObjectorientation4Chapter"></a>
+#### 第4章 インスタンスと参照
+参照とはポインタのこと？  
+
+* メモリの配置場所  
+  * プログラム：コード領域。  
+  * ローカル変数：スタック領域。  
+  * インスタンス：**ヒープ領域**。  
+    ヒープ領域に配置されたインスタンスは、メモリの位置を示す参照値が決まる。  
+    変数に代入される値は、インスタンスではなく、インスタンスの参照値が代入される。  
+    インスタンスの参照値と変数をJVMが紐付けさせることで、実際のインスタンスを扱うことができる。  
+    参照値にする理由は、データ量が小さくできるため、処理速度を早くできる。  
+
+* 参照値の変更可否  
+  * [ミュータブル](#practicaluseObjectorientation4Chapter_beAwareReferences_mutable)(**mutable**：変更可能)  
+    通常クラスは、フィールド変数値をいつでも変更可能。  
+  * [イミュータブル](#practicaluseObjectorientation4Chapter_beAwareReferences_immutable)(**immutable**：変更不可)  
+    フィールド変数値を変更不可にする(後から変更できないため、他メソッドに引き数値として渡す場合に使う)。  
+
+
+<a name="practicaluseObjectorientation4Chapter_beAwareReferences"></a>
+##### 参照を意識する
+
+<a name="practicaluseObjectorientation4Chapter_beAwareReferences_mutable"></a>
+以下、参照値が変数に代入されていることの確認。
+```java
+package sample;
+
+import java.time.LocalDate;	←☆打ち込んだわけではないが、自動挿入されている(さすがIDE)。
+
+public class Exec {
+	public static void main(String[] args) {
+		Product p1 = new Product(
+				999,				// number
+				9999999999999L,		// isbn
+				"名称未設定",		// book
+				12345,				// price
+				LocalDate.now(),	// date
+				false				// stock
+			);
+		System.out.println(p1);
+				// Product [number=999, isbn=9999999999999, book=名称未設定, price=12345, date=2023-04-03, stock=false]
+		Product p2 = p1;	// これは、値のコピーではなく参照値をコピーしている。
+		p2.setPrice(999);	// 値を変更する。
+		System.out.println(p1);	←☆p2の変数値を変更したはずが、p1の変数値まで変わっているのが確認できる(price)。
+				// Product [number=999, isbn=9999999999999, book=名称未設定, price=999, date=2023-04-03, stock=false]
+		System.out.println(p2);
+				// Product [number=999, isbn=9999999999999, book=名称未設定, price=999, date=2023-04-03, stock=false]
+	}
+}
+```
+
+以下、参照値の変更が他のメソッドで書き換えられたことに気づかない例）
+```java
+package sample;
+
+import java.time.LocalDate;
+
+public class ExecMethod {
+
+	public static void main(String[] args) {
+		Product p2 = new Product(
+				2,
+				9784866515434L,
+				"もし世界が１つのクラスだったら",
+				499,
+				LocalDate.of(2022,9,8),
+				true
+			);
+		sub(p2);
+		System.out.println(p2);
+				// Product [number=2, isbn=9784866515434, book=もし世界が１つのクラスだったら, price=1848, date=2022-09-08, stock=true]
+	}
+	
+	public static void sub(Product argP2) {
+		argP2.setPrice(1848);
+		System.out.println(argP2);
+				// Product [number=2, isbn=9784866515434, book=もし世界が１つのクラスだったら, price=1848, date=2022-09-08, stock=true]
+	}
+}
+```
+**499**の値が**1848**に変わっているが、実際の業務ではさらに複雑なプログラムになるため、原因を突き止めるのは難しくなるだろう。  
+
+<a name="practicaluseObjectorientation4Chapter_beAwareReferences_immutable"></a>
+* [イミュータブルクラスを作る方法](#practicaluseObjectorientation4Chapter_finalImmutable)。  
+  * クラス宣言に**final**修飾子を付ける。  
+    ※クラス継承にて値の変更を防ぐため。  
+  * フィールド変数に**final**修飾子を付ける。  
+    ※値の設定後は、後から変更できないようにするため。  
+    ただし、フィールド変数がオブジェクトの場合、そのオブジェクトがfinalになっていない可能性があり、その場合は変更できる。  
+    そのため、他の項目(以下3種類)を実施することで、対応できる。  
+  * コンストラクタでは、引数のコピーをfinalフィールド変数に設定する。  
+  * セッターメソッドを作らない。  
+  * ゲッターメソッドではフィールド変数のコピーを返す。  
+
+※当たり前のことだろうが、Java言語に特化した説明だろう。  
+他の言語では、この注意を気にする必要があるのか、もしくは対策方法がないかもしれないし、、、  
+
+<details><summary>final修飾子に関係なく書き換え可能プログラム例）</summary>
+
+以下、Member.javaの**final**修飾子を付けているプログラムの一部。
+```java
+public final class Member {	←☆final付き(このクラス内にはセッターメソッドはない)。
+	private final IdNumber id;	←☆final付きだが、変更可能(オブジェクト型であるため)。
+	private final String name;
+```
+
+以下、**final**修飾子が付いていないIdNumber.javaプログラムの一部。
+```java
+public class IdNumber {	←☆finalが付いていない(上記のプログラムで呼び出している)。
+	private int number;	←☆finalが付いていない。
+　　・
+　　・
+　　・
+	public void setNumber(int number) {	←☆このセッターメソッドにより、上記呼び出しプログラムで値を変更できる。
+		this.number = number;
+	}
+```
+
+以下、上記2種類を今回のプログラムで使う(main関数)。
+```java
+public class ExecMember {
+	public static void main(String[] args) {
+		IdNumber id = new IdNumber(100);
+		Member m1 = new Member(id, "一番");
+		id.setNumber(202);	←☆m1の中でfinalを付けているが、全く意味をなさず、値の変更ができてしまっている。
+```
+
+</details>
+
+<a name="practicaluseObjectorientation4Chapter_finalImmutable"></a>
+以下、final修飾子付きの完全なるイミュータブルプログラム。
+```java
+public final class Member {
+	private final IdNumber id;	// イミュータブル(final)ではないクラスのfinalフィールド変数。
+	private final String name;
+	
+	public Member(IdNumber id, String name) {	←☆コンストラクタ
+		this.id = new IdNumber(id.getNumber());	←☆引数のコピーをfinalフィールド変数に設定する。
+		this.name = name;
+	}
+
+	public IdNumber getId() {	←☆ゲッターメソッド
+		return new IdNumber(id.getNumber());	←☆フィールド変数のコピーを返す。  
+	}
+```
+
+以下、上記プログラムを今回のプログラムで使う(main関数)。
+```java
+public class ExecMember {
+	public static void main(String[] args) {
+		IdNumber id = new IdNumber(100);
+		Member m1 = new Member(id, "一番");
+		id.setNumber(202);	←☆Memberクラスがfinalになっているため、書き換え処理(このセッター)が無駄になる。
+		System.out.println(m1);	←☆インスタンス値の100が出力される(書き換え処理の202は無効)。
+```
+
+
+<a name="practicaluseObjectorientation4Chapter_referencetype"></a>
+##### 参照型
+
+* 型の種類。  
+  * プリミティブ型(基本データ型)  
+    * 整数型  
+      byte・short・int・longなど  
+    * 浮動小数点型  
+      float・doubleなど  
+    * 文字型  
+      char  
+    * 論理型  
+      boolean  
+  * 参照型  
+    * クラス型  
+      String・LocalDateなど  
+    * 配列型  
+    * インタフェイス型  
+    * record型(レコード型)  
+    * enum型(列挙型)  
+    * などなど。  
+  * null型  
+    例）`Product p1 = null;`・`int[] array = null;`  
+
+以下、null型への値代入プログラム。
+```java
+package sample;
+
+public class ExecNull {
+	public static void main(String[] args) {
+		IdNumber n1 = null;	←☆どこも指し示していない。
+		n1.setNumber(100);
+        // Exception in thread "main" java.lang.NullPointerException: Cannot invoke "sample.IdNumber.setNumber(int)" because "n1" is null
+        //     at sample.ExecNull.main(ExecNull.java:7)
+	}
+}
+```
+コンパイルエラーになる。  
+
+以下、初期化されていない変数への代入プログラム。
+```java
+package sample;
+
+public class ExecNull {
+	public static void main(String[] args) {
+		IdNumber n1;	←☆初期化していない。
+		n1.setNumber(100);
+        // Exception in thread "main" java.lang.Error: Unresolved compilation problem:
+        // 	The local variable n1 may not have been initialized
+        //
+        // 	at sample.ExecNull.main(ExecNull.java:10)
+	}
+}
+```
+コンパイルエラーになる。  
+
+<a name="practicaluseObjectorientation4Chapter_referencetype_nulltype"></a>
+* nullとは。  
+  * 参照型の値である。  
+  * 参照型に属す変数ならどれにでも代入できる。  
+  * オブジェクトにリンクしていないため、利用できるオブジェクトは存在しない。  
+  * 終了/異常を示す符号・変数の一時初期化として使う。  
+
+<details><summary>C言語の無駄な検証</summary>
+
+やりたいことは、未初期化との比較だった。  
+
+以下、C言語の未初期化配列。
+```c
+int main()
+{
+	int hoge[10];	←☆未初期化。
+	int boo[10] = {0};	←☆0で初期化。
+	printf("hoge[0]：%d\n", hoge[0]);	// 2145972
+	printf("boo[0]：%d\n",  boo[0]);	// 0
+}
+```
+
+しかし、Javaの[配列](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html)は、0などで初期化されるようだ。  
+```java
+public class testArray {
+	public static void main(String[] args) {
+		int hoge[] = new int[10];
+		System.out.println(hoge[0]);	// 0
+		System.out.println(hoge);		// [I@251a69d7
+
+		int boo[] = new int[10];
+		System.out.println(boo[0]);		// 0
+		System.out.println(boo);		//  [I@7344699f
+	}
+}
+```
+String型やBoolean型などの配列の場合は、異なるため、仕様書がほしい。  
+
+</details>
+
+<a name="practicaluseObjectorientation5Chapter"></a>
+#### 第5章 オブジェクト・モデリング
+データを集めたオブジェクトだけでなく、処理機能に特化したオブジェクトも必要になる。  
+それぞれに必要なオブジェクト作成をオブジェクトモデリングという。  
+
+* オブジェクトの種類  
+  * データを集めたオブジェクト  
+  * 機能を実現するオブジェクト  
+
+* 機能を実現するオブジェクト作成手順  
+  1. 「〜〜〜の機能を実現するクラス」の**〜〜〜**に当てはまる言葉を考える。  
+  1. クラス名を決める。  
+  1. フィールド変数を決める。  
+
+今回は書籍通りにCSVファイルを操作するプログラムを作っていくことにする。  
+1. そのため、今回は「**"CSVデータを操作する"**機能を実現するクラス」になる。  
+
+2. クラス名はそのまま「Csv」とする。
+```java
+public class Csv {
+}
+```
+
+3. フィールド変数は、CSVを取り扱う名前にする。
+```java
+public class Csv {
+	private String csvString;	// CSVデータ
+}
+```
+
+4. コンストラクタは、上記フィールド変数1つのみを受け取る。
+```java
+public class Csv {
+	private String csvString;	// CSVデータ
+
+	public Csv(String csvString) {	// コンストラクタ
+		this.csvString=csvString;
+	}
+}
+```
+
+5. インスタンス生成方法。  
+コンストラクタがあることで、インスタンスを作れるようになるため。
+```java
+Csv csv = new Csv("1,978-4-79806-500-7,新わかりやすいJava オブジェクト指向徹底解説 第2版,1485,2022/01/28,有り");
+```
+注意しなければならないことは、数列などをカンマ区切りしないこと(CSVの区切りと勘違いする)。  
+
+6. メソッド名は、目的の機能から名付けるため、各項目から取り出す名前として「**get**」を付ける。  
+**get**メソッド名になったことで、次は使い方を考える必要がある(何事も手順通りにするのが大事)。  
+
+* getメソッドの使い方  
+  * 目的：CSV項目を指定して、その項目内容を取得する。  
+  * 概要：CSVは、先頭を0から数えるため、数値指定を必要とし、項目内容を文字列として取得するメソッドになる。  
+    ※取得後に、文字列のままにするのか数値にするのかなどを考慮する必要があり、取得値は文字列のままとする。  
+
+以下、考案(草案？)。
+```java
+String number = csv.get(0); // 「1」が取得される。
+String isbn = csv.get(1); // 「978-4-79806-500-7」が取得される。
+String book = csv.get(2); // 「新わかりやすいJava オブジェクト指向徹底解説 第2版」が取得される。
+```
+などなど続く。  
+
+以下、上記に基づいた実際のインタフェイス(中身はまだない)。
+```java
+public String get(int index) {	←☆この文言だけでは不足している(何を取得するつもり？)。
+	return "";
+}
+```
+中身よりも実際の呼び出し方をしっかり確定させておくことで、あとからどうとでもできるようになるようだ(日本語OK？)。  
+
+書籍では、名前(string)・年齢(int)・体重(double)で分けてメソッド名を作っていた。  
+しかし、それでは身長と体重が混在することにはなるまいか？  
+`getDouble`って・・・。  
+そこで私は項目名をメソッド名に付けることにした(引き数値に問題があるため、結局使いにくい結果になった)。  
+連番(number)・管理番号(isbn)・書籍名(book)などなど(これを**get**を接頭辞としてメソッドを作る)。  
+そして、CSVファイルに項目数が何件有るかを返すメソッドも作成する。  
+
+以下、そのプログラム。
+```java
+package project5Chapter;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;	// 日付変換。
+import java.time.LocalDate;	// 日付変換。
+import java.time.ZoneId;	// 日付変換。
+import java.util.Date;	// 日付返却用。
+
+public class Csv {
+	private String[] items;		// CSVデータの1件を項目データごとに区切る(配列格納)。
+
+	public Csv(String csvString) {
+		// コンストラクタ
+		this.items = csvString.split(",");	// カンマ区切りで分割後、配列に格納。
+	}
+
+	public String get(int index) {
+		// CSVファイルの1行から指定された項目番目から指定内容を返却する。
+		return items[index];
+	}
+
+	public int getNumber(int index) {
+		// CSVファイルの連番(0番目)を取得するメソッド。
+		return Integer.parseInt(items[index]);
+	}
+
+	public String getIsbn(int index) {
+		// CSVファイルのISBN(1番目)を取得するメソッド。
+		return items[index];
+	}
+
+	public String getBook(int index) {
+		// CSVファイルの書籍名(2番目)を取得するメソッド。
+		return items[index];
+	}
+
+	public int getPrice(int index) {
+		// CSVファイルの価格(3番目)を取得するメソッド。
+		return Integer.parseInt(items[index]);
+	}
+
+	public LocalDate getDate(int index) throws ParseException {
+		// CSVファイルの日付(4番目)を取得するメソッド。
+		SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd");
+		Date date = dateFormat.parse(items[index]);
+		// 以下、Date → Localdatetime の変換
+		LocalDate localDate = LocalDate.ofInstant(date.toInstant(), ZoneId.systemDefault());
+		return localDate;
+	}
+
+	public boolean getStock(int index) {
+		// CSVファイルの在庫有無(5番目)を取得するメソッド。
+		return false;
+	}
+
+	public int size() {
+		// CSVファイルの各項目個数を返却する。
+		return items.length;
+	}
+
+	public static void main(String[] args) {
+		String str = "1,978-4-79806-500-7,新わかりやすいJava オブジェクト指向徹底解説 第2版,1485,2022/01/28,有り";
+		Csv csv = new Csv(str);
+		String book = csv.getBook(2);	←☆使いづらい(引数を項目番目にするのは間違っている)。
+		System.out.println("本の名前：" + book);	// 本の名前：新わかりやすいJava オブジェクト指向徹底解説 第2版
+		System.out.println("出版日：" + csv.getBook(4));	// 出版日：2022/01/28
+	}
+}
+```
+
+* 結論  
+  処理内容を把握した場合、どんなクラスにするかを考えることが重要(プログラミング方法は手段でしかない)。  
+  そのためにも「〜〜〜の機能を実現するクラス」を真っ先に考える必要がある。  
+  1. フィールド変数を考える。  
+  1. 目的達成の機能実現メソッドを考える(**どういう風に使えるのが便利か？**など)。  
+     その結果、引数や戻り値が自動的に決まる(インプット／アウトプットであるAPIを先に決めるのが大事)。  
+  1. メソッドの中身をコーディングする。  
+  1. 動作確認用に、mainメソッドの中で作成したクラスのインスタンス生成後にそのメソッドを使い、処理を実行する。  
+
+
+<a name="practicaluseObjectorientation5Chapter_whatisrecord"></a>
+##### 第5章-5.2　recordとは。
+Java16(2021年)に生まれた新機能として、**record**があり、これは「**データを集めたオブジェクト**が1行の記述で簡単に作成できる」ようになった。  
+データ専用のコンテナ(もどき)クラスの概念であり、データの大半は読み取り専用かつメソッドも自動生成のみで十分なため、機能を単じゅんんにして生まれたのが、これ。  
+そのため、内容の変更ができず、継承してサブクラスを作ることもできない。  
+その代わり、簡単に定義できる。  
+定義例）
+`public record Book(String number, String isbn, String book, int price, LocalDate date, boolean stock){}`  
+インスタンス例）
+`Book book = new Book("1", "978-4-79806-500-7", "オブジェクト指向徹底解説", 1485, LocalDate.of(2022,1,28),true);`  
+データの取り出し例）
+`String number = book.number();`・
+`String isbn = book.isbn();`・
+`boolean stock = book.stock();`  
+※**ゲッター**・**toString()**・**equals()**・**hashcode()**は自動生成されるが、**セッター**は作られず作れない。  
+値の表示例）
+`System.out.println(book);`  
+
+上記4種類のメソッドが自動生成されるため、便利ではあるが、セッター以外のメソッド作成・コンストラクタ増加など可能ではあるが、その場合は、従来のクラスから作成した方が使い勝手がよくなる・・・はず。  
+
+* Eclipse上での自動生成手順  
+  * クラスディレクトリ上で右クリック。  
+  * **New**---\>**Record**  
+  * **New Java Record**画面にて、必要な名前入力など実施。  
+  * **Finish**ボタンクリック。  
+  * 名前を付けたファイルが作成され、そこにレコードクラスが作られている。  
+
+* recordの特徴(不変性)  
+  内容を変えられないことが決まっている。  
+  * recordは継承**できない**。  
+  * フィールド変数は、すべて**private final**。  
+  * セッターがない(コンパイルエラー)。  
+
+* recordへの新機能。  
+  * コンストラクタのオーバーロードが可能。  
+  * コンストラクタのオーバーライドが可能。  
+  * デフォルトのゲッターをオーバーライド可能。  
+    ※コンストラクタへのチェック機能が使えなくなる。  
+  * デフォルトの**toString()**・**equals()**・**hashcode()**がオーバーライド可能。  
+  * インスタンスメソッド定義が可能。  
+  * クラスメソッド定義が可能。  
+  * インタフェイスの実装可能。  
+  * アノテーションを付けることが可能。  
+  * ネストのrecord作成が可能(class・record定義に、別の新たなrecordを定義できる)。  
+
+イミュータブルなレコードを作ったはずだが、取り出し方が分からない。  
+
+
+<a name="practicaluseObjectorientationBibliography"></a>
 <details><summary>参考文献</summary>
+
+書籍名：新わかりやすいJava オブジェクト指向徹底解説 第2版  
+    出版社：<https://www.shuwasystem.co.jp/book/9784798065007.html>  
+    著者：<https://k-webs.jp/oop/>  
+Java版のオブジェクト指向本はこれしか持っていない。  
+
+<details><summary>目次</summary>
+
+まずは概要(勝手に改行を加えた)。
+> あなたはオブジェクト指向を本当に理解できていますか？ その問いに、誰もがイエスと答えられるように、本書を書き下ろしました。  
+> 本書は、Javaのオブジェクト指向について、わかりやすい図版や先輩ネコと新人ネコの楽しい会話文でじっくり丁寧に解説したJavaオブジェクト指向徹底解説本の第二版です。  
+> Java8で登場したラムダ式やストリーム処理はもちろん、オブジェクトモデリングやrecordについての詳細な解説を新たに追加しました。  
+
+* 目次  
+  * 第1章 [クラスの作り方](#practicaluseObjectorientation1Chapter)  
+    * 1.1 オブジェクトとは  
+      * 1.オブジェクトって何？  
+      * 2.データの集まりをオブジェクトにする  
+      * 3.まずクラスを作る  
+      * 4.クラスの作り方  
+      * 5.基本機能として必要なもの  
+    * 1.2 クラスを作る  
+      * 1.クラスを作る手順  
+      * 2.完成したクラスについて  
+    * 1.3 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第2章 [インスタンスの作り方と使い方](#practicaluseObjectorientation2Chapter)  
+    * 2.1 インスタンスを作る  
+      * 1.作成には new演算子とコンストラクタを使う  
+      * 2.作成したインスタンスはクラス型の変数に代入する  
+      * 3.インスタンスとは  
+    * 2.2 ゲッターとセッターの使い方  
+      * 1.メンバ参照演算子  
+      * 2.ゲッターの使い方  
+      * 3.セッターの使い方  
+    * 2.3 メソッドを追加する  
+      * 1.toStringメソッドの作成  
+      * 2.[toStringメソッドを使ってみる](#practicaluseObjectorientation2Chapter_tostringMethod)  
+      * 3.メソッドを増やすには  
+      * 4.メソッドを書いてみよう  
+    * 2.4 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第3章 [クラスの仕組み](#practicaluseObjectorientation3Chapter)  
+    * 3.1 他のクラスからのアクセスを制限する  
+      * 1.privateとpublic  
+      * 2.privateでもpublicでもないケース  
+      * 3.カプセル化とは  
+    * 3.2 [メンバの仕組み](#practicaluseObjectorientation3Chapter_HowMembersWork)  
+      * 1.スタティックメンバとは  
+      * 2.インスタンスメンバとは  
+      * 3.インスタンスメンバとスタティックメンバの混在  
+    * 3.3 コンストラクタの仕組み  
+      * 1.[オーバーロード](#practicaluseObjectorientation3Chapter_overload)  
+      * 2.コンストラクタをオーバーロードする  
+      * 3.[thisによるコンストラクタの簡単化](#practicaluseObjectorientation3Chapter_simplificationConstructor)  
+      * 4.[デフォルトコンストラクタ](#practicaluseObjectorientation3Chapter_defaultConstructor)  
+    * 3.4 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第4章 [インスタンスと参照](#practicaluseObjectorientation4Chapter)  
+    * 4.1 参照とは  
+      * 1.参照とその役割  
+      * 2.参照を使う理由  
+    * 4.2 参照を意識する  
+      * 1.変数から変数への代入  
+      * 2.イミュータブル（immutable）なクラス  
+    * 4.3 [完全にイミュータブルなクラス](#practicaluseObjectorientation4Chapter_finalImmutable)  
+    * 4.4 [参照型](#practicaluseObjectorientation4Chapter_referencetype)  
+      * 1.Java言語の型  
+      * 2.[nullとは](#practicaluseObjectorientation4Chapter_referencetype_nulltype)  
+    * 4.5 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第5章 [オブジェクト・モデリング](#practicaluseObjectorientation5Chapter)  
+    * 5.1 何かの機能を実現するクラス  
+      * 1.処理の概要  
+      * 2.クラスの定義（仕様）を考える  
+      * 3.クラスの最終的な仕様を検討する  
+      * 4.コーディング  
+      * 5.クラスのインスタンスを作って処理を実行する  
+      * 6.結論  
+    * 5.2 [record](#practicaluseObjectorientation5Chapter_whatisrecord)  
+      * 1.recordとは  
+      * 2.recordの定義と機能  
+      * 3.recordへの機能追加  
+      * 4.完全にイミュータブルなレコード  
+      * 5.簡易な使い方  
+    * 5.3 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第6章 継承とは  
+    * 6.1 クラス図  
+      * 1.クラス図の見方  
+      * 2.クラス図の書き方  
+    * 6.2 継承  
+      * 1.継承してクラスを作る  
+      * 2.インスタンスの初期化  
+      * 3.継承の効果を確認する  
+    * 6.3 継承の規則  
+      * 1.Is-a の関係  
+      * 2.継承できないクラス  
+      * 3.封印されたクラス（シールクラス）  
+      * 4.継承できないメンバ  
+    * 6.4 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第7章 継承関係  
+    * 7.1 継承ツリー  
+      * 1.継承ツリーとは  
+      * 2.Objectクラス  
+    * 7.2 コンストラクタの連鎖  
+      * 1.コンストラクタの連鎖  
+      * 2.super( )の省略  
+    * 7.3 複数のクラスを1つのファイルにする  
+    * 7.4 protected修飾子  
+      * 1.protectedの機能  
+      * 2.protectedの注意点  
+      * 3.アクセス修飾子のまとめ  
+    * 7.5 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第8章 参照の自動型変換  
+    * 8.1 参照の自動型変換  
+      * 1.自動型変換  
+    * 8.2 アップキャストとダウンキャスト  
+      * 1.視覚的な模式図  
+      * 2.アップキャストとダウンキャスト  
+    * 8.3 instanceof演算子  
+    * 8.4 switchによる型の判定  
+      * 1.switch文／switch式  
+      * 2.switchによるオブジェクト型の判定  
+      * 3.関係式による条件  
+    * 8.5 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第9章 ポリモーフィズム（多態性）  
+    * 9.1 オーバーロード  
+      * 1.サブクラスでのオーバーロード  
+      * 2.メソッドのシグネチャー  
+    * 9.2 オーバーライド  
+      * 1.オーバーライドとは  
+      * 2.オーバーライドの例外  
+      * 3.@Overrideアノテーション  
+    * 9.3 ポリモーフィズム（多態性）  
+      * 1.ポリモーフィズムとは  
+      * 2.ダイナミックバインディング  
+      * 3.汎用化の仕組み  
+    * 9.4 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第10章 抽象クラス  
+    * 10.1 抽象クラスとは  
+      * 1.抽象クラスの特徴  
+      * 2.抽象クラスの書き方  
+    * 10.2 抽象クラスを継承する  
+      * 1.抽象メソッドの実装  
+      * 2.サブクラスも抽象クラスにする  
+    * 10.3 抽象クラスのクラス図  
+    * 10.4 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第11章 インタフェース  
+    * 11.1 インタフェースとは  
+      * 1.インタフェースの定義  
+      * 2.クラスへの実装  
+      * 3.封印されたインタフェース  
+    * 11.2 インタフェース型への型変換  
+      * 1.インタフェース型  
+      * 2.インタフェース型への型変換  
+    * 11.3 インタフェースによるポリモーフィズム  
+      * 1.ポリモーフィズム  
+      * 2.インタフェースの使い方  
+    * 11.4 インタフェースの継承  
+      * 1.インタフェース同士の継承  
+      * 2.インタフェースはサブクラスに継承される  
+    * 11.5 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第12章 例外処理の基礎  
+    * 12.1 例外処理の必要性  
+      * 1.例外とは  
+      * 2. if文による例外対策と限界  
+    * 12.2 例外処理  
+      * 1.throw文で例外を投げる  
+      * 2.try文で例外処理をする  
+    * 12.3 例外処理の手順と流れ  
+      * 1.例外処理のあるプログラム  
+      * 2.例外の伝播  
+    * 12.4 例外の型  
+      * 1.例外クラス  
+      * 2.Errorクラス（システムエラー）  
+      * 3.チェック例外  
+      * 4.実行時例外(非チェック例外）  
+    * 12.5 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第13章 例外処理の使い方  
+    * 13.1 例外の投げ方  
+      * 1.例外の投げ方  
+      * 2.例外のコンストラクタとメソッド  
+    * 13.2 カスタム例外  
+      * 1.カスタム例外クラスの作り方  
+      * 2.カスタム例外クラスの使い方  
+    * 13.3 例外のかわし方と受け方  
+      * 1.例外をかわす  
+      * 2.複数のcatchブロック  
+      * 3.マルチキャッチ  
+      * 4. finallyブロック  
+    * 13.4 オーバーライドと例外処理  
+    * 13.5 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第14章 ファイルとディレクトリの操作  
+    * 14.1 Pathインタフェースの使い方  
+      * 1.パスオブジェクトの作成  
+      * 2.絶対パスと相対パス  
+      * 3.Pathインタフェースのメソッド  
+      * 4.Pathインタフェースのその他のメソッド  
+    * 14.2 Filesクラスの使い方  
+      * 1.ディレクトリの作成  
+      * 2.ファイルの作成  
+      * 3.ファイルのコピー  
+      * 4.ファイル名の変更と移動  
+      * 5.ファイル削除  
+      * 6.ディレクトリの削除  
+      * 7.Filesクラスのメソッドのまとめ  
+    * 14.3 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第15章 ファイル入出力  
+    * 15.1 I/Oストリームと標準クラス  
+      * 1.I/Oストリームとは  
+      * 2.バイナリストリームとテキストストリーム  
+      * 3.I/Oストリームのクラス  
+    * 15.2 テキスト入力ストリーム  
+      * 1.BufferedReaderの使い方  
+      * 2.文字セットを指定して読み出す方法  
+    * 15.3 リソース付きtry文  
+      * 1.例外処理  
+    * 15.4 テキスト出力ストリーム  
+      * 1.PrintWriterの使い方  
+      * 2.BufferedWriterで追記する  
+      * 3.Scanner --- データを解析して入力する方法  
+    * 15.5 オブジェクトの入出力  
+      * 1.ObjectOutputStreamとObjectInputStream  
+      * 2.オブジェクトとデータの入出力  
+      * 3.シリアライズとデシリアライズ  
+    * 15.6 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第16章 コレクションフレームワークとリスト  
+    * 16.1 コレクションフレームワーク  
+      * 1.コレクションフレームワークの構成  
+      * 2.各クラスの特徴  
+      * 3.格納するオブジェクトの要件  
+    * 16.2 リストの使い方  
+      * 1.ArrayList  
+      * 2.一般的なオブジェクトのリスト  
+      * 3.ラッパークラス型のリスト  
+      * 4.LinkedList  
+    * 16.3 リストのAPI  
+      * 1.ArrayListのコンストラクタ  
+      * 2.Listインタフェースのメソッド  
+      * 3.配列からリストを作る  
+      * 4.既存のリストから不変リストを作る  
+      * 5.リストを並び替える（sortメソッド）  
+    * 16.4 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第17章 SetとMap  
+    * 17.1 Setの使い方  
+      * 1.Set系クラスの特徴  
+      * 2.HashSetクラス  
+      * 3.LinkedHashSetクラス  
+      * 4.TreeSetクラス  
+    * 17.2 Set系のAPI  
+    * 17.3 Mapの使い方  
+      * 1.Map系クラスの特徴  
+      * 2.HashMapクラス  
+      * 3.すべてのエントリを取り出す  
+      * 4.LinkedHashMapとTreeMap  
+    * 17.4 Map系のAPI  
+    * 17.5 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第18章 総称型とインタフェースの応用  
+    * 18.1 総称型  
+      * 1.基本的な総称型の作成  
+      * 2.総称型のインタフェース  
+      * 3.境界ワイルドカード型  
+      * 4.結論  
+    * 18.2 インタフェース文法の拡張  
+      * 1.デフォルトメソッド  
+      * 2.スタティックメソッド  
+    * 18.3 匿名クラス  
+      * 1.匿名クラス  
+    * 18.4 ネストクラス  
+    * 18.5 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第19章 ラムダ式  
+    * 19.1 ラムダ式とは  
+      * 1.ラムダ式の書き方  
+      * 2.ラムダ式を使う  
+    * 19.2 ラムダ式の詳細  
+      * 1.関数型インタフェース  
+      * 2.ラムダ式の文法  
+      * 3.標準の関数型インタフェース  
+    * 19.3 メソッド参照とコンストラクタ参照  
+      * 1.クラスメソッド参照  
+      * 2.インスタンスメソッド参照  
+      * 3.コンストラクタ参照  
+    * 19.4 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第20章 ストリーム処理入門  
+    * 20.1 ストリーム処理の概要  
+      * 1.ストリーム処理とは  
+      * 2.簡単なストリーム処理  
+      * 3.いろいろなソースからのストリーム生成  
+    * 20.2 中間操作の概要  
+      * 1.中間操作メソッドの概要  
+      * 2.例題で使用するPCレコードのリストについて  
+    * 20.3 いろいろな中間操作  
+      * 1. 抽出（filter）  
+      * 2. 変換（map）  
+      * 3.重複の除去 （distinct）  
+      * 4.並び替え （sorted）  
+      * 5.処理のスキップと上限 （skip 、 limit）  
+      * 6.平坦化 （flatMap）  
+      * 7.１対多変換（mapMulti）  
+      * 8.切り捨てと切り取り（dropWhile、takeWhile）  
+      * 9.デバッグ処理（peek）  
+    * 20.4 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第21章 ストリーム処理の応用  
+    * 21.1 基本的な終端操作  
+      * 1.終端操作メソッドの概要  
+      * 2.条件にマッチするか調べる（～Match）  
+      * 3.存在するかどうか調べて結果を受け取る（find～）  
+      * 4.ひとつの値に畳み込む（reduce）  
+      * 5. 基本的な集計（count、sum、average、max、min）  
+      * 6.最大、最小のオブジェクトを得る（max、min）  
+    * 21.2 collectによる終端操作  
+      * 1.分類（groupingBy、partitioningBy）  
+      * 2.変換（toList、toSet、toMap、toCollection、toUnmodifiableXXX）  
+      * 3.文字列連結（joining）  
+      * 4.計算（counting、summingXXX、averagingXXX、maxBy、minBy、summarizingXXX）  
+      * 5.tee型のパイプライン処理（teeing）  
+    * 21.3 Optionalクラス  
+      * 1.Optional型の値の作成  
+      * 2.値の取り出し  
+      * 3.ストリーム処理  
+      * 4.プリミティブ型のOptional  
+    * 21.4 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第22章 日付と時刻  
+    * 22.1 Date and Time APIについて  
+    * 22.2 日付の作り方と表示方法  
+      * 1.日付の作り方  
+      * 2.日付の編集  
+      * 3.和暦で表示する  
+    * 22.3 日付の操作  
+      * 1.日付から値を取り出す  
+      * 2.日付の計算  
+      * 3.日付の比較  
+      * 4.期間の計算  
+      * 5.日付のストリーム  
+      * 6.カレンダーの計算  
+    * 22.4 その他のクラス  
+      * 1.LocalTimeとLocalDateTime  
+      * 2.時間についての期間  
+    * 22.5 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第23章 文字列と正規表現  
+    * 23.1 文字列  
+      * 1.文字列の特徴  
+      * 2.テキストブロック  
+      * 3.Stringクラスの主なAPI  
+      * 4.Stringクラスのメソッドの使い方  
+      * 5.文字列の連結とStringBuilderクラス  
+    * 23.2 正規表現  
+      * 1.正規表現とは  
+      * 2.正規表現の文法  
+      * 3.含む、含まない、を調べる  
+    * 23.3 正規表現の利用  
+      * 1.文字列の置き換えと分割  
+      * 2.文字列の検査  
+      * 3.Scannerクラスの区切り文字  
+    * 23.4 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第24章 列挙型  
+    * 24.1 列挙型  
+      * 1.列挙型の必要性  
+      * 2.列挙型の作り方と特徴  
+    * 24.2 列挙型の使い方  
+      * 1.列挙型の値を比較する  
+      * 2.switch文でcaseラベルとして使う  
+      * 3.列挙型のメソッド  
+    * 24.3 独自の列挙型の作成  
+      * 1.列挙型を作成する  
+    * 24.4 まとめとテスト  
+      * 1.まとめ  
+      * 2.演習問題  
+  * 第25章 マルチスレッド  
+    * 25.1 マルチスレッドの処理  
+      * 1.マルチスレッドと非同期処理  
+      * 2.スレッドの作成と実行  
+    * 25.2 スレッドプールの利用  
+      * 1.スレッドプールとは  
+      * 2.スレッドプールの使い方  
+    * 25.3 CompletableFuture  
+      * 1.CompletableFutureとは  
+      * 2.supplyAsync()による非同期処理の起動  
+      * 3.thenAccept（）による後処理の実行  
+      * 4.エラー対策  
+      * 5.非同期処理を連結する  
+      * 6.非同期処理を結合する  
+    * 25.4 まとめ  
+  * 補足資料  
+    * 1.LocalTime、LocalDateTimeクラスの主なAPI  
+    * 2.日付、時間の編集表示のためのパターン文字  
+    * 3.printfの書式指定  
+    * 4.InputクラスのAPI（jp.kwebs.Input）  
+    * 5.モジュールシステム  
+    * 6.URL一覧  
+    * 7.用語集  
+
+</details>
 
 </details>
 
@@ -1245,9 +2430,13 @@ boo = 1 + boo;
 #### 配列
 添え字は0から始まる。  
 様式：
-`データ型[] 配列名 = new データ型[要素数]`  
+`データ型 配列名[] = new データ型[要素数]`  
 例）
+`int hoge[] = new int[10];`  
+誤）
 `int[] hoge = new int[10];`  
+C言語の名残であり、この宣言方法は避ける必要がある。  
+また、これは配列内がゼロクリアされている。  
 
 ※毎度のことで当たり前だが、これは配列要素数だけの宣言に留まる。  
 
@@ -1256,7 +2445,7 @@ class 配列 {
 	public static void main(String[] args){
 
 		// 以下2種類の配列宣言。
-		int[] bar = {
+		int bar[] = {
 					20210918,
 					20210919,
 					20210920,
@@ -1280,9 +2469,9 @@ class 配列 {
 #### 配列への追加方法
 初期化宣言のみ(配列の拡張は不可)。  
 様式：
-`データ型[] 配列名 = { 要素1, 要素2, ・・・ };`  
+`データ型 配列名[] = { 要素1, 要素2, ・・・ };`  
 例）
-`int[] hoge = { 1, 2, 3, 4, };`  
+`int hoge[] = { 1, 2, 3, 4, };`  
 
 
 <a name="subArrangement3"></a>
@@ -2918,6 +4107,29 @@ study2programmingに取り込むときのマージは、3方向マージ(`--no-f
 * 例外としてmasterに取り込む場合は、チェリーピッキングでピンポイントに必要最小限のコミットのみを取り込む(しつこいが、masterに取り込むことはしたくない)。  
   言いたいことは、履歴を複数にしたくないと言うこと。  
 
+<a id="memo99999"></a>
+## 個人メモ
+悲しいかな。  
+Springフレームワークの勉強のために、[Homebrew](https://brew.sh/index_ja)を動かしたとき、勝手にアップデートをしたようで、Ver19からVer20になってしまった。  
+そのため、Ver19が削除され、Ver20用のPathになってしまった。  
+
+以下、Eclipse起動直後のエラーメッセージ。
+```txt
+A Java Runtime Environment (JRE) or Java Development Kit (JDK) must be available in order to run Eclipse.
+No Java virtual machine
+was found after searching the following locations:
+/opt/homebrew/Cellar/openjdk/19.0.2/libexec/openjdk.jdk/Contents/Home/bin
+```
+解決方法は、~~[homebrew管理](./homebrew管理.md#homebrewjavaverinstall)~~ 以下に記載する。  
+
+`~/Desktop/eclipse/java-2023-03/Eclipse.app/Contents/Eclipse/eclipse.ini`ファイルのバージョンが記載されているPathを最新版に変更することで対応可能(Eclipse本体のパッケージ内容を開くことで目的のiniファイルを見つけられる)。  
+以下、例）
+```ini
+/opt/homebrew/Cellar/openjdk/19.0.2/libexec/openjdk.jdk/Contents/Home/bin	←☆19.0.2は現在存在しないバージョン。
+/opt/homebrew/Cellar/openjdk/20/libexec/openjdk.jdk/Contents/Home/bin	←☆20に置き換える(それ以外は触らない)。
+```
+悲しきかな。  
+解決しなかったため、Eclipse本体ごと入れ直した。  
 
 以上。
 <!-- vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=markdown expandtab: -->
