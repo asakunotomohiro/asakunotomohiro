@@ -60,6 +60,7 @@ sub asakunoGUImenuItem() {
 	$group-> insert( 'Prima::Radio',
 				text => 'Selection 1',
 				left    => 100,
+#botu				index    => 2,
 #				bottom  => 20,
 #				pressed => 0,
 				growMode => 'gmCenter',
@@ -67,8 +68,10 @@ sub asakunoGUImenuItem() {
 	$group-> insert( 'Prima::Radio',
 				text => 'Selection 2',
 				left    => 120,
+#botu				index    => 1,
 				bottom  => 40,
-#				pressed => 1,
+				pressed => 1,	# 選択しているはずだが、実際にウィンドウを起動したら"Selection 1"が選択されている。
+#botu				value => 1,
 				growMode => 'gmCenter',
 			);
 	$group-> index(0);
