@@ -16623,7 +16623,62 @@ sub widget() {
 
 <a name="practicalusePrimaButtons"></a>
 ### Perl/Primaのボタンウィジェット
+<https://metacpan.org/pod/Prima::Buttons>  
 
+基本は、通常のボタン及びチェックボックスとラジオボタンの合計3種類が標準ボタンになる。  
+SpeedButton及びPopupButtonは、通常ボタンからの派生ボタン扱い。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application Buttons);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(
+		text => 'タイトル',
+	);
+
+	my $button = $window->insert( 'Prima::Button',
+		text => 'Push button',
+		pack => {expand => 1,},
+		onClick => sub { print "hey!\n" },
+	);
+	$button-> flat(1);
+	my $group = $window->insert( 'Prima::GroupBox',
+		bottom  => 180,
+		pack => {expand => 1,},
+		onRadioClick => sub { print $_[1]-> text, "\n"; }
+	);
+	$group-> insert( 'Prima::Radio',
+				text => 'Selection 1',
+				pack => {anchor => 'n', expand => 1, fill => 'x'},
+			);
+	$group-> insert( 'Prima::Radio',
+				text => 'Selection 2',
+				pressed => 1,	←☆選択しているはずだが、何をしても'Selection 1'が選ばれる。
+				pack => {anchor => 'n', expand => 1, fill => 'x'},
+			);
+	$group-> insert( 'Prima::SpeedButton',
+				text => 'SpeedButton',
+				pack => {anchor => 'n', expand => 1, fill => 'x'},
+			);
+	$group-> index(0);
+	my $popupButton = $window->insert( 'Prima::PopupButton',
+		# プルダウンメニュー？
+		text => 'popup button',
+		pack => {expand => 1,},
+		#プルダウンメニューに表示する中身を実装しなければ、強制終了する。
+		#onClick => sub { print "hey!\n" },
+	);
+	$popupButton-> flat(1);
+
+
+	Prima->run;
+}
+&widget();
+```
+グループ内にラジオボタンを2種類詰め込んだが、なぜか2つ目のラジオボタンを初期値にしても1つ目が選択されたままになっている。  
+    <https://metacpan.org/pod/Prima::Buttons#Prima::Radio>  
+なぜだ!?  
 
 
 <a name="practicalusePrimaCalendar"></a>
