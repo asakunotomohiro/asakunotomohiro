@@ -16683,7 +16683,34 @@ sub widget() {
 
 <a name="practicalusePrimaCalendar"></a>
 ### Perl/Primaのカレンダーウィジェット
+<https://metacpan.org/pod/Prima::Calendar>
 
+標準のカレンダウィジェットとのことで、1900年から2099までの日付を選択できるようだ。  
+
+以下プログラム例）
+```perl
+use Prima qw(Calendar Application);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(
+		text => 'タイトル',
+	);
+
+	my $cal = Prima::Calendar-> new(
+			useLocale => 1,
+			size      => [ 150, 150 ],
+			onChange  => sub {
+					print $_[0]-> date_as_string, "\n";	←☆ワイド文字として警告が出る。
+				},
+		);
+	$cal-> date_from_time( localtime );	←☆日本語表記が原因と思われる文字化けが発生している。
+	$cal-> month(5);
+
+	Prima->run;
+}
+&widget();
+```
+このままでは使い物にならないほど文字化け解消法がわからない。
 
 
 <a name="practicalusePrimaComboBox"></a>
