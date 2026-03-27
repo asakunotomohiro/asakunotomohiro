@@ -39,41 +39,14 @@ sub asakunoGUIcalendar() {
 #	]);
 #
 
-#	my $button = $window->insert( 'Prima::Button',
-#		text => 'Push button',
-#		left    => 300,
-#		bottom  => 20,
-#		onClick => sub { print "hey!\n" },
-#	);
-#	$button-> flat(1);
-#	my $group = $window->insert( 'Prima::GroupBox',
-#		width   => 300,
-#		height  => 200,
-#		left    => 200,
-#		bottom  => 180,
-#		onRadioClick => sub { print $_[1]-> text, "\n"; }
-#	);
-#	$group-> insert( 'Prima::Radio',
-#				text => 'Selection 1',
-#				left    => 100,
-#				growMode => 'gmCenter',
-#			);
-#	$group-> insert( 'Prima::Radio',
-#				text => 'Selection 2',
-#				left    => 120,
-#				bottom  => 40,
-#				pressed => 1,	# 選択しているはずだが、実際にウィンドウを起動したら"Selection 1"が選択されている。
-#				growMode => 'gmCenter',
-#			);
-#	$group-> index(0);
-
 	my $cal = Prima::Calendar-> new(
-			useLocale => 1,
+			useLocale => 0,
 			size      => [ 150, 150 ],
 			onChange  => sub {
-					print $_[0]-> date_as_string, "\n";
+					print $_[0] -> date_as_string, "\n";
 				},
 		);
+	$cal->set( font => { name => 'Fixed', size => 12 } );
 	$cal-> date_from_time( localtime );
 	$cal-> month(5);
 

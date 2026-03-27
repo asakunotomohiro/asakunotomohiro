@@ -16697,14 +16697,16 @@ sub widget() {
 	);
 
 	my $cal = Prima::Calendar-> new(
-			useLocale => 1,
-			size      => [ 150, 150 ],
+#			useLocale => 1,	←☆日本語表記が原因と思われる文字化けが発生している(1を与えることで利用者ロケールになる)。
+			useLocale => 0,	←☆英語表記になる。
+			size      => [ 150, 150 ],	←☆カレンダウィンドウを動かせない。
 			onChange  => sub {
 					print $_[0]-> date_as_string, "\n";	←☆ワイド文字として警告が出る。
 				},
 		);
-	$cal-> date_from_time( localtime );	←☆日本語表記が原因と思われる文字化けが発生している。
-	$cal-> month(5);
+	$cal->set( font => { name => 'Fixed', size => 12 } );	←☆フォント指定することで文字化け回避？
+	$cal-> date_from_time( localtime );
+	$cal-> month(5);	←☆0始まり。
 
 	Prima->run;
 }
