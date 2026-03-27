@@ -40,7 +40,7 @@ sub asakunoGUIcalendar() {
 #
 
 	my $cal = Prima::Calendar-> new(
-			useLocale => 0,
+			useLocale => 1,	# 日本語フォントのインストール必須(fonts-vlgothic)。
 			size      => [ 150, 150 ],
 			onChange  => sub {
 					print $_[0] -> date_as_string, "\n";
