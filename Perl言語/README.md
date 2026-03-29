@@ -16765,8 +16765,34 @@ sub widget() {
 <a name="practicalusePrimaDetailedList"></a>
 ### Perl/Primaの複数列リストビューア
 ※制御ヘッダーウィジェットを備え済み。  
+<https://metacpan.org/pod/Prima::DetailedList>  
 
+Prima::ListViewerの派生ウィジェット。  
 
+以下プログラム例）
+```perl
+use Prima qw(Application DetailedList);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(
+		text => decode('utf8', 'タイトル'),
+	);
+
+#	my $l = Prima::DetailedList->new(
+	my $l = $window->insert( DetailedList =>
+			columns => 2,
+			headers => [ 'Column 1', 'Column 2', ],
+			items => [
+					['Row 1, Col 1', 'Row 1, Col 2',],
+					['Row 2, Col 1', 'Row 2, Col 2',],
+				],
+		);
+	$l -> sort(1);
+
+	Prima->run;
+}
+&widget();
+```
 
 <a name="practicalusePrimaDetailedOutline"></a>
 ### Perl/Primaのマルチカラムアウトラインビューア
