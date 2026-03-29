@@ -16798,7 +16798,11 @@ sub widget() {
 ### Perl/Primaのマルチカラムアウトラインビューア
 ※ヘッダーウィジェット制御を含む。
 
+ヘッダーウィジェットを制御する複数列表示のアウトラインビューア。  
 
+以下プログラム例）
+```perl
+```
 
 <a name="practicalusePrimaDockManager"></a>
 ### Perl/Primaの高度なドッキング可能なウィジェット
