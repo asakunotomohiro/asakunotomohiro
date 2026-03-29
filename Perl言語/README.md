@@ -16730,7 +16730,36 @@ sub widget() {
 
 <a name="practicalusePrimaComboBox"></a>
 ### Perl/Primaのコンボボックスウィジェット
+<https://metacpan.org/pod/Prima::ComboBox>
 
+コンボボックスは、表示と非表示を切り替えられるドロップダウンリスト形式、または選択リストが常に表示される形式のいずれか。  
+個人的には、コンボボックスとドロップダウンリストの違いがわからないという・・・。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application ComboBox);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => 'タイトル',
+	#);
+
+	my $combo = Prima::ComboBox-> new(
+									style => cs::DropDown,
+									items => [ 1 .. 10 ],
+									font => { name => 'Fixed', size => 12 },
+									);
+	$combo-> style( cs::DropDownList );
+	print $combo-> text;
+
+	Prima->run;
+}
+&widget();
+```
+フォント指定しているが、以下のエラーが発生する。  
+`X Error: BadValue (integer parameter out of range for operation), request: 45(X_OpenFont), after unix/corefont.c:914`  
+しかし、実際は表示されているため、警告なのかもしれないし、無理矢理表示させているのかもしれない。  
+どちらにしてもコンボボックス単体での起動は止めた方がいいと言うことだろう。  
 
 
 <a name="practicalusePrimaDetailedList"></a>
