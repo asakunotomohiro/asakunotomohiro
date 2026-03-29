@@ -15,44 +15,46 @@ my @asakuno = qw( 朝来野 智博 朝来野智博 );
 say "Perl/Prima開発でのコンボボックス";
 
 sub asakunoGUIcomboBox() {
-#	my $window = Prima::MainWindow->new(
-#		text => 'タイトル',
-#		font => {	# 効果をなさず、日本語が文字化けする。
-#			name => 'Arial Unicode MS',
-##botu			name => 'fonts-vlgothic',
-#			size => 14,
-#		},
-#		size => [300, 200],
-#	);
+	my $window = Prima::MainWindow->new(
+		text => 'タイトル',
+		font => {	# 効果をなさず、日本語が文字化けする。
+			name => 'Arial Unicode MS',
+#botu			name => 'fonts-vlgothic',
+			size => 14,
+		},
+		size => [300, 200],
+	);
 
-#	my $combo = $window->insert( ComboBox =>
-#		origin => [20, 100],
-#		size   => [220, 40],
-#		style  => cs::DropDownList,
-#		items  => [
-#					'Apple',
-#					'Banana',
-#					decode('utf8', '葡萄'),
-#					'Orange',
-#				],
-#		onChange => sub {
-#			my $self = shift;
-#			print "selected: ", $self->text, "\n";
-#		},
-#	);
-#
-#	$combo->text(decode('utf8', '葡萄'));
+	my $combo = $window->insert( ComboBox =>
+		origin => [20, 100],
+		size   => [220, 40],
+		style  => cs::DropDownList,
+		items  => [
+					'Apple',
+					'Banana',
+					decode('utf8', '葡萄'),
+					'Orange',
+				],
+		onChange => sub {
+			my $self = shift;
+			print "selected: ", $self->text, "\n";
+			# ※表示するときは、エンコードが必須？
+			# Wide character in print at ComboBox.pl line 40.
+		},
+	);
 
-#use Prima qw(Application ComboBox);
-my $combo = Prima::ComboBox-> new(
-								style => cs::DropDown,
-								items => [ 1 .. 10 ],
-								font => { name => 'Fixed', size => 12 },
-							);
-$combo-> style( cs::DropDownList );
-#print $combo-> text;
-print $combo-> text(3);
-#Prima->run;
+	$combo->text(decode('utf8', '葡萄'));
+
+#		単体起動だが、フォント指定について以下のエラーが発生する。
+#			X Error: BadValue (integer parameter out of range for operation), request: 45(X_OpenFont), after unix/corefont.c:914
+#		そのため、単体起動については不可能扱いする。
+#	my $combo = Prima::ComboBox-> new(
+#									style => cs::DropDown,
+#									items => [ 1 .. 10 ],
+#									font => { name => 'Fixed', size => 12 },
+#								);
+#	$combo-> style( cs::DropDownList );
+#	print $combo-> text(3);
 
 	Prima->run;
 	say "終了。";
