@@ -24,70 +24,44 @@ sub asakunoGUIcomboBox() {
 		},
 		size => [300, 200],
 	);
-#
-#	my $menu = Prima::Menu->new(
-#		owner => $window,
-##		menuItems => [
-##		],
+
+#	my $combo = $window->insert( ComboBox =>
+#		origin => [20, 100],
+#		size   => [220, 40],
+#		style  => cs::DropDownList,
+#		items  => [
+#					'Apple',
+#					'Banana',
+#					decode('utf8', '葡萄'),
+#					'Orange',
+#				],
+#		onChange => sub {
+#			my $self = shift;
+#			print "selected: ", $self->text, "\n";
+#		},
 #	);
-#
-#	$menu->items([
-#		[ '~File' => [
-#			['~O開く', 'Ctrl+O', '^O', sub { message('open!') }],
-#			['~Save as...', sub { message('save as!') }],
-#			[],
-#			['~Exit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
-#		]],
-#	]);
-#
 
-#	my $cal = Prima::Calendar-> new(
-#			useLocale => 1,	# 日本語フォントのインストール必須(fonts-vlgothic)。
-#			size      => [ 150, 150 ],
-#			onChange  => sub {
-#					print $_[0] -> date_as_string, "\n";
-#				},
-#		);
-#	$cal->set( font => { name => 'Fixed', size => 12 } );
-#	$cal-> date_from_time( localtime );
-#	$cal-> month(5);
-
-#my $combo = $main->insert( 'ComboBox',
-#    pack     => { pad => 20, fill => 'x' },
-#    # 1. 選択肢のリストを作る
-#    items    => [ 'りんご', 'みかん', 'ぶどう' ],
-#    # 2. 最初に見える文字
-#    text     => '選ぶか入力してね',
-#    # 3. 何か選んだり、文字を変えた時の動き
-#    onChange => sub {
-#        my $self = shift;
-#        print "今は「", $self->text, "」が選ばれています！\n";
-#    },
-#);
-
-	my $combo = $window->insert( ComboBox =>
-		origin => [20, 100],
-		size   => [220, 40],
-		style  => cs::DropDownList,
-		items  => [
-					'Apple',
-					'Banana',
-					'Orange',
-				],
-		onChange => sub {
-			my $self = shift;
-			print "selected: ", $self->text, "\n";
-		},
-	);
-
-	$combo->text('Banana');
-
-#	my $combo = Prima::ComboBox -> new(
-#									style => cs::DropDown,
-#									items => [ 1 .. 10 ],
-#								);
+	my $combo = Prima::ComboBox -> new(
+										origin => [20, 100],
+										size   => [220, 40],
+										style => cs::DropDownList,
+#										items => [ 1..10 ],
+#										items => [ 1 ],
+#										items => [ '1', ],
+#										items => [ '1', '2', '3', ],
+#										items => [ 'aaa', 'bbb', 'ccc', ],
+										items => [ '1', 'aaa', 'bbb', 'ccc', ],
+									);
 #	$combo -> style( cs::DropDownList );
 #	print $combo -> text;
+#	$combo -> text;
+#	$combo -> text(1);
+#	$window -> insert(
+#						$combo,
+#					);
+	$combo -> text('1');
+
+#	$combo->text(decode('utf8', '葡萄'));
 
 
 	Prima->run;
