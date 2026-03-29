@@ -16730,7 +16730,27 @@ sub widget() {
 
 <a name="practicalusePrimaComboBox"></a>
 ### Perl/Primaのコンボボックスウィジェット
+<https://metacpan.org/pod/Prima::ComboBox>
 
+コンボボックスは、表示と非表示を切り替えられるドロップダウンリスト形式、または選択リストが常に表示される形式のいずれか。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application ComboBox);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(
+		text => 'タイトル',
+	);
+
+	my $combo = Prima::ComboBox-> new( style => cs::DropDown, items => [ 1 .. 10 ]);
+	$combo-> style( cs::DropDownList );
+	print $combo-> text;
+
+	Prima->run;
+}
+&widget();
+```
 
 
 <a name="practicalusePrimaDetailedList"></a>
