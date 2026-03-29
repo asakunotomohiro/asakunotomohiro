@@ -16775,7 +16775,7 @@ use Prima qw(Application DetailedList);
 
 sub widget() {
 	my $window = Prima::MainWindow->new(
-		text => 'タイトル',
+		text => decode('utf8', 'タイトル'),
 	);
 
 #	my $l = Prima::DetailedList->new(
