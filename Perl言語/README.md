@@ -16858,7 +16858,30 @@ TODO: いずれ理解する。
 
 以下プログラム例）
 ```perl
+my $dock = $self-> dockingRoot;
+my $session_id = $dock-> open_session({ self => $self });
+return unless $session_id;
+my @result = $dock-> query( $session_id, $self-> rect );
+if ( 4 == scalar @result) {	# new rectangle is returned
+	if ( ..... is new rectangle acceptable ? ... ) {
+		$dock-> close_session( $session_id);
+		$dock-> dock( $self);
+		return;
+	}
+} elsif ( 1 == scalar @result) {	# another dock returned
+	my $next = $result[0];
+	while ( $next) {
+		if ( ... is new docker acceptable? ....) {
+			$dock-> close_session( $session_id);
+			$next-> dock( $self);
+			return;
+		}
+		$next = $dock-> next_docker( $session_id, $self-> origin );
+	}
+}
+$dock-> close_session( $session_id);
 ```
+※公式プログラムをコピペ。
 
 <a name="practicalusePrimaEdit"></a>
 ### Perl/Primaのテキストエディターウィジェット
