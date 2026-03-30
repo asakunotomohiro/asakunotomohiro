@@ -16881,7 +16881,8 @@ if ( 4 == scalar @result) {	# new rectangle is returned
 }
 $dock-> close_session( $session_id);
 ```
-※公式プログラムをコピペ。
+※公式プログラムをコピペ。  
+TODO: いずれ理解する。  
 
 <a name="practicalusePrimaEdit"></a>
 ### Perl/Primaのテキストエディターウィジェット
