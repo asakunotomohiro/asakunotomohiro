@@ -16798,12 +16798,57 @@ sub widget() {
 ### Perl/Primaのマルチカラムアウトラインビューア
 ※ヘッダーウィジェット制御を含む。
 
+ヘッダーウィジェットを制御する複数列表示のアウトラインビューア。  
 
+以下プログラム例）
+```perl
+use Prima qw(DetailedOutline Application);
+
+sub widget() {
+#	my $window = Prima::MainWindow->new(
+#		text => 'タイトル',
+#	);
+
+	my $l = Prima::DetailedOutline->new(
+		columns => 2,
+		headers => [ 'Column 1', 'Column 2', ],
+		size => [400, 250,],
+		items => [
+			[ ['Item 1, Col 1', 'Item 1, Col 2',], [
+				[ ['Item 1-1, Col 1', 'Item 1-1, Col 2',], ],
+				[ ['Item 1-2, Col 1', 'Item 1-2, Col 2',], [
+					[ ['Item 1-2-1, Col 1', 'Item 1-2-1, Col 2',], ],
+				], ],
+			], ],
+			[ ['Item 2, Col 1', 'Item 2, Col 2',], [
+				[ ['Item 2-1, Col 1', 'Item 2-1, Col 2',], ],
+			], ],
+		],
+	);
+	$l -> sort(1);
+
+	Prima->run;
+}
+&widget();
+```
+
+日本語表記がないのに、以下のエラーが発生した。
+```text
+X Error: BadValue (integer parameter out of range for operation), request: 45(X_OpenFont), after unix/corefont.c:914
+Failed to load standard bitmap '/usr/local/lib/perl5/site_perl/5.36.3/aarch64-linux-gnu/Prima/sysimage.gif':No appropriate codec found. Did you compile Prima with GIF support?
+```
+何でなんだ!?  
 
 <a name="practicalusePrimaDockManager"></a>
 ### Perl/Primaの高度なドッキング可能なウィジェット
+<https://metacpan.org/pod/Prima::DockManager>  
 
+高度連結ウィジェット。  
 
+以下プログラム例）
+```perl
+```
+TODO: いずれ理解する。  
 
 <a name="practicalusePrimaDocks"></a>
 ### Perl/Primaの標準的なドッキング可能ウィジェット
