@@ -16848,6 +16848,7 @@ Failed to load standard bitmap '/usr/local/lib/perl5/site_perl/5.36.3/aarch64-li
 以下プログラム例）
 ```perl
 ```
+TODO: いずれ理解する。  
 
 <a name="practicalusePrimaDocks"></a>
 ### Perl/Primaの標準的なドッキング可能ウィジェット
