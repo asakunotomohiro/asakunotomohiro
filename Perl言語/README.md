@@ -16852,8 +16852,13 @@ TODO: いずれ理解する。
 
 <a name="practicalusePrimaDocks"></a>
 ### Perl/Primaの標準的なドッキング可能ウィジェット
+<https://metacpan.org/pod/Prima::Docks>  
 
+標準連結ウィジェット。  
 
+以下プログラム例）
+```perl
+```
 
 <a name="practicalusePrimaEdit"></a>
 ### Perl/Primaのテキストエディターウィジェット
