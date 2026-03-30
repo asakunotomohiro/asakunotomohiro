@@ -16841,8 +16841,13 @@ Failed to load standard bitmap '/usr/local/lib/perl5/site_perl/5.36.3/aarch64-li
 
 <a name="practicalusePrimaDockManager"></a>
 ### Perl/Primaの高度なドッキング可能なウィジェット
+<https://metacpan.org/pod/Prima::DockManager>  
 
+高度連結ウィジェット。  
 
+以下プログラム例）
+```perl
+```
 
 <a name="practicalusePrimaDocks"></a>
 ### Perl/Primaの標準的なドッキング可能ウィジェット
