@@ -16886,8 +16886,13 @@ TODO: いずれ理解する。
 
 <a name="practicalusePrimaEdit"></a>
 ### Perl/Primaのテキストエディターウィジェット
+<https://metacpan.org/pod/Prima::Edit>  
 
+標準テキストエディタ。  
 
+以下プログラム例）
+```perl
+```
 
 <a name="practicalusePrimaExtLists"></a>
 ### Perl/Primaのチェックボックス付きリストボックス
