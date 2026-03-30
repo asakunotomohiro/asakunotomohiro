@@ -16560,8 +16560,8 @@ CPANでの[Perl/Tkx](https://metacpan.org/dist/Tkx)と言うのも存在する(T
   * [Prima::ComboBox](#practicalusePrimaComboBox) - コンボボックスウィジェット
   * [Prima::DetailedList](#practicalusePrimaDetailedList) - 制御ヘッダーウィジェットを備えた複数列リストビューア
   * [Prima::DetailedOutline](#practicalusePrimaDetailedOutline) - ヘッダーウィジェットを制御するマルチカラムアウトラインビューア
-  * [Prima::DockManager](#practicalusePrimaDockManager) - 高度なドッキング可能なウィジェット
   * [Prima::Docks](#practicalusePrimaDocks) - ドッキング可能なウィジェット
+  * [Prima::DockManager](#practicalusePrimaDockManager) - 高度なドッキング可能なウィジェット
   * [Prima::Edit](#practicalusePrimaEdit) - テキストエディターウィジェット
   * [Prima::ExtLists](#practicalusePrimaExtLists) - チェックボックス付きリストボックス
   * [Prima::FrameSet](#practicalusePrimaFrameSet) - フレームセットウィジェットクラス
@@ -16839,17 +16839,6 @@ Failed to load standard bitmap '/usr/local/lib/perl5/site_perl/5.36.3/aarch64-li
 ```
 何でなんだ!?  
 
-<a name="practicalusePrimaDockManager"></a>
-### Perl/Primaの高度なドッキング可能なウィジェット
-<https://metacpan.org/pod/Prima::DockManager>  
-
-高度連結ウィジェット。  
-
-以下プログラム例）
-```perl
-```
-TODO: いずれ理解する。  
-
 <a name="practicalusePrimaDocks"></a>
 ### Perl/Primaの標準的なドッキング可能ウィジェット
 <https://metacpan.org/pod/Prima::Docks>  
@@ -16882,6 +16871,17 @@ if ( 4 == scalar @result) {	# new rectangle is returned
 $dock-> close_session( $session_id);
 ```
 ※公式プログラムをコピペ。  
+TODO: いずれ理解する。  
+
+<a name="practicalusePrimaDockManager"></a>
+### Perl/Primaの高度なドッキング可能なウィジェット
+<https://metacpan.org/pod/Prima::DockManager>  
+
+高度連結ウィジェット。  
+
+以下プログラム例）
+```perl
+```
 TODO: いずれ理解する。  
 
 <a name="practicalusePrimaEdit"></a>
