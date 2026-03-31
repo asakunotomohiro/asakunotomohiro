@@ -16913,7 +16913,11 @@ sub widget() {
 
 <a name="practicalusePrimaExtLists"></a>
 ### Perl/Primaのチェックボックス付きリストボックス
+<https://metacpan.org/pod/Prima::ExtLists>  
 
+以下プログラム例）
+```perl
+```
 
 
 <a name="practicalusePrimaFrameSet"></a>
