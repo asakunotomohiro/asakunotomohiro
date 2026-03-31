@@ -16778,7 +16778,7 @@ sub widget() {
 		text => decode('utf8', 'タイトル'),
 	);
 
-#	my $l = Prima::DetailedList->new(
+	#my $l = Prima::DetailedList->new(
 	my $l = $window->insert( DetailedList =>
 			columns => 2,
 			headers => [ 'Column 1', 'Column 2', ],
@@ -16805,9 +16805,9 @@ sub widget() {
 use Prima qw(DetailedOutline Application);
 
 sub widget() {
-#	my $window = Prima::MainWindow->new(
-#		text => 'タイトル',
-#	);
+	#my $window = Prima::MainWindow->new(
+	#	text => 'タイトル',
+	#);
 
 	my $l = Prima::DetailedOutline->new(
 		columns => 2,
@@ -16886,8 +16886,30 @@ TODO: いずれ理解する。
 
 <a name="practicalusePrimaEdit"></a>
 ### Perl/Primaのテキストエディターウィジェット
+<https://metacpan.org/pod/Prima::Edit>  
 
+標準テキストエディタ。  
 
+以下プログラム例）
+```perl
+use Prima qw(Edit Application);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => decode('utf8', 'タイトル'),
+	#);
+
+	my $e = Prima::Edit->new(
+			# 通常のアルファベット入力するらできない。
+			size         => [400, 250,],	# 横, 縦
+			text         => 'Hello $world',
+			syntaxHilite => 1,
+		);
+
+	Prima->run;
+}
+&widget();
+```
 
 <a name="practicalusePrimaExtLists"></a>
 ### Perl/Primaのチェックボックス付きリストボックス
