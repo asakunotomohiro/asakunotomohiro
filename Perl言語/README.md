@@ -16917,6 +16917,23 @@ sub widget() {
 
 以下プログラム例）
 ```perl
+use Prima qw(ExtLists Application);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => decode('utf8', 'タイトル'),
+	#);
+
+	my $vec = '';
+	vec( $vec, 0, 8) = 0x55;
+	Prima::CheckList-> new(
+			items  => [1..10],
+			vector => $vec,	# 奇数にチェックあり。
+		);
+
+	Prima->run;
+}
+&widget();
 ```
 
 
