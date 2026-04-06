@@ -16944,7 +16944,13 @@ sub widget() {
 
 <a name="practicalusePrimaFrameSet"></a>
 ### Perl/Primaのフレームセットウィジェットクラス
+<https://metacpan.org/pod/Prima::FrameSet>  
 
+HTMLでいうフレームのことだと思う。  
+
+以下プログラム例）
+```perl
+```
 
 
 <a name="practicalusePrimaGrids"></a>
