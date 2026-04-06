@@ -16913,7 +16913,33 @@ sub widget() {
 
 <a name="practicalusePrimaExtLists"></a>
 ### Perl/Primaのチェックボックス付きリストボックス
+<https://metacpan.org/pod/Prima::ExtLists>  
 
+複数のチェックボタンということだと思う。  
+
+`vector => $vec`について、
+<https://metacpan.org/pod/perlfunc#vec>を参照すること。  
+
+以下プログラム例）
+```perl
+use Prima qw(ExtLists Application);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => decode('utf8', 'タイトル'),
+	#);
+
+	my $vec = '';
+	vec( $vec, 0, 8) = 0x55;
+	Prima::CheckList-> new(
+			items  => [1..10],
+			vector => $vec,	# 奇数にチェックあり。
+		);
+
+	Prima->run;
+}
+&widget();
+```
 
 
 <a name="practicalusePrimaFrameSet"></a>
