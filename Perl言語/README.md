@@ -16915,6 +16915,11 @@ sub widget() {
 ### Perl/Primaのチェックボックス付きリストボックス
 <https://metacpan.org/pod/Prima::ExtLists>  
 
+複数のチェックボタンということだと思う。  
+
+`vector => $vec`について、
+<https://metacpan.org/pod/perlfunc#vec>を参照すること。  
+
 以下プログラム例）
 ```perl
 use Prima qw(ExtLists Application);
