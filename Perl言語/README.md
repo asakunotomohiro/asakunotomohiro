@@ -16984,7 +16984,13 @@ sub widget() {
 
 <a name="practicalusePrimaGrids"></a>
 ### Perl/Primaのグリッドウィジェット
+<https://metacpan.org/pod/Prima::Grids>  
 
+グリッドウィジェットを表現するための複数の抽象化レイヤーに対応するクラス。  
+
+以下プログラム例）
+```perl
+```
 
 
 <a name="practicalusePrimaWidget"></a>
