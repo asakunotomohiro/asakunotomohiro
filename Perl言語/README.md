@@ -16566,7 +16566,7 @@ CPANでの[Perl/Tkx](https://metacpan.org/dist/Tkx)と言うのも存在する(T
   * [Prima::ExtLists](#practicalusePrimaExtLists) - チェックボックス付きリストボックス
   * [Prima::FrameSet](#practicalusePrimaFrameSet) - フレームセットウィジェットクラス
   * [Prima::Grids](#practicalusePrimaGrids) - グリッドウィジェット
-  * [Prima::Widget::Header](#practicalusePrimaWidget) - マルチカラムヘッダーウィジェット
+  * [Prima::Widget::Header](#practicalusePrimaWidgetHeader) - マルチカラムヘッダーウィジェット
   * [Prima::ImageViewer](#practicalusePrimaImageViewer) - ビットマップビューア
   * [Prima::InputLine](#practicalusePrimaInputLine) - 入力行ウィジェット
   * [Prima::Label](#practicalusePrimaLabel) - 静的テキストウィジェット
@@ -17019,9 +17019,16 @@ sub widget() {
 画面に表示されたグリッドの幅を縦及び横を変更できるのだが、小さくしすぎた場合、どうすれば戻せるのかわからない。  
 
 
-<a name="practicalusePrimaWidget"></a>
+<a name="practicalusePrimaWidgetHeader"></a>
 ### Perl/Primaのマルチカラムヘッダーウィジェット
+<https://metacpan.org/pod/Prima::Widget::Header>  
 
+このウィジェットクラスは、ユーザーが移動やサイズ変更が可能な、ボタンのようなキャプションタブを複数提供する機能を備えています。  
+このクラスは、リストウィジェットやグリッドウィジェットのテーブルヘッダーとして機能するように実装されました。  
+
+以下プログラム例）
+```perl
+```
 
 
 <a name="practicalusePrimaImageViewer"></a>
