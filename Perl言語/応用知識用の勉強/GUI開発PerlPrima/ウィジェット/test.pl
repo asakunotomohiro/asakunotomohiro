@@ -1,26 +1,21 @@
-use Prima qw(Application);
-use Prima qw(Buttons FrameSet);
+use Prima qw(Application Grids);
 
 sub widget() {
-	my $window = Prima::MainWindow->new(
-		text => 'タイトル',
-		#text => decode('utf8', 'タイトル'),
-		#font => {	# 効果をなさず、日本語が文字化けする。
-		#	name => 'fonts-vlgothic',
-		#	size => 14,
-		#},
-		size => [550, 250,],	# 横, 縦
-	);
+	#my $window = Prima::MainWindow->new(
+	#	text => 'タイトル',
+	#	size => [550, 250,],	# 横, 縦
+	#);
 
-	my $frame = $window -> insert('FrameSet' =>
-			pack          => {fill => 'both', expand => 1,},
-			frameSizes    => [qw(60% *)],
-			frameProfiles => [0, 0, { minFrameWidth => 123 },],
-		);
-
-	$frame -> insert_to_frame(0, Button =>
-			bottom    => 50,
-			text      => '~Ok',
+	my $grid = Prima::Grid-> new(
+			cells	=> [
+					[qw(1.First 1.Second 1.Third)],
+					[qw(2.First 2.Second 2.Third)],
+					[qw(3.First 3.Second 3.Third)],
+			],
+			onClick	=> sub {
+					print $_[0]-> get_cell_text( $_[0]-> focusedCell), " is selected\n";
+			},
+			size => [250, 100,],	# 横, 縦
 		);
 
 
