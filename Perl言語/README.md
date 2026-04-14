@@ -17052,7 +17052,11 @@ sub widget() {
 
 <a name="practicalusePrimaImageViewer"></a>
 ### Perl/Primaのビットマップビューア
+<https://metacpan.org/pod/Prima::ImageViewer>  
 
+以下プログラム例）
+```perl
+```
 
 
 <a name="practicalusePrimaInputLine"></a>
