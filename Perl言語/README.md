@@ -17028,7 +17028,26 @@ sub widget() {
 
 以下プログラム例）
 ```perl
+sub widget() {
+	my $widget = Prima::Widget-> new(
+		size    => [ 200, 200],
+		color   => cl::Green,
+		visible => 0,
+		onPaint => sub {
+			my ($self,$canvas) = @_;
+			$canvas-> clear;
+			$canvas-> text_out( "Hello world!", 10, 10);
+		},
+	);
+
+# manipulate the widget
+	$widget-> origin( 10, 10);
+	$widget-> show;
+}
+&widget();
 ```
+サンプル品がないため、[他のウィジェット](https://metacpan.org/dist/Prima/view/pod/Prima/Widget.pod)を使ったが、どういうこと？  
+動かない。  
 
 
 <a name="practicalusePrimaImageViewer"></a>
