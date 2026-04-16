@@ -17081,7 +17081,13 @@ TODO: [ ] 画像表示プログラムを完成させる。
 
 <a name="practicalusePrimaInputLine"></a>
 ### Perl/Primaの入力行ウィジェット
+<https://metacpan.org/pod/Prima::InputLine>  
 
+テキストデータ用のウィジェット。  
+
+以下プログラム例）
+```perl
+```
 
 
 <a name="practicalusePrimaLabel"></a>
