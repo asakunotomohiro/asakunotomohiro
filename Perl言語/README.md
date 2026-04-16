@@ -17052,7 +17052,31 @@ sub widget() {
 
 <a name="practicalusePrimaImageViewer"></a>
 ### Perl/Primaのビットマップビューア
+<https://metacpan.org/pod/Prima::ImageViewer>  
 
+**Prima::Widget::ScrollWidget** の派生モジュール。  
+
+以下プログラム例）
+```perl
+use Prima qw(ImageViewer StdBitmap Application);
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => 'タイトル',
+	#);
+
+	Prima::ImageViewer-> new(
+			image => Prima::StdBitmap::image(0),
+			zoom  => 2.718,
+		);
+
+	Prima->run;
+}
+&widget();
+```
+※画像を取り扱うライブラリのインストールが必須になる。  
+
+TODO: [ ] 画像表示プログラムを完成させる。  
+      何をしても画像が真っ黒になって表示される。  
 
 
 <a name="practicalusePrimaInputLine"></a>
