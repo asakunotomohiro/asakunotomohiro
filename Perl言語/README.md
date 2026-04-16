@@ -17075,6 +17075,9 @@ sub widget() {
 ```
 ※画像を取り扱うライブラリのインストールが必須になる。  
 
+TODO: [ ] 画像表示プログラムを完成させる。  
+      何をしても画像が真っ黒になって表示される。  
+
 
 <a name="practicalusePrimaInputLine"></a>
 ### Perl/Primaの入力行ウィジェット
