@@ -17108,7 +17108,13 @@ sub widget() {
 
 <a name="practicalusePrimaLabel"></a>
 ### Perl/Primaの静的テキストウィジェット
+<https://metacpan.org/pod/Prima::Label>  
 
+テキスト表示専用であり、テキストの折り返し・水平方向および垂直方向の配置・テキストの拡張子に合わせたウィジェットの自動サイズ変更などは[テキスト入力](#practicalusePrimaInputLine)と同じだが、読み取り専用なのが違うところ。  
+
+以下プログラム例）
+```perl
+```
 
 
 <a name="practicalusePrimaLists"></a>
