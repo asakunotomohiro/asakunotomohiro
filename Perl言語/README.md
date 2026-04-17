@@ -17081,7 +17081,29 @@ TODO: [ ] 画像表示プログラムを完成させる。
 
 <a name="practicalusePrimaInputLine"></a>
 ### Perl/Primaの入力行ウィジェット
+<https://metacpan.org/pod/Prima::InputLine>  
 
+テキストデータ用のウィジェット。  
+※当然のように多バイト文字は化ける。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application InputLine);
+    # use Encode qw(decode);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => decode('utf8', 'タイトル'),
+	#);
+
+	Prima::InputLine-> new( text => 'Hello world!');	←☆文字が詰めて表示されるため、文字化けしたかのように見える。
+	#Prima::InputLine-> new( text => decode('utf8', 'ハロー'));	←☆四角表示される。
+	#Prima::InputLine-> new( text => 'ハロー');	←☆完全に文字化け表示される。
+
+	Prima->run;
+}
+&widget();
+```
 
 
 <a name="practicalusePrimaLabel"></a>
