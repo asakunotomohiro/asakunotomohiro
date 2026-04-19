@@ -17140,8 +17140,15 @@ sub widget() {
 
 <a name="practicalusePrimaLists"></a>
 ### Perl/Primaのアイテムリストウィジェット
-※ユーザーが選択可能。
+<https://metacpan.org/pod/Prima::Lists>  
 
+テキストのみのアイテムリストの最もシンプルな構成は、Prima::ListBoxによって実現できる。  
+それ以外の複雑なものは別の派生形を使う必要がある。  
+今回はシンプル構成を採用する。  
+
+以下プログラム例）
+```perl
+```
 
 
 <a name="practicalusePrimaMDI"></a>
