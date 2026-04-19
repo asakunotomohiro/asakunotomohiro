@@ -16569,7 +16569,7 @@ CPANでの[Perl/Tkx](https://metacpan.org/dist/Tkx)と言うのも存在する(T
   * [Prima::Widget::Header](#practicalusePrimaWidgetHeader) - マルチカラムヘッダーウィジェット
   * [Prima::ImageViewer](#practicalusePrimaImageViewer) - ビットマップビューア
   * [Prima::InputLine](#practicalusePrimaInputLine) - 入力行ウィジェット
-  * [Prima::Label](#practicalusePrimaLabel) - 静的テキストウィジェット
+  * [Prima::Label](#practicalusePrimaLabel) - 静的テキストウィジェット(ラベルのこと)。
   * [Prima::Lists](#practicalusePrimaLists) - ユーザーが選択可能なアイテムリストウィジェット
   * [Prima::MDI](#practicalusePrimaMDI) - トップレベルのウィンドウエミュレーションクラス
   * [Prima::Notebooks](#practicalusePrimaNotebooks) - マルチページウィジェット
@@ -17108,7 +17108,34 @@ sub widget() {
 
 <a name="practicalusePrimaLabel"></a>
 ### Perl/Primaの静的テキストウィジェット
+<https://metacpan.org/pod/Prima::Label>  
 
+テキスト表示専用であり、テキストの折り返し・水平方向および垂直方向の配置・テキストの拡張子に合わせたウィジェットの自動サイズ変更などは[テキスト入力](#practicalusePrimaInputLine)と同じだが、読み取り専用なのが違うところ。  
+要するにラベルのこと。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application Label);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => 'タイトル',
+	#);
+
+	my $label = Prima::Label -> new(
+					text      => 'label Text(Read only)',
+					focusLink => 'InputLine1',
+					alignment => ta::Center,
+					#pack => { fill => 'x', side => 'top', pad => 10, },
+					size => [250, 100,],	# 横, 縦
+				);
+
+	Prima->run;
+}
+&widget();
+```
+なぜか通常の英字ですら文字化け表示する。  
+なぜだ？  
 
 
 <a name="practicalusePrimaLists"></a>
