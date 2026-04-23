@@ -3,7 +3,7 @@ $VERSION = "0.001";
 use v5.24;
 #use utf8;	←☆sayなどで、通常の文字列を扱えなくなってしまう。
 #use Prima qw(Application MsgBox);
-use Prima qw(Application);
+use Prima qw(Application Buttons);
 use Prima::MDI;
 use Encode qw(decode);
 
@@ -27,12 +27,11 @@ sub asakunoGUImdi() {
 
 #err	my $mdi = $window -> insert(MDI);
 	my $mdi = $window -> insert('Prima::MDI');
-#	my $button = $mdi -> client -> insert( 'Prima::Button',
-#		text => 'Push button',
-#		left    => 300,
-#		bottom  => 20,
-#		onClick => sub { print "hey!\n" },
-#	);
+	my $button = $mdi -> client -> insert( 'Prima::Button' =>
+					text => 'Push button',
+					centered => 1,
+					onClick => sub { print "hey!\n" },
+				);
 
 	Prima->run;
 	say "終了。";
