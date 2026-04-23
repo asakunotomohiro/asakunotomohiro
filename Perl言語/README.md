@@ -17203,7 +17203,13 @@ sub widget() {
 
 <a name="practicalusePrimaNotebooks"></a>
 ### Perl/Primaのマルチページウィジェット
+<https://metacpan.org/pod/Prima::Notebooks>  
 
+複数ページコンテナやノートブックを整理するのに便利なウィジェットがいくつか含まれているとのこと。  
+
+以下プログラム例）
+```perl
+```
 
 
 <a name="practicalusePrimaOutlines"></a>
