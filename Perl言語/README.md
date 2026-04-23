@@ -17179,6 +17179,25 @@ sub widget() {
 
 以下プログラム例）
 ```perl
+use Prima qw(Application MDI Buttons);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $window = Prima::MainWindow->new;
+	#my $window = Prima::MDIWindowOwner -> new;
+	my $mdi   = $window -> insert( 'Prima::MDI');
+	$mdi -> client -> insert( 'Prima::Button' =>
+					text => 'Push button',
+					centered => 1,
+					onClick => sub { print "hey!\n" },
+				);
+
+	Prima->run;
+}
+&widget();
 ```
 
 
