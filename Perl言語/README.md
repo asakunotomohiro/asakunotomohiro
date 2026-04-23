@@ -16571,7 +16571,7 @@ CPANでの[Perl/Tkx](https://metacpan.org/dist/Tkx)と言うのも存在する(T
   * [Prima::InputLine](#practicalusePrimaInputLine) - 入力行ウィジェット
   * [Prima::Label](#practicalusePrimaLabel) - 静的テキストウィジェット(ラベルのこと)。
   * [Prima::Lists](#practicalusePrimaLists) - ユーザーが選択可能なアイテムリストウィジェット
-  * [Prima::MDI](#practicalusePrimaMDI) - トップレベルのウィンドウエミュレーションクラス
+  * [Prima::MDI](#practicalusePrimaMDI) - 非トップレベルのウィンドウエミュレーションクラス
   * [Prima::Notebooks](#practicalusePrimaNotebooks) - マルチページウィジェット
   * [Prima::Outlines](#practicalusePrimaOutlines) - ツリービューウィジェット
   * [Prima::PodView](#practicalusePrimaPodView) - PODブラウザウィジェット
@@ -17170,10 +17170,35 @@ sub widget() {
 
 *1 <https://metacpan.org/pod/Prima::Dialog::FileDialog>  
 
-<a name="practicalusePrimaMDI"></a>
-### Perl/Primaのトップレベルのウィンドウエミュレーションクラス
-※急にクラスの話題がぶっ込まれたが、どうなっている？
 
+<a name="practicalusePrimaMDI"></a>
+### Perl/Primaの非トップレベルのウィンドウエミュレーションクラス
+<https://metacpan.org/pod/Prima::MDI>  
+
+子ウィンドウのことだろう。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application MDI Buttons);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $window = Prima::MainWindow->new;
+	#my $window = Prima::MDIWindowOwner -> new;
+	my $mdi   = $window -> insert( 'Prima::MDI');
+	$mdi -> client -> insert( 'Prima::Button' =>
+					text => 'Push button',
+					centered => 1,
+					onClick => sub { print "hey!\n" },
+				);
+
+	Prima->run;
+}
+&widget();
+```
 
 
 <a name="practicalusePrimaNotebooks"></a>
