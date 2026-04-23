@@ -17140,9 +17140,35 @@ sub widget() {
 
 <a name="practicalusePrimaLists"></a>
 ### Perl/Primaのアイテムリストウィジェット
-※ユーザーが選択可能。
+<https://metacpan.org/pod/Prima::Lists>  
 
+テキストのみのアイテムリストの最もシンプルな構成は、Prima::ListBoxによって実現できる。  
+それ以外の複雑なものは別の派生形(*1)を使う必要がある。  
+今回はシンプル構成を採用する。  
 
+以下プログラム例）
+```perl
+use Prima qw(Application Lists);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $listBox = Prima::ListBox-> new(
+			items       => [qw(First Second Third)],
+			focusedItem => 2,
+			onClick     => sub {
+					print $_[0]-> get_items( $_[0]-> focusedItem), " is selected\n";
+				},
+		);
+
+	Prima->run;
+}
+&widget();
+```
+
+*1 <https://metacpan.org/pod/Prima::Dialog::FileDialog>  
 
 <a name="practicalusePrimaMDI"></a>
 ### Perl/Primaのトップレベルのウィンドウエミュレーションクラス
