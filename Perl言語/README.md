@@ -17209,6 +17209,27 @@ sub widget() {
 
 以下プログラム例）
 ```perl
+use Prima qw(Application Notebooks Buttons);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $tabbedNotebook = Prima::TabbedNotebook-> new(
+			tabs => [ 'First page', 'Second page', 'Second page', ],
+			size => [ 300, 200 ],
+		);
+	$tabbedNotebook -> insert_to_page( 1, 'Prima::Button', );
+	$tabbedNotebook -> insert_to_page( 2,
+			[ 'Prima::Button', bottom => 10  ],
+			[ 'Prima::Button', bottom => 150 ],
+		);
+	$tabbedNotebook -> Notebook -> backColor( cl::Green );
+
+	Prima->run;
+}
+&widget();
 ```
 
 
