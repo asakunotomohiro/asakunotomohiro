@@ -17231,6 +17231,8 @@ sub widget() {
 }
 &widget();
 ```
+ウィジェットをウィンドウに合わせる必要がある。  
+<https://metacpan.org/dist/Prima/view/pod/Prima/Widget/pack.pod>  
 
 
 <a name="practicalusePrimaOutlines"></a>
