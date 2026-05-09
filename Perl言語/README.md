@@ -17271,6 +17271,27 @@ TODO: [ ] "Prima::DirectoryOutline"について調べる。
 
 以下プログラム例）
 ```perl
+use Prima qw(Application PodView);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $window = Prima::MainWindow-> new;
+	my $podview = $window-> insert( 'Prima::PodView',
+			pack => {
+					fill => 'both',
+					expand => 1,
+				}
+		);
+	$podview-> open_read;
+	$podview-> read("=head1 NAME\n\nI'm also a pod!\n\n");
+	$podview-> close_read;
+
+	Prima->run;
+}
+&widget();
 ```
 
 
