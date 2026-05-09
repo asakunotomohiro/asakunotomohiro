@@ -17237,7 +17237,13 @@ sub widget() {
 
 <a name="practicalusePrimaOutlines"></a>
 ### Perl/Primaのツリービューウィジェット
+<https://metacpan.org/pod/Prima::Outlines>  
 
+ツリー表示するウィジェット。  
+
+以下プログラム例）
+```perl
+```
 
 
 <a name="practicalusePrimaPodView"></a>
