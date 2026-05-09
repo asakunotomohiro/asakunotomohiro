@@ -17267,7 +17267,11 @@ TODO: [ ] "Prima::DirectoryOutline"について調べる。
 
 <a name="practicalusePrimaPodView"></a>
 ### Perl/PrimaのPODブラウザウィジェット
+<https://metacpan.org/pod/Prima::PodView>  
 
+以下プログラム例）
+```perl
+```
 
 
 <a name="practicalusePrimaScrollBar"></a>
