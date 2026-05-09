@@ -17262,6 +17262,7 @@ sub widget() {
 }
 &widget();
 ```
+TODO: [ ] "Prima::DirectoryOutline"について調べる。  
 
 
 <a name="practicalusePrimaPodView"></a>
