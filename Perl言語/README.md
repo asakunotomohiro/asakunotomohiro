@@ -17243,6 +17243,24 @@ sub widget() {
 
 以下プログラム例）
 ```perl
+use Prima qw(Application Outlines);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $stringOutline = Prima::StringOutline -> new(
+			items => [
+					[ 'Simple item' ],
+					[ 'Embedded items', [['#1'], ['#2']]],
+				],
+		);
+	$stringOutline -> expand_all;
+
+	Prima->run;
+}
+&widget();
 ```
 
 
