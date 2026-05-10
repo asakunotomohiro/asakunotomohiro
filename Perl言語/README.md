@@ -17300,7 +17300,13 @@ sub widget() {
 
 <a name="practicalusePrimaScrollBar"></a>
 ### Perl/Primaのスクロールバー
+<https://metacpan.org/pod/Prima::ScrollBar>  
 
+標準的な垂直スクロールバーと水平スクロールバーを実装します。
+
+以下プログラム例）
+```perl
+```
 
 
 <a name="practicalusePrimaSliders"></a>
