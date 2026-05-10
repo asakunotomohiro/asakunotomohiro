@@ -17306,6 +17306,51 @@ sub widget() {
 
 以下プログラム例）
 ```perl
+use Prima qw(Application ScrollBar);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(
+			text => decode('utf8', 'タイトル'),
+		);
+
+	#my $sb = Prima::ScrollBar->new( owner => $group, %rest_of_profile);
+	#my $sb = $group-> insert( 'ScrollBar', %rest_of_profile);
+	#my $isAutoTrack = $sb-> autoTrack;
+	#$sb-> autoTrack( $yesNo);
+	#my $val = $sb-> value;
+	#$sb-> value( $value);
+	#my $min = $sb-> min;
+	#my $max = $sb-> max;
+	#$sb-> min( $min);
+	#$sb-> max( $max);
+	#$sb-> set_bounds( $min, $max);
+	#my $step = $sb-> step;
+	#my $pageStep = $sb-> pageStep;
+	#$sb-> step( $step);
+	#$sb-> pageStep( $pageStep);
+	#my $partial = $sb-> partial;
+	#my $whole = $sb-> whole;
+	#$sb-> partial( $partial);
+	#$sb-> whole( $whole);
+	#$sb-> set_proportion( $partial, $whole);
+	#my $size = $sb-> minThumbSize;
+	#$sb-> minThumbSize( $size);
+	#my $isVertical = $sb-> vertical;
+	#$sb-> vertical( $yesNo);
+	#my ($width,$height) = $sb-> get_default_size;
+
+	my $ScrollBar = $window -> insert( ScrollBar =>
+			width => 280,
+			left => 10,
+			bottom => 50,
+			onChange => sub {
+					$window -> text( $_[0] -> value);	←☆タイトルバーにスクロール位置を表示する。
+				},
+		);
+
+	Prima->run;
+}
+&widget();
 ```
 
 
