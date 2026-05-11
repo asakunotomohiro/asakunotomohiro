@@ -17339,7 +17339,23 @@ TODO: [ ] 小さいプログラム作成のスクロールウィジェットの�
 
 <a name="practicalusePrimaSliders"></a>
 ### Perl/Primaのスライディングバー・スピンボタン・ダイヤルウィジェットなど
+<https://metacpan.org/pod/Prima::Sliders>  
 
+整数値を入力または出力する、互いに関連性のないウィジェットクラスのセットが含まれているようだが、どういうこと？  
+
+以下クラス群）
+```perl
+Prima::AbstractSpinButton
+        Prima::SpinButton
+        Prima::AltSpinButton
+Prima::SpinEdit
+Prima::Gauge
+Prima::PrigressBar
+Prima::AbstractSlider
+        Prima::Slider
+        Prima::CircularSlider
+```
+TODO: [ ] 上記のクラスを使ったプログラム例を作成する。  
 
 
 <a name="practicalusePrimaTextView"></a>
