@@ -17362,9 +17362,29 @@ TODO: [ ] 上記のクラスを使ったプログラム例を作成する。
 ### Perl/Primaのリッチテキストブラウザウィジェット
 <https://metacpan.org/pod/Prima::TextView>  
 
-以下プログラム例）
+書式設定されたテキスト・テキストのスクロール・ユーザによる文字列選択などを提供する(と解釈したが合っているか？)。  
+
+以下プログラム失敗例）
 ```perl
+use Prima qw(Application TextView);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $textView = Prima::TextView -> new(
+			text    => 'Hello from TextView!',
+			size    => [ 300, 200 ],
+		);
+
+	Prima->run;
+}
+&widget();
 ```
+失敗内容は、文字入力を受け付けてくれない。  
+失敗理由は、リッチテキストブラウザウィジェットをメインウィンドウ扱いしたことだろう。  
+しかし、[テキストデータ入力ウィジェット](#practicalusePrimaInputLine)では大丈夫だったため、別の原因があるのかもしれない。  
 
 
 </details>
