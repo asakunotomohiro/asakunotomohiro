@@ -17300,7 +17300,41 @@ sub widget() {
 
 <a name="practicalusePrimaScrollBar"></a>
 ### Perl/Primaのスクロールバー
+<https://metacpan.org/pod/Prima::ScrollBar>  
+<https://metacpan.org/pod/Prima::Widget::ScrollWidget>  
 
+標準的な垂直スクロールバーと水平スクロールバーを実装します。
+
+以下プログラム例）
+```perl
+use Prima qw(Application ScrollBar);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(
+			text => decode('utf8', 'タイトル'),
+		);
+
+	my $ScrollBar = $window -> insert( ScrollBar =>
+			width => 280,
+			left => 10,
+			bottom => 50,
+			onChange => sub {
+					$window -> text( $_[0] -> value);	←☆タイトルバーにスクロール位置を表示する。
+				},
+		);
+
+	Prima->run;
+}
+&widget();
+```
+スクロールバーより、スクロールウィジェットを使うことが効率的にはいいだろう。  
+
+**スクロールバー**：独立しているため、他のウィジェットと連携するにはすべてコーディングする必要がある。  
+**スクロールウィジェット**：他のウィジェットを乗せることで連動する。  
+
+TODO: [ ] 小さいプログラム作成として、スクロールバー及びスクロールウィジェットの使い分けを調べる。  
+TODO: [ ] 小さいプログラム作成のスクロールウィジェットのスクロール範囲について調べる(カレンダの年月が表示されない)。  
+TODO: [ ] 小さいプログラム作成のスクロールウィジェットのスクロール挙動について調べる(スクロール挙動がメインウィンドウに反映されない)。  
 
 
 <a name="practicalusePrimaSliders"></a>
