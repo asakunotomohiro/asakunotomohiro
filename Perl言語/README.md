@@ -17301,6 +17301,7 @@ sub widget() {
 <a name="practicalusePrimaScrollBar"></a>
 ### Perl/Primaのスクロールバー
 <https://metacpan.org/pod/Prima::ScrollBar>  
+<https://metacpan.org/pod/Prima::Widget::ScrollWidget>  
 
 標準的な垂直スクロールバーと水平スクロールバーを実装します。
 
@@ -17312,32 +17313,6 @@ sub widget() {
 	my $window = Prima::MainWindow->new(
 			text => decode('utf8', 'タイトル'),
 		);
-
-	#my $sb = Prima::ScrollBar->new( owner => $group, %rest_of_profile);
-	#my $sb = $group-> insert( 'ScrollBar', %rest_of_profile);
-	#my $isAutoTrack = $sb-> autoTrack;
-	#$sb-> autoTrack( $yesNo);
-	#my $val = $sb-> value;
-	#$sb-> value( $value);
-	#my $min = $sb-> min;
-	#my $max = $sb-> max;
-	#$sb-> min( $min);
-	#$sb-> max( $max);
-	#$sb-> set_bounds( $min, $max);
-	#my $step = $sb-> step;
-	#my $pageStep = $sb-> pageStep;
-	#$sb-> step( $step);
-	#$sb-> pageStep( $pageStep);
-	#my $partial = $sb-> partial;
-	#my $whole = $sb-> whole;
-	#$sb-> partial( $partial);
-	#$sb-> whole( $whole);
-	#$sb-> set_proportion( $partial, $whole);
-	#my $size = $sb-> minThumbSize;
-	#$sb-> minThumbSize( $size);
-	#my $isVertical = $sb-> vertical;
-	#$sb-> vertical( $yesNo);
-	#my ($width,$height) = $sb-> get_default_size;
 
 	my $ScrollBar = $window -> insert( ScrollBar =>
 			width => 280,
@@ -17352,6 +17327,10 @@ sub widget() {
 }
 &widget();
 ```
+スクロールバーより、スクロールウィジェットを使うことが効率的にはいいだろう。  
+
+**スクロールバー**：独立しているため、他のウィジェットと連携するにはすべてコーディングする必要がある。  
+**スクロールウィジェット**：他のウィジェットを乗せることで連動する。  
 
 
 <a name="practicalusePrimaSliders"></a>

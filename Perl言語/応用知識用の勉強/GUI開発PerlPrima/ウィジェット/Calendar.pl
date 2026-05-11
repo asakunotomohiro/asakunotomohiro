@@ -22,24 +22,8 @@ sub asakunoGUIcalendar() {
 			size => 14,
 		},
 	);
-#
-#	my $menu = Prima::Menu->new(
-#		owner => $window,
-##		menuItems => [
-##		],
-#	);
-#
-#	$menu->items([
-#		[ '~File' => [
-#			['~O開く', 'Ctrl+O', '^O', sub { message('open!') }],
-#			['~Save as...', sub { message('save as!') }],
-#			[],
-#			['~Exit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
-#		]],
-#	]);
-#
 
-	my $cal = Prima::Calendar-> new(
+	my $cal = $window-> insert( 'Prima::Calendar',
 			useLocale => 1,	# 日本語フォントのインストール必須(fonts-vlgothic)。
 			size      => [ 150, 150 ],
 			onChange  => sub {
@@ -49,7 +33,6 @@ sub asakunoGUIcalendar() {
 	$cal->set( font => { name => 'Fixed', size => 12 } );
 	$cal-> date_from_time( localtime );
 	$cal-> month(5);
-
 
 
 	Prima->run;
