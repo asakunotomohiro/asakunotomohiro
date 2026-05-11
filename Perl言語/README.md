@@ -17360,7 +17360,11 @@ TODO: [ ] 上記のクラスを使ったプログラム例を作成する。
 
 <a name="practicalusePrimaTextView"></a>
 ### Perl/Primaのリッチテキストブラウザウィジェット
+<https://metacpan.org/pod/Prima::TextView>  
 
+以下プログラム例）
+```perl
+```
 
 
 </details>
