@@ -17355,6 +17355,7 @@ Prima::AbstractSlider
         Prima::Slider
         Prima::CircularSlider
 ```
+TODO: [ ] 上記のクラスを使ったプログラム例を作成する。  
 
 
 <a name="practicalusePrimaTextView"></a>
