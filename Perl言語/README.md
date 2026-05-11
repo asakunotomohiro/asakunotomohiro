@@ -17339,7 +17339,13 @@ TODO: [ ] 小さいプログラム作成のスクロールウィジェットの�
 
 <a name="practicalusePrimaSliders"></a>
 ### Perl/Primaのスライディングバー・スピンボタン・ダイヤルウィジェットなど
+<https://metacpan.org/pod/Prima::Sliders>  
 
+整数値を入力または出力する、互いに関連性のないウィジェットクラスのセットが含まれているようだが、どういうこと？  
+
+以下プログラム例）
+```perl
+```
 
 
 <a name="practicalusePrimaTextView"></a>
