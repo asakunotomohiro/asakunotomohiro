@@ -17360,7 +17360,47 @@ TODO: [ ] 上記のクラスを使ったプログラム例を作成する。
 
 <a name="practicalusePrimaTextView"></a>
 ### Perl/Primaのリッチテキストブラウザウィジェット
+<https://metacpan.org/pod/Prima::TextView>  
 
+書式設定されたテキスト・テキストのスクロール・文字列選択などを提供する読み取り専用テキストビューア。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application TextView);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $textView = Prima::TextView -> new(
+			text    => 'Hello from TextView!',
+			size    => [ 300, 200 ],
+		);
+
+	my $tb = tb::block_create();
+	my $text_width_px = $textView -> get_text_width($textView -> text);
+	my $font_height_px = $textView -> font -> height;
+	$tb -> [tb::BLK_WIDTH]  = $text_width_px;
+	$tb -> [tb::BLK_HEIGHT] = $font_height_px;
+	$tb -> [tb::BLK_BACKCOLOR] = cl::Back;
+	$tb -> [tb::BLK_FONT_SIZE] = int($font_height_px) + tb::F_HEIGHT;
+	push @$tb, tb::text(0, length($textView -> text), $text_width_px);
+
+	$textView -> {blocks} = [$tb];
+	$textView -> recalc_ymap;
+
+	#$textView -> paneSize($text_width_px, $font_height_px);
+
+	Prima->run;
+}
+&widget();
+```
+失敗内容は、~~文字入力を受け付けてくれない~~。  
+読み取り専用のはず。  
+~~失敗理由は、リッチテキストブラウザウィジェットをメインウィンドウ扱いしたことだろう~~。  
+~~しかし、[テキストデータ入力ウィジェット](#practicalusePrimaInputLine)では大丈夫だったため、別の原因があるのかもしれない~~。  
+かなり煩わしい手間を掛けなければ文字列を表示させられないため、使う機会はないと思う。  
 
 
 </details>
