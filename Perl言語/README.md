@@ -233,6 +233,7 @@ $
     * [x] [switch(given-when)](#practicaluseGivenwhen)  
   * [x] [パッケージ](#practicalusePackages)  
   * [ ] [GUI/Tk](#practicaluseGUIPerlTk)  
+  * [ ] [GUI/Prima](#practicaluseGUIPerlPrima)  
 
 </details>
 
@@ -353,7 +354,7 @@ Unix以外のシステムでは、`#!perl`と記述するそうだ(記述した�
 
 
 <a name="practicaluseTkHelloWorld"></a>
-#### ハローワールドプログラム
+#### Tkハローワールドプログラム
 定番だが、今回は[GUI画面](#practicaluseGUIPerlTk)だ。  
 
 以下、プログラム。
@@ -377,6 +378,40 @@ sub gui() {
 ウィンドウの大きさはボタンに合わせているのだろう。  
 
 当たり前だが、プログラムを動かす場合、XQuartzが起動する(そのため、実際にプログラムが動くまでに時間が掛かる)。  
+
+
+<a name="practicalusePrimaHelloWorld"></a>
+#### Primaハローワールドプログラム
+定番だが、今回は[GUI画面](#practicaluseGUIPerlPrima)だ。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Prima qw(Application Buttons MsgBox);
+
+sub gui() {
+	my $window = Prima::MainWindow-> new(
+		text     => 'Hello world!',	←☆タイトルバーに表示する文字列。
+		size     => [ 200, 200],	←☆ウィンドウの大きさ。
+	);
+
+	$window-> insert( Button =>
+		text     => 'Click me',	←☆ボタンに表示する文字列。
+		growMode => gm::Center,	←☆ボタンの配置場所。
+		onClick  => sub {	←☆ボタン押下後の挙動。
+			message("Hello!")
+		}
+	);
+
+	Prima->run;
+}
+&gui();
+```
+小さいウィンドウが開き、その中にボタンがある。  
+今回は、そのボタンをクリックすることでメッセージを出すようにしてある。
+
+当たり前だが、プログラムを動かす場合、XQuartzが起動する(そのため、実際にプログラムが動くまでに時間が掛かる)。  
+※もとはLinuxで動かす前提のモジュールなのだろう。XQuartz不要で動かすGUI環境が欲しい。
 
 
 <a name="algorithmNotes"></a>
@@ -16488,6 +16523,887 @@ sub generalButtonWidget() {
 
 </details>
 
+<a name="practicaluseGUIPerlPrima"></a>
+<details><summary>応用知識-Perl/Prima(GUI)</summary>
+
+過去に、Tkモジュールを用いてGUI開発の勉強をしていた。  
+今の派遣先から生産性が低いということで、2年前の12月にクビになってしまったのだが、自社の社長が派遣先にお願いして延長してもらえた。  
+そのため、社長の期待に応えるためにも頑張って作業をこなしていこうと思い、JavaScript言語の勉強を(ちょろっと)していたため、Perl/Tkに関われなかった。  
+生産性を上げたはずなのに、派遣先から契約内容は変えてもらえず、逆に本当にクビになった。  
+目に見える結果を出しているのに、派遣先から裏切られて社会人生活が終わりを迎えるが、めげずに勉強を再開しようと思い、Perl/Tkに戻った・・・のだが、起動しない。  
+あぁ私の社会人生活が終わりを迎えたに同調しなくても・・・そもそも作業の前倒しが仕事って・・・とても知的産業とは思えない価値観を持つ会社だった。  
+何をしても再開できないため、今回[Perl/Prima](https://metacpan.org/dist/Prima/)モジュールを導入することにした。  
+あぁ社会人生活もこの程度の小手先で復活できないかな・・・。  
+CPANでの[Perl/Tkx](https://metacpan.org/dist/Tkx)と言うのも存在する(Tkより新しいが、それでも古く、開発が止まっているようだ)。  
+
+今回のGUI開発はTk環境を取り戻すまでのその場しのぎであるため、上っ面のみ調べる。  
+
+それにしても社内で愚痴をこぼしたらクビになった。
+驚くことに、私が社外で愚痴るのは、派遣先の社長から許可をもらった。
+	www.scsk.jp
+派遣会社との契約に関して管原一厚が担っており、生産性が低いという理由でクビになるため、頑張って1人月分以上の稼働をして挽回していると思っていた。
+そして、クビになったよ。
+そもそも社内ルールを守ろうとしない理由は何だ？
+効率重視するくせして、プロジェクトリーダの篠田和彦は効率よりもゴミ作りを優先することを押し付けてきた。
+何のためのSEプラス(SmartEpisode Plus)を掲げているんだ？
+日本が決めた教育制度ですら否定するんだが、こんな国賊を野放しにする理由は何だ？
+社内ルールを無視して日本の決め事を無視して私との約束を反故にする。
+何なんだよ。
+
+※残念ながら**日本語**を埋め込むことができない(文字化けする)。  
+
+<a name="practicaluseGUIPerlPrimacontents"></a>
+* 目次  
+  * [menuItems](#practicalusePrimaMenuItems) - メニューバー
+  * [Prima::Buttons](#practicalusePrimaButtons) - ボタンとボタンのグループ化ウィジェット
+  * [Prima::Calendar](#practicalusePrimaCalendar) - カレンダーウィジェット
+  * [Prima::ComboBox](#practicalusePrimaComboBox) - コンボボックスウィジェット
+  * [Prima::DetailedList](#practicalusePrimaDetailedList) - 制御ヘッダーウィジェットを備えた複数列リストビューア
+  * [Prima::DetailedOutline](#practicalusePrimaDetailedOutline) - ヘッダーウィジェットを制御するマルチカラムアウトラインビューア
+  * [Prima::Docks](#practicalusePrimaDocks) - ドッキング可能なウィジェット
+  * [Prima::DockManager](#practicalusePrimaDockManager) - 高度なドッキング可能なウィジェット
+  * [Prima::Edit](#practicalusePrimaEdit) - テキストエディターウィジェット
+  * [Prima::ExtLists](#practicalusePrimaExtLists) - チェックボックス付きリストボックス
+  * [Prima::FrameSet](#practicalusePrimaFrameSet) - フレームセットウィジェットクラス
+  * [Prima::Grids](#practicalusePrimaGrids) - グリッドウィジェット
+  * [Prima::Widget::Header](#practicalusePrimaWidgetHeader) - マルチカラムヘッダーウィジェット
+  * [Prima::ImageViewer](#practicalusePrimaImageViewer) - ビットマップビューア
+  * [Prima::InputLine](#practicalusePrimaInputLine) - 入力行ウィジェット
+  * [Prima::Label](#practicalusePrimaLabel) - 静的テキストウィジェット(ラベルのこと)。
+  * [Prima::Lists](#practicalusePrimaLists) - ユーザーが選択可能なアイテムリストウィジェット
+  * [Prima::MDI](#practicalusePrimaMDI) - 非トップレベルのウィンドウエミュレーションクラス
+  * [Prima::Notebooks](#practicalusePrimaNotebooks) - マルチページウィジェット
+  * [Prima::Outlines](#practicalusePrimaOutlines) - ツリービューウィジェット
+  * [Prima::PodView](#practicalusePrimaPodView) - PODブラウザウィジェット
+  * [Prima::ScrollBar](#practicalusePrimaScrollBar) - スクロールバー
+  * [Prima::Sliders](#practicalusePrimaSliders) - スライディングバー、スピンボタン、ダイヤルウィジェットなど
+  * [Prima::TextView](#practicalusePrimaTextView) - リッチテキストブラウザウィジェット
+
+
+<a name="practicalusePrimaMenuItems"></a>
+### Perl/Primaのメニューウィジェット
+ツリー形式のメニューバーを付けることができる。  
+https://metacpan.org/dist/Prima/view/pod/Prima/Menu.pod
+
+以下プログラム例）
+```perl
+use Prima qw(Application MsgBox);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(	←☆ウィンドウ生成。
+		text => 'Hello world!',
+	);
+
+	my $menu = Prima::Menu->new(	←☆メニューバーの生成。
+		owner => $window,
+	);
+
+	$menu->items([	←☆メニューバーにアイテムを追加。
+		[ '~File' => [
+			['~Open', 'Ctrl+O', '^O', sub { message('open!') }],
+			['~Save as...', sub { message('save as!') }],
+			[],
+			['~Exit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+		]],
+		[ '~Two' => [
+			[ '~subTwo' => [
+				['~TwoOpen', 'Ctrl+O', '^O', sub { message('open!') }],
+				['~TwoSave as...', sub { message('save as!') }],
+				[],
+				['~TwoExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+			]],
+			[ '~notSubTwo', sub { message('notSubTwo!') }],
+		]],
+		[ '~ThreeFile' => [
+			[],
+			['~ThreeOpen', 'Ctrl+O', '^O', sub { message('open!') }],
+			[],
+			['~ThreeSave as...', sub { message('save as!') }],
+			[],
+			['~ThreeExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+			[],
+		]],
+	]);
+
+	Prima->run;	←☆ウィンドウ実行。
+}
+&widget();
+```
+できることが多いため、個別に調べる必要がある。  
+
+
+
+<a name="practicalusePrimaButtons"></a>
+### Perl/Primaのボタンウィジェット
+<https://metacpan.org/pod/Prima::Buttons>  
+
+基本は、通常のボタン及びチェックボックスとラジオボタンの合計3種類が標準ボタンになる。  
+SpeedButton及びPopupButtonは、通常ボタンからの派生ボタン扱い。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application Buttons);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(
+		text => 'タイトル',
+	);
+
+	my $button = $window->insert( 'Prima::Button',
+		text => 'Push button',
+		pack => {expand => 1,},
+		onClick => sub { print "hey!\n" },
+	);
+	$button-> flat(1);
+	my $group = $window->insert( 'Prima::GroupBox',
+		bottom  => 180,
+		pack => {expand => 1,},
+		onRadioClick => sub { print $_[1]-> text, "\n"; }
+	);
+	$group-> insert( 'Prima::Radio',
+				text => 'Selection 1',
+				pack => {anchor => 'n', expand => 1, fill => 'x'},
+			);
+	$group-> insert( 'Prima::Radio',
+				text => 'Selection 2',
+				pressed => 1,	←☆選択しているはずだが、何をしても'Selection 1'が選ばれる。
+				pack => {anchor => 'n', expand => 1, fill => 'x'},
+			);
+	$group-> insert( 'Prima::SpeedButton',
+				text => 'SpeedButton',
+				pack => {anchor => 'n', expand => 1, fill => 'x'},
+			);
+	$group-> index(0);
+	my $popupButton = $window->insert( 'Prima::PopupButton',
+		# プルダウンメニュー？
+		text => 'popup button',
+		pack => {expand => 1,},
+		#プルダウンメニューに表示する中身を実装しなければ、強制終了する。
+		#onClick => sub { print "hey!\n" },
+	);
+	$popupButton-> flat(1);
+
+
+	Prima->run;
+}
+&widget();
+```
+グループ内にラジオボタンを2種類詰め込んだが、なぜか2つ目のラジオボタンを初期値にしても1つ目が選択されたままになっている。  
+    <https://metacpan.org/pod/Prima::Buttons#Prima::Radio>  
+なぜだ!?  
+
+
+<a name="practicalusePrimaCalendar"></a>
+### Perl/Primaのカレンダーウィジェット
+<https://metacpan.org/pod/Prima::Calendar>
+
+標準のカレンダウィジェットとのことで、1900年から2099までの日付を選択できるようだ。  
+
+以下プログラム例）
+```perl
+use Prima qw(Calendar Application);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(
+		text => 'タイトル',
+	);
+
+	my $cal = Prima::Calendar-> new(
+#			useLocale => 1,	←☆日本語表記が原因と思われる文字化けが発生している(1を与えることで利用者ロケールになる)。
+			useLocale => 0,	←☆英語表記になる。
+			size      => [ 150, 150 ],	←☆カレンダウィンドウを動かせない。
+			onChange  => sub {
+					print $_[0]-> date_as_string, "\n";	←☆ワイド文字として警告が出る。
+				},
+		);
+	$cal->set( font => { name => 'Fixed', size => 12 } );	←☆フォント指定することで文字化け回避？
+	$cal-> date_from_time( localtime );
+	$cal-> month(5);	←☆0始まり。
+
+	Prima->run;
+}
+&widget();
+```
+このままでは使い物にならないほど文字化け解消法が ~~わからない~~ とりあえず、端末に日本語表記可能なフォントを入れておけばいいようだ。  
+曜日や月表記は確認出来た。
+
+
+<a name="practicalusePrimaComboBox"></a>
+### Perl/Primaのコンボボックスウィジェット
+<https://metacpan.org/pod/Prima::ComboBox>
+
+コンボボックスは、表示と非表示を切り替えられるドロップダウンリスト形式、または選択リストが常に表示される形式のいずれか。  
+個人的には、コンボボックスとドロップダウンリストの違いがわからないという・・・。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application ComboBox);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => 'タイトル',
+	#);
+
+	my $combo = Prima::ComboBox-> new(
+									style => cs::DropDown,
+									items => [ 1 .. 10 ],
+									font => { name => 'Fixed', size => 12 },
+									);
+	$combo-> style( cs::DropDownList );
+	print $combo-> text;
+
+	Prima->run;
+}
+&widget();
+```
+フォント指定しているが、以下のエラーが発生する。  
+`X Error: BadValue (integer parameter out of range for operation), request: 45(X_OpenFont), after unix/corefont.c:914`  
+しかし、実際は表示されているため、警告なのかもしれないし、無理矢理表示させているのかもしれない。  
+どちらにしてもコンボボックス単体での起動は止めた方がいいと言うことだろう。  
+
+
+<a name="practicalusePrimaDetailedList"></a>
+### Perl/Primaの複数列リストビューア
+※制御ヘッダーウィジェットを備え済み。  
+<https://metacpan.org/pod/Prima::DetailedList>  
+
+Prima::ListViewerの派生ウィジェット。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application DetailedList);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(
+		text => decode('utf8', 'タイトル'),
+	);
+
+	#my $l = Prima::DetailedList->new(
+	my $l = $window->insert( DetailedList =>
+			columns => 2,
+			headers => [ 'Column 1', 'Column 2', ],
+			items => [
+					['Row 1, Col 1', 'Row 1, Col 2',],
+					['Row 2, Col 1', 'Row 2, Col 2',],
+				],
+		);
+	$l -> sort(1);
+
+	Prima->run;
+}
+&widget();
+```
+
+<a name="practicalusePrimaDetailedOutline"></a>
+### Perl/Primaのマルチカラムアウトラインビューア
+※ヘッダーウィジェット制御を含む。
+
+ヘッダーウィジェットを制御する複数列表示のアウトラインビューア。  
+
+以下プログラム例）
+```perl
+use Prima qw(DetailedOutline Application);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => 'タイトル',
+	#);
+
+	my $l = Prima::DetailedOutline->new(
+		columns => 2,
+		headers => [ 'Column 1', 'Column 2', ],
+		size => [400, 250,],
+		items => [
+			[ ['Item 1, Col 1', 'Item 1, Col 2',], [
+				[ ['Item 1-1, Col 1', 'Item 1-1, Col 2',], ],
+				[ ['Item 1-2, Col 1', 'Item 1-2, Col 2',], [
+					[ ['Item 1-2-1, Col 1', 'Item 1-2-1, Col 2',], ],
+				], ],
+			], ],
+			[ ['Item 2, Col 1', 'Item 2, Col 2',], [
+				[ ['Item 2-1, Col 1', 'Item 2-1, Col 2',], ],
+			], ],
+		],
+	);
+	$l -> sort(1);
+
+	Prima->run;
+}
+&widget();
+```
+
+日本語表記がないのに、以下のエラーが発生した。
+```text
+X Error: BadValue (integer parameter out of range for operation), request: 45(X_OpenFont), after unix/corefont.c:914
+Failed to load standard bitmap '/usr/local/lib/perl5/site_perl/5.36.3/aarch64-linux-gnu/Prima/sysimage.gif':No appropriate codec found. Did you compile Prima with GIF support?
+```
+何でなんだ!?  
+
+<a name="practicalusePrimaDocks"></a>
+### Perl/Primaの標準的なドッキング可能ウィジェット
+<https://metacpan.org/pod/Prima::Docks>  
+
+標準連結ウィジェット。  
+
+以下プログラム例）
+```perl
+my $dock = $self-> dockingRoot;
+my $session_id = $dock-> open_session({ self => $self });
+return unless $session_id;
+my @result = $dock-> query( $session_id, $self-> rect );
+if ( 4 == scalar @result) {	# new rectangle is returned
+	if ( ..... is new rectangle acceptable ? ... ) {
+		$dock-> close_session( $session_id);
+		$dock-> dock( $self);
+		return;
+	}
+} elsif ( 1 == scalar @result) {	# another dock returned
+	my $next = $result[0];
+	while ( $next) {
+		if ( ... is new docker acceptable? ....) {
+			$dock-> close_session( $session_id);
+			$next-> dock( $self);
+			return;
+		}
+		$next = $dock-> next_docker( $session_id, $self-> origin );
+	}
+}
+$dock-> close_session( $session_id);
+```
+※公式プログラムをコピペ。  
+TODO: いずれ理解する。  
+
+<a name="practicalusePrimaDockManager"></a>
+### Perl/Primaの高度なドッキング可能なウィジェット
+<https://metacpan.org/pod/Prima::DockManager>  
+
+高度連結ウィジェット。  
+
+以下プログラム例）
+```perl
+```
+TODO: いずれ理解する。  
+
+<a name="practicalusePrimaEdit"></a>
+### Perl/Primaのテキストエディターウィジェット
+<https://metacpan.org/pod/Prima::Edit>  
+
+標準テキストエディタ。  
+
+以下プログラム例）
+```perl
+use Prima qw(Edit Application);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => decode('utf8', 'タイトル'),
+	#);
+
+	my $e = Prima::Edit->new(
+			# 通常のアルファベット入力するらできない。
+			size         => [400, 250,],	# 横, 縦
+			text         => 'Hello $world',
+			syntaxHilite => 1,
+		);
+
+	Prima->run;
+}
+&widget();
+```
+
+<a name="practicalusePrimaExtLists"></a>
+### Perl/Primaのチェックボックス付きリストボックス
+<https://metacpan.org/pod/Prima::ExtLists>  
+
+複数のチェックボタンということだと思う。  
+
+`vector => $vec`について、
+<https://metacpan.org/pod/perlfunc#vec>を参照すること。  
+
+以下プログラム例）
+```perl
+use Prima qw(ExtLists Application);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => decode('utf8', 'タイトル'),
+	#);
+
+	my $vec = '';
+	vec( $vec, 0, 8) = 0x55;
+	Prima::CheckList-> new(
+			items  => [1..10],
+			vector => $vec,	# 奇数にチェックあり。
+		);
+
+	Prima->run;
+}
+&widget();
+```
+
+
+<a name="practicalusePrimaFrameSet"></a>
+### Perl/Primaのフレームセットウィジェットクラス
+<https://metacpan.org/pod/Prima::FrameSet>  
+
+HTMLでいうフレームのことだと思う。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application);
+use Prima qw(Buttons FrameSet);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(
+		text => 'タイトル',
+		#text => decode('utf8', 'タイトル'),
+		#font => {	# 効果をなさず、日本語が文字化けする。
+		#	name => 'fonts-vlgothic',
+		#	size => 14,
+		#},
+		size => [550, 250,],	# 横, 縦
+	);
+
+	my $frame = $window -> insert('FrameSet' =>
+			pack          => {fill => 'both', expand => 1,},
+			frameSizes    => [qw(60% *)],
+			frameProfiles => [0, 0, { minFrameWidth => 123 },],
+		);
+
+	$frame -> insert_to_frame(0, Button =>
+			bottom    => 50,
+			text      => '~Ok',
+		);
+
+
+	Prima->run;
+}
+&widget();
+```
+
+
+<a name="practicalusePrimaGrids"></a>
+### Perl/Primaのグリッドウィジェット
+<https://metacpan.org/pod/Prima::Grids>  
+
+グリッドウィジェットを表現するための複数の抽象化レイヤーに対応するクラス。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application Grids);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => 'タイトル',
+	#	size => [550, 250,],	# 横, 縦
+	#);
+
+	my $grid = Prima::Grid-> new(
+			cells	=> [
+					[qw(1.First 1.Second 1.Third)],
+					[qw(2.First 2.Second 2.Third)],
+					[qw(3.First 3.Second 3.Third)],
+			],
+			onClick	=> sub {
+					print $_[0]-> get_cell_text( $_[0]-> focusedCell), " is selected\n";
+			},
+			size => [250, 100,],	# 横, 縦
+		);
+
+
+	Prima->run;
+}
+&widget();
+```
+**onClick**の効果は、ダブルクリックに限るようだが、クリックだけで反応する方法がわからない。  
+画面に表示されたグリッドの幅を縦及び横を変更できるのだが、小さくしすぎた場合、どうすれば戻せるのかわからない。  
+
+
+<a name="practicalusePrimaWidgetHeader"></a>
+### Perl/Primaのマルチカラムヘッダーウィジェット
+<https://metacpan.org/pod/Prima::Widget::Header>  
+
+このウィジェットクラスは、ユーザーが移動やサイズ変更が可能な、ボタンのようなキャプションタブを複数提供する機能を備えています。  
+このクラスは、リストウィジェットやグリッドウィジェットのテーブルヘッダーとして機能するように実装されました。  
+
+以下プログラム例）
+```perl
+sub widget() {
+	my $widget = Prima::Widget-> new(
+		size    => [ 200, 200],
+		color   => cl::Green,
+		visible => 0,
+		onPaint => sub {
+			my ($self,$canvas) = @_;
+			$canvas-> clear;
+			$canvas-> text_out( "Hello world!", 10, 10);
+		},
+	);
+
+# manipulate the widget
+	$widget-> origin( 10, 10);
+	$widget-> show;
+}
+&widget();
+```
+サンプル品がないため、[他のウィジェット](https://metacpan.org/dist/Prima/view/pod/Prima/Widget.pod)を使ったが、どういうこと？  
+動かない。  
+
+
+<a name="practicalusePrimaImageViewer"></a>
+### Perl/Primaのビットマップビューア
+<https://metacpan.org/pod/Prima::ImageViewer>  
+
+**Prima::Widget::ScrollWidget** の派生モジュール。  
+
+以下プログラム例）
+```perl
+use Prima qw(ImageViewer StdBitmap Application);
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => 'タイトル',
+	#);
+
+	Prima::ImageViewer-> new(
+			image => Prima::StdBitmap::image(0),
+			zoom  => 2.718,
+		);
+
+	Prima->run;
+}
+&widget();
+```
+※画像を取り扱うライブラリのインストールが必須になる。  
+
+TODO: [ ] 画像表示プログラムを完成させる。  
+      何をしても画像が真っ黒になって表示される。  
+
+
+<a name="practicalusePrimaInputLine"></a>
+### Perl/Primaの入力行ウィジェット
+<https://metacpan.org/pod/Prima::InputLine>  
+
+テキストデータ用のウィジェット。  
+※当然のように多バイト文字は化ける。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application InputLine);
+    # use Encode qw(decode);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => decode('utf8', 'タイトル'),
+	#);
+
+	Prima::InputLine-> new( text => 'Hello world!');	←☆文字が詰めて表示されるため、文字化けしたかのように見える。
+	#Prima::InputLine-> new( text => decode('utf8', 'ハロー'));	←☆四角表示される。
+	#Prima::InputLine-> new( text => 'ハロー');	←☆完全に文字化け表示される。
+
+	Prima->run;
+}
+&widget();
+```
+
+
+<a name="practicalusePrimaLabel"></a>
+### Perl/Primaの静的テキストウィジェット
+<https://metacpan.org/pod/Prima::Label>  
+
+テキスト表示専用であり、テキストの折り返し・水平方向および垂直方向の配置・テキストの拡張子に合わせたウィジェットの自動サイズ変更などは[テキスト入力](#practicalusePrimaInputLine)と同じだが、読み取り専用なのが違うところ。  
+要するにラベルのこと。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application Label);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => 'タイトル',
+	#);
+
+	my $label = Prima::Label -> new(
+					text      => 'label Text(Read only)',
+					focusLink => 'InputLine1',
+					alignment => ta::Center,
+					#pack => { fill => 'x', side => 'top', pad => 10, },
+					size => [250, 100,],	# 横, 縦
+				);
+
+	Prima->run;
+}
+&widget();
+```
+なぜか通常の英字ですら文字化け表示する。  
+なぜだ？  
+
+
+<a name="practicalusePrimaLists"></a>
+### Perl/Primaのアイテムリストウィジェット
+<https://metacpan.org/pod/Prima::Lists>  
+
+テキストのみのアイテムリストの最もシンプルな構成は、Prima::ListBoxによって実現できる。  
+それ以外の複雑なものは別の派生形(*1)を使う必要がある。  
+今回はシンプル構成を採用する。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application Lists);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $listBox = Prima::ListBox-> new(
+			items       => [qw(First Second Third)],
+			focusedItem => 2,
+			onClick     => sub {
+					print $_[0]-> get_items( $_[0]-> focusedItem), " is selected\n";
+				},
+		);
+
+	Prima->run;
+}
+&widget();
+```
+
+*1 <https://metacpan.org/pod/Prima::Dialog::FileDialog>  
+
+
+<a name="practicalusePrimaMDI"></a>
+### Perl/Primaの非トップレベルのウィンドウエミュレーションクラス
+<https://metacpan.org/pod/Prima::MDI>  
+
+子ウィンドウのことだろう。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application MDI Buttons);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $window = Prima::MainWindow->new;
+	#my $window = Prima::MDIWindowOwner -> new;
+	my $mdi   = $window -> insert( 'Prima::MDI');
+	$mdi -> client -> insert( 'Prima::Button' =>
+					text => 'Push button',
+					centered => 1,
+					onClick => sub { print "hey!\n" },
+				);
+
+	Prima->run;
+}
+&widget();
+```
+
+
+<a name="practicalusePrimaNotebooks"></a>
+### Perl/Primaのマルチページウィジェット
+<https://metacpan.org/pod/Prima::Notebooks>  
+
+複数ページコンテナやノートブックを整理するのに便利なウィジェットがいくつか含まれているとのこと。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application Notebooks Buttons);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $tabbedNotebook = Prima::TabbedNotebook-> new(
+			tabs => [ 'First page', 'Second page', 'Second page', ],
+			size => [ 300, 200 ],
+		);
+	$tabbedNotebook -> insert_to_page( 1, 'Prima::Button', );
+	$tabbedNotebook -> insert_to_page( 2,
+			[ 'Prima::Button', bottom => 10  ],
+			[ 'Prima::Button', bottom => 150 ],
+		);
+	$tabbedNotebook -> Notebook -> backColor( cl::Green );
+
+	Prima->run;
+}
+&widget();
+```
+ウィジェットをウィンドウに合わせる必要がある。  
+<https://metacpan.org/dist/Prima/view/pod/Prima/Widget/pack.pod>  
+
+
+<a name="practicalusePrimaOutlines"></a>
+### Perl/Primaのツリービューウィジェット
+<https://metacpan.org/pod/Prima::Outlines>  
+
+ツリー表示するウィジェット。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application Outlines);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $stringOutline = Prima::StringOutline -> new(
+			items => [
+					[ 'Simple item' ],
+					[ 'Embedded items', [['#1'], ['#2']]],
+				],
+		);
+	$stringOutline -> expand_all;
+
+	Prima->run;
+}
+&widget();
+```
+TODO: [ ] "Prima::DirectoryOutline"について調べる。  
+
+
+<a name="practicalusePrimaPodView"></a>
+### Perl/PrimaのPODブラウザウィジェット
+<https://metacpan.org/pod/Prima::PodView>  
+
+[perlpod](https://metacpan.org/pod/perlpod)コンテンツビューアウィジェット。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application PodView);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $window = Prima::MainWindow-> new;
+	my $podview = $window-> insert( 'Prima::PodView',
+			pack => {
+					fill => 'both',
+					expand => 1,
+				}
+		);
+	$podview-> open_read;
+	$podview-> read("=head1 NAME\n\nI'm also a pod!\n\n");
+	$podview-> close_read;
+
+	Prima->run;
+}
+&widget();
+```
+日本語表示するのはしんどいと思う。  
+
+
+<a name="practicalusePrimaScrollBar"></a>
+### Perl/Primaのスクロールバー
+<https://metacpan.org/pod/Prima::ScrollBar>  
+<https://metacpan.org/pod/Prima::Widget::ScrollWidget>  
+
+標準的な垂直スクロールバーと水平スクロールバーを実装します。
+
+以下プログラム例）
+```perl
+use Prima qw(Application ScrollBar);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(
+			text => decode('utf8', 'タイトル'),
+		);
+
+	my $ScrollBar = $window -> insert( ScrollBar =>
+			width => 280,
+			left => 10,
+			bottom => 50,
+			onChange => sub {
+					$window -> text( $_[0] -> value);	←☆タイトルバーにスクロール位置を表示する。
+				},
+		);
+
+	Prima->run;
+}
+&widget();
+```
+スクロールバーより、スクロールウィジェットを使うことが効率的にはいいだろう。  
+
+**スクロールバー**：独立しているため、他のウィジェットと連携するにはすべてコーディングする必要がある。  
+**スクロールウィジェット**：他のウィジェットを乗せることで連動する。  
+
+TODO: [ ] 小さいプログラム作成として、スクロールバー及びスクロールウィジェットの使い分けを調べる。  
+TODO: [ ] 小さいプログラム作成のスクロールウィジェットのスクロール範囲について調べる(カレンダの年月が表示されない)。  
+TODO: [ ] 小さいプログラム作成のスクロールウィジェットのスクロール挙動について調べる(スクロール挙動がメインウィンドウに反映されない)。  
+
+
+<a name="practicalusePrimaSliders"></a>
+### Perl/Primaのスライディングバー・スピンボタン・ダイヤルウィジェットなど
+<https://metacpan.org/pod/Prima::Sliders>  
+
+整数値を入力または出力する、互いに関連性のないウィジェットクラスのセットが含まれているようだが、どういうこと？  
+
+以下クラス群）
+```perl
+Prima::AbstractSpinButton
+        Prima::SpinButton
+        Prima::AltSpinButton
+Prima::SpinEdit
+Prima::Gauge
+Prima::PrigressBar
+Prima::AbstractSlider
+        Prima::Slider
+        Prima::CircularSlider
+```
+TODO: [ ] 上記のクラスを使ったプログラム例を作成する。  
+
+
+<a name="practicalusePrimaTextView"></a>
+### Perl/Primaのリッチテキストブラウザウィジェット
+<https://metacpan.org/pod/Prima::TextView>  
+
+書式設定されたテキスト・テキストのスクロール・文字列選択などを提供する読み取り専用テキストビューア。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application TextView);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $textView = Prima::TextView -> new(
+			text    => 'Hello from TextView!',
+			size    => [ 300, 200 ],
+		);
+
+	my $tb = tb::block_create();
+	my $text_width_px = $textView -> get_text_width($textView -> text);
+	my $font_height_px = $textView -> font -> height;
+	$tb -> [tb::BLK_WIDTH]  = $text_width_px;
+	$tb -> [tb::BLK_HEIGHT] = $font_height_px;
+	$tb -> [tb::BLK_BACKCOLOR] = cl::Back;
+	$tb -> [tb::BLK_FONT_SIZE] = int($font_height_px) + tb::F_HEIGHT;
+	push @$tb, tb::text(0, length($textView -> text), $text_width_px);
+
+	$textView -> {blocks} = [$tb];
+	$textView -> recalc_ymap;
+
+	#$textView -> paneSize($text_width_px, $font_height_px);
+
+	Prima->run;
+}
+&widget();
+```
+失敗内容は、~~文字入力を受け付けてくれない~~。  
+読み取り専用のはず。  
+~~失敗理由は、リッチテキストブラウザウィジェットをメインウィンドウ扱いしたことだろう~~。  
+~~しかし、[テキストデータ入力ウィジェット](#practicalusePrimaInputLine)では大丈夫だったため、別の原因があるのかもしれない~~。  
+かなり煩わしい手間を掛けなければ文字列を表示させられないため、使う機会はないと思う。  
+
+
+</details>
 
 <a name="gitflow"></a>
 ## ※Gitのマージルール
