@@ -15110,6 +15110,7 @@ sub guiPlace() {
 
 <a name="practicaluseTkwidgetscompendiumnormalbutton"></a>
 #### 基本ボタンウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Button.pod>  
 ボタンに一言付いているボタンのことを基本ボタンと表現している。  
 例えば、Okボタン・終了ボタン・保存ボタンなど。  
 複雑な機能を持つボタンは、別途解説している。  
@@ -16465,6 +16466,7 @@ sub generalButtonWidget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalcheckbutton"></a>
 #### チェックボタンウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Checkbutton.pod>  
 様式：
 `$mainWindow->Checkbutton( オプションなど )->packなど;`  
 
@@ -16602,6 +16604,7 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalradiobutton"></a>
 #### ラジオボタンウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Radiobutton.pod>  
 様式：
 `$mainWindow->Radiobutton( オプションなど )->packなど;`  
 
@@ -16749,6 +16752,7 @@ sub colorChange() {
 
 <a name="practicaluseTkwidgetscompendiumnormalmenu"></a>
 #### メニューウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Menu.pod>  
 ※勘違いしていたが、メニューウィジェットに、メニューボタンウィジェットがある。  
 
 項目を一覧にまとめたウィジェット群であり、1項目1行の間隔で積み上げる。  
@@ -16815,7 +16819,7 @@ sub colorChange() {
 <a name="practicaluseTkwidgetscompendiumnormalmenuoption"></a>
 ##### オプションメニューウィジェット
 様式：
-``  
+`example`  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalmenuoptionoption"></a>
@@ -16830,6 +16834,7 @@ sub colorChange() {
 
 <a name="practicaluseTkwidgetscompendiumnormallabel"></a>
 #### ラベルウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Label.pod>  
 様式：
 `$mainWindow->Label( オプションなど )->packなど;`  
 
@@ -16949,6 +16954,7 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalentry"></a>
 #### エントリウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Entry.pod>  
 様式：
 `$mainWindow->Entry( オプションなど )->packなど;`  
 
@@ -17128,6 +17134,8 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalscrolled"></a>
 #### スクロールバーウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Scrolled.pod>  
+<https://metacpan.org/dist/Tk/view/pod/Scrollbar.pod>  
 様式：
 `$mainWindow->Scrolled(ウィジェット, -scrollbars => 座標位置, オプションなど );`  
 ※使う場合、最初に**pack**しておくこと(そうしなければ他のウィジェットに隠れてしまい、動かせなくなる)。  
@@ -17344,6 +17352,7 @@ TODO: コールバックでのスクロールバー移動を調べる。
 
 <a name="practicaluseTkwidgetscompendiumnormalcanvas"></a>
 #### キャンバスウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Canvas.pod>  
 様式：
 `$mainWindow->Canvas( オプションなど )->packなど;`  
 `$mainWindow->Scrolled('Canvas', オプションなど )->packなど;`  
@@ -18394,6 +18403,7 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormallistbox"></a>
 #### リストボックスウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Listbox.pod>  
 様式：
 `$mainWindow->Listbox( オプションなど )->packなど;`  
 
@@ -18414,6 +18424,7 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormaltext"></a>
 #### テキストウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Text.pod>  
 様式：
 `$mainWindow->Text( オプションなど )->packなど;`  
 `my $text = $mainWindow->Scrolled('Text')->packなど;`  
@@ -18993,6 +19004,7 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormalscale"></a>
 #### スケールウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Scale.pod>  
 様式：
 `$mainWindow->Scale( オプションなど )->packなど;`  
 
@@ -19092,6 +19104,7 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalframe"></a>
 #### フレームウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Frame.pod>  
 様式：
 `$mainWindow->Frame( オプションなど )->packなど;`  
 
@@ -19112,6 +19125,7 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalmessage"></a>
 #### メッセージウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Message.pod>  
 [様式](https://metacpan.org/dist/Tk/view/pod/Message.pod)：
 `$mainWindow->Message( オプションなど )->packなど;`  
 
@@ -19186,6 +19200,7 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalmessagebox"></a>
 #### メッセージボックスウィジェット
+<https://metacpan.org/dist/Tk/view/pod/messageBox.pod>  
 様式：
 `$mainWindow->messageBox( オプションなど )->packなど;`  
 
@@ -19284,6 +19299,7 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormaldialog"></a>
 #### ダイアログウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Dialog.pod>  
 様式：
 `$mainWindow->Dialog( オプションなど );`  
 
@@ -19381,6 +19397,7 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormaldialogbox"></a>
 #### ダイアログボックス
+<https://metacpan.org/dist/Tk/view/pod/DialogBox.pod>  
 様式：
 `my $box = $mainWindow->DialogBox( ダイアログボックスのオプション );`  
 `my $widget = $box->add(ウィジェット, 第1引数に指定したウィジェットのオプション );`  
@@ -19490,7 +19507,8 @@ sub widget() {
 
 
 <a name="practicaluseTkwidgetscompendiumnormaladjuster"></a>
-#### [アジャスタウィジェット](https://metacpan.org/dist/Tk/view/pod/Adjuster.pod)
+#### アジャスタウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Adjuster.pod>  
 前提：`use Tk::Adjuster;`  
 様式：
 `my $adjuster = $mainWindow->Adjuster( オプションなど );`  
@@ -19543,6 +19561,7 @@ packされたウィジェットの大きさをユーザが任意に変更可能�
 
 <a name="practicaluseTkwidgetscompendiumnormalballoon"></a>
 #### バルーンウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Balloon.pod>  
 様式：
 `$balloon = $mainWindow->Balloon( オプションなど );`  
 `$balloon->attach(ウィジェット, オプションなど );`  
@@ -19646,6 +19665,7 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalbrowseentry"></a>
 #### ブラウズエントリウィジェット
+<https://metacpan.org/dist/Tk/view/pod/BrowseEntry.pod>  
 様式：
 `$mainWindow->BrowseEntry(-label => ラベル内容, -variable => 変数ポインタ, オプションなど )->packなど;`  
 
@@ -19666,6 +19686,7 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalcoloreditor"></a>
 #### カラーエディタウィジェット
+<https://metacpan.org/dist/Tk/view/pod/ColorEditor.pod>  
 様式：
 `$mainWindow->ColorEditor(-title => タイトル, -cursor => カーソルリスト, オプションなど )->packなど;`  
 
@@ -19686,6 +19707,7 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalfileselect"></a>
 #### ファイルセレクトウィジェット
+<https://metacpan.org/dist/Tk/view/pod/FileSelect.pod>  
 前提：`use Tk::FileSelect;`  
 様式：
 `my $fileselect = $mainWindow->FileSelect( -directory => ディレクトリ );`  
@@ -19747,10 +19769,13 @@ sub widget() {
 * 種類  
   * 列リストツリー  
     様式：`$mainWindow->HList( オプションなど )->packなど;`  
+    <https://metacpan.org/dist/Tk/view/pod/HList.pod>  
   * ツリー  
     様式：`$mainWindow->Tree( オプションなど )->packなど;`  
+    <https://metacpan.org/dist/Tk/view/pod/Tree.pod>  
   * ディレクトリツリー  
     様式：`$mainWindow->DirTree( オプションなど )->packなど;`  
+    <https://metacpan.org/dist/Tk/view/pod/DirTree.pod>  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -19766,7 +19791,8 @@ sub widget() {
 
 
 <a name="practicaluseTkwidgetscompendiumnormallabframe"></a>
-#### [枠フレーム](https://metacpan.org/dist/Tk/view/pod/LabFrame.pod)ウィジェット
+#### 枠フレームウィジェット
+<https://metacpan.org/dist/Tk/view/pod/LabFrame.pod>  
 様式：
 `$mainWindow->LabFrame( オプションなど )->packなど;`  
 
@@ -19846,6 +19872,7 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalnotebook"></a>
 #### ノートブックウィジェット
+<https://metacpan.org/dist/Tk/view/pod/NoteBook.pod>  
 前提：`use Tk::NoteBook`  
 様式：
 `$mainWindow->NoteBook( オプションなど )->packなど;`  
@@ -19976,6 +20003,7 @@ sub widget() {
 
 <a name="practicaluseTkwidgetscompendiumnormalrotext"></a>
 #### 読み専用テキストウィジェット
+<https://metacpan.org/dist/Tk/view/pod/ROText.pod>  
 前提：`use Tk::ROText;`  
 様式：
 `$mainWindow->ROText( オプションなど )->packなど;`  
@@ -20089,6 +20117,7 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormaltable"></a>
 #### テーブルウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Table.pod>  
 様式：
 `$mainWindow->Table( オプションなど )->packなど;`  
 
@@ -20109,6 +20138,7 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormaltiler"></a>
 #### タイルフレームロールウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Tiler.pod>  
 様式：
 `my $tiles = $mainWindow->Scrolled('Tiler', -columns => 列数, -rows => 行数 )->packなど;`  
 `$tiles->Manage(ウィジェットを多数備えた配列を指定する);`  
@@ -20152,6 +20182,7 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormaltixgrid"></a>
 #### 格子テーブルウィジェット
+<https://metacpan.org/dist/Tk/view/pod/TixGrid.pod>  
 様式：
 `$mainWindow->TixGrid( オプションなど )->packなど;`  
 
@@ -20172,6 +20203,7 @@ todo:
 
 <a name="practicaluseTkwidgetscompendiumnormaltlist"></a>
 #### 笊リストウィジェット
+<https://metacpan.org/dist/Tk/view/pod/TList.pod>  
 前提：`use Tk::TList`  
 様式：
 `$mainWindow->TList( オプションなど )->packなど;`  
