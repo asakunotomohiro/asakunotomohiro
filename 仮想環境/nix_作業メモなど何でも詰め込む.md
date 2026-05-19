@@ -8,6 +8,8 @@
 ## 参考URL
 公式ページ：
 [nix](https://nix.dev/)  
+非公式ページ：
+[Determinate Systems](https://determinate.systems)  
 
 * 目次  
   * [nixの概要](#nixsummary)  
@@ -30,8 +32,9 @@ AppleSilicon端末か、インテル端末かは気にしなくていいよう�
 **ターミナル**からインストールする。  
 コマンド：`curl -L https://nixos.org/nix/install | sh`  
 **dmg**ファイルがないようだ。  
-しかし、[chantastic](https://www.youtube.com/@chantastic)による[Homebrewを諦めました（macOSにNixをインストール）](https://youtu.be/k8WaLC8GLCs?si=aAmb-fBTf9H4pfHK&t=190)では、インストーラーがある説明をしている感じだったのだが・・・。  
-非公式版なのか？  
+そして、[chantastic](https://www.youtube.com/@chantastic)による[Homebrewを諦めました（macOSにNixをインストール）](https://youtu.be/k8WaLC8GLCs?si=aAmb-fBTf9H4pfHK&t=190)では、インストーラーがある説明をしている。  
+非公式版コマンド：`curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install`  
+しかし、ターミナル上でもアンインストール可能になるため、上記のコマンドを使うことにした。  
 
 以下、インストール作業。
 ```terminal
