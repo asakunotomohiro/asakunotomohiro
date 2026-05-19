@@ -269,12 +269,15 @@ $
 え？  
 何で？  
 
+ターミナルからのインストールは諦めよう。  
+
 </details>
 
+上記の作業はすべて失敗続きだった。  
+そのため、GUIでのインストールを行う。  
 
-以下、インストール作業。
-```terminal
-```
+<https://github.com/DeterminateSystems/nix-installer>  
+> The best way to get started with Determinate Nix on macOS is to use our macOS package, which uses Determinate Nix Installer behind the scenes but provides a highly intuitive graphical UI.
 
 
 <a name="nixinstall_versionrun"></a>
