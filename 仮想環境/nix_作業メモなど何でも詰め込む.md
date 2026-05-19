@@ -169,14 +169,9 @@ $
 
 </details>
 
+<details><summary>インストール作業失敗(第4弾)。</summary>
 
-以下、インストール作業。
-```terminal
-```
-
-
-<a name="nixinstall_versionrun"></a>
-以下、動作確認用としてバージョン確認実施。
+以下、インストール失敗作業。
 ```terminal
 $ sudo /nix/nix-installer uninstall
  INFO nix-installer v2.34.1
@@ -273,6 +268,19 @@ $
 ```
 え？  
 何で？  
+
+</details>
+
+
+以下、インストール作業。
+```terminal
+```
+
+
+<a name="nixinstall_versionrun"></a>
+以下、動作確認用としてバージョン確認実施。
+```terminal
+```
 
 
 <a id="memo1999"></a>
