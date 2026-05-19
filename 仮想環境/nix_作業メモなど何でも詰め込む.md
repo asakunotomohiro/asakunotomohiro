@@ -178,8 +178,101 @@ $
 <a name="nixinstall_versionrun"></a>
 以下、動作確認用としてバージョン確認実施。
 ```terminal
-```
+$ sudo /nix/nix-installer uninstall
+ INFO nix-installer v2.34.1
+ INFO nix-installer v2.34.1
+Nix uninstall plan (v2.34.1)
 
+Planner: macos
+
+Configured settings:
+* root_disk: null
+* volume_encrypt: false
+
+Planned actions:
+* Remove upstream Nix daemon service
+* Delete file `/Library/LaunchDaemons/systems.determinate.nix-installer.nix-hook.plist`
+* Remove the Nix configuration from zsh's non-login shells
+* Unconfigure the shell profiles
+* Remove the Nix configuration in `/etc/nix/nix.conf`
+* Unset the default Nix profile
+* Remove time machine exclusions
+* Remove Nix users and group
+* Remove the directory tree in `/nix`
+* Remove the APFS volume `Nix Store` on `disk3`
+
+
+Proceed? ([Y]es/[n]o/[e]xplain): Y
+ INFO Revert: Remove directory `/nix/temp-install-dir`
+ INFO Revert: Configure upstream Nix daemon service
+ INFO Revert: Create a `launchctl` plist to put Nix into your PATH
+ INFO Revert: Configuring zsh to support using Nix in non-interactive shells
+ INFO Revert: Configure Nix
+ INFO Revert: Configure Time Machine exclusions
+ INFO Revert: Create build users (UID 351-382) and group (GID 350)
+ INFO Revert: Provision Nix
+ INFO Revert: Create an APFS volume `Nix Store` for Nix on `disk3` and add it to `/etc/fstab` mounting on `/nix`
+Nix was uninstalled successfully!
+
+$ echo $?
+0
+$
+$ nix --version
+zsh: command not found: nix
+$ curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sudo sh -s -- install
+info: downloading the Determinate Nix Installer
+ INFO nix-installer v3.20.0
+ INFO For a more robust Nix installation, use the Determinate package for macOS: https://dtr.mn/determinate-nix
+Nix install plan (v3.20.0)
+Planner: macos (with default settings)
+
+Planned actions:
+* Install Determinate Nixd
+* Create an encrypted APFS volume `Nix Store` for Nix on `disk3` and add it to `/etc/fstab` mounting on `/nix`
+* Extract the bundled Nix (originally from /nix/store/4gf15cbjsjrhkv08aq4i8ndj0rhfdnl8-nix-binary-tarball-3.20.0/nix-3.20.0-aarch64-darwin.tar.xz) to `/nix/temp-install-dir`
+* Create a directory tree in `/nix`
+* Synchronize /nix and /nix/var ownership
+* Move the downloaded Nix into `/nix`
+* Synchronize /nix/store ownership
+* Create build users (UID 351-382) and group (GID 350)
+* Configure Time Machine exclusions
+* Setup the default Nix profile
+* Place the Nix configuration in `/etc/nix/nix.conf`
+* Configure the shell profiles
+* Configuring zsh to support using Nix in non-interactive shells
+* Unload, then recreate a `launchctl` plist to put Nix into your PATH
+* Configure the Determinate Nix daemon
+* Remove directory `/nix/temp-install-dir`
+
+
+Proceed? ([Y]es/[n]o/[e]xplain): Y
+ INFO Step: Install Determinate Nixd
+ INFO Step: Create an encrypted APFS volume `Nix Store` for Nix on `disk3` and add it to `/etc/fstab` mounting on `/nix`
+ INFO Step: Provision Nix
+ INFO Step: Create build users (UID 351-382) and group (GID 350)
+ INFO Step: Configure Time Machine exclusions
+ INFO Step: Configure Nix
+ INFO Step: Configuring zsh to support using Nix in non-interactive shells
+ INFO Step: Unload, then recreate a `launchctl` plist to put Nix into your PATH
+ INFO Step: Configure the Determinate Nix daemon
+ INFO Step: Remove directory `/nix/temp-install-dir`
+ INFO Running self test for shell sh
+ INFO Running self test for shell bash
+ INFO Running self test for shell zsh
+zsh compinit: insecure directories and files, run compaudit for list.
+Ignore insecure directories and files and continue [y] or abort compinit [n]?  WARN SelfTest([TimedOut { shell: Zsh, command: "\"zsh\" \"-ic\" \"exec nix build --option substitute false --option post-build-hook '' --no-link --expr 'derivation { name = \\\"self-test-zsh-1779184523781\\\"; system = \\\"aarch64-darwin\\\"; builder = \\\"/bin/sh\\\"; args = [\\\"-c\\\" \\\"echo hello > \\\\$out\\\"]; }'\"" }])
+Nix was installed successfully!
+To get started using Nix, open a new shell or run `. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh`
+
+%
+$ echo $?
+0
+$ nix --version
+zsh: command not found: nix
+$
+```
+え？  
+何で？  
 
 
 <a id="memo1999"></a>
