@@ -5,12 +5,16 @@
 ## 仮想環境構築
 基本項目はここに記載するが、実際のインストール作業記録は、それぞれのファイルに記載する。  
 
-* [docker](#virtualityDockercontents)  
-仮想環境構築として有名になった環境の一つ。  
-* [vmware Fusion](#virtualityVmwarecontents)  
-Mac上でWindowsを動かせることで有名な老舗仮想環境ツール。  
-* [VirtualBox](#virtualityVirtualboxcontents)  
-昔から無償利用可能な仮想環境ツール。  
+* 仮想環境一覧  
+  * [nix](#virtualityNixcontents)  
+    Dockerと併用することが今の流行のようだ。  
+  * [docker](#virtualityDockercontents)  
+    仮想環境構築として有名になった環境の一つ。  
+    現在は、Nix環境に含めてから使うようだ。  
+  * [vmware Fusion](#virtualityVmwarecontents)  
+    Mac上でWindowsを動かせることで有名な老舗仮想環境ツール。  
+  * [VirtualBox](#virtualityVirtualboxcontents)  
+    昔から無償利用可能な仮想環境ツール。  
 
 * プログラミング環境  
   * [Python](#virtualityPythoncontents)の[venv](#virtualityPythonvenv)  
@@ -18,6 +22,11 @@ Mac上でWindowsを動かせることで有名な老舗仮想環境ツール。
   * [Perl](#virtualityPerlcontents)の[plenv](https://perldoc.jp/docs/articles/github.com/tokuhirom/plenv/blob/master/README.md)・[perlbrew](https://perldoc.jp/docs/modules/App-perlbrew-0.10/bin/perlbrew.pod)  
     どちらかのみ使える(片方はアンインストール)。  
   * [Ruby](#virtualityRubycontents)の[rbenv](https://www.ruby-lang.org/ja/downloads/)・[RVM](#virtualityRubyrvm)  
+
+
+<a id="virtualityNixcontents"></a>
+### [Nix](https://nix.dev/)とは。
+詳細は、[別ファイル](./nix_作業メモなど何でも詰め込む.md)に記載している。  
 
 
 <a id="virtualityDockercontents"></a>
