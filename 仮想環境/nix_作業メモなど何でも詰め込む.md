@@ -276,9 +276,24 @@ $
 上記の作業はすべて失敗続きだった。  
 そのため、GUIでのインストールを行う。  
 
+手動でインストールした場合は、事前に削除しておくこと。  
+アンインストールコマンド：`sudo /nix/nix-installer uninstall`  
+
+以下のファイル削除も必要？  
+削除コマンド：`sudo rm -f /nix/receipt.json`  
+
 <https://github.com/DeterminateSystems/nix-installer>  
 > The best way to get started with Determinate Nix on macOS is to use our macOS package, which uses Determinate Nix Installer behind the scenes but provides a highly intuitive graphical UI.
 
+* チュートリアル<https://zero-to-nix.com>  
+  * Collaborate with your team and share Nix flakes with [FlakeHub]<https://flakehub.com>.
+  * Stay secure with the [Nix Flake Checker]<https://github.com/marketplace/actions/nix-flake-checker>.
+  * Keep up to date with the [Update Flake Lock]<https://github.com/marketplace/actions/update-nix-flake-lock>.
+  * Speed up CI with the [Magic Nix Cache]<https://github.com/marketplace/actions/magic-nix-cache>.
+
+インストールしたが、`nix`コマンドを認識してくれない。  
+Mac端末再起動後も認識してくれない。  
+どういうこと？  
 
 <a name="nixinstall_versionrun"></a>
 以下、動作確認用としてバージョン確認実施。
