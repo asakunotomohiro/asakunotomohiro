@@ -298,6 +298,7 @@ Mac端末再起動後も認識してくれない。
 <a name="nixinstall_versionrun"></a>
 以下、動作確認用としてバージョン確認実施。
 ```terminal
+$ nix --version
 ```
 
 
