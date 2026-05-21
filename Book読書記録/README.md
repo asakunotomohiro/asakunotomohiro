@@ -9,8 +9,8 @@
   * [孫子の兵法](#grandsonsMilitarylaw)  
   * [日本語(文書作成)](#japaneseMakingdocument)  
   * [自己啓発シリーズ](#selfEnlightenment)  
-    * チーズはどこへ消えた？  
-    * 誰も教えてくれない計画するスキル  
+    * [チーズはどこへ消えた？](#selfEnlightenmentWhereDidTheCheeseDisappear)  
+    * [誰も教えてくれない計画するスキル](#selfEnlightenmentPlanningskillsthatnoonewilltellyou)  
   * [その他：シリーズ](#seriesOthers)  
 
 ※将棋などは、別途ブランチを設けようと思っている。  
