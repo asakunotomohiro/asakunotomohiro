@@ -4,6 +4,7 @@
 
 * 一覧  
   * [ネットワーク利用](#operatingsystemnetwork)  
+  * [Graphene](#grapheneoperatingsystem)  
   * [Android](#androidoperatingsystem)  
   * [MacOS](#macoperatingsystem)  
   * [Windows](#windowsoperatingsystem)  
@@ -4677,6 +4678,11 @@ Microsoft社が無償で[Outlook](https://www.microsoft.com/ja-jp/microsoft-365/
 色は淡い色にする。  
 友達や会社の人とやりとりするまで無効化するつもりだったが、有効化しておこう。  
 それにしても友達や会社の人たちはLINEに依存する(個人情報を他国に無償提供する理由は何だろう)。  
+
+
+<a id="grapheneoperatingsystem"></a>
+## GrapheneOS
+別途[作業メモ](./GrapheneOS_作業メモなど何でも詰め込む.md)ファイルあり。  
 
 
 <a id="androidoperatingsystem"></a>
