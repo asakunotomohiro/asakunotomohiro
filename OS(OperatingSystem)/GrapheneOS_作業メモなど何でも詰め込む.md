@@ -17,6 +17,7 @@
 
 * 目次。  
   * [準備物](#grapheneOSInstallPreparations)  
+  * [準備作業](#grapheneOSInstallPreparationwork)  
 
 <a id="grapheneOSInstallPreparations"></a>
 #### 準備物
@@ -31,10 +32,11 @@
   * 32GB 容量
   * [Chromiumブラウザ](https://www.chromium.org/chromium-projects/)
 
-
-
-インストール説明は、ここまで。
-
+<a id="grapheneOSInstallPreparationwork"></a>
+#### 準備作業。
+* 以下、2種類作業。
+  * 設定画面->デバイス情報->ビルド番号->数回タップ->デベロッパ設定を有効化
+  * 設定画面->システム->開発者向けオプション->OEMロック解除(通信接続必須のようだ)
 
 <a id="memo99999"></a>
 ## 個人メモ(総合的な優先度の高いメモ)
