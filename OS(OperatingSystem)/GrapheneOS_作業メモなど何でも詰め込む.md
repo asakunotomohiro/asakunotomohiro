@@ -8,7 +8,12 @@
 <a id="grapheneoperatingsystem"></a>
 ## GrapheneOS
 
+* 目次  
+  * [インストール方法](#grapheneOSInstall)。
 
+
+<a id="grapheneOSInstall"></a>
+### インストール方法。
 
 <a id="memo99999"></a>
 ## 個人メモ(総合的な優先度の高いメモ)
