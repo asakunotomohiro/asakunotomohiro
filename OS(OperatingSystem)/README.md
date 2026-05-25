@@ -151,8 +151,6 @@ Googleドライブに限らず、他のクラウドストレージにも対応�
 今更感はあるが・・・。  
 と言うことで、VPNを利用しようと思う。  
 
-TODO: 自分で構築してみる。  
-
 * VPNの接続種類(プロトコル)  
   基本は以下6種類(まだある？)。  
   * [PPTP](https://network.yamaha.com/setting/router_firewall/vpn/multi_function/triadic-pptp_remote)  
