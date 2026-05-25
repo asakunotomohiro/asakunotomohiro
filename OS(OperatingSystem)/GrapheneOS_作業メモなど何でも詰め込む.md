@@ -8,6 +8,82 @@
 <a id="grapheneoperatingsystem"></a>
 ## GrapheneOS
 
+* 目次  
+  * [インストール方法](#grapheneOSInstall)。
+
+
+<a id="grapheneOSInstall"></a>
+### インストール方法。
+
+* 目次。  
+  * [準備物](#grapheneOSInstallPreparations)  
+  * [準備作業](#grapheneOSInstallPreparationwork)  
+  * [最終準備作業](#grapheneOSInstallFinalpreparationwork)  
+  * [ブラウザ操作](#grapheneOSInstallBrowseroperation)  
+  * [懸念点](#grapheneOSInstallConcerns)  
+
+<a id="grapheneOSInstallPreparations"></a>
+#### 準備物
+当たり前だが、携帯電話端末必須だ。
+そして、USBケーブルが必要だ。
+物理的に用意するのは2種類だが、携帯電話端末に必須の性能は、複数ある。
+
+* 携帯電話端末の性能一覧
+  * SIMロック解除済み。
+  * ブートローダ解除済み。
+  * 2GB RAM
+  * 32GB 容量
+  * [Chromiumブラウザ](https://www.chromium.org/chromium-projects/)
+
+<a id="grapheneOSInstallPreparationwork"></a>
+#### 準備作業。
+* 以下、2種類作業。
+  * 設定画面->デバイス情報->ビルド番号->数回タップ->デベロッパ設定を有効化
+  * 設定画面->システム->開発者向けオプション->OEMロック解除(通信接続必須のようだ)
+
+<a id="grapheneOSInstallFinalpreparationwork"></a>
+#### 最終準備作業
+音量下げボタンを押したまま端末再起動->黒い画面に何かしらの文字が出ている状態にする。
+そして、ケーブルを接続する。
+
+<a id="grapheneOSInstallBrowseroperation"></a>
+#### ブラウザ操作。
+<https://grapheneos.org/install/web>
+ここのURLからブートローダ解除を行う。
+
+* ブラウザ操作。
+  1. Unlocking the bootloader(ブラウザから探す)
+    **Unlock bootloader** ボタンクリック。
+    ブートローダを解除した場合、不正アクセスに合う可能性が発生するとのこと。
+    まぁ(被害に遭う可能性は限りなく低いため)問題ないだろう。
+
+  1. 音量下げボタンからアンロックを選び、電源ボタンを押す。
+    この作業により、ロックが解除される。
+
+  1. Obtaining factory images(ブラウザから探す)
+    **Download release** ボタンクリック。
+    この作業により、OSがダウンロードされる。
+
+  1. Flashing factory images(ブラウザから探す)
+    **Flash release** ボタンクリック。
+    この作業により、ダウンロードしたOSが端末に書き込まれる。
+
+  1. Locking the bootloader(ブラウザから探す)
+    **Lock bootloader** ボタンクリック。
+    この作業により、ブートローダを再び施錠する。
+
+  1. OSが起動する。
+    ここ以降は、OSが普通に起動するため、AndroidOS起動時と同じように自分の好きな操作をすればいい。
+    当然だが、GooglePlayアプリが使えるため、普通にAndroidOSのように使える。
+    やったね。
+
+<a id="grapheneOSInstallConcerns"></a>
+#### 懸念点
+**不明なアプリのインストール** を許可していないのに、なぜかF-Droidをインストールできてしまったぞ。
+どういうこと？
+
+
+インストール説明は、ここまで。
 
 
 <a id="memo99999"></a>
