@@ -19,6 +19,7 @@
   * [準備物](#grapheneOSInstallPreparations)  
   * [準備作業](#grapheneOSInstallPreparationwork)  
   * [最終準備作業](#grapheneOSInstallFinalpreparationwork)  
+  * [ブラウザ操作](#grapheneOSInstallBrowseroperation)  
 
 <a id="grapheneOSInstallPreparations"></a>
 #### 準備物
@@ -43,6 +44,37 @@
 #### 最終準備作業
 音量下げボタンを押したまま端末再起動->黒い画面に何かしらの文字が出ている状態にする。
 そして、ケーブルを接続する。
+
+<a id="grapheneOSInstallBrowseroperation"></a>
+#### ブラウザ操作。
+<https://grapheneos.org/install/web>
+ここのURLからブートローダ解除を行う。
+
+* ブラウザ操作。
+  1. Unlocking the bootloader(ブラウザから探す)
+    **Unlock bootloader** ボタンクリック。
+    ブートローダを解除した場合、不正アクセスに合う可能性が発生するとのこと。
+    まぁ(被害に遭う可能性は限りなく低いため)問題ないだろう。
+
+  1. 音量下げボタンからアンロックを選び、電源ボタンを押す。
+    この作業により、ロックが解除される。
+
+  1. Obtaining factory images(ブラウザから探す)
+    **Download release** ボタンクリック。
+    この作業により、OSがダウンロードされる。
+
+  1. Flashing factory images(ブラウザから探す)
+    **Flash release** ボタンクリック。
+    この作業により、ダウンロードしたOSが端末に書き込まれる。
+
+  1. Locking the bootloader(ブラウザから探す)
+    **Lock bootloader** ボタンクリック。
+    この作業により、ブートローダを再び施錠する。
+
+  1. OSが起動する。
+    ここ以降は、OSが普通に起動するため、AndroidOS起動時と同じように自分の好きな操作をすればいい。
+    当然だが、GooglePlayアプリが使えるため、普通にAndroidOSのように使える。
+    やったね。
 
 
 
