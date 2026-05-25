@@ -20,6 +20,7 @@
   * [準備作業](#grapheneOSInstallPreparationwork)  
   * [最終準備作業](#grapheneOSInstallFinalpreparationwork)  
   * [ブラウザ操作](#grapheneOSInstallBrowseroperation)  
+  * [懸念点](#grapheneOSInstallConcerns)  
 
 <a id="grapheneOSInstallPreparations"></a>
 #### 準備物
@@ -76,6 +77,13 @@
     当然だが、GooglePlayアプリが使えるため、普通にAndroidOSのように使える。
     やったね。
 
+<a id="grapheneOSInstallConcerns"></a>
+#### 懸念点
+**不明なアプリのインストール** を許可していないのに、なぜかF-Droidをインストールできてしまったぞ。
+どういうこと？
+
+
+インストール説明は、ここまで。
 
 
 <a id="memo99999"></a>
