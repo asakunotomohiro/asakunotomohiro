@@ -15,6 +15,27 @@
 <a id="grapheneOSInstall"></a>
 ### インストール方法。
 
+* 目次。  
+  * [準備物](#grapheneOSInstallPreparations)  
+
+<a id="grapheneOSInstallPreparations"></a>
+#### 準備物
+当たり前だが、携帯電話端末必須だ。
+そして、USBケーブルが必要だ。
+物理的に用意するのは2種類だが、携帯電話端末に必須の性能は、複数ある。
+
+* 携帯電話端末の性能一覧
+  * SIMロック解除済み。
+  * ブートローダ解除済み。
+  * 2GB RAM
+  * 32GB 容量
+  * [Chromiumブラウザ](https://www.chromium.org/chromium-projects/)
+
+
+
+インストール説明は、ここまで。
+
+
 <a id="memo99999"></a>
 ## 個人メモ(総合的な優先度の高いメモ)
 
