@@ -19,6 +19,7 @@
   * [準備物](#grapheneOSInstallPreparations)  
   * [準備作業](#grapheneOSInstallPreparationwork)  
   * [最終準備作業](#grapheneOSInstallFinalpreparationwork)  
+  * [Chromiumブラウザインストール](#grapheneOSInstallChromiumbrowserinstall)  
   * [ブラウザ操作](#grapheneOSInstallBrowseroperation)  
   * [懸念点](#grapheneOSInstallConcerns)  
 
@@ -45,6 +46,34 @@
 #### 最終準備作業
 音量下げボタンを押したまま端末再起動->黒い画面に何かしらの文字が出ている状態にする。
 そして、ケーブルを接続する。
+
+<a id="grapheneOSInstallChromiumbrowserinstall"></a>
+#### Chromiumブラウザインストール。
+ブラウザをGUIインストールする方法がわからない。  
+そのため、Homebrewを使ってインストールすることにした。  
+
+<https://www.chromium.org/chromium-projects/>  
+<https://chromium.googlesource.com/chromium/src/+/main/docs/mac_build_instructions.md>  
+
+以下、作業。
+```terminal
+$ brew install --cask chromium
+==> Fetching downloads for: chromium
+Warning: chromium has been deprecated because it does not pass the macOS Gatekeeper check! It will be disabled on 2026-09-01.
+==> Downloading https://raw.githubusercontent.com/Homebrew/homebrew-cask/c2d66c7f298998fd1c25b54fdc763ab94ea02c/Casks/c/chromium.rb
+############################################################################################################################ 100.0%
+✔︎ Cask chromium (latest)                                                                                                                  Verifying   162.4MB/162.4MB
+Warning: chromium has been deprecated because it does not pass the macOS Gatekeeper check! It will be disabled on 2026-09-01.
+==> Installing Cask chromium
+==> Moving App 'Chromium.app' to '/Applications/Chromium.app'
+==> Linking Binary 'chromium.wrapper.sh' to '/opt/homebrew/bin/chromium'
+🍺  chromium was successfully installed!
+$ echo $?
+0
+$ chromium --version
+Chromium 150.0.7850.0
+$
+```
 
 <a id="grapheneOSInstallBrowseroperation"></a>
 #### ブラウザ操作。
