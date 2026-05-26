@@ -10,7 +10,18 @@
 
 * 目次  
   * [インストール方法](#grapheneOSInstall)。
+  * [アプリ管理f-droid.org](#grapheneOSaplManagerfdroid)。
 
+<a id="grapheneOSaplManagerfdroid"></a>
+### アプリ管理f-droid.org
+<https://f-droid.org/>  
+
+F-Droidアプリをインストールすることにより、ある程度好きなアプリをインストール管理できる。  
+しかし、オープンソースになっているアプリ限定であり、配布されている数もそこまで多くない。  
+そのため、**Aurora Store** アプリをインストールすることを目的として、F-Droidアプリをインストールした。  
+この[Aurora Storeアプリ](https://f-droid.org/ja/packages/com.aurora.store/)は、GooglePlayアプリを匿名で使えるという利点がある。  
+難点は、GooglePalyアプリから利用拒否をされることがままあると言うこと(インストールボタンタップでエラーが発生する)。  
+それも何度か試せば問題なく使えるため、許容できることだろう。  
 
 <a id="grapheneOSInstall"></a>
 ### インストール方法。
@@ -81,7 +92,7 @@ $
 ここのURLからブートローダ解除を行う。
 
 * ブラウザ操作。
-  1. Unlocking the bootloader(ブラウザから探す)
+  1. [Unlocking the bootloader](https://grapheneos.org/install/web#unlocking-the-bootloader)(ブラウザから探す)
     **Unlock bootloader** ボタンクリック。
     ブートローダを解除した場合、不正アクセスに合う可能性が発生するとのこと。
     まぁ(被害に遭う可能性は限りなく低いため)問題ないだろう。
@@ -89,22 +100,20 @@ $
   1. 音量下げボタンからアンロックを選び、電源ボタンを押す。
     この作業により、ロックが解除される。
 
-  1. Obtaining factory images(ブラウザから探す)
+  1. [Obtaining factory images](https://grapheneos.org/install/web#obtaining-factory-images)(ブラウザから探す)
     **Download release** ボタンクリック。
     この作業により、OSがダウンロードされる。
 
-  1. Flashing factory images(ブラウザから探す)
+  1. [Flashing factory images](https://grapheneos.org/install/web#flashing-factory-images)(ブラウザから探す)
     **Flash release** ボタンクリック。
     この作業により、ダウンロードしたOSが端末に書き込まれる。
 
-  1. Locking the bootloader(ブラウザから探す)
+  1. [Locking the bootloader](https://grapheneos.org/install/web#locking-the-bootloader)(ブラウザから探す)
     **Lock bootloader** ボタンクリック。
     この作業により、ブートローダを再び施錠する。
 
   1. OSが起動する。
     ここ以降は、OSが普通に起動するため、AndroidOS起動時と同じように自分の好きな操作をすればいい。
-    当然だが、GooglePlayアプリが使えるため、普通にAndroidOSのように使える。
-    やったね。
 
 <a id="grapheneOSInstallConcerns"></a>
 #### 懸念点
