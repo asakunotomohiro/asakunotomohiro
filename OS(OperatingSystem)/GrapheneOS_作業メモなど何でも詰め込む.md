@@ -15,13 +15,20 @@
 <a id="grapheneOSaplManagerfdroid"></a>
 ### アプリ管理f-droid.org
 <https://f-droid.org/>  
+　　or  
+[Obtainium](https://f-droid.org/ja/packages/dev.imranr.obtainium.fdroid/)  
 
 F-Droidアプリをインストールすることにより、ある程度好きなアプリをインストール管理できる。  
 しかし、オープンソースになっているアプリ限定であり、配布されている数もそこまで多くない。  
 そのため、**Aurora Store** アプリをインストールすることを目的として、F-Droidアプリをインストールした。  
 この[Aurora Storeアプリ](https://f-droid.org/ja/packages/com.aurora.store/)は、GooglePlayアプリを匿名で使えるという利点がある。  
-難点は、GooglePalyアプリから利用拒否をされることがままあると言うこと(インストールボタンタップでエラーが発生する)。  
+難点は、Googleから(不正利用と見なされ？)利用拒否されることがままあると言うこと(インストールボタンタップでエラーが発生する)。  
 それも何度か試せば問題なく使えるため、許容できることだろう。  
+許容できない難点は、本物のGooglePlayアプリを求めるアプリが存在すること。  
+その場合、~~対応策がない~~(プライベート領域にGooglePlayアプリをインストールすることで回避するしかない)。  
+もしくは、別途[microG Services](https://github.com/microg/GmsCore)をインストールする？  
+公式ページ？**--->**<https://www.apkmirror.com/apk/microg-team/fakestore/>  
+**Obtainium**にて、Githubからアプリとして**microG**などをインストール可能になる。  
 
 <a id="grapheneOSInstall"></a>
 ### インストール方法。
