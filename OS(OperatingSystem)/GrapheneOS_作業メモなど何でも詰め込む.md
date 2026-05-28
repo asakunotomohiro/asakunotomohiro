@@ -26,12 +26,12 @@ F-Droidアプリをインストールすることにより、ある程度好き�
 それも何度か試せば問題なく使えるため、許容できることだろう。  
 許容できない難点は、本物のGooglePlayアプリを求めるアプリが存在すること。  
 その場合、~~対応策がない~~(プライベート領域にGooglePlayアプリをインストールすることで回避するしかない)。  
-もしくは、別途[microG Services](https://github.com/microg/GmsCore)をインストールする？  
+~~もしくは、別途[microG Services](https://github.com/microg/GmsCore)をインストールする？~~  
 公式ページ？**--->**<https://www.apkmirror.com/apk/microg-team/fakestore/>  
-**Obtainium**にて、Githubからアプリとして**microG**などをインストール可能になる。  
+~~**Obtainium**にて、Githubからアプリとして**microG**などをインストール可能になる~~　⇒　インストールできない(すでにインストール済みであるため)。
 
 <a id="grapheneOSInstall"></a>
-### インストール方法。
+### GrapheneOSインストール方法。
 
 * 目次。  
   * [準備物](#grapheneOSInstallPreparations)  
