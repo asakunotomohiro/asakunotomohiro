@@ -11,12 +11,19 @@
 * 目次  
   * [インストール方法](#grapheneOSInstall)。
   * [アプリ管理f-droid.org](#grapheneOSaplManagerfdroid)。
+  * [アプリ管理Obtainium](#grapheneOSaplManagerObtainium)。
+
+<a id="grapheneOSaplManagerObtainium"></a>
+### アプリ管理Obtainium
+<https://f-droid.org/ja/packages/dev.imranr.obtainium.fdroid/>  
+<https://obtainium.imranr.dev>  
+
+GithubサービスのURLからアプリインストールが可能なアプリ管理なのだが、私が求めたもの(microG)がインストールできないため、[利用を諦めた](#grapheneOSaplManagerfdroid)。  
+
 
 <a id="grapheneOSaplManagerfdroid"></a>
 ### アプリ管理f-droid.org
 <https://f-droid.org/>  
-　　or  
-[Obtainium](https://f-droid.org/ja/packages/dev.imranr.obtainium.fdroid/)  
 
 F-Droidアプリをインストールすることにより、ある程度好きなアプリをインストール管理できる。  
 しかし、オープンソースになっているアプリ限定であり、配布されている数もそこまで多くない。  
@@ -29,6 +36,8 @@ F-Droidアプリをインストールすることにより、ある程度好き�
 ~~もしくは、別途[microG Services](https://github.com/microg/GmsCore)をインストールする？~~  
 公式ページ？**--->**<https://www.apkmirror.com/apk/microg-team/fakestore/>  
 ~~**Obtainium**にて、Githubからアプリとして**microG**などをインストール可能になる~~　⇒　インストールできない(すでにインストール済みであるため)。
+不思議なことに私が使っているパスワード管理アプリは**Google Play services**がなければ思った動きをしてくれない。  
+あぁこのOSを使う意味が全くない。  
 
 <a id="grapheneOSInstall"></a>
 ### GrapheneOSインストール方法。
