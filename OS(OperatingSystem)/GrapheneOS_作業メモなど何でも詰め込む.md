@@ -26,6 +26,13 @@ Google音声入力は、私の環境でオフライン利用できなかった�
 掲示板に掲載している内容通りにしたのだが、駄目だった。  
 
 
+<a id="grapheneOSaplManagerVoiceinputGooglevoiceinput"></a>
+#### Google音声入力
+最低限の組み合わせ：[Gboard](https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin) + [Google 音声認識と音声合成サービス](https://play.google.com/store/apps/details?id=com.google.android.tts) + [Google Play ストア](https://play.google.com/store/apps) + [Google Play 開発者サービス](https://play.google.com/store/apps/details?id=com.google.android.gms)  
+Google Play ストアは不要か？  
+何にせよ、私の環境ではできなかった。  
+
+
 <a id="grapheneOSaplManagerObtainium"></a>
 ### アプリ管理Obtainium
 <https://f-droid.org/ja/packages/dev.imranr.obtainium.fdroid/>  
