@@ -12,6 +12,19 @@
   * [インストール方法](#grapheneOSInstall)。
   * [アプリ管理f-droid.org](#grapheneOSaplManagerfdroid)。
   * [アプリ管理Obtainium](#grapheneOSaplManagerObtainium)。
+  * [音声入力方法](#grapheneOSaplManagerVoiceinput)。
+
+<a id="grapheneOSaplManagerVoiceinput"></a>
+### 音声入力方法
+
+オフライン利用をする場合、FUTOアプリシリーズを使うのがいいようだ。  
+しかし、計測していないが、電池消費量が多そうに思う。  
+音声入力してから結果が出てくるまで時間が掛かるため、エンジン部分に結構な電力が掛かっていると思う。  
+
+Google音声入力は、私の環境でオフライン利用できなかった。  
+<https://discuss.grapheneos.org/d/20534-advice-for-using-voice-to-text-on-gboard-google-keyboard>  
+掲示板に掲載している内容通りにしたのだが、駄目だった。  
+
 
 <a id="grapheneOSaplManagerObtainium"></a>
 ### アプリ管理Obtainium
