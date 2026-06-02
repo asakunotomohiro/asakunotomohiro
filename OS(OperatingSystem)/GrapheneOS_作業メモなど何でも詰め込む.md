@@ -32,6 +32,12 @@ Google音声入力は、私の環境でオフライン利用できなかった�
 Google Play ストアは不要か？  
 何にせよ、私の環境ではできなかった。  
 
+* オフライン利用手順。
+  * 設定-->システム-->キーボード-->画面キーボード-->Gboard-->音声入力-->高度な機能-->On。  
+    [https://support.google.com/gboard/answer/11197787](https://support.google.com/gboard/answer/11197787#update_to_use&zippy=%2C高度な音声入力を利用するにはアップデートが必要ですwi-fi-に接続すると自動的にダウンロードされます)  
+    一晩経過することでオフラインでも利用できそうな書き方なのだが、私の環境では実現できない。  
+
+
 
 <a id="grapheneOSaplManagerObtainium"></a>
 ### アプリ管理Obtainium
