@@ -38,6 +38,12 @@ Google Play ストアは不要か？
     一晩経過することでオフラインでも利用できそうな書き方なのだが、私の環境では実現できない。  
 
 
+<a id="grapheneOSaplManagerVoiceinputFutovoiceinput"></a>
+#### Futo音声入力
+<https://play.google.com/store/apps/details?id=org.futo.voiceinput>  
+ある程度の音声入力をオフラインで利用可能になる。  
+前提として、[FUTO Keyboard](https://play.google.com/store/apps/details?id=org.futo.inputmethod.latin.playstore)をインストールしなければ使えない。  
+
 
 <a id="grapheneOSaplManagerObtainium"></a>
 ### アプリ管理Obtainium
