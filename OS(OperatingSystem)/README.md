@@ -5,6 +5,7 @@
 * 一覧  
   * [ネットワーク利用](#operatingsystemnetwork)  
   * [Graphene](#grapheneoperatingsystem)  
+  * [postmarket](#postmarketoperatingsystem)  
   * [Android](#androidoperatingsystem)  
   * [MacOS](#macoperatingsystem)  
   * [Windows](#windowsoperatingsystem)  
@@ -4724,6 +4725,11 @@ level: verbose
 ```
 
 </details>
+
+<a id="postmarketoperatingsystem"></a>
+## postmarketOS
+携帯電話向けのLinuxOSとのこと。  
+<https://postmarketos.org>  
 
 
 <a id="androidoperatingsystem"></a>
