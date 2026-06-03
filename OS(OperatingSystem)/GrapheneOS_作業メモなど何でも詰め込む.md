@@ -12,6 +12,41 @@
   * [インストール方法](#grapheneOSInstall)。
   * [アプリ管理f-droid.org](#grapheneOSaplManagerfdroid)。
   * [アプリ管理Obtainium](#grapheneOSaplManagerObtainium)。
+  * [音声入力方法](#grapheneOSaplManagerVoiceinput)。
+
+<a id="grapheneOSaplManagerVoiceinput"></a>
+### 音声入力方法
+
+オフライン利用をする場合、[FUTOアプリシリーズ](#grapheneOSaplManagerVoiceinputFutovoiceinput)を使うのがいいようだ。  
+しかし、計測していないが、電池消費量が多そうに思う。  
+音声入力してから結果が出てくるまで時間が掛かるため、エンジン部分に結構な電力が掛かっていると思う。  
+
+
+<a id="grapheneOSaplManagerVoiceinputGooglevoiceinput"></a>
+#### Google音声入力
+最低限の組み合わせ：[Gboard](https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin) + [Google 音声認識と音声合成サービス](https://play.google.com/store/apps/details?id=com.google.android.tts) + [Google Play ストア](https://play.google.com/store/apps) + [Google Play 開発者サービス](https://play.google.com/store/apps/details?id=com.google.android.gms)  
+Google Play ストアは不要か？  
+何にせよ、私の環境ではできなかった。  
+
+Google音声入力は、私の環境でオフライン利用できなかった。  
+<https://discuss.grapheneos.org/d/20534-advice-for-using-voice-to-text-on-gboard-google-keyboard>  
+掲示板に掲載している内容通りにしたのだが、駄目だった。  
+
+* オフライン利用手順。
+  * 設定-->システム-->キーボード-->画面キーボード-->Gboard-->音声入力-->高度な機能-->On。  
+    [https://support.google.com/gboard/answer/11197787](https://support.google.com/gboard/answer/11197787#update_to_use&zippy=%2C高度な音声入力を利用するにはアップデートが必要ですwi-fi-に接続すると自動的にダウンロードされます)  
+    一晩経過することでオフラインでも利用できそうな書き方なのだが、私の環境では実現できない。  
+
+
+<a id="grapheneOSaplManagerVoiceinputFutovoiceinput"></a>
+#### Futo音声入力
+<https://play.google.com/store/apps/details?id=org.futo.voiceinput>  
+ある程度の音声入力をオフラインで利用可能になる。  
+前提として、[FUTO Keyboard](https://play.google.com/store/apps/details?id=org.futo.inputmethod.latin.playstore)をインストールしなければ使えない。  
+そして、音声入力用エンジンを取得し、設定する。  
+エンジンの取得はホームページ上から直接ダウンロードして、読み込む形になるため、準備作業はアプリで完結しない。  
+それでも一度の設定により、それ以降はネット通信の権限を外しても使えるようになることは利点だろう(オフライン利用できるということ)。  
+
 
 <a id="grapheneOSaplManagerObtainium"></a>
 ### アプリ管理Obtainium
