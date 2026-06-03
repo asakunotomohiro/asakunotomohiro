@@ -4690,6 +4690,40 @@ Microsoft社が無償で[Outlook](https://www.microsoft.com/ja-jp/microsoft-365/
   * カメラ  
     端末を横向きに関係なく撮影した写真は縦向けのまま(なぜ横向きの撮影にならない？)。  
     ※"画面の自動回転"を有効化して横向きにするが、効果なかった。  
+  * [スターバックスコーヒ](https://www.starbucks.co.jp/mobile-app/)  
+    アプリが起動せず、強制終了する。  
+    ※[Webページ](https://webapp.starbucks.co.jp/)からモバイル注文できることを知った。  
+
+<details><summary>スターバックスコーヒアプリのログ</summary>
+
+以下クラッシュログ内容。
+```txt
+type: logcat
+osVersion: google/stallion/stallion:16/BD6A.251031.001.A4/2026052400:user/release-keys
+userType: profile.private
+package: com.starbucks.jp:487, targetSdk 35
+buffers: main,system,crash,events,kernel
+level: verbose
+
+--------- beginning of main
+　　省略。
+--------- switch to main
+06-03 08:30:05.222  1560  1560 D zzcc    : early loading native code
+06-03 08:30:05.225  1560  1560 D nativeloader: Configuring clns-9 for other apk . target_sdk_version=35, uses_libraries=ALL, library_path=/data/app/~~vbZeZE29TPRTrbkPtJkq7g==/com.google.android.gms-ohVuORYupvBbgu1atbbw3A==/split_maps_core_dynamite_ondemand.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+06-03 08:30:05.232  1560  1560 D nativeloader: Load /data/app/~~vbZeZE29TPRTrbkPtJkq7g==/com.google.android.gms-ohVuORYupvBbgu1atbbw3A==/split_maps_core_dynamite_ondemand.apk!/lib/arm64-v8a/libgmm-jni.so using isolated ns clns-9 (caller=/data/app/~~vbZeZE29TPRTrbkPtJkq7g==/com.google.android.gms-ohVuORYupvBbgu1atbbw3A==/split_maps_core_dynamite_ondemand.apk!classes2.dex): ok
+06-03 08:30:05.232  1560  1560 I native  : I0000 00:00:1780475405.232636    1560 jni_init.cc:36] Initializing JNI...
+06-03 08:30:05.233  1560  1560 I Google Android Maps SDK: Google Play services client version: 19020000
+--------- beginning of crash
+06-03 08:30:05.241  1560  1655 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1655 (APIGuard3Backgr), pid 1560 (om.starbucks.jp)
+06-03 08:30:05.260  1560  1658 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0xd8fd181d9330)
+--------- switch to main
+06-03 08:30:05.260  1560  1560 D bo      : SDK type: 1, version: 260830202
+06-03 08:30:05.266  1560  1560 D ho      : maps_core_dynamite module version in use (0 represents standalone library): 260830202
+06-03 08:30:05.276  1560  1560 D ho      : Added event: 110
+　　省略。
+```
+
+</details>
 
 
 <a id="androidoperatingsystem"></a>
