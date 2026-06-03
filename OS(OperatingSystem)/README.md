@@ -4684,6 +4684,13 @@ Microsoft社が無償で[Outlook](https://www.microsoft.com/ja-jp/microsoft-365/
 ## GrapheneOS
 別途[作業メモ](./GrapheneOS_作業メモなど何でも詰め込む.md)ファイルあり。  
 
+### GrapheneOSへの疑問点
+
+* 疑問点  
+  * カメラ  
+    端末を横向きに関係なく撮影した写真は縦向けのまま(なぜ横向きの撮影にならない？)。  
+    ※"画面の自動回転"を有効化して横向きにするが、効果なかった。  
+
 
 <a id="androidoperatingsystem"></a>
 ## Android
