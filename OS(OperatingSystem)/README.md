@@ -4741,6 +4741,7 @@ level: verbose
 <https://play.google.com/store/apps/details?id=com.arlosoft.macrodroid&hl=ja>  
 まぁ使い勝手は悪いが、簡易的な使い方ならば問題ないだろう。  
 OSがセキュリティ重視したせいか、使えない機能が出ている(GrapheneOSを使い始めて知ったアプリなので昔の状況は知らない)。  
+やりたいことは、WiFi接続したときにVPN接続をOnにしたかったのだが、できなかった。  
 
 
 <a id="postmarketoperatingsystem"></a>
