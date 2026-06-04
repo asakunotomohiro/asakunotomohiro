@@ -4,8 +4,8 @@
 
 * 一覧  
   * [ネットワーク利用](#operatingsystemnetwork)  
-  * [Graphene](#grapheneoperatingsystem)  
   * [postmarket](#postmarketoperatingsystem)  
+  * [Graphene](#grapheneoperatingsystem)  
   * [Android](#androidoperatingsystem)  
   * [MacOS](#macoperatingsystem)  
   * [Windows](#windowsoperatingsystem)  
@@ -4685,9 +4685,14 @@ Microsoft社が無償で[Outlook](https://www.microsoft.com/ja-jp/microsoft-365/
 ## GrapheneOS
 別途[作業メモ](./GrapheneOS_作業メモなど何でも詰め込む.md)ファイルあり。  
 
+* 目次  
+  * [疑問点](#grapheneoperatingsystemQuestions)  
+  * [利用アプリ](#grapheneoperatingsystemApl)  
+
 
 不満点：電源ボタンと音量調整ボタンの位置を逆にしてほしかった。  
 
+<a id="grapheneoperatingsystemQuestions"></a>
 ### GrapheneOSへの疑問点
 
 * 疑問点  
@@ -4728,6 +4733,15 @@ level: verbose
 ```
 
 </details>
+
+<a id="grapheneoperatingsystemApl"></a>
+### GrapheneOSへの利用アプリ
+
+[MacroDroid](https://www.macrodroid.com)というマクロ機能を使って端末操作可能になるアプリ。  
+<https://play.google.com/store/apps/details?id=com.arlosoft.macrodroid&hl=ja>  
+まぁ使い勝手は悪いが、簡易的な使い方ならば問題ないだろう。  
+OSがセキュリティ重視したせいか、使えない機能が出ている(GrapheneOSを使い始めて知ったアプリなので昔の状況は知らない)。  
+
 
 <a id="postmarketoperatingsystem"></a>
 ## postmarketOS
