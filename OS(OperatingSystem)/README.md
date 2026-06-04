@@ -4743,6 +4743,8 @@ level: verbose
 OSがセキュリティ重視したせいか、使えない機能が出ている(GrapheneOSを使い始めて知ったアプリなので昔の状況は知らない)。  
 やりたいことは、WiFi接続したときにVPN接続をOnにしたかったのだが、できなかった。  
 
+YouTube動画[VPNの真実：無料VPNとオンラインプライバシーについて \\ 19日目 - 2026年30日間セキュリティチャレンジ](https://www.youtube.com/watch?v=onmT-SXckcE)  
+
 
 <a id="postmarketoperatingsystem"></a>
 ## postmarketOS
