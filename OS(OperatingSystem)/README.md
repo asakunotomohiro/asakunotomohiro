@@ -4685,6 +4685,9 @@ Microsoft社が無償で[Outlook](https://www.microsoft.com/ja-jp/microsoft-365/
 ## GrapheneOS
 別途[作業メモ](./GrapheneOS_作業メモなど何でも詰め込む.md)ファイルあり。  
 
+
+不満点：電源ボタンと音量調整ボタンの位置を逆にしてほしかった。  
+
 ### GrapheneOSへの疑問点
 
 * 疑問点  
