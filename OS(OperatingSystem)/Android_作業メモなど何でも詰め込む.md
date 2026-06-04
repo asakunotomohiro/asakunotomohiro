@@ -291,6 +291,8 @@ AndroidOSで、Linux環境を擬似的に作れるというアプリケーショ
 使い方もすぐに見つかる。  
 
 
+
+
 <a name="softwareTermuxstorage"></a>
 ### ストレージへの可視化
 他のディレクトリへの接続方法として、以下のコマンドにより、可能になる。  
@@ -300,6 +302,10 @@ AndroidOSで、Linux環境を擬似的に作れるというアプリケーショ
 <a name="softwareTermuxpackage"></a>
 ### パッケージ管理
 現在のGooglePlayからのバージョンでは利用できなくなっている。  
+
+2026年6月に確認したとき、[F-Droid](#softwareTermuxinstallok)では以下のメッセージが表示されている。  
+`このアプリは古いバージョンのAndroid向けにビルドされたため、自動更新はできません。`  
+[GooglePlayアプリ](https://play.google.com/store/apps/details?id=com.termux)を利用するのが最適解？  
 
 <details><summary>GooglePlay版の操作。</summary>
 
