@@ -46,6 +46,8 @@
     テキストエディタ  
   * [AquaMozc](#softwareAquamozcrimtitan)  
     IME。  
+  * [threema](#softwareThreemagmbh)  
+    メッセンジャ。  
 
 
 <a id="android8peratingSystem"></a>
@@ -578,6 +580,21 @@ $
 
 なぜに設定をファイルに出力できないのだろう。  
 しかし、辞書はできる。  
+
+
+<a id="softwareThreemagmbh"></a>
+## [threema](https://play.google.com/store/apps/details?id=ch.threema.app)
+余計な機能が付いていないチャットに限定したメッセンジャ。  
+チャット限定という表現をしたが、通話なども可能。  
+要は、広告などが一切なく、個人情報収集されることも無く、純粋に交流だけを楽しむアプリケーションソフトウェアのこと。  
+そして、有料版ではあるが、買い切り型であり、600円ほどで手に入ることを考えれば、無茶苦茶安い。  
+そう思っていたが、現在は値上がっている。  
+私が購入したときも値上がっており、高いと思っていたのに、さらに高くなっている。  
+
+現在自前のサーバを構築しているため、[Threema OnPrem](https://play.google.com/store/apps/details?id=ch.threema.app.onprem&hl=ja)を使うのもありかもしれない。  
+<https://threema.com/en/products/onprem>  
+使う相手がいればの話だけど。  
+確認したら問い合わせをしなければ使えないようだ(何とも残念)。  
 
 
 <a id="memo99999"></a>
