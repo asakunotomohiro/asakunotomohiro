@@ -3,6 +3,7 @@
 今後は、それらだけでなく、他のOS向けに得られた知見をここで記録に残そうと思う。  
 
 * 一覧  
+  * [日用品](#electronicequipment)  
   * [ネットワーク利用](#operatingsystemnetwork)  
   * [postmarket](#postmarketoperatingsystem)  
   * [Graphene](#grapheneoperatingsystem)  
@@ -11,6 +12,18 @@
   * [Windows](#windowsoperatingsystem)  
   * [Linux](#linuxoperatingsystem)  
   * [UNIX](#unixoperatingsystem)  
+
+<a id="electronicequipment"></a>
+## 日用品
+
+私は使うこと無いのだが、安いプロジェクタにマルウェアが仕込まれていた記事を見つけたため、記録に残す。  
+　　[アリエクで買った格安プロジェクターがマルウェア入り、接続するだけで自宅IPが売られていた](https://fabscene.com/new/news/cheap-projector-malware-rat-residential-proxy-claude-code-reverse-engineering/?PageSpeed=noscript)  
+> 省略
+> つまり第三者が後から仕込んだものではなく、出荷時から製品に組み込まれた「メーカー謹製マルウェア」だ。
+> 省略
+> KKOIPは「Kookeey」という中国の住宅用代理IP（レジデンシャルプロキシ）サービスの窓口で、4700万件以上の住宅IPアドレスを世界190カ国以上の顧客に販売している。
+
+要は、何をしてもマルウェアを除去できず、出荷状況に戻したとしても組み込まれたマルウェアは依然プロジェクタに鎮座していると言うこと。  
 
 <a id="operatingsystemnetwork"></a>
 ## ネットワーク利用
