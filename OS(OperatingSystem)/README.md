@@ -3,7 +3,8 @@
 今後は、それらだけでなく、他のOS向けに得られた知見をここで記録に残そうと思う。  
 
 * 一覧  
-  * [日用品](#electronicequipment)  
+  * [日常利用](#dailyuse)  
+  * [日用品(電子機器)](#electronicequipment)  
   * [ネットワーク利用](#operatingsystemnetwork)  
   * [postmarket](#postmarketoperatingsystem)  
   * [Graphene](#grapheneoperatingsystem)  
@@ -13,8 +14,15 @@
   * [Linux](#linuxoperatingsystem)  
   * [UNIX](#unixoperatingsystem)  
 
+<a id="dailyuse"></a>
+## 日常利用
+
+一度だけ利用したことのあるクラウドファンディングサービスにて、不正アクセスを受けたようだ。  
+　　[不正アクセス事案にかかる調査結果について](https://campfire.co.jp/press/2026/06/02/campfire/)  
+
+
 <a id="electronicequipment"></a>
-## 日用品
+## 日用品(電子機器)
 
 私は使うこと無いのだが、安いプロジェクタにマルウェアが仕込まれていた記事を見つけたため、記録に残す。  
 　　[アリエクで買った格安プロジェクターがマルウェア入り、接続するだけで自宅IPが売られていた](https://fabscene.com/new/news/cheap-projector-malware-rat-residential-proxy-claude-code-reverse-engineering/?PageSpeed=noscript)  
