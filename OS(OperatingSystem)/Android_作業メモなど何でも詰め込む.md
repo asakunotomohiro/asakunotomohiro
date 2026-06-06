@@ -244,6 +244,8 @@ $
     * [~~AquaMozc for Titan~~](https://play.google.com/store/apps/details?id=jp.gr.aqua.mozc.titan)  
     * [ATOK(買い切り版)](https://play.google.com/store/apps/details?id=com.justsystems.atokmobile.service)  
       現在配布が終わっており、サブスクリプションのみになっている(2026年でサブスク契約継続中)。  
+    * [FUTO Keyboard](https://play.google.com/store/apps/details?id=org.futo.inputmethod.latin.playstore)  
+    * [FUTO Voice Input](https://play.google.com/store/apps/details?id=org.futo.voiceinput)  
   * エディタ  
     * [QuickEditプロ](https://play.google.com/store/apps/details?id=com.rhmsoft.edit.pro)  
     * [Jota+](https://play.google.com/store/apps/details?id=jp.sblo.pandora.jota.plus)  
@@ -255,10 +257,15 @@ $
     * [Orbot(暗号化)](https://play.google.com/store/apps/details?id=org.torproject.android)  
     * [Signal(チャット)](https://play.google.com/store/apps/details?id=org.thoughtcrime.securesms)  
     * [Telegram(チャット)](https://play.google.com/store/apps/details?id=org.telegram.messenger)  
-      [whatsApp](https://www.whatsapp.com)より貧弱な暗号通信(更にいえば個人情報収集アプリでもある)。  
+      [whatsApp](https://play.google.com/store/apps/details?id=com.whatsapp)より貧弱な暗号通信(だが、[whatsApp](https://www.whatsapp.com/legal/privacy-policy)とは違い個人情報収集はしない)。  
+      [WeChat](https://play.google.com/store/apps/details?id=com.tencent.mm)は[中国産](https://www.wechat.com/)であるため、論外。  
+      [カカオトーク](https://play.google.com/store/apps/details?id=com.kakao.talk)も[韓国産](https://www.kakaocorp.com/page/?lang=ENG)であるため、論外。  
+    * [Zoho Mail](https://play.google.com/store/apps/details?id=com.zoho.mail)  
     * [AOL(メールソフト)](https://play.google.com/store/apps/details?id=com.aol.mobile.aolapp)  
       個人情報ダダ漏れのサービス。  
     * [GitHub(ソースコード管理)](https://play.google.com/store/apps/details?id=com.github.android)  
+    * [Box](https://play.google.com/store/apps/details?id=com.box.android)  
+    * [pCloud](https://play.google.com/store/apps/details?id=com.pcloud.pcloud)  
   * 生活補助  
     * [~~To Do~~](https://play.google.com/store/apps/details?id=com.microsoft.todos)  
       現在使っていない(2026年)。  
