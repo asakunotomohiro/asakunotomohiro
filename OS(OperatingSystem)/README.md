@@ -6,6 +6,7 @@
   * [日常利用](#dailyuse)  
   * [日用品(電子機器)](#electronicequipment)  
   * [ネットワーク利用](#operatingsystemnetwork)  
+  * [wisephone](#wisephoneoperatingsystem)  
   * [postmarket](#postmarketoperatingsystem)  
   * [Graphene](#grapheneoperatingsystem)  
   * [Android](#androidoperatingsystem)  
@@ -4770,6 +4771,18 @@ level: verbose
 
 </details>
 
+<a id="postmarketoperatingsystem"></a>
+## postmarketOS
+携帯電話向けのLinuxOSとのこと。  
+<https://postmarketos.org>  
+
+
+<a id="wisephoneoperatingsystem"></a>
+## wisephone
+SNSを排除した携帯電話とのこと。  
+<https://wisephone.com>  
+
+
 <a id="grapheneoperatingsystemApl"></a>
 ### GrapheneOSへの利用アプリ
 
@@ -4780,12 +4793,6 @@ OSがセキュリティ重視したせいか、使えない機能が出ている
 やりたいことは、WiFi接続したときにVPN接続をOnにしたかったのだが、できなかった。  
 
 YouTube動画[VPNの真実：無料VPNとオンラインプライバシーについて \\ 19日目 - 2026年30日間セキュリティチャレンジ](https://www.youtube.com/watch?v=onmT-SXckcE)  
-
-
-<a id="postmarketoperatingsystem"></a>
-## postmarketOS
-携帯電話向けのLinuxOSとのこと。  
-<https://postmarketos.org>  
 
 
 <a id="androidoperatingsystem"></a>
