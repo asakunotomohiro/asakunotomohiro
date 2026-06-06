@@ -388,6 +388,162 @@ $
 
 </details>
 
+<details><summary>インストール作業失敗(第7弾)。</summary>
+
+以下、インストール失敗作業。
+```terminal
+$ curl -L https://nixos.org/nix/install | sh
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+100  4267  100  4267    0     0   3542      0  0:00:01  0:00:01 --:--:--  3542
+downloading Nix 2.34.7 binary tarball for aarch64-darwin from 'https://releases.nixos.org/nix/nix-2.34.7/nix-2.34.7-aarch64-darwin.tar.xz' to '/var/folders/ps/jg1r2kyn6451pw2vt3bx084c0000gn/T/nix-binary-tarball-unpack.XXXXXXXXXX.UkpnpgQVyV'...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 17.2M  100 17.2M    0     0  13.7M      0  0:00:01  0:00:01 --:--:-- 13.7M
+Switching to the Multi-user Installer
+Welcome to the Multi-User Nix Installation
+
+This installation tool will set up your computer with the Nix package
+manager. This will happen in a few stages:
+
+1. Make sure your computer doesn't already have Nix. If it does, I
+   will show you instructions on how to clean up your old install.
+
+2. Show you what I am going to install and where. Then I will ask
+   if you are ready to continue.
+
+3. Create the system users (uids [351..382]) and groups (gid 350)
+   that the Nix daemon uses to run builds. To create system users
+   in a different range, exit and run this tool again with
+   NIX_FIRST_BUILD_UID set.
+
+4. Perform the basic installation of the Nix files daemon.
+
+5. Configure your shell to import special Nix Profile files, so you
+   can use Nix.
+
+6. Start the Nix daemon.
+
+Would you like to see a more detailed list of what I will do?
+No TTY, assuming you would say yes :)
+
+I will:
+
+ - make sure your computer doesn't already have Nix files
+   (if it does, I will tell you how to clean them up.)
+ - create local users (see the list above for the users I'll make)
+ - create a local group (nixbld)
+ - install Nix in /nix
+ - create a configuration file in /etc/nix
+ - set up the "default profile" by creating some Nix-related files in
+   /var/root
+ - back up /etc/bashrc to /etc/bashrc.backup-before-nix
+ - update /etc/bashrc to include some Nix configuration
+ - back up /etc/zshrc to /etc/zshrc.backup-before-nix
+ - update /etc/zshrc to include some Nix configuration
+ - create a Nix volume and a LaunchDaemon to mount it
+ - create a LaunchDaemon (at /Library/LaunchDaemons/org.nixos.nix-daemon.plist) for nix-daemon
+
+Ready to continue?
+No TTY, assuming you would say yes :)
+
+---- let's talk about sudo -----------------------------------------------------
+This script is going to call sudo a lot. Normally, it would show you
+exactly what commands it is running and why. However, the script is
+run in a headless fashion, like this:
+
+  $ curl -L https://nixos.org/nix/install | sh
+
+or maybe in a CI pipeline. Because of that, I'm going to skip the
+verbose output in the interest of brevity.
+
+If you would like to
+see the output, try like this:
+
+  $ curl -L -o install-nix https://nixos.org/nix/install
+  $ sh ./install-nix
+
+
+~~> Fixing any leftover Nix volume state
+Before I try to install, I'll check for any existing Nix volume config
+and ask for your permission to remove it (so that the installer can
+start fresh). I'll also ask for permission to fix any issues I spot.
+
+~~> Checking for artifacts of previous installs
+Before I try to install, I'll check for signs Nix already is or has
+been installed on this system.
+
+---- Nix config report ---------------------------------------------------------
+        Temp Dir:	/var/folders/ps/jg1r2kyn6451pw2vt3bx084c0000gn/T/tmp.4dkbfmlv3A
+        Nix Root:	/nix
+     Build Users:	32
+  Build Group ID:	350
+Build Group Name:	nixbld
+
+build users:
+    Username:	UID
+     _nixbld1:	351
+     _nixbld2:	352
+     _nixbld3:	353
+     _nixbld4:	354
+     _nixbld5:	355
+     _nixbld6:	356
+     _nixbld7:	357
+     _nixbld8:	358
+     _nixbld9:	359
+     _nixbld10:	360
+     _nixbld11:	361
+     _nixbld12:	362
+     _nixbld13:	363
+     _nixbld14:	364
+     _nixbld15:	365
+     _nixbld16:	366
+     _nixbld17:	367
+     _nixbld18:	368
+     _nixbld19:	369
+     _nixbld20:	370
+     _nixbld21:	371
+     _nixbld22:	372
+     _nixbld23:	373
+     _nixbld24:	374
+     _nixbld25:	375
+     _nixbld26:	376
+     _nixbld27:	377
+     _nixbld28:	378
+     _nixbld29:	379
+     _nixbld30:	380
+     _nixbld31:	381
+     _nixbld32:	382
+
+Ready to continue?
+No TTY, assuming you would say yes :)
+
+---- Preparing a Nix volume ----------------------------------------------------
+    Nix traditionally stores its data in the root directory /nix, but
+    macOS now (starting in 10.15 Catalina) has a read-only root directory.
+    To support Nix, I will create a volume and configure macOS to mount it
+    at /nix.
+
+~~> Configuring /etc/synthetic.conf to make a mount-point at /nix
+Password:
+
+---- oh no! --------------------------------------------------------------------
+error: failed to configure synthetic.conf
+
+We'd love to help if you need it.
+
+You can open an issue at
+https://github.com/NixOS/nix/issues/new?labels=installer&template=installer.md
+
+Or get in touch with the community: https://nixos.org/community
+$ echo $?
+1
+$
+```
+
+</details>
+
 <a name="nixinstall_versionrun"></a>
 以下、動作確認用としてバージョン確認実施。
 ```terminal
