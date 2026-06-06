@@ -4723,6 +4723,9 @@ Microsoft社が無償で[Outlook](https://www.microsoft.com/ja-jp/microsoft-365/
   * [スターバックスコーヒ](https://www.starbucks.co.jp/mobile-app/)  
     アプリが起動せず、強制終了する。  
     ※[Webページ](https://webapp.starbucks.co.jp/)からモバイル注文できることを知った。  
+  * [キンドル](https://play.google.com/store/apps/details?id=com.amazon.kindle)  
+    辞書をダウンロードしたいのだが、現在できない(2026年)。  
+    原因は現在不明(2026年)。  
 
 <details><summary>スターバックスコーヒアプリのログ</summary>
 

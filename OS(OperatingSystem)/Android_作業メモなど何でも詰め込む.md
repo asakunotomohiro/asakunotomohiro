@@ -241,8 +241,9 @@ $
 
 * 既存のアプリ一覧。  
   * IME  
-    * [AquaMozc for Titan](https://play.google.com/store/apps/details?id=jp.gr.aqua.mozc.titan)  
+    * [~~AquaMozc for Titan~~](https://play.google.com/store/apps/details?id=jp.gr.aqua.mozc.titan)  
     * [ATOK(買い切り版)](https://play.google.com/store/apps/details?id=com.justsystems.atokmobile.service)  
+      現在配布が終わっており、サブスクリプションのみになっている(2026年でサブスク契約継続中)。  
   * エディタ  
     * [QuickEditプロ](https://play.google.com/store/apps/details?id=com.rhmsoft.edit.pro)  
     * [Jota+](https://play.google.com/store/apps/details?id=jp.sblo.pandora.jota.plus)  
@@ -254,28 +255,35 @@ $
     * [Orbot(暗号化)](https://play.google.com/store/apps/details?id=org.torproject.android)  
     * [Signal(チャット)](https://play.google.com/store/apps/details?id=org.thoughtcrime.securesms)  
     * [Telegram(チャット)](https://play.google.com/store/apps/details?id=org.telegram.messenger)  
-      [whatsApp](https://www.whatsapp.com)より貧弱な暗号通信。  
+      [whatsApp](https://www.whatsapp.com)より貧弱な暗号通信(更にいえば個人情報収集アプリでもある)。  
     * [AOL(メールソフト)](https://play.google.com/store/apps/details?id=com.aol.mobile.aolapp)  
       個人情報ダダ漏れのサービス。  
     * [GitHub(ソースコード管理)](https://play.google.com/store/apps/details?id=com.github.android)  
   * 生活補助  
-    * [To Do](https://play.google.com/store/apps/details?id=com.microsoft.todos)  
-    * [Toggle Track](https://play.google.com/store/apps/details?id=com.toggl.giskard)  
+    * [~~To Do~~](https://play.google.com/store/apps/details?id=com.microsoft.todos)  
+      現在使っていない(2026年)。  
+    * [Toggl Track](https://play.google.com/store/apps/details?id=com.toggl.giskard)  
     * [ループ習慣トラッカー](https://play.google.com/store/apps/details?id=org.isoron.uhabits)  
     * [Y!天気](https://play.google.com/store/apps/details?id=jp.co.yahoo.android.weather.type1)  
     * [スマートアラーム](https://play.google.com/store/apps/details?id=jp.tanyu.SmartAlarm)  
     * [Starbucks](https://play.google.com/store/apps/details?id=com.starbucks.jp)  
+      アプリ起動すらできない([2026年](./README.md#grapheneoperatingsystemQuestions))。  
     * [Kindle](https://play.google.com/store/apps/details?id=com.amazon.kindle)  
+      辞書をダウンロードできない([2026年](./README.md#grapheneoperatingsystemQuestions))。  
     * [cryptomator](https://play.google.com/store/apps/details?id=org.cryptomator)  
     * [passwordkeeper](https://play.google.com/store/apps/details?id=com.blackberry.passwordkeeper)  
+      2022年に完全[配布終了](https://www.blackberry.com/en/secure-communications/support/smartphones-tablets-applications)。  
     * [Google Book](https://play.google.com/store/apps/details?id=com.google.android.apps.books)  
     * [Google レンズ](https://play.google.com/store/apps/details?id=com.google.ar.lens)  
     * [Google 翻訳](https://play.google.com/store/apps/details?id=com.google.android.apps.translate)  
   * SNS  
+    SNS全体で使わない生活になってきた(アプリはインストールしたままだが・・・)。  
     * [Reddit](https://play.google.com/store/apps/details?id=com.reddit.frontpage)  
     * [Slack](https://play.google.com/store/apps/details?id=com.Slack)  
+    * [Discord](https://play.google.com/store/apps/details?id=com.discord)  
     * [Twitter](https://play.google.com/store/apps/details?id=com.twitter.android)  
     * [Instagram](https://play.google.com/store/apps/details?id=com.instagram.android)  
+    * [mixi2](https://play.google.com/store/apps/details?id=social.mixi)  
   * ゲーム  
     * [Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)  
     * [Shredder Chess](https://play.google.com/store/apps/details?id=com.shredderchess.android)  
@@ -287,6 +295,7 @@ $
     * [ファイルマネージャ](https://play.google.com/store/apps/details?id=com.alphainventor.filemanager)  
     * [BlackBerry ランチャ](https://play.google.com/store/apps/details?id=com.blackberry.blackberrylauncher)  
       [BlackBerry Hub+サービス](https://play.google.com/store/apps/details?id=com.blackberry.infrastructure)も自動でインストールされるようだ。  
+      現在どちらも使っていない(2026年)。  
 
 <a id="softwareTermux"></a>
 ## [Termux](https://termux.com)
