@@ -7,6 +7,7 @@
   * [日用品(電子機器)](#electronicequipment)  
   * [ネットワーク利用](#operatingsystemnetwork)  
   * [wisephone](#wisephoneoperatingsystem)  
+  * [LineageOS](#wisephoneoperatingsystem)  
   * [postmarket](#postmarketoperatingsystem)  
   * [Graphene](#grapheneoperatingsystem)  
   * [Android](#androidoperatingsystem)  
@@ -4771,16 +4772,23 @@ level: verbose
 
 </details>
 
-<a id="postmarketoperatingsystem"></a>
-## postmarketOS
-携帯電話向けのLinuxOSとのこと。  
-<https://postmarketos.org>  
-
-
 <a id="wisephoneoperatingsystem"></a>
 ## wisephone
 SNSを排除した携帯電話とのこと。  
 <https://wisephone.com>  
+
+
+<a id="Lineageoperatingsystem"></a>
+## LineageOS
+公式サポートが切れた携帯電話向けを何とかして使うために活用するOSっぽい。  
+<https://lineageos.org>  
+とりあえず、有名な[Google Pixel](https://wiki.lineageos.org/devices/#google)向けにも開発しているため、試したい人にはいいかも？  
+
+
+<a id="postmarketoperatingsystem"></a>
+## postmarketOS
+携帯電話向けのLinuxOSとのこと。  
+<https://postmarketos.org>  
 
 
 <a id="grapheneoperatingsystemApl"></a>
