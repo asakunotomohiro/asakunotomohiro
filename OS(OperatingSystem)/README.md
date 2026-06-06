@@ -76,6 +76,10 @@
 * 記事  
   * [米国のアンチウイルスユーザーの61%は無料ソフトウェアを使用](https://www.security.org/antivirus/antivirus-consumer-report-annual/)  
 
+* Webサービス  
+  * [Spotify](https://open.spotify.com)  
+    ユーザ名の変更ができない。  
+
 ネット活用時に、[教員向け ChatGPT 講座 ～基礎から応用まで～](https://www.youtube.com/watch?v=lwccHzqfuvc)が参考になるかも？  
 
 
