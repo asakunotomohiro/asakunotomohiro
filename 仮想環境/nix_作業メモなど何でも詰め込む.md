@@ -34,7 +34,7 @@ AppleSilicon端末か、インテル端末かは気にしなくていいよう�
 **dmg**ファイルがないようだ。  
 そして、[chantastic](https://www.youtube.com/@chantastic)による[Homebrewを諦めました（macOSにNixをインストール）](https://youtu.be/k8WaLC8GLCs?si=aAmb-fBTf9H4pfHK&t=190)では、インストーラーがある説明をしている。  
 非公式版コマンド：`curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install`  
-しかし、ターミナル上でもアンインストール可能になるため、上記のコマンドを使うことにした。  
+そして、ターミナル上でもアンインストール可能になるため、上記のコマンドを使うことにした。  
 
 <details><summary>インストール作業失敗(第1弾)。</summary>
 
@@ -169,7 +169,7 @@ $
 
 </details>
 
-<details><summary>インストール作業失敗(第4弾)。</summary>
+<details><summary>インストール作業失敗(第5弾)。</summary>
 
 以下、インストール失敗作業。
 ```terminal
@@ -290,6 +290,27 @@ $
   * Stay secure with the [Nix Flake Checker]<https://github.com/marketplace/actions/nix-flake-checker>.
   * Keep up to date with the [Update Flake Lock]<https://github.com/marketplace/actions/update-nix-flake-lock>.
   * Speed up CI with the [Magic Nix Cache]<https://github.com/marketplace/actions/magic-nix-cache>.
+
+以下、GUI画面に表示されている説明文(`Determinateのインストール`のインストーラ画面のこと)。
+```text
+You will be guided through the steps necessary to install Determinate Nix.
+
+Nix will be configured with:
+
+flakes — Nix users have overwhelmingly adopted flakes. With the Determinate Systems stability guarantee that any flakes that works today will work tomorrow. Users of the Determinate Nix Installer don't need to hesitate or worry about adopting flakes.
+macOS upgrade resilience — Nix will continue to work across macOS upgrades.
+an uninstaller — Don't like it? No worries. Our installer has a single-command, safe, and thorough uninstaller. Uninstall Determinate Nix with /nix/nix-installer uninstall.
+
+Need Nix in CI?
+Use our GitHub Action for a stable, reliable, and up to date Nix experience with stable flakes:
+
+    uses: DeterminateSystems/nix-installer-action@main
+
+Need Nix somewhere else?
+Configure Nix consistently across your organization with the Determinate Nix Installer. It supports many Linuxes including SELinux, WSL, containers, and more: https://github.com/DeterminateSystems/nix-installer.
+```
+
+
 
 インストールしたが、`nix`コマンドを認識してくれない。  
 Mac端末再起動後も認識してくれない。  
