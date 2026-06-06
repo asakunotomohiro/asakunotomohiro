@@ -4707,11 +4707,19 @@ Microsoft社が無償で[Outlook](https://www.microsoft.com/ja-jp/microsoft-365/
 別途[作業メモ](./GrapheneOS_作業メモなど何でも詰め込む.md)ファイルあり。  
 
 * 目次  
+  * [設定](#grapheneoperatingsystemSetting)  
   * [疑問点](#grapheneoperatingsystemQuestions)  
   * [利用アプリ](#grapheneoperatingsystemApl)  
 
 
 不満点：電源ボタンと音量調整ボタンの位置を逆にしてほしかった。  
+
+<a id="grapheneoperatingsystemSetting"></a>
+### GrapheneOSへの設定
+
+* 個々のアプリケーション設定  
+  * **デフォルトで開くリンク設定**  
+    **ブラウザ内** で開く設定をする(ブラウザ設定でウェブを開くことになるため、自分で制御範囲に収まる)。  
 
 <a id="grapheneoperatingsystemQuestions"></a>
 ### GrapheneOSへの疑問点
