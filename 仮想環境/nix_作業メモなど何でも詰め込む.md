@@ -291,7 +291,7 @@ $
   * Keep up to date with the [Update Flake Lock]<https://github.com/marketplace/actions/update-nix-flake-lock>.
   * Speed up CI with the [Magic Nix Cache]<https://github.com/marketplace/actions/magic-nix-cache>.
 
-以下、GUI画面に表示されている説明文(`Determinateのインストール`のインストーラ画面のこと)。
+以下、GUI画面に表示されているインストール前の説明文(`Determinateのインストール`のインストーラ画面のこと)。
 ```text
 You will be guided through the steps necessary to install Determinate Nix.
 
@@ -310,7 +310,21 @@ Need Nix somewhere else?
 Configure Nix consistently across your organization with the Determinate Nix Installer. It supports many Linuxes including SELinux, WSL, containers, and more: https://github.com/DeterminateSystems/nix-installer.
 ```
 
+以下、GUI画面に表示されているインストール完了後の説明文(`Determinateのインストール`のインストーラ画面のこと)。
+```text
+The installation was successful.
 
+Start your Nix learning journey with Zero to Nix.
+
+What’s next?
+
+Collaborate with your team and share Nix flakes with FlakeHub.
+Stay secure with the Nix Flake Checker.
+Keep up to date with the Update Flake Lock.
+Speed up CI with the Magic Nix Cache.
+
+Join us on Discord: https://determinate.systems/discord and let us know how we did!
+```
 
 インストールしたが、`nix`コマンドを認識してくれない。  
 Mac端末再起動後も認識してくれない。  
