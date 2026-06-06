@@ -292,7 +292,12 @@ AndroidOSで、Linux環境を擬似的に作れるというアプリケーショ
 しかも、結構有名になっているため、探せばすぐに見つかる。  
 使い方もすぐに見つかる。  
 
-
+> [!IMPORTANT]
+:::note warn  
+2026年6月に確認したとき、[F-Droid](#softwareTermuxinstallok)では以下のメッセージが表示されている。  
+`このアプリは古いバージョンのAndroid向けにビルドされたため、自動更新はできません。`  
+[GooglePlayアプリ](https://play.google.com/store/apps/details?id=com.termux)を利用するのが最適解？  
+:::  
 
 
 <a name="softwareTermuxstorage"></a>
@@ -305,9 +310,6 @@ AndroidOSで、Linux環境を擬似的に作れるというアプリケーショ
 ### パッケージ管理
 現在のGooglePlayからのバージョンでは利用できなくなっている。  
 
-2026年6月に確認したとき、[F-Droid](#softwareTermuxinstallok)では以下のメッセージが表示されている。  
-`このアプリは古いバージョンのAndroid向けにビルドされたため、自動更新はできません。`  
-[GooglePlayアプリ](https://play.google.com/store/apps/details?id=com.termux)を利用するのが最適解？  
 
 <details><summary>GooglePlay版の操作。</summary>
 
@@ -549,6 +551,11 @@ $
 ## [AquaMozc](https://play.google.com/store/apps/details?id=jp.gr.aqua.mozc)
 素晴らしいIME。  
 ノーマルのAquaMozcはBlackBerry用だが、[Titan](https://play.google.com/store/apps/details?id=jp.gr.aqua.mozc.titan)もある。  
+
+> [!NOTE]
+:::note info  
+※現在利用していない(2026年)。  
+:::  
 
 * BlackBerry用の設定  
   * キーマップの設定  

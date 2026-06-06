@@ -70,7 +70,7 @@ F-Droidアプリをインストールすることにより、ある程度好き�
 その場合、~~対応策がない~~(プライベート領域にGooglePlayアプリをインストールすることで回避するしかない)。  
 ~~もしくは、別途[microG Services](https://github.com/microg/GmsCore)をインストールする？~~  
 公式ページ？**--->**<https://www.apkmirror.com/apk/microg-team/fakestore/>  
-~~**Obtainium**にて、Githubからアプリとして**microG**などをインストール可能になる~~　⇒　インストールできない(すでにインストール済みであるため)。
+~~**Obtainium**にて、Githubからアプリとして**microG**などをインストール可能になる~~　⇒　インストールできない(すでにインストール済みであるため)。  
 不思議なことに私が使っているパスワード管理アプリは**Google Play services**がなければ思った動きをしてくれない。  
 あぁこのOSを使う意味が全くない。  
 
@@ -100,9 +100,9 @@ F-Droidアプリをインストールすることにより、ある程度好き�
 
 <a id="grapheneOSInstallPreparationwork"></a>
 #### 準備作業。
-* 以下、2種類作業。
-  * 設定画面->デバイス情報->ビルド番号->数回タップ->デベロッパ設定を有効化
-  * 設定画面->システム->開発者向けオプション->OEMロック解除(通信接続必須のようだ)
+* 以下、2種類作業。  
+  * 設定画面->デバイス情報->ビルド番号->数回タップ->デベロッパ設定を有効化  
+  * 設定画面->システム->開発者向けオプション->OEMロック解除(通信接続必須のようだ)。  
 
 <a id="grapheneOSInstallFinalpreparationwork"></a>
 #### 最終準備作業
@@ -124,7 +124,7 @@ $ brew install --cask chromium
 Warning: chromium has been deprecated because it does not pass the macOS Gatekeeper check! It will be disabled on 2026-09-01.
 ==> Downloading https://raw.githubusercontent.com/Homebrew/homebrew-cask/c2d66c7f298998fd1c25b54fdc763ab94ea02c/Casks/c/chromium.rb
 ############################################################################################################################ 100.0%
-✔︎ Cask chromium (latest)                                                                                                                  Verifying   162.4MB/162.4MB
+✔︎ Cask chromium (latest)                                                                                Verifying   162.4MB/162.4MB
 Warning: chromium has been deprecated because it does not pass the macOS Gatekeeper check! It will be disabled on 2026-09-01.
 ==> Installing Cask chromium
 ==> Moving App 'Chromium.app' to '/Applications/Chromium.app'
@@ -143,32 +143,32 @@ $
 ここのURLからブートローダ解除を行う。
 
 * ブラウザ操作。
-  1. [Unlocking the bootloader](https://grapheneos.org/install/web#unlocking-the-bootloader)(ブラウザから探す)
-    **Unlock bootloader** ボタンクリック。
-    ブートローダを解除した場合、不正アクセスに合う可能性が発生するとのこと。
-    まぁ(被害に遭う可能性は限りなく低いため)問題ないだろう。
+  1. [Unlocking the bootloader](https://grapheneos.org/install/web#unlocking-the-bootloader)(ブラウザから探す)  
+    **Unlock bootloader** ボタンクリック。  
+    ブートローダを解除した場合、不正アクセスに合う可能性が発生するとのこと。  
+    まぁ(被害に遭う可能性は限りなく低いため)問題ないだろう。  
 
-  1. 音量下げボタンからアンロックを選び、電源ボタンを押す。
-    この作業により、ロックが解除される。
+  1. 音量下げボタンからアンロックを選び、電源ボタンを押す。  
+    この作業により、ロックが解除される。  
 
-  1. [Obtaining factory images](https://grapheneos.org/install/web#obtaining-factory-images)(ブラウザから探す)
-    **Download release** ボタンクリック。
-    この作業により、OSがダウンロードされる。
+  1. [Obtaining factory images](https://grapheneos.org/install/web#obtaining-factory-images)(ブラウザから探す)  
+    **Download release** ボタンクリック。  
+    この作業により、OSがダウンロードされる。  
 
-  1. [Flashing factory images](https://grapheneos.org/install/web#flashing-factory-images)(ブラウザから探す)
-    **Flash release** ボタンクリック。
-    この作業により、ダウンロードしたOSが端末に書き込まれる。
+  1. [Flashing factory images](https://grapheneos.org/install/web#flashing-factory-images)(ブラウザから探す)  
+    **Flash release** ボタンクリック。  
+    この作業により、ダウンロードしたOSが端末に書き込まれる。  
 
-  1. [Locking the bootloader](https://grapheneos.org/install/web#locking-the-bootloader)(ブラウザから探す)
-    **Lock bootloader** ボタンクリック。
-    この作業により、ブートローダを再び施錠する。
+  1. [Locking the bootloader](https://grapheneos.org/install/web#locking-the-bootloader)(ブラウザから探す)  
+    **Lock bootloader** ボタンクリック。  
+    この作業により、ブートローダを再び施錠する。  
 
-  1. OSが起動する。
-    ここ以降は、OSが普通に起動するため、AndroidOS起動時と同じように自分の好きな操作をすればいい。
+  1. OSが起動する。  
+    ここ以降は、OSが普通に起動するため、AndroidOS起動時と同じように自分の好きな操作をすればいい。  
 
 <a id="grapheneOSInstallConcerns"></a>
 #### 懸念点
-**不明なアプリのインストール** を許可していないのに、なぜかF-Droidをインストールできてしまったぞ。
+**不明なアプリのインストール** を許可していないのに、なぜかF-Droidをインストールできてしまったぞ。  
 どういうこと？
 
 
