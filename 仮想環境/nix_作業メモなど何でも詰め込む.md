@@ -330,6 +330,64 @@ Join us on Discord: https://determinate.systems/discord and let us know how we d
 Mac端末再起動後も認識してくれない。  
 どういうこと？  
 
+<details><summary>アンインストール作業。</summary>
+
+以下、アンインストール作業。
+```terminal
+$ ll /nix
+total 113560
+drwxrwxr-t@ 74 root  nixbld      2368  6月  6 23:55 store/
+-rw-r--r--   1 root  wheel      40857  6月  6 23:55 receipt.json
+drwxr-xr-x@  5 root  wheel        160  6月  6 23:54 var/
+-rwxr-xr-x   1 root  wheel   58099104  5月 23 04:22 nix-installer*
+$ sudo /nix/nix-installer uninstall
+Password:
+ INFO nix-installer v3.21.0
+ INFO nix-installer v3.21.0
+Nix uninstall plan (v3.21.0)
+
+Planner: macos
+
+Configured settings:
+* determinate_nix: true
+* root_disk: null
+* ssl_cert_file: "/etc/nix/macos-keychain.crt"
+* volume_encrypt: true
+
+Planned actions:
+* Remove the Determinate Nix daemon
+* Delete file `/Library/LaunchDaemons/systems.determinate.nix-installer.nix-hook.plist`
+* Remove the Nix configuration from zsh's non-login shells
+* Unconfigure the shell profiles
+* Remove the Nix configuration in `/etc/nix/nix.conf`
+* Unset the default Nix profile
+* Remove time machine exclusions
+* Remove Nix users and group
+* Remove the directory tree in `/nix`
+* Remove the APFS volume `Nix Store` on `disk3`
+* Remove the Determinate Nix superpowers
+
+
+Proceed? ([Y]es/[n]o/[e]xplain): 
+ INFO Revert: Remove directory `/nix/temp-install-dir`
+ INFO Revert: Configure the Determinate Nix daemon
+ INFO Revert: Create a `launchctl` plist to put Nix into your PATH
+ INFO Revert: Configuring zsh to support using Nix in non-interactive shells
+ INFO Revert: Configure Nix
+ INFO Revert: Configure Time Machine exclusions
+ INFO Revert: Create build users (UID 351-382) and group (GID 350)
+ INFO Revert: Provision Nix
+ INFO Revert: Create an encrypted APFS volume `Nix Store` for Nix on `disk3` and add it to `/etc/fstab` mounting on `/nix`
+ INFO Revert: Install Determinate Nixd
+Nix was uninstalled successfully!
+
+$ ll /nix
+total 0
+$
+```
+
+</details>
+
 <a name="nixinstall_versionrun"></a>
 以下、動作確認用としてバージョン確認実施。
 ```terminal
