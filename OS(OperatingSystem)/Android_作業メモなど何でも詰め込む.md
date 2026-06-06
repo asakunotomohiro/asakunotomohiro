@@ -46,6 +46,8 @@
     テキストエディタ  
   * [AquaMozc](#softwareAquamozcrimtitan)  
     IME。  
+  * [FUTO Keyboard](#softwareFUTOkeyboard)  
+    IME。  
   * [threema](#softwareThreemagmbh)  
     メッセンジャ。  
 
@@ -549,7 +551,7 @@ $
 
 <a id="softwareAquamozcrimtitan"></a>
 ## [AquaMozc](https://play.google.com/store/apps/details?id=jp.gr.aqua.mozc)
-素晴らしいIME。  
+素晴らしいIMEだった(現在は[FUTO Keyboard](softwareFUTOkeyboard)を使う)。  
 ノーマルのAquaMozcはBlackBerry用だが、[Titan](https://play.google.com/store/apps/details?id=jp.gr.aqua.mozc.titan)もある。  
 
 > [!NOTE]
@@ -587,6 +589,16 @@ $
 
 なぜに設定をファイルに出力できないのだろう。  
 しかし、辞書はできる。  
+
+
+<a id="softwareFUTOkeyboard"></a>
+## [FUTO Keyboard](https://play.google.com/store/apps/details?id=org.futo.inputmethod.latin.playstore)
+[音声入力アプリ](./GrapheneOS_作業メモなど何でも詰め込む.md#grapheneOSaplManagerVoiceinputFutovoiceinput)との組み合わせように使っている。  
+西洋人作成品なためか、当然のように変換効率はよくない。  
+音声入力として使う場合は、誤変換が多く、使い物にならない。  
+しかし、ある程度オフラインで使えるため、重宝することだろう。  
+
+変換効率で言えば、[Gboard](https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin)だよな・・・。  
 
 
 <a id="softwareThreemagmbh"></a>

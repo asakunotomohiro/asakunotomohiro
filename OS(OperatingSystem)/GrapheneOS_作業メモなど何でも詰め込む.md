@@ -42,7 +42,7 @@ Google音声入力は、私の環境でオフライン利用できなかった�
 #### Futo音声入力
 <https://play.google.com/store/apps/details?id=org.futo.voiceinput>  
 ある程度の音声入力をオフラインで利用可能になる。  
-前提として、[FUTO Keyboard](https://play.google.com/store/apps/details?id=org.futo.inputmethod.latin.playstore)をインストールしなければ使えない。  
+前提として、[FUTO Keyboard](./Android_作業メモなど何でも詰め込む.md#softwareFUTOkeyboard)をインストールしなければ使えない。  
 そして、音声入力用エンジンを取得し、設定する。  
 エンジンの取得はホームページ上から直接ダウンロードして、読み込む形になるため、準備作業はアプリで完結しない。  
 それでも一度の設定により、それ以降はネット通信の権限を外しても使えるようになることは利点だろう(オフライン利用できるということ)。  
