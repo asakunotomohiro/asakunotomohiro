@@ -612,6 +612,16 @@ $ nix --version	←☆コマンド実行失敗(インストール失敗に見え
 zsh: command not found: nix
 $
 ```
+この状態のまま、mac端末のシステム設定を変更する。  
+
+<https://mgaebler.me/en/blog/nix-macos-tahoe-btm-blocks-launchdaemons/>  
+
+システム設定-->一般-->ログイン項目と機能拡張-->アプリのバックグラウンドでのアクティビティ  
+**sh** という名前で、かつ **開発元を識別できない項目です。** というのがある。  
+それ以外にも識別できない項目を有効化する必要がある(**shutdown-gpg-agent**ではないもの)。  
+しかし、私の環境では有効化しているのだが・・・。  
+
+**Macintosh HD-->bin**の配下にあるshって、2025年の11月に作られているものであって、今回作ったのではないが、いいのか？  
 
 <a name="nixinstall_versionrun"></a>
 以下、動作確認用としてバージョン確認実施。
