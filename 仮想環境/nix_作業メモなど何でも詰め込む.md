@@ -686,6 +686,36 @@ $
 ```
 できないが？  
 
+以下、失敗作業のログ確認。
+```terminal
+$ sudo log show --predicate 'sender == "launchd" AND eventMessage CONTAINS "determinate"' --last 10m
+Filtering the log data using "sender == "launchd" AND composedMessage CONTAINS "determinate""
+Skipping info and debug messages, pass --info and/or --debug to include.
+Timestamp                       Thread     Type        Activity             PID    TTL
+2026-06-07 14:07:13.653180+0900 0x131f0    Default     0x0                  1      0    launchd: [system:] removing service: systems.determinate.nix-store
+2026-06-07 14:07:25.623044+0900 0x131f0    Default     0x0                  1      0    launchd: [system:] removing service: systems.determinate.nix-daemon
+2026-06-07 14:07:37.621481+0900 0x131f0    Default     0x0                  1      0    launchd: [system/systems.determinate.nix-store [5577]:] Successfully spawned determinate-nixd[5577] because speculative
+2026-06-07 14:07:38.775484+0900 0x13cc9    Default     0x0                  1      0    launchd: [system:] service inactive: systems.determinate.nix-store
+2026-06-07 14:07:43.421094+0900 0x13cc9    Default     0x0                  1      0    launchd: [system:] pending spawn, service not yet activated: systems.determinate.nix-daemon
+2026-06-07 14:07:43.431025+0900 0x13d74    Default     0x0                  1      0    launchd: [system/systems.determinate.nix-daemon [5587]:] Successfully spawned determinate-nixd[5587] because speculative
+2026-06-07 14:10:39.338480+0900 0x13cc9    Default     0x0                  1      0    launchd: [system:] removing service: systems.determinate.nix-store
+2026-06-07 14:10:49.107454+0900 0x13cc9    Default     0x0                  1      0    launchd: [system:] service inactive: systems.determinate.nix-daemon
+2026-06-07 14:10:49.107465+0900 0x13cc9    Default     0x0                  1      0    launchd: [system:] removing service: systems.determinate.nix-daemon
+2026-06-07 14:10:58.637971+0900 0x14910    Default     0x0                  1      0    launchd: [system:] removing service: systems.determinate.nix-installer.nix-hook
+2026-06-07 14:11:13.095304+0900 0x14910    Default     0x0                  1      0    launchd: [system/systems.determinate.nix-store [5725]:] Successfully spawned determinate-nixd[5725] because speculative
+2026-06-07 14:11:13.561292+0900 0x14910    Default     0x0                  1      0    launchd: [system:] service inactive: systems.determinate.nix-store
+2026-06-07 14:11:20.934975+0900 0x14910    Default     0x0                  1      0    launchd: [system:] pending spawn, service not yet activated: systems.determinate.nix-daemon
+2026-06-07 14:11:20.946411+0900 0x14a6e    Default     0x0                  1      0    launchd: [system/systems.determinate.nix-daemon [5732]:] Successfully spawned determinate-nixd[5732] because speculative
+2026-06-07 14:11:29.198441+0900 0x143fa    Default     0x0                  1      0    launchd: [system:] service inactive: systems.determinate.nix-installer.nix-hook
+--------------------------------------------------------------------------------------------------------------------
+Log      - Default:         15, Info:                0, Debug:             0, Error:          0, Fault:          0
+Activity - Create:           0, Transition:          0, Actions:           0
+$
+$ sudo tail -n 50 /var/log/system.log | grep determinate
+$
+```
+
+
 <a id="memo1999"></a>
 ### 個人メモ
 
