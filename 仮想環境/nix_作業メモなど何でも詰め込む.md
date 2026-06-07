@@ -1605,6 +1605,27 @@ $ cat /Library/LaunchDaemons/systems.determinate.nix-store.plist	←☆plistフ�
 $
 ```
 
+以下、デーモン登録の再登録作業。
+```terminal
+$ sudo launchctl load /Library/LaunchDaemons/systems.determinate.nix-store.plist
+Load failed: 5: Input/output error
+Try running `launchctl bootstrap` as root for richer errors.
+$ sudo ll /Library/LaunchDaemons/*nix*
+sudo: ll: command not found
+$ ll /Library/LaunchDaemons/*nix*
+-rw-r--r--  1 root  wheel  1473  6月  7 17:38 /Library/LaunchDaemons/systems.determinate.nix-daemon.plist
+-rw-r--r--  1 root  wheel   691  6月  7 17:38 /Library/LaunchDaemons/systems.determinate.nix-installer.nix-hook.plist
+-rw-r--r--  1 root  wheel   569  6月  7 17:37 /Library/LaunchDaemons/systems.determinate.nix-store.plist
+$
+$ sudo launchctl bootout system /Library/LaunchDaemons/systems.determinate.nix-daemon.plist	←☆登録解除(停止)。
+$ sudo launchctl bootout system /Library/LaunchDaemons/systems.determinate.nix-store.plist	←☆登録解除(停止)。
+$ sudo launchctl bootout system /Library/LaunchDaemons/systems.determinate.nix-installer.nix-hook.plist	←☆登録解除(停止)。
+$
+$ sudo launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix-daemon.plist	←☆登録実施。
+$ sudo launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix-store.plist	←☆登録実施。
+$ sudo launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix-installer.nix-hook.plist	←☆登録実施。
+```
+
 
 <a id="memo1999"></a>
 ### 個人メモ
