@@ -1542,6 +1542,25 @@ $
 
 </details>
 
+GUIでのインストールを行う。  
+<https://determinate.systems/>
+<https://github.com/DeterminateSystems/nix-installer>  
+
+私がダウンロードしたときの名前は**Determinate.pkg**だった。  
+
+以下、インストール作業の確認。
+```terminal
+$ ll /nix	←☆インストールは成功している。
+total 113560
+drwxrwxr-t@ 74 root  nixbld      2368  6月  7 17:38 store/
+-rw-r--r--   1 root  wheel      40857  6月  7 17:38 receipt.json
+drwxr-xr-x@  5 root  wheel        160  6月  7 17:37 var/
+-rwxr-xr-x   1 root  wheel   58099104  5月 23 04:22 nix-installer*
+$ nix --version	←☆しかし、実行できない。
+zsh: command not found: nix
+$
+```
+
 
 <a id="memo1999"></a>
 ### 個人メモ
