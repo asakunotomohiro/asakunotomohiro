@@ -4739,7 +4739,8 @@ Microsoft社が無償で[Outlook](https://www.microsoft.com/ja-jp/microsoft-365/
     ※[Webページ](https://webapp.starbucks.co.jp/)からモバイル注文できることを知った。  
   * [キンドル](https://play.google.com/store/apps/details?id=com.amazon.kindle)  
     辞書をダウンロードしたいのだが、現在できない(2026年)。  
-    原因は現在不明(2026年)。  
+    購入した本をコレクション表示させているのだが、振り仮名を付けられない(2026年)。  
+    どちらも原因は現在不明(2026年)。  
 
 <details><summary>スターバックスコーヒアプリのログ</summary>
 
