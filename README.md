@@ -139,28 +139,23 @@ infoは省略可能です。
 
 <details><summary>気が向き次第勉強に取り組む言語達</summary>
 
-* Godot script  
-  断念した。  
+* Lua  
+  neoVimエディタのために勉強したい。  
 * VBA  
-* PowerShell  
 * Kotlin  
-* Node.js  
-* V  
-* Elm  
-* Erlang  
-* Haskell  
-* OCaml  
+* Lisp  
 
 </details>
 
 <details><summary>今のところ勉強予定無し</summary>
 
+* PowerShell  
+  いずれ勉強したいが、無理だろう。  
+* Godot script(断念した)  
 * AutoHotKey  
 * COBOL  
 * D  
 * HTML  
-* Lisp  
-* Lua  
 * [Nim](https://nim-lang.org)  
 * PHP  
 * Pascal  
@@ -168,6 +163,12 @@ infoは省略可能です。
 * React  
 * Swift  
 * TypeScript  
+* Node.js  
+* V  
+* Elm  
+* Erlang  
+* Haskell  
+* OCaml  
 
 </details>
 

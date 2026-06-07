@@ -28,6 +28,8 @@
 ### [Nix](https://nix.dev/)とは。
 詳細は、[別ファイル](./nix_作業メモなど何でも詰め込む.md)に記載している。  
 
+MacOSの**Tahoe**バージョンを使う場合は、セキュリティが高くなっているため、システム設定の変更などが必要になる(はず)。  
+
 
 <a id="virtualityDockercontents"></a>
 ### [docker](https://www.docker.com)とは。
