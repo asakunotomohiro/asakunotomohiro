@@ -668,8 +668,17 @@ $
 $ sudo launchctl bootout system /Library/LaunchDaemons/systems.determinate.nix-store.plist	←☆登録解除(停止)。
 Password: 1234
 $ sudo launchctl bootout system /Library/LaunchDaemons/systems.determinate.nix-daemon.plist
+$ sudo launchctl bootout system /Library/LaunchDaemons/systems.determinate.nix-installer.nix-hook.plist
+$
 $ sudo launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix-store.plist	←☆登録実施。
 $ sudo launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix-daemon.plist
+$ sudo launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix-installer.nix-hook.plist
+$
+$ sudo launchctl list | grep determinate
+(standard input):171:-	0	systems.determinate.nix-store	←☆プロセスID部分がマイナス記号になっているため動いていない。
+(standard input):272:-	0	systems.determinate.nix-installer.nix-hook	←☆プロセスID部分がマイナス記号になっているため動いていない。
+(standard input):273:5732	0	systems.determinate.nix-daemon
+$
 $ . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 $ nix --version
 zsh: command not found: nix
