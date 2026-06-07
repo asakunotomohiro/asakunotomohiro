@@ -1382,6 +1382,27 @@ zsh: command not found: nix
 $
 ```
 
+以下、デーモン再起動。
+```terminal
+$ ll /Library/LaunchDaemons/*nix*
+-rw-r--r--  1 root  wheel   848B  6月  7 15:08 /Library/LaunchDaemons/org.nixos.nix-daemon.plist
+-rw-r--r--  1 root  wheel   615B  6月  7 15:06 /Library/LaunchDaemons/org.nixos.darwin-store.plist
+$ sudo launchctl bootout system /Library/LaunchDaemons/org.nixos.darwin-store.plist
+Password: 1234
+$ sudo launchctl bootout system /Library/LaunchDaemons/org.nixos.nix-daemon.plist
+$ echo $?
+0
+$ sudo launchctl bootstrap system /Library/LaunchDaemons/org.nixos.darwin-store.plist
+$ sudo launchctl bootstrap system /Library/LaunchDaemons/org.nixos.nix-daemon.plist
+$ echo $?
+0
+$ . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+$ nix --version
+zsh: command not found: nix
+$
+```
+できないが？  
+
 
 <a id="memo1999"></a>
 ### 個人メモ
