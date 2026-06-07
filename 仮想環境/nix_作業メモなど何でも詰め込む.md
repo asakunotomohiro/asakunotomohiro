@@ -36,6 +36,31 @@ AppleSilicon端末か、インテル端末かは気にしなくていいよう�
 非公式版コマンド：`curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install`  
 そして、ターミナル上でもアンインストール可能になるため、上記のコマンドを使うことにした。  
 
+<https://github.com/DeterminateSystems/nix-installer>  
+> The best way to get started with Determinate Nix on macOS is to use our macOS package, which uses Determinate Nix Installer behind the scenes but provides a highly intuitive graphical UI.
+
+* チュートリアル<https://zero-to-nix.com>  
+  * Collaborate with your team and share Nix flakes with [FlakeHub]<https://flakehub.com>.
+  * Stay secure with the [Nix Flake Checker]<https://github.com/marketplace/actions/nix-flake-checker>.
+  * Keep up to date with the [Update Flake Lock]<https://github.com/marketplace/actions/update-nix-flake-lock>.
+  * Speed up CI with the [Magic Nix Cache]<https://github.com/marketplace/actions/magic-nix-cache>.
+
+MacOSの**Tahoe**を使う場合は、以下の作業をすること。  
+```terminal
+$ sw_vers	←☆OS情報。
+ProductName:		macOS
+ProductVersion:		26.5.1
+BuildVersion:		25F80
+$
+```
+
+<https://mgaebler.me/en/blog/nix-macos-tahoe-btm-blocks-launchdaemons/>  
+
+システム設定-->一般-->ログイン項目と機能拡張-->アプリのバックグラウンドでのアクティビティ  
+**sh** という名前で、かつ **開発元を識別できない項目です。** という説明の項目を有効化する。  
+それ以外にも識別できない項目を有効化する必要がある(**shutdown-gpg-agent**ではないもの)。  
+※それはどれ？  
+
 <details><summary>インストール作業失敗(全般)。</summary>
 
 <details><summary>インストール作業失敗(第1弾)。</summary>
@@ -283,15 +308,6 @@ $
 
 以下のファイル削除も必要？  
 削除コマンド：`sudo rm -f /nix/receipt.json`  
-
-<https://github.com/DeterminateSystems/nix-installer>  
-> The best way to get started with Determinate Nix on macOS is to use our macOS package, which uses Determinate Nix Installer behind the scenes but provides a highly intuitive graphical UI.
-
-* チュートリアル<https://zero-to-nix.com>  
-  * Collaborate with your team and share Nix flakes with [FlakeHub]<https://flakehub.com>.
-  * Stay secure with the [Nix Flake Checker]<https://github.com/marketplace/actions/nix-flake-checker>.
-  * Keep up to date with the [Update Flake Lock]<https://github.com/marketplace/actions/update-nix-flake-lock>.
-  * Speed up CI with the [Magic Nix Cache]<https://github.com/marketplace/actions/magic-nix-cache>.
 
 以下、GUI画面に表示されているインストール前の説明文(`Determinateのインストール`のインストーラ画面のこと)。
 ```text
@@ -1542,7 +1558,7 @@ $
 </details>
 
 GUIでのインストールを行う。  
-<https://determinate.systems/>
+<https://determinate.systems/>  
 <https://github.com/DeterminateSystems/nix-installer>  
 
 私がダウンロードしたときの名前は**Determinate.pkg**だった。  
