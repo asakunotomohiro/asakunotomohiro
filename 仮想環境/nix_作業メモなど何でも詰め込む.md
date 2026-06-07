@@ -619,7 +619,6 @@ $
 
 **Macintosh HD-->bin**の配下にあるshって、2025年の11月に作られているものであって、今回作ったのではないが、いいのか？  
 
-<a name="nixinstall_versionrun"></a>
 以下、動作確認用としてバージョン確認実施。
 ```terminal
 $ nix --version
@@ -1624,6 +1623,24 @@ $
 $ sudo launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix-daemon.plist	←☆登録実施。
 $ sudo launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix-store.plist	←☆登録実施。
 $ sudo launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix-installer.nix-hook.plist	←☆登録実施。
+```
+
+<a name="nixinstall_versionrun"></a>
+以下、動作確認用としてバージョン確認実施。
+```terminal
+$ ll /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+-r--r--r--  1 root  nixbld  3274  1月  1  1970 /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+$ . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh	←☆儀式をせずに環境ファイル読み込み。
+$
+$ nix --version	←☆儀式省略。
+zsh: command not found: nix
+$
+$ unset __ETC_PROFILE_NIX_SOURCED	←☆環境ファイルを読み込む前の大事な儀式。
+$ . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh	←☆環境ファイル読み込み。
+$
+$ nix --version	←☆バージョン確認(儀式をしなければコマンドが見つからないまま)。
+nix (Determinate Nix 3.21.0) 2.34.6
+$
 ```
 
 
