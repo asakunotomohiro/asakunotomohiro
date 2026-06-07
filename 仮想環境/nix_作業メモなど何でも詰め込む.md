@@ -1403,6 +1403,145 @@ $
 ```
 できないが？  
 
+以下、公式版コマンドで実施したインストール済みnix環境をアンインストールする。
+```terminal
+$ sudo launchctl unload /Library/LaunchDaemons/org.nixos.nix-daemon.plist
+Password:
+$ sudo launchctl unload /Library/LaunchDaemons/org.nixos.darwin-store.plist
+$ sudo rm /Library/LaunchDaemons/org.nixos.nix-daemon.plist
+$ sudo rm /Library/LaunchDaemons/org.nixos.darwin-store.plist
+$ sudo rm /Library/LaunchDaemons/systems.determinate.*
+rm: /Library/LaunchDaemons/systems.determinate.*: No such file or directory
+$ ll /Library/LaunchDaemons/systems.*
+ls: /Library/LaunchDaemons/systems.*: No such file or directory
+$ ll /Library/LaunchDaemons/*nix*
+ls: /Library/LaunchDaemons/*nix*: No such file or directory
+$ ll /Library/LaunchDaemons/
+total 96
+-rw-r--r--  1 root  wheel   515B  6月  2 20:22 com.box.desktop.autoupdater.plist
+-rw-r--r--@ 1 root  wheel   677B  5月 22 22:06 com.docker.socket.plist
+-rw-r--r--@ 1 root  wheel   667B  5月 22 22:06 com.docker.vmnetd.plist
+-rw-r--r--  1 root  wheel   728B  3月 10 15:23 io.macfuse.app.launchservice.broker.plist
+-rw-r--r--  1 root  wheel   728B  3月 10 15:23 io.macfuse.app.launchservice.daemon.plist
+-rw-r--r--  1 root  wheel   485B 10月 24  2025 org.openvpn.helper.plist
+-rw-r--r--  1 root  wheel   586B 10月 24  2025 org.openvpn.client.plist
+-rw-r--r--  1 root  wheel   387B  6月 28  2025 com.justsystems.launchd.jslmad.plist
+-rw-r--r--  1 root  wheel   762B  6月 28  2025 com.justsystems.OnlineUpdate.plist
+-rw-r--r--  1 root  wheel   600B 11月 24  2023 ch.protonvpn.ProtonVPNNetworkHelper.plist
+-rw-r--r--  1 root  wheel   516B  4月 29  2023 keybase.Helper.plist
+-rw-r--r--  1 root  wheel   633B  1月 27  2023 org.xquartz.privileged_startx.plist
+$ sudo rm -rf /nix
+rm: /nix/.Trashes: Operation not permitted
+rm: /nix: Resource busy
+$ echo $?
+1
+$ ll /nix
+total 0
+$ rm -rf ~/.nix-channels ~/.nix-defexpr ~/.nix-profile
+$ ll /etc/profile.d/nix.sh
+ls: /etc/profile.d/nix.sh: No such file or directory
+$ ll /etc/synthetic.conf
+-rw-r--r--  1 root  wheel     4B  6月  7 15:06 /etc/synthetic.conf
+$ sudo vi /etc/synthetic.conf
+$ cat /etc/synthetic.conf
+$ sudo rm /etc/synthetic.conf
+$ sudo vi /etc/fstab
+$ sudo rm /etc/fstab
+$ sudo dscl . -delete /Groups/nixbld
+$ ll /Users/_nix*
+ls: /Users/_nix*: No such file or directory
+$ ll /Users/
+total 0
+drwxr-x---+ 85 asakunotomohiro  staff   2.7K  6月  7 15:53 asakunotomohiro/
+drwxrwxrwt  11 root             wheel   352B  6月  7 12:17 Shared/
+$ diskutil apfs list
+APFS Containers (3 found)
+|
++-- Container disk3 B4FA7A0B-15BB-4854-887B-4A06470E432D
+    ====================================================
+    APFS Container Reference:     disk3
+    Size (Capacity Ceiling):      3996329328640 B (4.0 TB)
+    Capacity In Use By Volumes:   1081614450688 B (1.1 TB) (27.1% used)
+    Capacity Not Allocated:       2914714877952 B (2.9 TB) (72.9% free)
+    |
+    +-< Physical Store disk0s2 BB887416-7C1C-41C3-B62C-01F740F242D7
+    |   -----------------------------------------------------------
+    |   APFS Physical Store Disk:   disk0s2
+    |   Size:                       3996329328640 B (4.0 TB)
+    |
+    +-> Volume disk3s1 EEAC5ECB-E73C-4D0D-9DB3-41484DB1C6D2
+    |   ---------------------------------------------------
+    |   APFS Volume Disk (Role):   disk3s1 (Data)
+    |   Name:                      Macintosh HD - Data (Case-insensitive)
+    |   Mount Point:               /System/Volumes/Data
+    |   Capacity Consumed:         1058103193600 B (1.1 TB)
+    |   Sealed:                    No
+    |   FileVault:                 Yes (Unlocked)
+    |
+    +-> Volume disk3s3 B900D5FC-3CEE-480B-A1CB-0FC25576BB86
+    |   ---------------------------------------------------
+    |   APFS Volume Disk (Role):   disk3s3 (System)
+    |   Name:                      Macintosh HD (Case-insensitive)
+    |   Mount Point:               Not Mounted
+    |   Capacity Consumed:         12565028864 B (12.6 GB)
+    |   Sealed:                    Yes
+    |   FileVault:                 Yes (Unlocked)
+    |   Encrypted:                 No
+    |   |
+    |   Snapshot:                  100489EA-6E0D-4B61-88DB-23BCEF0DCA1A
+    |   Snapshot Disk:             disk3s3s1
+    |   Snapshot Mount Point:      /
+    |   Snapshot Sealed:           Yes
+    |
+    +-> Volume disk3s4 A6F73791-AD71-4288-849A-5B2840964044
+    |   ---------------------------------------------------
+    |   APFS Volume Disk (Role):   disk3s4 (Preboot)
+    |   Name:                      Preboot (Case-insensitive)
+    |   Mount Point:               /System/Volumes/Preboot
+    |   Capacity Consumed:         9091317760 B (9.1 GB)
+    |   Sealed:                    No
+    |   FileVault:                 No
+    |
+    +-> Volume disk3s5 77F8927F-F07A-4DDB-AFAB-1FD25A90452D
+    |   ---------------------------------------------------
+    |   APFS Volume Disk (Role):   disk3s5 (Recovery)
+    |   Name:                      Recovery (Case-insensitive)
+    |   Mount Point:               Not Mounted
+    |   Capacity Consumed:         1307967488 B (1.3 GB)
+    |   Sealed:                    No
+    |   FileVault:                 No
+    |
+    +-> Volume disk3s6 DB175933-F2E6-42FC-B1AF-516F5C19D315
+    |   ---------------------------------------------------
+    |   APFS Volume Disk (Role):   disk3s6 (VM)
+    |   Name:                      VM (Case-insensitive)
+    |   Mount Point:               /System/Volumes/VM
+    |   Capacity Consumed:         20480 B (20.5 KB)
+    |   Sealed:                    No
+    |   FileVault:                 No
+    |
+    +-> Volume disk3s7 04D0577C-D82A-4161-BBE7-9B42D77A78F3
+        ---------------------------------------------------
+        APFS Volume Disk (Role):   disk3s7 (No specific role)
+        Name:                      Nix Store (Case-insensitive)
+        Mount Point:               /nix
+        Capacity Consumed:         32768 B (32.8 KB)
+        Sealed:                    No
+        FileVault:                 Yes (Unlocked)
+$ diskutil apfs list | grep nix
+(standard input):69:        Name:                      Nix Store (Case-insensitive)
+(standard input):70:        Mount Point:               /nix
+$ diskutil apfs deleteVolume disk3s7
+Started APFS operation
+Deleting APFS Volume from its APFS Container
+Unmounting disk3s7
+Erasing any xART session referenced by 04D0577C-D82A-4161-BBE7-9B42D77A78F3
+Deleting Volume
+Removing any Preboot and Recovery Directories
+Finished APFS operation
+$ diskutil apfs list | grep nix
+$
+```
 
 <a id="memo1999"></a>
 ### 個人メモ
