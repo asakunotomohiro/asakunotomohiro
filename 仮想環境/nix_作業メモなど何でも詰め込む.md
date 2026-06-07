@@ -627,7 +627,15 @@ $
 以下、動作確認用としてバージョン確認実施。
 ```terminal
 $ nix --version
+zsh: command not found: nix
+$ ll /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+-r--r--r--  1 root  nixbld   3.2K  1月  1  1970 /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+$ . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+$ nix --version
+zsh: command not found: nix
+$
 ```
+できないが？  
 
 
 <a id="memo1999"></a>
