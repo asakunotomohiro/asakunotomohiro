@@ -619,7 +619,6 @@ $
 
 **Macintosh HD-->bin**の配下にあるshって、2025年の11月に作られているものであって、今回作ったのではないが、いいのか？  
 
-<a name="nixinstall_versionrun"></a>
 以下、動作確認用としてバージョン確認実施。
 ```terminal
 $ nix --version
@@ -1541,6 +1540,108 @@ $
 ```
 
 </details>
+
+GUIでのインストールを行う。  
+<https://determinate.systems/>
+<https://github.com/DeterminateSystems/nix-installer>  
+
+私がダウンロードしたときの名前は**Determinate.pkg**だった。  
+
+以下、インストール後のバージョン確認(失敗)。
+```terminal
+$ ll /nix	←☆インストールは成功している。
+total 113560
+drwxrwxr-t@ 74 root  nixbld      2368  6月  7 17:38 store/
+-rw-r--r--   1 root  wheel      40857  6月  7 17:38 receipt.json
+drwxr-xr-x@  5 root  wheel        160  6月  7 17:37 var/
+-rwxr-xr-x   1 root  wheel   58099104  5月 23 04:22 nix-installer*
+$ nix --version	←☆しかし、実行できない。
+zsh: command not found: nix
+$
+```
+
+以下、インストール作業の確認。
+```terminal
+$ diskutil list | grep -i nix	←☆ボリュームの状態確認。
+(standard input):18:   7:                APFS Volume Nix Store               215.7 MB   disk3s7
+$ cat /etc/synthetic.conf
+cat: /etc/synthetic.conf: Permission denied
+$ sudo cat /etc/synthetic.conf	←☆nixの文言があるか確認。
+Password: 1234
+
+
+nix
+$ cat /etc/fstab	←☆nixのマウント設定。
+UUID=ebdc650e-3784-4be3-a305-0837039c1a05 /nix apfs rw,noatime,noauto,nobrowse,nosuid,owners # Added by the Determinate Nix Installer
+$ ls /Library/LaunchDaemons | grep nix	←☆LaunchDaemonの登録確認。
+(standard input):1:systems.determinate.nix-daemon.plist
+(standard input):2:systems.determinate.nix-installer.nix-hook.plist
+(standard input):3:systems.determinate.nix-store.plist
+$ diskutil info /dev/$(diskutil list | grep "Nix Store" | awk '{print $NF}') | grep "Volume UUID"	←☆UUIDの確認。
+(standard input):22:   Volume UUID:               EBDC650E-3784-4BE3-A305-0837039C1A05
+$ sudo cat /etc/fstab	←☆UUIDが一致しているか確認。
+UUID=ebdc650e-3784-4be3-a305-0837039c1a05 /nix apfs rw,noatime,noauto,nobrowse,nosuid,owners # Added by the Determinate Nix Installer
+$ cat /Library/LaunchDaemons/systems.determinate.nix-store.plist	←☆plistファイルの確認。
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>Label</key>
+	<string>systems.determinate.nix-store</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/local/bin/determinate-nixd</string>
+		<string>init</string>
+	</array>
+	<key>StandardErrorPath</key>
+	<string>/var/log/determinate-nix-init.log</string>
+	<key>StandardOutPath</key>
+	<string>/var/log/determinate-nix-init.log</string>
+</dict>
+</plist>%
+$
+```
+
+以下、デーモン登録の再登録作業。
+```terminal
+$ sudo launchctl load /Library/LaunchDaemons/systems.determinate.nix-store.plist
+Load failed: 5: Input/output error
+Try running `launchctl bootstrap` as root for richer errors.
+$ sudo ll /Library/LaunchDaemons/*nix*
+sudo: ll: command not found
+$ ll /Library/LaunchDaemons/*nix*
+-rw-r--r--  1 root  wheel  1473  6月  7 17:38 /Library/LaunchDaemons/systems.determinate.nix-daemon.plist
+-rw-r--r--  1 root  wheel   691  6月  7 17:38 /Library/LaunchDaemons/systems.determinate.nix-installer.nix-hook.plist
+-rw-r--r--  1 root  wheel   569  6月  7 17:37 /Library/LaunchDaemons/systems.determinate.nix-store.plist
+$
+$ sudo launchctl bootout system /Library/LaunchDaemons/systems.determinate.nix-daemon.plist	←☆登録解除(停止)。
+$ sudo launchctl bootout system /Library/LaunchDaemons/systems.determinate.nix-store.plist	←☆登録解除(停止)。
+$ sudo launchctl bootout system /Library/LaunchDaemons/systems.determinate.nix-installer.nix-hook.plist	←☆登録解除(停止)。
+$
+$ sudo launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix-daemon.plist	←☆登録実施。
+$ sudo launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix-store.plist	←☆登録実施。
+$ sudo launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix-installer.nix-hook.plist	←☆登録実施。
+```
+
+<a name="nixinstall_versionrun"></a>
+以下、動作確認用としてバージョン確認実施。
+```terminal
+$ ll /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+-r--r--r--  1 root  nixbld  3274  1月  1  1970 /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+$ . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh	←☆儀式をせずに環境ファイル読み込み。
+$
+$ nix --version	←☆儀式省略。
+zsh: command not found: nix
+$
+$ unset __ETC_PROFILE_NIX_SOURCED	←☆環境ファイルを読み込む前の大事な儀式。
+$ . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh	←☆環境ファイル読み込み。
+$
+$ nix --version	←☆バージョン確認(儀式をしなければコマンドが見つからないまま)。
+nix (Determinate Nix 3.21.0) 2.34.6
+$
+```
 
 
 <a id="memo1999"></a>
