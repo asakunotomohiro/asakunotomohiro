@@ -656,9 +656,26 @@ $ ll /Library/LaunchDaemons/systems.determinate.nix-daemon.plist
 $ sudo launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix-daemon.plist
 Bootstrap failed: 5: Input/output error
 $
+$ . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+$ nix --version
+zsh: command not found: nix
+$
 ```
 できないが？  
 
+以下、デーモン登録の再登録作業。
+```terminal
+$ sudo launchctl bootout system /Library/LaunchDaemons/systems.determinate.nix-store.plist	←☆登録解除(停止)。
+Password: 1234
+$ sudo launchctl bootout system /Library/LaunchDaemons/systems.determinate.nix-daemon.plist
+$ sudo launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix-store.plist	←☆登録実施。
+$ sudo launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix-daemon.plist
+$ . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+$ nix --version
+zsh: command not found: nix
+$
+```
+できないが？  
 
 <a id="memo1999"></a>
 ### 個人メモ
