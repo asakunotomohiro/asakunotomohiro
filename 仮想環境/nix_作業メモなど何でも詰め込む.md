@@ -343,7 +343,7 @@ drwxrwxr-t@ 74 root  nixbld      2368  6月  6 23:55 store/
 drwxr-xr-x@  5 root  wheel        160  6月  6 23:54 var/
 -rwxr-xr-x   1 root  wheel   58099104  5月 23 04:22 nix-installer*
 $ sudo /nix/nix-installer uninstall
-Password:
+Password: 1234
  INFO nix-installer v3.21.0
  INFO nix-installer v3.21.0
 Nix uninstall plan (v3.21.0)
@@ -528,7 +528,7 @@ No TTY, assuming you would say yes :)
     at /nix.
 
 ~~> Configuring /etc/synthetic.conf to make a mount-point at /nix
-Password:
+Password: 1234
 
 ---- oh no! --------------------------------------------------------------------
 error: failed to configure synthetic.conf
@@ -558,7 +558,7 @@ $ curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/ni
 info: downloading the Determinate Nix Installer
  INFO nix-installer v3.21.0
 `nix-installer` needs to run as `root`, attempting to escalate now via `sudo`...
-Password:
+Password: 1234
  INFO nix-installer v3.21.0
  INFO For a more robust Nix installation, use the Determinate package for macOS: https://dtr.mn/determinate-nix
 Nix install plan (v3.21.0)
@@ -639,15 +639,22 @@ ProductName:		macOS
 ProductVersion:		26.5.1
 BuildVersion:		25F80
 $
-$ sudo launchctl bootstrap system /Library/LaunchDaemons/org.nixos.darwin-store.plist
+$ ll /Library/LaunchDaemons/*nix*
+-rw-r--r--  1 root  wheel   1.4K  6月  7 10:54 /Library/LaunchDaemons/systems.determinate.nix-daemon.plist
+-rw-r--r--  1 root  wheel   691B  6月  7 10:54 /Library/LaunchDaemons/systems.determinate.nix-installer.nix-hook.plist
+-rw-r--r--  1 root  wheel   569B  6月  7 10:53 /Library/LaunchDaemons/systems.determinate.nix-store.plist
+$ ll /Library/LaunchDaemons/systems.determinate.nix-store.plist
+-rw-r--r--  1 root  wheel   569B  6月  7 10:53 /Library/LaunchDaemons/systems.determinate.nix-store.plist
+$ launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix-store.plist
+Bootstrap failed: 5: Input/output error
+Try re-running the command as root for richer errors.
+$ sudo launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix-store.plist
 Password: 1234
 Bootstrap failed: 5: Input/output error
-$ sudo launchctl bootstrap system /Library/LaunchDaemons/org.nixos.nix-daemon.plist
+$ ll /Library/LaunchDaemons/systems.determinate.nix-daemon.plist
+-rw-r--r--  1 root  wheel   1.4K  6月  7 10:54 /Library/LaunchDaemons/systems.determinate.nix-daemon.plist
+$ sudo launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix-daemon.plist
 Bootstrap failed: 5: Input/output error
-$ ll /Library/LaunchDaemons/org.nixos.darwin-store.plist
-ls: /Library/LaunchDaemons/org.nixos.darwin-store.plist: No such file or directory
-$ ll /Library/LaunchDaemons/org.nixos.nix-daemon.plist
-ls: /Library/LaunchDaemons/org.nixos.nix-daemon.plist: No such file or directory
 $
 ```
 できないが？  
