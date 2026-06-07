@@ -755,9 +755,6 @@ $ echo $?
 $
 ```
 
-
-</details>
-
 以下、公式版コマンドでのインストール作業。
 ```terminal
 $ curl -L https://nixos.org/nix/install | sh
@@ -1542,6 +1539,9 @@ Finished APFS operation
 $ diskutil apfs list | grep nix
 $
 ```
+
+</details>
+
 
 <a id="memo1999"></a>
 ### 個人メモ
