@@ -634,6 +634,11 @@ $ . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 $ nix --version
 zsh: command not found: nix
 $
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.5.1
+BuildVersion:		25F80
+$
 ```
 できないが？  
 
