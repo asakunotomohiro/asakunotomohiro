@@ -634,10 +634,20 @@ $ . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 $ nix --version
 zsh: command not found: nix
 $
-$ sw_vers
+$ sw_vers	←☆OS情報。
 ProductName:		macOS
 ProductVersion:		26.5.1
 BuildVersion:		25F80
+$
+$ sudo launchctl bootstrap system /Library/LaunchDaemons/org.nixos.darwin-store.plist
+Password: 1234
+Bootstrap failed: 5: Input/output error
+$ sudo launchctl bootstrap system /Library/LaunchDaemons/org.nixos.nix-daemon.plist
+Bootstrap failed: 5: Input/output error
+$ ll /Library/LaunchDaemons/org.nixos.darwin-store.plist
+ls: /Library/LaunchDaemons/org.nixos.darwin-store.plist: No such file or directory
+$ ll /Library/LaunchDaemons/org.nixos.nix-daemon.plist
+ls: /Library/LaunchDaemons/org.nixos.nix-daemon.plist: No such file or directory
 $
 ```
 できないが？  
