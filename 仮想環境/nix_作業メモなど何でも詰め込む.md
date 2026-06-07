@@ -1364,6 +1364,23 @@ $ echo $?
 $
 ```
 
+以下、インストール失敗確認作業。
+```terminal
+$ ll /etc/synthetic.conf
+-rw-r--r--  1 root  wheel     4B  6月  7 15:06 /etc/synthetic.conf
+$ cat /etc/synthetic.conf
+nix
+$ ll /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+-r--r--r--  1 asakunotomohiro  staff   3.2K  1月  1  1970 /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+$ . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+$ echo $PS1
+$vcs_info_msg_0_%1~%f] $
+$ nix-shell -p nix-info --run "nix-info -m"
+zsh: command not found: nix-shell
+$ nix --version
+zsh: command not found: nix
+$
+```
 
 
 <a id="memo1999"></a>
