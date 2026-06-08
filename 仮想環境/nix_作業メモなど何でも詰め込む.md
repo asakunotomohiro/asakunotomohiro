@@ -1660,6 +1660,16 @@ $
 ```
 
 
+<a name="nixFlakes"></a>
+## Nixの[Flakes](https://nix.dev/concepts/flakes#what-are-flakes)。
+依存関係管理システムを表す。  
+
+> 未解決の課題がある実験的な拡張フォーマットです。
+
+今後内容が変わるか、廃止されるかするってことか？  
+
+
+
 <a id="memo1999"></a>
 ### 個人メモ
 
