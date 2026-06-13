@@ -4744,6 +4744,10 @@ Microsoft社が無償で[Outlook](https://www.microsoft.com/ja-jp/microsoft-365/
   * 起動アプリの全終了方法。  
     これは最近のAndroidOSの特徴なのかわからないが、すべてのアプリを一度で終了する場合のボタン(?)が左側にあるため、起動しているアプリを左から右に移動して、ボタンがある場所を目の前まで持ってくる必要がある。  
     非常に煩わしい。  
+  * 起動アプリのネットワーク利用制限。  
+    [e/OS](https://e.foundation/e-os/)や[unihertz携帯電話](https://www.unihertz.com/ja-jp/collections/titan-series)はモバイル通信可否を選択できるが、GrapheneOSはでkない。  
+    常に通信するKindleアプリを利用するのが恐ろしくなる。  
+    ※キーボード付きの携帯電話ほしかったのに、中国製品だから買わなかったんだよな・・・仕方ない。  
 
 <details><summary>スターバックスコーヒアプリのログ</summary>
 
