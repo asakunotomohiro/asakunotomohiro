@@ -4777,6 +4777,8 @@ level: verbose
 06-03 08:30:05.276  1560  1560 D ho      : Added event: 110
 　　省略。
 ```
+起動できないことを[サポート](https://www.starbucks.co.jp/faq/)に連絡したいのだが、~~電話連絡のみ~~ チャットサポートが存在したため利用した。  
+そして、**[公式アプリの推奨環境](https://starbucks-japan.my.site.com/s/a/2309)**以外は知らないと突き放された。  
 
 </details>
 
