@@ -4734,10 +4734,10 @@ Microsoft社が無償で[Outlook](https://www.microsoft.com/ja-jp/microsoft-365/
   * カメラ  
     ~~端末を横向きに関係なく撮影した写真は縦向けのまま(なぜ横向きの撮影にならない？)~~。  
     ※センサー権限を無効化にしていたのが原因であるため、有効化により横向きが対応した。  
-  * [スターバックスコーヒ](https://www.starbucks.co.jp/mobile-app/)  
+  * [スターバックスコーヒアプリ](https://www.starbucks.co.jp/mobile-app/)  
     アプリが起動せず、強制終了する。  
     ※[Webページ](https://webapp.starbucks.co.jp/)からモバイル注文できることを知った。  
-  * [キンドル](https://play.google.com/store/apps/details?id=com.amazon.kindle)  
+  * [キンドルアプリ](https://play.google.com/store/apps/details?id=com.amazon.kindle)  
     辞書をダウンロードしたいのだが、現在できない(2026年)。  
     購入した本をコレクション表示させているのだが、振り仮名を付けられない(2026年)。  
     どちらも原因は現在不明(2026年)。  
@@ -4746,7 +4746,7 @@ Microsoft社が無償で[Outlook](https://www.microsoft.com/ja-jp/microsoft-365/
     非常に煩わしい。  
   * 起動アプリのネットワーク利用制限。  
     [e/OS](https://e.foundation/e-os/)や[unihertz携帯電話](https://www.unihertz.com/ja-jp/collections/titan-series)はモバイル通信可否を選択できるが、GrapheneOSはでkない。  
-    常に通信するKindleアプリを利用するのが恐ろしくなる。  
+    常に通信するキンドルアプリを利用するのが恐ろしくなる(通信容量は1GBを上限にしたいと思って使っているからな)。  
     ※キーボード付きの携帯電話ほしかったのに、中国製品だから買わなかったんだよな・・・仕方ない。  
 
 <details><summary>スターバックスコーヒアプリのログ</summary>
@@ -4778,7 +4778,7 @@ level: verbose
 　　省略。
 ```
 起動できないことを[サポート](https://www.starbucks.co.jp/faq/)に連絡したいのだが、~~電話連絡のみ~~ チャットサポートが存在したため利用した。  
-そして、**[公式アプリの推奨環境](https://starbucks-japan.my.site.com/s/a/2309)**以外は知らないと突き放された。  
+そして、[**公式アプリの推奨環境**](https://starbucks-japan.my.site.com/s/a/2309)以外は知らないと突き放された。  
 
 </details>
 
