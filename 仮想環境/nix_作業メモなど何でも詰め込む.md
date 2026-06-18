@@ -1659,6 +1659,396 @@ nix (Determinate Nix 3.21.0) 2.34.6
 $
 ```
 
+以下、利用端末情報の取得確認。
+```terminal
+$ nix-shell -p nix-info --run "nix-info -m"
+these 2 paths will be fetched (6.1 KiB download, 73.9 KiB unpacked):
+  /nix/store/k8y0gf0ahwba80y3i1dioxwybda07fp7-DarwinTools-1
+  /nix/store/f04hvey1ylrvhpdwqwertyhcvljf8s1j-nix-info
+copying path '/nix/store/k8y0gf0ahwba80y3i1dioxwybda07fp7-DarwinTools-1' from 'https://cache.nixos.org'...
+copying path '/nix/store/f04hvey1ylrvhpdwqwertyhcvljf8s1j-nix-info' from 'https://cache.nixos.org'...
+ - system: `"aarch64-darwin"`	←☆このダーウィンってどういう意味？
+ - host os: `Darwin 25.5.0, macOS 26.5.1`	←☆このダーウィンはOSのバージョンの事だよね。
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Determinate Nix 3.21.0) 2.34.6`
+ - nixpkgs: `/nix/store/kxyz3k5sdq5cs13sm9w109p5m9lyzh7x-source`
+
+$ echo $?
+0
+$
+```
+
+
+<a name="nixTutorialAdhocshell"></a>
+### Nixの[アドホックシェル環境](https://nix.dev/tutorials/first-steps/ad-hoc-shell-environments) - チュートリアル。
+牛に挨拶させる作業。  
+
+以下、環境整備及び実行。
+```terminal
+$ nix-shell -p cowsay lolcat	←☆インタラクティブシェルに入る？
+unpacking 'https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/%2A.tar.gz' into the Git cache...
+these 74 paths will be fetched (21.0 MiB download, 1.4 GiB unpacked):
+  /nix/store/0p9q77zfnr32pmql2j2qb1had4wkq06m-apple-sdk-14.4
+  /nix/store/55976waa157aqb1ncbwm6b8sa64b6m3h-bash-5.3p9
+  /nix/store/jmww9gmmd1h1wjhlw4adcfnb2xkbab1w-bash-interactive-5.3p9
+  /nix/store/pc8waj68cr4rgqfy5ivpq0amgnfmlycs-bundler-2.7.2
+  /nix/store/hkbvhgk3nn4r29lj87b8yw1iw5f619zb-bzip2-1.0.8
+　　　・
+　　　・
+　　　・
+copying path '/nix/store/l32bv33wqwkj2l1y8dp5x6h9r3q9im77-clang-wrapper-21.1.8' from 'https://install.determinate.systems'...
+copying path '/nix/store/h7wdlg8glf70h0y97apnwblbvrc3cwhl-stdenv-darwin' from 'https://install.determinate.systems'...
+
+$ cowsay Hello, Nix! | lolcat
+ _____________
+< Hello, Nix! >
+ -------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+$ exit	←☆nix-shellから抜けた。
+exit
+$
+$ cowsay no more	←☆nix-shellから抜けたため、コマンドが存在せず、実行失敗する。
+zsh: command not found: cowsay
+$ echo all gone | lolcat	←☆nix-shellから抜けたため、コマンドが存在せず、実行失敗する。
+zsh: command not found: lolcat
+$
+```
+
+以下、挨拶する牛コマンドの直接実行。
+```terminal
+$ nix-shell -p cowsay --run "cowsay Nix"
+
+ _____
+< Nix >
+ -----
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+$
+```
+
+
+<a name="nixTutorialAdhocshellpackagessearch"></a>
+#### Nixのアドホックシェル環境でインストールするパッケージ検索方法 - チュートリアル。
+インストール可能なパッケージは、<https://search.nixos.org/packages>にて探し出すことが可能。  
+
+以下、複数のパッケージインストール(オプションpはパッケージの頭文字)。
+```terminal
+$ nix-shell -p git neovim
+unpacking 'https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/%2A.tar.gz' into the Git cache...
+these 71 paths will be fetched (19.9 MiB download, 243.5 MiB unpacked):
+  /nix/store/db7jzr61wj1xnflacfcnfhzk3ci1gwrx-brotli-1.2.0-lib
+  /nix/store/5ksfjgx970dszhbjn6kcbcf07yn52s1i-curl-8.20.0
+  /nix/store/yxxnl1wqyr8vqragaqgmaakwsd50ldic-expat-2.8.0
+　　　・
+　　　・
+　　　・
+copying path '/nix/store/0wk4mrmpas5dhpqz06f4gx4jfys4aib6-libpsl-0.21.5' from 'https://install.determinate.systems'...
+copying path '/nix/store/5ksfjgx970dszhbjn6kcbcf07yn52s1i-curl-8.20.0' from 'https://install.determinate.systems'...
+copying path '/nix/store/a14yxcqvv9x2l9mllgpirzhvz93pgprg-git-2.54.0' from 'https://cache.nixos.org'...
+
+$ which git	←☆nixシェル環境のインストール場所確認。
+/nix/store/a14yxcqvv9x2l9mllgpirzhvz93pgprg-git-2.54.0/bin/git
+
+$ git --version	←☆nixシェル環境のバージョン確認。
+git version 2.54.0
+
+$ which nvim	←☆nixシェル環境のインストール場所確認。
+/nix/store/kcaffsrfi0nvj3pb3lqclhkl0i7vdl4q-neovim-0.12.2/bin/nvim
+
+$ nvim --version | head -1	←☆nixシェル環境のバージョン確認。
+NVIM v0.12.2
+
+$ exit
+exit
+$ which git	←☆ローカル環境のインストール場所確認。
+/opt/homebrew/bin/git
+$ git --version	←☆ローカル環境のバージョン確認。
+git version 2.54.0
+$ which nvim	←☆ローカル環境のインストール場所確認(存在しない)。
+nvim not found
+$ nvim --version | head -1	←☆ローカル環境のバージョン確認。
+zsh: command not found: nvim
+$
+```
+上記は一時的な環境であり、nixシェルを抜けた場合、一時環境が破棄される。  
+そして、一時環境を構築するたびにインストールパッケージのバージョンが異なる可能性が発生する。  
+
+そのため、以下のコマンドにて、バージョンを固定することが可能になる。  
+```terminal
+$ nix-shell -p git --run "git --version" --pure -I nixpkgs=https://github.com/NixOS/nixpkgs/tarball/2a601aafdc5605a5133a2ca506a34a3a73377247
+unpacking 'https://github.com/NixOS/nixpkgs/tarball/2a601aafdc5605a5133a2ca506a34a3a73377247' into the Git cache...
+these 148 paths will be fetched (120.3 MiB download, 744.8 MiB unpacked):
+  /nix/store/2qj86vxlxyn65gcfj2dw5lqrj6j499z6-adv_cmds-119-locale
+  /nix/store/kricv0wl09zxa0bxjb40hdfmxybvb8ml-apple-framework-Accelerate-11.0.0
+　　　・
+　　　・
+　　　・
+copying path '/nix/store/c2zmgzjaz0zf30in2fqr4qhzypc148kl-clang-wrapper-11.1.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/g307yhp2l4i43l9zz0fc120m37c123yc-stdenv-darwin' from 'https://cache.nixos.org'...
+git version 2.33.1
+$ echo $?
+0
+$ which git
+/opt/homebrew/bin/git
+$ git --version
+git version 2.54.0
+$
+```
+これだけでは全然わからない。  
+
+とりあえず、以下、インタラクティブシェルでバージョン確認。
+```terminal
+$ nix-shell -p git --pure -I nixpkgs=https://github.com/NixOS/nixpkgs/tarball/2a601aafdc5605a5133a2ca506a34a3a73377247
+
+$ which git	←☆なんで？
+bash: which: command not found
+
+$ git --version	←☆上記で指定したと思うバージョンのgitがインストールされている。
+git version 2.33.1
+
+$ exit
+exit
+$
+```
+そもそもこのgitバージョンはどのように探し出せばいいのだろうか。  
+
+
+<a name="nixTutorialAdhocshellpackagessearchdelete"></a>
+##### Nixの一時環境(nix-shell)を削除する - チュートリアル。
+ガーベージコレクションコマンドにて、一時環境を削除できるようだ。  
+
+以下、そのコマンド。
+```text
+$ nix-collect-garbage
+finding garbage collector roots...
+removing stale link from "/nix/var/nix/gcroots/auto/c1flrbjllx7jwxzb95rw8sq5pgsj4y01" to "/private/tmp/PKInstallSandbox.mCyloE/tmp/.tmpOmthc2/profile"
+removing stale link from "/nix/var/nix/gcroots/auto/sp88ym71kdwbvjzrnixzi9vhpx7zw5vm" to "/private/tmp/PKInstallSandbox.mCyloE/tmp/.tmpOmthc2/profile-2-link"
+removing stale link from "/nix/var/nix/gcroots/auto/q6fil93f93jnmrzdgy8g7hwbryys72r6" to "/private/tmp/nix-shell-5012-372017914/nix-build-5028-1029918301/result"
+removing stale link from "/nix/var/nix/gcroots/auto/287dhalpx5wm312s649zzpxjahws6492" to "/private/tmp/PKInstallSandbox.mCyloE/tmp/.tmpOmthc2/profile-1-link"
+removing stale link from "/nix/var/nix/gcroots/auto/ad0hmmbalsmgn8ahc7k3wc7gi86afh22" to "/private/tmp/nix-shell-5012-372017914/nix-build-5045-4135155411/result"
+removing stale temporary roots file "/nix/var/nix/temproots/4523"
+removing stale temporary roots file "/nix/var/nix/temproots/5068"
+　　　・
+　　　・
+　　　・
+removing stale temporary roots file "/nix/var/nix/temproots/5049"
+removing stale temporary roots file "/nix/var/nix/temproots/5014"
+deleting garbage...
+deleting '/nix/store/sq4sbk2sxh8gffaww5x8cqjvq4008822-shell.drv'
+deleting '/nix/store/iggg7s09v39hqwq7fhb71gm4xa0brj9f-diagnostics-multiuser'
+deleting '/nix/store/ba6avwm28jkb7sr7n9f0d2i9pw43lkff-exec.drv'
+　　　・
+　　　・
+　　　・
+deleting '/nix/store/spl6s672ix9rfl4mvjaxf7wkpdniix8r-systemwide-man-db-conf.patch'
+deleting '/nix/store/ngg1cv31c8c7bcm2n8ww4g06nq7s4zhm-set-source-date-epoch-to-latest.sh'
+deleting '/nix/store/y87vwjq5v1fi0d077xqrsnkqrax3p4iz-libsanitizer-no-cyclades-11.patch'
+deleting unused links...
+note: hard linking is currently saving 0.0 KiB
+2760 store paths deleted, 2.6 GiB freed
+$ echo $?
+0
+$ nix-shell -p git --pure -I nixpkgs=https://github.com/NixOS/nixpkgs/tarball/2a601aafdc5605a5133a2ca506a34a3a73377247	←☆再度実行したらパッケージ内容がダウンロードされる(削除が成功した成果なのだろう)。
+these 148 paths will be fetched (120.3 MiB download, 744.8 MiB unpacked):
+  /nix/store/2qj86vxlxyn65gcfj2dw5lqrj6j499z6-adv_cmds-119-locale
+  /nix/store/kricv0wl09zxa0bxjb40hdfmxybvb8ml-apple-framework-Accelerate-11.0.0
+　　　・
+　　　・
+　　　・
+copying path '/nix/store/c2zmgzjaz0zf30in2fqr4qhzypc148kl-clang-wrapper-11.1.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/g307yhp2l4i43l9zz0fc120m37c123yc-stdenv-darwin' from 'https://cache.nixos.org'...
+
+$ which git
+bash: which: command not found
+
+$ git --version
+git version 2.33.1
+
+$ exit
+exit
+$
+```
+
+<a name="nixTutorialPermanentshell"></a>
+### Nixの[永続環境](https://nix.dev/tutorials/first-steps/declarative-shell) - チュートリアル。
+シェルファイルを作成して、シェルファイルに環境を書くことで永続するそうだ。  
+
+以下、nixシェルファイルの内容。
+```shell
+let
+	nixpkgs = fetchTarball "https://github.com/NixOS/nixpkgs/tarball/nixos-24.05";
+	pkgs = import nixpkgs {
+					config = {};
+					overlays = [];
+				};
+in
+
+pkgs.mkShellNoCC {
+	packages = with pkgs; [
+		cowsay
+		lolcat
+	];
+}
+```
+
+以下、nixシェルファイルが存在するディレクトリで
+```terminal
+$ ls -la
+total 32
+drwxr-xr-x   4 asakunotomohiro  staff    128  6月 18 23:36 .
+drwxr-xr-x@ 12 asakunotomohiro  staff    384  6月 18 23:36 ..
+-rw-r--r--   1 asakunotomohiro  staff    226  6月 18 23:36 shell.nix
+$ nix-shell
+unpacking 'https://github.com/NixOS/nixpkgs/tarball/nixos-24.05' into the Git cache...
+these 64 paths will be fetched (27.2 MiB download, 258.4 MiB unpacked):
+  /nix/store/xw035mx7gvqhh85nn8d4zswpn8p79qi4-adv_cmds-119-locale
+  /nix/store/08gkz81fvzhwyla4ya5rs6wj74kggc30-apple-framework-CoreFoundation-11.0.0
+  /nix/store/c3fffmvqhr664gaxvqwi9raxlwjgq0q3-bash-5.2p32
+　　　・
+　　　・
+　　　・
+copying path '/nix/store/rql7qv429gng3fbny604qyqjciy843sg-ruby3.1-lolcat-100.0.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/qgpqb86kr59l2wgd4m4a81jd1idl799f-lolcat-100.0.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/nk62wkbbpcddixv39v9vaxcm0cfr77fl-lolcat-100.0.1' from 'https://cache.nixos.org'...
+
+$ which lolcat
+/nix/store/nk62wkbbpcddixv39v9vaxcm0cfr77fl-lolcat-100.0.1/bin/lolcat
+
+$ cowsay hello | lolcat
+ _______ 
+< hello >
+ ------- 
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+$ exit
+exit
+$
+```
+インストールおよびインストールパッケージの動作確認無事完了。  
+
+
+以下の通り。
+```terminal
+$ ls -la
+total 32
+drwxr-xr-x   4 asakunotomohiro  staff    128  6月 18 23:36 .
+drwxr-xr-x@ 12 asakunotomohiro  staff    384  6月 18 23:39 ..
+-rw-r--r--   1 asakunotomohiro  staff    226  6月 18 23:36 shell.nix
+$ nix-shell
+unpacking 'https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/%2A.tar.gz' into the Git cache...
+
+$ cowsay hello | lolcat
+ _______ 
+< hello >
+ ------- 
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+$ exit
+exit
+$
+$ cd ~/Desktop	←☆nixシェルファイルが存在しないディレクトリに移動した。
+$ nix-shell	←☆コマンド失敗した。
+error: no argument specified and no 'shell.nix' or 'default.nix' file found in the working directory
+$
+```
+
+以下はシェルファイルに環境変数を設定した結果。
+```terminal
+$ cat -n shell.nix
+     1	let
+     2		nixpkgs = fetchTarball "https://github.com/NixOS/nixpkgs/tarball/nixos-24.05";
+     3		pkgs = import nixpkgs {
+     4						config = {};
+     5						overlays = [];
+     6					};
+     7	in
+     8	
+     9	pkgs.mkShellNoCC {
+    10		packages = with pkgs; [
+    11			cowsay
+    12			lolcat
+    13		];
+    14	
+    15		GREETING = "こんにちは, asakunotomohiroによるNix!";	←☆これの確認。
+    16	}
+$ nix-shell
+
+$ echo $GREETING
+こんにちは, asakunotomohiroによるNix!
+
+$ exit
+exit
+$
+```
+しかし、PS1などの特殊な環境変数は、これでは書き換えできない。  
+そのため、シェルフックという技を使うことで書き換え可能にする。  
+
+以下、シェルフックを使った結果。
+```terminal
+$ cat -n shell.nix
+     1	let
+     2		nixpkgs = fetchTarball "https://github.com/NixOS/nixpkgs/tarball/nixos-24.05";
+     3		pkgs = import nixpkgs {
+     4						config = {};
+     5						overlays = [];
+     6					};
+     7	in
+     8	
+     9	pkgs.mkShellNoCC {
+    10		packages = with pkgs; [
+    11			cowsay
+    12			lolcat
+    13		];
+    14	
+    15		GREETING = "こんにちは, asakunotomohiroによるNix!";
+    16		shellHook = ''
+    17			PS1="shell-asakunotomohiro >"
+    18		'';
+    19	}
+$ nix-shell
+shell-asakunotomohiro >echo $GREETING	←☆インタラクティブシェルにログインした結果のPS1。
+こんにちは, asakunotomohiroによるNix!
+shell-asakunotomohiro >cowsay hello | lolcat
+ _______ 
+< hello >
+ ------- 
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+shell-asakunotomohiro >exit
+exit
+$
+```
+綺麗に反映されている。  
+通常の環境変数で試していないが、失敗するのがわかっているのに、試す必要はないよね。  
+
+
+再現性に向けて：Nixpkgs# を固定するには、以下の通りだそうだ。  
+```shell
+{ pkgs ? import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/06278c77b5d162e62df170fec307e83f1812d94b.tar.gz") {}
+}:
+```
+どう言う意味？  
+
 
 <a name="nixFlakes"></a>
 ## Nixの[Flakes](https://nix.dev/concepts/flakes#what-are-flakes)。
