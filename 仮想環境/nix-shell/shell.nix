@@ -13,4 +13,7 @@ pkgs.mkShellNoCC {
 	];
 
 	GREETING = "こんにちは, asakunotomohiroによるNix!";
+	shellHook = ''
+		PS1="shell-asakunotomohiro >"
+	'';
 }

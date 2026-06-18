@@ -1998,6 +1998,48 @@ exit
 $
 ```
 しかし、PS1などの特殊な環境変数は、これでは書き換えできない。  
+そのため、シェルフックという技を使うことで書き換え可能にする。  
+
+以下、シェルフックを使った結果。
+```terminal
+$ cat -n shell.nix
+     1	let
+     2		nixpkgs = fetchTarball "https://github.com/NixOS/nixpkgs/tarball/nixos-24.05";
+     3		pkgs = import nixpkgs {
+     4						config = {};
+     5						overlays = [];
+     6					};
+     7	in
+     8	
+     9	pkgs.mkShellNoCC {
+    10		packages = with pkgs; [
+    11			cowsay
+    12			lolcat
+    13		];
+    14	
+    15		GREETING = "こんにちは, asakunotomohiroによるNix!";
+    16		shellHook = ''
+    17			PS1="shell-asakunotomohiro >"
+    18		'';
+    19	}
+$ nix-shell
+shell-asakunotomohiro >echo $GREETING	←☆インタラクティブシェルにログインした結果のPS1。
+こんにちは, asakunotomohiroによるNix!
+shell-asakunotomohiro >cowsay hello | lolcat
+ _______ 
+< hello >
+ ------- 
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+shell-asakunotomohiro >exit
+exit
+$
+```
+綺麗に反映されている。  
+通常の環境変数で試していないが、失敗するのがわかっているのに、試す必要はないよね。  
 
 
 <a name="nixFlakes"></a>
