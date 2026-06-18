@@ -2042,6 +2042,14 @@ $
 通常の環境変数で試していないが、失敗するのがわかっているのに、試す必要はないよね。  
 
 
+再現性に向けて：Nixpkgs# を固定するには、以下の通りだそうだ。  
+```shell
+{ pkgs ? import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/06278c77b5d162e62df170fec307e83f1812d94b.tar.gz") {}
+}:
+```
+どう言う意味？  
+
+
 <a name="nixFlakes"></a>
 ## Nixの[Flakes](https://nix.dev/concepts/flakes#what-are-flakes)。
 依存関係管理システムを表す。  
