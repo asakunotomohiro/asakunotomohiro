@@ -1659,6 +1659,26 @@ nix (Determinate Nix 3.21.0) 2.34.6
 $
 ```
 
+以下、利用端末情報の取得確認。
+```terminal
+$ nix-shell -p nix-info --run "nix-info -m"
+these 2 paths will be fetched (6.1 KiB download, 73.9 KiB unpacked):
+  /nix/store/k8y0gf0ahwba80y3i1dioxwybda07fp7-DarwinTools-1
+  /nix/store/f04hvey1ylrvhpdwqwertyhcvljf8s1j-nix-info
+copying path '/nix/store/k8y0gf0ahwba80y3i1dioxwybda07fp7-DarwinTools-1' from 'https://cache.nixos.org'...
+copying path '/nix/store/f04hvey1ylrvhpdwqwertyhcvljf8s1j-nix-info' from 'https://cache.nixos.org'...
+ - system: `"aarch64-darwin"`	←☆このダーウィンってどういう意味？
+ - host os: `Darwin 25.5.0, macOS 26.5.1`	←☆このダーウィンはOSのバージョンの事だよね。
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Determinate Nix 3.21.0) 2.34.6`
+ - nixpkgs: `/nix/store/kxyz3k5sdq5cs13sm9w109p5m9lyzh7x-source`
+
+$ echo $?
+0
+$
+```
+
 
 <a name="nixTutorialAdhocshell"></a>
 ### Nixの[アドホックシェル環境](https://nix.dev/tutorials/first-steps/ad-hoc-shell-environments) - チュートリアル。
