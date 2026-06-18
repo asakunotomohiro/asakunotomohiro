@@ -1963,6 +1963,10 @@ $ cowsay hello | lolcat
 $ exit
 exit
 $
+$ cd ~/Desktop	←☆nixシェルファイルが存在しないディレクトリに移動した。
+$ nix-shell	←☆コマンド失敗した。
+error: no argument specified and no 'shell.nix' or 'default.nix' file found in the working directory
+$
 ```
 
 
