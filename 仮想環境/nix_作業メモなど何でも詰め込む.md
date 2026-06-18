@@ -1700,6 +1700,21 @@ zsh: command not found: lolcat
 $
 ```
 
+以下、挨拶する牛コマンドの直接実行。
+```terminal
+$ nix-shell -p cowsay --run "cowsay Nix"
+
+ _____
+< Nix >
+ -----
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+$
+```
+
 
 <a name="nixFlakes"></a>
 ## Nixの[Flakes](https://nix.dev/concepts/flakes#what-are-flakes)。
