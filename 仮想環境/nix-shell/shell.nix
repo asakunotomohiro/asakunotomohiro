@@ -11,4 +11,6 @@ pkgs.mkShellNoCC {
 		cowsay
 		lolcat
 	];
+
+	GREETING = "こんにちは, asakunotomohiroによるNix!";
 }

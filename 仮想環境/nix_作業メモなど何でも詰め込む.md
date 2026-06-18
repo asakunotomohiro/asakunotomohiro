@@ -1969,6 +1969,35 @@ error: no argument specified and no 'shell.nix' or 'default.nix' file found in t
 $
 ```
 
+以下はシェルファイルに環境変数を設定した結果。
+```terminal
+$ cat -n shell.nix
+     1	let
+     2		nixpkgs = fetchTarball "https://github.com/NixOS/nixpkgs/tarball/nixos-24.05";
+     3		pkgs = import nixpkgs {
+     4						config = {};
+     5						overlays = [];
+     6					};
+     7	in
+     8	
+     9	pkgs.mkShellNoCC {
+    10		packages = with pkgs; [
+    11			cowsay
+    12			lolcat
+    13		];
+    14	
+    15		GREETING = "こんにちは, asakunotomohiroによるNix!";	←☆これの確認。
+    16	}
+$ nix-shell
+
+$ echo $GREETING
+こんにちは, asakunotomohiroによるNix!
+
+$ exit
+exit
+$
+```
+
 
 <a name="nixFlakes"></a>
 ## Nixの[Flakes](https://nix.dev/concepts/flakes#what-are-flakes)。
