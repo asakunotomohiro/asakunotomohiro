@@ -2106,15 +2106,39 @@ $
   float = 3.141;
   bool = true;
   null = null;
-  list = [ 1 "two" false ];
+  list = [ 1 "two" false ];	←☆スペース区切り。
   attribute-set = {
-    a = "hello";
+    a = "hello";	←☆属性名に引用符は不要。
     b = 2;
     c = 2.718;
     d = false;
   }; # comments are supported
 }
 ```
+
+
+<a name="nixTutorialLanguageFoundationsAssociativearray"></a>
+以下、属性セット(別名、連想配列・辞書・マップなど)の記述方法について。
+```terminal
+$ nix repl
+Nix (Determinate Nix 3.21.0) 2.34.6
+Type :? for help.
+warning: creating directory "/Users/test/.local/share/nix": Permission denied
+nix-repl> rec {
+        >   one = 3;	←☆3始まりの無名ハッシュ(上記にない用語を用いたが、とりあえず属性セットのこと)。
+        >   two = one + 2;
+        >   three = two * 2;
+        > }
+{	←☆順不同出力のようだ。
+  one = 3;
+  three = 10;
+  two = 5;
+}
+
+nix-repl> :q
+$
+```
+基本はPerl言語を基準にして表現したい(傲慢か？愚かか？)。  
 
 
 <a name="nixFlakes"></a>
