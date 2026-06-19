@@ -2055,6 +2055,12 @@ $
 公式ページでの基礎学習は、ある程度の多言語プログラミング知識を持っている前提だと思う。  
 熟練者であれば、最短30分間ほどの学習である程度使いこなせるようだが、そうでなければ2時間ほどが必要になるだろうとのこと。  
 
+* 目次。  
+  * [インタラクティブ評価](#nixTutorialLanguageFoundationsInteractive)。
+  * [Nixファイルの評価](#nixTutorialLanguageFoundationsEvaluationofNixfiles)。
+
+
+<a name="nixTutorialLanguageFoundationsInteractive"></a>
 以下、評価式実行結果。
 ```shell
 $ nix-shell	←☆このシェルでは評価式を実行できないようだ。
@@ -2081,6 +2087,18 @@ error: undefined variable 'exit'
              | ^
 
 
+$
+```
+
+
+<a name="nixTutorialLanguageFoundationsEvaluationofNixfiles"></a>
+以下、Nixファイルの評価実行結果。
+```shell
+$ echo 20260619 + 1 > evaluation.nix	←☆Nixファイル作成。
+$ cat evaluation.nix
+20260619 + 1
+$ nix-instantiate --eval evaluation.nix	←☆Nixファイルに対して評価実行。
+20260620
 $
 ```
 
