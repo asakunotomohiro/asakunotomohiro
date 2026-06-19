@@ -2058,29 +2058,23 @@ $
 * 目次。  
   * [インタラクティブ評価](#nixTutorialLanguageFoundationsInteractive)。
   * [Nixファイルの評価](#nixTutorialLanguageFoundationsEvaluationofNixfiles)。
+  * [変数](#nixTutorialLanguageFoundationsHandlingVariables)。
 
 
 <a name="nixTutorialLanguageFoundationsInteractive"></a>
 以下、評価式実行結果。
 ```shell
-$ nix-shell	←☆このシェルでは評価式を実行できないようだ。
-$ 1 + 5
-bash: 1: command not found
-$ 1+5
-bash: 1+5: command not found
-$ exit
-exit
-$ nix repl	←☆これが正解。
+$ nix repl
 Nix (Determinate Nix 3.21.0) 2.34.6
 Type :? for help.
 warning: creating directory "/Users/test/.local/share/nix": Permission denied
 nix-repl> 1 + 5
 6
 
-nix-repl> 1+5
+nix-repl> :p 1+5
 6
 
-nix-repl> exit	←☆仕方ないため、Ctrl+Dの組み合わせで抜け出た。
+nix-repl> exit	←☆仕方ないため、Ctrl+Dの組み合わせで抜け出た(他のも:qで抜け出せる)。
 error: undefined variable 'exit'
        at «string»:1:1:
             1| exit
@@ -2097,9 +2091,29 @@ $
 $ echo 20260619 + 1 > evaluation.nix	←☆Nixファイル作成。
 $ cat evaluation.nix
 20260619 + 1
-$ nix-instantiate --eval evaluation.nix	←☆Nixファイルに対して評価実行。
+$ nix-instantiate --eval --strict evaluation.nix	←☆Nixファイルに対して評価実行。
 20260620
 $
+```
+
+
+<a name="nixTutorialLanguageFoundationsHandlingVariables"></a>
+以下、Nix言語での変数について。
+```terminal
+{
+  string = "hello";
+  integer = 1;
+  float = 3.141;
+  bool = true;
+  null = null;
+  list = [ 1 "two" false ];
+  attribute-set = {
+    a = "hello";
+    b = 2;
+    c = 2.718;
+    d = false;
+  }; # comments are supported
+}
 ```
 
 
