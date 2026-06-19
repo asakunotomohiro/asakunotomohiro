@@ -2060,6 +2060,7 @@ $
   * [Nixファイルの評価](#nixTutorialLanguageFoundationsEvaluationofNixfiles)。  
   * [型](#nixTutorialLanguageFoundationsTypevalue)。  
   * [属性セット](#nixTutorialLanguageFoundationsAssociativearray)。  
+  * [属性利用](#nixTutorialLanguageFoundationsAttributeusage)。  
   * [変数](#nixTutorialLanguageFoundationsHandlingVariables)。  
 
 
@@ -2143,6 +2144,25 @@ $
 基本はPerl言語を基準にして表現したい(傲慢か？愚かか？)。  
 
 
+<a name="nixTutorialLanguageFoundationsAttributeusage"></a>
+以下、属性セットの利用方法について。
+```terminal
+$ nix repl
+Nix (Determinate Nix 3.21.0) 2.34.6
+Type :? for help.
+warning: creating directory "/Users/asakunotomohiro/.local/share/nix": Permission denied
+nix-repl> let
+        >   attrset = { a = { b = { c = 1; }; }; };
+        > in
+        > attrset.a.b.c
+1
+
+nix-repl> :q
+$
+```
+ピリオド記号で属性セットの属性名を繋ぐことで求めたい値を取得できる。  
+
+
 <a name="nixTutorialLanguageFoundationsHandlingVariables"></a>
 以下、Nix言語での変数について。
 ```terminal
@@ -2165,6 +2185,9 @@ error: undefined variable 'a'
 nix-repl> :q
 $
 ```
+> Only expressions within the let expression itself can access the newly declared names. The bindings have local scope.  
+
+どう言う意味？  
 
 
 <a name="nixFlakes"></a>
