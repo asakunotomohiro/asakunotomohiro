@@ -1879,7 +1879,7 @@ $
 ```
 
 <a name="nixTutorialPermanentshell"></a>
-### Nixの[永続環境](https://nix.dev/tutorials/first-steps/declarative-shell) - チュートリアル。
+#### Nixの[永続環境](https://nix.dev/tutorials/first-steps/declarative-shell) - チュートリアル。
 シェルファイルを作成して、シェルファイルに環境を書くことで永続するそうだ。  
 
 以下、nixシェルファイルの内容。
@@ -2048,6 +2048,41 @@ $
 }:
 ```
 どう言う意味？  
+
+
+<a name="nixTutorialLanguageFoundations"></a>
+### Nix言語の[基礎](https://nix.dev/tutorials/nix-language) - チュートリアル。
+公式ページでの基礎学習は、ある程度の多言語プログラミング知識を持っている前提だと思う。  
+熟練者であれば、最短30分間ほどの学習である程度使いこなせるようだが、そうでなければ2時間ほどが必要になるだろうとのこと。  
+
+以下、評価式実行結果。
+```shell
+$ nix-shell	←☆このシェルでは評価式を実行できないようだ。
+$ 1 + 5
+bash: 1: command not found
+$ 1+5
+bash: 1+5: command not found
+$ exit
+exit
+$ nix repl	←☆これが正解。
+Nix (Determinate Nix 3.21.0) 2.34.6
+Type :? for help.
+warning: creating directory "/Users/test/.local/share/nix": Permission denied
+nix-repl> 1 + 5
+6
+
+nix-repl> 1+5
+6
+
+nix-repl> exit	←☆仕方ないため、Ctrl+Dの組み合わせで抜け出た。
+error: undefined variable 'exit'
+       at «string»:1:1:
+            1| exit
+             | ^
+
+
+$
+```
 
 
 <a name="nixFlakes"></a>
