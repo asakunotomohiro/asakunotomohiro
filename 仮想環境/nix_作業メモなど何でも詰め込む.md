@@ -2056,9 +2056,11 @@ $
 熟練者であれば、最短30分間ほどの学習である程度使いこなせるようだが、そうでなければ2時間ほどが必要になるだろうとのこと。  
 
 * 目次。  
-  * [インタラクティブ評価](#nixTutorialLanguageFoundationsInteractive)。
-  * [Nixファイルの評価](#nixTutorialLanguageFoundationsEvaluationofNixfiles)。
-  * [変数](#nixTutorialLanguageFoundationsHandlingVariables)。
+  * [インタラクティブ評価](#nixTutorialLanguageFoundationsInteractive)。  
+  * [Nixファイルの評価](#nixTutorialLanguageFoundationsEvaluationofNixfiles)。  
+  * [型](#nixTutorialLanguageFoundationsTypevalue)。  
+  * [属性セット](#nixTutorialLanguageFoundationsAssociativearray)。  
+  * [変数](#nixTutorialLanguageFoundationsHandlingVariables)。  
 
 
 <a name="nixTutorialLanguageFoundationsInteractive"></a>
@@ -2067,7 +2069,7 @@ $
 $ nix repl
 Nix (Determinate Nix 3.21.0) 2.34.6
 Type :? for help.
-warning: creating directory "/Users/test/.local/share/nix": Permission denied
+warning: creating directory "/Users/asakunotomohiro/.local/share/nix": Permission denied
 nix-repl> 1 + 5
 6
 
@@ -2097,8 +2099,8 @@ $
 ```
 
 
-<a name="nixTutorialLanguageFoundationsHandlingVariables"></a>
-以下、Nix言語での変数について。
+<a name="nixTutorialLanguageFoundationsTypevalue"></a>
+以下、Nix言語での型(?)について。
 ```terminal
 {
   string = "hello";
@@ -2123,7 +2125,7 @@ $
 $ nix repl
 Nix (Determinate Nix 3.21.0) 2.34.6
 Type :? for help.
-warning: creating directory "/Users/test/.local/share/nix": Permission denied
+warning: creating directory "/Users/asakunotomohiro/.local/share/nix": Permission denied
 nix-repl> rec {
         >   one = 3;	←☆3始まりの無名ハッシュ(上記にない用語を用いたが、とりあえず属性セットのこと)。
         >   two = one + 2;
@@ -2139,6 +2141,30 @@ nix-repl> :q
 $
 ```
 基本はPerl言語を基準にして表現したい(傲慢か？愚かか？)。  
+
+
+<a name="nixTutorialLanguageFoundationsHandlingVariables"></a>
+以下、Nix言語での変数について。
+```terminal
+$ nix repl
+Nix (Determinate Nix 3.21.0) 2.34.6
+Type :? for help.
+warning: creating directory "/Users/asakunotomohiro/.local/share/nix": Permission denied
+nix-repl> let
+        >   a = 1;
+        > in
+        > a + a
+2
+
+nix-repl> a + a	←☆使いまわせないようだ。
+error: undefined variable 'a'
+       at «string»:1:1:
+            1| a + a
+             | ^
+
+nix-repl> :q
+$
+```
 
 
 <a name="nixFlakes"></a>
