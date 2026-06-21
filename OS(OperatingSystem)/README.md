@@ -4718,8 +4718,6 @@ Microsoft社が無償で[Outlook](https://www.microsoft.com/ja-jp/microsoft-365/
   * [利用アプリ](#grapheneoperatingsystemApl)  
 
 
-不満点：電源ボタンと音量調整ボタンの位置を逆にしてほしかった。  
-
 <a id="grapheneoperatingsystemSetting"></a>
 ### GrapheneOSへの設定
 
@@ -4748,6 +4746,11 @@ Microsoft社が無償で[Outlook](https://www.microsoft.com/ja-jp/microsoft-365/
     [e/OS](https://e.foundation/e-os/)や[unihertz携帯電話](https://www.unihertz.com/ja-jp/collections/titan-series)はモバイル通信可否を選択できるが、GrapheneOSはでkない。  
     常に通信するキンドルアプリを利用するのが恐ろしくなる(通信容量は1GBを上限にしたいと思って使っているからな)。  
     ※キーボード付きの携帯電話ほしかったのに、中国製品だから買わなかったんだよな・・・仕方ない。  
+
+* Google Pixel端末への不満点  
+  電源ボタンが音量大小ボタンの上にあること。  
+  押しづらい。  
+
 
 <details><summary>スターバックスコーヒアプリのログ</summary>
 
