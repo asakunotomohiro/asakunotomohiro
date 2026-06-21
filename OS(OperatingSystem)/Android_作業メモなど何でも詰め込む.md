@@ -567,7 +567,7 @@ $
 
 <a id="softwareAquamozcrimtitan"></a>
 ## [AquaMozc](https://play.google.com/store/apps/details?id=jp.gr.aqua.mozc)
-素晴らしいIMEだった(現在は[FUTO Keyboard](softwareFUTOkeyboard)を使う)。  
+素晴らしいIMEだった(現在は[FUTO Keyboard](#softwareFUTOkeyboard)を使う)。  
 ノーマルのAquaMozcはBlackBerry用だが、[Titan](https://play.google.com/store/apps/details?id=jp.gr.aqua.mozc.titan)もある。  
 
 > [!NOTE]
@@ -612,7 +612,12 @@ $
 [音声入力アプリ](./GrapheneOS_作業メモなど何でも詰め込む.md#grapheneOSaplManagerVoiceinputFutovoiceinput)との組み合わせように使っている。  
 西洋人作成品なためか、当然のように変換効率はよくない。  
 音声入力として使う場合は、誤変換が多く、使い物にならない。  
-しかし、ある程度オフラインで使えるため、重宝することだろう。  
+しかし、オフラインで使えるため重宝することだろう。  
+
+ということで、有料版を買った。  
+　　1,880円  
+　　1,500円  
+音声入力とキーボードどちらも(どっちがどっちの金額が忘れた)。  
 
 変換効率で言えば、[Gboard](https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin)だよな・・・。  
 
