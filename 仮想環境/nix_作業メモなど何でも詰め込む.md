@@ -14,6 +14,7 @@
 * 目次  
   * [nixの概要](#nixsummary)  
   * [Nixのインストール(Mac)](#nixinstall)  
+  * [nix-darwinのインストール(Mac)](#nixdarwininstall)  
 
 
 ---
@@ -2194,6 +2195,119 @@ $
 > Only expressions within the let expression itself can access the newly declared names. The bindings have local scope.  
 
 どう言う意味？  
+
+
+<a name="nixdarwininstall"></a>
+## nix-darwinのインストール(Mac)
+Mac端末を操作するための準備。  
+
+以下、インストール作業。
+```terminal
+$ pwd
+/Users/test
+$ mkdir -p ~/.config/nix-darwin
+$ cd ~/.config/nix-darwin    
+$ nix flake init -t nix-darwin
+wrote: "/Users/asakunotomohiro/.config/nix-darwin/flake.nix"
+$ ll
+total 8
+-rw-r--r--  1 asakunotomohiro  staff  1308  6月 25 23:21 flake.nix
+$
+$ cat -n flake.nix
+     1	{
+     2	  description = "Example nix-darwin system flake";
+     3	
+     4	  inputs = {
+     5	    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+     6	    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
+     7	    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+     8	  };
+     9	
+    10	  outputs = inputs@{ self, nix-darwin, nixpkgs }:
+    11	  let
+    12	    configuration = { pkgs, ... }: {
+    13	      # List packages installed in system profile. To search by name, run:
+    14	      # $ nix-env -qaP | grep wget
+    15	      environment.systemPackages =
+    16	        [ pkgs.vim
+    17	        ];
+    18	
+    19	      # Necessary for using flakes on this system.
+    20	      nix.settings.experimental-features = "nix-command flakes";
+    21	
+    22	      # Enable alternative shell support in nix-darwin.
+    23	      # programs.fish.enable = true;
+    24	
+    25	      # Set Git commit hash for darwin-version.
+    26	      system.configurationRevision = self.rev or self.dirtyRev or null;
+    27	
+    28	      # Used for backwards compatibility, please read the changelog before changing.
+    29	      # $ darwin-rebuild changelog
+    30	      system.stateVersion = 6;
+    31	
+    32	      # The platform the configuration will be used on.
+    33	      nixpkgs.hostPlatform = "aarch64-darwin";
+    34	    };
+    35	  in
+    36	  {
+    37	    # Build darwin flake using:
+    38	    # $ darwin-rebuild build --flake .#simple
+    39	    darwinConfigurations."simple" = nix-darwin.lib.darwinSystem {
+    40	      modules = [ configuration ];
+    41	    };
+    42	  };
+    43	}
+$
+$ scutil --get LocalHostName
+asakunotomohironoMacBook-Pro
+$ sed -i '' "s/simple/$(scutil --get LocalHostName)/" flake.nix
+$ cat -n flake.nix
+     1	{
+     2	  description = "Example nix-darwin system flake";
+     3	
+     4	  inputs = {
+     5	    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+     6	    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
+     7	    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+     8	  };
+     9	
+    10	  outputs = inputs@{ self, nix-darwin, nixpkgs }:
+    11	  let
+    12	    configuration = { pkgs, ... }: {
+    13	      # List packages installed in system profile. To search by name, run:
+    14	      # $ nix-env -qaP | grep wget
+    15	      environment.systemPackages =
+    16	        [ pkgs.vim
+    17	        ];
+    18	
+    19	      # Necessary for using flakes on this system.
+    20	      nix.settings.experimental-features = "nix-command flakes";
+    21	
+    22	      # Enable alternative shell support in nix-darwin.
+    23	      # programs.fish.enable = true;
+    24	
+    25	      # Set Git commit hash for darwin-version.
+    26	      system.configurationRevision = self.rev or self.dirtyRev or null;
+    27	
+    28	      # Used for backwards compatibility, please read the changelog before changing.
+    29	      # $ darwin-rebuild changelog
+    30	      system.stateVersion = 6;
+    31	
+    32	      # The platform the configuration will be used on.
+    33	      nixpkgs.hostPlatform = "aarch64-darwin";
+    34	    };
+    35	  in
+    36	  {
+    37	    # Build darwin flake using:
+    38	    # $ darwin-rebuild build --flake .#asakunotomohironoMacBook-Pro
+    39	    darwinConfigurations."asakunotomohironoMacBook-Pro" = nix-darwin.lib.darwinSystem {
+    40	      modules = [ configuration ];
+    41	    };
+    42	  };
+    43	}
+$
+```
+
 
 
 <a name="nixFlakes"></a>
