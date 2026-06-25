@@ -1879,7 +1879,7 @@ $
 ```
 
 <a name="nixTutorialPermanentshell"></a>
-### Nixの[永続環境](https://nix.dev/tutorials/first-steps/declarative-shell) - チュートリアル。
+#### Nixの[永続環境](https://nix.dev/tutorials/first-steps/declarative-shell) - チュートリアル。
 シェルファイルを作成して、シェルファイルに環境を書くことで永続するそうだ。  
 
 以下、nixシェルファイルの内容。
@@ -2047,6 +2047,152 @@ $
 { pkgs ? import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/06278c77b5d162e62df170fec307e83f1812d94b.tar.gz") {}
 }:
 ```
+どう言う意味？  
+
+
+<a name="nixTutorialLanguageFoundations"></a>
+### Nix言語の[基礎](https://nix.dev/tutorials/nix-language) - チュートリアル。
+公式ページでの基礎学習は、ある程度の多言語プログラミング知識を持っている前提だと思う。  
+熟練者であれば、最短30分間ほどの学習である程度使いこなせるようだが、そうでなければ2時間ほどが必要になるだろうとのこと。  
+
+* 目次。  
+  * [インタラクティブ評価](#nixTutorialLanguageFoundationsInteractive)。  
+  * [Nixファイルの評価](#nixTutorialLanguageFoundationsEvaluationofNixfiles)。  
+  * [型](#nixTutorialLanguageFoundationsTypevalue)。  
+  * [属性セット](#nixTutorialLanguageFoundationsAssociativearray)。  
+  * [属性利用](#nixTutorialLanguageFoundationsAttributeusage)。  
+  * [変数](#nixTutorialLanguageFoundationsHandlingVariables)。  
+
+
+<a name="nixTutorialLanguageFoundationsInteractive"></a>
+<https://nix.dev/tutorials/nix-language#how-to-run-the-examples>  
+以下、評価式実行結果。
+```shell
+$ nix repl
+Nix (Determinate Nix 3.21.0) 2.34.6
+Type :? for help.
+warning: creating directory "/Users/asakunotomohiro/.local/share/nix": Permission denied
+nix-repl> 1 + 5
+6
+
+nix-repl> :p 1+5
+6
+
+nix-repl> exit	←☆仕方ないため、Ctrl+Dの組み合わせで抜け出た(他のも:qで抜け出せる)。
+error: undefined variable 'exit'
+       at «string»:1:1:
+            1| exit
+             | ^
+
+
+$
+```
+
+
+<a name="nixTutorialLanguageFoundationsEvaluationofNixfiles"></a>
+<https://nix.dev/tutorials/nix-language#evaluating-nix-files>  
+以下、Nixファイルの評価実行結果。
+```shell
+$ echo 20260619 + 1 > evaluation.nix	←☆Nixファイル作成。
+$ cat evaluation.nix
+20260619 + 1
+$ nix-instantiate --eval --strict evaluation.nix	←☆Nixファイルに対して評価実行。
+20260620
+$
+```
+
+
+<a name="nixTutorialLanguageFoundationsTypevalue"></a>
+<https://nix.dev/tutorials/nix-language#attribute-set>  
+以下、Nix言語での型(?)について。
+```terminal
+{
+  string = "hello";
+  integer = 1;
+  float = 3.141;
+  bool = true;
+  null = null;
+  list = [ 1 "two" false ];	←☆スペース区切り。
+  attribute-set = {
+    a = "hello";	←☆属性名に引用符は不要。
+    b = 2;
+    c = 2.718;
+    d = false;
+  }; # comments are supported
+}
+```
+
+
+<a name="nixTutorialLanguageFoundationsAssociativearray"></a>
+<https://nix.dev/tutorials/nix-language#attribute-access>  
+以下、属性セット(別名、連想配列・辞書・マップなど)の記述方法について。
+```terminal
+$ nix repl
+Nix (Determinate Nix 3.21.0) 2.34.6
+Type :? for help.
+warning: creating directory "/Users/asakunotomohiro/.local/share/nix": Permission denied
+nix-repl> rec {
+        >   one = 3;	←☆3始まりの無名ハッシュ(上記にない用語を用いたが、とりあえず属性セットのこと)。
+        >   two = one + 2;
+        >   three = two * 2;
+        > }
+{	←☆順不同出力のようだ。
+  one = 3;
+  three = 10;
+  two = 5;
+}
+
+nix-repl> :q
+$
+```
+基本はPerl言語を基準にして表現したい(傲慢か？愚かか？)。  
+
+
+<a name="nixTutorialLanguageFoundationsAttributeusage"></a>
+<https://nix.dev/tutorials/nix-language#attribute-access>  
+以下、属性セットの利用方法について。
+```terminal
+$ nix repl
+Nix (Determinate Nix 3.21.0) 2.34.6
+Type :? for help.
+warning: creating directory "/Users/asakunotomohiro/.local/share/nix": Permission denied
+nix-repl> let
+        >   attrset = { a = { b = { c = 1; }; }; };
+        > in
+        > attrset.a.b.c
+1
+
+nix-repl> :q
+$
+```
+ピリオド記号で属性セットの属性名を繋ぐことで求めたい値を取得できる。  
+
+
+<a name="nixTutorialLanguageFoundationsHandlingVariables"></a>
+<https://nix.dev/tutorials/nix-language#let-in>  
+以下、Nix言語での変数について。
+```terminal
+$ nix repl
+Nix (Determinate Nix 3.21.0) 2.34.6
+Type :? for help.
+warning: creating directory "/Users/asakunotomohiro/.local/share/nix": Permission denied
+nix-repl> let
+        >   a = 1;
+        > in
+        > a + a
+2
+
+nix-repl> a + a	←☆使いまわせないようだ。
+error: undefined variable 'a'
+       at «string»:1:1:
+            1| a + a
+             | ^
+
+nix-repl> :q
+$
+```
+> Only expressions within the let expression itself can access the newly declared names. The bindings have local scope.  
+
 どう言う意味？  
 
 
