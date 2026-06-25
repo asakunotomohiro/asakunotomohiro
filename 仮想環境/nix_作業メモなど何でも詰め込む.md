@@ -2065,6 +2065,7 @@ $
 
 
 <a name="nixTutorialLanguageFoundationsInteractive"></a>
+<https://nix.dev/tutorials/nix-language#how-to-run-the-examples>  
 以下、評価式実行結果。
 ```shell
 $ nix repl
@@ -2089,6 +2090,7 @@ $
 
 
 <a name="nixTutorialLanguageFoundationsEvaluationofNixfiles"></a>
+<https://nix.dev/tutorials/nix-language#evaluating-nix-files>  
 以下、Nixファイルの評価実行結果。
 ```shell
 $ echo 20260619 + 1 > evaluation.nix	←☆Nixファイル作成。
@@ -2101,6 +2103,7 @@ $
 
 
 <a name="nixTutorialLanguageFoundationsTypevalue"></a>
+<https://nix.dev/tutorials/nix-language#attribute-set>  
 以下、Nix言語での型(?)について。
 ```terminal
 {
@@ -2121,6 +2124,7 @@ $
 
 
 <a name="nixTutorialLanguageFoundationsAssociativearray"></a>
+<https://nix.dev/tutorials/nix-language#attribute-access>  
 以下、属性セット(別名、連想配列・辞書・マップなど)の記述方法について。
 ```terminal
 $ nix repl
@@ -2145,6 +2149,7 @@ $
 
 
 <a name="nixTutorialLanguageFoundationsAttributeusage"></a>
+<https://nix.dev/tutorials/nix-language#attribute-access>  
 以下、属性セットの利用方法について。
 ```terminal
 $ nix repl
@@ -2164,6 +2169,7 @@ $
 
 
 <a name="nixTutorialLanguageFoundationsHandlingVariables"></a>
+<https://nix.dev/tutorials/nix-language#let-in>  
 以下、Nix言語での変数について。
 ```terminal
 $ nix repl
