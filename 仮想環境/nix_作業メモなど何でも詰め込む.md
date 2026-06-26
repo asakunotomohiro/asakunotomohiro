@@ -2587,6 +2587,70 @@ sudo: darwin-rebuild: command not found
 $
 ```
 反映されないどころか、そもそもコマンドを認識していないぞ。  
+これは、`sudo`コマンドゆえの失敗のようだ。  
+
+以下、ファイル内容を変更してリビルド実行。
+```terminal
+$ sudo nix run nix-darwin#darwin-rebuild -- switch --flake ~/.config/nix-darwin	←☆リビルドコマンド。
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+[4 built, 18 copied (256.3 MiB), 47.8 MiB DL]setting up /Applications/Nix Apps...
+setting up pam...
+applying patches...
+setting up /etc...
+setting up launchd services...
+configuring networking...
+configuring application firewall...
+configuring power...
+setting up /Library/Fonts/Nix Fonts...
+setting nvram variables...
+$ echo $?
+0
+$ cat -n flake.nix	←☆ここに貼り付ける時に、余計なコメント行削除。
+     1	{
+     2	  description = "Example nix-darwin system flake";
+     3	
+     4	  inputs = {
+     5	    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+     6	    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
+     7	    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+     8	  };
+     9	
+    10	  outputs = inputs@{ self, nix-darwin, nixpkgs }:
+    11	  let
+    12	    configuration = { pkgs, ... }: {
+    13	      nix.enable = false;
+    14	
+    17	      environment.systemPackages =
+    18	        [
+    19				pkgs.vim
+    20				pkgs.neovim	←☆今回追加。
+    21				pkgs.go	←☆今回追加。
+    22	        ];
+    23	
+    25	      nix.settings.experimental-features = "nix-command flakes";
+    26	
+    31	      system.configurationRevision = self.rev or self.dirtyRev or null;
+    32	
+    35	      system.stateVersion = 6;
+    36	
+    38	      nixpkgs.hostPlatform = "aarch64-darwin";
+    39	    };
+    40	  in
+    41	  {
+    44	    darwinConfigurations."asakunotomohiro" = nix-darwin.lib.darwinSystem {
+    45	      modules = [ configuration ];
+    46	    };
+    47	  };
+    48	}
+$ go --version
+zsh: command not found: go
+$ nvim --version
+zsh: command not found: nvim
+$
+```
+で、インストールに成功したようだが、なぜかコマンドが存在しない。  
+どういうこと？  
 
 
 <a name="nixFlakes"></a>
