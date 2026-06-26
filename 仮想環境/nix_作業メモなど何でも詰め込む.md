@@ -2473,7 +2473,7 @@ $ cat -n flake.nix
     10	  outputs = inputs@{ self, nix-darwin, nixpkgs }:
     11	  let
     12	    configuration = { pkgs, ... }: {
-    13	      nix.enable = false;
+    13	      nix.enable = false;	←☆今回これを追加した。
     14	
     15	      # List packages installed in system profile. To search by name, run:
     16	      # $ nix-env -qaP | grep wget
@@ -2508,7 +2508,7 @@ $ cat -n flake.nix
     45	}
 $ nix run nix-darwin -- switch --flake ~/.config/nix-darwin
 /nix/store/8ngv02wsh1kq67sl31ni08k24v2w52z4-darwin-rebuild/bin/darwin-rebuild: system activation must now be run as root
-$ sudo nix run nix-darwin -- switch --flake ~/.config/nix-darwin
+$ sudo nix run nix-darwin -- switch --flake ~/.config/nix-darwin	←☆初回実行のみ(今後のファイル内容変更時には不要コマンド)。
 warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
 building the system configuration...
 [10 built, 0.0 KiB DL]fixing permissions on /etc/synthetic.conf...
@@ -2579,6 +2579,14 @@ $ echo $?
 0
 $
 ```
+
+上記のコマンドは初回のみだが、2回目以降は、以下の作業をするだけでファイル内容変更が反映される。
+```terminal
+$ sudo darwin-rebuild switch --flake ~/.config/nix-darwin
+sudo: darwin-rebuild: command not found
+$
+```
+反映されないどころか、そもそもコマンドを認識していないぞ。  
 
 
 <a name="nixFlakes"></a>
