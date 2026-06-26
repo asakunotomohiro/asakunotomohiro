@@ -2452,8 +2452,133 @@ functionality that relies on managing the Nix installation, like the
 will be unavailable.
 $
 ```
+エラーになる原因が書いてあったわ。  
 
 </details>
+
+以下、インストール作業。
+```terminal
+$ scutil --get LocalHostName
+asakunotomohironoMacBook-Pro
+$ cat -n flake.nix
+     1	{
+     2	  description = "Example nix-darwin system flake";
+     3	
+     4	  inputs = {
+     5	    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+     6	    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
+     7	    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+     8	  };
+     9	
+    10	  outputs = inputs@{ self, nix-darwin, nixpkgs }:
+    11	  let
+    12	    configuration = { pkgs, ... }: {
+    13	      nix.enable = false;
+    14	
+    15	      # List packages installed in system profile. To search by name, run:
+    16	      # $ nix-env -qaP | grep wget
+    17	      environment.systemPackages =
+    18	        [ pkgs.vim
+    19	        ];
+    20	
+    21	      # Necessary for using flakes on this system.
+    22	      nix.settings.experimental-features = "nix-command flakes";
+    23	
+    24	      # Enable alternative shell support in nix-darwin.
+    25	      # programs.fish.enable = true;
+    26	
+    27	      # Set Git commit hash for darwin-version.
+    28	      system.configurationRevision = self.rev or self.dirtyRev or null;
+    29	
+    30	      # Used for backwards compatibility, please read the changelog before changing.
+    31	      # $ darwin-rebuild changelog
+    32	      system.stateVersion = 6;
+    33	
+    34	      # The platform the configuration will be used on.
+    35	      nixpkgs.hostPlatform = "aarch64-darwin";
+    36	    };
+    37	  in
+    38	  {
+    39	    # Build darwin flake using:
+    40	    # $ darwin-rebuild build --flake .#asakunotomohironoMacBook-Pro
+    41	    darwinConfigurations."asakunotomohironoMacBook-Pro" = nix-darwin.lib.darwinSystem {
+    42	      modules = [ configuration ];
+    43	    };
+    44	  };
+    45	}
+$ nix run nix-darwin -- switch --flake ~/.config/nix-darwin
+/nix/store/8ngv02wsh1kq67sl31ni08k24v2w52z4-darwin-rebuild/bin/darwin-rebuild: system activation must now be run as root
+$ sudo nix run nix-darwin -- switch --flake ~/.config/nix-darwin
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+[10 built, 0.0 KiB DL]fixing permissions on /etc/synthetic.conf...
+setting up /run via /etc/synthetic.conf...
+setting up /Applications/Nix Apps...
+setting up pam...
+applying patches...
+Generating public/private rsa key pair.
+Your identification has been saved in /etc/ssh/ssh_host_rsa_key
+Your public key has been saved in /etc/ssh/ssh_host_rsa_key.pub
+The key fingerprint is:
+SHA256:3q7UlRa+9tACfbJZ/xwiNP8LjlbeUm9DJJdPcbqwqYY
+The key's randomart image is:
++---[RSA 3072]----+
+|           . +..+|
+|         .  o. +.|
+|        . oo=.o  |
+|         ..OoB.o.|
+|        S =.Oo=o=|
+|       . + B.*oB+|
+|        E * = +.+|
+|       . o o   . |
+|        ...      |
++----[SHA256]-----+
+Generating public/private ecdsa key pair.
+Your identification has been saved in /etc/ssh/ssh_host_ecdsa_key
+Your public key has been saved in /etc/ssh/ssh_host_ecdsa_key.pub
+The key fingerprint is:
+SHA256:9DqpJMN8LQqaBaQVaWn3QQhgLkaMFOyinlAf3eieQng
+The key's randomart image is:
++---[ECDSA 256]---+
+|**++ o.          |
+|=o=.o .          |
+|+*.. + o.        |
+|*+. . o...       |
+|=. o o  S .      |
+|o...E... o       |
+|o +o=.+.=        |
+| * ..*oo .       |
+|o   ...          |
++----[SHA256]-----+
+Generating public/private ed25519 key pair.
+Your identification has been saved in /etc/ssh/ssh_host_ed25519_key
+Your public key has been saved in /etc/ssh/ssh_host_ed25519_key.pub
+The key fingerprint is:
+SHA256:PZiynCZeV0rUa1VR6T017MCA26U9VwxOJKO3xCY2MTU
+The key's randomart image is:
++--[ED25519 256]--+
+|          . .=OEo|
+|         . . *o**|
+|        . + O.*++|
+|       o = o ===.|
+|      = S o   =o.|
+|     = o + .   . |
+|    . B +        |
+|   . o .         |
+|    .            |
++----[SHA256]-----+
+setting up /etc...
+setting up launchd services...
+creating service org.nixos.activate-system
+configuring networking...
+configuring application firewall...
+configuring power...
+setting up /Library/Fonts/Nix Fonts...
+setting nvram variables...
+$ echo $?
+0
+$
+```
 
 
 <a name="nixFlakes"></a>
