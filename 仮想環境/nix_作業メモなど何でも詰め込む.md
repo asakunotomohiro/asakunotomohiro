@@ -2199,15 +2199,16 @@ $
 
 <a name="nixdarwininstall"></a>
 ## nix-darwinのインストール(Mac)
-Mac端末を操作するための準備。  
+<https://github.com/nix-darwin/nix-darwin#getting-started>  
+Mac端末を操作するための作業。  
 
-以下、インストール作業。
+以下、インストール準備。
 ```terminal
 $ pwd
-/Users/test
+/Users/asakunotomohiro
 $ mkdir -p ~/.config/nix-darwin
-$ cd ~/.config/nix-darwin    
-$ nix flake init -t nix-darwin
+$ cd ~/.config/nix-darwin
+$ nix flake init -t nix-darwin	←☆初期化(ファイル生成)。最新版の使用？それとも不安定版？
 wrote: "/Users/asakunotomohiro/.config/nix-darwin/flake.nix"
 $ ll
 total 8
@@ -2258,9 +2259,9 @@ $ cat -n flake.nix
     42	  };
     43	}
 $
-$ scutil --get LocalHostName
+$ scutil --get LocalHostName	←☆端末名の確認。
 asakunotomohironoMacBook-Pro
-$ sed -i '' "s/simple/$(scutil --get LocalHostName)/" flake.nix
+$ sed -i '' "s/simple/$(scutil --get LocalHostName)/" flake.nix	←☆用意された名前から端末名に書き換える。
 $ cat -n flake.nix
      1	{
      2	  description = "Example nix-darwin system flake";
@@ -2300,7 +2301,7 @@ $ cat -n flake.nix
     36	  {
     37	    # Build darwin flake using:
     38	    # $ darwin-rebuild build --flake .#asakunotomohironoMacBook-Pro
-    39	    darwinConfigurations."asakunotomohironoMacBook-Pro" = nix-darwin.lib.darwinSystem {
+    39	    darwinConfigurations."asakunotomohironoMacBook-Pro" = nix-darwin.lib.darwinSystem {	←☆ここを書き換えた。
     40	      modules = [ configuration ];
     41	    };
     42	  };
@@ -2308,6 +2309,43 @@ $ cat -n flake.nix
 $
 ```
 
+以下、インストール作業失敗。
+```terminal
+$ pwd
+/Users/asakunotomohiro/.config/nix-darwin
+$ sudo nix run nix-darwin -- switch --flake ~/.config/nix-darwin
+Password:
+Sorry, try again.
+Password:
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+warning: creating lock file "/Users/asakunotomohiro/.config/nix-darwin/flake.lock": 
+• Added input 'nix-darwin':
+    'github:nix-darwin/nix-darwin/a1fa429' (2026-06-18)
+• Added input 'nix-darwin/nixpkgs':
+    follows 'nixpkgs'
+• Added input 'nixpkgs':
+    'github:NixOS/nixpkgs/89570f2' (2026-06-23)
+[47 built, 69 copied (223.2 MiB), 87.8 MiB DL]error: Determinate detected, aborting activation
+Determinate uses its own daemon to manage the Nix installation that
+conflicts with nix-darwin’s native Nix management.
+
+To turn off nix-darwin’s management of the Nix installation, set:
+
+    nix.enable = false;
+
+This will allow you to use nix-darwin with Determinate. Some nix-darwin
+functionality that relies on managing the Nix installation, like the
+`nix.*` options to adjust Nix settings or configure a Linux builder,
+will be unavailable.
+$ echo $?
+2
+$ ll
+total 16
+-rw-r--r--  1 root             staff  1131  6月 26 15:28 flake.lock
+-rw-r--r--  1 asakunotomohiro  staff  1432  6月 25 23:36 flake.nix
+$
+```
 
 
 <a name="nixFlakes"></a>
