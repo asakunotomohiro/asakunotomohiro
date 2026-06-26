@@ -2309,13 +2309,13 @@ $ cat -n flake.nix
 $
 ```
 
+<details><summary>インストール作業失敗(第1弾)。</summary>
+
 以下、インストール作業失敗。
 ```terminal
 $ pwd
 /Users/asakunotomohiro/.config/nix-darwin
 $ sudo nix run nix-darwin -- switch --flake ~/.config/nix-darwin
-Password:
-Sorry, try again.
 Password:
 warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
 building the system configuration...
@@ -2346,6 +2346,85 @@ total 16
 -rw-r--r--  1 asakunotomohiro  staff  1432  6月 25 23:36 flake.nix
 $
 ```
+管理者権限(`sudo`)でも同様の失敗が発生する。  
+
+</details>
+
+システム設定-->一般-->情報-->コンピュータ名  
+ここを修正する必要があるのだろう。  
+
+<details><summary>インストール作業失敗(第2弾)。</summary>
+
+以下、インストール作業失敗。
+```terminal
+$ scutil --get LocalHostName
+nixTestNotebook
+$ cat -n flake.nix
+     1	{
+     2	  description = "Example nix-darwin system flake";
+     3	
+     4	  inputs = {
+     5	    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+     6	    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
+     7	    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+     8	  };
+     9	
+    10	  outputs = inputs@{ self, nix-darwin, nixpkgs }:
+    11	  let
+    12	    configuration = { pkgs, ... }: {
+    13	      # List packages installed in system profile. To search by name, run:
+    14	      # $ nix-env -qaP | grep wget
+    15	      environment.systemPackages =
+    16	        [ pkgs.vim
+    17	        ];
+    18	
+    19	      # Necessary for using flakes on this system.
+    20	      nix.settings.experimental-features = "nix-command flakes";
+    21	
+    22	      # Enable alternative shell support in nix-darwin.
+    23	      # programs.fish.enable = true;
+    24	
+    25	      # Set Git commit hash for darwin-version.
+    26	      system.configurationRevision = self.rev or self.dirtyRev or null;
+    27	
+    28	      # Used for backwards compatibility, please read the changelog before changing.
+    29	      # $ darwin-rebuild changelog
+    30	      system.stateVersion = 6;
+    31	
+    32	      # The platform the configuration will be used on.
+    33	      nixpkgs.hostPlatform = "aarch64-darwin";
+    34	    };
+    35	  in
+    36	  {
+    37	    # Build darwin flake using:
+    38	    # $ darwin-rebuild build --flake .#asakunotomohironoMacBook-Pro
+    39	    darwinConfigurations."asakunotomohironoMacBook-Pro" = nix-darwin.lib.darwinSystem {
+    40	      modules = [ configuration ];
+    41	    };
+    42	  };
+    43	}
+$ nix run nix-darwin -- switch --flake ~/.config/nix-darwin     
+/nix/store/8ngv02wsh1kq67sl31ni08k24v2w52z4-darwin-rebuild/bin/darwin-rebuild: system activation must now be run as root
+$ sudo nix run nix-darwin -- switch --flake ~/.config/nix-darwin
+Password:
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+error: Determinate detected, aborting activation
+Determinate uses its own daemon to manage the Nix installation that
+conflicts with nix-darwin’s native Nix management.
+
+To turn off nix-darwin’s management of the Nix installation, set:
+
+    nix.enable = false;
+
+This will allow you to use nix-darwin with Determinate. Some nix-darwin
+functionality that relies on managing the Nix installation, like the
+`nix.*` options to adjust Nix settings or configure a Linux builder,
+will be unavailable.
+$
+```
+
+</details>
 
 
 <a name="nixFlakes"></a>
