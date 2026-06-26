@@ -2358,7 +2358,7 @@ $
 以下、インストール作業失敗。
 ```terminal
 $ scutil --get LocalHostName
-nixTestNotebook
+asakunotomohironoMacBook-Pro
 $ cat -n flake.nix
      1	{
      2	  description = "Example nix-darwin system flake";
@@ -2403,7 +2403,36 @@ $ cat -n flake.nix
     41	    };
     42	  };
     43	}
-$ nix run nix-darwin -- switch --flake ~/.config/nix-darwin     
+$ nix run nix-darwin -- switch --flake ~/.config/nix-darwin
+/nix/store/8ngv02wsh1kq67sl31ni08k24v2w52z4-darwin-rebuild/bin/darwin-rebuild: system activation must now be run as root
+$ sudo nix run nix-darwin -- switch --flake ~/.config/nix-darwin
+Password:
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+error: Determinate detected, aborting activation
+Determinate uses its own daemon to manage the Nix installation that
+conflicts with nix-darwin’s native Nix management.
+
+To turn off nix-darwin’s management of the Nix installation, set:
+
+    nix.enable = false;
+
+This will allow you to use nix-darwin with Determinate. Some nix-darwin
+functionality that relies on managing the Nix installation, like the
+`nix.*` options to adjust Nix settings or configure a Linux builder,
+will be unavailable.
+$
+```
+
+</details>
+
+<details><summary>インストール作業失敗(第3弾)。</summary>
+
+以下、インストール作業失敗。
+```terminal
+$ scutil --get LocalHostName
+asakunotomohiro
+$ nix run nix-darwin -- switch --flake ~/.config/nix-darwin
 /nix/store/8ngv02wsh1kq67sl31ni08k24v2w52z4-darwin-rebuild/bin/darwin-rebuild: system activation must now be run as root
 $ sudo nix run nix-darwin -- switch --flake ~/.config/nix-darwin
 Password:
