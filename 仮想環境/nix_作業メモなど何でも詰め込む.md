@@ -2681,6 +2681,47 @@ Build type: Release
 LuaJIT 2.1.1774638290
 Run "nvim -V1 -v" for more info
 $
+$ ll /run/current-system/sw/bin
+total 0
+lrwxr-xr-x  1 root  wheel  75  1月  1  1970 bash@ -> /nix/store/jmww9gmmd1h1wjhlw4adcfnb2xkbab1w-bash-interactive-5.3p9/bin/bash
+lrwxr-xr-x  1 root  wheel  78  1月  1  1970 bashbug@ -> /nix/store/jmww9gmmd1h1wjhlw4adcfnb2xkbab1w-bash-interactive-5.3p9/bin/bashbug
+lrwxr-xr-x  1 root  wheel  71  1月  1  1970 darwin-help@ -> /nix/store/2wnbgnzzz4frd7c0blgzhqs83jb80p0c-darwin-help/bin/darwin-help
+lrwxr-xr-x  1 root  wheel  75  1月  1  1970 darwin-option@ -> /nix/store/bblxh4qk96rb8632xwarzi6rdpsch4wb-darwin-option/bin/darwin-option
+lrwxr-xr-x  1 root  wheel  77  1月  1  1970 darwin-rebuild@ -> /nix/store/2shx8z57scjs1nkfrvcla6r7rg0900qv-darwin-rebuild/bin/darwin-rebuild
+lrwxr-xr-x  1 root  wheel  85  1月  1  1970 darwin-uninstaller@ -> /nix/store/rpfr6b66xz4fay2f17q0y4yy20hhwmab-darwin-uninstaller/bin/darwin-uninstaller
+lrwxr-xr-x  1 root  wheel  77  1月  1  1970 darwin-version@ -> /nix/store/qbh13xrbhr151qf4lkhq4g00gwf51cyv-darwin-version/bin/darwin-version
+lrwxr-xr-x  1 root  wheel  63  1月  1  1970 ex@ -> /nix/store/6vbkykg92w603c0sw3mkk7p7mfaawbns-vim-9.2.0389/bin/ex
+lrwxr-xr-x  1 root  wheel  60  1月  1  1970 go@ -> /nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/bin/go
+lrwxr-xr-x  1 root  wheel  63  1月  1  1970 gofmt@ -> /nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/bin/gofmt
+lrwxr-xr-x  1 root  wheel  76  1月  1  1970 info@ -> /nix/store/11z79l6269mwnhzjycv4wwsm2lpcnz92-texinfo-interactive-7.2/bin/info
+lrwxr-xr-x  1 root  wheel  84  1月  1  1970 install-info@ -> /nix/store/11z79l6269mwnhzjycv4wwsm2lpcnz92-texinfo-interactive-7.2/bin/install-info
+lrwxr-xr-x  1 root  wheel  80  1月  1  1970 makeinfo@ -> /nix/store/11z79l6269mwnhzjycv4wwsm2lpcnz92-texinfo-interactive-7.2/bin/makeinfo
+lrwxr-xr-x  1 root  wheel  66  1月  1  1970 nvim@ -> /nix/store/wgnzpbvw1kphpab63xj7bzgg4l3k41d2-neovim-0.12.3/bin/nvim
+lrwxr-xr-x  1 root  wheel  83  1月  1  1970 pdftexi2dvi@ -> /nix/store/11z79l6269mwnhzjycv4wwsm2lpcnz92-texinfo-interactive-7.2/bin/pdftexi2dvi
+lrwxr-xr-x  1 root  wheel  80  1月  1  1970 pod2texi@ -> /nix/store/11z79l6269mwnhzjycv4wwsm2lpcnz92-texinfo-interactive-7.2/bin/pod2texi
+lrwxr-xr-x  1 root  wheel  66  1月  1  1970 rview@ -> /nix/store/6vbkykg92w603c0sw3mkk7p7mfaawbns-vim-9.2.0389/bin/rview
+lrwxr-xr-x  1 root  wheel  65  1月  1  1970 rvim@ -> /nix/store/6vbkykg92w603c0sw3mkk7p7mfaawbns-vim-9.2.0389/bin/rvim
+lrwxr-xr-x  1 root  wheel  73  1月  1  1970 sh@ -> /nix/store/jmww9gmmd1h1wjhlw4adcfnb2xkbab1w-bash-interactive-5.3p9/bin/sh
+lrwxr-xr-x  1 root  wheel  80  1月  1  1970 texi2any@ -> /nix/store/11z79l6269mwnhzjycv4wwsm2lpcnz92-texinfo-interactive-7.2/bin/texi2any
+lrwxr-xr-x  1 root  wheel  80  1月  1  1970 texi2dvi@ -> /nix/store/11z79l6269mwnhzjycv4wwsm2lpcnz92-texinfo-interactive-7.2/bin/texi2dvi
+lrwxr-xr-x  1 root  wheel  80  1月  1  1970 texi2pdf@ -> /nix/store/11z79l6269mwnhzjycv4wwsm2lpcnz92-texinfo-interactive-7.2/bin/texi2pdf
+lrwxr-xr-x  1 root  wheel  80  1月  1  1970 texindex@ -> /nix/store/11z79l6269mwnhzjycv4wwsm2lpcnz92-texinfo-interactive-7.2/bin/texindex
+lrwxr-xr-x  1 root  wheel  63  1月  1  1970 vi@ -> /nix/store/6vbkykg92w603c0sw3mkk7p7mfaawbns-vim-9.2.0389/bin/vi
+lrwxr-xr-x  1 root  wheel  65  1月  1  1970 view@ -> /nix/store/6vbkykg92w603c0sw3mkk7p7mfaawbns-vim-9.2.0389/bin/view
+lrwxr-xr-x  1 root  wheel  64  1月  1  1970 vim@ -> /nix/store/6vbkykg92w603c0sw3mkk7p7mfaawbns-vim-9.2.0389/bin/vim
+lrwxr-xr-x  1 root  wheel  68  1月  1  1970 vimdiff@ -> /nix/store/6vbkykg92w603c0sw3mkk7p7mfaawbns-vim-9.2.0389/bin/vimdiff
+lrwxr-xr-x  1 root  wheel  69  1月  1  1970 vimtutor@ -> /nix/store/6vbkykg92w603c0sw3mkk7p7mfaawbns-vim-9.2.0389/bin/vimtutor
+lrwxr-xr-x  1 root  wheel  68  1月  1  1970 xxd@ -> /nix/store/9iv8rc5y9i1xb59630q4vd9091imvrm3-vim-9.2.0389-xxd/bin/xxd
+lrwxr-xr-x  1 root  wheel  61  1月  1  1970 zsh@ -> /nix/store/5qjgn064c7krl34ncilmyh45x2wvcn2m-zsh-5.9.1/bin/zsh
+$
+```
+
+とりあえず、緊急Path指定により、コマンド単体で動作可能にする。
+```terminal
+$ export PATH=/run/current-system/sw/bin:$PATH
+$ which darwin-rebuild
+/run/current-system/sw/bin/darwin-rebuild
+$
 ```
 
 
