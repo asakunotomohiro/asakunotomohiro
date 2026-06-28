@@ -1,0 +1,20 @@
+~/.config/nix-darwin/
+
+├── flake.nix
+├── flake.lock
+
+├── darwin-configuration.nix
+│
+├── home.nix
+│
+├── modules/
+│   ├── homebrew.nix
+│   ├── fonts.nix
+│   ├── system.nix
+│   └── security.nix
+│
+└── home/
+    ├── git.nix
+    ├── zsh.nix
+    ├── nvim.nix
+    └── tmux.nix
