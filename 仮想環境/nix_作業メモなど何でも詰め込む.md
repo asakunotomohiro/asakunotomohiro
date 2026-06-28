@@ -2589,6 +2589,23 @@ $
 反映されないどころか、そもそもコマンドを認識していないぞ。  
 これは、`sudo`コマンドゆえの失敗のようだ。  
 
+上記のコマンドは初回のみだが、2回目以降は、以下の作業をするだけでファイル内容変更が反映される(フルPath指定)。
+```terminal
+$ sudo /run/current-system/sw/bin/darwin-rebuild switch --flake ~/.config/nix-darwin
+building the system configuration...
+setting up /Applications/Nix Apps...
+setting up pam...
+applying patches...
+setting up /etc...
+setting up launchd services...
+configuring networking...
+configuring application firewall...
+configuring power...
+setting up /Library/Fonts/Nix Fonts...
+setting nvram variables...
+$
+```
+
 以下、ファイル内容を変更してリビルド実行。
 ```terminal
 $ sudo nix run nix-darwin#darwin-rebuild -- switch --flake ~/.config/nix-darwin	←☆リビルドコマンド。
@@ -2611,9 +2628,9 @@ $ cat -n flake.nix	←☆ここに貼り付ける時に、余計なコメント�
      2	  description = "Example nix-darwin system flake";
      3	
      4	  inputs = {
-     5	    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+     5	    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";	←☆不安定版がいいようだ。
      6	    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
-     7	    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+     7	    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";	←☆依存関係の同期。
      8	  };
      9	
     10	  outputs = inputs@{ self, nix-darwin, nixpkgs }:
@@ -2634,7 +2651,7 @@ $ cat -n flake.nix	←☆ここに貼り付ける時に、余計なコメント�
     32	
     35	      system.stateVersion = 6;
     36	
-    38	      nixpkgs.hostPlatform = "aarch64-darwin";
+    38	      nixpkgs.hostPlatform = "aarch64-darwin";	←☆Appleシリコン。
     39	    };
     40	  in
     41	  {
