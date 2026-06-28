@@ -2669,6 +2669,20 @@ $
 で、インストールに成功したようだが、なぜかコマンドが存在しない。  
 どういうこと？  
 
+とりあえず、フルPath指定でコマンド確認。
+```terminal
+$ which nvim
+nvim not found
+$ which neovim
+neovim not found
+$ /run/current-system/sw/bin/nvim --version
+NVIM v0.12.3
+Build type: Release
+LuaJIT 2.1.1774638290
+Run "nvim -V1 -v" for more info
+$
+```
+
 
 <a name="nixFlakes"></a>
 ## Nixの[Flakes](https://nix.dev/concepts/flakes#what-are-flakes)。
