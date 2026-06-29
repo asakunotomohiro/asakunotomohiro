@@ -8,7 +8,7 @@
 │
 ├── modules/
 │   ├── [system.nix](#modulessystemnixfile)
-│   ├── security.nix
+│   ├── [security.nix](#modulessecuritynixfile)
 │   ├── homebrew.nix
 │   └── packages.nix
 │
@@ -107,6 +107,17 @@
 
 }
 ```
+
+<a name="modulessecuritynixfile"></a>
+## modules/system.nix
+
+以下、ファイル内容例。
+```text
+{
+	security.pam.services.sudo_local.touchIdAuth = true;
+}
+```
+
 
 
 以上。
