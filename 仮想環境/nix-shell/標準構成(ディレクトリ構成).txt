@@ -13,7 +13,7 @@
 │   └── [packages.nix](#modulespackagesnixfile)
 │
 └── home/
-    ├── home.nix
+    ├── [home.nix](#homehomenixfile)
     ├── git.nix
     ├── zsh.nix
     ├── nvim.nix
@@ -131,6 +131,27 @@
 		go
 		vim
 		neovim
+	];
+
+}
+```
+
+
+<a name="homehomenixfile"></a>
+## home/home.nix
+
+以下、ファイル内容例。
+```text
+{ pkgs, ... }:
+
+{
+	home.username = "asakunotomohiro";
+	home.homeDirectory = "/Users/asakunotomohiro";
+	home.stateVersion = "25.11";
+	imports = [
+		./git.nix
+		./zsh.nix
+		./nvim.nix
 	];
 
 }
