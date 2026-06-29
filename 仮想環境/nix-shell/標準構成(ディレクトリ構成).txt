@@ -14,7 +14,7 @@
 │
 └── home/
     ├── [home.nix](#homehomenixfile)
-    ├── git.nix
+    ├── [git.nix](#homegitnixfile)
     ├── zsh.nix
     ├── nvim.nix
     └── tmux.nix
@@ -153,6 +153,22 @@
 		./zsh.nix
 		./nvim.nix
 	];
+
+}
+```
+
+
+<a name="homegitnixfile"></a>
+## home/git.nix
+
+以下、ファイル内容例。
+```text
+{
+	programs.git = {
+		enable = true;
+		userName = "名前@asakunotomohiro";
+		userEmail = "メール@noreply.asakuno.xyz";
+	};
 
 }
 ```
