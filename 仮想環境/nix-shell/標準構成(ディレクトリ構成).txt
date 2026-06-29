@@ -2,18 +2,18 @@
 
 ├── [flake.nix](#flakenixfile)
 ├── flake.lock
-
-├── darwin-configuration.nix
 │
-├── home.nix
+├── hosts/
+│   └── [macbook.nix](#hostsmacbooknixfile)
 │
 ├── modules/
-│   ├── homebrew.nix
-│   ├── fonts.nix
 │   ├── system.nix
-│   └── security.nix
+│   ├── security.nix
+│   ├── homebrew.nix
+│   └── packages.nix
 │
 └── home/
+    ├── home.nix
     ├── git.nix
     ├── zsh.nix
     ├── nvim.nix
@@ -23,8 +23,8 @@
 
 <a name="flakenixfile"></a>
 ## flake.nix
-以下、ファイル内容例。
 
+以下、ファイル内容例。
 ```text
 {
 	description = "My macOS";
@@ -50,7 +50,6 @@
 		home-manager,
 		...
 	}: {
-
 		darwinConfigurations.asakunotomohiro =
 			nix-darwin.lib.darwinSystem {
 				specialArgs = {
@@ -71,6 +70,23 @@
 }
 ```
 
+<a name="hostsmacbooknixfile"></a>
+## hosts/macbook.nix
+
+以下、ファイル内容例。
+```text
+{ pkgs, ... }:
+
+{
+	imports = [
+		../modules/system.nix
+		../modules/packages.nix
+		../modules/security.nix
+		../modules/homebrew.nix
+	];
+
+}
+```
 
 
 
