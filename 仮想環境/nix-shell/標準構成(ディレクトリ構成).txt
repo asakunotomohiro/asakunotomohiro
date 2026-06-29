@@ -7,7 +7,7 @@
 │   └── [macbook.nix](#hostsmacbooknixfile)
 │
 ├── modules/
-│   ├── system.nix
+│   ├── [system.nix](#modulessystemnixfile)
 │   ├── security.nix
 │   ├── homebrew.nix
 │   └── packages.nix
@@ -88,7 +88,25 @@
 }
 ```
 
+<a name="modulessystemnixfile"></a>
+## modules/system.nix
 
+以下、ファイル内容例。
+```text
+{ ... }:
+
+{
+	nix.enable = false;
+	nix.settings.experimental-features = [
+		"nix-command"
+		"flakes"
+	];
+	programs.zsh.enable = true;
+	system.stateVersion = 6;
+	nixpkgs.hostPlatform = "aarch64-darwin";
+
+}
+```
 
 
 以上。
