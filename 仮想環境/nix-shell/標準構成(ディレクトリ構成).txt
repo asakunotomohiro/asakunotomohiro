@@ -10,7 +10,7 @@
 │   ├── [system.nix](#modulessystemnixfile)
 │   ├── [security.nix](#modulessecuritynixfile)
 │   ├── homebrew.nix
-│   └── packages.nix
+│   └── [packages.nix](#modulespackagesnixfile)
 │
 └── home/
     ├── home.nix
@@ -109,7 +109,7 @@
 ```
 
 <a name="modulessecuritynixfile"></a>
-## modules/system.nix
+## modules/security.nix
 
 以下、ファイル内容例。
 ```text
@@ -118,6 +118,23 @@
 }
 ```
 
+
+<a name="modulespackagesnixfile"></a>
+## modules/packages.nix
+
+以下、ファイル内容例。
+```text
+{ pkgs, ... }:
+
+{
+	environment.systemPackages = with pkgs; [
+		go
+		vim
+		neovim
+	];
+
+}
+```
 
 
 以上。
