@@ -1,6 +1,6 @@
 ~/.config/nix-darwin/
 
-├── flake.nix
+├── [flake.nix](#flakenixfile)
 ├── flake.lock
 
 ├── darwin-configuration.nix
@@ -18,3 +18,61 @@
     ├── zsh.nix
     ├── nvim.nix
     └── tmux.nix
+
+ ---
+
+<a name="flakenixfile"></a>
+## flake.nix
+以下、ファイル内容例。
+
+```text
+{
+	description = "My macOS";
+
+	inputs = {
+		nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+
+		nix-darwin = {
+			url = "github:nix-darwin/nix-darwin";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+
+		home-manager = {
+			url = "github:nix-community/home-manager";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+	};
+
+	outputs = inputs@{
+		self,
+		nixpkgs,
+		nix-darwin,
+		home-manager,
+		...
+	}: {
+
+		darwinConfigurations.asakunotomohiro =
+			nix-darwin.lib.darwinSystem {
+				specialArgs = {
+					inherit inputs;
+				};
+				modules = [
+					./hosts/macbook.nix
+					home-manager.darwinModules.home-manager
+					{
+						home-manager.useGlobalPkgs = true;
+						home-manager.useUserPackages = true;
+						home-manager.users.test =
+							import ./home/home.nix;
+					}
+				];
+			};
+	};
+}
+```
+
+
+
+
+
+以上。
