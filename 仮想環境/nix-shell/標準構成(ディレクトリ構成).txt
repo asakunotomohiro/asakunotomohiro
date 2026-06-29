@@ -224,15 +224,19 @@ homebrew.masApps = {
 以下、ファイル内容例。
 ```text
 {
-  programs.zsh = {
-    enable = true;
-    shellAliases = {
-      ll = "ls -Flt";
-      gs = "git status";
-      rebuild = "sudo darwin-rebuild switch --flake ~/.config/nix-darwin";
-    };
-  };
+	programs.zsh = {
+		enable = true;
+		shellAliases = {
+			ll = "ls -Flt";
+			gs = "git status";
+			rebuild = "sudo darwin-rebuild switch --flake ~/.config/nix-darwin";
+		};
+	};
 
+	#programs.zsh.shellAliases = {
+	#	ll = "ls -Flt";
+	#	gs = "git status";
+	#};
 }
 ```
 
