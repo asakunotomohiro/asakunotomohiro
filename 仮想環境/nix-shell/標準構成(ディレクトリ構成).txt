@@ -141,6 +141,12 @@ homebrew = {
 	];
 
 };
+
+homebrew.masApps = {
+	Xcode = 497799835;
+	WireGuard = 1451685025;
+
+};
 ```
 
 
@@ -179,6 +185,15 @@ homebrew = {
 		./nvim.nix
 	];
 
+	# Dock
+	system.defaults.dock.autohide = true;
+	system.defaults.dock.tilesize = 36;
+
+	# Dock
+	system.defaults.finder.AppleShowAllExtensions = true;
+
+	# キーボード
+	system.defaults.NSGlobalDomain.KeyRepeat = 2;
 }
 ```
 
