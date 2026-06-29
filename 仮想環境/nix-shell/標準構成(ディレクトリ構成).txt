@@ -9,7 +9,7 @@
 ├── modules/
 │   ├── [system.nix](#modulessystemnixfile)
 │   ├── [security.nix](#modulessecuritynixfile)
-│   ├── homebrew.nix
+│   ├── [homebrew.nix](#)
 │   └── [packages.nix](#modulespackagesnixfile)
 │
 └── home/
@@ -116,6 +116,31 @@
 {
 	security.pam.services.sudo_local.touchIdAuth = true;
 }
+```
+
+<a name="moduleshomebrewnixfile"></a>
+## modules/homebrew.nix
+
+以下、ファイル内容例。
+```text
+homebrew = {
+	enable = true;
+	onActivation.cleanup = "zap";
+	brews = [
+		"mas"
+		"wget"
+	];
+
+	casks = [
+		"iterm2"
+		"visual-studio-code"
+		"raycast"
+		"docker"
+		"google-chrome"
+
+	];
+
+};
 ```
 
 
