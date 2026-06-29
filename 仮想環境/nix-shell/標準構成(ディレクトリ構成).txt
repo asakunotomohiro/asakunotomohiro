@@ -15,7 +15,7 @@
 └── home/
     ├── [home.nix](#homehomenixfile)
     ├── [git.nix](#homegitnixfile)
-    ├── zsh.nix
+    ├── [zsh.nix](#homezshnixfile)
     ├── nvim.nix
     └── tmux.nix
 
@@ -169,6 +169,25 @@
 		userName = "名前@asakunotomohiro";
 		userEmail = "メール@noreply.asakuno.xyz";
 	};
+
+}
+```
+
+
+<a name="homezshnixfile"></a>
+## home/zsh.nix
+
+以下、ファイル内容例。
+```text
+{
+  programs.zsh = {
+    enable = true;
+    shellAliases = {
+      ll = "ls -Flt";
+      gs = "git status";
+      rebuild = "sudo darwin-rebuild switch --flake ~/.config/nix-darwin";
+    };
+  };
 
 }
 ```
