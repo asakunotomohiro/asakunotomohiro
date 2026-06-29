@@ -16,7 +16,7 @@
     ├── [home.nix](#homehomenixfile)
     ├── [git.nix](#homegitnixfile)
     ├── [zsh.nix](#homezshnixfile)
-    ├── nvim.nix
+    ├── [nvim.nix](#homenvimnixfile)
     └── tmux.nix
 
  ---
@@ -188,6 +188,21 @@
       rebuild = "sudo darwin-rebuild switch --flake ~/.config/nix-darwin";
     };
   };
+
+}
+```
+
+
+<a name="homenvimnixfile"></a>
+## home/nvim.nix
+
+以下、ファイル内容例。
+```text
+{
+	programs.neovim = {
+		enable = true;
+		defaultEditor = true;
+	};
 
 }
 ```
