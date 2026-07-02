@@ -1736,9 +1736,17 @@ Proceed? ([Y]es/[n]o/[e]xplain): Y
 Nix was installed successfully!
 To get started using Nix, open a new shell or run `. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh`
 
-% ls -l
-total 49920
-49920 -rw-r--r--@ 1 asakunotomohiro  staff  24920571  7月  2 14:49 1Password.zip
+%
+% mkdir .config
+% cd .config
+% cp -pR ~/Downloads/_config／nix nix
+% ls -la
+total 0
+drwxr-xr-x   3 asakunotomohiro  staff   96  7月  1 23:21 .
+drwxr-x---+ 17 asakunotomohiro  staff  544  7月  1 23:20 ..
+drwxr-xr-x@  6 asakunotomohiro  staff  192  7月  1 23:15 nix
+% pwd
+/Users/asakunotomohiro/.config
 %
 ```
 
