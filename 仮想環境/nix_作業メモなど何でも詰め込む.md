@@ -1562,7 +1562,7 @@ $
 
 </details>
 
-<details><summary>GUIインストール作業成功(第1弾)。</summary>
+<details><summary>GUInixインストール作業成功(第1弾)。</summary>
 
 GUIでのインストールを行う。  
 <https://determinate.systems/>  
@@ -2411,8 +2411,7 @@ $
 $ scutil --get LocalHostName	←☆端末名の確認。
 asakunotomohironoMacBook-Pro
 $ sed -i '' "s/simple/$(scutil --get LocalHostName)/" flake.nix	←☆用意された名前から端末名に書き換える。
-$ cat -n flake.nix
-$ cat -n 仮想環境/_config／nix：\(私の環境構築例\)/flake.nix
+$ cat -n 仮想環境/_config／nix：\(私の環境構築例\)/flake.nix	←☆ファイル内容を大幅に書き換え済み。
      1	{
      2		description = "My macOS";
      3	
@@ -2438,30 +2437,6 @@ $ cat -n 仮想環境/_config／nix：\(私の環境構築例\)/flake.nix
     23					nixpkgs,
     24					home-manager,
     25				}:
-    26	#	let
-    27	#	configuration = { pkgs, ... }: {
-    28	#
-    29	#		nix.enable = false;
-    30	##		services.nix-daemon.enable = true;	←☆これは、Nixをバックグラウンドで動かして、運用を任せるコード。
-    31	#		# ⇒現在は、"nix.enable = true;"にて、代替するのが最新のやり方。
-    32	#		# 私は、"Determinate Nix Installer"にてNixをインストールしているため、"nix.enable = false;"にしている(上記)。
-    33	#
-    34	#		# Set Git commit hash for darwin-version.
-    35	#		system.configurationRevision = self.rev or self.dirtyRev or null;
-    36	#
-    37	#		# ホームディレクトリを指定	↓☆Mac全体の管理者としてNix管理するために意味があるコード。
-    38	##		users.users.asakunotomohiro.home = "/Users/asakunotomohiro";
-    39	#		# しかし、このファイルに記述するのは適切で無く、"hosts/macbook.nix"ファイルに記述するのが適切。
-    40	#
-    41	#	};
-    42	#	in
-    43	#	{
-    44	#		# Build darwin flake using:
-    45	#		# $ darwin-rebuild build --flake . #asakunotomohirono
-    46	#		darwinConfigurations."asakunotomohiro" = nix-darwin.lib.darwinSystem {
-    47	#			modules = [ configuration ];
-    48	#		};
-    49	#	};
     26		{
     27		# 私専用のMac用構成定義
     28	#	darwinConfigurations."asakunotomohiroのMacBook Pro" = nix-darwin.lib.darwinSystem {
@@ -2487,7 +2462,7 @@ $ cat -n 仮想環境/_config／nix：\(私の環境構築例\)/flake.nix
     48				}
     49			];
     50		};
-    51	};}%
+    51	};}
 $
 ```
 ※他のファイルは、直接参照すること。  
@@ -2638,6 +2613,8 @@ $
 エラーになる原因が書いてあったわ。  
 
 </details>
+
+<details><summary>nix-darwin(By.GUIインストール)作業成功(第1弾)。</summary>
 
 以下、インストール作業。
 ```terminal
@@ -2906,6 +2883,44 @@ $ which darwin-rebuild
 /run/current-system/sw/bin/darwin-rebuild
 $
 ```
+
+</details>
+
+<details><summary>インストール作業失敗(第4弾)。</summary>
+
+以下、インストール作業失敗。
+```terminal
+% sudo nix run nix-darwin -- switch --flake ~/.config/nix
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+evaluation warning: The default value of `programs.neovim.withRuby` has changed from `true` to `false`.
+                    You are currently using the legacy default (`true`) because `home.stateVersion` is less than "26.05".
+                    To silence this warning and keep legacy behavior, set:
+                      programs.neovim.withRuby = true;
+                    To adopt the new default behavior, set:
+                      programs.neovim.withRuby = false;
+evaluation warning: The default value of `programs.neovim.withPython3` has changed from `true` to `false`.
+                    You are currently using the legacy default (`true`) because `home.stateVersion` is less than "26.05".
+                    To silence this warning and keep legacy behavior, set:
+                      programs.neovim.withPython3 = true;
+                    To adopt the new default behavior, set:
+                      programs.neovim.withPython3 = false;
+trace: warning: asakunotomohiro profile: The option `programs.git.aliases' defined in `/nix/store/pf3b69y1igc83m51gk9v12zsxiwap17n-source/home/git.nix' has been renamed to `programs.git.settings.alias'.
+trace: warning: asakunotomohiro profile: The option `programs.git.userEmail' defined in `/nix/store/pf3b69y1igc83m51gk9v12zsxiwap17n-source/home/git.nix' has been renamed to `programs.git.settings.user.email'.
+trace: warning: asakunotomohiro profile: The option `programs.git.userName' defined in `/nix/store/pf3b69y1igc83m51gk9v12zsxiwap17n-source/home/git.nix' has been renamed to `programs.git.settings.user.name'.
+warning: Using 'builtins.derivation' to create a derivation named 'options.json' that references the store path '/nix/store/azw28p83b4vpz0r19sisv7baywjawsr1-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+error: Using the homebrew module requires homebrew installed, aborting activation
+Homebrew doesn't seem to be installed. Please install homebrew separately.
+You can install homebrew using the following command:
+
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+% echo $?
+2
+%
+```
+
+</details>
 
 
 <a name="nixFlakes"></a>
