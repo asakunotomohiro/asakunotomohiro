@@ -4743,7 +4743,7 @@ Microsoft社が無償で[Outlook](https://www.microsoft.com/ja-jp/microsoft-365/
     これは最近のAndroidOSの特徴なのかわからないが、すべてのアプリを一度で終了する場合のボタン(?)が左側にあるため、起動しているアプリを左から右に移動して、ボタンがある場所を目の前まで持ってくる必要がある。  
     非常に煩わしい。  
   * 起動アプリのネットワーク利用制限。  
-    [e/OS](https://e.foundation/e-os/)や[unihertz携帯電話](https://www.unihertz.com/ja-jp/collections/titan-series)はモバイル通信可否を選択できるが、GrapheneOSはでkない。  
+    [e/OS](https://e.foundation/e-os/)や[unihertz携帯電話](https://www.unihertz.com/ja-jp/collections/titan-series)はモバイル通信可否を選択できるが、GrapheneOSはできない。  
     常に通信するキンドルアプリを利用するのが恐ろしくなる(通信容量は1GBを上限にしたいと思って使っているからな)。  
     ※キーボード付きの携帯電話ほしかったのに、中国製品だから買わなかったんだよな・・・仕方ない。  
   * アプリ利用時のモバイルバックグラウンドデータ通信  
