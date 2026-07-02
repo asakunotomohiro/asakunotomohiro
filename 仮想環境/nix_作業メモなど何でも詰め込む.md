@@ -2938,69 +2938,9 @@ Password:
 /etc/paths.d/homebrew
 ==> The following new directories will be created:
 /opt/homebrew/bin
-/opt/homebrew/etc
-/opt/homebrew/include
-/opt/homebrew/lib
-/opt/homebrew/sbin
-/opt/homebrew/share
-/opt/homebrew/var
-/opt/homebrew/opt
-/opt/homebrew/share/zsh
-/opt/homebrew/share/zsh/site-functions
-/opt/homebrew/var/homebrew
-/opt/homebrew/var/homebrew/linked
-/opt/homebrew/Cellar
-/opt/homebrew/Caskroom
-/opt/homebrew/Frameworks
-==> The Xcode Command Line Tools will be installed.
-
-Press RETURN/ENTER to continue or any other key to abort:
-==> /usr/bin/sudo /usr/bin/install -d -o root -g wheel -m 0755 /opt/homebrew
-==> /usr/bin/sudo /bin/mkdir -p /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
-==> /usr/bin/sudo /bin/chmod ug=rwx /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
-==> /usr/bin/sudo /bin/chmod go-w /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions
-==> /usr/bin/sudo /usr/sbin/chown asakunotomohiro /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
-==> /usr/bin/sudo /usr/bin/chgrp admin /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
-==> /usr/bin/sudo /usr/sbin/chown -R asakunotomohiro:admin /opt/homebrew
-==> Searching online for the Command Line Tools
-==> /usr/bin/sudo /usr/bin/touch /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress
-==> Installing Command Line Tools for Xcode 26.6-26.6
-==> /usr/bin/sudo /usr/sbin/softwareupdate -i Command\ Line\ Tools\ for\ Xcode\ 26.6-26.6
-Software Update Tool
-
-Finding available software
-
-Downloading Command Line Tools for Xcode 26.6
-Downloaded Command Line Tools for Xcode 26.6
-Installing Command Line Tools for Xcode 26.6
-Done with Command Line Tools for Xcode 26.6
-Done.
-==> /usr/bin/sudo /usr/bin/xcode-select --switch /Library/Developer/CommandLineTools
-==> /usr/bin/sudo /bin/rm -f /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress
-==> Downloading and installing Homebrew...
-remote: Enumerating objects: 343538, done.
-remote: Counting objects: 100% (90/90), done.
-remote: Compressing objects: 100% (70/70), done.
-remote: Total 343538 (delta 25), reused 68 (delta 20), pack-reused 343448 (from 3)
-remote: Enumerating objects: 55, done.
-remote: Counting objects: 100% (33/33), done.
-remote: Total 55 (delta 33), reused 33 (delta 33), pack-reused 22 (from 1)
-==> /usr/bin/sudo /bin/mkdir -p /etc/paths.d
-==> /usr/bin/sudo tee /etc/paths.d/homebrew
-/opt/homebrew/bin
-==> /usr/bin/sudo /usr/sbin/chown root:wheel /etc/paths.d/homebrew
-==> /usr/bin/sudo /bin/chmod a+r /etc/paths.d/homebrew
-==> Updating Homebrew...
-==> Downloading https://ghcr.io/v2/homebrew/core/portable-ruby/blobs/sha256:4ba8d535df01e4bf97e6661c3815796fd77364ea2552606e891659133a76f0e1
-################################################################################################################# 100.0%
-==> Pouring portable-ruby-4.0.5_1.arm64_big_sur.bottle.tar.gz
-==> Installation successful!
-
-==> Homebrew has enabled anonymous aggregate formulae and cask analytics.
-Read the analytics documentation (and how to opt-out) here:
-  https://docs.brew.sh/Analytics
-No analytics data has been sent yet (nor will any be during this install run).
-
+　　　・
+　　　・
+　　　・
 ==> Homebrew is run entirely by unpaid volunteers. Please consider donating:
   https://github.com/Homebrew/brew#donations
 
@@ -3017,6 +2957,74 @@ No analytics data has been sent yet (nor will any be during this install run).
 0
 %
 ```
+インストール成功した。  
+homebrewのインストールをターミナル画面で反映するために、別ターミナルで作業する必要がある。  
+
+以下、nix-darwinインストールとして、flake.nixのビルド作業。
+```terminal
+% sudo nix run nix-darwin -- switch --flake ~/.config/nix
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+evaluation warning: The default value of `programs.neovim.withRuby` has changed from `true` to `false`.
+                    You are currently using the legacy default (`true`) because `home.stateVersion` is less than "26.05".
+                    To silence this warning and keep legacy behavior, set:
+                      programs.neovim.withRuby = true;
+                    To adopt the new default behavior, set:
+                      programs.neovim.withRuby = false;
+evaluation warning: The default value of `programs.neovim.withPython3` has changed from `true` to `false`.
+                    You are currently using the legacy default (`true`) because `home.stateVersion` is less than "26.05".
+                    To silence this warning and keep legacy behavior, set:
+                      programs.neovim.withPython3 = true;
+                    To adopt the new default behavior, set:
+                      programs.neovim.withPython3 = false;
+trace: warning: asakunotomohiro profile: The option `programs.git.aliases' defined in `/nix/store/lp8s8w13857c450idfgxqsxdn72j1gaq-source/home/git.nix' has been renamed to `programs.git.settings.alias'.
+trace: warning: asakunotomohiro profile: The option `programs.git.userEmail' defined in `/nix/store/lp8s8w13857c450idfgxqsxdn72j1gaq-source/home/git.nix' has been renamed to `programs.git.settings.user.email'.
+trace: warning: asakunotomohiro profile: The option `programs.git.userName' defined in `/nix/store/lp8s8w13857c450idfgxqsxdn72j1gaq-source/home/git.nix' has been renamed to `programs.git.settings.user.name'.
+warning: Using 'builtins.derivation' to create a derivation named 'options.json' that references the store path '/nix/store/azw28p83b4vpz0r19sisv7baywjawsr1-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+setting up /Applications/Nix Apps...
+setting up pam...
+applying patches...
+setting up /etc...
+system defaults...
+user defaults...
+restarting Dock...
+setting up launchd services...
+configuring networking...
+configuring application firewall...
+configuring power...
+setting up /Library/Fonts/Nix Fonts...
+setting nvram variables...
+Homebrew bundle...
+Fetching goneovim
+Using mas
+Using visual-studio-code
+Using docker-desktop
+Using firefox
+Using google-chrome
+Using macvim-app
+Installing goneovim
+`brew bundle` complete! 7 Brewfile dependencies now installed.
+Activating home-manager configuration for asakunotomohiro
+Starting Home Manager activation
+Activating checkAppManagementPermission
+Activating checkFilesChanged
+Activating checkLinkTargets
+Activating writeBoundary
+Activating installPackages
+Activating linkGeneration
+Creating home file links in /Users/asakunotomohiro
+Activating copyApps
+setting up ~/Applications/Home Manager Apps...
+Activating onFilesChange
+Activating setupLaunchAgents
+% echo $?
+0
+%
+```
+インストール成功した。  
+　　記述内容からxcodeまで必要だったのか？  
+　　時間が掛かった。  
+そして、大事を取って端末再起動した。  
 
 
 <a name="nixFlakes"></a>
