@@ -1749,8 +1749,7 @@ drwxr-xr-x@  6 asakunotomohiro  staff  192  7月  1 23:15 nix
 %
 ```
 
-<a name="nixinstall_versionrun"></a>
-以下、動作確認作業。
+以下、**インストール結果確認**作業。
 ```terminal
 % ls -lsa /nix	←☆ついにインストールが成功した。
 total 113392
@@ -1761,8 +1760,6 @@ total 113392
     80 -rw-r--r--   1 root             wheel      40811  7月  1 23:19 receipt.json
      0 drwxrwxr-t@ 78 root             nixbld      2496  7月  1 23:19 store
      0 drwxr-xr-x@  5 root             wheel        160  7月  1 23:18 var
-% nix --version
-nix (Determinate Nix 3.21.1) 2.34.7
 % diskutil list | grep -i nix
    7:                APFS Volume Nix Store               215.8 MB   disk3s7
 % sudo cat /etc/synthetic.conf
@@ -1799,7 +1796,15 @@ systems.determinate.nix-store.plist
 %
 ```
 
-以下、動作確認作業。
+<a name="nixinstall_versionrun"></a>
+以下、動作確認用として**バージョン確認**実施。
+```terminal
+% nix --version
+nix (Determinate Nix 3.21.1) 2.34.7
+%
+```
+
+以下、**nix-shell**動作確認作業。
 ```terminal
 % nix-shell -p nix-info --run "nix-info -m"
 unpacking 'https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/%2A.tar.gz' into the Git cache...
@@ -1807,126 +1812,9 @@ these 63 paths will be fetched (6.1 KiB download, 1.3 GiB unpacked):
   /nix/store/x8y0gf0ahwbb80y3i1dixxwybda07fa7-DarwinTools-1
   /nix/store/0p9q77zfnr32pmql2j2qb1had4wkq06m-apple-sdk-14.4
   /nix/store/55976waa157aqb1ncbwm6b8sa64b6m3h-bash-5.3p9
-  /nix/store/jmww9gmmd1h1wjhlw4adcfnb2xkbab1w-bash-interactive-5.3p9
-  /nix/store/hkbvhgk3nn4r29lj87b8yw1iw5f619zb-bzip2-1.0.8
-  /nix/store/a6r9ryv9pqcvwv8ffmzi4ichd5br0vl6-bzip2-1.0.8-bin
-  /nix/store/zfqw29ad23h86p8242ma5jp26z5nk00a-cctools-1010.6
-  /nix/store/albld8nis2gsip1yf4girprwssc3r7aj-cctools-1010.6-libtool
-  /nix/store/z61v8rpy6ammvikrpcihn3ij8rrqk0bz-cctools-binutils-darwin-1010.6
-  /nix/store/apfz522rdhd9ik8chych1128l3b4qqm6-cctools-binutils-darwin-wrapper-1010.6
-  /nix/store/cbsa0j0sqa44ls1wr2bgvbcx87k50j8h-clang-21.1.8
-  /nix/store/9gcfdl3yd942z2v6aszaqdkc5zq3fc5p-clang-21.1.8-lib
-  /nix/store/l32bv33wqwkj2l1y8dp5x6h9r3q9im77-clang-wrapper-21.1.8
-  /nix/store/yxlbgn6b68633wi1y36gflf0qr5naz0v-compiler-rt-libc-21.1.8
-  /nix/store/qg5wnjpr27gvwwpcv5bi7ssc38p2nrf2-compiler-rt-libc-21.1.8-dev
-  /nix/store/y0ha8v4gh5vnwwmp2r0msfbdlvgwv2np-coreutils-9.11
-  /nix/store/34vh5z9xzgb1ryjdhv0pgrrcpxkywa6r-cups-headers-2.4.19
-  /nix/store/37rdk8zsdbqcp73l3nrmwilwb2ixkacv-diffutils-3.12
-  /nix/store/clinbqq0dm364gzdglc78q7010lwmgzl-ed-1.22.5
-  /nix/store/g5cw2v1yh7ifakwwr28wl602a2qc55cs-expand-response-params
-  /nix/store/dax63li7wwcbqxxkkgzc4g2rx7d4w86x-file-5.47
-  /nix/store/3wz2j41nnr1badij6fcnip5vgrfpdd82-findutils-4.10.0
-  /nix/store/af7n5cc4bzd9c6mwsgh7sfmcbasjr5kd-gawk-5.4.0
-  /nix/store/i5aw4v15lklq5r5w5clvcy8dxc2igjck-gettext-1.0
-  /nix/store/vbfjrppkj89nzlb861xsr5k5zfsq60xp-gmp-with-cxx-6.3.0
-  /nix/store/smy9r0qsipvnyidnpzfa12jkdrb92iys-gnu-config-2024-01-01
-  /nix/store/209wkryzwczs2nlvwfzkwf4fm8mpr922-gnugrep-3.12
-  /nix/store/8wwiw8pwyhrkzyq28hqzxfl4z84lks81-gnumake-4.4.1
-  /nix/store/v1lxnb2804dgaf9sf60y6najgjs3wjsi-gnused-4.9
-  /nix/store/3aikbnf5fq99gvw1wb242wrjnbj7fcr9-gnutar-1.35
-  /nix/store/b7rf7jfkadwjajzfb5430l5k60gwfqa8-gzip-1.14
-  /nix/store/8sab9m2g06nd3bqklxxg3ndfdgs83ij6-ld64-956.6
-  /nix/store/gw804vbc81v9zvmpldcjwq65fbmd4lz8-ld64-956.6-lib
-  /nix/store/y7k7r9xlbp370zxvrybafsp5j2y03b7s-libSystem-B
-  /nix/store/i37q3dpd0wqclijpx1wspig9nf8waj4x-libcxx-21.1.6+apple-sdk-26.4
-  /nix/store/f0afx0r5bzvk3gdf8bdh4fssl0p75m1k-libffi-40
-  /nix/store/wjb6smwmv8cynnr776j01kjjzdks1863-libiconv-113
-  /nix/store/zy85gk6dd29slqgs1i7xclvkgvhydgxg-libiconv-113-dev
-  /nix/store/p4lp3xq4imd1qzqh08x8vcq2zfhi7rca-libresolv-93
-  /nix/store/vcac1sln6n4qsf7a96758kr1y9r5nzf7-libresolv-93-dev
-  /nix/store/3r9in20wx4a44zsl9w4zrj0bvhbaylk8-libsbuf-14.1.0
-  /nix/store/395mclyn4inz8fip5ziajhbn3x9kp41i-libsbuf-14.1.0-dev
-  /nix/store/rc9xga34lhavrc95lfbpmcvln61z2s7v-libutil-73
-  /nix/store/006xa3d3jpk1zfgra659c03ycf2mjgvf-libxml2-2.15.2
-  /nix/store/329vgmwkd4vp36lfih4l0l6z6n43q3fr-llvm-21.1.8
-  /nix/store/mwmz2rvjjmhckhpis9il7qzphns6cqnj-llvm-21.1.8-lib
-  /nix/store/ngbqdfvv2l12jysz56iy45g1gld2n126-locale-118
-  /nix/store/7r160i3gca967vnnsx9qkazinqhsqrxp-ncurses-6.6
-  /nix/store/mf726axqd5br0x4q9b0h0ycab29s8fmy-ncurses-6.6-dev
-  /nix/store/s154z0gs3vbrgzc4yib68jqwxdsk1wpf-ncurses-6.6-man
-  /nix/store/f04hvy1qylrvhpdwqwmpnshcvljf8s1j-nix-info
-  /nix/store/a3hhkd5vzw97issax60xx47qfnkl6ddf-openssl-3.6.2
-  /nix/store/zn3jzk0zwhml7pgx8slyiwmk5zv0ylmh-patch-2.8
-  /nix/store/w80mvsvnh5i0c0kaj021fkip8jwxx59x-pcre2-10.46
-  /nix/store/xy5a4pba2kn5rpyf5f3nc72nygv6viad-readline-8.3p3
-  /nix/store/h7wdlg8glf70h0y97apnwblbvrc3cwhl-stdenv-darwin
-  /nix/store/araamnqpqfa6zp3lqsxvz3lwa6cmn2wl-update-autotools-gnu-config-scripts-hook
-  /nix/store/4vk8m4smngx0sidrx42dg8y310lwdkz0-xar-minimal-501-lib
-  /nix/store/6k0xx9g14x2v1z2fszlgmy8w1apdva82-xcbuild-0.1.1-unstable-2019-11-20
-  /nix/store/3kxj3awllmqgh4fl2rvpx142wm9h8xvm-xcbuild-0.1.1-unstable-2019-11-20-xcrun
-  /nix/store/3w2mfy2cfwlzavyd8pp64wxhpz3rz7la-xz-5.8.3
-  /nix/store/h7484di7imn15ihxmhzqrzbaszcaxyhw-xz-5.8.3-bin
-  /nix/store/7fd0wqc1740i2aarz17d32q27df3kzz4-zlib-1.3.2
-copying path '/nix/store/55976waa157aqb1ncbwm6b8sa64b6m3h-bash-5.3p9' from 'https://install.determinate.systems'...
-copying path '/nix/store/x8y0gf0ahwbb80y3i1dixxwybda07fa7-DarwinTools-1' from 'https://cache.nixos.org'...
-copying path '/nix/store/af7n5cc4bzd9c6mwsgh7sfmcbasjr5kd-gawk-5.4.0' from 'https://install.determinate.systems'...
-copying path '/nix/store/8wwiw8pwyhrkzyq28hqzxfl4z84lks81-gnumake-4.4.1' from 'https://install.determinate.systems'...
-copying path '/nix/store/v1lxnb2804dgaf9sf60y6najgjs3wjsi-gnused-4.9' from 'https://install.determinate.systems'...
-copying path '/nix/store/wjb6smwmv8cynnr776j01kjjzdks1863-libiconv-113' from 'https://install.determinate.systems'...
-copying path '/nix/store/ngbqdfvv2l12jysz56iy45g1gld2n126-locale-118' from 'https://install.determinate.systems'...
-copying path '/nix/store/7r160i3gca967vnnsx9qkazinqhsqrxp-ncurses-6.6' from 'https://install.determinate.systems'...
-copying path '/nix/store/hkbvhgk3nn4r29lj87b8yw1iw5f619zb-bzip2-1.0.8' from 'https://install.determinate.systems'...
-copying path '/nix/store/yxlbgn6b68633wi1y36gflf0qr5naz0v-compiler-rt-libc-21.1.8' from 'https://install.determinate.systems'...
-copying path '/nix/store/34vh5z9xzgb1ryjdhv0pgrrcpxkywa6r-cups-headers-2.4.19' from 'https://install.determinate.systems'...
-copying path '/nix/store/g5cw2v1yh7ifakwwr28wl602a2qc55cs-expand-response-params' from 'https://install.determinate.systems'...
-copying path '/nix/store/vbfjrppkj89nzlb861xsr5k5zfsq60xp-gmp-with-cxx-6.3.0' from 'https://install.determinate.systems'...
-copying path '/nix/store/y7k7r9xlbp370zxvrybafsp5j2y03b7s-libSystem-B' from 'https://install.determinate.systems'...
-copying path '/nix/store/i37q3dpd0wqclijpx1wspig9nf8waj4x-libcxx-21.1.6+apple-sdk-26.4' from 'https://install.determinate.systems'...
-copying path '/nix/store/rc9xga34lhavrc95lfbpmcvln61z2s7v-libutil-73' from 'https://install.determinate.systems'...
-copying path '/nix/store/f0afx0r5bzvk3gdf8bdh4fssl0p75m1k-libffi-40' from 'https://install.determinate.systems'...
-copying path '/nix/store/p4lp3xq4imd1qzqh08x8vcq2zfhi7rca-libresolv-93' from 'https://install.determinate.systems'...
-copying path '/nix/store/3r9in20wx4a44zsl9w4zrj0bvhbaylk8-libsbuf-14.1.0' from 'https://install.determinate.systems'...
-copying path '/nix/store/s154z0gs3vbrgzc4yib68jqwxdsk1wpf-ncurses-6.6-man' from 'https://install.determinate.systems'...
-copying path '/nix/store/a3hhkd5vzw97issax60xx47qfnkl6ddf-openssl-3.6.2' from 'https://install.determinate.systems'...
-copying path '/nix/store/w80mvsvnh5i0c0kaj021fkip8jwxx59x-pcre2-10.46' from 'https://install.determinate.systems'...
-copying path '/nix/store/3w2mfy2cfwlzavyd8pp64wxhpz3rz7la-xz-5.8.3' from 'https://install.determinate.systems'...
-copying path '/nix/store/a6r9ryv9pqcvwv8ffmzi4ichd5br0vl6-bzip2-1.0.8-bin' from 'https://install.determinate.systems'...
-copying path '/nix/store/395mclyn4inz8fip5ziajhbn3x9kp41i-libsbuf-14.1.0-dev' from 'https://install.determinate.systems'...
-copying path '/nix/store/7fd0wqc1740i2aarz17d32q27df3kzz4-zlib-1.3.2' from 'https://install.determinate.systems'...
-copying path '/nix/store/vcac1sln6n4qsf7a96758kr1y9r5nzf7-libresolv-93-dev' from 'https://install.determinate.systems'...
-copying path '/nix/store/y0ha8v4gh5vnwwmp2r0msfbdlvgwv2np-coreutils-9.11' from 'https://install.determinate.systems'...
-copying path '/nix/store/h7484di7imn15ihxmhzqrzbaszcaxyhw-xz-5.8.3-bin' from 'https://install.determinate.systems'...
-copying path '/nix/store/clinbqq0dm364gzdglc78q7010lwmgzl-ed-1.22.5' from 'https://install.determinate.systems'...
-copying path '/nix/store/smy9r0qsipvnyidnpzfa12jkdrb92iys-gnu-config-2024-01-01' from 'https://install.determinate.systems'...
-copying path '/nix/store/b7rf7jfkadwjajzfb5430l5k60gwfqa8-gzip-1.14' from 'https://install.determinate.systems'...
-copying path '/nix/store/xy5a4pba2kn5rpyf5f3nc72nygv6viad-readline-8.3p3' from 'https://install.determinate.systems'...
-copying path '/nix/store/qg5wnjpr27gvwwpcv5bi7ssc38p2nrf2-compiler-rt-libc-21.1.8-dev' from 'https://install.determinate.systems'...
-copying path '/nix/store/dax63li7wwcbqxxkkgzc4g2rx7d4w86x-file-5.47' from 'https://install.determinate.systems'...
-copying path '/nix/store/209wkryzwczs2nlvwfzkwf4fm8mpr922-gnugrep-3.12' from 'https://install.determinate.systems'...
-copying path '/nix/store/i5aw4v15lklq5r5w5clvcy8dxc2igjck-gettext-1.0' from 'https://install.determinate.systems'...
-copying path '/nix/store/zy85gk6dd29slqgs1i7xclvkgvhydgxg-libiconv-113-dev' from 'https://install.determinate.systems'...
-copying path '/nix/store/006xa3d3jpk1zfgra659c03ycf2mjgvf-libxml2-2.15.2' from 'https://install.determinate.systems'...
-copying path '/nix/store/mf726axqd5br0x4q9b0h0ycab29s8fmy-ncurses-6.6-dev' from 'https://install.determinate.systems'...
-copying path '/nix/store/araamnqpqfa6zp3lqsxvz3lwa6cmn2wl-update-autotools-gnu-config-scripts-hook' from 'https://install.determinate.systems'...
-copying path '/nix/store/gw804vbc81v9zvmpldcjwq65fbmd4lz8-ld64-956.6-lib' from 'https://install.determinate.systems'...
-copying path '/nix/store/zn3jzk0zwhml7pgx8slyiwmk5zv0ylmh-patch-2.8' from 'https://install.determinate.systems'...
-copying path '/nix/store/jmww9gmmd1h1wjhlw4adcfnb2xkbab1w-bash-interactive-5.3p9' from 'https://install.determinate.systems'...
-copying path '/nix/store/37rdk8zsdbqcp73l3nrmwilwb2ixkacv-diffutils-3.12' from 'https://install.determinate.systems'...
-copying path '/nix/store/3wz2j41nnr1badij6fcnip5vgrfpdd82-findutils-4.10.0' from 'https://install.determinate.systems'...
-copying path '/nix/store/mwmz2rvjjmhckhpis9il7qzphns6cqnj-llvm-21.1.8-lib' from 'https://install.determinate.systems'...
-copying path '/nix/store/4vk8m4smngx0sidrx42dg8y310lwdkz0-xar-minimal-501-lib' from 'https://install.determinate.systems'...
-copying path '/nix/store/6k0xx9g14x2v1z2fszlgmy8w1apdva82-xcbuild-0.1.1-unstable-2019-11-20' from 'https://install.determinate.systems'...
-copying path '/nix/store/f04hvy1qylrvhpdwqwmpnshcvljf8s1j-nix-info' from 'https://cache.nixos.org'...
-copying path '/nix/store/3kxj3awllmqgh4fl2rvpx142wm9h8xvm-xcbuild-0.1.1-unstable-2019-11-20-xcrun' from 'https://install.determinate.systems'...
-copying path '/nix/store/3aikbnf5fq99gvw1wb242wrjnbj7fcr9-gnutar-1.35' from 'https://install.determinate.systems'...
-copying path '/nix/store/9gcfdl3yd942z2v6aszaqdkc5zq3fc5p-clang-21.1.8-lib' from 'https://install.determinate.systems'...
-copying path '/nix/store/8sab9m2g06nd3bqklxxg3ndfdgs83ij6-ld64-956.6' from 'https://install.determinate.systems'...
-copying path '/nix/store/329vgmwkd4vp36lfih4l0l6z6n43q3fr-llvm-21.1.8' from 'https://install.determinate.systems'...
-copying path '/nix/store/albld8nis2gsip1yf4girprwssc3r7aj-cctools-1010.6-libtool' from 'https://install.determinate.systems'...
-copying path '/nix/store/zfqw29ad23h86p8242ma5jp26z5nk00a-cctools-1010.6' from 'https://install.determinate.systems'...
-copying path '/nix/store/cbsa0j0sqa44ls1wr2bgvbcx87k50j8h-clang-21.1.8' from 'https://install.determinate.systems'...
-copying path '/nix/store/z61v8rpy6ammvikrpcihn3ij8rrqk0bz-cctools-binutils-darwin-1010.6' from 'https://install.determinate.systems'...
-copying path '/nix/store/0p9q77zfnr32pmql2j2qb1had4wkq06m-apple-sdk-14.4' from 'https://install.determinate.systems'...
+　　　・
+　　　・
+　　　・
 copying path '/nix/store/apfz522rdhd9ik8chych1128l3b4qqm6-cctools-binutils-darwin-wrapper-1010.6' from 'https://install.determinate.systems'...
 copying path '/nix/store/l32bv33wqwkj2l1y8dp5x6h9r3q9im77-clang-wrapper-21.1.8' from 'https://install.determinate.systems'...
 copying path '/nix/store/h7wdlg8glf70h0y97apnwblbvrc3cwhl-stdenv-darwin' from 'https://install.determinate.systems'...
@@ -2524,51 +2412,85 @@ $ scutil --get LocalHostName	←☆端末名の確認。
 asakunotomohironoMacBook-Pro
 $ sed -i '' "s/simple/$(scutil --get LocalHostName)/" flake.nix	←☆用意された名前から端末名に書き換える。
 $ cat -n flake.nix
+$ cat -n 仮想環境/_config／nix：\(私の環境構築例\)/flake.nix
      1	{
-     2	  description = "Example nix-darwin system flake";
+     2		description = "My macOS";
      3	
-     4	  inputs = {
-     5	    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-     6	    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
-     7	    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
-     8	  };
-     9	
-    10	  outputs = inputs@{ self, nix-darwin, nixpkgs }:
-    11	  let
-    12	    configuration = { pkgs, ... }: {
-    13	      # List packages installed in system profile. To search by name, run:
-    14	      # $ nix-env -qaP | grep wget
-    15	      environment.systemPackages =
-    16	        [ pkgs.vim
-    17	        ];
-    18	
-    19	      # Necessary for using flakes on this system.
-    20	      nix.settings.experimental-features = "nix-command flakes";
-    21	
-    22	      # Enable alternative shell support in nix-darwin.
-    23	      # programs.fish.enable = true;
-    24	
-    25	      # Set Git commit hash for darwin-version.
-    26	      system.configurationRevision = self.rev or self.dirtyRev or null;
-    27	
-    28	      # Used for backwards compatibility, please read the changelog before changing.
-    29	      # $ darwin-rebuild changelog
-    30	      system.stateVersion = 6;
-    31	
-    32	      # The platform the configuration will be used on.
-    33	      nixpkgs.hostPlatform = "aarch64-darwin";
-    34	    };
-    35	  in
-    36	  {
-    37	    # Build darwin flake using:
-    38	    # $ darwin-rebuild build --flake .#asakunotomohironoMacBook-Pro
-    39	    darwinConfigurations."asakunotomohironoMacBook-Pro" = nix-darwin.lib.darwinSystem {	←☆ここを書き換えた。
-    40	      modules = [ configuration ];
-    41	    };
-    42	  };
-    43	}
+     4		inputs = {
+     5			nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+     6			#nix-darwin.url = "github:nix-darwin/nix-darwin/master";
+     7			#nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+     8	
+     9			nix-darwin = {
+    10				url = "github:nix-darwin/nix-darwin";
+    11				inputs.nixpkgs.follows = "nixpkgs";
+    12			};
+    13	
+    14			home-manager = {
+    15				url = "github:nix-community/home-manager";
+    16				inputs.nixpkgs.follows = "nixpkgs";
+    17			};
+    18		};
+    19	
+    20		outputs = inputs@{
+    21					self,
+    22					nix-darwin,
+    23					nixpkgs,
+    24					home-manager,
+    25				}:
+    26	#	let
+    27	#	configuration = { pkgs, ... }: {
+    28	#
+    29	#		nix.enable = false;
+    30	##		services.nix-daemon.enable = true;	←☆これは、Nixをバックグラウンドで動かして、運用を任せるコード。
+    31	#		# ⇒現在は、"nix.enable = true;"にて、代替するのが最新のやり方。
+    32	#		# 私は、"Determinate Nix Installer"にてNixをインストールしているため、"nix.enable = false;"にしている(上記)。
+    33	#
+    34	#		# Set Git commit hash for darwin-version.
+    35	#		system.configurationRevision = self.rev or self.dirtyRev or null;
+    36	#
+    37	#		# ホームディレクトリを指定	↓☆Mac全体の管理者としてNix管理するために意味があるコード。
+    38	##		users.users.asakunotomohiro.home = "/Users/asakunotomohiro";
+    39	#		# しかし、このファイルに記述するのは適切で無く、"hosts/macbook.nix"ファイルに記述するのが適切。
+    40	#
+    41	#	};
+    42	#	in
+    43	#	{
+    44	#		# Build darwin flake using:
+    45	#		# $ darwin-rebuild build --flake . #asakunotomohirono
+    46	#		darwinConfigurations."asakunotomohiro" = nix-darwin.lib.darwinSystem {
+    47	#			modules = [ configuration ];
+    48	#		};
+    49	#	};
+    26		{
+    27		# 私専用のMac用構成定義
+    28	#	darwinConfigurations."asakunotomohiroのMacBook Pro" = nix-darwin.lib.darwinSystem {
+    29		darwinConfigurations."asakunotomohironoMacBook-Pro" = nix-darwin.lib.darwinSystem {
+    30			# 各モジュール(外部ファイル)内で、このflakeのinputsを自由に使えるようにする記述。
+    31			specialArgs = {
+    32					inherit inputs;
+    33				};
+    34	
+    35			modules = [
+    36				# 1. 端末のメイン設計図(ここから"modules/"の各種設定が呼び出される)。
+    37				./hosts/macbook.nix
+    38	
+    39				# 2. home-managerをnix-darwinのシステムの一部として組み込むためのプラグイン。
+    40				home-manager.darwinModules.home-manager
+    41				{
+    42					# システム全体のパッケージと、ユーザー個人のパッケージを綺麗に調和させる設定。
+    43					home-manager.useGlobalPkgs = true;
+    44					home-manager.useUserPackages = true;
+    45	
+    46					# 一般ユーザー名に対して、個人の設定ファイルを紐付ける。
+    47					home-manager.users.asakunotomohiro = import ./home/home.nix;
+    48				}
+    49			];
+    50		};
+    51	};}%
 $
 ```
+※他のファイルは、直接参照すること。  
 
 <details><summary>インストール作業失敗(第1弾)。</summary>
 
