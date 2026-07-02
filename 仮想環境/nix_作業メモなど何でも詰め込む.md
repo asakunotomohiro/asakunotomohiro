@@ -34,17 +34,17 @@ AppleSilicon端末か、インテル端末かは気にしなくていいよう�
 コマンド：`curl -L https://nixos.org/nix/install | sh`  
 **dmg**ファイルがないようだ。  
 そして、[chantastic](https://www.youtube.com/@chantastic)による[Homebrewを諦めました（macOSにNixをインストール）](https://youtu.be/k8WaLC8GLCs?si=aAmb-fBTf9H4pfHK&t=190)では、インストーラーがある説明をしている。  
-非公式版コマンド：`curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install`  
-そして、ターミナル上でもアンインストール可能になるため、上記のコマンドを使うことにした。  
+**非公式版コマンド**：`curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install`  
+そして、ターミナル上でもアンインストール可能になるため、上記の**非公式版コマンド**を使うことにした。  
 
 <https://github.com/DeterminateSystems/nix-installer>  
 > The best way to get started with Determinate Nix on macOS is to use our macOS package, which uses Determinate Nix Installer behind the scenes but provides a highly intuitive graphical UI.
 
 * チュートリアル<https://zero-to-nix.com>  
-  * Collaborate with your team and share Nix flakes with [FlakeHub]<https://flakehub.com>.
-  * Stay secure with the [Nix Flake Checker]<https://github.com/marketplace/actions/nix-flake-checker>.
-  * Keep up to date with the [Update Flake Lock]<https://github.com/marketplace/actions/update-nix-flake-lock>.
-  * Speed up CI with the [Magic Nix Cache]<https://github.com/marketplace/actions/magic-nix-cache>.
+  * Collaborate with your team and share Nix flakes with [FlakeHub] <https://flakehub.com>.
+  * Stay secure with the [Nix Flake Checker] <https://github.com/marketplace/actions/nix-flake-checker>.
+  * Keep up to date with the [Update Flake Lock] <https://github.com/marketplace/actions/update-nix-flake-lock>.
+  * Speed up CI with the [Magic Nix Cache] <https://github.com/marketplace/actions/magic-nix-cache>.
 
 MacOSの**Tahoe**を使う場合は、以下の作業をすること。  
 ```terminal
@@ -55,12 +55,16 @@ BuildVersion:		25F80
 $
 ```
 
-<https://mgaebler.me/en/blog/nix-macos-tahoe-btm-blocks-launchdaemons/>  
 
+**以下の手順不要だろう。**
+
+<https://mgaebler.me/en/blog/nix-macos-tahoe-btm-blocks-launchdaemons/>  
 システム設定-->一般-->ログイン項目と機能拡張-->アプリのバックグラウンドでのアクティビティ  
 **sh** という名前で、かつ **開発元を識別できない項目です。** という説明の項目を有効化する。  
 それ以外にも識別できない項目を有効化する必要がある(**shutdown-gpg-agent**ではないもの)。  
 ※それはどれ？  
+
+**ここまでの手順不要だろう。**
 
 <details><summary>インストール作業失敗(全般)。</summary>
 
@@ -565,7 +569,7 @@ $
 
 以下、インストール作業。
 ```terminal
-$ ll /nix
+$ ls -lsa /nix
 ls: /nix: No such file or directory
 $ curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install	←☆非公式版。
 info: downloading the Determinate Nix Installer
@@ -1558,6 +1562,8 @@ $
 
 </details>
 
+<details><summary>GUIインストール作業成功(第1弾)。</summary>
+
 GUIでのインストールを行う。  
 <https://determinate.systems/>  
 <https://github.com/DeterminateSystems/nix-installer>  
@@ -1566,7 +1572,7 @@ GUIでのインストールを行う。
 
 以下、インストール後のバージョン確認(失敗)。
 ```terminal
-$ ll /nix	←☆インストールは成功している。
+$ ls -ls /nix	←☆インストールは成功している。
 total 113560
 drwxrwxr-t@ 74 root  nixbld      2368  6月  7 17:38 store/
 -rw-r--r--   1 root  wheel      40857  6月  7 17:38 receipt.json
@@ -1679,6 +1685,63 @@ $ echo $?
 0
 $
 ```
+
+</details>
+
+以下、**CUI**作業(非公式版コマンド利用)。
+```terminal
+% curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install	←☆非公式版コマンド利用。
+info: downloading the Determinate Nix Installer
+ INFO nix-installer v3.21.2
+`nix-installer` needs to run as `root`, attempting to escalate now via `sudo`...
+Password:
+ INFO nix-installer v3.21.2
+ INFO For a more robust Nix installation, use the Determinate package for macOS: https://dtr.mn/determinate-nix
+Nix install plan (v3.21.2)
+Planner: macos (with default settings)
+
+Planned actions:
+* Install Determinate Nixd
+* Create an encrypted APFS volume `Nix Store` for Nix on `disk3` and add it to `/etc/fstab` mounting on `/nix`
+* Extract the bundled Nix (originally from /nix/store/7c1li1gmi2basqxrhs1rcb6r9k9hhpdg-nix-binary-tarball-3.21.1/nix-3.21.1-aarch64-darwin.tar.xz) to `/nix/temp-install-dir`
+* Create a directory tree in `/nix`
+* Synchronize /nix and /nix/var ownership
+* Move the downloaded Nix into `/nix`
+* Synchronize /nix/store ownership
+* Create build users (UID 351-382) and group (GID 350)
+* Configure Time Machine exclusions
+* Setup the default Nix profile
+* Place the Nix configuration in `/etc/nix/nix.conf`
+* Configure the shell profiles
+* Configuring zsh to support using Nix in non-interactive shells
+* Create a `launchctl` plist to put Nix into your PATH
+* Configure the Determinate Nix daemon
+* Remove directory `/nix/temp-install-dir`
+
+
+Proceed? ([Y]es/[n]o/[e]xplain): Y
+ INFO Step: Install Determinate Nixd
+ INFO Step: Create an encrypted APFS volume `Nix Store` for Nix on `disk3` and add it to `/etc/fstab` mounting on `/nix`
+ INFO Step: Provision Nix
+ INFO Step: Create build users (UID 351-382) and group (GID 350)
+ INFO Step: Configure Time Machine exclusions
+ INFO Step: Configure Nix
+ INFO Step: Configuring zsh to support using Nix in non-interactive shells
+ INFO Step: Create a `launchctl` plist to put Nix into your PATH
+ INFO Step: Configure the Determinate Nix daemon
+ INFO Step: Remove directory `/nix/temp-install-dir`
+ INFO Running self test for shell sh
+ INFO Running self test for shell bash
+ INFO Running self test for shell zsh
+Nix was installed successfully!
+To get started using Nix, open a new shell or run `. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh`
+
+% ls -l
+total 49920
+49920 -rw-r--r--@ 1 asakunotomohiro  staff  24920571  7月  2 14:49 1Password.zip
+%
+```
+
 
 
 <a name="nixTutorialAdhocshell"></a>
@@ -2508,7 +2571,7 @@ $ cat -n flake.nix
     45	}
 $ nix run nix-darwin -- switch --flake ~/.config/nix-darwin
 /nix/store/8ngv02wsh1kq67sl31ni08k24v2w52z4-darwin-rebuild/bin/darwin-rebuild: system activation must now be run as root
-$ sudo nix run nix-darwin -- switch --flake ~/.config/nix-darwin	←☆初回実行のみ(今後のファイル内容変更時には不要コマンド)。
+$ sudo nix run nix-darwin -- switch --flake ~/.config/nix	←☆初回実行のみ(今後のファイル内容変更時には不要コマンド)。
 warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
 building the system configuration...
 [10 built, 0.0 KiB DL]fixing permissions on /etc/synthetic.conf...
