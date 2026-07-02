@@ -1,0 +1,259 @@
+~/.config/nix-darwin/
+
+├── [flake.nix](#flakenixfile)
+├── flake.lock
+│
+├── hosts/
+│   └── [macbook.nix](#hostsmacbooknixfile)
+│
+├── modules/
+│   ├── [system.nix](#modulessystemnixfile)
+│   ├── [security.nix](#modulessecuritynixfile)
+│   ├── [homebrew.nix](#)
+│   └── [packages.nix](#modulespackagesnixfile)
+│
+└── home/
+    ├── [home.nix](#homehomenixfile)
+    ├── [git.nix](#homegitnixfile)
+    ├── [zsh.nix](#homezshnixfile)
+    ├── [nvim.nix](#homenvimnixfile)
+    └── tmux.nix
+
+ ---
+
+<a name="flakenixfile"></a>
+## flake.nix
+
+以下、ファイル内容例。
+```text
+{
+	description = "My macOS";
+
+	inputs = {
+		nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+
+		nix-darwin = {
+			url = "github:nix-darwin/nix-darwin";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+
+		home-manager = {
+			url = "github:nix-community/home-manager";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+	};
+
+	outputs = inputs@{
+		self,
+		nixpkgs,
+		nix-darwin,
+		home-manager,
+		...
+	}: {
+		darwinConfigurations.asakunotomohiro =
+			nix-darwin.lib.darwinSystem {
+				specialArgs = {
+					inherit inputs;
+				};
+				modules = [
+					./hosts/macbook.nix
+					home-manager.darwinModules.home-manager
+					{
+						home-manager.useGlobalPkgs = true;
+						home-manager.useUserPackages = true;
+						home-manager.users.test =
+							import ./home/home.nix;
+					}
+				];
+			};
+	};
+}
+```
+
+<a name="hostsmacbooknixfile"></a>
+## hosts/macbook.nix
+
+以下、ファイル内容例。
+```text
+{ pkgs, ... }:
+
+{
+	imports = [
+		../modules/system.nix
+		../modules/packages.nix
+		../modules/security.nix
+		../modules/homebrew.nix
+	];
+
+}
+```
+
+<a name="modulessystemnixfile"></a>
+## modules/system.nix
+
+以下、ファイル内容例。
+```text
+{ ... }:
+
+{
+	nix.enable = false;
+	nix.settings.experimental-features = [
+		"nix-command"
+		"flakes"
+	];
+	programs.zsh.enable = true;
+	system.stateVersion = 6;
+	nixpkgs.hostPlatform = "aarch64-darwin";
+
+}
+```
+
+<a name="modulessecuritynixfile"></a>
+## modules/security.nix
+
+以下、ファイル内容例。
+```text
+{
+	security.pam.services.sudo_local.touchIdAuth = true;
+}
+```
+
+<a name="moduleshomebrewnixfile"></a>
+## modules/homebrew.nix
+
+以下、ファイル内容例。
+```text
+homebrew = {
+	enable = true;
+	onActivation.cleanup = "zap";
+	brews = [
+		"mas"
+		"wget"
+	];
+
+	casks = [
+		"iterm2"
+		"visual-studio-code"
+		"raycast"
+		"docker"
+		"google-chrome"
+
+	];
+
+};
+
+homebrew.masApps = {
+	Xcode = 497799835;
+	WireGuard = 1451685025;
+
+};
+```
+
+
+<a name="modulespackagesnixfile"></a>
+## modules/packages.nix
+
+以下、ファイル内容例。
+```text
+{ pkgs, ... }:
+
+{
+	environment.systemPackages = with pkgs; [
+		go
+		vim
+		neovim
+	];
+
+}
+```
+
+
+<a name="homehomenixfile"></a>
+## home/home.nix
+
+以下、ファイル内容例。
+```text
+{ pkgs, ... }:
+
+{
+	home.username = "asakunotomohiro";
+	home.homeDirectory = "/Users/asakunotomohiro";
+	home.stateVersion = "25.11";
+	imports = [
+		./git.nix
+		./zsh.nix
+		./nvim.nix
+	];
+
+	# Dock
+	system.defaults.dock.autohide = true;
+	system.defaults.dock.tilesize = 36;
+
+	# Dock
+	system.defaults.finder.AppleShowAllExtensions = true;
+
+	# キーボード
+	system.defaults.NSGlobalDomain.KeyRepeat = 2;
+}
+```
+
+
+<a name="homegitnixfile"></a>
+## home/git.nix
+
+以下、ファイル内容例。
+```text
+{
+	programs.git = {
+		enable = true;
+		userName = "名前@asakunotomohiro";
+		userEmail = "メール@noreply.asakuno.xyz";
+	};
+
+	programs.git.aliases = {
+		st = "status";
+		co = "checkout";
+	};
+}
+```
+
+
+<a name="homezshnixfile"></a>
+## home/zsh.nix
+
+以下、ファイル内容例。
+```text
+{
+	programs.zsh = {
+		enable = true;
+		shellAliases = {
+			ll = "ls -Flt";
+			gs = "git status";
+			rebuild = "sudo darwin-rebuild switch --flake ~/.config/nix-darwin";
+		};
+	};
+
+	#programs.zsh.shellAliases = {
+	#	ll = "ls -Flt";
+	#	gs = "git status";
+	#};
+}
+```
+
+
+<a name="homenvimnixfile"></a>
+## home/nvim.nix
+
+以下、ファイル内容例。
+```text
+{
+	programs.neovim = {
+		enable = true;
+		defaultEditor = true;
+	};
+
+}
+```
+
+
+以上。

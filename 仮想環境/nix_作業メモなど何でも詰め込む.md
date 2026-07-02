@@ -2199,15 +2199,16 @@ $
 
 <a name="nixdarwininstall"></a>
 ## nix-darwinのインストール(Mac)
-Mac端末を操作するための準備。  
+<https://github.com/nix-darwin/nix-darwin#getting-started>  
+Mac端末を操作するための作業。  
 
-以下、インストール作業。
+以下、インストール準備。
 ```terminal
 $ pwd
-/Users/test
+/Users/asakunotomohiro
 $ mkdir -p ~/.config/nix-darwin
-$ cd ~/.config/nix-darwin    
-$ nix flake init -t nix-darwin
+$ cd ~/.config/nix-darwin
+$ nix flake init -t nix-darwin	←☆初期化(ファイル生成)。最新版の使用？それとも不安定版？
 wrote: "/Users/asakunotomohiro/.config/nix-darwin/flake.nix"
 $ ll
 total 8
@@ -2258,9 +2259,106 @@ $ cat -n flake.nix
     42	  };
     43	}
 $
+$ scutil --get LocalHostName	←☆端末名の確認。
+asakunotomohironoMacBook-Pro
+$ sed -i '' "s/simple/$(scutil --get LocalHostName)/" flake.nix	←☆用意された名前から端末名に書き換える。
+$ cat -n flake.nix
+     1	{
+     2	  description = "Example nix-darwin system flake";
+     3	
+     4	  inputs = {
+     5	    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+     6	    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
+     7	    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+     8	  };
+     9	
+    10	  outputs = inputs@{ self, nix-darwin, nixpkgs }:
+    11	  let
+    12	    configuration = { pkgs, ... }: {
+    13	      # List packages installed in system profile. To search by name, run:
+    14	      # $ nix-env -qaP | grep wget
+    15	      environment.systemPackages =
+    16	        [ pkgs.vim
+    17	        ];
+    18	
+    19	      # Necessary for using flakes on this system.
+    20	      nix.settings.experimental-features = "nix-command flakes";
+    21	
+    22	      # Enable alternative shell support in nix-darwin.
+    23	      # programs.fish.enable = true;
+    24	
+    25	      # Set Git commit hash for darwin-version.
+    26	      system.configurationRevision = self.rev or self.dirtyRev or null;
+    27	
+    28	      # Used for backwards compatibility, please read the changelog before changing.
+    29	      # $ darwin-rebuild changelog
+    30	      system.stateVersion = 6;
+    31	
+    32	      # The platform the configuration will be used on.
+    33	      nixpkgs.hostPlatform = "aarch64-darwin";
+    34	    };
+    35	  in
+    36	  {
+    37	    # Build darwin flake using:
+    38	    # $ darwin-rebuild build --flake .#asakunotomohironoMacBook-Pro
+    39	    darwinConfigurations."asakunotomohironoMacBook-Pro" = nix-darwin.lib.darwinSystem {	←☆ここを書き換えた。
+    40	      modules = [ configuration ];
+    41	    };
+    42	  };
+    43	}
+$
+```
+
+<details><summary>インストール作業失敗(第1弾)。</summary>
+
+以下、インストール作業失敗。
+```terminal
+$ pwd
+/Users/asakunotomohiro/.config/nix-darwin
+$ sudo nix run nix-darwin -- switch --flake ~/.config/nix-darwin
+Password:
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+warning: creating lock file "/Users/asakunotomohiro/.config/nix-darwin/flake.lock": 
+• Added input 'nix-darwin':
+    'github:nix-darwin/nix-darwin/a1fa429' (2026-06-18)
+• Added input 'nix-darwin/nixpkgs':
+    follows 'nixpkgs'
+• Added input 'nixpkgs':
+    'github:NixOS/nixpkgs/89570f2' (2026-06-23)
+[47 built, 69 copied (223.2 MiB), 87.8 MiB DL]error: Determinate detected, aborting activation
+Determinate uses its own daemon to manage the Nix installation that
+conflicts with nix-darwin’s native Nix management.
+
+To turn off nix-darwin’s management of the Nix installation, set:
+
+    nix.enable = false;
+
+This will allow you to use nix-darwin with Determinate. Some nix-darwin
+functionality that relies on managing the Nix installation, like the
+`nix.*` options to adjust Nix settings or configure a Linux builder,
+will be unavailable.
+$ echo $?
+2
+$ ll
+total 16
+-rw-r--r--  1 root             staff  1131  6月 26 15:28 flake.lock
+-rw-r--r--  1 asakunotomohiro  staff  1432  6月 25 23:36 flake.nix
+$
+```
+管理者権限(`sudo`)でも同様の失敗が発生する。  
+
+</details>
+
+システム設定-->一般-->情報-->コンピュータ名  
+ここを修正する必要があるのだろう。  
+
+<details><summary>インストール作業失敗(第2弾)。</summary>
+
+以下、インストール作業失敗。
+```terminal
 $ scutil --get LocalHostName
 asakunotomohironoMacBook-Pro
-$ sed -i '' "s/simple/$(scutil --get LocalHostName)/" flake.nix
 $ cat -n flake.nix
      1	{
      2	  description = "Example nix-darwin system flake";
@@ -2305,9 +2403,326 @@ $ cat -n flake.nix
     41	    };
     42	  };
     43	}
+$ nix run nix-darwin -- switch --flake ~/.config/nix-darwin
+/nix/store/8ngv02wsh1kq67sl31ni08k24v2w52z4-darwin-rebuild/bin/darwin-rebuild: system activation must now be run as root
+$ sudo nix run nix-darwin -- switch --flake ~/.config/nix-darwin
+Password:
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+error: Determinate detected, aborting activation
+Determinate uses its own daemon to manage the Nix installation that
+conflicts with nix-darwin’s native Nix management.
+
+To turn off nix-darwin’s management of the Nix installation, set:
+
+    nix.enable = false;
+
+This will allow you to use nix-darwin with Determinate. Some nix-darwin
+functionality that relies on managing the Nix installation, like the
+`nix.*` options to adjust Nix settings or configure a Linux builder,
+will be unavailable.
 $
 ```
 
+</details>
+
+<details><summary>インストール作業失敗(第3弾)。</summary>
+
+以下、インストール作業失敗。
+```terminal
+$ scutil --get LocalHostName
+asakunotomohiro
+$ nix run nix-darwin -- switch --flake ~/.config/nix-darwin
+/nix/store/8ngv02wsh1kq67sl31ni08k24v2w52z4-darwin-rebuild/bin/darwin-rebuild: system activation must now be run as root
+$ sudo nix run nix-darwin -- switch --flake ~/.config/nix-darwin
+Password:
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+error: Determinate detected, aborting activation
+Determinate uses its own daemon to manage the Nix installation that
+conflicts with nix-darwin’s native Nix management.
+
+To turn off nix-darwin’s management of the Nix installation, set:
+
+    nix.enable = false;
+
+This will allow you to use nix-darwin with Determinate. Some nix-darwin
+functionality that relies on managing the Nix installation, like the
+`nix.*` options to adjust Nix settings or configure a Linux builder,
+will be unavailable.
+$
+```
+エラーになる原因が書いてあったわ。  
+
+</details>
+
+以下、インストール作業。
+```terminal
+$ scutil --get LocalHostName
+asakunotomohironoMacBook-Pro
+$ cat -n flake.nix
+     1	{
+     2	  description = "Example nix-darwin system flake";
+     3	
+     4	  inputs = {
+     5	    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+     6	    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
+     7	    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+     8	  };
+     9	
+    10	  outputs = inputs@{ self, nix-darwin, nixpkgs }:
+    11	  let
+    12	    configuration = { pkgs, ... }: {
+    13	      nix.enable = false;	←☆今回これを追加した。
+    14	
+    15	      # List packages installed in system profile. To search by name, run:
+    16	      # $ nix-env -qaP | grep wget
+    17	      environment.systemPackages =
+    18	        [ pkgs.vim
+    19	        ];
+    20	
+    21	      # Necessary for using flakes on this system.
+    22	      nix.settings.experimental-features = "nix-command flakes";
+    23	
+    24	      # Enable alternative shell support in nix-darwin.
+    25	      # programs.fish.enable = true;
+    26	
+    27	      # Set Git commit hash for darwin-version.
+    28	      system.configurationRevision = self.rev or self.dirtyRev or null;
+    29	
+    30	      # Used for backwards compatibility, please read the changelog before changing.
+    31	      # $ darwin-rebuild changelog
+    32	      system.stateVersion = 6;
+    33	
+    34	      # The platform the configuration will be used on.
+    35	      nixpkgs.hostPlatform = "aarch64-darwin";
+    36	    };
+    37	  in
+    38	  {
+    39	    # Build darwin flake using:
+    40	    # $ darwin-rebuild build --flake .#asakunotomohironoMacBook-Pro
+    41	    darwinConfigurations."asakunotomohironoMacBook-Pro" = nix-darwin.lib.darwinSystem {
+    42	      modules = [ configuration ];
+    43	    };
+    44	  };
+    45	}
+$ nix run nix-darwin -- switch --flake ~/.config/nix-darwin
+/nix/store/8ngv02wsh1kq67sl31ni08k24v2w52z4-darwin-rebuild/bin/darwin-rebuild: system activation must now be run as root
+$ sudo nix run nix-darwin -- switch --flake ~/.config/nix-darwin	←☆初回実行のみ(今後のファイル内容変更時には不要コマンド)。
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+[10 built, 0.0 KiB DL]fixing permissions on /etc/synthetic.conf...
+setting up /run via /etc/synthetic.conf...
+setting up /Applications/Nix Apps...
+setting up pam...
+applying patches...
+Generating public/private rsa key pair.
+Your identification has been saved in /etc/ssh/ssh_host_rsa_key
+Your public key has been saved in /etc/ssh/ssh_host_rsa_key.pub
+The key fingerprint is:
+SHA256:3q7UlRa+9tACfbJZ/xwiNP8LjlbeUm9DJJdPcbqwqYY
+The key's randomart image is:
++---[RSA 3072]----+
+|           . +..+|
+|         .  o. +.|
+|        . oo=.o  |
+|         ..OoB.o.|
+|        S =.Oo=o=|
+|       . + B.*oB+|
+|        E * = +.+|
+|       . o o   . |
+|        ...      |
++----[SHA256]-----+
+Generating public/private ecdsa key pair.
+Your identification has been saved in /etc/ssh/ssh_host_ecdsa_key
+Your public key has been saved in /etc/ssh/ssh_host_ecdsa_key.pub
+The key fingerprint is:
+SHA256:9DqpJMN8LQqaBaQVaWn3QQhgLkaMFOyinlAf3eieQng
+The key's randomart image is:
++---[ECDSA 256]---+
+|**++ o.          |
+|=o=.o .          |
+|+*.. + o.        |
+|*+. . o...       |
+|=. o o  S .      |
+|o...E... o       |
+|o +o=.+.=        |
+| * ..*oo .       |
+|o   ...          |
++----[SHA256]-----+
+Generating public/private ed25519 key pair.
+Your identification has been saved in /etc/ssh/ssh_host_ed25519_key
+Your public key has been saved in /etc/ssh/ssh_host_ed25519_key.pub
+The key fingerprint is:
+SHA256:PZiynCZeV0rUa1VR6T017MCA26U9VwxOJKO3xCY2MTU
+The key's randomart image is:
++--[ED25519 256]--+
+|          . .=OEo|
+|         . . *o**|
+|        . + O.*++|
+|       o = o ===.|
+|      = S o   =o.|
+|     = o + .   . |
+|    . B +        |
+|   . o .         |
+|    .            |
++----[SHA256]-----+
+setting up /etc...
+setting up launchd services...
+creating service org.nixos.activate-system
+configuring networking...
+configuring application firewall...
+configuring power...
+setting up /Library/Fonts/Nix Fonts...
+setting nvram variables...
+$ echo $?
+0
+$
+```
+
+上記のコマンドは初回のみだが、2回目以降は、以下の作業をするだけでファイル内容変更が反映される。
+```terminal
+$ sudo darwin-rebuild switch --flake ~/.config/nix-darwin
+sudo: darwin-rebuild: command not found
+$
+```
+反映されないどころか、そもそもコマンドを認識していないぞ。  
+これは、`sudo`コマンドゆえの失敗のようだ。  
+
+上記のコマンドは初回のみだが、2回目以降は、以下の作業をするだけでファイル内容変更が反映される(フルPath指定)。
+```terminal
+$ sudo /run/current-system/sw/bin/darwin-rebuild switch --flake ~/.config/nix-darwin
+building the system configuration...
+setting up /Applications/Nix Apps...
+setting up pam...
+applying patches...
+setting up /etc...
+setting up launchd services...
+configuring networking...
+configuring application firewall...
+configuring power...
+setting up /Library/Fonts/Nix Fonts...
+setting nvram variables...
+$
+```
+
+以下、ファイル内容を変更してリビルド実行。
+```terminal
+$ sudo nix run nix-darwin#darwin-rebuild -- switch --flake ~/.config/nix-darwin	←☆リビルドコマンド。
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+[4 built, 18 copied (256.3 MiB), 47.8 MiB DL]setting up /Applications/Nix Apps...
+setting up pam...
+applying patches...
+setting up /etc...
+setting up launchd services...
+configuring networking...
+configuring application firewall...
+configuring power...
+setting up /Library/Fonts/Nix Fonts...
+setting nvram variables...
+$ echo $?
+0
+$ cat -n flake.nix	←☆ここに貼り付ける時に、余計なコメント行削除。
+     1	{
+     2	  description = "Example nix-darwin system flake";
+     3	
+     4	  inputs = {
+     5	    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";	←☆不安定版がいいようだ。
+     6	    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
+     7	    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";	←☆依存関係の同期。
+     8	  };
+     9	
+    10	  outputs = inputs@{ self, nix-darwin, nixpkgs }:
+    11	  let
+    12	    configuration = { pkgs, ... }: {
+    13	      nix.enable = false;
+    14	
+    17	      environment.systemPackages =
+    18	        [
+    19				pkgs.vim
+    20				pkgs.neovim	←☆今回追加。
+    21				pkgs.go	←☆今回追加。
+    22	        ];
+    23	
+    25	      nix.settings.experimental-features = "nix-command flakes";
+    26	
+    31	      system.configurationRevision = self.rev or self.dirtyRev or null;
+    32	
+    35	      system.stateVersion = 6;
+    36	
+    38	      nixpkgs.hostPlatform = "aarch64-darwin";	←☆Appleシリコン。
+    39	    };
+    40	  in
+    41	  {
+    44	    darwinConfigurations."asakunotomohiro" = nix-darwin.lib.darwinSystem {
+    45	      modules = [ configuration ];
+    46	    };
+    47	  };
+    48	}
+$ go --version
+zsh: command not found: go
+$ nvim --version
+zsh: command not found: nvim
+$
+```
+で、インストールに成功したようだが、なぜかコマンドが存在しない。  
+どういうこと？  
+
+とりあえず、フルPath指定でコマンド確認。
+```terminal
+$ which nvim
+nvim not found
+$ which neovim
+neovim not found
+$ /run/current-system/sw/bin/nvim --version
+NVIM v0.12.3
+Build type: Release
+LuaJIT 2.1.1774638290
+Run "nvim -V1 -v" for more info
+$
+$ ll /run/current-system/sw/bin
+total 0
+lrwxr-xr-x  1 root  wheel  75  1月  1  1970 bash@ -> /nix/store/jmww9gmmd1h1wjhlw4adcfnb2xkbab1w-bash-interactive-5.3p9/bin/bash
+lrwxr-xr-x  1 root  wheel  78  1月  1  1970 bashbug@ -> /nix/store/jmww9gmmd1h1wjhlw4adcfnb2xkbab1w-bash-interactive-5.3p9/bin/bashbug
+lrwxr-xr-x  1 root  wheel  71  1月  1  1970 darwin-help@ -> /nix/store/2wnbgnzzz4frd7c0blgzhqs83jb80p0c-darwin-help/bin/darwin-help
+lrwxr-xr-x  1 root  wheel  75  1月  1  1970 darwin-option@ -> /nix/store/bblxh4qk96rb8632xwarzi6rdpsch4wb-darwin-option/bin/darwin-option
+lrwxr-xr-x  1 root  wheel  77  1月  1  1970 darwin-rebuild@ -> /nix/store/2shx8z57scjs1nkfrvcla6r7rg0900qv-darwin-rebuild/bin/darwin-rebuild
+lrwxr-xr-x  1 root  wheel  85  1月  1  1970 darwin-uninstaller@ -> /nix/store/rpfr6b66xz4fay2f17q0y4yy20hhwmab-darwin-uninstaller/bin/darwin-uninstaller
+lrwxr-xr-x  1 root  wheel  77  1月  1  1970 darwin-version@ -> /nix/store/qbh13xrbhr151qf4lkhq4g00gwf51cyv-darwin-version/bin/darwin-version
+lrwxr-xr-x  1 root  wheel  63  1月  1  1970 ex@ -> /nix/store/6vbkykg92w603c0sw3mkk7p7mfaawbns-vim-9.2.0389/bin/ex
+lrwxr-xr-x  1 root  wheel  60  1月  1  1970 go@ -> /nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/bin/go
+lrwxr-xr-x  1 root  wheel  63  1月  1  1970 gofmt@ -> /nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/bin/gofmt
+lrwxr-xr-x  1 root  wheel  76  1月  1  1970 info@ -> /nix/store/11z79l6269mwnhzjycv4wwsm2lpcnz92-texinfo-interactive-7.2/bin/info
+lrwxr-xr-x  1 root  wheel  84  1月  1  1970 install-info@ -> /nix/store/11z79l6269mwnhzjycv4wwsm2lpcnz92-texinfo-interactive-7.2/bin/install-info
+lrwxr-xr-x  1 root  wheel  80  1月  1  1970 makeinfo@ -> /nix/store/11z79l6269mwnhzjycv4wwsm2lpcnz92-texinfo-interactive-7.2/bin/makeinfo
+lrwxr-xr-x  1 root  wheel  66  1月  1  1970 nvim@ -> /nix/store/wgnzpbvw1kphpab63xj7bzgg4l3k41d2-neovim-0.12.3/bin/nvim
+lrwxr-xr-x  1 root  wheel  83  1月  1  1970 pdftexi2dvi@ -> /nix/store/11z79l6269mwnhzjycv4wwsm2lpcnz92-texinfo-interactive-7.2/bin/pdftexi2dvi
+lrwxr-xr-x  1 root  wheel  80  1月  1  1970 pod2texi@ -> /nix/store/11z79l6269mwnhzjycv4wwsm2lpcnz92-texinfo-interactive-7.2/bin/pod2texi
+lrwxr-xr-x  1 root  wheel  66  1月  1  1970 rview@ -> /nix/store/6vbkykg92w603c0sw3mkk7p7mfaawbns-vim-9.2.0389/bin/rview
+lrwxr-xr-x  1 root  wheel  65  1月  1  1970 rvim@ -> /nix/store/6vbkykg92w603c0sw3mkk7p7mfaawbns-vim-9.2.0389/bin/rvim
+lrwxr-xr-x  1 root  wheel  73  1月  1  1970 sh@ -> /nix/store/jmww9gmmd1h1wjhlw4adcfnb2xkbab1w-bash-interactive-5.3p9/bin/sh
+lrwxr-xr-x  1 root  wheel  80  1月  1  1970 texi2any@ -> /nix/store/11z79l6269mwnhzjycv4wwsm2lpcnz92-texinfo-interactive-7.2/bin/texi2any
+lrwxr-xr-x  1 root  wheel  80  1月  1  1970 texi2dvi@ -> /nix/store/11z79l6269mwnhzjycv4wwsm2lpcnz92-texinfo-interactive-7.2/bin/texi2dvi
+lrwxr-xr-x  1 root  wheel  80  1月  1  1970 texi2pdf@ -> /nix/store/11z79l6269mwnhzjycv4wwsm2lpcnz92-texinfo-interactive-7.2/bin/texi2pdf
+lrwxr-xr-x  1 root  wheel  80  1月  1  1970 texindex@ -> /nix/store/11z79l6269mwnhzjycv4wwsm2lpcnz92-texinfo-interactive-7.2/bin/texindex
+lrwxr-xr-x  1 root  wheel  63  1月  1  1970 vi@ -> /nix/store/6vbkykg92w603c0sw3mkk7p7mfaawbns-vim-9.2.0389/bin/vi
+lrwxr-xr-x  1 root  wheel  65  1月  1  1970 view@ -> /nix/store/6vbkykg92w603c0sw3mkk7p7mfaawbns-vim-9.2.0389/bin/view
+lrwxr-xr-x  1 root  wheel  64  1月  1  1970 vim@ -> /nix/store/6vbkykg92w603c0sw3mkk7p7mfaawbns-vim-9.2.0389/bin/vim
+lrwxr-xr-x  1 root  wheel  68  1月  1  1970 vimdiff@ -> /nix/store/6vbkykg92w603c0sw3mkk7p7mfaawbns-vim-9.2.0389/bin/vimdiff
+lrwxr-xr-x  1 root  wheel  69  1月  1  1970 vimtutor@ -> /nix/store/6vbkykg92w603c0sw3mkk7p7mfaawbns-vim-9.2.0389/bin/vimtutor
+lrwxr-xr-x  1 root  wheel  68  1月  1  1970 xxd@ -> /nix/store/9iv8rc5y9i1xb59630q4vd9091imvrm3-vim-9.2.0389-xxd/bin/xxd
+lrwxr-xr-x  1 root  wheel  61  1月  1  1970 zsh@ -> /nix/store/5qjgn064c7krl34ncilmyh45x2wvcn2m-zsh-5.9.1/bin/zsh
+$
+```
+
+とりあえず、緊急Path指定により、コマンド単体で動作可能にする。
+```terminal
+$ export PATH=/run/current-system/sw/bin:$PATH
+$ which darwin-rebuild
+/run/current-system/sw/bin/darwin-rebuild
+$
+```
 
 
 <a name="nixFlakes"></a>
