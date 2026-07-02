@@ -1748,6 +1748,53 @@ drwxr-xr-x@  6 asakunotomohiro  staff  192  7月  1 23:15 nix
 % pwd
 /Users/asakunotomohiro/.config
 %
+% ls -lsa /nix	←☆ついにインストールが成功した。
+total 113392
+     0 drwxr-xr-x   7 root             wheel        224  7月  1 23:19 .
+     0 drwxr-xr-x  22 root             wheel        704  6月 25 11:29 ..
+     0 d-wx--x--t   3 root             wheel         96  7月  1 23:18 .Trashes
+113312 -rwxr-xr-x   1 asakunotomohiro  staff   58014368  7月  1 23:17 nix-installer
+    80 -rw-r--r--   1 root             wheel      40811  7月  1 23:19 receipt.json
+     0 drwxrwxr-t@ 78 root             nixbld      2496  7月  1 23:19 store
+     0 drwxr-xr-x@  5 root             wheel        160  7月  1 23:18 var
+% diskutil list | grep -i nix
+   7:                APFS Volume Nix Store               215.8 MB   disk3s7
+% sudo cat /etc/synthetic.conf
+Password: 1234
+nix
+% cat /etc/fstab
+UUID=d4c3d20c-f198-7b0d-a623-10a4a90d9546 /nix apfs rw,noatime,noauto,nobrowse,nosuid,owners # Added by the Determinate Nix Installer
+% ls /Library/LaunchDaemons | grep nix
+systems.determinate.nix-daemon.plist
+systems.determinate.nix-installer.nix-hook.plist
+systems.determinate.nix-store.plist
+% diskutil info /dev/$(diskutil list | grep "Nix Store" | awk '{print $NF}') | grep "Volume UUID"
+   Volume UUID:               D4C2D20C-F887-4B0D-A623-10A4A90D9546
+% sudo cat /etc/fstab
+UUID=d4c3d20c-f198-7b0d-a623-10a4a90d9546 /nix apfs rw,noatime,noauto,nobrowse,nosuid,owners # Added by the Determinate Nix Installer
+% cat /Library/LaunchDaemons/systems.determinate.nix-store.plist
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>Label</key>
+	<string>systems.determinate.nix-store</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/local/bin/determinate-nixd</string>
+		<string>init</string>
+	</array>
+	<key>StandardErrorPath</key>
+	<string>/var/log/determinate-nix-init.log</string>
+	<key>StandardOutPath</key>
+	<string>/var/log/determinate-nix-init.log</string>
+</dict>
+</plist>%
+% nix --version
+nix (Determinate Nix 3.21.1) 2.34.7
+%
 ```
 
 
