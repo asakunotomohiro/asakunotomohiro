@@ -34,17 +34,17 @@ AppleSilicon端末か、インテル端末かは気にしなくていいよう�
 コマンド：`curl -L https://nixos.org/nix/install | sh`  
 **dmg**ファイルがないようだ。  
 そして、[chantastic](https://www.youtube.com/@chantastic)による[Homebrewを諦めました（macOSにNixをインストール）](https://youtu.be/k8WaLC8GLCs?si=aAmb-fBTf9H4pfHK&t=190)では、インストーラーがある説明をしている。  
-非公式版コマンド：`curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install`  
-そして、ターミナル上でもアンインストール可能になるため、上記のコマンドを使うことにした。  
+**非公式版コマンド**：`curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install`  
+そして、ターミナル上でもアンインストール可能になるため、上記の**非公式版コマンド**を使うことにした。  
 
 <https://github.com/DeterminateSystems/nix-installer>  
 > The best way to get started with Determinate Nix on macOS is to use our macOS package, which uses Determinate Nix Installer behind the scenes but provides a highly intuitive graphical UI.
 
 * チュートリアル<https://zero-to-nix.com>  
-  * Collaborate with your team and share Nix flakes with [FlakeHub]<https://flakehub.com>.
-  * Stay secure with the [Nix Flake Checker]<https://github.com/marketplace/actions/nix-flake-checker>.
-  * Keep up to date with the [Update Flake Lock]<https://github.com/marketplace/actions/update-nix-flake-lock>.
-  * Speed up CI with the [Magic Nix Cache]<https://github.com/marketplace/actions/magic-nix-cache>.
+  * Collaborate with your team and share Nix flakes with [FlakeHub] <https://flakehub.com>.
+  * Stay secure with the [Nix Flake Checker] <https://github.com/marketplace/actions/nix-flake-checker>.
+  * Keep up to date with the [Update Flake Lock] <https://github.com/marketplace/actions/update-nix-flake-lock>.
+  * Speed up CI with the [Magic Nix Cache] <https://github.com/marketplace/actions/magic-nix-cache>.
 
 MacOSの**Tahoe**を使う場合は、以下の作業をすること。  
 ```terminal
@@ -55,12 +55,16 @@ BuildVersion:		25F80
 $
 ```
 
-<https://mgaebler.me/en/blog/nix-macos-tahoe-btm-blocks-launchdaemons/>  
 
+**以下の手順不要だろう。**
+
+<https://mgaebler.me/en/blog/nix-macos-tahoe-btm-blocks-launchdaemons/>  
 システム設定-->一般-->ログイン項目と機能拡張-->アプリのバックグラウンドでのアクティビティ  
 **sh** という名前で、かつ **開発元を識別できない項目です。** という説明の項目を有効化する。  
 それ以外にも識別できない項目を有効化する必要がある(**shutdown-gpg-agent**ではないもの)。  
 ※それはどれ？  
+
+**ここまでの手順不要だろう。**
 
 <details><summary>インストール作業失敗(全般)。</summary>
 
@@ -565,7 +569,7 @@ $
 
 以下、インストール作業。
 ```terminal
-$ ll /nix
+$ ls -lsa /nix
 ls: /nix: No such file or directory
 $ curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install	←☆非公式版。
 info: downloading the Determinate Nix Installer
@@ -1558,6 +1562,8 @@ $
 
 </details>
 
+<details><summary>GUInixインストール作業成功(第1弾)。</summary>
+
 GUIでのインストールを行う。  
 <https://determinate.systems/>  
 <https://github.com/DeterminateSystems/nix-installer>  
@@ -1566,7 +1572,7 @@ GUIでのインストールを行う。
 
 以下、インストール後のバージョン確認(失敗)。
 ```terminal
-$ ll /nix	←☆インストールは成功している。
+$ ls -ls /nix	←☆インストールは成功している。
 total 113560
 drwxrwxr-t@ 74 root  nixbld      2368  6月  7 17:38 store/
 -rw-r--r--   1 root  wheel      40857  6月  7 17:38 receipt.json
@@ -1642,7 +1648,6 @@ $ sudo launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix
 $ sudo launchctl bootstrap system /Library/LaunchDaemons/systems.determinate.nix-installer.nix-hook.plist	←☆登録実施。
 ```
 
-<a name="nixinstall_versionrun"></a>
 以下、動作確認用としてバージョン確認実施。
 ```terminal
 $ ll /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
@@ -1679,6 +1684,150 @@ $ echo $?
 0
 $
 ```
+
+</details>
+
+以下、**CUI**作業(非公式版コマンド利用)。
+```terminal
+% curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install	←☆非公式版コマンド利用。
+info: downloading the Determinate Nix Installer
+ INFO nix-installer v3.21.2
+`nix-installer` needs to run as `root`, attempting to escalate now via `sudo`...
+Password:
+ INFO nix-installer v3.21.2
+ INFO For a more robust Nix installation, use the Determinate package for macOS: https://dtr.mn/determinate-nix
+Nix install plan (v3.21.2)
+Planner: macos (with default settings)
+
+Planned actions:
+* Install Determinate Nixd
+* Create an encrypted APFS volume `Nix Store` for Nix on `disk3` and add it to `/etc/fstab` mounting on `/nix`
+* Extract the bundled Nix (originally from /nix/store/7c1li1gmi2basqxrhs1rcb6r9k9hhpdg-nix-binary-tarball-3.21.1/nix-3.21.1-aarch64-darwin.tar.xz) to `/nix/temp-install-dir`
+* Create a directory tree in `/nix`
+* Synchronize /nix and /nix/var ownership
+* Move the downloaded Nix into `/nix`
+* Synchronize /nix/store ownership
+* Create build users (UID 351-382) and group (GID 350)
+* Configure Time Machine exclusions
+* Setup the default Nix profile
+* Place the Nix configuration in `/etc/nix/nix.conf`
+* Configure the shell profiles
+* Configuring zsh to support using Nix in non-interactive shells
+* Create a `launchctl` plist to put Nix into your PATH
+* Configure the Determinate Nix daemon
+* Remove directory `/nix/temp-install-dir`
+
+
+Proceed? ([Y]es/[n]o/[e]xplain): Y
+ INFO Step: Install Determinate Nixd
+ INFO Step: Create an encrypted APFS volume `Nix Store` for Nix on `disk3` and add it to `/etc/fstab` mounting on `/nix`
+ INFO Step: Provision Nix
+ INFO Step: Create build users (UID 351-382) and group (GID 350)
+ INFO Step: Configure Time Machine exclusions
+ INFO Step: Configure Nix
+ INFO Step: Configuring zsh to support using Nix in non-interactive shells
+ INFO Step: Create a `launchctl` plist to put Nix into your PATH
+ INFO Step: Configure the Determinate Nix daemon
+ INFO Step: Remove directory `/nix/temp-install-dir`
+ INFO Running self test for shell sh
+ INFO Running self test for shell bash
+ INFO Running self test for shell zsh
+Nix was installed successfully!
+To get started using Nix, open a new shell or run `. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh`
+
+%
+% mkdir .config
+% cd .config
+% cp -pR ~/Downloads/_config／nix nix
+% ls -la
+total 0
+drwxr-xr-x   3 asakunotomohiro  staff   96  7月  1 23:21 .
+drwxr-x---+ 17 asakunotomohiro  staff  544  7月  1 23:20 ..
+drwxr-xr-x@  6 asakunotomohiro  staff  192  7月  1 23:15 nix
+% pwd
+/Users/asakunotomohiro/.config
+%
+```
+
+以下、**インストール結果確認**作業。
+```terminal
+% ls -lsa /nix	←☆ついにインストールが成功した。
+total 113392
+     0 drwxr-xr-x   7 root             wheel        224  7月  1 23:19 .
+     0 drwxr-xr-x  22 root             wheel        704  6月 25 11:29 ..
+     0 d-wx--x--t   3 root             wheel         96  7月  1 23:18 .Trashes
+113312 -rwxr-xr-x   1 asakunotomohiro  staff   58014368  7月  1 23:17 nix-installer
+    80 -rw-r--r--   1 root             wheel      40811  7月  1 23:19 receipt.json
+     0 drwxrwxr-t@ 78 root             nixbld      2496  7月  1 23:19 store
+     0 drwxr-xr-x@  5 root             wheel        160  7月  1 23:18 var
+% diskutil list | grep -i nix
+   7:                APFS Volume Nix Store               215.8 MB   disk3s7
+% sudo cat /etc/synthetic.conf
+Password: 1234
+nix
+% cat /etc/fstab
+UUID=d4c3d20c-f198-7b0d-a623-10a4a90d9546 /nix apfs rw,noatime,noauto,nobrowse,nosuid,owners # Added by the Determinate Nix Installer
+% ls /Library/LaunchDaemons | grep nix
+systems.determinate.nix-daemon.plist
+systems.determinate.nix-installer.nix-hook.plist
+systems.determinate.nix-store.plist
+% diskutil info /dev/$(diskutil list | grep "Nix Store" | awk '{print $NF}') | grep "Volume UUID"
+   Volume UUID:               D4C2D20C-F887-4B0D-A623-10A4A90D9546
+% cat /Library/LaunchDaemons/systems.determinate.nix-store.plist
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>Label</key>
+	<string>systems.determinate.nix-store</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/local/bin/determinate-nixd</string>
+		<string>init</string>
+	</array>
+	<key>StandardErrorPath</key>
+	<string>/var/log/determinate-nix-init.log</string>
+	<key>StandardOutPath</key>
+	<string>/var/log/determinate-nix-init.log</string>
+</dict>
+</plist>%
+%
+```
+
+<a name="nixinstall_versionrun"></a>
+以下、動作確認用として**バージョン確認**実施。
+```terminal
+% nix --version
+nix (Determinate Nix 3.21.1) 2.34.7
+%
+```
+
+以下、**nix-shell**動作確認作業。
+```terminal
+% nix-shell -p nix-info --run "nix-info -m"
+unpacking 'https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/%2A.tar.gz' into the Git cache...
+these 63 paths will be fetched (6.1 KiB download, 1.3 GiB unpacked):
+  /nix/store/x8y0gf0ahwbb80y3i1dixxwybda07fa7-DarwinTools-1
+  /nix/store/0p9q77zfnr32pmql2j2qb1had4wkq06m-apple-sdk-14.4
+  /nix/store/55976waa157aqb1ncbwm6b8sa64b6m3h-bash-5.3p9
+　　　・
+　　　・
+　　　・
+copying path '/nix/store/apfz522rdhd9ik8chych1128l3b4qqm6-cctools-binutils-darwin-wrapper-1010.6' from 'https://install.determinate.systems'...
+copying path '/nix/store/l32bv33wqwkj2l1y8dp5x6h9r3q9im77-clang-wrapper-21.1.8' from 'https://install.determinate.systems'...
+copying path '/nix/store/h7wdlg8glf70h0y97apnwblbvrc3cwhl-stdenv-darwin' from 'https://install.determinate.systems'...
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 25.5.0, macOS 26.5.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Determinate Nix 3.21.1) 2.34.7`
+ - nixpkgs: `/nix/store/pfwrb65dsv8phlsf1m98bvz11cvgb290-source`
+
+%
+```
+
 
 
 <a name="nixTutorialAdhocshell"></a>
@@ -2262,52 +2411,61 @@ $
 $ scutil --get LocalHostName	←☆端末名の確認。
 asakunotomohironoMacBook-Pro
 $ sed -i '' "s/simple/$(scutil --get LocalHostName)/" flake.nix	←☆用意された名前から端末名に書き換える。
-$ cat -n flake.nix
+$ cat -n 仮想環境/_config／nix：\(私の環境構築例\)/flake.nix	←☆ファイル内容を大幅に書き換え済み。
      1	{
-     2	  description = "Example nix-darwin system flake";
+     2		description = "My macOS";
      3	
-     4	  inputs = {
-     5	    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-     6	    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
-     7	    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
-     8	  };
-     9	
-    10	  outputs = inputs@{ self, nix-darwin, nixpkgs }:
-    11	  let
-    12	    configuration = { pkgs, ... }: {
-    13	      # List packages installed in system profile. To search by name, run:
-    14	      # $ nix-env -qaP | grep wget
-    15	      environment.systemPackages =
-    16	        [ pkgs.vim
-    17	        ];
-    18	
-    19	      # Necessary for using flakes on this system.
-    20	      nix.settings.experimental-features = "nix-command flakes";
-    21	
-    22	      # Enable alternative shell support in nix-darwin.
-    23	      # programs.fish.enable = true;
-    24	
-    25	      # Set Git commit hash for darwin-version.
-    26	      system.configurationRevision = self.rev or self.dirtyRev or null;
-    27	
-    28	      # Used for backwards compatibility, please read the changelog before changing.
-    29	      # $ darwin-rebuild changelog
-    30	      system.stateVersion = 6;
-    31	
-    32	      # The platform the configuration will be used on.
-    33	      nixpkgs.hostPlatform = "aarch64-darwin";
-    34	    };
-    35	  in
-    36	  {
-    37	    # Build darwin flake using:
-    38	    # $ darwin-rebuild build --flake .#asakunotomohironoMacBook-Pro
-    39	    darwinConfigurations."asakunotomohironoMacBook-Pro" = nix-darwin.lib.darwinSystem {	←☆ここを書き換えた。
-    40	      modules = [ configuration ];
-    41	    };
-    42	  };
-    43	}
+     4		inputs = {
+     5			nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+     6			#nix-darwin.url = "github:nix-darwin/nix-darwin/master";
+     7			#nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+     8	
+     9			nix-darwin = {
+    10				url = "github:nix-darwin/nix-darwin";
+    11				inputs.nixpkgs.follows = "nixpkgs";
+    12			};
+    13	
+    14			home-manager = {
+    15				url = "github:nix-community/home-manager";
+    16				inputs.nixpkgs.follows = "nixpkgs";
+    17			};
+    18		};
+    19	
+    20		outputs = inputs@{
+    21					self,
+    22					nix-darwin,
+    23					nixpkgs,
+    24					home-manager,
+    25				}:
+    26		{
+    27		# 私専用のMac用構成定義
+    28	#	darwinConfigurations."asakunotomohiroのMacBook Pro" = nix-darwin.lib.darwinSystem {
+    29		darwinConfigurations."asakunotomohironoMacBook-Pro" = nix-darwin.lib.darwinSystem {
+    30			# 各モジュール(外部ファイル)内で、このflakeのinputsを自由に使えるようにする記述。
+    31			specialArgs = {
+    32					inherit inputs;
+    33				};
+    34	
+    35			modules = [
+    36				# 1. 端末のメイン設計図(ここから"modules/"の各種設定が呼び出される)。
+    37				./hosts/macbook.nix
+    38	
+    39				# 2. home-managerをnix-darwinのシステムの一部として組み込むためのプラグイン。
+    40				home-manager.darwinModules.home-manager
+    41				{
+    42					# システム全体のパッケージと、ユーザー個人のパッケージを綺麗に調和させる設定。
+    43					home-manager.useGlobalPkgs = true;
+    44					home-manager.useUserPackages = true;
+    45	
+    46					# 一般ユーザー名に対して、個人の設定ファイルを紐付ける。
+    47					home-manager.users.asakunotomohiro = import ./home/home.nix;
+    48				}
+    49			];
+    50		};
+    51	};}
 $
 ```
+※他のファイルは、直接参照すること。  
 
 <details><summary>インストール作業失敗(第1弾)。</summary>
 
@@ -2456,6 +2614,8 @@ $
 
 </details>
 
+<details><summary>nix-darwin(By.GUIインストール)作業成功(第1弾)。</summary>
+
 以下、インストール作業。
 ```terminal
 $ scutil --get LocalHostName
@@ -2508,7 +2668,7 @@ $ cat -n flake.nix
     45	}
 $ nix run nix-darwin -- switch --flake ~/.config/nix-darwin
 /nix/store/8ngv02wsh1kq67sl31ni08k24v2w52z4-darwin-rebuild/bin/darwin-rebuild: system activation must now be run as root
-$ sudo nix run nix-darwin -- switch --flake ~/.config/nix-darwin	←☆初回実行のみ(今後のファイル内容変更時には不要コマンド)。
+$ sudo nix run nix-darwin -- switch --flake ~/.config/nix	←☆初回実行のみ(今後のファイル内容変更時には不要コマンド)。
 warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
 building the system configuration...
 [10 built, 0.0 KiB DL]fixing permissions on /etc/synthetic.conf...
@@ -2723,6 +2883,109 @@ $ which darwin-rebuild
 /run/current-system/sw/bin/darwin-rebuild
 $
 ```
+
+</details>
+
+<details><summary>インストール作業失敗(第4弾)。</summary>
+
+以下、インストール作業失敗。
+```terminal
+% sudo nix run nix-darwin -- switch --flake ~/.config/nix
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+evaluation warning: The default value of `programs.neovim.withRuby` has changed from `true` to `false`.
+                    You are currently using the legacy default (`true`) because `home.stateVersion` is less than "26.05".
+                    To silence this warning and keep legacy behavior, set:
+                      programs.neovim.withRuby = true;
+                    To adopt the new default behavior, set:
+                      programs.neovim.withRuby = false;
+evaluation warning: The default value of `programs.neovim.withPython3` has changed from `true` to `false`.
+                    You are currently using the legacy default (`true`) because `home.stateVersion` is less than "26.05".
+                    To silence this warning and keep legacy behavior, set:
+                      programs.neovim.withPython3 = true;
+                    To adopt the new default behavior, set:
+                      programs.neovim.withPython3 = false;
+trace: warning: asakunotomohiro profile: The option `programs.git.aliases' defined in `/nix/store/pf3b69y1igc83m51gk9v12zsxiwap17n-source/home/git.nix' has been renamed to `programs.git.settings.alias'.
+trace: warning: asakunotomohiro profile: The option `programs.git.userEmail' defined in `/nix/store/pf3b69y1igc83m51gk9v12zsxiwap17n-source/home/git.nix' has been renamed to `programs.git.settings.user.email'.
+trace: warning: asakunotomohiro profile: The option `programs.git.userName' defined in `/nix/store/pf3b69y1igc83m51gk9v12zsxiwap17n-source/home/git.nix' has been renamed to `programs.git.settings.user.name'.
+warning: Using 'builtins.derivation' to create a derivation named 'options.json' that references the store path '/nix/store/azw28p83b4vpz0r19sisv7baywjawsr1-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+error: Using the homebrew module requires homebrew installed, aborting activation
+Homebrew doesn't seem to be installed. Please install homebrew separately.
+You can install homebrew using the following command:
+
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+% echo $?
+2
+%
+```
+[homebrew](https://brew.sh)をインストールしていないのが原因だった。  
+
+</details>
+
+以下、**[homebrew](https://brew.sh)インストール作業**。
+```terminal
+% /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+==> Checking for `sudo` access (which may request your password)...
+Password:
+==> This script will install:
+/opt/homebrew/bin/brew
+/opt/homebrew/share/doc/homebrew
+/opt/homebrew/share/man/man1/brew.1
+/opt/homebrew/share/zsh/site-functions/_brew
+/opt/homebrew/etc/bash_completion.d/brew
+/opt/homebrew
+/etc/paths.d/homebrew
+==> The following new directories will be created:
+/opt/homebrew/bin
+　　　・
+　　　・
+　　　・
+==> Homebrew is run entirely by unpaid volunteers. Please consider donating:
+  https://github.com/Homebrew/brew#donations
+
+==> Next steps:
+- Run these commands in your terminal to add Homebrew to your PATH:
+    echo >> /Users/asakunotomohiro/.zprofile
+    echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' >> /Users/asakunotomohiro/.zprofile
+    eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+- Run brew help to get started
+- Further documentation:
+    https://docs.brew.sh
+
+% echo $?
+0
+%
+```
+インストール成功した。  
+homebrewのインストールをターミナル画面で反映するために、別ターミナルで作業する必要がある。  
+
+以下、**nix-darwinインストール**として、**flake.nixのビルド作業**。
+```terminal
+% sudo nix run nix-darwin -- switch --flake ~/.config/nix
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+evaluation warning: The default value of `programs.neovim.withRuby` has changed from `true` to `false`.
+　　　・
+　　　・
+　　　・
+Creating home file links in /Users/asakunotomohiro
+Activating copyApps
+setting up ~/Applications/Home Manager Apps...
+Activating onFilesChange
+Activating setupLaunchAgents
+% echo $?
+0
+%
+```
+インストール成功した。  
+　　記述内容からxcodeまで必要だったのか？  
+　　時間が掛かった。  
+そして、大事を取って端末再起動した。  
+
+再起動後に設定が反映されているか確認したのだが、スクリーンセーバや画面施錠の時間指定が反映されていなかった。  
+TODO: また、設定可能なはずの設定値がエラー扱いになるのはなぜなのだろうか(調べる)。  
+
 
 
 <a name="nixFlakes"></a>
