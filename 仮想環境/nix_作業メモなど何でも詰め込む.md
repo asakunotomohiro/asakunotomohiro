@@ -2923,7 +2923,7 @@ You can install homebrew using the following command:
 
 </details>
 
-以下、[homebrew](https://brew.sh)インストール作業。
+以下、**[homebrew](https://brew.sh)インストール作業**。
 ```terminal
 % /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ==> Checking for `sudo` access (which may request your password)...
@@ -2960,58 +2960,15 @@ Password:
 インストール成功した。  
 homebrewのインストールをターミナル画面で反映するために、別ターミナルで作業する必要がある。  
 
-以下、nix-darwinインストールとして、flake.nixのビルド作業。
+以下、**nix-darwinインストール**として、**flake.nixのビルド作業**。
 ```terminal
 % sudo nix run nix-darwin -- switch --flake ~/.config/nix
 warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
 building the system configuration...
 evaluation warning: The default value of `programs.neovim.withRuby` has changed from `true` to `false`.
-                    You are currently using the legacy default (`true`) because `home.stateVersion` is less than "26.05".
-                    To silence this warning and keep legacy behavior, set:
-                      programs.neovim.withRuby = true;
-                    To adopt the new default behavior, set:
-                      programs.neovim.withRuby = false;
-evaluation warning: The default value of `programs.neovim.withPython3` has changed from `true` to `false`.
-                    You are currently using the legacy default (`true`) because `home.stateVersion` is less than "26.05".
-                    To silence this warning and keep legacy behavior, set:
-                      programs.neovim.withPython3 = true;
-                    To adopt the new default behavior, set:
-                      programs.neovim.withPython3 = false;
-trace: warning: asakunotomohiro profile: The option `programs.git.aliases' defined in `/nix/store/lp8s8w13857c450idfgxqsxdn72j1gaq-source/home/git.nix' has been renamed to `programs.git.settings.alias'.
-trace: warning: asakunotomohiro profile: The option `programs.git.userEmail' defined in `/nix/store/lp8s8w13857c450idfgxqsxdn72j1gaq-source/home/git.nix' has been renamed to `programs.git.settings.user.email'.
-trace: warning: asakunotomohiro profile: The option `programs.git.userName' defined in `/nix/store/lp8s8w13857c450idfgxqsxdn72j1gaq-source/home/git.nix' has been renamed to `programs.git.settings.user.name'.
-warning: Using 'builtins.derivation' to create a derivation named 'options.json' that references the store path '/nix/store/azw28p83b4vpz0r19sisv7baywjawsr1-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
-setting up /Applications/Nix Apps...
-setting up pam...
-applying patches...
-setting up /etc...
-system defaults...
-user defaults...
-restarting Dock...
-setting up launchd services...
-configuring networking...
-configuring application firewall...
-configuring power...
-setting up /Library/Fonts/Nix Fonts...
-setting nvram variables...
-Homebrew bundle...
-Fetching goneovim
-Using mas
-Using visual-studio-code
-Using docker-desktop
-Using firefox
-Using google-chrome
-Using macvim-app
-Installing goneovim
-`brew bundle` complete! 7 Brewfile dependencies now installed.
-Activating home-manager configuration for asakunotomohiro
-Starting Home Manager activation
-Activating checkAppManagementPermission
-Activating checkFilesChanged
-Activating checkLinkTargets
-Activating writeBoundary
-Activating installPackages
-Activating linkGeneration
+　　　・
+　　　・
+　　　・
 Creating home file links in /Users/asakunotomohiro
 Activating copyApps
 setting up ~/Applications/Home Manager Apps...
@@ -3025,6 +2982,10 @@ Activating setupLaunchAgents
 　　記述内容からxcodeまで必要だったのか？  
 　　時間が掛かった。  
 そして、大事を取って端末再起動した。  
+
+再起動後に設定が反映されているか確認したのだが、スクリーンセーバや画面施錠の時間指定が反映されていなかった。  
+TODO: また、設定可能なはずの設定値がエラー扱いになるのはなぜなのだろうか(調べる)。  
+
 
 
 <a name="nixFlakes"></a>
