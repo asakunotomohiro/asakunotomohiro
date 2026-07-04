@@ -50,7 +50,7 @@
 	{
 	# 私専用のMac用構成定義
 #	darwinConfigurations."asakunotomohiroのMacBook Pro" = nix-darwin.lib.darwinSystem {
-	darwinConfigurations."asakunotomohironoMacBook-Pro" = nix-darwin.lib.darwinSystem {
+	darwinConfigurations."asakunotomohiroMacBook-Pro" = nix-darwin.lib.darwinSystem {
 		# 各モジュール(外部ファイル)内で、このflakeのinputsを自由に使えるようにする記述。
 		specialArgs = {
 				inherit inputs;
