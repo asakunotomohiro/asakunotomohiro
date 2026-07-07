@@ -1,18 +1,26 @@
+# 以下、非公式版Nixインストールコマンド。
+#	curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
+# 以下、Nixダーウィンファイルからビルド実施コマンド。
+#	nix flake update	←☆flake.lockを更新(新しいブランチを取得)
+#	sudo -E nix run nix-darwin -- switch --flake ~/.config/nix#asakunotomohiroMacBook-Pro	←☆名前設定。
+
+
+
 {
-	description = "My macOS";
+	description = "My macOS asakunotomohiro";
 
 	inputs = {
-		nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-		#nix-darwin.url = "github:nix-darwin/nix-darwin/master";
-		#nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+		# 以下、3種類のバージョンは合わせる必要があるようだ。
+		#nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+		nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
 
 		nix-darwin = {
-			url = "github:nix-darwin/nix-darwin";
+			url = "github:nix-darwin/nix-darwin/nix-darwin-25.11";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
 		home-manager = {
-			url = "github:nix-community/home-manager";
+			url = "github:nix-community/home-manager/release-25.11";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 	};
@@ -23,37 +31,13 @@
 				nixpkgs,
 				home-manager,
 			}:
-#	let
-#	configuration = { pkgs, ... }: {
-#
-#		nix.enable = false;
-##		services.nix-daemon.enable = true;	←☆これは、Nixをバックグラウンドで動かして、運用を任せるコード。
-#		# ⇒現在は、"nix.enable = true;"にて、代替するのが最新のやり方。
-#		# 私は、"Determinate Nix Installer"にてNixをインストールしているため、"nix.enable = false;"にしている(上記)。
-#
-#		# Set Git commit hash for darwin-version.
-#		system.configurationRevision = self.rev or self.dirtyRev or null;
-#
-#		# ホームディレクトリを指定	↓☆Mac全体の管理者としてNix管理するために意味があるコード。
-##		users.users.asakunotomohiro.home = "/Users/asakunotomohiro";
-#		# しかし、このファイルに記述するのは適切で無く、"hosts/macbook.nix"ファイルに記述するのが適切。
-#
-#	};
-#	in
-#	{
-#		# Build darwin flake using:
-#		# $ darwin-rebuild build --flake . #asakunotomohirono
-#		darwinConfigurations."asakunotomohiro" = nix-darwin.lib.darwinSystem {
-#			modules = [ configuration ];
-#		};
-#	};
 	{
 	# 私専用のMac用構成定義
-#	darwinConfigurations."asakunotomohiroのMacBook Pro" = nix-darwin.lib.darwinSystem {
+#	darwinConfigurations."asakunotomohiroのMacBook Pro" = nix-darwin.lib.darwinSystem {	←☆名前設定。
 	darwinConfigurations."asakunotomohiroMacBook-Pro" = nix-darwin.lib.darwinSystem {
 		# 各モジュール(外部ファイル)内で、このflakeのinputsを自由に使えるようにする記述。
 		specialArgs = {
-				inherit inputs;
+				inherit self inputs;
 			};
 
 		modules = [
@@ -68,7 +52,15 @@
 				home-manager.useUserPackages = true;
 
 				# 一般ユーザー名に対して、個人の設定ファイルを紐付ける。
-				home-manager.users.asakunotomohiro = import ./home/home.nix;
+				home-manager.users.asakunotomohiro = import ./home/home.nix;	#	←☆名前設定。
+			}
+			{
+				documentation = {
+					# ドキュメント生成を無効化。
+					enable = false;
+					doc.enable = false;
+					man.enable = false;
+				};
 			}
 		];
 	};

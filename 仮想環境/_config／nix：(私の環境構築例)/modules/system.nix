@@ -17,14 +17,14 @@
 	system.stateVersion = 6;
 	nixpkgs.hostPlatform = "aarch64-darwin";
 
-
-
 	environment.shellAliases = {
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-environment.shellAliases
 		ll = "ls -Flt";
 	};
 
 
+	# ハードディスクがスリープするまでのアイドル時間(分単位)。
+#err	power.sleep.harddisk = 480;
 
 	# 起動チャイムを無効。
 	#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.startup.chime
@@ -40,9 +40,9 @@
 
 	# === DNS ===
 	#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-networking.localHostName:~:text=networking.computerName
-#	networking.computerName = "asakunotomohiroMacBook-Pro";
-#	networking.hostName = "MacBookPro2026";
-#	networking.localHostName = "asakunotomohiroLocalMacBook-Pro";
+	networking.computerName = "asakunotomohiroMacBook-Pro";	#	←☆名前設定。
+	networking.hostName = "MacBookPro2026";	#	←☆名前設定。
+	networking.localHostName = "asakunotomohiroLocalMacBook-Pro";	#	←☆名前設定。
 
 	# 時刻と日付を表示するときに使用するタイムゾーン。
 	#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-time.timeZone
@@ -117,9 +117,26 @@
 
 
 
+	# --- 【Game Center設定】 ---
+	# Game Centerを無効化
+	system.activationScripts.gameCenter.text = ''
+		launchctl unload -w /System/Library/LaunchAgents/com.apple.gamed.plist 2>/dev/null || true
+	'';
+
+
+
+	# 電源管理設定(PMSet)
+	#	https://ss64.com/mac/pmset.html
+	system.activationScripts.powerSettings.text = ''
+		/usr/bin/pmset -b displaysleep 20	# バッテリ駆動時。
+		/usr/bin/pmset -c displaysleep 60	# 電源接続時。	←☆どれも有効化にできない。
+	'';
+
+
 	system.defaults = {
 
 		# スクリーンキャプチャの保存先
+		#	※事前にディレクトリを作成しておく必要がある(ない場合、デスクトップにスクリーンショットが配置される)。
 		screencapture.location = "~/Documents/Screenshots";
 
 		# スクリーンキャプチャの形式
@@ -162,7 +179,6 @@
 			"/Applications/DuckDuckGo.app"	# ブラウザ。
 			"/Applications/Firefox.app"	# ブラウザ。
 			"/Applications/Brave Browser.app"	# ブラウザ。
-			"/Applications/ProtonVPN.app"
 			"/Applications/Slack.app"	# チャットアプリ。
 			"/Applications/Thunderbird.app"	# メールクライアントアプリ。
 			"/Applications/MacVim.app"	# エディタ。
@@ -213,8 +229,7 @@
 		# バッテリー残量をパーセント表示(デフォルト：非表示)。
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.defaults.controlcenter.BatteryShowPercentage
 		# ※macOS Sonoma以降は別途設定が必要な場合あり。
-#	controlcenter.BatteryShowPercentage = true;	# 表示するはずなのに、しないぞ？
-		controlcenter.BatteryShowPercentage = false;	# 表示しないのが正解なのだが・・・どうなることやら。
+		controlcenter.BatteryShowPercentage = true;	# 表示する。
 
 		# Bluetoothコントロールを表示
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.defaults.controlcenter.Bluetooth
@@ -299,14 +314,6 @@
 #err		/usr/bin/pmset -b displaysleep 18
 #err		/usr/bin/pmset -c displaysleep 56
 #err	'';
-		system.activationScripts.powerSettings.text = ''
-			/usr/bin/pmset -b displaysleep 20	# バッテリ駆動時。
-			/usr/bin/pmset -c displaysleep 60	# 電源接続時。	←☆どれも有効化にできない。
-		'';
-
-
-		# ハードディスクがスリープするまでのアイドル時間(分単位)。
-		power.sleep.harddisk = 480;
 
 
 
@@ -342,14 +349,6 @@
 
 
 
-		# --- 【Game Center設定】 ---
-		# Game Centerを無効化
-		system.activationScripts.gameCenter.text = ''
-			launchctl unload -w /System/Library/LaunchAgents/com.apple.gamed.plist 2>/dev/null || true
-		'';
-
-
-
 		# --- 【iCloud設定】 ---
 		# デフォルトで新しいドキュメントをiCloudに保存しない。
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.defaults.NSGlobalDomain.NSDocumentSaveNewDocumentsToCloud
@@ -369,7 +368,8 @@
 		# キーリピート速度(速い = 小さい値)
 		#	2 = 最速に近い
 		#system.defaults.NSGlobalDomain.KeyRepeat = 7;
-		NSGlobalDomain.KeyRepeat = 25;
+#		NSGlobalDomain.KeyRepeat = 25;
+		NSGlobalDomain.KeyRepeat = 7;
 
 		# 自動大文字開始を無効化
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.defaults.NSGlobalDomain.NSAutomaticCapitalizationEnabled
@@ -403,7 +403,8 @@
 
 		# 押し続け機能を有効(デフォルト：有効)
 		#system.defaults.NSGlobalDomain.ApplePressAndHoldEnabled = true;
-		NSGlobalDomain.ApplePressAndHoldEnabled = true;
+#		NSGlobalDomain.ApplePressAndHoldEnabled = true;
+		NSGlobalDomain.ApplePressAndHoldEnabled = false;
 
 
 		# --- 【マウス設定】 ---
@@ -411,7 +412,12 @@
 		#	https://support.apple.com/ja-jp/guide/mac-help/mh29222/26/mac/26
 		#	詳細設定-オプション-ポインタを加速
 		#system.defaults.".GlobalPreferences"."com.apple.mouse.scaling" = 
-		".GlobalPreferences"."com.apple.mouse.scaling" = 2.5;
+#		".GlobalPreferences"."com.apple.mouse.scaling" = 2.5;
+		CustomUserPreferences = {
+			".GlobalPreferences" = {
+				"com.apple.mouse.scaling" = 2.5;
+			};
+		};
 
 
 		# --- 【トラックパッド設定】 ---

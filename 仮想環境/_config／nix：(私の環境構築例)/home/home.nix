@@ -1,8 +1,8 @@
 { config, lib, pkgs, ... }:
 
 {
-	home.username = "asakunotomohiro";
-	home.homeDirectory = "/Users/asakunotomohiro";
+	home.username = "asakunotomohiro";	#	←☆名前設定。
+	home.homeDirectory = "/Users/asakunotomohiro";	#	←☆名前設定。
 	home.stateVersion = "25.11";
 	imports = [
 		./git.nix
@@ -21,20 +21,20 @@
 #err		$DRY_RUN_CMD defaults write com.apple.universalaccess mouseDriverCursorSize -int 3
 #err	'';
 # ---
-	home.activation.cursorSize =
-		# カーソルのサイズを設定(デフォルト1)。
-		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.defaults.universalaccess.mouseDriverCursorSize
-		lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-		run defaults write com.apple.universalaccess mouseDriverCursorSize -int 2.8	# 2.5以上3以下が望ましい。
-	'';
+#err	home.activation.cursorSize =
+#err		# カーソルのサイズを設定(デフォルト1)。
+#err		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.defaults.universalaccess.mouseDriverCursorSize
+#err		lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+#err		run defaults write com.apple.universalaccess mouseDriverCursorSize -float 2.8	# 2.5以上3以下が望ましい。
+#err	'';
 	# 透明度を無効
 	#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.defaults.universalaccess.reduceTransparency
 #	system.defaults.universalaccess.reduceTransparency = true;
 #	universalaccess.reduceTransparency = true;
-	home.activation.reduceTransparency =
-		lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-		run defaults write com.apple.universalaccess reduceTransparency true
-	'';
+#err	home.activation.reduceTransparency =
+#err		lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+#err		run defaults write com.apple.universalaccess reduceTransparency -bool true
+#err	'';
 # ---
 #err	system.defaults = {
 #err		universalaccess.mouseDriverCursorSize = 3;

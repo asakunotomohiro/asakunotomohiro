@@ -4,7 +4,7 @@
 		shellAliases = {
 			#ll = "ls -Flt";
 			gs = "git status";
-			rebuild = "sudo darwin-rebuild switch --flake ~/.config/nix#asakunotomohiro";
+#			rebuild = "sudo darwin-rebuild switch --flake ~/.config/nix#asakunotomohiro";	←☆名前設定。
 		};
 	};
 
