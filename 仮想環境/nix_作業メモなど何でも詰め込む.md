@@ -52,6 +52,7 @@ AppleSilicon端末か、インテル端末かは気にしなくていいよう�
      これは、Nix環境をMac端末にインストールする(Determinate社による非公式版のインストール)。  
   1. 新しいターミナル画面を用意する。  
   1. [Homebrewのインストール](#nixinstall_homebrewinstall)。  
+  1. 新しいターミナル画面を用意する。  
 
 <a name="all_nixinstallandnixdarwininstall"></a>
 <details><summary>nix環境構築(nix-darwinのインストール(Mac)まで)の手順。</summary>
@@ -109,6 +110,7 @@ To get started using Nix, open a new shell or run `. /nix/var/nix/profiles/defau
 0
 %
 ```
+nixインストール完了。  
 
 <a name="nixinstall_homebrewinstall"></a>
 以下、Homebrewのインストール。
@@ -205,6 +207,7 @@ No analytics data has been sent yet (nor will any be during this install run).
 0
 %
 ```
+homebrewインストール完了。  
 
 </details>
 
