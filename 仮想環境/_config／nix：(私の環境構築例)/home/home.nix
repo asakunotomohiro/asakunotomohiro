@@ -7,8 +7,16 @@
 	imports = [
 		./git.nix
 		./zsh.nix
+		./macvim.nix
 		./nvim.nix
+		./tmux.nix
 	];
+
+	# ディレクトリ作成。
+	home.activation.createDirs =
+		lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+			mkdir -p ~/Documents/Screenshots
+		'';
 
 	# アクセシビリティは、Nixでの管理が不可能なようだ(理由は、Appleによるセキュリティ強化だと思う)。
 #err	home.activation.cursorSize =
