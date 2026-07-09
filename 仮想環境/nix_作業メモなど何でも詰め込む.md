@@ -55,6 +55,7 @@ AppleSilicon端末か、インテル端末かは気にしなくていいよう�
   1. 新しいターミナル画面を用意する(第2弾)。  
   1. [Homebrewのバージョン確認](#nixinstall_homebrewversion)。  
   1. 新しいターミナル画面を用意する(第3弾)。  
+  1. [とりあえずnix-darwinインストールを試す](#nixinstall_Letitistryinstallingnixdarwinfirst)。  
 
 <a name="all_nixinstallandnixdarwininstall"></a>
 <details><summary>nix環境構築(nix-darwinのインストール(Mac)まで)の手順。</summary>
@@ -218,6 +219,29 @@ homebrewインストール完了。
 Homebrew 6.0.9
 %
 ```
+
+<a name="nixinstall_Letitistryinstallingnixdarwinfirst"></a>
+以下、とりあえずnix-darwinインストールを試す。
+```terminal
+% date; sudo -E nix run nix-darwin -- switch --flake ~/.config/nix#asakunotomohiroMacBook-Pro --show-trace; date
+2026年 7月 8日 水曜日 23時56分52秒 JST
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+evaluation warning: 'vam' attribute is deprecated. Use 'packages' instead in your vim configuration
+warning: Using 'builtins.derivation' to create a derivation named 'options.json' that references the store path '/nix/store/4k79ns9drp02wyvcix81c7nnz4hn8psi-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+fixing permissions on /etc/synthetic.conf...
+setting up /run via /etc/synthetic.conf...
+setting up /Applications/Nix Apps...
+setting up pam...
+applying patches...
+setting up /etc...
+system defaults...
+user defaults...
+2026-07-08 23:58:21.273 defaults[9101:50552] Could not write domain /Users/asakunotomohiro/Library/Containers/com.apple.Safari/Data/Library/Preferences/com.apple.Safari; exiting
+2026年 7月 8日 水曜日 23時58分21秒 JST
+%
+```
+Safariブラウザへの設定反映にターミナル作業の実行権限として、フルアクセスが無いため、失敗した。  
 
 </details>
 
