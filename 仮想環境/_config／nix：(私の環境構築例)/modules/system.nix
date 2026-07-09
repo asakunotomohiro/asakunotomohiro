@@ -14,6 +14,7 @@
 	# 利用するシェルを指定する。
 	# programs.fish.enable = true;
 	# --- === zsh設定 === ---
+/*
 	programs.zsh = {
 		enable = true;
 		enableCompletion = true;
@@ -90,38 +91,38 @@
 					# ========================================
 					# 履歴フィルタリング(カスタム関数)
 					# ========================================
-					zshaddhistory() {
-						local line=${1%%$'\n'}
-						local cmd=${line%% *}
+#					zshaddhistory() {
+#						local line=$${1%%$'\n'}
+#						local cmd=$${line%% *}
+#
+#						[[ #	${#line} -ge 5 &&
+##							${cmd} != (l[sl])
+#							${cmd} != (l[s])
+#							&& ${cmd} != (h)
+#							&& ${cmd} != (fg)
+##							&& ${cmd} != (cd)
+#							&& ${cmd} != (man)
+#							&& ${cmd} != (less)
+##							&& ${cmd} != (ping)
+#							&& ${cmd} != (whois)
+#							&& ${cmd} != (which)
+#							&& ${cmd} != (exit)
+#						]]
+#					}
 
-						[[ #	${#line} -ge 5 &&
-#							${cmd} != (l[sl])
-							${cmd} != (l[s])
-							&& ${cmd} != (h)
-							&& ${cmd} != (fg)
-#							&& ${cmd} != (cd)
-							&& ${cmd} != (man)
-							&& ${cmd} != (less)
-#							&& ${cmd} != (ping)
-							&& ${cmd} != (whois)
-							&& ${cmd} != (which)
-							&& ${cmd} != (exit)
-						]]
-					}
-
-					__update_history() {
-						local last_status="$?"
-						local HISTFILE=~/.zsh_history
-						fc -W
-						if [[ ''${last_status} -ne 0 ]]; then
-							ed -s ''${HISTFILE} <<EOF >/dev/null
-d
-w
-q
-EOF
-						fi
-					}
-					precmd_functions+=(__update_history)
+#					__update_history() {
+#						local last_status="$?"
+#						local HISTFILE=~/.zsh_history
+#						fc -W
+#						if [[ ''${last_status} -ne 0 ]]; then
+#							ed -s ''${HISTFILE} <<EOF >/dev/null
+#d
+#w
+#q
+#EOF
+#						fi
+#					}
+#					precmd_functions+=(__update_history)
 
 
 					# ========================================
@@ -145,56 +146,56 @@ EOF
 					# ========================================
 					# 補完設定（zstyle）
 					# ========================================
-					zstyle ':completion:*:default' list-colors ""	# 補完候補に色を付ける(""：空文字列はデフォルト値)。
-					zstyle ':completion:*' format '%B%d%b'			# 補完方法毎にグループ化する。
-					zstyle ':completion:*' group-name ''			#	補完方法の表示方法
-																	#		%B...%b: 「...」を太字にする。
-																	#		%d: 補完方法のラベル
-					zstyle ':completion:*:default' menu select=2	# 補完侯補をメニューから選択する(select=2：補完候補を一覧から選択する(なければ即選択))。
-					zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z} r:|[._-]=*'	# 補完候補がなければより曖昧に候補を探す。
-																	#	m:{a-z}={A-Z}：小文字を大文字に変えたものでも補完する。
-																	#	r:|[._-]=*：3種類記号(.・_・-)の前にワイルドカード(*)があるものとして補完する。
-					zstyle ':completion:*' completer _oldlist _complete _match _history _ignored _approximate _prefix	# 補完方法の設定。指定した順番に実行する。
-																	#	_oldlist：前回の補完結果を再利用する。
-																	#	_complete：補完する。
-																	#	_match：globを展開しないで候補の一覧から補完する。
-																	#	_history：ヒストリのコマンドも補完候補とする。
-																	#	_ignored：補完候補にださないと指定したものも補完候補とする。
-																	#	_approximate：似ている補完候補も補完候補とする。
-																	#	_prefix：カーソル以降を無視してカーソル位置までで補完する。
-					zstyle ':completion:*' use-cache yes			# 補完候補をキャッシュする。
-					zstyle ':completion:*' verbose yes				# 詳細情報利用。
-					zstyle ':completion:sudo:*' environ PATH="$SUDO_PATH:$PATH"		# sudo時にはsudo用のパス利用。
+#					zstyle ':completion:*:default' list-colors ""	# 補完候補に色を付ける(""：空文字列はデフォルト値)。
+#					zstyle ':completion:*' format '%B%d%b'			# 補完方法毎にグループ化する。
+#					zstyle ':completion:*' group-name ''			#	補完方法の表示方法
+#																	#		%B...%b: 「...」を太字にする。
+#																	#		%d: 補完方法のラベル
+#					zstyle ':completion:*:default' menu select=2	# 補完侯補をメニューから選択する(select=2：補完候補を一覧から選択する(なければ即選択))。
+#					zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z} r:|[._-]=*'	# 補完候補がなければより曖昧に候補を探す。
+#																	#	m:{a-z}={A-Z}：小文字を大文字に変えたものでも補完する。
+#																	#	r:|[._-]=*：3種類記号(.・_・-)の前にワイルドカード(*)があるものとして補完する。
+#					zstyle ':completion:*' completer _oldlist _complete _match _history _ignored _approximate _prefix	# 補完方法の設定。指定した順番に実行する。
+#																	#	_oldlist：前回の補完結果を再利用する。
+#																	#	_complete：補完する。
+#																	#	_match：globを展開しないで候補の一覧から補完する。
+#																	#	_history：ヒストリのコマンドも補完候補とする。
+#																	#	_ignored：補完候補にださないと指定したものも補完候補とする。
+#																	#	_approximate：似ている補完候補も補完候補とする。
+#																	#	_prefix：カーソル以降を無視してカーソル位置までで補完する。
+#					zstyle ':completion:*' use-cache yes			# 補完候補をキャッシュする。
+#					zstyle ':completion:*' verbose yes				# 詳細情報利用。
+#					zstyle ':completion:sudo:*' environ PATH="$SUDO_PATH:$PATH"		# sudo時にはsudo用のパス利用。
 
 
 					# ========================================
 					# ディレクトリ移動
 					# ========================================
-					cdpath=(~)									# ディレクトリ移動に失敗した場合、移動可能なPathを表示。
-					chpwd_functions=($chpwd_functions dirs)		# ディレクトリ変更後、ディレクトリスタックを表示。
-					unsetopt nomatch							# グロブ利用時に存在しない場合の挙動をbashに寄せる。
+#					cdpath=(~)									# ディレクトリ移動に失敗した場合、移動可能なPathを表示。
+#					chpwd_functions=($chpwd_functions dirs)		# ディレクトリ変更後、ディレクトリスタックを表示。
+#					unsetopt nomatch							# グロブ利用時に存在しない場合の挙動をbashに寄せる。
 
 
 					# ========================================
 					# キーバインド・単語区切り
 					# ========================================
-					WORDCHARS=''${WORDCHARS:s,/,,}				# /記号も単語区切りとみなす。
+#					WORDCHARS=''${WORDCHARS:s,/,,}				# /記号も単語区切りとみなす。
 
 
 					# ========================================
 					# プロンプト(Gitでのブランチ情報を表示するための前段階)。
 					# ========================================
-					autoload -Uz vcs_info
-					precmd_vcs_info() { vcs_info }
-					precmd_functions+=( precmd_vcs_info )
-					setopt prompt_subst
-					zstyle ':vcs_info:git:*' formats '%F{yellow}%r%f%F{red}@%f%F{green}%b%f '
-					# 以下、2種類の表記を行う(zsh限定)。
-					#	gitブランチ設定あり：リポジトリ名@ブランチ名 カレントディレクトリ
-					#	gitブランチ設定なし：カレントディレクトリ
-					export PS1="[\$vcs_info_msg_0_%1~%f] $ "
-							# gitリポジトリの場合は、""で、それ以外はカレントディレクトリのみ表示する。
-					#	末尾%#	root時表記：#	それ以外表記：%	←☆そもそもMacで切り替えることがないため、常時$記号を用いることにした。
+#					autoload -Uz vcs_info
+#					precmd_vcs_info() { vcs_info }
+#					precmd_functions+=( precmd_vcs_info )
+#					setopt prompt_subst
+#					zstyle ':vcs_info:git:*' formats '%F{yellow}%r%f%F{red}@%f%F{green}%b%f '
+#					# 以下、2種類の表記を行う(zsh限定)。
+#					#	gitブランチ設定あり：リポジトリ名@ブランチ名 カレントディレクトリ
+#					#	gitブランチ設定なし：カレントディレクトリ
+#					export PS1="[\$vcs_info_msg_0_%1~%f] $ "
+#							# gitリポジトリの場合は、""で、それ以外はカレントディレクトリのみ表示する。
+#					#	末尾%#	root時表記：#	それ以外表記：%	←☆そもそもMacで切り替えることがないため、常時$記号を用いることにした。
 
 
 					# ========================================
@@ -229,8 +230,9 @@ EOF
 #					if [ -e ~/perl5/perlbrew/etc/bashrc ]; then
 #						source ~/perl5/perlbrew/etc/bashrc
 #					fi
-				'';
+		'';
 	};
+*/
 
 	environment.shellAliases = {
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-environment.shellAliases
@@ -289,7 +291,8 @@ EOF
 
 		# Caps Lock キーを Control に再マップ
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.keyboard.remapCapsLockToControl
-		system.keyboard.remapCapsLockToControl = true;
+#		system.keyboard.remapCapsLockToControl = true;
+		remapCapsLockToControl = true;
 
 		# 適切なコマンド キーと適切なオプション キーを交換(デフォルト：false)。
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.keyboard.swapRightCommandAndRightOption
@@ -508,7 +511,7 @@ EOF
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.defaults.dock.persistent-apps
 		# 以下、インストールされていなくても枠を用意するようで、とりあえず設定する(当然クリックしても何も起動しない)。
 		dock.persistent-apps = [
-			"/System/Applications/Finder.app"
+#err?			"/System/Applications/Finder.app"	←☆自動配置される場所であるため、手動配置は不要。
 			"/System/Applications/Utilities/Terminal.app"
 			"/Applications/Safari.app"	# ブラウザ。
 			#"/System/Cryptexes/App/System/Applications/Safari.app"	←☆正式Path。
