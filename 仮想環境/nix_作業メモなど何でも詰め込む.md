@@ -53,6 +53,7 @@ AppleSilicon端末か、インテル端末かは気にしなくていいよう�
   1. 新しいターミナル画面を用意する。  
   1. [Homebrewのインストール](#nixinstall_homebrewinstall)。  
   1. 新しいターミナル画面を用意する。  
+  1. [Homebrewのバージョン確認(#nixinstall_homebrewversion)。  
 
 <a name="all_nixinstallandnixdarwininstall"></a>
 <details><summary>nix環境構築(nix-darwinのインストール(Mac)まで)の手順。</summary>
@@ -208,6 +209,14 @@ No analytics data has been sent yet (nor will any be during this install run).
 %
 ```
 homebrewインストール完了。  
+
+<a name="nixinstall_homebrewversion"></a>
+以下、Homebrewのバージョン確認。
+```terminal
+% brew --version
+Homebrew 6.0.9
+%
+```
 
 </details>
 
