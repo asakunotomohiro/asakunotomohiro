@@ -59,6 +59,7 @@ AppleSilicon端末か、インテル端末かは気にしなくていいよう�
   1. ターミナルソフトウェアへのフルアクセスを許可する。  
      * システム設定-->プライバシーとセキュリティ-->フルアクセス-->ターミナル-->許可。  
   1. [nix-darwinインストール](#nixinstall_nixdarwininstall)。  
+  1. Mac端末再起動(必要なのか不明だが、とりあえず実施)。  
 
 <a name="all_nixinstallandnixdarwininstall"></a>
 <details><summary>nix環境構築(nix-darwinのインストール(Mac)まで)の手順。</summary>
