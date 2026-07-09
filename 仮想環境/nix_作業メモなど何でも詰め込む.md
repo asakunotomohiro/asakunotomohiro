@@ -46,6 +46,266 @@ AppleSilicon端末か、インテル端末かは気にしなくていいよう�
   * Keep up to date with the [Update Flake Lock] <https://github.com/marketplace/actions/update-nix-flake-lock>.
   * Speed up CI with the [Magic Nix Cache] <https://github.com/marketplace/actions/magic-nix-cache>.
 
+* nix環境構築(nix-darwinのインストール(Mac)まで)の手順。  
+  ここさえ確認すれば、ここ以降の説明は確認不要になると思って記述している([インストールログ](#all_nixinstallandnixdarwininstall))。  
+  1. [`curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install`を実行](#nixinstall_installdeterminatesystems)。  
+     これは、Nix環境をMac端末にインストールする(Determinate社による非公式版のインストール)。  
+  1. 新しいターミナル画面を用意する(第1弾)。  
+  1. [Homebrewのインストール](#nixinstall_homebrewinstall)。  
+  1. 新しいターミナル画面を用意する(第2弾)。  
+  1. [Homebrewのバージョン確認](#nixinstall_homebrewversion)。  
+  1. 新しいターミナル画面を用意する(第3弾)。  
+  1. [とりあえずnix-darwinインストールを試す](#nixinstall_Letitistryinstallingnixdarwinfirst)。  
+  1. ターミナルソフトウェアへのフルアクセスを許可する。  
+     * システム設定-->プライバシーとセキュリティ-->フルアクセス-->ターミナル-->許可。  
+  1. [nix-darwinインストール](#nixinstall_nixdarwininstall)。  
+  1. Mac端末再起動(必要なのか不明だが、とりあえず実施)。  
+
+<a name="all_nixinstallandnixdarwininstall"></a>
+<details><summary>nix環境構築(nix-darwinのインストール(Mac)まで)の手順。</summary>
+
+<a name="nixinstall_installdeterminatesystems"></a>
+以下、`curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install`を実行。
+```terminal
+% curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
+info: downloading the Determinate Nix Installer
+ INFO nix-installer v3.21.2
+`nix-installer` needs to run as `root`, attempting to escalate now via `sudo`...
+Password:
+ INFO nix-installer v3.21.2
+ INFO For a more robust Nix installation, use the Determinate package for macOS: https://dtr.mn/determinate-nix
+Nix install plan (v3.21.2)
+Planner: macos (with default settings)
+
+Planned actions:
+* Install Determinate Nixd
+* Create an encrypted APFS volume `Nix Store` for Nix on `disk3` and add it to `/etc/fstab` mounting on `/nix`
+* Extract the bundled Nix (originally from /nix/store/7c1li1gmi2basqxrhs1rcb6r9k9hhpdg-nix-binary-tarball-3.21.1/nix-3.21.1-aarch64-darwin.tar.xz) to `/nix/temp-install-dir`
+* Create a directory tree in `/nix`
+* Synchronize /nix and /nix/var ownership
+* Move the downloaded Nix into `/nix`
+* Synchronize /nix/store ownership
+* Create build users (UID 351-382) and group (GID 350)
+* Configure Time Machine exclusions
+* Setup the default Nix profile
+* Place the Nix configuration in `/etc/nix/nix.conf`
+* Configure the shell profiles
+* Configuring zsh to support using Nix in non-interactive shells
+* Create a `launchctl` plist to put Nix into your PATH
+* Configure the Determinate Nix daemon
+* Remove directory `/nix/temp-install-dir`
+
+
+Proceed? ([Y]es/[n]o/[e]xplain): Y	←☆きっとこの選択は正しい。
+ INFO Step: Install Determinate Nixd
+ INFO Step: Create an encrypted APFS volume `Nix Store` for Nix on `disk3` and add it to `/etc/fstab` mounting on `/nix`
+ INFO Step: Provision Nix
+ INFO Step: Create build users (UID 351-382) and group (GID 350)
+ INFO Step: Configure Time Machine exclusions
+ INFO Step: Configure Nix
+ INFO Step: Configuring zsh to support using Nix in non-interactive shells
+ INFO Step: Create a `launchctl` plist to put Nix into your PATH
+ INFO Step: Configure the Determinate Nix daemon
+ INFO Step: Remove directory `/nix/temp-install-dir`
+ INFO Running self test for shell sh
+ INFO Running self test for shell bash
+ INFO Running self test for shell zsh
+Nix was installed successfully!
+To get started using Nix, open a new shell or run `. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh`
+
+% echo $?
+0
+%
+```
+nixインストール完了。  
+
+<a name="nixinstall_homebrewinstall"></a>
+以下、Homebrewのインストール。
+```terminal
+% /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+==> Checking for `sudo` access (which may request your password)...
+Password:
+==> This script will install:
+/opt/homebrew/bin/brew
+/opt/homebrew/share/doc/homebrew
+/opt/homebrew/share/man/man1/brew.1
+/opt/homebrew/share/zsh/site-functions/_brew
+/opt/homebrew/etc/bash_completion.d/brew
+/opt/homebrew
+/etc/paths.d/homebrew
+==> The following new directories will be created:
+/opt/homebrew/bin
+/opt/homebrew/etc
+/opt/homebrew/include
+/opt/homebrew/lib
+/opt/homebrew/sbin
+/opt/homebrew/share
+/opt/homebrew/var
+/opt/homebrew/opt
+/opt/homebrew/share/zsh
+/opt/homebrew/share/zsh/site-functions
+/opt/homebrew/var/homebrew
+/opt/homebrew/var/homebrew/linked
+/opt/homebrew/Cellar
+/opt/homebrew/Caskroom
+/opt/homebrew/Frameworks
+==> The Xcode Command Line Tools will be installed.
+
+Press RETURN/ENTER to continue or any other key to abort:
+==> /usr/bin/sudo /usr/bin/install -d -o root -g wheel -m 0755 /opt/homebrew
+==> /usr/bin/sudo /bin/mkdir -p /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
+==> /usr/bin/sudo /bin/chmod ug=rwx /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
+==> /usr/bin/sudo /bin/chmod go-w /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions
+==> /usr/bin/sudo /usr/sbin/chown asakunotomohiro /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
+==> /usr/bin/sudo /usr/bin/chgrp admin /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
+==> /usr/bin/sudo /usr/sbin/chown -R asakunotomohiro:admin /opt/homebrew
+==> Searching online for the Command Line Tools
+==> /usr/bin/sudo /usr/bin/touch /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress
+==> Installing Command Line Tools for Xcode 26.6-26.6
+==> /usr/bin/sudo /usr/sbin/softwareupdate -i Command\ Line\ Tools\ for\ Xcode\ 26.6-26.6
+Software Update Tool
+
+Finding available software
+
+Downloading Command Line Tools for Xcode 26.6
+Downloaded Command Line Tools for Xcode 26.6
+Installing Command Line Tools for Xcode 26.6
+Done with Command Line Tools for Xcode 26.6
+Done.
+==> /usr/bin/sudo /usr/bin/xcode-select --switch /Library/Developer/CommandLineTools
+==> /usr/bin/sudo /bin/rm -f /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress
+==> Downloading and installing Homebrew...
+remote: Enumerating objects: 345029, done.
+remote: Counting objects: 100% (674/674), done.
+remote: Compressing objects: 100% (240/240), done.
+remote: Total 345029 (delta 514), reused 490 (delta 434), pack-reused 344355 (from 5)
+remote: Enumerating objects: 55, done.
+remote: Counting objects: 100% (33/33), done.
+remote: Total 55 (delta 33), reused 33 (delta 33), pack-reused 22 (from 1)
+==> /usr/bin/sudo /bin/mkdir -p /etc/paths.d
+==> /usr/bin/sudo tee /etc/paths.d/homebrew
+/opt/homebrew/bin
+==> /usr/bin/sudo /usr/sbin/chown root:wheel /etc/paths.d/homebrew
+==> /usr/bin/sudo /bin/chmod a+r /etc/paths.d/homebrew
+==> Updating Homebrew...
+==> Downloading https://ghcr.io/v2/homebrew/core/portable-ruby/blobs/sha256:4ba8d535df01e4bf97e6661c3815796fd77364ea2552606e891659133a76f0e1
+################################################################################################################# 100.0%
+==> Pouring portable-ruby-4.0.5_1.arm64_big_sur.bottle.tar.gz
+==> Installation successful!
+
+==> Homebrew has enabled anonymous aggregate formulae and cask analytics.
+Read the analytics documentation (and how to opt-out) here:
+  https://docs.brew.sh/Analytics
+No analytics data has been sent yet (nor will any be during this install run).
+
+==> Homebrew is run entirely by unpaid volunteers. Please consider donating:
+  https://github.com/Homebrew/brew#donations
+
+==> Next steps:
+- Run these commands in your terminal to add Homebrew to your PATH:
+    echo >> /Users/asakunotomohiro/.zprofile
+    echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' >> /Users/asakunotomohiro/.zprofile
+    eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+- Run brew help to get started
+- Further documentation:
+    https://docs.brew.sh
+
+% echo $?
+0
+%
+```
+homebrewインストール完了。  
+
+<a name="nixinstall_homebrewversion"></a>
+以下、Homebrewのバージョン確認。
+```terminal
+% brew --version
+Homebrew 6.0.9
+%
+```
+
+<a name="nixinstall_Letitistryinstallingnixdarwinfirst"></a>
+以下、とりあえずnix-darwinインストールを試す。
+```terminal
+% date; sudo -E nix run nix-darwin -- switch --flake ~/.config/nix#asakunotomohiroMacBook-Pro --show-trace; date
+2026年 7月 8日 水曜日 23時56分52秒 JST
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+evaluation warning: 'vam' attribute is deprecated. Use 'packages' instead in your vim configuration
+warning: Using 'builtins.derivation' to create a derivation named 'options.json' that references the store path '/nix/store/4k79ns9drp02wyvcix81c7nnz4hn8psi-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+fixing permissions on /etc/synthetic.conf...
+setting up /run via /etc/synthetic.conf...
+setting up /Applications/Nix Apps...
+setting up pam...
+applying patches...
+setting up /etc...
+system defaults...
+user defaults...
+2026-07-08 23:58:21.273 defaults[9101:50552] Could not write domain /Users/asakunotomohiro/Library/Containers/com.apple.Safari/Data/Library/Preferences/com.apple.Safari; exiting
+2026年 7月 8日 水曜日 23時58分21秒 JST
+%
+```
+Safariブラウザへの設定反映にターミナル作業の実行権限として、フルアクセスが無いため、失敗した。  
+
+<a name="nixinstall_nixdarwininstall"></a>
+以下、nix-darwinインストール。
+```terminal
+> date; sudo -E nix run nix-darwin -- switch --flake ~/.config/nix#asakunotomohiroMacBook-Pro; echo $?; date
+2026年 7月 9日 木曜日 00時00分09秒 JST
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+evaluation warning: 'vam' attribute is deprecated. Use 'packages' instead in your vim configuration
+warning: Using 'builtins.derivation' to create a derivation named 'options.json' that references the store path '/nix/store/4k79ns9drp02wyvcix81c7nnz4hn8psi-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+setting up /Applications/Nix Apps...
+setting up pam...
+applying patches...
+setting up /etc...
+system defaults...
+user defaults...
+restarting Dock...
+setting up launchd services...
+creating service org.nixos.activate-system
+configuring time...
+configuring networking...
+configuring application firewall...
+configuring power...
+configuring keyboard...
+setting up /Library/Fonts/Nix Fonts...
+setting nvram variables...
+Homebrew bundle...
+Warning: Calling the `--cleanup` switch is deprecated! There is no replacement.
+Fetching mas, visual-studio-code, docker-desktop, firefox, google-chrome, macvim-app, goneovim
+Installing mas
+Installing visual-studio-code
+Installing docker-desktop
+Installing firefox
+Installing google-chrome
+Installing macvim-app
+Installing goneovim
+`brew bundle` complete! 7 Brewfile dependencies now installed.
+Activating home-manager configuration for asakunotomohiro
+Starting Home Manager activation
+Activating checkAppManagementPermission
+Activating checkFilesChanged
+Activating checkLinkTargets
+Activating writeBoundary
+Activating installPackages
+Activating copyApps
+setting up ~/Applications/Home Manager Apps...
+Activating createDirs
+Activating defaultApps
+Activating linkGeneration
+Creating home file links in /Users/asakunotomohiro
+Activating onFilesChange
+Activating setupLaunchAgents
+0	←☆無事に終了。
+2026年 7月 9日 木曜日 00時03分08秒 JST
+>
+```
+
+</details>
+
+
 MacOSの**Tahoe**を使う場合は、以下の作業をすること。  
 ```terminal
 $ sw_vers	←☆OS情報。

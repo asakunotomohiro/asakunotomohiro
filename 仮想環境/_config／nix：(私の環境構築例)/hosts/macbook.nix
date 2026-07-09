@@ -26,8 +26,9 @@
 		../modules/security.nix
 		../modules/homebrew.nix
 
-		# 以下、個別のソフトウェア設定。
-		../software/safari.nix		# プライバシーとセキュリティのフルアクセスを許可する必要がある。
-		../software/terminal.nix	# プライバシーとセキュリティのフルアクセスを許可する必要がある。
+		# 以下、個別のソフトウェア設定(Mac端末限定)。
+		#	※システム設定-->プライバシーとセキュリティ-->フルアクセス-->ターミナル-->許可する必要がある。
+		../software/safari.nix
+		../software/terminal.nix
 	];
 }
