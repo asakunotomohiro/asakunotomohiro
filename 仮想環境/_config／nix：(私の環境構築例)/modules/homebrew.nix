@@ -2,7 +2,7 @@
 # ※homebrewを事前にインストールしておく必要がある。
 #	https://brew.sh
 #	/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-# すべてのflake.nixファイルでのビルド完了後、brewコマンドが使えないため、以下の設定が必要になる。
+# すべてのflake.nixファイルでのビルド完了後、brewコマンドが使えないため、以下の設定が必要になる(不必要？)。
 #	echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
 #	eval "$(/opt/homebrew/bin/brew shellenv)"
 # ※当たり前だが、個別対応するシェルファイルに直接記述するのが当たり前だろう。

@@ -56,6 +56,8 @@ AppleSilicon端末か、インテル端末かは気にしなくていいよう�
   1. [Homebrewのバージョン確認](#nixinstall_homebrewversion)。  
   1. 新しいターミナル画面を用意する(第3弾)。  
   1. [とりあえずnix-darwinインストールを試す](#nixinstall_Letitistryinstallingnixdarwinfirst)。  
+  1. ターミナルソフトウェアへのフルアクセスを許可する。  
+     * システム設定-->プライバシーとセキュリティ-->フルアクセス-->ターミナル-->許可。  
 
 <a name="all_nixinstallandnixdarwininstall"></a>
 <details><summary>nix環境構築(nix-darwinのインストール(Mac)まで)の手順。</summary>
