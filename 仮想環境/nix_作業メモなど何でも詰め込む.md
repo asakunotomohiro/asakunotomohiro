@@ -50,6 +50,7 @@ AppleSilicon端末か、インテル端末かは気にしなくていいよう�
   ここさえ確認すれば、ここ以降の説明は確認不要になると思って記述している([インストールログ](#all_nixinstallandnixdarwininstall))。  
   1. [`curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install`を実行](#nixinstall_installdeterminatesystems)。  
      これは、Nix環境をMac端末にインストールする(Determinate社による非公式版のインストール)。  
+  1. 新しいターミナル画面を用意する。  
 
 <a name="all_nixinstallandnixdarwininstall"></a>
 <details><summary>nix環境構築(nix-darwinのインストール(Mac)まで)の手順。</summary>
