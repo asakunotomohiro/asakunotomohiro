@@ -58,6 +58,7 @@ AppleSilicon端末か、インテル端末かは気にしなくていいよう�
   1. [とりあえずnix-darwinインストールを試す](#nixinstall_Letitistryinstallingnixdarwinfirst)。  
   1. ターミナルソフトウェアへのフルアクセスを許可する。  
      * システム設定-->プライバシーとセキュリティ-->フルアクセス-->ターミナル-->許可。  
+  1. [nix-darwinインストール](#nixinstall_nixdarwininstall)。  
 
 <a name="all_nixinstallandnixdarwininstall"></a>
 <details><summary>nix環境構築(nix-darwinのインストール(Mac)まで)の手順。</summary>
@@ -244,6 +245,62 @@ user defaults...
 %
 ```
 Safariブラウザへの設定反映にターミナル作業の実行権限として、フルアクセスが無いため、失敗した。  
+
+<a name="nixinstall_nixdarwininstall"></a>
+以下、nix-darwinインストール。
+```terminal
+> date; sudo -E nix run nix-darwin -- switch --flake ~/.config/nix#asakunotomohiroMacBook-Pro; echo $?; date
+2026年 7月 9日 木曜日 00時00分09秒 JST
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+evaluation warning: 'vam' attribute is deprecated. Use 'packages' instead in your vim configuration
+warning: Using 'builtins.derivation' to create a derivation named 'options.json' that references the store path '/nix/store/4k79ns9drp02wyvcix81c7nnz4hn8psi-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+setting up /Applications/Nix Apps...
+setting up pam...
+applying patches...
+setting up /etc...
+system defaults...
+user defaults...
+restarting Dock...
+setting up launchd services...
+creating service org.nixos.activate-system
+configuring time...
+configuring networking...
+configuring application firewall...
+configuring power...
+configuring keyboard...
+setting up /Library/Fonts/Nix Fonts...
+setting nvram variables...
+Homebrew bundle...
+Warning: Calling the `--cleanup` switch is deprecated! There is no replacement.
+Fetching mas, visual-studio-code, docker-desktop, firefox, google-chrome, macvim-app, goneovim
+Installing mas
+Installing visual-studio-code
+Installing docker-desktop
+Installing firefox
+Installing google-chrome
+Installing macvim-app
+Installing goneovim
+`brew bundle` complete! 7 Brewfile dependencies now installed.
+Activating home-manager configuration for asakunotomohiro
+Starting Home Manager activation
+Activating checkAppManagementPermission
+Activating checkFilesChanged
+Activating checkLinkTargets
+Activating writeBoundary
+Activating installPackages
+Activating copyApps
+setting up ~/Applications/Home Manager Apps...
+Activating createDirs
+Activating defaultApps
+Activating linkGeneration
+Creating home file links in /Users/asakunotomohiro
+Activating onFilesChange
+Activating setupLaunchAgents
+0	←☆無事に終了。
+2026年 7月 9日 木曜日 00時03分08秒 JST
+>
+```
 
 </details>
 
