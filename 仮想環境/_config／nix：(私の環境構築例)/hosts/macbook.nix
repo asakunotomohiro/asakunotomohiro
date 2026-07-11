@@ -22,7 +22,7 @@
 	# 他の共通モジュール(フォルダ内のファイル群)をここでまとめて呼び出す。
 	imports = [
 		../modules/system.nix
-		../modules/packages.nix
+#		../modules/packages.nix	←☆他ユーザとの共通化として使うため、ここでは実行不要。
 		../modules/security.nix
 		../modules/homebrew.nix
 
