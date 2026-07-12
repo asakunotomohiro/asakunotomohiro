@@ -5,28 +5,29 @@
 	home.homeDirectory = "/Users/asakunotomohiro";	#	←☆名前設定。
 	home.stateVersion = "25.11";
 	imports = [
-		./git.nix
-		./zsh.nix
-		./macvim.nix
-		./nvim.nix
-		./tmux.nix
-#		/Users/Shared/nix-common/common-packages.nix	# 管理者権限が作成した共通ファイル。
+#		./git.nix
+#		./zsh.nix
+#		./macvim.nix
+#		./nvim.nix
+#		./tmux.nix
+#err		/Users/Shared/nix-common/common-packages.nix	# 管理者権限が作成した共通ファイル。
 	];
 
 	# ディレクトリ作成。
 	home.activation.createDirs =
 		lib.hm.dag.entryAfter [ "writeBoundary" ] ''
 			mkdir -p ~/Documents/Screenshots
-			mkdir -p /Users/Shared/nix-common
+#			mkdir -p /Users/Shared/nix-common
 		'';
 
-	# 共有フォルダにあるcommon.nixへのリンクを、自分の.config/home-manager/内に配置する。
-	home.file."/Users/Shared/nix-common/common-packages.nix".source = ../modules/common-packages.nix;
+#	# 共有ディレクトリにあるcommon-packages.nixへのリンクを共有ディレクトリのhome-common内に配置する。
+#	home.file."/Users/Shared/nix-common/common-packages.nix".source = ../modules/common-packages.nix;
+#	#	一般ユーザは、このファイルを変更できない(編集権限がないため)。
 
 	# 当ユーザだけが使う追加パッケージ
-	home.packages = with pkgs; [
-		ruby
-	];
+#	home.packages = with pkgs; [
+#		ruby
+#	];
 
 	# アクセシビリティは、Nixでの管理が不可能なようだ(理由は、Appleによるセキュリティ強化だと思う)。
 #err	home.activation.cursorSize =

@@ -32,36 +32,49 @@
 				home-manager,
 			}:
 	{
-	# 私専用のMac用構成定義
-#	darwinConfigurations."asakunotomohiroのMacBook Pro" = nix-darwin.lib.darwinSystem {	←☆名前設定。
-	darwinConfigurations."asakunotomohiroMacBook-Pro" = nix-darwin.lib.darwinSystem {
-		# 各モジュール(外部ファイル)内で、このflakeのinputsを自由に使えるようにする記述。
-		specialArgs = {
-				inherit self inputs;
-			};
-
-		modules = [
-			# 1. 端末のメイン設計図(ここから"modules/"の各種設定が呼び出される)。
-			./hosts/macbook.nix
-
-			# 2. home-managerをnix-darwinのシステムの一部として組み込むためのプラグイン。
-			home-manager.darwinModules.home-manager
-			{
-				# システム全体のパッケージと、ユーザー個人のパッケージを綺麗に調和させる設定。
-				home-manager.useGlobalPkgs = true;
-				home-manager.useUserPackages = true;
-
-				# 一般ユーザー名に対して、個人の設定ファイルを紐付ける。
-				home-manager.users.asakunotomohiro = import ./home/home.nix;	#	←☆名前設定。
-			}
-			{
-				documentation = {
-					# ドキュメント生成を無効化。
-					enable = false;
-					doc.enable = false;
-					man.enable = false;
+		# 私専用のMac用構成定義
+#		darwinConfigurations."asakunotomohiroのMacBook Pro" = nix-darwin.lib.darwinSystem {	←☆名前設定。
+		darwinConfigurations."asakunotomohiroMacBook-Pro" = nix-darwin.lib.darwinSystem {
+			# 各モジュール(外部ファイル)内で、このflakeのinputsを自由に使えるようにする記述。
+			specialArgs = {
+					inherit self inputs;
 				};
-			}
-		];
+
+			modules = [
+				# 1. 端末のメイン設計図(ここから"modules/"の各種設定が呼び出される)。
+				./hosts/macbook.nix
+
+				# 2. home-managerをnix-darwinのシステムの一部として組み込むためのプラグイン。
+				home-manager.darwinModules.home-manager
+				{
+					# システム全体のパッケージと、ユーザー個人のパッケージを綺麗に調和させる設定。
+					home-manager.useGlobalPkgs = true;
+					home-manager.useUserPackages = true;
+
+					# 管理者ユーザー名に対して、個人の設定ファイルを紐付ける。
+					home-manager.users.asakunotomohiro = import ./home.master/home.nix;	#	←☆名前設定。
+
+					# 一般ユーザー名に対して、個人の設定ファイルを紐付ける。
+#				home-manager.users.asakunotomohiro = import ./home.master/home.nix;	#	←☆名前設定。
+				}
+				{
+					documentation = {
+						# ドキュメント生成を無効化。
+						enable = false;
+						doc.enable = false;
+						man.enable = false;
+					};
+				}
+				{
+					system.activationScripts.postActivation.text = ''
+						echo "sharedPackages executed" > /tmp/sharedPackages.log
+						mkdir -p /Users/Shared/nix-common
+						ln -sf \
+						${./modules/common-packages.nix} \
+						/Users/Shared/nix-common/common-packages.nix
+						'';
+				}
+			];
+		};
 	};
-};}
+}
