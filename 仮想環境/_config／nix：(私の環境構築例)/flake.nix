@@ -3,7 +3,7 @@
 # 以下、Nixダーウィンファイルからビルド実施コマンド。
 #	nix flake update	←☆flake.lockを更新(新しいブランチを取得)
 #	sudo -E nix run nix-darwin -- switch --flake ~/.config/nix#asakunotomohiroMacBook-Pro	←☆名前設定。
-
+#	date; sudo -E darwin-rebuild switch --flake .#asakunotomohiroMacBook-Pro --show-trace; echo $?; date
 
 
 {
@@ -76,5 +76,26 @@
 				}
 			];
 		};
+#私の構想に合わず。		outputs = { self, nixpkgs, home-manager, ... }: {
+#私の構想に合わず。			homeConfigurations = {
+#私の構想に合わず。				# 一般ユーザー(mascot) の設定
+#私の構想に合わず。				"mascot" = home-manager.lib.homeManagerConfiguration {
+#私の構想に合わず。				pkgs = nixpkgs.legacyPackages.aarch64-darwin;
+#私の構想に合わず。				modules = [
+#私の構想に合わず。					./home.nix			# mascotの個別設定
+#私の構想に合わず。					./common.nix		# 共通設定(直接ファイルを指定)
+#私の構想に合わず。				];
+#私の構想に合わず。			};
+#私の構想に合わず。
+#私の構想に合わず。				# 管理者(asakunotomohiro)の設定
+#私の構想に合わず。				"asakunotomohiro" = home-manager.lib.homeManagerConfiguration {
+#私の構想に合わず。					pkgs = nixpkgs.legacyPackages.aarch64-darwin;
+#私の構想に合わず。					modules = [
+#私の構想に合わず。						./home.nix	# adminの個別設定
+#私の構想に合わず。						./common.nix		# 共通設定(全く同じファイルを指定)
+#私の構想に合わず。					];
+#私の構想に合わず。				};
+#私の構想に合わず。			};
+#私の構想に合わず。		};
 	};
 }

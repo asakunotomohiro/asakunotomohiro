@@ -23,6 +23,7 @@
 	imports = [
 		../modules/system.nix
 #		../modules/packages.nix	←☆他ユーザとの共通化として使うため、ここでは実行不要。
+		../modules/common-packages.nix	# ここでの実行が必要だった。
 		../modules/security.nix
 		../modules/homebrew.nix
 
