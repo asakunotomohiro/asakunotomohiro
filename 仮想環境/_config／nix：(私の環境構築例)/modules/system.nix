@@ -7,6 +7,10 @@
 		"nix-command"
 		"flakes"
 	];
+	# rootユーザー以外もNixを実行できるように設定
+	nix.settings.trusted-users = [ "asakunotomohiro" "mascot" "guest" ];
+	#	あるいは、より厳密に制御する場合
+	#	nix.settings.trusted-users = [ "asakunotomohiro" ];
 
 	system.stateVersion = 6;
 	nixpkgs.hostPlatform = "aarch64-darwin";
