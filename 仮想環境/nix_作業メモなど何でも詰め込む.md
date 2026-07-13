@@ -2088,6 +2088,43 @@ copying path '/nix/store/h7wdlg8glf70h0y97apnwblbvrc3cwhl-stdenv-darwin' from 'h
 %
 ```
 
+<details><summary>一般ユーザアカウントでのMac端末管理(第1弾)。</summary>
+
+以下、作業。
+```terminal
+> nix run home-manager -- switch --flake .#mascot --show-trace
+warning: Using 'builtins.derivation' to create a derivation named 'options.json' that references the store path '/nix/store/4k79ns9drp02wyvcix81c7nnz4hn8psi-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+Home Managerの有効化を開始しました
+checkLinkTargets を有効化しています
+writeBoundary を有効化しています
+applySystemDefaults を有効化しています
+Applying macOS user defaults...
+Done applying user /usr/bin/defaults.
+checkAppManagementPermission を有効化しています
+checkFilesChanged を有効化しています
+installPackages を有効化しています
+installing 'home-manager-path'
+building '/nix/store/c22kjqm8ks58sybhs4yw79r01dvl9b4c-user-environment.drv'...
+copyApps を有効化しています
+setting up ~/Applications/Home Manager Apps...
+createDirs を有効化しています
+createScreenshotDir を有効化しています
+Creating screenshot directory...
+Screenshots directory created: /Users/mascot/Documents/Screenshots
+linkGeneration を有効化しています
+ホームファイルのリンクを /Users/mascot に作っています
+onFilesChange を有効化しています
+setupLaunchAgents を有効化しています
+
+未読のお知らせが213件あります。
+"home-manager news"コマンドで確認できます。
+
+> echo $?
+0
+>
+```
+
+</details>
 
 
 <a name="nixTutorialAdhocshell"></a>
