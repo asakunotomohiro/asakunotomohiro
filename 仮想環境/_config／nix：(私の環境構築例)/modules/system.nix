@@ -8,9 +8,10 @@
 		"flakes"
 	];
 	# rootユーザー以外もNixを実行できるように設定
-	nix.settings.trusted-users = [ "asakunotomohiro" "mascot" "guest" ];
+#	nix.settings.trusted-users = [ "asakunotomohiro" "mascot" "guest" ];
 	#	あるいは、より厳密に制御する場合
 	#	nix.settings.trusted-users = [ "asakunotomohiro" ];
+#⇒これ以外にも設定が必要だった。しかし、本当にやりたいことは、どのような設定をしても権限が足りず、実行不可だった。
 
 	system.stateVersion = 6;
 	nixpkgs.hostPlatform = "aarch64-darwin";
