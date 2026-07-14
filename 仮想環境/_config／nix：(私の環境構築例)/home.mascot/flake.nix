@@ -1,15 +1,14 @@
 # このファイルは、以下に配置する。
 #	~/.config/nix-manager/flake.nix
+#	~/.config/home-manager/flake.nix　←ここに配置するのがいいのだろう。
+#	~/.config/home-manager/home.nix　←ここに配置するのがいいのだろう。
 # また、これがmascotユーザのの環境を独立して管理する責任者ファイルとなる。
 
-# ファイル修正が必要ならば、そのあとで、以下を実行する。
+# ユーザ個別手動作業。
+#	mkdir -p ~/.config/nix-manager
 #	cd ~/.config/nix-manager
 #	nix run home-manager -- switch --flake .#mascot
 
-#不要？			#	curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
-#不要？			# 以下、Nixダーウィンファイルからビルド実施コマンド。
-#不要？			#	nix flake update	←☆flake.lockを更新(新しいブランチを取得)
-#不要？			#	sudo -E nix run nix-darwin -- switch --flake ~/.config/nix#asakunotomohiroMacBook-Pro	←☆名前設定。
 
 {
 	description = "My macOS mascot";
@@ -42,44 +41,4 @@
 		};
 	};
 
-	# 以下、遺物。
-#	outputs = inputs@{
-#				self,
-#				nix-darwin,
-#				nixpkgs,
-#				home-manager,
-#			}:
-#	{
-#	# 私専用のMac用構成定義
-##	darwinConfigurations."asakunotomohiroのMacBook Pro" = nix-darwin.lib.darwinSystem {	←☆名前設定。
-#	darwinConfigurations."asakunotomohiroMacBook-Pro" = nix-darwin.lib.darwinSystem {
-#		# 各モジュール(外部ファイル)内で、このflakeのinputsを自由に使えるようにする記述。
-#		specialArgs = {
-#				inherit self inputs;
-#			};
-#
-#		modules = [
-#			# 1. 端末のメイン設計図(ここから"modules/"の各種設定が呼び出される)。
-#			./hosts/macbook.nix
-#
-#			# 2. home-managerをnix-darwinのシステムの一部として組み込むためのプラグイン。
-#			home-manager.darwinModules.home-manager
-#			{
-#				# システム全体のパッケージと、ユーザー個人のパッケージを綺麗に調和させる設定。
-#				home-manager.useGlobalPkgs = true;
-#				home-manager.useUserPackages = true;
-#
-#				# 一般ユーザー名に対して、個人の設定ファイルを紐付ける。
-#				home-manager.users.asakunotomohiro = import ./home/home.nix;	#	←☆名前設定。
-#			}
-#			{
-#				documentation = {
-#					# ドキュメント生成を無効化。
-#					enable = false;
-#					doc.enable = false;
-#					man.enable = false;
-#				};
-#			}
-#		];
-#	};
 }

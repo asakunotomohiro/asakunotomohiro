@@ -2,10 +2,6 @@
 { config, lib, pkgs, ... }:
 
 
-# ユーザ個別手動作業。
-#	mkdir -p ~/.config/nix-manager
-#	nix run home-manager -- switch --flake .#mascot
-
 {
 	# home-manager標準設定。
 	home.username = "mascot";	#	←☆名前設定。
@@ -13,40 +9,133 @@
 	home.stateVersion = "25.11";
 
 	programs.home-manager.enable = true;
+	programs.zsh.enable = true;
+	programs.tmux.enable = true;	#	←☆tmuxコマンドで使えるようになる。
+	programs.git.enable = true;
+
 #	imports = [
 #		./git.nix
 #		./zsh.nix
 #		./macvim.nix
 #		./nvim.nix
 #		./tmux.nix
-#	];
-#	imports = [
-#		/Users/Shared/nix-common/common-packages.nix	# 管理者権限が作成した共通ファイル。
+#		/Users/Shared/nix-common/common-packages.nix	#	←☆管理者権限が作成した共通ファイルだが、外部ファイル扱いなので、読み込めない(err扱い)。
 #	];
 
 #	# mascotユーザだけが使う追加パッケージ
 #	home.packages = with pkgs; [
+#		duti
 #		go
 #	];
+	# パッケージ(管理者と共通)
+	home.packages = with pkgs; [
+#		rust
+		rustc
+		cargo
+#		dockutil
+	];
+
+	homebrew = {
+		enable = true;
+		onActivation.cleanup = "zap";
+		brews = [
+			# Macのシステムと深く連携する特殊なツールだけを例外的にここに記述する。
+			# ※通常のCUIソフトウェアは、packages.nixファイルに記述すること。
+			"mas"
+		];
+
+		casks = [
+			# GUIソフトウェア。
+			#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-homebrew.casks
+			"visual-studio-code"	# 開発環境
+			"docker-desktop"	# 仮想環境
+			"firefox"	# ブラウザ
+			"google-chrome"	# ブラウザ
+			"macvim-app"	# GUIのmac向けvimエディタ。
+			"goneovim"	# GUIのGo言語vimエディタ。
+		];
+	};
+
+#これでは管理できない。	targets.darwin.defaults = {
+#これでは管理できない。		dock = {
+#これでは管理できない。			persistent-apps = [
+#これでは管理できない。				"/System/Applications/Utilities/Terminal.app"
+#これでは管理できない。				"/Applications/Safari.app"	# ブラウザ。
+#これでは管理できない。				#"/System/Cryptexes/App/System/Applications/Safari.app"	←☆正式Path。
+#これでは管理できない。				"/Applications/LibreWolf.app"	# ブラウザ。
+#これでは管理できない。				"/Applications/Vivaldi.app"	# ブラウザ。
+#これでは管理できない。				"/Applications/Mullvad Browser.app"	# ブラウザ。
+#これでは管理できない。				"/Applications/DuckDuckGo.app"	# ブラウザ。
+#これでは管理できない。				"/Applications/Firefox.app"	# ブラウザ。
+#これでは管理できない。				"/Applications/Brave Browser.app"	# ブラウザ。
+#これでは管理できない。				"/Applications/Slack.app"	# チャットアプリ。
+#これでは管理できない。				"/Applications/Thunderbird.app"	# メールクライアントアプリ。
+#これでは管理できない。				"/Applications/MacVim.app"	# エディタ。
+#これでは管理できない。			];
+#これでは管理できない。		};
+#これでは管理できない。	};
+	home.activation.configureDock =
+		lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+#			dockutil --remove all
+
+#			dockutil --add "/System/Applications/Utilities/Terminal.app"
+#			dockutil --add "/Applications/Safari.app"
+#			dockutil --add "/Applications/Vivaldi.app"	# ブラウザ。
+#			dockutil --add "/Applications/Mullvad Browser.app"	# ブラウザ。
+#			dockutil --add "/Applications/DuckDuckGo.app"	# ブラウザ。
+#			dockutil --add "/Applications/Firefox.app"	# ブラウザ。
+#			dockutil --add "/Applications/Brave Browser.app"	# ブラウザ。
+#			dockutil --add "/Applications/Slack.app"	# チャットアプリ。
+#			dockutil --add "/Applications/Thunderbird.app"	# メールクライアントアプリ。
+#			dockutil --add "/Applications/MacVim.app"	# エディタ。
+# ----------------------
+#err			nix shell nixpkgs#dockutil -c dockutil --add "/System/Applications/Utilities/Terminal.app"
+#err			nix shell nixpkgs#dockutil -c dockutil --add "/Applications/Safari.app"
+#err			nix shell nixpkgs#dockutil -c dockutil --add "/Applications/Vivaldi.app"	# ブラウザ。
+#err			nix shell nixpkgs#dockutil -c dockutil --add "/Applications/Mullvad Browser.app"	# ブラウザ。
+#err			nix shell nixpkgs#dockutil -c dockutil --add "/Applications/DuckDuckGo.app"	# ブラウザ。
+#err			nix shell nixpkgs#dockutil -c dockutil --add "/Applications/Firefox.app"	# ブラウザ。
+#err			nix shell nixpkgs#dockutil -c dockutil --add "/Applications/Brave Browser.app"	# ブラウザ。
+#err			nix shell nixpkgs#dockutil -c dockutil --add "/Applications/Slack.app"	# チャットアプリ。
+#err			nix shell nixpkgs#dockutil -c dockutil --add "/Applications/Thunderbird.app"	# メールクライアントアプリ。
+#err			nix shell nixpkgs#dockutil -c dockutil --add "/Applications/MacVim.app"	# エディタ。
+# ----------------------
+			${pkgs.dockutil}/bin/dockutil --remove all
+			${pkgs.dockutil}/bin/dockutil --add "/System/Applications/Utilities/Terminal.app"
+			${pkgs.dockutil}/bin/dockutil --add "/Applications/Safari.app"
+			${pkgs.dockutil}/bin/dockutil --add "/Applications/Vivaldi.app"	# ブラウザ。
+			${pkgs.dockutil}/bin/dockutil --add "/Applications/Mullvad Browser.app"	# ブラウザ。
+			${pkgs.dockutil}/bin/dockutil --add "/Applications/DuckDuckGo.app"	# ブラウザ。
+			${pkgs.dockutil}/bin/dockutil --add "/Applications/Firefox.app"	# ブラウザ。
+			${pkgs.dockutil}/bin/dockutil --add "/Applications/Brave Browser.app"	# ブラウザ。
+			${pkgs.dockutil}/bin/dockutil --add "/Applications/Slack.app"	# チャットアプリ。
+			${pkgs.dockutil}/bin/dockutil --add "/Applications/Thunderbird.app"	# メールクライアントアプリ。
+			${pkgs.dockutil}/bin/dockutil --add "/Applications/MacVim.app"	# エディタ。
+
+#err			killall Dock || true
+#err			${pkgs.dockutil}/bin/killall Dock || true
+			/usr/bin/killall Dock || true
+	'';
 
 	# ディレクトリ作成。
 	home.activation.createDirs =
 		lib.hm.dag.entryAfter [ "writeBoundary" ] ''
 			mkdir -p ~/Documents/Screenshots
+			mkdir -p ~/.config/home-manager/
 #作成済み			mkdir -p /Users/Shared/nix-common
 		'';
 # --- スクリーンショット保存用ディレクトリ作成 ---
-	home.activation.createScreenshotDir =
-		lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-			echo "Creating screenshot directory..."
-			$DRY_RUN_CMD mkdir -p "$HOME/Documents/Screenshots"
-			# 既に存在するか確認してメッセージ表示
-			if [ -d "$HOME/Documents/screenshots" ]; then
-				echo "Screenshots directory created: $HOME/Documents/Screenshots"
-			else
-				echo "Failed to create screenshots directory"
-			fi
-	'';
+#	home.activation.createScreenshotDir =
+#		lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+#			echo "Creating screenshot directory..."
+#			$DRY_RUN_CMD mkdir -p "$HOME/Documents/Screenshots"
+#			# 既に存在するか確認してメッセージ表示
+#			if [ -d "$HOME/Documents/screenshots" ]; then
+#				echo "Screenshots directory created: $HOME/Documents/Screenshots"
+#			else
+#				echo "Failed to create screenshots directory"
+#			fi
+#	'';
 
 #	# --- スクリーンショット保存先設定 ---
 #	home.activation.setScreenshotSavePath =
@@ -72,10 +161,6 @@
 #			echo "All user defaults applied."
 #	'';
 
-	programs.zsh.enable = true;
-	programs.tmux.enable = true;	#	←☆tmuxコマンドで使えるようになる。
-	programs.git.enable = true;
-
 	# シェルエイリアス（管理者と同じものをコピー）
 	programs.zsh.shellAliases = {
 		h = "history -i -25 ";
@@ -90,15 +175,6 @@
 		grep = "grep --color=always -EHin ";
 		dirs = "dirs -l -v ";
 	};
-
-	# パッケージ(管理者と共通)
-	home.packages = with pkgs; [
-		duti
-		go
-		perl
-		wget
-		git
-	];
 
 	# nix-darwin でない一般ユーザーでも設定可能な項目
 	home.activation.applySystemDefaults =
