@@ -306,6 +306,30 @@
 
 
 
+	# 以下、キーボードのショートカット割り当てを変更する(しかし、反映されない)。
+	system.activationScripts.keyboardShortcuts.text = ''
+		USERS=(
+			"/Users/asakunotomohiro"
+			"/Users/mascot"
+		)
+
+		for HOME in "''${USERS[@]}"; do
+			if [ -d "$HOME" ]; then
+				sudo -u "$(basename "$HOME")" \
+				defaults import com.apple.symbolichotkeys \
+				${../resources/symbolichotkeys.plist}
+
+				sudo -u "$(basename "$HOME")" \
+				defaults read com.apple.symbolichotkeys >/dev/null
+
+				sudo -u "$(basename "$HOME")" \
+				/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+			fi
+		done
+	'';
+
+
+
 	# カーソルのサイズを設定(デフォルト1)。
 	#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.defaults.universalaccess.mouseDriverCursorSize
 #err	system.defaults.universalaccess.mouseDriverCursorSize = 3;
