@@ -13,14 +13,16 @@
 	programs.tmux.enable = true;	#	←☆tmuxコマンドで使えるようになる。
 	programs.git.enable = true;
 
-#	imports = [
+	imports = [
 #		./git.nix
 #		./zsh.nix
 #		./macvim.nix
 #		./nvim.nix
 #		./tmux.nix
 #		/Users/Shared/nix-common/common-packages.nix	#	←☆管理者権限が作成した共通ファイルだが、外部ファイル扱いなので、読み込めない(err扱い)。
-#	];
+		./safari.nix
+		./terminal.nix
+	];
 
 #	# mascotユーザだけが使う追加パッケージ
 #	home.packages = with pkgs; [
