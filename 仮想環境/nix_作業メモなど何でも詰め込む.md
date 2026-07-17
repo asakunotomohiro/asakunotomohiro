@@ -450,6 +450,9 @@ System Integrity Protection status: enabled.
 % cat applications.txt
 Safari.app
 Utilities
+% echo "" >> applications.txt
+% find /System/Applications -maxdepth 1 >> applications.txt
+% echo "" >> applications.txt
 %
 ```
 
