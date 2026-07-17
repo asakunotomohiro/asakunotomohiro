@@ -357,6 +357,25 @@ Hardware:
       Provisioning UDID: 00008020-001A2B3C4D5E6F7A
       Activation Lock Status: Disabled
 
+% # ストレージ
+% diskutil list
+/dev/disk0 (internal, physical):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      GUID_partition_scheme                        *1.5 TB     disk0
+   1:                        EFI EFI                     314.6 MB   disk0s1
+   2:                 Apple_APFS Container disk1         1.5 TB     disk0s2
+
+/dev/disk1 (synthesized):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      APFS Container Scheme -                      +1.5 TB     disk1
+                                 Physical Store disk0s2
+   1:                APFS Volume Macintosh HD - Data     725.2 GB   disk1s1
+   2:                APFS Volume Preboot                 3.5 GB     disk1s2
+   3:                APFS Volume Recovery                1.1 GB     disk1s3
+   4:                APFS Volume Macintosh HD            12.2 GB    disk1s4
+   5:              APFS Snapshot com.apple.os.update-... 12.2 GB    disk1s4s1
+   6:                APFS Volume VM                      20.5 KB    disk1s6
+
 %
 ```
 
