@@ -2454,6 +2454,28 @@ PWD=/Users/asakunotomohiro
 OLDPWD=/Users/asakunotomohiro
 LANG=ja_JP.UTF-8
 _=/usr/bin/env
+% printenv
+TMPDIR=/var/folders/ps/3sb382wn1hq6d63_xbk_5m6w0000gn/T/
+__CFBundleIdentifier=com.apple.Terminal
+XPC_FLAGS=0x0
+TERM=xterm-256color
+SSH_AUTH_SOCK=/var/run/com.apple.launchd.EsPMMQ8lHq/Listeners
+XPC_SERVICE_NAME=0
+TERM_PROGRAM=Apple_Terminal
+COLORTERM=truecolor
+OSLogRateLimit=64
+TERM_PROGRAM_VERSION=470.2
+TERM_SESSION_ID=9C402934-A9B5-406A-B2A8-70F08B6A0756
+SHELL=/bin/zsh
+HOME=/Users/asakunotomohiro
+LOGNAME=asakunotomohiro
+USER=asakunotomohiro
+PATH=/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin
+SHLVL=1
+PWD=/Users/asakunotomohiro
+OLDPWD=/Users/asakunotomohiro
+LANG=ja_JP.UTF-8
+_=/usr/bin/printenv
 %
 ```
 
