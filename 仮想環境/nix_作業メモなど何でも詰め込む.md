@@ -442,6 +442,9 @@ APFS Container (1 found)
         Capacity Consumed:         20480 B (20.5 KB)
         Sealed:                    No
         FileVault:                 No
+% # 起動ディスク
+% csrutil status
+System Integrity Protection status: enabled.
 %
 ```
 
