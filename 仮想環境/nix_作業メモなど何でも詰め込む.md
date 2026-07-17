@@ -315,6 +315,15 @@ BuildVersion:		25F80
 $
 ```
 
+以下、標準情報。
+```terminal
+% sw_vers
+ProductName:		macOS
+ProductVersion:		26.5.2
+BuildVersion:		25F84
+%
+```
+
 
 **以下の手順不要だろう。**
 
