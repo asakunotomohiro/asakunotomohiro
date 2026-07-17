@@ -445,6 +445,11 @@ APFS Container (1 found)
 % # 起動ディスク
 % csrutil status
 System Integrity Protection status: enabled.
+% # インストール済みAppleアプリを保存
+% ls /Applications > applications.txt
+% cat applications.txt
+Safari.app
+Utilities
 %
 ```
 
