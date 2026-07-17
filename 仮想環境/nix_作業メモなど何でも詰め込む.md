@@ -4311,6 +4311,31 @@ setupLaunchAgents を有効化しています
 
 </details>
 
+<details><summary>一般ユーザアカウントでのMac端末管理失敗(第1弾)。</summary>
+
+以下、作業。
+```terminal
+> nix run home-manager -- switch --flake .#mascot
+warning: creating lock file "/Users/Shared/_config／nix：(私の環境構築例)git管理版20260715/home.mascot/flake.lock": 
+• Added input 'home-manager':
+    'github:nix-community/home-manager/3ee51fb' (2026-05-23)
+• Added input 'home-manager/nixpkgs':
+    follows 'nixpkgs'
+• Added input 'nix-darwin':
+    'github:nix-darwin/nix-darwin/ebec37a' (2026-02-26)
+• Added input 'nix-darwin/nixpkgs':
+    follows 'nixpkgs'
+• Added input 'nixpkgs':
+    'github:NixOS/nixpkgs/b6018f8' (2026-06-30)
+error:
+       … while updating the lock file of flake 'path:/Users/Shared/_config%EF%BC%8Fnix%EF%BC%9A%28%E7%A7%81%E3%81%AE%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E4%BE%8B%29git%E7%AE%A1%E7%90%86%E7%89%8820260715/home.mascot'
+
+       error: opening file "/Users/Shared/_config／nix：(私の環境構築例)git管理版20260715/home.mascot/flake.lock": Permission denied
+>
+```
+
+</details>
+
 
 <a name="nixTutorialAdhocshell"></a>
 ### Nixの[アドホックシェル環境](https://nix.dev/tutorials/first-steps/ad-hoc-shell-environments) - チュートリアル。
