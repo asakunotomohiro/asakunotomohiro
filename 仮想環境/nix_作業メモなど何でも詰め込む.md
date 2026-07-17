@@ -2478,6 +2478,11 @@ LANG=ja_JP.UTF-8
 _=/usr/bin/printenv
 % echo $PATH
 /usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin
+% # launch agents
+% ls /Library/LaunchDaemons
+% ls /Library/LaunchAgents
+% ls ~/Library/LaunchAgents
+ls: /Users/asakunotomohiro/Library/LaunchAgents: No such file or directory
 %
 ```
 
