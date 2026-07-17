@@ -2426,6 +2426,8 @@ PID	Status	Label
 % pkgutil --pkgs
 com.apple.files.data-template
 % pkgutil --pkgs > pkgs.txt
+% # 設定(defaults)
+% defaults read > defaults.txt
 %
 ```
 
