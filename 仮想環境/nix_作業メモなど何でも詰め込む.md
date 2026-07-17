@@ -337,6 +337,26 @@ Software:
       System Integrity Protection: Enabled
       Time since boot: 2分 36秒
 
+% # ハードウェア
+% system_profiler SPHardwareDataType
+2026-07-14 16:27:31.947 system_profiler[1623:24711] hw.cpufamily: 0xf76c5b1a
+Hardware:
+
+    Hardware Overview:
+
+      Model Name: MacBook Pro
+      Model Identifier: Mac17,9
+      Model Number: Z1MM0GEY3J/A
+      Chip: Apple M1 Max
+      Total Number of Cores: 10 (8 Performance and 2 Efficiency)
+      Memory: 64 GB
+      System Firmware Version: 18000.121.3
+      OS Loader Version: 18000.121.3
+      Serial Number (system): A0L4Q44K76
+      Hardware UUID: 4B181CF6-8510-4DA2-A7FB-A8D833B6CCD4
+      Provisioning UDID: 00008020-001A2B3C4D5E6F7A
+      Activation Lock Status: Disabled
+
 %
 ```
 
