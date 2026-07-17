@@ -376,6 +376,72 @@ Hardware:
    5:              APFS Snapshot com.apple.os.update-... 12.2 GB    disk1s4s1
    6:                APFS Volume VM                      20.5 KB    disk1s6
 
+% # APFS
+% diskutil apfs list
+APFS Container (1 found)
+|
++-- Container disk1 496E2E65-7B5A-478B-90CE-8D292591ECFE
+    ====================================================
+    APFS Container Reference:     disk1
+    Size (Capacity Ceiling):      1500518756352 B (1.5 TB)
+    Capacity In Use By Volumes:   742330638336 B (742.3 GB) (49.5% used)
+    Capacity Not Allocated:       758188118016 B (758.2 GB) (50.5% free)
+    |
+    +-< Physical Store disk0s2 B097261B-387B-4EB4-931F-35A418046527
+    |   -----------------------------------------------------------
+    |   APFS Physical Store Disk:   disk0s2
+    |   Size:                       1500518756352 B (1.5 TB)
+    |
+    +-> Volume disk1s1 45283D4E-5F31-4B13-B699-8B41B0A343C0
+    |   ---------------------------------------------------
+    |   APFS Volume Disk (Role):   disk1s1 (Data)
+    |   Name:                      Macintosh HD - Data (Case-insensitive)
+    |   Mount Point:               /System/Volumes/Data
+    |   Capacity Consumed:         725162426368 B (725.2 GB)
+    |   Sealed:                    No
+    |   FileVault:                 Yes (Unlocked)
+    |
+    +-> Volume disk1s2 D469FB6B-BBAF-486C-A684-ED4882C5A183
+    |   ---------------------------------------------------
+    |   APFS Volume Disk (Role):   disk1s2 (Preboot)
+    |   Name:                      Preboot (Case-insensitive)
+    |   Mount Point:               /System/Volumes/Preboot
+    |   Capacity Consumed:         3524313088 B (3.5 GB)
+    |   Sealed:                    No
+    |   FileVault:                 No
+    |
+    +-> Volume disk1s3 25910CC6-C67F-4334-96BB-A322DAE43DD4
+    |   ---------------------------------------------------
+    |   APFS Volume Disk (Role):   disk1s3 (Recovery)
+    |   Name:                      Recovery (Case-insensitive)
+    |   Mount Point:               Not Mounted
+    |   Capacity Consumed:         1146765312 B (1.1 GB)
+    |   Sealed:                    No
+    |   FileVault:                 No
+    |
+    +-> Volume disk1s4 1EF9FBF2-78E8-4CDE-B687-05C021B699D3
+    |   ---------------------------------------------------
+    |   APFS Volume Disk (Role):   disk1s4 (System)
+    |   Name:                      Macintosh HD (Case-insensitive)
+    |   Mount Point:               /System/Volumes/Update/mnt1
+    |   Capacity Consumed:         12179259392 B (12.2 GB)
+    |   Sealed:                    Broken
+    |   FileVault:                 Yes (Unlocked)
+    |   Encrypted:                 No
+    |   |
+    |   Snapshot:                  254C1F71-8C73-4522-80F3-B3299243B5CC
+    |   Snapshot Disk:             disk1s4s1
+    |   Snapshot Mount Point:      /
+    |   Snapshot Sealed:           Yes
+    |
+    +-> Volume disk1s6 89893317-BFB0-4898-9EA8-09980A89E920
+        ---------------------------------------------------
+        APFS Volume Disk (Role):   disk1s6 (VM)
+        Name:                      VM (Case-insensitive)
+        Mount Point:               /System/Volumes/VM
+        Capacity Consumed:         20480 B (20.5 KB)
+        Sealed:                    No
+        FileVault:                 No
 %
 ```
 
