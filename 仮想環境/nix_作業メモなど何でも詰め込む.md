@@ -2491,6 +2491,9 @@ brew not found
 nix not found
 % ls /nix
 ls: /nix: No such file or directory
+% ls /
+Applications	cores		etc		Library		private		System		Users		var
+bin		dev		home		opt		sbin		tmp		usr		Volumes
 %
 ```
 
