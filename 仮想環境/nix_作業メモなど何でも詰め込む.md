@@ -317,10 +317,26 @@ $
 
 以下、標準情報。
 ```terminal
+% # システム情報を全部取得する
 % sw_vers
 ProductName:		macOS
 ProductVersion:		26.5.2
 BuildVersion:		25F84
+% system_profiler SPSoftwareDataType
+Software:
+
+    System Software Overview:
+
+      System Version: macOS 26.5.2 (25F84)
+      Kernel Version: Darwin 25.5.0
+      Boot Volume: Macintosh HD
+      Boot Mode: Normal
+      Computer Name: asakunotomohiroのMacBook Pro
+      User Name: asakunotomohiro (asakunotomohiro)
+      Secure Virtual Memory: Enabled
+      System Integrity Protection: Enabled
+      Time since boot: 2分 36秒
+
 %
 ```
 
