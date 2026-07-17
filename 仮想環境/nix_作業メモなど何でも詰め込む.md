@@ -2425,6 +2425,7 @@ PID	Status	Label
 % # インストール済みPackage
 % pkgutil --pkgs
 com.apple.files.data-template
+% pkgutil --pkgs > pkgs.txt
 %
 ```
 
