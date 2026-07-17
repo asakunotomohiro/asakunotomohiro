@@ -8,7 +8,9 @@
 #	mkdir -p ~/.config/nix-manager
 #	cd ~/.config/nix-manager
 #	nix run home-manager -- switch --flake .#mascot
-
+#	echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+#	. ~/.zprofile
+#	date; nix run home-manager -- switch --flake .#mascot; echo $?; date
 
 {
 	description = "My macOS mascot";

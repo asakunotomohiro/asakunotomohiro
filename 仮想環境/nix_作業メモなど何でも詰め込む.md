@@ -4338,6 +4338,55 @@ mascotユーザであるため、"/Users/Shared"は参照不可能になる。
 
 </details>
 
+<details><summary>一般ユーザアカウントでのMac端末管理(第2弾)。</summary>
+
+以下、作業。
+```terminal
+> date; nix run home-manager -- switch --flake .#mascot; echo $?; date
+2026年 7月16日 木曜日 00時03分53秒 JST
+warning: Using 'builtins.derivation' to create a derivation named 'options.json' that references the store path '/nix/store/4k79ns9drp02wyvcix81c7nnz4hn8psi-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+Home Managerの有効化を開始しました
+checkLinkTargets を有効化しています
+writeBoundary を有効化しています
+applySystemDefaults を有効化しています
+Applying macOS user defaults...
+Done applying user /usr/bin/defaults.
+checkAppManagementPermission を有効化しています
+checkFilesChanged を有効化しています
+configureDock を有効化しています
+adding /System/Applications/Utilities/Terminal.app
+Notice: adding item at /System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app rather than /Applications/Safari.app
+adding /System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app
+adding /Applications/Vivaldi.app
+adding /Applications/Mullvad Browser.app
+adding /Applications/DuckDuckGo.app
+adding /Applications/Firefox.app
+adding /Applications/Brave Browser.app
+adding /Applications/Slack.app
+adding /Applications/Thunderbird.app
+adding /Applications/MacVim.app
+installPackages を有効化しています
+installing 'home-manager-path'
+building '/nix/store/ffny9xi3macwhx3sr78qkq8xmf6dnr18-user-environment.drv'...
+copyApps を有効化しています
+setting up ~/Applications/Home Manager Apps...
+createDirs を有効化しています
+linkGeneration を有効化しています
+ホームファイルのリンクを /Users/mascot に作っています
+onFilesChange を有効化しています
+setDarwinDefaults を有効化しています
+setupLaunchAgents を有効化しています
+
+未読のお知らせが213件あります。
+"home-manager news"コマンドで確認できます。
+
+0
+2026年 7月16日 木曜日 00時04分18秒 JST
+>
+```
+
+</details>
+
 
 <a name="nixTutorialAdhocshell"></a>
 ### Nixの[アドホックシェル環境](https://nix.dev/tutorials/first-steps/ad-hoc-shell-environments) - チュートリアル。
