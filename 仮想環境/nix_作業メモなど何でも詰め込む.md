@@ -315,6 +315,8 @@ BuildVersion:		25F80
 $
 ```
 
+<details><summary>標準情報。</summary>
+
 以下、標準情報。
 ```terminal
 % # システム情報を全部取得する
@@ -2497,6 +2499,7 @@ bin		dev		home		opt		sbin		tmp		usr		Volumes
 %
 ```
 
+</details>
 
 **以下の手順不要だろう。**
 
