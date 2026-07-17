@@ -2422,6 +2422,9 @@ PID	Status	Label
 -	0	com.apple.CoreRoutine.helperservice
 994	0	com.apple.distnoted.xpc.agent
 1135	0	com.apple.geod
+% # インストール済みPackage
+% pkgutil --pkgs
+com.apple.files.data-template
 %
 ```
 
