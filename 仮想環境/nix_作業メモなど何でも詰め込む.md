@@ -4333,6 +4333,8 @@ error:
        error: opening file "/Users/Shared/_config／nix：(私の環境構築例)git管理版20260715/home.mascot/flake.lock": Permission denied
 >
 ```
+原因は、利用可能なディレクトリ範囲を超えているため。  
+mascotユーザであるため、"/Users/Shared"は参照不可能になる。  
 
 </details>
 
