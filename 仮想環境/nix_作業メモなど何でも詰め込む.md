@@ -2483,6 +2483,9 @@ _=/usr/bin/printenv
 % ls /Library/LaunchAgents
 % ls ~/Library/LaunchAgents
 ls: /Users/asakunotomohiro/Library/LaunchAgents: No such file or directory
+% # Homebrewが無いことを確認
+% which brew
+brew not found
 %
 ```
 
