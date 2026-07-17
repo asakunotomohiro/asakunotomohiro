@@ -2486,6 +2486,11 @@ ls: /Users/asakunotomohiro/Library/LaunchAgents: No such file or directory
 % # Homebrewが無いことを確認
 % which brew
 brew not found
+% # Nixが無いことを確認
+% which nix
+nix not found
+% ls /nix
+ls: /nix: No such file or directory
 %
 ```
 
