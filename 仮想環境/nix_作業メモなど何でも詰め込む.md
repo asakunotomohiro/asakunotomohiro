@@ -3366,7 +3366,7 @@ disk3s7 was already unmounted
 Volume Nix Store on Nix Store mounted
 Encrypting with the new "Disk" crypto user on disk3s7
 The new "Disk" user will be the only one who has initial access to disk3s7
-The new APFS crypto user UUID will be 04D0577C-D82A-4161-BBE7-9B42D77A78F3
+The new APFS crypto user UUID will be BEFB95E2-84F2-4FC1-9C33-674C145AAE2A
 Encryption has likely completed due to AES hardware; see "diskutil apfs list"
 Volume Nix Store on disk3s7 force-unmounted
 
@@ -3917,79 +3917,70 @@ total 0
 drwxr-x---+ 85 asakunotomohiro  staff   2.7K  6月  7 15:53 asakunotomohiro/
 drwxrwxrwt  11 root             wheel   352B  6月  7 12:17 Shared/
 $ diskutil apfs list
-APFS Containers (3 found)
+APFS Containers (1 found)
 |
-+-- Container disk3 B4FA7A0B-15BB-4854-887B-4A06470E432D
++-- Container disk1 496E2E65-7B5A-478B-90CE-8D292591ECFE
     ====================================================
-    APFS Container Reference:     disk3
-    Size (Capacity Ceiling):      3996329328640 B (4.0 TB)
-    Capacity In Use By Volumes:   1081614450688 B (1.1 TB) (27.1% used)
-    Capacity Not Allocated:       2914714877952 B (2.9 TB) (72.9% free)
+    APFS Container Reference:     disk1
+    Size (Capacity Ceiling):      1500518756352 B (1.5 TB)
+    Capacity In Use By Volumes:   742330638336 B (742.3 GB) (49.5% used)
+    Capacity Not Allocated:       758188118016 B (758.2 GB) (50.5% free)
     |
-    +-< Physical Store disk0s2 BB887416-7C1C-41C3-B62C-01F740F242D7
+    +-< Physical Store disk0s2 B097261B-387B-4EB4-931F-35A418046527
     |   -----------------------------------------------------------
     |   APFS Physical Store Disk:   disk0s2
-    |   Size:                       3996329328640 B (4.0 TB)
+    |   Size:                       1500518756352 B (1.5 TB)
     |
-    +-> Volume disk3s1 EEAC5ECB-E73C-4D0D-9DB3-41484DB1C6D2
+    +-> Volume disk1s1 45283D4E-5F31-4B13-B699-8B41B0A343C0
     |   ---------------------------------------------------
-    |   APFS Volume Disk (Role):   disk3s1 (Data)
+    |   APFS Volume Disk (Role):   disk1s1 (Data)
     |   Name:                      Macintosh HD - Data (Case-insensitive)
     |   Mount Point:               /System/Volumes/Data
-    |   Capacity Consumed:         1058103193600 B (1.1 TB)
+    |   Capacity Consumed:         725162426368 B (725.2 GB)
     |   Sealed:                    No
     |   FileVault:                 Yes (Unlocked)
     |
-    +-> Volume disk3s3 B900D5FC-3CEE-480B-A1CB-0FC25576BB86
+    +-> Volume disk1s2 D469FB6B-BBAF-486C-A684-ED4882C5A183
     |   ---------------------------------------------------
-    |   APFS Volume Disk (Role):   disk3s3 (System)
-    |   Name:                      Macintosh HD (Case-insensitive)
+    |   APFS Volume Disk (Role):   disk1s2 (Preboot)
+    |   Name:                      Preboot (Case-insensitive)
+    |   Mount Point:               /System/Volumes/Preboot
+    |   Capacity Consumed:         3524313088 B (3.5 GB)
+    |   Sealed:                    No
+    |   FileVault:                 No
+    |
+    +-> Volume disk1s3 25910CC6-C67F-4334-96BB-A322DAE43DD4
+    |   ---------------------------------------------------
+    |   APFS Volume Disk (Role):   disk1s3 (Recovery)
+    |   Name:                      Recovery (Case-insensitive)
     |   Mount Point:               Not Mounted
-    |   Capacity Consumed:         12565028864 B (12.6 GB)
-    |   Sealed:                    Yes
+    |   Capacity Consumed:         1146765312 B (1.1 GB)
+    |   Sealed:                    No
+    |   FileVault:                 No
+    |
+    +-> Volume disk1s4 1EF9FBF2-78E8-4CDE-B687-05C021B699D3
+    |   ---------------------------------------------------
+    |   APFS Volume Disk (Role):   disk1s4 (System)
+    |   Name:                      Macintosh HD (Case-insensitive)
+    |   Mount Point:               /System/Volumes/Update/mnt1
+    |   Capacity Consumed:         12179259392 B (12.2 GB)
+    |   Sealed:                    Broken
     |   FileVault:                 Yes (Unlocked)
     |   Encrypted:                 No
     |   |
-    |   Snapshot:                  100489EA-6E0D-4B61-88DB-23BCEF0DCA1A
-    |   Snapshot Disk:             disk3s3s1
+    |   Snapshot:                  254C1F71-8C73-4522-80F3-B3299243B5CC
+    |   Snapshot Disk:             disk1s4s1
     |   Snapshot Mount Point:      /
     |   Snapshot Sealed:           Yes
     |
-    +-> Volume disk3s4 A6F73791-AD71-4288-849A-5B2840964044
-    |   ---------------------------------------------------
-    |   APFS Volume Disk (Role):   disk3s4 (Preboot)
-    |   Name:                      Preboot (Case-insensitive)
-    |   Mount Point:               /System/Volumes/Preboot
-    |   Capacity Consumed:         9091317760 B (9.1 GB)
-    |   Sealed:                    No
-    |   FileVault:                 No
-    |
-    +-> Volume disk3s5 77F8927F-F07A-4DDB-AFAB-1FD25A90452D
-    |   ---------------------------------------------------
-    |   APFS Volume Disk (Role):   disk3s5 (Recovery)
-    |   Name:                      Recovery (Case-insensitive)
-    |   Mount Point:               Not Mounted
-    |   Capacity Consumed:         1307967488 B (1.3 GB)
-    |   Sealed:                    No
-    |   FileVault:                 No
-    |
-    +-> Volume disk3s6 DB175933-F2E6-42FC-B1AF-516F5C19D315
-    |   ---------------------------------------------------
-    |   APFS Volume Disk (Role):   disk3s6 (VM)
-    |   Name:                      VM (Case-insensitive)
-    |   Mount Point:               /System/Volumes/VM
-    |   Capacity Consumed:         20480 B (20.5 KB)
-    |   Sealed:                    No
-    |   FileVault:                 No
-    |
-    +-> Volume disk3s7 04D0577C-D82A-4161-BBE7-9B42D77A78F3
+    +-> Volume disk1s6 89893317-BFB0-4898-9EA8-09980A89E920
         ---------------------------------------------------
-        APFS Volume Disk (Role):   disk3s7 (No specific role)
-        Name:                      Nix Store (Case-insensitive)
-        Mount Point:               /nix
-        Capacity Consumed:         32768 B (32.8 KB)
+        APFS Volume Disk (Role):   disk1s6 (VM)
+        Name:                      VM (Case-insensitive)
+        Mount Point:               /System/Volumes/VM
+        Capacity Consumed:         20480 B (20.5 KB)
         Sealed:                    No
-        FileVault:                 Yes (Unlocked)
+        FileVault:                 No
 $ diskutil apfs list | grep nix
 (standard input):69:        Name:                      Nix Store (Case-insensitive)
 (standard input):70:        Mount Point:               /nix
@@ -3997,7 +3988,7 @@ $ diskutil apfs deleteVolume disk3s7
 Started APFS operation
 Deleting APFS Volume from its APFS Container
 Unmounting disk3s7
-Erasing any xART session referenced by 04D0577C-D82A-4161-BBE7-9B42D77A78F3
+Erasing any xART session referenced by BEFB95E2-84F2-4FC1-9C33-674C145AAE2A
 Deleting Volume
 Removing any Preboot and Recovery Directories
 Finished APFS operation

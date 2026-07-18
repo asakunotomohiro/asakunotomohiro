@@ -22,7 +22,30 @@
 #		/Users/Shared/nix-common/common-packages.nix	#	←☆管理者権限が作成した共通ファイルだが、外部ファイル扱いなので、読み込めない(err扱い)。
 		./safari.nix
 		./terminal.nix
+		./package-vivaldi.nix
 	];
+
+
+
+
+
+#	{
+#		allowUnfreePredicate = pkg:
+#		builtins.elem (pkg.pname or "") [
+##		builtins.elem (pkg.pname) [
+#			"vivaldi"
+#		];
+#	};
+#	{
+		# 以下、意味がない。
+		#nixpkgs.config.allowUnfreePredicate = pkg:
+		## nix eval nixpkgs#vivaldi.meta.license　←`fullName = "Unfree"`の結果の場合、以下に記述する必要がある。
+		##	※独自ライセンスの場合が該当する。
+		#builtins.elem (pkg.pname or "") [
+		#	"vivaldi"
+		#];
+	#	nixpkgs.config.allowUnfree = true;
+#	}
 
 #	# mascotユーザだけが使う追加パッケージ
 #	home.packages = with pkgs; [
@@ -35,7 +58,19 @@
 		rustc
 		cargo
 #		dockutil
+#err		vivaldi
+#		vivaldiMacARM
 	];
+
+
+#err	homebrew = {
+#err		enable = true;
+#err	
+#err		casks = [
+#err			"vivaldi"
+#err		];
+#err	};
+
 
 #	homebrew = {
 #		enable = true;
@@ -105,7 +140,9 @@
 			${pkgs.dockutil}/bin/dockutil --remove all
 			${pkgs.dockutil}/bin/dockutil --add "/System/Applications/Utilities/Terminal.app"
 			${pkgs.dockutil}/bin/dockutil --add "/Applications/Safari.app"
-			${pkgs.dockutil}/bin/dockutil --add "/Applications/Vivaldi.app"	# ブラウザ。
+#			${pkgs.dockutil}/bin/dockutil --add "/Applications/Vivaldi.app"	# ブラウザ。
+#			${pkgs.dockutil}/bin/dockutil --add "/Applications/vivaldiMacARM"	# ブラウザ。
+			${pkgs.dockutil}/bin/dockutil --add "/Applications/Nix Apps/Vivaldi.app"	# ブラウザ。
 			${pkgs.dockutil}/bin/dockutil --add "/Applications/Mullvad Browser.app"	# ブラウザ。
 			${pkgs.dockutil}/bin/dockutil --add "/Applications/DuckDuckGo.app"	# ブラウザ。
 			${pkgs.dockutil}/bin/dockutil --add "/Applications/Firefox.app"	# ブラウザ。
