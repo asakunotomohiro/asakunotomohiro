@@ -142,7 +142,7 @@
 			${pkgs.dockutil}/bin/dockutil --add "/Applications/Safari.app"
 #			${pkgs.dockutil}/bin/dockutil --add "/Applications/Vivaldi.app"	# ブラウザ。
 #			${pkgs.dockutil}/bin/dockutil --add "/Applications/vivaldiMacARM"	# ブラウザ。
-			${pkgs.dockutil}/bin/dockutil --add "/Applications/Nix Apps/Vivaldi.app"	# ブラウザ。
+			${pkgs.dockutil}/bin/dockutil --add "/Applications/Nix Apps/Vivaldi.app"	# ブラウザ	←☆Dockに紐付けられない。
 			${pkgs.dockutil}/bin/dockutil --add "/Applications/Mullvad Browser.app"	# ブラウザ。
 			${pkgs.dockutil}/bin/dockutil --add "/Applications/DuckDuckGo.app"	# ブラウザ。
 			${pkgs.dockutil}/bin/dockutil --add "/Applications/Firefox.app"	# ブラウザ。

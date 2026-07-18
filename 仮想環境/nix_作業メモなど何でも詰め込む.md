@@ -4378,6 +4378,9 @@ setupLaunchAgents を有効化しています
 
 </details>
 
+DuckDuckGoブラウザをNix環境を使わず、手動でインストール実施した。  
+その後、flake.nixを再ビルドしたのだが、DuckDuckGoブラウザは削除されなかった(管理外だから削除されると思ったのだが？)。  
+
 
 <a name="nixTutorialAdhocshell"></a>
 ### Nixの[アドホックシェル環境](https://nix.dev/tutorials/first-steps/ad-hoc-shell-environments) - チュートリアル。
