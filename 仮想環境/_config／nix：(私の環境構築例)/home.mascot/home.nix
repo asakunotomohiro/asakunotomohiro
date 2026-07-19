@@ -161,6 +161,8 @@
 		lib.hm.dag.entryAfter [ "writeBoundary" ] ''
 			mkdir -p ~/Documents/Screenshots
 			mkdir -p ~/.config/home-manager/
+			mkdir -p ~/.config/git/
+			mkdir -p ~/.config/ssh/
 #作成済み			mkdir -p /Users/Shared/nix-common
 		'';
 # --- スクリーンショット保存用ディレクトリ作成 ---
@@ -200,19 +202,36 @@
 #			echo "All user defaults applied."
 #	'';
 
-	# シェルエイリアス（管理者と同じものをコピー）
-	programs.zsh.shellAliases = {
-		h = "history -i -25 ";
-		ll = "ls -hGFlt ";
-		tarview = "tar tvf ";
-		tarball = "tar -czvf ";
-		unball = "tar -xzvf ";
-		gitll = "git log -25 --graph --oneline --first-parent ";
-		tree = "tree -N ";
-		visudo = "sudo visudo ";
-		df = "df -Hi ";
-		grep = "grep --color=always -EHin ";
-		dirs = "dirs -l -v ";
+	# シェルエイリアス(管理者と同じものをコピー)
+	programs.zsh = {
+		initExtraFirst = ''
+			bindkey -v
+		'';
+#err		shellInit = "bindkey -v";  # 念押し
+#		viMode.enable = true;  # これだけで OK
+#		viMode = {
+#err			enable = true;
+#
+#			# 各種モードのマッピング(必要に応じてカスタマイズ)
+##			modeIndicators = {
+##				insert = "(INS) ";
+##				visual = "(VIS) ";
+##				replace = "(REP) ";
+##			};
+#		};
+		shellAliases = {
+			h = "history -i -25 ";
+			ll = "ls -hGFlt ";
+			tarview = "tar tvf ";
+			tarball = "tar -czvf ";
+			unball = "tar -xzvf ";
+			gitll = "git log -25 --graph --oneline --first-parent ";
+			tree = "tree -N ";
+			visudo = "sudo visudo ";
+			df = "df -Hi ";
+			grep = "grep --color=always -EHin ";
+			dirs = "dirs -l -v ";
+		};
 	};
 
 	# nix-darwin でない一般ユーザーでも設定可能な項目
@@ -227,6 +246,7 @@
 			$DRY_RUN_CMD /usr/bin/defaults write com.apple.dock wvous-tr-corner -int 1
 			$DRY_RUN_CMD /usr/bin/defaults write com.apple.dock tilesize -int 57
 			$DRY_RUN_CMD /usr/bin/defaults write com.apple.dock show-recents -bool false
+			$DRY_RUN_CMD /usr/bin/defaults write com.apple.dock mru-spaces -bool false
 			$DRY_RUN_CMD killall Dock 2>/dev/null || true
 
 			# --- Finder 設定 ---
@@ -236,6 +256,10 @@
 			$DRY_RUN_CMD /usr/bin/defaults write com.apple.finder ShowStatusBar -bool true
 			$DRY_RUN_CMD /usr/bin/defaults write com.apple.finder NewWindowTarget -string "PfDe"
 			$DRY_RUN_CMD /usr/bin/defaults write com.apple.finder ShowMountedServersOnDesktop -bool true
+			$DRY_RUN_CMD /usr/bin/defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
+			$DRY_RUN_CMD /usr/bin/defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"
+			$DRY_RUN_CMD /usr/bin/defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
+			$DRY_RUN_CMD killall Finder 2>/dev/null || true
 
 			# --- メニューバー設定 ---
 			$DRY_RUN_CMD /usr/bin/defaults write com.apple.controlcenter BatteryShowPercentage -bool true
@@ -244,25 +268,70 @@
 			$DRY_RUN_CMD /usr/bin/defaults write NSGlobalDomain menuExtraClock_ShowDayOfMonth -bool true
 			$DRY_RUN_CMD /usr/bin/defaults write NSGlobalDomain menuExtraClock_ShowDayOfWeek -bool true
 
+			# メニューバー
+			$DRY_RUN_CMD /usr/bin/defaults write com.apple.menuextra.clock Show24Hour -bool true
+			$DRY_RUN_CMD /usr/bin/defaults write com.apple.menuextra.clock ShowDayOfMonth -bool true
+			$DRY_RUN_CMD /usr/bin/defaults write com.apple.menuextra.clock ShowDayOfWeek -bool true
+			$DRY_RUN_CMD /usr/bin/defaults write com.apple.menuextra.clock IsAnalog -bool false
+			$DRY_RUN_CMD /usr/bin/defaults write com.apple.controlcenter BatteryShowPercentage -bool true
+			$DRY_RUN_CMD /usr/bin/defaults write com.apple.controlcenter Bluetooth -bool true
+
 			# --- キーボード設定 ---
 			$DRY_RUN_CMD /usr/bin/defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false
 			$DRY_RUN_CMD /usr/bin/defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
 			$DRY_RUN_CMD /usr/bin/defaults write NSGlobalDomain KeyRepeat -int 7
+#			$DRY_RUN_CMD /usr/bin/defaults write -g NSAutomaticCapitalizationEnabled -bool false
+#			$DRY_RUN_CMD /usr/bin/defaults write -g NSAutomaticSpellingCorrectionEnabled -bool false
+#			$DRY_RUN_CMD /usr/bin/defaults write -g NSAutomaticDashSubstitutionEnabled -bool false
+#			$DRY_RUN_CMD /usr/bin/defaults write -g NSAutomaticInlinePredictionEnabled -bool false
+#			$DRY_RUN_CMD /usr/bin/defaults write -g NSAutomaticPeriodSubstitutionEnabled -bool false
+#			$DRY_RUN_CMD /usr/bin/defaults write -g NSAutomaticQuoteSubstitutionEnabled -bool false
+#			$DRY_RUN_CMD /usr/bin/defaults write -g KeyRepeat -int 7
+#			$DRY_RUN_CMD /usr/bin/defaults write -g ApplePressAndHoldEnabled -bool false
+#			$DRY_RUN_CMD /usr/bin/defaults write -g AppleKeyboardUIMode -int 2
+			$DRY_RUN_CMD /usr/bin/defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
+			$DRY_RUN_CMD /usr/bin/defaults write NSGlobalDomain NSAutomaticInlinePredictionEnabled -bool false
+			$DRY_RUN_CMD /usr/bin/defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false
+			$DRY_RUN_CMD /usr/bin/defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
+			$DRY_RUN_CMD /usr/bin/defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
+			$DRY_RUN_CMD /usr/bin/defaults write NSGlobalDomain AppleKeyboardUIMode -int 2
 
 			# --- マウス/トラックパッド設定 ---
 			$DRY_RUN_CMD /usr/bin/defaults write .GlobalPreferences com.apple.mouse.scaling -float 2.5
 			$DRY_RUN_CMD /usr/bin/defaults write NSGlobalDomain com.apple.trackpad.scaling -float 1.5
 			$DRY_RUN_CMD /usr/bin/defaults write NSGlobalDomain TrackpadRightClick -bool true
+#			$DRY_RUN_CMD /usr/bin/defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadRightClick -bool true
 			$DRY_RUN_CMD /usr/bin/defaults write NSGlobalDomain com.apple.swipescrolldirection -bool true
 			$DRY_RUN_CMD /usr/bin/defaults write NSGlobalDomain TrackpadRotate -bool true
+#			$DRY_RUN_CMD /usr/bin/defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadRotate -bool true
 
 			# --- スクリーンショット設定 ---
+#			$DRY_RUN_CMD mkdir -p "$HOME/Documents/screenshots"
 			$DRY_RUN_CMD /usr/bin/defaults write com.apple.screencapture location -string "$HOME/Documents/screenshots"
 			$DRY_RUN_CMD /usr/bin/defaults write com.apple.screencapture type -string "png"
 			$DRY_RUN_CMD /usr/bin/defaults write com.apple.screencapture disable-shadow -bool true
+			$DRY_RUN_CMD killall SystemUIServer 2>/dev/null || true
 
 			# --- セキュリティ設定(ユーザーレベル) ---
 			$DRY_RUN_CMD /usr/bin/defaults write com.apple.AppStore useTouchIDForPurchases -bool false
+
+			# 一般
+			$DRY_RUN_CMD /usr/bin/defaults write -g AppleShowScrollBars -string "Always"
+			$DRY_RUN_CMD /usr/bin/defaults write -g NSNavPanelExpandedStateForSaveMode2 -bool true
+			$DRY_RUN_CMD /usr/bin/defaults write -g AppleTemperatureUnit -string "Celsius"
+			$DRY_RUN_CMD /usr/bin/defaults write -g AppleMeasurementUnits -string "Centimeters"
+			$DRY_RUN_CMD /usr/bin/defaults write -g NSDocumentSaveNewDocumentsToCloud -bool false
+
+			# アプリのデフォルト起動確認(duti)
+			if [ -d "/Applications/MacVim.app" ]; then
+				${pkgs.duti}/bin/duti -s org.vim.MacVim public.plain-text all
+				${pkgs.duti}/bin/duti -s org.vim.MacVim public.source-code all
+				${pkgs.duti}/bin/duti -s org.vim.MacVim public.shell-script all
+				${pkgs.duti}/bin/duti -s org.vim.MacVim public.json all
+				${pkgs.duti}/bin/duti -s org.vim.MacVim public.yaml all
+				${pkgs.duti}/bin/duti -s org.vim.MacVim public.xml all
+				${pkgs.duti}/bin/duti -s org.vim.MacVim net.daringfireball.markdown all
+			fi
 
 			echo "Done applying user /usr/bin/defaults."
 	'';
