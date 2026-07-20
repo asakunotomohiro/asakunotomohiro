@@ -206,36 +206,36 @@
 #	'';
 
 	# シェルエイリアス(管理者と同じものをコピー)
-	programs.zsh = {
-		initExtraFirst = ''
-			bindkey -v
-		'';
-#err		shellInit = "bindkey -v";  # 念押し
-#		viMode.enable = true;  # これだけで OK
-#		viMode = {
-#err			enable = true;
-#
-#			# 各種モードのマッピング(必要に応じてカスタマイズ)
-##			modeIndicators = {
-##				insert = "(INS) ";
-##				visual = "(VIS) ";
-##				replace = "(REP) ";
-##			};
+#	programs.zsh = {
+#		initExtraFirst = ''
+#			bindkey -v
+#		'';
+##err		shellInit = "bindkey -v";  # 念押し
+##		viMode.enable = true;  # これだけで OK
+##		viMode = {
+##err			enable = true;
+##
+##			# 各種モードのマッピング(必要に応じてカスタマイズ)
+###			modeIndicators = {
+###				insert = "(INS) ";
+###				visual = "(VIS) ";
+###				replace = "(REP) ";
+###			};
+##		};
+#		shellAliases = {
+#			h = "history -i -25 ";
+#			ll = "ls -hGFlt ";
+#			tarview = "tar tvf ";
+#			tarball = "tar -czvf ";
+#			unball = "tar -xzvf ";
+#			gitll = "git log -25 --graph --oneline --first-parent ";
+#			tree = "tree -N ";
+#			visudo = "sudo visudo ";
+#			df = "df -Hi ";
+#			grep = "grep --color=always -EHin ";
+#			dirs = "dirs -l -v ";
 #		};
-		shellAliases = {
-			h = "history -i -25 ";
-			ll = "ls -hGFlt ";
-			tarview = "tar tvf ";
-			tarball = "tar -czvf ";
-			unball = "tar -xzvf ";
-			gitll = "git log -25 --graph --oneline --first-parent ";
-			tree = "tree -N ";
-			visudo = "sudo visudo ";
-			df = "df -Hi ";
-			grep = "grep --color=always -EHin ";
-			dirs = "dirs -l -v ";
-		};
-	};
+#	};
 
 	# nix-darwin でない一般ユーザーでも設定可能な項目
 	home.activation.applySystemDefaults =
