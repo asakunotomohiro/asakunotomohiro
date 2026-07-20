@@ -511,7 +511,7 @@
 
 		# スクリーンキャプチャの保存先
 		#	※事前にディレクトリを作成しておく必要がある(ない場合、デスクトップにスクリーンショットが配置される)。
-		screencapture.location = "~/Documents/screenshots";
+		screencapture.location = "~/Documents/screenShots";
 
 		# スクリーンキャプチャの形式
 		#	利用可能な値: png, jpg, gif, tiff, pdf

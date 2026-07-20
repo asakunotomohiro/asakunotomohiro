@@ -16,7 +16,13 @@
 	# ディレクトリ作成。
 	home.activation.createDirs =
 		lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-			mkdir -p ~/Documents/Screenshots
+			mkdir -p ~/Documents/screenShots
+			mkdir -p ~/.config/home-manager/
+			mkdir -p ~/.config/git/
+			mkdir -p ~/.config/shell/
+#			mkdir -p ~/.config/ssh/
+			mkdir -p ~/.vim_backup/undofile/
+			mkdir -p ~/.vim_backup/sessions/
 #			mkdir -p /Users/Shared/nix-common
 		'';
 

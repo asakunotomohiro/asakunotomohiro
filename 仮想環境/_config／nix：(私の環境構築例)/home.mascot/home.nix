@@ -162,7 +162,10 @@
 			mkdir -p ~/Documents/Screenshots
 			mkdir -p ~/.config/home-manager/
 			mkdir -p ~/.config/git/
-			mkdir -p ~/.config/ssh/
+			mkdir -p ~/.config/shell/
+#			mkdir -p ~/.config/ssh/
+			mkdir -p ~/.vim_backup/undofile/
+			mkdir -p ~/.vim_backup/sessions/
 #作成済み			mkdir -p /Users/Shared/nix-common
 		'';
 # --- スクリーンショット保存用ディレクトリ作成 ---
