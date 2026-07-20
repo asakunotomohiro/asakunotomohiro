@@ -324,6 +324,7 @@
 
 			# アプリのデフォルト起動確認(duti)
 			if [ -d "/Applications/MacVim.app" ]; then
+#				${pkgs.duti}/bin/duti -s com.goneovim.goneovim public.xxx all
 				${pkgs.duti}/bin/duti -s org.vim.MacVim public.plain-text all
 				${pkgs.duti}/bin/duti -s org.vim.MacVim public.source-code all
 				${pkgs.duti}/bin/duti -s org.vim.MacVim public.shell-script all
