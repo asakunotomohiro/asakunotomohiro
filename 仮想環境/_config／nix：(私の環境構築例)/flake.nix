@@ -1,8 +1,10 @@
 # 以下、非公式版Nixインストールコマンド。
 #	curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
+#	. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh	←☆端末再起動で必須実行になる？
+#	/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"	←☆Homebrewインストール。
 # 以下、Nixダーウィンファイルからビルド実施コマンド。
 #	nix flake update	←☆flake.lockを更新(新しいブランチを取得)
-#	sudo -E nix run nix-darwin -- switch --flake ~/.config/nix#asakunotomohiroMacBook-Pro	←☆名前設定。
+#	date; sudo -E nix run nix-darwin -- switch --flake ~/.config/nix#asakunotomohiroMacBook-Pro; echo $?; date	←☆名前設定。
 #	date; sudo -E darwin-rebuild switch --flake .#asakunotomohiroMacBook-Pro --show-trace; echo $?; date
 
 

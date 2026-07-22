@@ -4333,9 +4333,394 @@ mascotユーザであるため、"/Users/Shared"は参照不可能になる。
 
 以下、作業。
 ```terminal
+Last login: Wed Jul 22 16:10:21 on console
+> nix --version	←☆なぜ、認識しないのか？
+zsh: command not found: nix
+>
+> cd /Users/mascot/Documents/home.mascot
+> . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh	←☆毎回読み込みが必要なのはなぜ？
 > date; nix run home-manager -- switch --flake .#mascot; echo $?; date
-2026年 7月16日 木曜日 00時03分53秒 JST
+2026年 7月22日 水曜日 16時13分11秒 JST
+warning: creating lock file "/Users/mascot/Documents/home.mascot/flake.lock":
+• Added input 'home-manager':
+    'github:nix-community/home-manager/3ee51fb' (2026-05-23)
+• Added input 'home-manager/nixpkgs':
+    follows 'nixpkgs'
+• Added input 'nix-darwin':
+    'github:nix-darwin/nix-darwin/ebec37a' (2026-02-26)
+• Added input 'nix-darwin/nixpkgs':
+    follows 'nixpkgs'
+• Added input 'nixpkgs':
+    'github:NixOS/nixpkgs/b6018f8' (2026-06-30)
+error:
+       … while calling the 'derivationStrict' builtin
+         at «nix-internal»/derivation-internal.nix:38:12:
+           37|
+           38|   strict = drvFunc drvAttrs;
+             |            ^
+           39|
+
+       … while evaluating derivation 'home-manager-generation'
+         whose name attribute is located at «github:NixOS/nixpkgs/b6018f8»/pkgs/stdenv/generic/make-derivation.nix:541:13
+
+       … while evaluating attribute 'buildCommand' of derivation 'home-manager-generation'
+         at «github:NixOS/nixpkgs/b6018f8»/pkgs/build-support/trivial-builders/default.nix:80:17:
+           79|         enableParallelBuilding = true;
+           80|         inherit buildCommand name;
+             |                 ^
+           81|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
+
+       … while evaluating the option `home.activation.checkFilesChanged.data':
+
+       … while evaluating definitions from `/nix/store/kfj56nks1nr2s9q04l40kicw39kz4zqw-source/modules/files.nix':
+
+       … while evaluating the option `home.file."Library/Fonts/.home-manager-fonts-version".onChange':
+
+       … while evaluating definitions from `/nix/store/kfj56nks1nr2s9q04l40kicw39kz4zqw-source/modules/targets/darwin/fonts.nix':
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: Package ‘electron-39.8.10’ in /nix/store/l42ry3vyvwv05j7glmfzaxdv700n10wi-source/pkgs/development/tools/electron/binary/generic.nix:43 is marked as insecure, refusing to evaluate.
+
+
+       Known issues:
+        - Electron version 39.8.10 is EOL
+
+       You can install it anyway by allowing this package, using the
+       following methods:
+
+       a) To temporarily allow all insecure packages, you can use an environment
+          variable for a single invocation of the nix tools:
+
+            $ export NIXPKGS_ALLOW_INSECURE=1
+
+          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+                then pass `--impure` in order to allow use of environment variables.
+
+       b) for `nixos-rebuild` you can add ‘electron-39.8.10’ to
+          `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
+          like so:
+
+            {
+              nixpkgs.config.permittedInsecurePackages = [
+                "electron-39.8.10"
+              ];
+            }
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+          ‘electron-39.8.10’ to `permittedInsecurePackages` in
+          ~/.config/nixpkgs/config.nix, like so:
+
+            {
+              permittedInsecurePackages = [
+                "electron-39.8.10"
+              ];
+            }
+1
+2026年 7月22日 水曜日 16時13分54秒 JST
+>
+> date; nix run home-manager -- switch --flake .#mascot; echo $?; date
+2026年 7月22日 水曜日 16時18分12秒 JST
+error:
+       … while calling the 'derivationStrict' builtin
+         at «nix-internal»/derivation-internal.nix:38:12:
+           37|
+           38|   strict = drvFunc drvAttrs;
+             |            ^
+           39|
+
+       … while evaluating derivation 'home-manager-generation'
+         whose name attribute is located at «github:NixOS/nixpkgs/b6018f8»/pkgs/stdenv/generic/make-derivation.nix:541:13
+
+       … while evaluating attribute 'buildCommand' of derivation 'home-manager-generation'
+         at «github:NixOS/nixpkgs/b6018f8»/pkgs/build-support/trivial-builders/default.nix:80:17:
+           79|         enableParallelBuilding = true;
+           80|         inherit buildCommand name;
+             |                 ^
+           81|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
+
+       … while evaluating the option `home.activation.checkFilesChanged.data':
+
+       … while evaluating definitions from `/nix/store/54bwyigsxhikk4ldfx2s5bs510s6702g-source/modules/files.nix':
+
+       … while evaluating the option `home.file."Library/Fonts/.home-manager-fonts-version".onChange':
+
+       … while evaluating definitions from `/nix/store/54bwyigsxhikk4ldfx2s5bs510s6702g-source/modules/targets/darwin/fonts.nix':
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: Package ‘cryptomator-1.19.2’ in /nix/store/3ld7fm4p1zk6148a43b381x7pr3jrgdf-source/pkgs/by-name/cr/cryptomator/package.nix:128 is not available on the requested hostPlatform:
+         hostPlatform.system = "aarch64-darwin"
+         package.meta.platforms = [
+           "x86_64-linux"
+         ]
+         package.meta.badPlatforms = [ ]
+       , refusing to evaluate.
+
+       a) To temporarily allow packages that are unsupported for this system, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+
+          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+                then pass `--impure` in order to allow use of environment variables.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowUnsupportedSystem = true; }
+       in configuration.nix to override this.
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowUnsupportedSystem = true; }
+       to ~/.config/nixpkgs/config.nix.
+1
+2026年 7月22日 水曜日 16時18分15秒 JST
+> date; nix run home-manager -- switch --flake .#mascot; echo $?; date
+2026年 7月22日 水曜日 16時18分54秒 JST
+error:
+       … while calling the 'derivationStrict' builtin
+         at «nix-internal»/derivation-internal.nix:38:12:
+           37|
+           38|   strict = drvFunc drvAttrs;
+             |            ^
+           39|
+
+       … while evaluating derivation 'home-manager-generation'
+         whose name attribute is located at «github:NixOS/nixpkgs/b6018f8»/pkgs/stdenv/generic/make-derivation.nix:541:13
+
+       … while evaluating attribute 'buildCommand' of derivation 'home-manager-generation'
+         at «github:NixOS/nixpkgs/b6018f8»/pkgs/build-support/trivial-builders/default.nix:80:17:
+           79|         enableParallelBuilding = true;
+           80|         inherit buildCommand name;
+             |                 ^
+           81|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
+
+       … while evaluating the option `home.activation.checkFilesChanged.data':
+
+       … while evaluating definitions from `/nix/store/s2wp16201lv33rcm5rcks12g4dz3i6xz-source/modules/files.nix':
+
+       … while evaluating the option `home.file."Library/Fonts/.home-manager-fonts-version".onChange':
+
+       … while evaluating definitions from `/nix/store/s2wp16201lv33rcm5rcks12g4dz3i6xz-source/modules/targets/darwin/fonts.nix':
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: Package ‘libreoffice-25.2.6.2-wrapped’ in /nix/store/192cc8xsi454lhil7jv841vm9nd60k13-source/pkgs/applications/office/libreoffice/default.nix:757 is not available on the requested hostPlatform:
+         hostPlatform.system = "aarch64-darwin"
+         package.meta.platforms = [
+           "aarch64-linux"
+           "armv5tel-linux"
+           "armv6l-linux"
+           "armv7a-linux"
+           "armv7l-linux"
+           "i686-linux"
+           "loongarch64-linux"
+           "m68k-linux"
+           "microblaze-linux"
+           "microblazeel-linux"
+           "mips-linux"
+           "mips64-linux"
+           "mips64el-linux"
+           "mipsel-linux"
+           "powerpc-linux"
+           "powerpc64-linux"
+           "powerpc64le-linux"
+           "riscv32-linux"
+           "riscv64-linux"
+           "s390-linux"
+           "s390x-linux"
+           "x86_64-linux"
+         ]
+         package.meta.badPlatforms = [ ]
+       , refusing to evaluate.
+
+       a) To temporarily allow packages that are unsupported for this system, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+
+          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+                then pass `--impure` in order to allow use of environment variables.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowUnsupportedSystem = true; }
+       in configuration.nix to override this.
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowUnsupportedSystem = true; }
+       to ~/.config/nixpkgs/config.nix.
+1
+2026年 7月22日 水曜日 16時18分57秒 JST
+> date; nix run home-manager -- switch --flake .#mascot; echo $?; date
+2026年 7月22日 水曜日 16時19分47秒 JST
+error:
+       … while calling the 'derivationStrict' builtin
+         at «nix-internal»/derivation-internal.nix:38:12:
+           37|
+           38|   strict = drvFunc drvAttrs;
+             |            ^
+           39|
+
+       … while evaluating derivation 'home-manager-generation'
+         whose name attribute is located at «github:NixOS/nixpkgs/b6018f8»/pkgs/stdenv/generic/make-derivation.nix:541:13
+
+       … while evaluating attribute 'buildCommand' of derivation 'home-manager-generation'
+         at «github:NixOS/nixpkgs/b6018f8»/pkgs/build-support/trivial-builders/default.nix:80:17:
+           79|         enableParallelBuilding = true;
+           80|         inherit buildCommand name;
+             |                 ^
+           81|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
+
+       … while evaluating the option `home.activation.checkFilesChanged.data':
+
+       … while evaluating definitions from `/nix/store/qyyk1a76di5xz8ysxscabk75r558splx-source/modules/files.nix':
+
+       … while evaluating the option `home.file."Library/Fonts/.home-manager-fonts-version".onChange':
+
+       … while evaluating definitions from `/nix/store/qyyk1a76di5xz8ysxscabk75r558splx-source/modules/targets/darwin/fonts.nix':
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: Package ‘obsidian-1.10.3’ in /nix/store/fb4fwml1wv9a0gcvz6rhb497rr961703-source/pkgs/by-name/ob/obsidian/package.nix:18 has an unfree license (‘obsidian’), refusing to evaluate.
+
+       a) To temporarily allow unfree packages, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_UNFREE=1
+
+          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+                then pass `--impure` in order to allow use of environment variables.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowUnfree = true; }
+       in configuration.nix to override this.
+
+       Alternatively you can configure a predicate to allow specific packages:
+         { nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+             "obsidian"
+           ];
+         }
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowUnfree = true; }
+       to ~/.config/nixpkgs/config.nix.
+1
+2026年 7月22日 水曜日 16時19分50秒 JST
+> date; nix run home-manager -- switch --flake .#mascot; echo $?; date
+2026年 7月22日 水曜日 16時20分11秒 JST
+error:
+       … while calling the 'derivationStrict' builtin
+         at «nix-internal»/derivation-internal.nix:38:12:
+           37|
+           38|   strict = drvFunc drvAttrs;
+             |            ^
+           39|
+
+       … while evaluating derivation 'home-manager-generation'
+         whose name attribute is located at «github:NixOS/nixpkgs/b6018f8»/pkgs/stdenv/generic/make-derivation.nix:541:13
+
+       … while evaluating attribute 'buildCommand' of derivation 'home-manager-generation'
+         at «github:NixOS/nixpkgs/b6018f8»/pkgs/build-support/trivial-builders/default.nix:80:17:
+           79|         enableParallelBuilding = true;
+           80|         inherit buildCommand name;
+             |                 ^
+           81|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
+
+       … while evaluating the option `home.activation.checkFilesChanged.data':
+
+       … while evaluating definitions from `/nix/store/wn5qqjdl4d005dr3lxqkyvnqbpvsc18i-source/modules/files.nix':
+
+       … while evaluating the option `home.file."Library/Fonts/.home-manager-fonts-version".onChange':
+
+       … while evaluating definitions from `/nix/store/wn5qqjdl4d005dr3lxqkyvnqbpvsc18i-source/modules/targets/darwin/fonts.nix':
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: Package ‘expressvpn-3.52.0.2’ in /nix/store/0a6lknsf3lib5ykljfl62f10c89b9kkc-source/pkgs/by-name/ex/expressvpn/package.nix:109 has an unfree license (‘unfree’), refusing to evaluate.
+
+       a) To temporarily allow unfree packages, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_UNFREE=1
+
+          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+                then pass `--impure` in order to allow use of environment variables.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowUnfree = true; }
+       in configuration.nix to override this.
+
+       Alternatively you can configure a predicate to allow specific packages:
+         { nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+             "expressvpn"
+           ];
+         }
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowUnfree = true; }
+       to ~/.config/nixpkgs/config.nix.
+1
+2026年 7月22日 水曜日 16時20分13秒 JST
+> date; nix run home-manager -- switch --flake .#mascot; echo $?; date
+2026年 7月22日 水曜日 16時20分30秒 JST
+error:
+       … while calling the 'derivationStrict' builtin
+         at «nix-internal»/derivation-internal.nix:38:12:
+           37|
+           38|   strict = drvFunc drvAttrs;
+             |            ^
+           39|
+
+       … while evaluating derivation 'home-manager-generation'
+         whose name attribute is located at «github:NixOS/nixpkgs/b6018f8»/pkgs/stdenv/generic/make-derivation.nix:541:13
+
+       … while evaluating attribute 'buildCommand' of derivation 'home-manager-generation'
+         at «github:NixOS/nixpkgs/b6018f8»/pkgs/build-support/trivial-builders/default.nix:80:17:
+           79|         enableParallelBuilding = true;
+           80|         inherit buildCommand name;
+             |                 ^
+           81|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
+
+       … while evaluating the option `home.activation.checkFilesChanged.data':
+
+       … while evaluating definitions from `/nix/store/h0a78ab1v9i2xl8ya55vvy47r2dw7wh7-source/modules/files.nix':
+
+       … while evaluating the option `home.file."Library/Fonts/.home-manager-fonts-version".onChange':
+
+       … while evaluating definitions from `/nix/store/h0a78ab1v9i2xl8ya55vvy47r2dw7wh7-source/modules/targets/darwin/fonts.nix':
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: Package ‘slack-4.48.100’ in /nix/store/yp3gqpisyzipvl68lzahl118ghv999a4-source/pkgs/by-name/sl/slack/package.nix:19 has an unfree license (‘unfree’), refusing to evaluate.
+
+       a) To temporarily allow unfree packages, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_UNFREE=1
+
+          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+                then pass `--impure` in order to allow use of environment variables.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowUnfree = true; }
+       in configuration.nix to override this.
+
+       Alternatively you can configure a predicate to allow specific packages:
+         { nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+             "slack"
+           ];
+         }
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowUnfree = true; }
+       to ~/.config/nixpkgs/config.nix.
+1
+2026年 7月22日 水曜日 16時20分33秒 JST
+> date; nix run home-manager -- switch --flake .#mascot; echo $?; date
+2026年 7月22日 水曜日 16時20分51秒 JST
 warning: Using 'builtins.derivation' to create a derivation named 'options.json' that references the store path '/nix/store/4k79ns9drp02wyvcix81c7nnz4hn8psi-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+evaluation warning: `programs.zsh.initExtraFirst` is deprecated, use `programs.zsh.initContent` with `lib.mkBefore` instead.
+
+                    Example: programs.zsh.initContent = lib.mkBefore "your content here";
 Home Managerの有効化を開始しました
 checkLinkTargets を有効化しています
 writeBoundary を有効化しています
@@ -4348,7 +4733,7 @@ configureDock を有効化しています
 adding /System/Applications/Utilities/Terminal.app
 Notice: adding item at /System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app rather than /Applications/Safari.app
 adding /System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app
-adding /Applications/Vivaldi.app
+adding /Applications/Nix Apps/Vivaldi.app
 adding /Applications/Mullvad Browser.app
 adding /Applications/DuckDuckGo.app
 adding /Applications/Firefox.app
@@ -4356,9 +4741,10 @@ adding /Applications/Brave Browser.app
 adding /Applications/Slack.app
 adding /Applications/Thunderbird.app
 adding /Applications/MacVim.app
+No matching processes belonging to you were found
 installPackages を有効化しています
 installing 'home-manager-path'
-building '/nix/store/ffny9xi3macwhx3sr78qkq8xmf6dnr18-user-environment.drv'...
+building '/nix/store/6bxxnn071f4g59g56krrxbzcrw8yqkn6-user-environment.drv'...
 copyApps を有効化しています
 setting up ~/Applications/Home Manager Apps...
 createDirs を有効化しています
@@ -4372,7 +4758,7 @@ setupLaunchAgents を有効化しています
 "home-manager news"コマンドで確認できます。
 
 0
-2026年 7月16日 木曜日 00時04分18秒 JST
+2026年 7月22日 水曜日 16時24分54秒 JST
 >
 ```
 

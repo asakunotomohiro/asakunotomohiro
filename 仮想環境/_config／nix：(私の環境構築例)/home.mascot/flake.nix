@@ -3,6 +3,7 @@
 #	~/.config/home-manager/flake.nix　←ここに配置するのがいいのだろう。
 #	~/.config/home-manager/home.nix　←ここに配置するのがいいのだろう。
 # また、これがmascotユーザのの環境を独立して管理する責任者ファイルとなる。
+#	. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 
 # ユーザ個別手動作業。
 #	mkdir -p ~/.config/nix-manager
@@ -12,6 +13,11 @@
 #	. ~/.zprofile
 #	date; nix run home-manager -- switch --flake .#mascot; echo $?; date
 
+#{
+#	nixpkgs.config.permittedInsecurePackages = [
+#		"electron-39.8.10"
+#	];
+#}
 {
 	description = "My macOS mascot";
 

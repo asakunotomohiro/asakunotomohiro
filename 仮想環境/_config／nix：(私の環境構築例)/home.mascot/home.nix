@@ -12,6 +12,7 @@
 	programs.zsh.enable = true;
 	programs.tmux.enable = true;	#	←☆tmuxコマンドで使えるようになる。
 	programs.git.enable = true;
+#err		homebrew.enable = true;
 
 	imports = [
 #		./git.nix
@@ -52,6 +53,13 @@
 #		duti
 #		go
 #	];
+	nixpkgs = {
+		config = {
+			permittedInsecurePackages = [
+				"electron-39.8.10"	#	←☆古いバージョンを許容するためのバージョン指定設定。
+			];
+		};
+	};
 	# パッケージ(管理者と共通)
 	home.packages = with pkgs; [
 #		rust
@@ -60,6 +68,105 @@
 #		dockutil
 #err		vivaldi
 #		vivaldiMacARM
+
+#err		vivaldi
+#err		tor-browser
+#err		tor-browser-15.0.17
+#インストール済み。		firefox
+#err		duckduckgo	# nix eval nixpkgs#duckduckgo.meta.license
+#err		chromium
+#err		chromium-149.0.7827.200
+#err		brave-browser	# nix eval nixpkgs#brave-browser.meta.license
+#err		mullvad-browser
+#err		mullvad-browser-15.0.16
+
+#err		arduino-ide
+#err		arduino-ide-2.3.6
+#err		android-studio
+#err		android-studio-stable-2025.2.1.8
+#err		claude		# nix eval nixpkgs#claude.meta.license
+#err		eclipse-ide	# nix eval nixpkgs#eclipse-ide.meta.license
+		netbeans
+
+#インストール済み。		docker-desktop
+#err		vagrant-vmware-utility	# nix eval nixpkgs#vagrant-vmware-utility.meta.license
+#err		virtualbox
+#err		virtualbox-7.2.4
+		
+#err		bitwarden
+		bitwarden-desktop
+#err		box-drive	# nix eval nixpkgs#box-drive.meta.license
+#err		cryptomator
+#err		cryptomator-1.19.2
+#err		evernote	# nix eval nixpkgs#evernote.meta.license
+#err		gpg-suite	# nix eval nixpkgs#gpg-suite.meta.license
+#err		izip		# nix eval nixpkgs#izip.meta.license
+#err		atok		# nix eval nixpkgs#atok.meta.license
+		
+#err		libreoffice
+#err		libreoffice-25.2.6.2-wrapped
+		
+#err		coteditor	# nix eval nixpkgs#coteditor.meta.license
+#err		neovide-app	# nix eval nixpkgs#neovide-app.meta.license
+#インストール済み。		macvim-app
+#err		standard-notes
+#err		obsidian
+#err		obsidian-1.10.3
+		
+#err		surfshark
+#err		nordvpn
+#err		aviatrix-vpn-client
+#err		adguard-vpn
+#err		cyberghost-vpn
+#err		expressvpn
+#err		expressvpn-3.52.0.2
+#err		private-internet-access
+#err		privadovpn
+		keybase
+#err		openvpn-connect
+#err		proton-mail-bridge
+#err		proton-meet
+#err		protonvpn
+#err		tuta-mail
+#err		slack
+#err		slack-4.48.100
+		thunderbird
+#err		windows-app
+#err		youtube-to-mp3
+		
+#err		minecraft
+		prismlauncher
+		
+#err		omnifocus
+#err		omnigraffle
+#err		omniplan
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 	];
 
 
