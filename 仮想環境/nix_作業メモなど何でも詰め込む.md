@@ -4409,6 +4409,123 @@ $
 ※"vivaldi.meta.license"の`meta`は、vivaldiブラウザのメタ情報のこと。  
 そして、メタ情報からライセンス情報を取得しているという意味になる。  
 
+<details><summary>ライセンス確認失敗。</summary>
+
+```terminal
+$ nix eval nixpkgs#iZip.meta.license	←☆ライセンス確認失敗。
+error: flake 'flake:nixpkgs' does not provide attribute 'packages.aarch64-darwin.iZip.meta.license', 'defaultPackage.aarch64-darwin.iZip.meta.license', 'legacyPackages.aarch64-darwin.iZip.meta.license' or 'iZip.meta.license'
+       Did you mean one of bip, clip, crip, drip or flip?
+$ nix eval nixpkgs#izip.meta.license	←☆ライセンス確認失敗。
+error: flake 'flake:nixpkgs' does not provide attribute 'packages.aarch64-darwin.izip.meta.license', 'defaultPackage.aarch64-darwin.izip.meta.license', 'legacyPackages.aarch64-darwin.izip.meta.license' or 'izip.meta.license'
+       Did you mean one of gzip, lzip, pzip, rzip or szip?
+$ nix search nixpkgs izip	←☆NixにiZipがあるか検索する(結局どれが該当品かわからない)。
+* legacyPackages.aarch64-darwin.haskellPackages.semialign-indexed (1.2)
+  SemialignWithIndex, i.e. izipWith and ialignWith
+
+* legacyPackages.aarch64-darwin.minizip (1.3.2)
+  Compression library implementing the deflate compression method found in gzip and PKZIP
+
+* legacyPackages.aarch64-darwin.haskellPackages.semialign-optics (1.2)
+  SemialignWithIndex, i.e. izipWith and ialignWith
+
+* legacyPackages.aarch64-darwin.minizip-ng-compat (4.2.1)
+  Fork of the popular zip manipulation library found in the zlib distribution
+
+* legacyPackages.aarch64-darwin.minizip-ng (4.2.1)
+  Fork of the popular zip manipulation library found in the zlib distribution
+Found 5 matching packages out of 109802.
+$ brew cat	←☆これで調べられる？
+Usage: brew cat [--formula] [--cask] formula|cask [...]
+
+Display the source of a formula or cask.
+
+      --formula, --formulae        Treat all named arguments as formulae.
+      --cask, --casks              Treat all named arguments as casks.
+  -d, --debug                      Display any debugging information.
+  -q, --quiet                      Make some output more quiet.
+  -v, --verbose                    Make some output more verbose.
+  -h, --help                       Show this message.
+
+Error: Invalid usage: This command requires at least 1 formula or cask argument.
+$ brew cat izip	←☆中身を出したところで、ライセンスがないため、意味がない。
+{
+  "full_token": "izip",
+  "old_tokens": [
+
+  ],
+  "tap": "homebrew/cask",
+  "name": [
+    "iZip"
+  ],
+  "desc": "App to manage ZIP, ZIPX, RAR, TAR, 7ZIP and other compressed files",
+  "homepage": "https://www.izip.com/",
+  "url": "https://www.izip.com/izip.dmg",
+  "url_specs": {
+  },
+  "version": "4.9.51",
+  "installed": null,
+  "installed_time": null,
+  "bundle_version": null,
+  "bundle_short_version": null,
+  "outdated": false,
+  "sha256": "no_check",
+  "artifacts": [
+    {
+      "app": [
+        "iZip.app"
+      ]
+    },
+    {
+      "zap": [
+        {
+          "trash": "~/Library/Preferences/com.codeius.izip.plist"
+        }
+      ]
+    }
+  ],
+  "caveats": null,
+  "depends_on": {
+  },
+  "conflicts_with": null,
+  "container": null,
+  "auto_updates": null,
+  "deprecated": false,
+  "deprecation_date": null,
+  "deprecation_reason": null,
+  "disabled": false,
+  "disable_date": null,
+  "disable_reason": null,
+  "tap_git_head": "082bf22e64fe2f6cb41f730ea774181c39f1e94d",
+  "languages": [
+
+  ],
+  "ruby_source_path": "Casks/i/izip.rb",
+  "ruby_source_checksum": {
+    "sha256": "60c6d2b31a18a9e695eb96e78b257d5a75d8d6117ad07ce842ef273cc3911b9a"
+  },
+  "variations": {
+  }
+}%
+$
+$ brew info izip	←☆Homebrewではあるんだが、Nixではどうすれば検索できる？
+==> izip ✔ (iZip): 26.07 (auto_updates)
+App to manage ZIP, ZIPX, RAR, TAR, 7ZIP and other compressed files
+https://www.izip.com/
+Installed (as dependency)
+/opt/homebrew/Caskroom/izip/4.9.51 (11.9MB)
+From: https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/i/izip.rb
+==> Requirements
+Required: macOS >= 13 ✔
+==> Artifacts
+iZip.app (App)
+==> Downloading https://formulae.brew.sh/api/cask/izip.json
+==> Analytics
+install: 16 (30 days), 73 (90 days), 402 (365 days)
+$
+```
+
+</details>
+
 
 <a name="nixTutorialAdhocshell"></a>
 ### Nixの[アドホックシェル環境](https://nix.dev/tutorials/first-steps/ad-hoc-shell-environments) - チュートリアル。
