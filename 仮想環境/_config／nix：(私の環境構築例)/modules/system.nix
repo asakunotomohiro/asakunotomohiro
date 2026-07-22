@@ -22,23 +22,27 @@
 #	programs.zsh.enable = true;
 #err	environment.variables.EDITOR = "nvim";
 	environment.interactiveShellInit = ''
+		# programs.zsh.initExtra = '' 〜 '';	←☆home-manager側での管理画面。
+		#	ここの設定は、この端末にログインする全ユーザに影響する。
 		bindkey -v
 #		KEYTIMEOUT=1	# ESCキーの待ち時間短縮。
 
 		#
 		# History
 		#
-		export HISTFILE="$HOME/.zsh_history"
+#		export HISTFILE="$HOME/.zsh_history"	←☆デフォルトでこのファイルに書き込む。
 #		export HISTSIZE=30000	# メモリ上に保持する履歴数
-		export SAVEHIST=30000	# 履歴ファイル($HISTFILE)へ保存する件数
+		export HISTSIZE=6000	# メモリ上に保持する履歴数
+#		export SAVEHIST=30000	# 履歴ファイル($HISTFILE)へ保存する件数
+		export SAVEHIST=6000	# 履歴ファイル($HISTFILE)へ保存する件数
 
 		# Home Manager history options
-		setopt HIST_IGNORE_DUPS
-		setopt HIST_IGNORE_ALL_DUPS
-		setopt HIST_IGNORE_SPACE
-		setopt HIST_FIND_NO_DUPS
-		setopt HIST_REDUCE_BLANKS
-		setopt EXTENDED_HISTORY
+		setopt HIST_IGNORE_DUPS			# 直前と同じコマンドラインはヒストリに追加しない。
+		setopt HIST_IGNORE_ALL_DUPS		# 重複するコマンド行は古い方を削除する。
+		setopt HIST_IGNORE_SPACE		# 先頭に半角スペースを入れたコマンドは履歴に残さない。
+		setopt HIST_FIND_NO_DUPS		# 履歴検索で重複したものを表示しない。
+		setopt HIST_REDUCE_BLANKS		# 余分な空白を削除して保存する。
+		setopt EXTENDED_HISTORY			# 履歴に実行時間も保存する。
 
 		# 現状と同じく無効
 		unsetopt SHARE_HISTORY
@@ -118,6 +122,7 @@
 				# gitリポジトリの場合は、""で、それ以外はカレントディレクトリのみ表示する。
 		#	末尾%#	root時表記：#	それ以外表記：%	←☆そもそもMacで切り替えることがないため、常時$記号を用いることにした。
 	'';
+
 #err	function zle-keymap-select {
 #err		if [[ $KEYMAP == vicmd ]]; then
 #err			PS1="[N] %~ %# "
@@ -128,94 +133,38 @@
 #err	}
 #err	zle -N zle-keymap-select
 	programs.zsh = {
+		# ここは、Home Manager管理下の設定内容(他ユーザに影響を与えない)。
 		enable = true;
-#		enableCompletion = true;
+		enableCompletion = true;
+		autosuggestion.enable = true;	# enableAutosuggestionsは、非推奨(今回記述しているのを今後は使うこと)。
+		syntaxHighlighting.enable = true;
 
 		# 履歴サイズを変更(デフォルト：2000)。
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-programs.zsh.histSize
-		histSize = 6000;	# メモリ上に保持する履歴数
+#		histSize = 6000;	# メモリ上に保持する履歴数
 
-#err		defaultKeymap = "viins";    # bindkey -v と同等
-
-#err		history = {
-#err				path = "$HOME/.zsh_history";
-#err				size = 30000;
-#err				save = 30000;
-#err				ignoreDups = true;			# HIST_IGNORE_DUPS
-#err				ignoreAllDups = true;		# HIST_IGNORE_ALL_DUPS
-#err				ignoreSpace = true;			# HIST_IGNORE_SPACE
-#err				findNoDups = true;			# HIST_FIND_NO_DUPS
-#err				reduceBlanks = true;		# HIST_REDUCE_BLANKS
-#err				extended = true;			# EXTENDED_HISTORY
-#err				share = false;				# SHARE_HISTORY(現行品ではコメントアウトして、無効化していた)※理由は忘れた。
-#err			};
-
-#err		initExtraFirst = ''
-#err			bindkey -v
-#err		'';
+		# zshシェルの初期化時に呼び出されるシェルスクリプトのコード。
+		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-programs.zsh.shellInit
 		shellInit = "bindkey -v";  # これは何？
-#err		initContent = ''
-#err			# viモードを有効化
-#err			bindkey -v
-#err
-#err			# ESCキーの待ち時間を短くする
-#err			KEYTIMEOUT=1
-#err		'';
-#err		viMode.enable = true;
-#err		viMode = true;
-#err		initExtra = ''
-					# ========================================
-					# 外部ファイル読み込み(現行品を移行してきたが必要か？)
-					# ========================================
-#					COMMON_ALIAS_FILE=$HOME/.config/shell/profile_common_Alias
-#					COMMON_ENVIRONMENTFILE=$HOME/.config/shell/profile_common_EnvironmentVariable
-#					COMMON_ENVIRONMENTSECRET=$HOME/.config/shell/secret
-#					if [ -e "$COMMON_ALIAS_FILE" ]; then
-#						source "$COMMON_ALIAS_FILE"
-#						source "$COMMON_ENVIRONMENTFILE"
-#					fi
-#					if [ -e "$COMMON_ENVIRONMENTSECRET" ]; then
-#						source "$COMMON_ENVIRONMENTSECRET"
-#					fi
 
-#err		'';
-#err	};
+
+
+		# ========================================
+		# 外部ファイル読み込み(現行品を移行してきたが必要か？)
+		# ========================================
+#		COMMON_ALIAS_FILE=$HOME/.config/shell/profile_common_Alias
+#		COMMON_ENVIRONMENTFILE=$HOME/.config/shell/profile_common_EnvironmentVariable
+#		COMMON_ENVIRONMENTSECRET=$HOME/.config/shell/secret
+#		if [ -e "$COMMON_ALIAS_FILE" ]; then
+#			source "$COMMON_ALIAS_FILE"
+#			source "$COMMON_ENVIRONMENTFILE"
+#		fi
+#		if [ -e "$COMMON_ENVIRONMENTSECRET" ]; then
+#			source "$COMMON_ENVIRONMENTSECRET"
+#		fi
+
 	};
 /*
-
-					# ========================================
-					# 履歴に残さない設定(Nixオプションにないもの)。
-					# ========================================
-					setopt HIST_NO_STORE
-					setopt HIST_ALLOW_CLOBBER
-					setopt HIST_SAVE_NO_DUPS
-					setopt INC_APPEND_HISTORY
-					setopt HIST_FCNTL_LOCK
-					setopt HIST_VERIFY	# ヒストリを呼び出してから実行する前に一旦編集可能にする。
-
-
-					# ========================================
-					# シェルオプション
-					# ========================================
-					setopt NO_FLOW_CONTROL		# 出力停止・開始用にC-s/C-q利用禁止。
-					setopt IGNORE_EOF			# Ctrl+Dでのターミナル終了無効化。
-					setopt INTERACTIVECOMMENTS	# コメント付きコマンド実行可能
-					setopt LIST_TYPES			# 補完候補にファイルの種類を表示する。
-					setopt COMPLETE_IN_WORD		# カーソル位置で補完する。
-					setopt GLOB_COMPLETE		# globを展開しないで候補の一覧から補完する。
-					setopt HIST_EXPAND			# 補完時にヒストリを自動的に展開する。
-					setopt NO_BEEP				# 補完候補がないときなどにビープ音を鳴らさない。
-					setopt NUMERIC_GLOB_SORT	# 辞書順ではなく数字順に並べる。
-					setopt AUTO_PUSHD			# 自動的にpushd
-					setopt PUSHD_SILENT			#	※過去のディレクトリに戻る場合は、"cd -[Tab]"にて、候補が出るため、そこから番号を選ぶ。
-					setopt LONG_LIST_JOBS		# jobsでプロセスIDも出力する。
-
-
-					# ========================================
-					# ログイン監視(全てのユーザのログイン・ログアウトを監視する)。
-					# ========================================
-					watch="all"
-
 
 					# ========================================
 					# 履歴フィルタリング(カスタム関数)
@@ -255,24 +204,6 @@
 
 
 					# ========================================
-					# PATH設定(brew対応コマンドのはずだが、他は影響ある？ない？)
-					# ========================================
-#					typeset -U path PATH
-#					path=(
-#						/opt/homebrew/bin(N-/)
-#						/opt/homebrew/sbin(N-/)
-#						/usr/bin
-#						/usr/sbin
-#						/bin
-#						/sbin
-#						/usr/local/bin(N-/)
-#						/usr/local/sbin(N-/)
-#						/Library/Apple/usr/bin
-#						/opt/homebrew/opt/arm-none-eabi-gcc@9/bin
-#					)
-
-
-					# ========================================
 					# 補完設定（zstyle）
 					# ========================================
 #					zstyle ':completion:*:default' list-colors ""	# 補完候補に色を付ける(""：空文字列はデフォルト値)。
@@ -295,36 +226,6 @@
 #					zstyle ':completion:*' use-cache yes			# 補完候補をキャッシュする。
 #					zstyle ':completion:*' verbose yes				# 詳細情報利用。
 #					zstyle ':completion:sudo:*' environ PATH="$SUDO_PATH:$PATH"		# sudo時にはsudo用のパス利用。
-
-
-					# ========================================
-					# ディレクトリ移動
-					# ========================================
-#					cdpath=(~)									# ディレクトリ移動に失敗した場合、移動可能なPathを表示。
-#					chpwd_functions=($chpwd_functions dirs)		# ディレクトリ変更後、ディレクトリスタックを表示。
-#					unsetopt nomatch							# グロブ利用時に存在しない場合の挙動をbashに寄せる。
-
-
-					# ========================================
-					# キーバインド・単語区切り
-					# ========================================
-#					WORDCHARS=''${WORDCHARS:s,/,,}				# /記号も単語区切りとみなす。
-
-
-					# ========================================
-					# プロンプト(Gitでのブランチ情報を表示するための前段階)。
-					# ========================================
-#					autoload -Uz vcs_info
-#					precmd_vcs_info() { vcs_info }
-#					precmd_functions+=( precmd_vcs_info )
-#					setopt prompt_subst
-#					zstyle ':vcs_info:git:*' formats '%F{yellow}%r%f%F{red}@%f%F{green}%b%f '
-#					# 以下、2種類の表記を行う(zsh限定)。
-#					#	gitブランチ設定あり：リポジトリ名@ブランチ名 カレントディレクトリ
-#					#	gitブランチ設定なし：カレントディレクトリ
-#					export PS1="[\$vcs_info_msg_0_%1~%f] $ "
-#							# gitリポジトリの場合は、""で、それ以外はカレントディレクトリのみ表示する。
-#					#	末尾%#	root時表記：#	それ以外表記：%	←☆そもそもMacで切り替えることがないため、常時$記号を用いることにした。
 
 
 					# ========================================
@@ -367,6 +268,8 @@
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-environment.shellAliases
 		# もしかして、シェル全般で使えるようにしなければ、使うときにエラーが発生する？
 		h = "history -i -25 ";
+#		history = "history -i 0 600";
+		history = "history -i 0 ";
 #		ll = "ls -Flt";
 		ll = "ls -hGFlt ";
 		bash = "/usr/local/bin/bash -l ";
@@ -431,26 +334,26 @@
 
 
 	# 以下、キーボードのショートカット割り当てを変更する(しかし、反映されない)。
-#	system.activationScripts.keyboardShortcuts.text = ''
-#		USERS=(
-#			"/Users/asakunotomohiro"
-#			"/Users/mascot"
-#		)
-#
-#		for HOME in "''${USERS[@]}"; do
-#			if [ -d "$HOME" ]; then
-#				sudo -u "$(basename "$HOME")" \
-#				defaults import com.apple.symbolichotkeys \
-#				${../resources/symbolichotkeys.plist}
-#
-#				sudo -u "$(basename "$HOME")" \
-#				defaults read com.apple.symbolichotkeys >/dev/null
-#
-#				sudo -u "$(basename "$HOME")" \
-#				/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
-#			fi
-#		done
-#	'';
+#保留	system.activationScripts.keyboardShortcuts.text = ''
+#保留		USERS=(
+#保留			"/Users/asakunotomohiro"
+#保留			"/Users/mascot"
+#保留		)
+#保留
+#保留		for HOME in "''${USERS[@]}"; do
+#保留			if [ -d "$HOME" ]; then
+#保留				sudo -u "$(basename "$HOME")" \
+#保留				defaults import com.apple.symbolichotkeys \
+#保留				${../resources/symbolichotkeys.plist}
+#保留
+#保留				sudo -u "$(basename "$HOME")" \
+#保留				defaults read com.apple.symbolichotkeys >/dev/null
+#保留
+#保留				sudo -u "$(basename "$HOME")" \
+#保留				/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+#保留			fi
+#保留		done
+#保留	'';
 
 
 
@@ -626,7 +529,7 @@
 
 
 	environment.systemPackages = with pkgs; [
-		neovim
+		neovim	# ここに記載していいのか？	←☆homebrew.nixファイルでは？	CUIだからいいのか？
 	];
 
 

@@ -4386,6 +4386,29 @@ Vivaldiブラウザは、Nix環境を使い、一般ユーザ権限でインス�
 それを考えれば手動インストールが適切な管理かもしれない。  
 ※他の人は一般ユーザでNix環境をどのように管理しているのだろうか。  
 
+以下、一般ユーザ権限で素直なインストールができないため、管理者権限のユーザアカウントで全ユーザ向けにインストールしてもらうのが吉。
+```terminal
+$ whereis nix
+nix:
+$ which nix
+nix not found
+$
+$ unset __ETC_PROFILE_NIX_SOURCED	←☆nix環境のインストールに失敗した場合に、実行する。
+$ . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh	←☆nix環境のインストールに失敗した場合に、実行する。
+$ nix --version
+nix (Determinate Nix 3.21.5) 2.34.8
+$ whereis nix
+nix: /nix/var/nix/profiles/default/bin/nix
+$ which nix
+/nix/var/nix/profiles/default/bin/nix
+$ nix eval nixpkgs#vivaldi.meta.license	←☆ライセンス状況の確認("Unfree"の場合、一般ユーザ権限では通常インストールできない)。
+{ deprecated = false; free = false; fullName = "Unfree"; licenseType = "simple"; redistributable = false; shortName = "unfree"; }
+$
+$
+```
+※"vivaldi.meta.license"の`meta`は、vivaldiブラウザのメタ情報のこと。  
+そして、メタ情報からライセンス情報を取得しているという意味になる。  
+
 
 <a name="nixTutorialAdhocshell"></a>
 ### Nixの[アドホックシェル環境](https://nix.dev/tutorials/first-steps/ad-hoc-shell-environments) - チュートリアル。
