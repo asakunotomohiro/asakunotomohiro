@@ -22,12 +22,42 @@
 		casks = [
 			# GUIソフトウェア。
 			#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-homebrew.casks
-			"visual-studio-code"	# 開発環境
-			"docker-desktop"	# 仮想環境
-			"firefox"	# ブラウザ
-			"google-chrome"	# ブラウザ
-			"macvim-app"	# GUIのmac向けvimエディタ。
-			"goneovim"	# GUIのGo言語vimエディタ。
+#			"visual-studio-code"	# 開発環境
+
+			"docker-desktop"		# 仮想環境
+
+			"vivaldi"				# ブラウザ
+			"tor-browser"			# ブラウザ
+#非推奨。			"librewolf"			# ブラウザ	※Homebrewからのインストールはやめた方がいいようだ(手動インストールのみ？)。
+			"firefox"				# ブラウザ
+			"google-chrome"			# ブラウザ
+			"duckduckgo"			# ブラウザ
+			"chromium"				# ブラウザ
+			"brave-browser"			# ブラウザ
+			"mullvad-browser"		# ブラウザ
+
+			"macvim-app"			# GUIのmac向けvimエディタ。
+#古いようだ。			"goneovim"	# GUIのGo言語vimエディタ。
+			"neovide-app"			# GUIのRust言語vimエディタ。
+			"standard-notes"		# ノート。
+
+#err			"bitwarden-desktop"
+			"bitwarden"
+			"box-drive"
+			"cryptomator"
+#			"evernote"
+			"gpg-suite"
+			"izip"
+#			"atok"
+
+			"libreoffice"
+
+			"keybase"
+			"openvpn-connect"
+			"protonvpn"
+			"tuta-mail"
+			"slack"
+			"thunderbird"
 		];
 	};
 }

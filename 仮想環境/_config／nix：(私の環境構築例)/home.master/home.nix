@@ -26,6 +26,13 @@
 #			mkdir -p /Users/Shared/nix-common
 		'';
 
+	home.file = {
+#		".zshrc".source = "./presentConfig/_zshrc";	# 現行のzsh設定ファイルを使い回す。
+#		".zshrc".source = "./home.master/presentConfig/_zshrc";	# 現行のzsh設定ファイルを使い回す。
+		# ※リンクファイル扱いではないため、作り直す必要がある。
+		".zshrc".source = ./presentConfig/_zshrc;	# 現行のzsh設定ファイルを使い回す。
+	};
+
 #	# 共有ディレクトリにあるcommon-packages.nixへのリンクを共有ディレクトリのhome-common内に配置する。
 #	home.file."/Users/Shared/nix-common/common-packages.nix".source = ../modules/common-packages.nix;
 #	#	一般ユーザは、このファイルを変更できない(編集権限がないため)。

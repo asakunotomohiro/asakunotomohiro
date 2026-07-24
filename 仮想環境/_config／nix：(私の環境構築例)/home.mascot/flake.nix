@@ -1,17 +1,15 @@
 # このファイルは、以下に配置する。
-#	~/.config/nix-manager/flake.nix
 #	~/.config/home-manager/flake.nix　←ここに配置するのがいいのだろう。
 #	~/.config/home-manager/home.nix　←ここに配置するのがいいのだろう。
 # また、これがmascotユーザのの環境を独立して管理する責任者ファイルとなる。
 #	. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 
 # ユーザ個別手動作業。
-#	mkdir -p ~/.config/nix-manager
-#	cd ~/.config/nix-manager
-#	nix run home-manager -- switch --flake .#mascot
+#	mkdir -p ~/.config/home-manager
+#	cd ~/.config/home-manager
+#	date; nix run home-manager -- switch --flake .#mascot; echo $?; date
 #	echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
 #	. ~/.zprofile
-#	date; nix run home-manager -- switch --flake .#mascot; echo $?; date
 
 #{
 #	nixpkgs.config.permittedInsecurePackages = [

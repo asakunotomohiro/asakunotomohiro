@@ -22,7 +22,7 @@
 #	programs.zsh.enable = true;
 #err	environment.variables.EDITOR = "nvim";
 	environment.interactiveShellInit = ''
-		# programs.zsh.initExtra = '' 〜 '';	←☆home-manager側での管理画面。
+		# programs.zsh.initExtra = \'\' 〜 \'\';	←☆home-manager側での管理画面。
 		#	ここの設定は、この端末にログインする全ユーザに影響する。
 		bindkey -v
 #		KEYTIMEOUT=1	# ESCキーの待ち時間短縮。
@@ -136,8 +136,8 @@
 		# ここは、Home Manager管理下の設定内容(他ユーザに影響を与えない)。
 		enable = true;
 		enableCompletion = true;
-		autosuggestion.enable = true;	# enableAutosuggestionsは、非推奨(今回記述しているのを今後は使うこと)。
-		syntaxHighlighting.enable = true;
+#home-manager用？		autosuggestion.enable = true;	# enableAutosuggestionsは、非推奨(今回記述しているのを今後は使うこと)。
+#home-manager用？		syntaxHighlighting.enable = true;
 
 		# 履歴サイズを変更(デフォルト：2000)。
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-programs.zsh.histSize

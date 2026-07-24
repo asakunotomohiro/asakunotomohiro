@@ -52,12 +52,13 @@
 					# システム全体のパッケージと、ユーザー個人のパッケージを綺麗に調和させる設定。
 					home-manager.useGlobalPkgs = true;
 					home-manager.useUserPackages = true;
+					home-manager.backupFileExtension = "backup";
 
 					# 管理者ユーザー名に対して、個人の設定ファイルを紐付ける。
 					home-manager.users.asakunotomohiro = import ./home.master/home.nix;	#	←☆名前設定。
 
 					# 一般ユーザー名に対して、個人の設定ファイルを紐付ける。
-#				home-manager.users.asakunotomohiro = import ./home.master/home.nix;	#	←☆名前設定。
+#					home-manager.users.asakunotomohiro = import ./home.master/home.nix;	#	←☆名前設定。
 				}
 				{
 					documentation = {
@@ -69,11 +70,11 @@
 				}
 				{
 					system.activationScripts.postActivation.text = ''
-						echo "sharedPackages executed" > /tmp/sharedPackages.log
-						mkdir -p /Users/Shared/nix-common
-						ln -sf \
-						${./modules/common-packages.nix} \
-						/Users/Shared/nix-common/common-packages.nix
+							echo "sharedPackages executed" > /tmp/sharedPackages.log
+							mkdir -p /Users/Shared/nix-common
+							ln -sf \
+							${./modules/common-packages.nix} \
+							/Users/Shared/nix-common/common-packages.nix
 						'';
 				}
 			];
@@ -99,5 +100,85 @@
 #私の構想に合わず。				};
 #私の構想に合わず。			};
 #私の構想に合わず。		};
+		homeConfigurations = {
+			# 一般ユーザの設定
+			"guest" = home-manager.lib.homeManagerConfiguration {
+#				pkgs = nixpkgs.legacyPackages.aarch64-darwin;
+				modules = [
+#					./home-guest.nix
+
+					# ※このユーザに対してのみ、特定のUnfreeソフトを許可する。
+					({ pkgs, ... }: {
+						nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (pkgs.lib.getName pkg) [
+							"対象のソフトウェア名"  # 例: "slack", "discord" などエラーに出た正確なパッケージ名
+						];
+					})
+				];
+			};
+#		};
+#		homeConfigurations = {
+			# 一般ユーザの設定
+			"mascot" = home-manager.lib.homeManagerConfiguration {
+#				pkgs = nixpkgs.legacyPackages.aarch64-darwin;
+				modules = [
+					./home.master/home-mascot.nix
+
+					# ※このユーザに対してのみ、特定のUnfreeソフトを許可する。
+					({ pkgs, ... }: {
+						nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (pkgs.lib.getName pkg) [
+							"rustc"
+							"cargo"
+
+							"arduino-ide"
+							"android-studio"
+							"claude"
+							"eclipse-ide"
+							"netbeans"
+							"visual-studio-code"	# 開発環境
+
+							"vagrant-vmware-utility"
+							"virtualbox"
+
+							"cryptomator"
+							"evernote"
+
+							"libreoffice"
+
+							"coteditor"
+							"neovide-app"
+							"obsidian"
+
+							"twingate"
+							"surfshark"
+							"nordvpn"
+							"aviatrix-vpn-client"
+							"adguard-vpn"
+							"cyberghost-vpn"
+							"expressvpn"
+							"private-internet-access"
+							"privadovpn"
+							"proton-mail-bridge"
+							"proton-meet"
+							"windows-app"
+							"youtube-to-mp3"
+						];
+					})
+				];
+			};
+#		};
+#		homeConfigurations = {
+			# 一般ユーザの設定
+			"asakunotomohiro" = home-manager.lib.homeManagerConfiguration {
+#				pkgs = nixpkgs.legacyPackages.aarch64-darwin;
+				modules = [
+					./home.master/home-asakunotomohiro.nix
+
+					# ※このユーザに対してのみ、すべてのUnfreeソフトを許可する。
+					({ pkgs, ... }: {
+						nixpkgs.config.allowUnfree = true;
+					})
+				];
+			};
+		};
 	};
 }

@@ -101,44 +101,44 @@ Utilities
 /System/Applications/Calendar.app
 ーーー 以下、インストール一覧。
 ○ブラウザ。
-Vivaldi.app	←☆brew install --cask vivaldi
-Tor Browser.app	←☆brew install --cask tor-browser
-Firefox.app	←☆brew install --cask firefox
-DuckDuckGo.app	←☆brew install --cask duckduckgo
-Chromium.app	←☆brew install --cask chromium
-Brave Browser.app	←☆brew install --cask brave-browser
-Mullvad Browser.app	←☆brew install --cask mullvad-browser
+☆brew install --cask vivaldi
+☆brew install --cask tor-browser
+☆brew install --cask firefox
+☆brew install --cask duckduckgo
+☆brew install --cask chromium
+☆brew install --cask brave-browser
+☆brew install --cask mullvad-browser
 
 ○IDE・開発環境。
-Arduino IDE.app	←☆brew install --cask arduino-ide
-Android Studio.app	←☆brew install --cask android-studio
-Claude.app	←☆brew install --cask claude
-Eclipse_2023-03.app	←☆brew install --cask eclipse-ide
-NetBeans	←☆brew install --cask netbeans
+☆brew install --cask arduino-ide
+☆brew install --cask android-studio
+☆brew install --cask claude
+☆brew install --cask eclipse-ide
+☆brew install --cask netbeans
 
 ○仮想環境。
-Docker.app	←☆brew install --cask docker-desktop
-VMware Fusion.app	←☆brew install --cask vagrant-vmware-utility
-VirtualBox.app	←☆brew install --cask virtualbox
+☆brew install --cask docker-desktop
+☆brew install --cask vagrant-vmware-utility
+☆brew install --cask virtualbox
 
 ○ツール。
-Bitwarden.app	←☆brew install --cask bitwarden
-Box.app	←☆brew install --cask box-drive
-Cryptomator.app	←☆brew install --cask cryptomator
-Evernote.app	←☆brew install --cask evernote
-GPG Keychain.app	←☆brew install --cask gpg-suite	←☆正しい？
-iZip.app	←☆brew install --cask izip
-JustSystems	←☆brew install --cask atok
+☆brew install --cask bitwarden
+☆brew install --cask box-drive
+☆brew install --cask cryptomator
+☆brew install --cask evernote
+☆brew install --cask gpg-suite	←☆正しい？
+☆brew install --cask izip
+☆brew install --cask atok
 
 ○オフィス。
-LibreOffice.app	←☆brew install --cask libreoffice
+☆brew install --cask libreoffice
 
 ○エディタ。
-CotEditor.app	←☆brew install --cask coteditor
-Neovide.app	←☆brew install --cask neovide-app	←☆Rust言語製。
-MacVim.app	←☆brew install --cask macvim-app
-Standard Notes.app	←☆brew install --cask standard-notes
-Obsidian.app	←☆brew install --cask obsidian
+☆brew install --cask coteditor
+☆brew install --cask neovide-app	←☆Rust言語製。
+☆brew install --cask macvim-app
+☆brew install --cask standard-notes
+☆brew install --cask obsidian
 
 ○SNS・通信。
 brew install --cask surfshark
@@ -149,19 +149,19 @@ brew install --cask cyberghost-vpn
 brew install --cask expressvpn
 brew install --cask private-internet-access
 brew install --cask privadovpn
-Keybase.app	←☆brew install --cask keybase
-OpenVPN Connect.app	←☆brew install --cask openvpn-connect
-Proton Mail Bridge.app	←☆brew install --cask proton-mail-bridge
-Proton Meet.app	←☆brew install --cask proton-meet
-ProtonVPN.app	←☆brew install --cask protonvpn
-Tuta Mail.app	←☆brew install --cask tuta-mail
-Slack.app	←☆brew install --cask slack
-Thunderbird.app	←☆brew install --cask thunderbird
-Windows App.app	←☆brew install --cask windows-app
-	brew install --cask youtube-to-mp3
+☆brew install --cask keybase
+☆brew install --cask openvpn-connect
+☆brew install --cask proton-mail-bridge
+☆brew install --cask proton-meet
+☆brew install --cask protonvpn
+☆brew install --cask tuta-mail
+☆brew install --cask slack
+☆brew install --cask thunderbird
+☆brew install --cask windows-app
+brew install --cask youtube-to-mp3
 
 ○ゲーム。
-Minecraft.app	←☆brew install --cask minecraft
+☆brew install --cask minecraft
 
 ○扱いに困る。
 SpringToolSuite4.app
@@ -175,15 +175,15 @@ pCloud Drive.app
 
 ーーー
 ○インストール不可。
-Criptext.app	←☆brew install --cask criptext	←☆disabled扱い。
-SafeInCloud Password Manager.app	←☆brew install --cask safeincloud-password-manager	←☆disabled扱い。
-YubiKey Manager.app	←☆brew install --cask yubico-yubikey-manager	←☆disabled扱い。
+☆brew install --cask criptext	←☆disabled扱い。
+☆brew install --cask safeincloud-password-manager	←☆disabled扱い。
+☆brew install --cask yubico-yubikey-manager	←☆disabled扱い。
 old_Kindle.app
 
 ○インストール非推奨。
-goneovim.app	←☆brew install --cask goneovim	←☆非推奨扱い。
-QMK Toolbox.app	←☆brew install --cask qmk-toolbox	←☆非推奨扱い(なぜ？)。
-LibreWolf.app	←☆brew install --cask librewolf	←☆非推奨扱い(なぜ？)。
+☆brew install --cask goneovim	←☆非推奨扱い。
+☆brew install --cask qmk-toolbox	←☆非推奨扱い(なぜ？)。
+☆brew install --cask librewolf	←☆非推奨扱い(なぜ？)。
 
 ○インストール再考。
 Microsoft To Do.app
@@ -196,9 +196,9 @@ CompareMerge2.app
 Orbot.app
 Quiver.app
 To MP3 Converter 2.app
-OmniFocus.app	←☆brew install --cask omnifocus
-OmniGraffle.app	←☆brew install --cask omnigraffle
-OmniPlan.app	←☆brew install --cask omniplan
+☆brew install --cask omnifocus
+☆brew install --cask omnigraffle
+☆brew install --cask omniplan
 
 
 ーーー

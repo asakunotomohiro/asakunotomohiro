@@ -1,10 +1,11 @@
 # このファイルは、以下に配置する。
-#	~/.config/nix-manager/flake.nix
+#	~/.config/home-manager/flake.nix
 # また、これがasakunotomohiroユーザのの環境を独立して管理する責任者ファイルとなる。
 
 # ファイル修正が必要ならば、そのあとで、以下を実行する。
-#	cd ~/.config/nix-manager
-#	nix run home-manager -- switch --flake .#asakunotomohiro
+#	cd ~/.config/home-manager
+#	. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh	←☆端末再起動で必須実行になる？
+#	date; nix run home-manager -- switch --flake .#asakunotomohiro; echo $?; date
 
 #不要？			#	curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
 #不要？			# 以下、Nixダーウィンファイルからビルド実施コマンド。
@@ -82,4 +83,4 @@
 #			}
 #		];
 #	};
-};
+}

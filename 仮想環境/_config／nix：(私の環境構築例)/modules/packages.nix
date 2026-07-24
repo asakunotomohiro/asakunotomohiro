@@ -118,6 +118,10 @@
 
 		pkgs.duti	# dutiパッケージを有効化。
 
+#err		pkgs.librewolf
+#err		librewolf
+#			error: Package ‘librewolf-152.0.2-1’ in /nix/store/lj48y0rcs2ybjzvk3iz86alg4ql4hbwq-source/pkgs/applications/networking/browsers/firefox/wrapper.nix:577 is marked as insecure, refusing to evaluate.
+
 #		undmg
 #		go	# プログラミング言語。
 #botu		vim		# GUIソフトウェアは、このファイルに記述せず、homebrew.nixファイルで管理する。
@@ -125,7 +129,10 @@
 		wget	# ツール。
 		dockutil	# ツール。
 
-		nayaFlowMacARM	# Mac用DMGファイルを直接取得してインストール。
+		perl
+		go
+
+#		nayaFlowMacARM	# Mac用DMGファイルを直接取得してインストール。
 	];
 
 }
