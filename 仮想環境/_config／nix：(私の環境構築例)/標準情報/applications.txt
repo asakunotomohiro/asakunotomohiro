@@ -180,10 +180,10 @@ pCloud Drive.app
 ☆brew install --cask yubico-yubikey-manager	←☆disabled扱い。
 old_Kindle.app
 
-○インストール非推奨。
+○インストール非推奨(いずれインストール不可になる)。
 ☆brew install --cask goneovim	←☆非推奨扱い。
 ☆brew install --cask qmk-toolbox	←☆非推奨扱い(なぜ？)。
-☆brew install --cask librewolf	←☆非推奨扱い(なぜ？)。
+☆brew install --cask librewolf	←☆非推奨扱い(Mac向けのポリシーとして仕方ない)。
 
 ○インストール再考。
 Microsoft To Do.app

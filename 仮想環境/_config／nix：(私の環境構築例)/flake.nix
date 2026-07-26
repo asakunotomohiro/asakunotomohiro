@@ -105,12 +105,13 @@
 			"guest" = home-manager.lib.homeManagerConfiguration {
 #				pkgs = nixpkgs.legacyPackages.aarch64-darwin;
 				modules = [
-#					./home-guest.nix
+#					./home-guest.nix	#	←☆読み込まれないファイル。
 
 					# ※このユーザに対してのみ、特定のUnfreeソフトを許可する。
 					({ pkgs, ... }: {
 						nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (pkgs.lib.getName pkg) [
-							"対象のソフトウェア名"  # 例: "slack", "discord" などエラーに出た正確なパッケージ名
+#							"許可するソフトウェア名"
+#							"例）slack"
 						];
 					})
 				];
@@ -121,33 +122,41 @@
 			"mascot" = home-manager.lib.homeManagerConfiguration {
 #				pkgs = nixpkgs.legacyPackages.aarch64-darwin;
 				modules = [
-					./home.master/home-mascot.nix
+					./home.master/home-mascot.nix	#	←☆読み込まれないファイル。
 
 					# ※このユーザに対してのみ、特定のUnfreeソフトを許可する。
 					({ pkgs, ... }: {
 						nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (pkgs.lib.getName pkg) [
+							# プログラミング言語
 							"rustc"
 							"cargo"
 
+							# 開発環境
 							"arduino-ide"
 							"android-studio"
 							"claude"
 							"eclipse-ide"
 							"netbeans"
-							"visual-studio-code"	# 開発環境
+							"visual-studio-code"
 
+							# 仮想環境
 							"vagrant-vmware-utility"
 							"virtualbox"
 
+							# 
 							"cryptomator"
 							"evernote"
+							"youtube-to-mp3"
 
+							# オフィス
 							"libreoffice"
 
+							# エディタ系
 							"coteditor"
 							"neovide-app"
 							"obsidian"
 
+							# 通信系
 							"twingate"
 							"surfshark"
 							"nordvpn"
@@ -160,7 +169,6 @@
 							"proton-mail-bridge"
 							"proton-meet"
 							"windows-app"
-							"youtube-to-mp3"
 						];
 					})
 				];
@@ -171,7 +179,7 @@
 			"asakunotomohiro" = home-manager.lib.homeManagerConfiguration {
 #				pkgs = nixpkgs.legacyPackages.aarch64-darwin;
 				modules = [
-					./home.master/home-asakunotomohiro.nix
+					./home.master/home-asakunotomohiro.nix	#	←☆読み込まれないファイル。
 
 					# ※このユーザに対してのみ、すべてのUnfreeソフトを許可する。
 					({ pkgs, ... }: {
