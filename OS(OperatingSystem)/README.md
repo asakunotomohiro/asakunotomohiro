@@ -220,6 +220,138 @@ TODO: 自分で構築してみる。
 正確にはプライバシー保護を念頭に活躍しているプロジェクトのことだと思う。  
 Tor自体がプロトコルを示していると思う・・・きっと・・・。  
 
+#### Troインストール。
+
+以下、作業。
+```terminal
+$ brew list | grep tor
+$ brew install tor
+==> Auto-updating Homebrew...
+Adjust how often this is run with `$HOMEBREW_AUTO_UPDATE_SECS` or disable with
+`$HOMEBREW_NO_AUTO_UPDATE=1`. Hide these hints with `$HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Auto-updated Homebrew!
+==> Updated Homebrew from 6.0.12 (7484f8a873) to 6.0.13 (97b2643bf7).
+Updated 2 taps (homebrew/core and homebrew/cask).
+==> New Formulae
+==> Downloading https://formulae.brew.sh/api/formula.jws.json
+apm: Dependency manager for AI agent configuration
+baml: Programming language for agents
+deepline: CLI for Deepline data enrichment and durable plays
+dskditto: Ultra-fast duplicate file finder TUI/GUI
+fanficfare: Download fanfiction and original stories as e-books
+fastani: Fast whole-genome similarity (ANI) estimation
+gita: Manage multiple git repos with sanity
+godns: Dynamic DNS client with multiple providers support
+humanbound: Adversarial security testing engine, SDK, and CLI for AI agents
+kiesel: JavaScript engine written in Zig
+lief-patchelf: Robust, modern reimplementation of patchelf based on the LIEF
+mcpsnoop: Transparent proxy and TUI for debugging MCP traffic
+nullhub: Management console for the Null ecosystem
+rumbledb: JSONiq and XQuery query engine on Apache Spark
+virtiofsd: Vhost-user virtio-fs device backend written in Rust
+wgsl-analyzer: Language server implementation for WGSL and WESL
+wild: Very fast linker for Linux
+==> New Casks
+==> Downloading https://formulae.brew.sh/api/cask.jws.json
+airsync: Continuity tools for use with Android devices
+billy: Invoice manager
+block-buzz: Workspace for humans and AI agents
+cate: Infinite zoomable canvas with editor, terminal, and browser panels
+changes: Git GUI
+clarc: Desktop client for Claude Code
+claude-status-bar: Menu bar status indicator for Claude Code
+codexia: GUI and toolkit for Codex CLI and Claude Code
+dnclient-server: Peer-to-peer VPN client daemon for managed nebula networks
+gamehub: Compatibility layer for running Windows and Steam games
+hermes-desktop: Open-source desktop AI agent
+koe: Zero-GUI voice input tool
+moonfin: Media streaming client for Jellyfin and Emby
+neodisk: Read-only disk space visualiser
+onit-sidekick: AI chat panel
+openwhispr: Privacy-first voice-to-text dictation with AI agents
+pastebot@2: Workflow application to improve productivity
+roslynpad: C# editor and runner based on Roslyn
+sessionwatcher: Menu bar monitor for AI coding assistant usage and limits
+sogouinput: Input method supporting full and double spelling
+
+You have 16 outdated formulae installed.
+
+
+The 6.0.13 changelog can be found at:
+  https://github.com/Homebrew/brew/releases/tag/6.0.13
+Warning: The following taps are not trusted:
+  osx-cross/arm
+  osx-cross/avr
+  qmk/qmk
+
+Homebrew is currently ignoring formulae, casks and commands from these taps because tap trust is required.
+
+Prefer trusting only the specific formulae, casks or commands you need.
+Trust installed formulae from these taps with:
+  brew trust --formula osx-cross/arm/arm-gcc-bin@8 osx-cross/arm/arm-none-eabi-binutils osx-cross/arm/arm-none-eabi-gcc@9
+  brew trust --formula osx-cross/avr/avr-binutils osx-cross/avr/avr-gcc@8 osx-cross/avr/avr-gcc@9
+  brew trust --formula qmk/qmk/hid_bootloader_cli qmk/qmk/mdloader qmk/qmk/qmk
+Trust other specific casks and commands with:
+  brew trust --cask <user>/<tap>/<cask>
+  brew trust --command <user>/<tap>/<command>
+Whole-tap trust is broader and includes all current and future formulae,
+casks and commands from the listed taps. Trust whole taps with:
+  brew trust osx-cross/arm osx-cross/avr qmk/qmk
+Untap them with:
+  brew untap osx-cross/arm osx-cross/avr qmk/qmk
+To disable trust checks:
+  export HOMEBREW_NO_REQUIRE_TAP_TRUST=1
+This is not recommended and will be removed in a later release.
+For more information, see:
+  https://docs.brew.sh/Tap-Trust
+==> Would install 1 formula:
+tor
+==> Downloading https://ghcr.io/v2/homebrew/core/tor/manifests/0.4.9.11
+################################################################################################################## 100.0%
+==> Would install 2 dependencies for tor:
+libevent
+libscrypt
+==> Do you want to proceed with the installation? [y/n]
+==> Fetching downloads for: tor
+✔︎ Bottle Manifest libscrypt (1.22)                                                            Downloaded   12.9KB/ 12.9KB
+✔︎ Bottle Manifest libevent (2.1.13)                                                           Downloaded   10.7KB/ 10.7KB
+✔︎ Bottle libscrypt (1.22)                                                                     Downloaded   23.3KB/ 23.3KB
+✔︎ Bottle libevent (2.1.13)                                                                    Downloaded  723.6KB/723.6KB
+✔︎ Bottle tor (0.4.9.11)                                                                       Downloaded    6.7MB/  6.7MB
+==> Installing dependencies for tor: libevent and libscrypt
+==> Installing tor dependency: libevent
+==> Pouring libevent--2.1.13.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libevent/2.1.13: 58 files, 2.3MB
+==> Installing tor dependency: libscrypt
+==> Pouring libscrypt--1.22.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libscrypt/1.22: 9 files, 103.4KB
+==> Installing tor
+==> Pouring tor--0.4.9.11.arm64_tahoe.bottle.tar.gz
+==> Caveats
+To start tor now and restart at login:
+  brew services start tor
+Or, if you don't want/need a background service you can just run:
+  /opt/homebrew/opt/tor/bin/tor
+==> Summary
+🍺  /opt/homebrew/Cellar/tor/0.4.9.11: 26 files, 31.4MB
+==> Running `brew cleanup tor`...
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Caveats
+==> tor
+To start tor now and restart at login:
+  brew services start tor
+Or, if you don't want/need a background service you can just run:
+  /opt/homebrew/opt/tor/bin/tor
+$ echo $?
+0
+$ tor --version
+Tor version 0.4.9.11.
+Tor is running on Darwin with Libevent 2.1.13-stable, OpenSSL 3.6.3, Zlib 1.2.12, Liblzma N/A, Libzstd N/A and Unknown N/A as libc.
+Tor compiled with clang version 21.0.0
+$
+```
+
 
 <a id="operatingsystemnetwork_pgp"></a>
 ### PGP
