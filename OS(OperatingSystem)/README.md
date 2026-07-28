@@ -39,6 +39,7 @@
 * 目次  
   * [ネットサーフィン](#operatingsystemnetwork_internetsurfing)  
   * [VPN](#operatingsystemnetwork_vpn)  
+  * [Tor](#operatingsystemnetwork_tor)  
   * [PGP](#operatingsystemnetwork_pgp)  
   * [セキュリティキー](#operatingsystemnetwork_yubico)  
   * [メール](#operatingsystemnetwork_mail)  
@@ -68,7 +69,7 @@
       * [Google Authenticator](https://security.googleblog.com/2023/04/google-authenticator-now-supports.html)  
 
 * ブラウザ  
-  * [Tor](https://www.torproject.org)  
+  * [Tor Browser](https://www.torproject.org)  
     通信の自由を保障されるネットサーフィンが可能(通信経路を多重にするため、通信速度が低下する)。  
   * [Firefox](#operatingsystemnetwork_mail_SendAndReceiveInBrowser)  
     通常利用のブラウザ。  
@@ -211,6 +212,14 @@ TODO: 自分で構築してみる。
 
 * [IPアドレスから住所の割り出し](https://www.geolocation.com/ja)  
   本当か？  
+
+<a id="operatingsystemnetwork_tor"></a>
+### Tor接続
+[Torプロジェクト](https://www.torproject.org)とは、ブラウザのことを表していると思っていた。  
+しかし、プロトコルの仕組みを成立させるためのプロジェクトだと理解した。  
+正確にはプライバシー保護を念頭に活躍しているプロジェクトのことだと思う。  
+Tor自体がプロトコルを示していると思う・・・きっと・・・。  
+
 
 <a id="operatingsystemnetwork_pgp"></a>
 ### PGP
