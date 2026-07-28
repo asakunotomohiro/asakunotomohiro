@@ -406,6 +406,19 @@ $
 ```
 それでもブラウザでTor経由を確認出来なかった。  
 
+以下、Torの再起動。
+```terminal
+$ lsof -i :9050
+COMMAND   PID      USER         FD   TYPE             DEVICE SIZE/OFF NODE NAME
+tor     88803 asakunotomohiro    4u  IPv4 0x54637aa27c716176      0t0  TCP localhost:9050 (LISTEN)
+$ kill -9 88803
+$ lsof -i :9050	←☆自動で起動している。
+COMMAND   PID      USER         FD   TYPE             DEVICE SIZE/OFF NODE NAME
+tor     88933 asakunotomohiro    4u  IPv4 0xcf5885493f2e326d      0t0  TCP localhost:9050 (LISTEN)
+$
+```
+本当はプロセスを終了させたいだけだったのに、自動起動していることに気づいた。  
+
 
 <a id="operatingsystemnetwork_pgp"></a>
 ### PGP
