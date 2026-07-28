@@ -220,6 +220,8 @@ TODO: 自分で構築してみる。
 正確にはプライバシー保護を念頭に活躍しているプロジェクトのことだと思う。  
 Tor自体がプロトコルを示していると思う・・・きっと・・・。  
 
+
+<a id="operatingsystemnetwork_tor_install"></a>
 #### Troインストール。
 
 以下、作業。
@@ -349,6 +351,21 @@ $ tor --version
 Tor version 0.4.9.11.
 Tor is running on Darwin with Libevent 2.1.13-stable, OpenSSL 3.6.3, Zlib 1.2.12, Liblzma N/A, Libzstd N/A and Unknown N/A as libc.
 Tor compiled with clang version 21.0.0
+$
+```
+
+
+<a id="operatingsystemnetwork_tor_start"></a>
+#### Troをバックグラウンド起動実施。
+
+以下、作業。
+```terminal
+$ brew list | grep tor
+(standard input):150:tor
+$ brew services start tor	←☆起動。
+==> Successfully started `tor` (label: homebrew.mxcl.tor)
+$ echo $?
+0
 $
 ```
 
