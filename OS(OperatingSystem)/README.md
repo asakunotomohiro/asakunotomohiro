@@ -419,6 +419,15 @@ $
 ```
 本当はプロセスを終了させたいだけだったのに、自動起動していることに気づいた。  
 
+以下、Torサービス終了。
+```terminal
+$ brew services stop tor
+Stopping `tor`... (might take a while)
+==> Successfully stopped `tor` (label: homebrew.mxcl.tor)
+$ lsof -i :9050
+$
+```
+
 
 <a id="operatingsystemnetwork_pgp"></a>
 ### PGP
