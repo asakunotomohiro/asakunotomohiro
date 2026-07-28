@@ -378,13 +378,33 @@ $
 以下、作業。
 ```terminal
 $ curl --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip
-{"IsTor":true,"IP":"192.42.116.57"}%
+{"IsTor":true,"IP":"192.42.116.57"}%	←☆成功している。
 $ echo $?
 0
 $ ps -A | grep "\btor\b"
 (standard input):853:87393 ??         0:03.15 /opt/homebrew/opt/tor/bin/tor
 $
 ```
+接続確認としては、私の手動では確認出来ず。  
+理由は、ブラウザ確認ではTor経由をしないのが原因だからだ。  
+
+そのため、システム設定を変更する必要がある。  
+* システム設定  
+  1. 現在接続しているネットワークの詳細画面からプロキシ画面を開く。  
+  1. SOCKSプロキシ設定。  
+     * サーバ：127.0.0.1  
+     * ポート：9050  
+  1. ブラウザから接続確認。  
+     <https://check.torproject.org>  
+
+以下、Torの起動確認。
+```terminal
+$ lsof -i :9050
+COMMAND   PID      USER         FD   TYPE             DEVICE SIZE/OFF NODE NAME
+tor     87393 asakunotomohiro    4u  IPv4 0x9c159252f8f0e193      0t0  TCP localhost:9050 (LISTEN)
+$
+```
+それでもブラウザでTor経由を確認出来なかった。  
 
 
 <a id="operatingsystemnetwork_pgp"></a>
