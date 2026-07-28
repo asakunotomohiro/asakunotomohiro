@@ -366,6 +366,23 @@ $ brew services start tor	←☆起動。
 ==> Successfully started `tor` (label: homebrew.mxcl.tor)
 $ echo $?
 0
+$ ps -A | grep "\btor\b"	←☆これ？
+(standard input):853:87393 ??         0:03.04 /opt/homebrew/opt/tor/bin/tor
+$
+```
+
+
+<a id="operatingsystemnetwork_tor_"></a>
+#### Troの接続確認。
+
+以下、作業。
+```terminal
+$ curl --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip
+{"IsTor":true,"IP":"192.42.116.57"}%
+$ echo $?
+0
+$ ps -A | grep "\btor\b"
+(standard input):853:87393 ??         0:03.15 /opt/homebrew/opt/tor/bin/tor
 $
 ```
 
