@@ -487,37 +487,12 @@ To get started using Nix, open a new shell or run `. /nix/var/nix/profiles/defau
 <a name="all_nixinstallandnixdarwininstallver2nixdarwinrunswitch"></a>
 以下、Nix-Darwinビルド実施。
 ```terminal
-% . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
-% nix --version
-nix (Determinate Nix 3.21.9) 2.34.8
-% date
-2026年 8月 1日 土曜日 21時49分05秒 JST
-% date; sudo -E nix run nix-darwin -- switch --flake .#tesuto20260705noMacBook-Pro; echo $?; date
-2026年 8月 1日 土曜日 21時51分23秒 JST
-Password:
+> . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+> 
+> date; sudo -E nix run nix-darwin -- switch --flake .#asakunotomohiro20260705noMacBook-Pro; echo $?; date
+2026年 8月 1日 土曜日 21時57分01秒 JST
 warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
 building the system configuration...
-warning: creating lock file "/Users/asakunotomohiro/Downloads/_config／nix：(私の環境構築例)git管理版20260801/flake.lock":
-• Added input 'home-manager':
-    'github:nix-community/home-manager/3ee51fb' (2026-05-23)
-• Added input 'home-manager/nixpkgs':
-    follows 'nixpkgs'
-• Added input 'nix-darwin':
-    'github:nix-darwin/nix-darwin/ebec37a' (2026-02-26)
-• Added input 'nix-darwin/nixpkgs':
-    follows 'nixpkgs'
-• Added input 'nixpkgs':
-    'github:NixOS/nixpkgs/b6018f8' (2026-06-30)
-• Added input 'nixvim':
-    'github:nix-community/nixvim/a19efae' (2026-07-31)
-• Added input 'nixvim/flake-parts':
-    'github:hercules-ci/flake-parts/17c9d6c' (2026-07-01)
-• Added input 'nixvim/flake-parts/nixpkgs-lib':
-    follows 'nixvim/nixpkgs'
-• Added input 'nixvim/nixpkgs':
-    follows 'nixpkgs'
-• Added input 'nixvim/systems':
-    'github:nix-systems/default/c29398b' (2026-03-25)
 evaluation warning: 'vam' attribute is deprecated. Use 'packages' instead in your vim configuration
 warning: Using 'builtins.derivation' to create a derivation named 'options.json' that references the store path '/nix/store/4k79ns9drp02wyvcix81c7nnz4hn8psi-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
 warning: Using 'builtins.derivation' to create a derivation named 'hm_nvim' that references the store path '/nix/store/l7wc6f39hmz3i42hb312kx7pzhha5fff-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
@@ -525,20 +500,72 @@ warning: Using 'builtins.derivation' to create a derivation named 'hm__gvimrc' t
 warning: Using 'builtins.derivation' to create a derivation named 'hm__vimrc' that references the store path '/nix/store/l7wc6f39hmz3i42hb312kx7pzhha5fff-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
 warning: Using 'builtins.derivation' to create a derivation named 'hm__zprofile' that references the store path '/nix/store/l7wc6f39hmz3i42hb312kx7pzhha5fff-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
 warning: Using 'builtins.derivation' to create a derivation named 'hm__zshrc' that references the store path '/nix/store/l7wc6f39hmz3i42hb312kx7pzhha5fff-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
-fixing permissions on /etc/synthetic.conf...
-setting up /run via /etc/synthetic.conf...
 setting up /Applications/Nix Apps...
 setting up pam...
 applying patches...
 setting up /etc...
 system defaults...
 user defaults...
-2026-08-01 21:54:30.529 defaults[2665:19542] Could not write domain /Users/asakunotomohiro/Library/Containers/com.apple.Safari/Data/Library/Preferences/com.apple.Safari; exiting
+restarting Dock...
+setting up launchd services...
+creating service org.nixos.activate-system
+configuring time...
+configuring networking...
+configuring application firewall...
+configuring power...
+configuring keyboard...
+setting up /Library/Fonts/Nix Fonts...
+setting nvram variables...
+Homebrew bundle...
+Warning: Calling the `--cleanup` switch is deprecated! There is no replacement.
+Fetching mas, tor, proxychains-ng, docker-desktop, vivaldi, tor-browser, firefox, google-chrome, duckduckgo, chromium, brave-browser, mullvad-browser, macvim-app, neovide-app, standard-notes, bitwarden, box-drive, cryptomator, gpg-suite, izip, libreoffice, keybase, openvpn-connect, protonvpn, tuta-mail, slack, thunderbird
+Fetching: mas, tor, proxychains-ng, docker-desktop, vivaldi, tor-browser, firefox, google-chrome, duckduckgo, chromium, brave-browser, mullvad-browser, macvim-app, neovide-app, standard-notes, bitwarden, box-drive, cryptomator, gpg-suite, izip, libreoffice, keybase, openvpn-connect, protonvpn, tuta-mail, slack, thunderbird
+✔︎ Bottle Manifest mas (7.0.0)
+✔︎ Bottle mas (7.0.0)
+✔︎ Bottle Manifest tor (0.4.9.11)
+✔︎ Bottle tor (0.4.9.11)
+✔︎ Bottle Manifest proxychains-ng (4.17)
+✔︎ Bottle proxychains-ng (4.17)
+✔︎ Cask vivaldi (8.1.4087.61)
+✔︎ Cask tor-browser (15.0.19)
+✔︎ Cask firefox (153.0.1)
+✔︎ Cask google-chrome (151.0.7922.72)
+✔︎ Cask brave-browser (1.93.129.0)
+✔︎ Cask macvim-app (183,9.2.321)
+✔︎ Cask neovide-app (0.16.2)
+✔︎ Cask standard-notes (3.201.21)
+✔︎ Cask cryptomator (1.19.3)
+✔︎ Cask gpg-suite (2023.3)
+✔︎ Cask izip (26.07)
+✔︎ Cask slack (4.51.180)
+✔︎ Cask keybase (6.6.3,20260603142618,f60f2ff97e)
+✔︎ Cask duckduckgo (1.200.1,772)
+✘ Cask tuta-mail (355.260720.0)
+Error: Download failed on Cask 'tuta-mail' with message: Download failed: https://app.tuta.com/desktop/tutanota-desktop-mac.dmg
+curl: (92) HTTP/2 stream 1 was not closed cleanly: CANCEL (err 8)
+✔︎ Cask libreoffice (26.2.5)
+✔︎ Cask thunderbird (153.0.1)
+✔︎ Cask chromium (latest)
+✘ Cask mullvad-browser (15.0.19)
+Error: Download failed on Cask 'mullvad-browser' with message: Download failed: https://cdn.mullvad.net/browser/15.0.19/mullvad-browser-macos-15.0.19.dmg
+curl: (92) HTTP/2 stream 1 was not closed cleanly: PROTOCOL_ERROR (err 1)
+✘ Cask protonvpn (6.5.1)
+Error: Download failed on Cask 'protonvpn' with message: Download failed: https://vpn.protondownload.com/download/macos/6.5.1/ProtonVPN_mac_v6.5.1.dmg
+curl: (18) Transferred a partial file
+✘ Cask openvpn-connect (3.8.2,6009)
+Error: Download failed on Cask 'openvpn-connect' with message: Download failed: https://swupdate.openvpn.net/downloads/connect/openvpn-connect-3.8.2.6009_signed.dmg
+curl: (18) Transferred a partial file
+✘ Cask box-drive (2.53.219)
+Error: Download failed on Cask 'box-drive' with message: Download failed: https://e3.boxcdn.net/desktop/releases/mac/BoxDrive-2.53.219.pkg
+curl: (18) Transferred a partial file
+✔︎ Cask docker-desktop (4.84.0,234817)
+✔︎ Cask bitwarden (2026.7.0)
+`brew bundle` failed! Failed to fetch mas, tor, proxychains-ng, docker-desktop, vivaldi, tor-browser, firefox, google-chrome, duckduckgo, chromium, brave-browser, mullvad-browser, macvim-app, neovide-app, standard-notes, bitwarden, box-drive, cryptomator, gpg-suite, izip, libreoffice, keybase, openvpn-connect, protonvpn, tuta-mail, slack, thunderbird
 1
-2026年 8月 1日 土曜日 21時54分30秒 JST
-%
+2026年 8月 1日 土曜日 22時02分22秒 JST
+> 
 ```
-ターミナルをフルアクセス許可にしていないのが原因だった。  
+Homebrewでのダウンロードに時間が掛かってしまい、タイムアウトしたのだろう。  
 
 </details>
 
