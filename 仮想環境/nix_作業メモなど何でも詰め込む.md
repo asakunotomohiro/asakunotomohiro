@@ -47,7 +47,7 @@ AppleSilicon端末か、インテル端末かは気にしなくていいよう�
   * Speed up CI with the [Magic Nix Cache] <https://github.com/marketplace/actions/magic-nix-cache>.
 
 * nix環境構築(nix-darwinのインストール(Mac)まで)の手順。  
-  ここさえ確認すれば、ここ以降の説明は確認不要になると思って記述している([インストールログ](#all_nixinstallandnixdarwininstall))。  
+  ここさえ確認すれば、ここ以降の説明は確認不要になると思って記述している([インストール作業ver1](#all_nixinstallandnixdarwininstall)・[インストール作業ver2](#all_nixinstallandnixdarwininstallver2))。  
   1. [`curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install`を実行](#nixinstall_installdeterminatesystems)。  
      これは、Nix環境をMac端末にインストールする(Determinate社による非公式版のインストール)。  
   1. 新しいターミナル画面を用意する(第1弾)。  
@@ -305,7 +305,6 @@ Activating setupLaunchAgents
 
 </details>
 
-
 MacOSの**Tahoe**を使う場合は、以下の作業をすること。  
 ```terminal
 $ sw_vers	←☆OS情報。
@@ -315,7 +314,7 @@ BuildVersion:		25F80
 $
 ```
 
-**以下の手順不要だろう。**
+<details><summary>作業不要だろう。</summary>
 
 <https://mgaebler.me/en/blog/nix-macos-tahoe-btm-blocks-launchdaemons/>  
 システム設定-->一般-->ログイン項目と機能拡張-->アプリのバックグラウンドでのアクティビティ  
@@ -323,7 +322,32 @@ $
 それ以外にも識別できない項目を有効化する必要がある(**shutdown-gpg-agent**ではないもの)。  
 ※それはどれ？  
 
-**ここまでの手順不要だろう。**
+</details>
+
+<a name="all_nixinstallandnixdarwininstallver2"></a>
+<details><summary>nix環境構築(nix-darwinのインストール(Mac)まで)の手順ver2。</summary>
+
+* 手順目次。  
+  1. [Homebrewインストール](#all_nixinstallandnixdarwininstallver2homebrewinstall)。  `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`  
+  1. [非公式のNix(determinate.systems)インストール](#all_nixinstallandnixdarwininstallver2determinatesystemsinstall)。  `curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install`  
+  1. [Nix-Darwinビルド実施](#all_nixinstallandnixdarwininstallver2nixdarwinrunswitch)。  `sudo -E nix run nix-darwin -- switch --flake ~/.config/nix-darwin#"asakunotomohiroMacBook-Pro";`  
+
+<a name="all_nixinstallandnixdarwininstallver2homebrewinstall"></a>
+以下、Homebrewインストール作業。
+```terminal
+```
+
+<a name="all_nixinstallandnixdarwininstallver2determinatesystemsinstall"></a>
+以下、非公式のNix(determinate.systems)インストール作業。
+```terminal
+```
+
+<a name="all_nixinstallandnixdarwininstallver2nixdarwinrunswitch"></a>
+以下、Nix-Darwinビルド実施。
+```terminal
+```
+
+</details>
 
 <details><summary>インストール作業失敗(全般)。</summary>
 
@@ -2202,6 +2226,8 @@ setupLaunchAgents を有効化しています
 
 </details>
 
+<details><summary>愚痴</summary>
+
 DuckDuckGoブラウザをNix環境を使わず、**手動でインストール実施した**。  
 その後、flake.nixを再ビルドしたのだが、DuckDuckGoブラウザは削除されなかった(管理外だから削除されると思ったのだが？)。  
 
@@ -2210,7 +2236,9 @@ Vivaldiブラウザは、Nix環境を使い、一般ユーザ権限でインス�
 それを考えれば手動インストールが適切な管理かもしれない。  
 ※他の人は一般ユーザでNix環境をどのように管理しているのだろうか。  
 
-以下、一般ユーザ権限で素直なインストールができないため、管理者権限のユーザアカウントで全ユーザ向けにインストールしてもらうのが吉。
+</details>
+
+以下、一般ユーザ権限で素直にインストールができない場合、管理者権限のユーザアカウントでインストールしてもらうのが吉。
 ```terminal
 $ whereis nix
 nix:
