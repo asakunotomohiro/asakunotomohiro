@@ -7,24 +7,290 @@
 		"nix-command"
 		"flakes"
 	];
-	# 利用するシェルを指定する。
-	# programs.fish.enable = true;
-	programs.zsh = {
-		enable = true;
-		enableCompletion = true;
-	};
+	# rootユーザー以外もNixを実行できるように設定
+#	nix.settings.trusted-users = [ "asakunotomohiro" "mascot" "guest" ];
+	#	あるいは、より厳密に制御する場合
+	#	nix.settings.trusted-users = [ "asakunotomohiro" ];
+#⇒これ以外にも設定が必要だった。しかし、本当にやりたいことは、どのような設定をしても権限が足りず、実行不可だった。
 
 	system.stateVersion = 6;
 	nixpkgs.hostPlatform = "aarch64-darwin";
 
+	# 利用するシェルを指定する。
+	# programs.fish.enable = true;
+	# --- === zsh設定 === ---
+#	programs.zsh.enable = true;
+#err	environment.variables.EDITOR = "nvim";
+	environment.interactiveShellInit = ''
+		# programs.zsh.initExtra = \'\' 〜 \'\';	←☆home-manager側での管理画面。
+		#	ここの設定は、この端末にログインする全ユーザに影響する。
+		bindkey -v
+#		KEYTIMEOUT=1	# ESCキーの待ち時間短縮。
 
+		#
+		# History
+		#
+#		export HISTFILE="$HOME/.zsh_history"	←☆デフォルトでこのファイルに書き込む。
+#		export HISTSIZE=30000	# メモリ上に保持する履歴数
+		export HISTSIZE=6000	# メモリ上に保持する履歴数
+#		export SAVEHIST=30000	# 履歴ファイル($HISTFILE)へ保存する件数
+		export SAVEHIST=6000	# 履歴ファイル($HISTFILE)へ保存する件数
+
+		# Home Manager history options
+		setopt HIST_IGNORE_DUPS			# 直前と同じコマンドラインはヒストリに追加しない。
+		setopt HIST_IGNORE_ALL_DUPS		# 重複するコマンド行は古い方を削除する。
+		setopt HIST_IGNORE_SPACE		# 先頭に半角スペースを入れたコマンドは履歴に残さない。
+		setopt HIST_FIND_NO_DUPS		# 履歴検索で重複したものを表示しない。
+		setopt HIST_REDUCE_BLANKS		# 余分な空白を削除して保存する。
+		setopt EXTENDED_HISTORY			# 履歴に実行時間も保存する。
+
+		# 現状と同じく無効
+		unsetopt SHARE_HISTORY
+
+		# ========================================
+		# 履歴に残さない設定(Nixオプションにないもの)。
+		# ========================================
+		setopt HIST_NO_STORE
+		setopt HIST_ALLOW_CLOBBER
+		setopt HIST_SAVE_NO_DUPS
+		setopt INC_APPEND_HISTORY
+		setopt HIST_FCNTL_LOCK
+		setopt HIST_VERIFY	# ヒストリを呼び出してから実行する前に一旦編集可能にする。
+
+		# ========================================
+		# シェルオプション
+		# ========================================
+		setopt NO_FLOW_CONTROL		# 出力停止・開始用にC-s/C-q利用禁止。
+		setopt IGNORE_EOF			# Ctrl+Dでのターミナル終了無効化。
+		setopt INTERACTIVECOMMENTS	# コメント付きコマンド実行可能
+		setopt LIST_TYPES			# 補完候補にファイルの種類を表示する。
+		setopt COMPLETE_IN_WORD		# カーソル位置で補完する。
+		setopt GLOB_COMPLETE		# globを展開しないで候補の一覧から補完する。
+		setopt HIST_EXPAND			# 補完時にヒストリを自動的に展開する。
+		setopt NO_BEEP				# 補完候補がないときなどにビープ音を鳴らさない。
+		setopt NUMERIC_GLOB_SORT	# 辞書順ではなく数字順に並べる。
+		setopt AUTO_PUSHD			# 自動的にpushd
+		setopt PUSHD_SILENT			#	※過去のディレクトリに戻る場合は、"cd -[Tab]"にて、候補が出るため、そこから番号を選ぶ。
+		setopt LONG_LIST_JOBS		# jobsでプロセスIDも出力する。
+
+		# ========================================
+		# ログイン監視(全てのユーザのログイン・ログアウトを監視する)。
+		# ========================================
+		watch="all"
+
+		# ========================================
+		# PATH設定(brew対応コマンドのはずだが、他は影響ある？ない？)
+		# ========================================
+		typeset -U path PATH
+		path=(
+			/opt/homebrew/bin(N-/)
+			/opt/homebrew/sbin(N-/)
+			/usr/bin
+			/usr/sbin
+			/bin
+			/sbin
+			/usr/local/bin(N-/)
+			/usr/local/sbin(N-/)
+			/Library/Apple/usr/bin
+			/opt/homebrew/opt/arm-none-eabi-gcc@9/bin
+		)
+
+		# ========================================
+		# ディレクトリ移動
+		# ========================================
+		cdpath=(~)									# ディレクトリ移動に失敗した場合、移動可能なPathを表示。
+		chpwd_functions=($chpwd_functions dirs)		# ディレクトリ変更後、ディレクトリスタックを表示。
+		unsetopt nomatch							# グロブ利用時に存在しない場合の挙動をbashに寄せる。
+
+		# ========================================
+		# キーバインド・単語区切り
+		# ========================================
+		WORDCHARS=''${WORDCHARS:s,/,,}				# /記号も単語区切りとみなす。
+
+		# ========================================
+		# プロンプト(Gitでのブランチ情報を表示するための前段階)。
+		# ========================================
+		autoload -Uz vcs_info
+		precmd_vcs_info() { vcs_info }
+		precmd_functions+=( precmd_vcs_info )
+		setopt prompt_subst
+		zstyle ':vcs_info:git:*' formats '%F{yellow}%r%f%F{red}@%f%F{green}%b%f '
+		# 以下、2種類の表記を行う(zsh限定)。
+		#	gitブランチ設定あり：リポジトリ名@ブランチ名 カレントディレクトリ
+		#	gitブランチ設定なし：カレントディレクトリ
+		export PS1="[\$vcs_info_msg_0_%1~%f] $ "
+				# gitリポジトリの場合は、""で、それ以外はカレントディレクトリのみ表示する。
+		#	末尾%#	root時表記：#	それ以外表記：%	←☆そもそもMacで切り替えることがないため、常時$記号を用いることにした。
+	'';
+
+#err	function zle-keymap-select {
+#err		if [[ $KEYMAP == vicmd ]]; then
+#err			PS1="[N] %~ %# "
+#err		else
+#err			PS1="[I] %~ %# "
+#err		fi
+#err		zle reset-prompt
+#err	}
+#err	zle -N zle-keymap-select
+	programs.zsh = {
+		# ここは、Home Manager管理下の設定内容(他ユーザに影響を与えない)。
+		enable = true;
+		enableCompletion = true;
+#home-manager用？		autosuggestion.enable = true;	# enableAutosuggestionsは、非推奨(今回記述しているのを今後は使うこと)。
+#home-manager用？		syntaxHighlighting.enable = true;
+
+		# 履歴サイズを変更(デフォルト：2000)。
+		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-programs.zsh.histSize
+#		histSize = 6000;	# メモリ上に保持する履歴数
+
+		# zshシェルの初期化時に呼び出されるシェルスクリプトのコード。
+		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-programs.zsh.shellInit
+		shellInit = "bindkey -v";  # これは何？
+
+
+
+		# ========================================
+		# 外部ファイル読み込み(現行品を移行してきたが必要か？)
+		# ========================================
+#		COMMON_ALIAS_FILE=$HOME/.config/shell/profile_common_Alias
+#		COMMON_ENVIRONMENTFILE=$HOME/.config/shell/profile_common_EnvironmentVariable
+#		COMMON_ENVIRONMENTSECRET=$HOME/.config/shell/secret
+#		if [ -e "$COMMON_ALIAS_FILE" ]; then
+#			source "$COMMON_ALIAS_FILE"
+#			source "$COMMON_ENVIRONMENTFILE"
+#		fi
+#		if [ -e "$COMMON_ENVIRONMENTSECRET" ]; then
+#			source "$COMMON_ENVIRONMENTSECRET"
+#		fi
+
+	};
+/*
+
+					# ========================================
+					# 履歴フィルタリング(カスタム関数)
+					# ========================================
+#					zshaddhistory() {
+#						local line=$${1%%$'\n'}
+#						local cmd=$${line%% *}
+#
+#						[[ #	${#line} -ge 5 &&
+##							${cmd} != (l[sl])
+#							${cmd} != (l[s])
+#							&& ${cmd} != (h)
+#							&& ${cmd} != (fg)
+##							&& ${cmd} != (cd)
+#							&& ${cmd} != (man)
+#							&& ${cmd} != (less)
+##							&& ${cmd} != (ping)
+#							&& ${cmd} != (whois)
+#							&& ${cmd} != (which)
+#							&& ${cmd} != (exit)
+#						]]
+#					}
+
+#					__update_history() {
+#						local last_status="$?"
+#						local HISTFILE=~/.zsh_history
+#						fc -W
+#						if [[ ''${last_status} -ne 0 ]]; then
+#							ed -s ''${HISTFILE} <<EOF >/dev/null
+#d
+#w
+#q
+#EOF
+#						fi
+#					}
+#					precmd_functions+=(__update_history)
+
+
+					# ========================================
+					# 補完設定（zstyle）
+					# ========================================
+#					zstyle ':completion:*:default' list-colors ""	# 補完候補に色を付ける(""：空文字列はデフォルト値)。
+#					zstyle ':completion:*' format '%B%d%b'			# 補完方法毎にグループ化する。
+#					zstyle ':completion:*' group-name ''			#	補完方法の表示方法
+#																	#		%B...%b: 「...」を太字にする。
+#																	#		%d: 補完方法のラベル
+#					zstyle ':completion:*:default' menu select=2	# 補完侯補をメニューから選択する(select=2：補完候補を一覧から選択する(なければ即選択))。
+#					zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z} r:|[._-]=*'	# 補完候補がなければより曖昧に候補を探す。
+#																	#	m:{a-z}={A-Z}：小文字を大文字に変えたものでも補完する。
+#																	#	r:|[._-]=*：3種類記号(.・_・-)の前にワイルドカード(*)があるものとして補完する。
+#					zstyle ':completion:*' completer _oldlist _complete _match _history _ignored _approximate _prefix	# 補完方法の設定。指定した順番に実行する。
+#																	#	_oldlist：前回の補完結果を再利用する。
+#																	#	_complete：補完する。
+#																	#	_match：globを展開しないで候補の一覧から補完する。
+#																	#	_history：ヒストリのコマンドも補完候補とする。
+#																	#	_ignored：補完候補にださないと指定したものも補完候補とする。
+#																	#	_approximate：似ている補完候補も補完候補とする。
+#																	#	_prefix：カーソル以降を無視してカーソル位置までで補完する。
+#					zstyle ':completion:*' use-cache yes			# 補完候補をキャッシュする。
+#					zstyle ':completion:*' verbose yes				# 詳細情報利用。
+#					zstyle ':completion:sudo:*' environ PATH="$SUDO_PATH:$PATH"		# sudo時にはsudo用のパス利用。
+
+
+					# ========================================
+					# 言語環境
+					# ========================================
+#					# Ruby	←☆nix環境があるのに、必要なのか？
+#					if command -v rbenv >/dev/null 2>&1; then
+#						eval "$(rbenv init - zsh)"
+#					fi
+#
+#					# Python	←☆nix環境があるのに、必要なのか？
+#					export PATH="$HOME/.local/bin:$PATH"
+#					export PATH="$(brew --prefix)/opt/python/libexec/bin:$PATH"
+#
+#					# Go(goenv)	←☆nix環境があるのに、必要なのか？
+#					export GOENV_ROOT="$HOME/.goenv"
+#					if [ -f "$GOENV_ROOT" ]; then
+#						export PATH="$GOENV_ROOT/bin:$PATH"
+#						eval "$(goenv init -)"
+#						export PATH="$GOROOT/bin:$PATH"
+#					else
+#						unset GOENV_ROOT
+#					fi
+#
+#					# Go(標準bin)	←☆nix環境があるのに、必要なのか？
+#					export GOBINPATH="$HOME/go/bin"
+#					if [ -d "$GOBINPATH" ]; then
+#						export PATH="$GOBINPATH:$PATH"
+#					fi
+#
+#					# Perl(perlbrew)	←☆nix環境があるのに、必要なのか？
+#					if [ -e ~/perl5/perlbrew/etc/bashrc ]; then
+#						source ~/perl5/perlbrew/etc/bashrc
+#					fi
+		'';
+	};
+*/
 
 	environment.shellAliases = {
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-environment.shellAliases
-		ll = "ls -Flt";
+		# もしかして、シェル全般で使えるようにしなければ、使うときにエラーが発生する？
+		h = "history -i -25 ";
+#		history = "history -i 0 600";
+		history = "history -i 0 ";
+#		ll = "ls -Flt";
+		ll = "ls -hGFlt ";
+		bash = "/usr/local/bin/bash -l ";
+		tarview = "tar tvf ";
+		tarball = "tar -czvf ";	# 圧縮：ファイルのアーカイブを作成しgzip形式で圧縮する(拡張子は*.tgzを指定する)。
+		unball = "tar -xzvf ";	# 展開：gzipファイルを解凍する。
+		gitll = "git log -25 --graph --oneline --first-parent ";
+		tree = "tree -N ";
+		visudo = "sudo visudo ";
+		df = "df -Hi ";
+		grep = "grep --color=always -EHin ";
+#		grep = "grep --binary-files=without-match --directories=recurse --exclude='*.tmp'";	←☆廃止されたGREP_OPTIONSでの代替。
+#		python = "python3 ";
+		dirs = "dirs -l -v ";
+		telnet = "telnet -L ";	# telnet先のOSに日本語入力するための設定(そもそもこんなコマンドを使うな)。
 	};
 
 
+	# ハードディスクがスリープするまでのアイドル時間(分単位)。
+	#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-power.sleep.harddisk
+#err	power.sleep.harddisk = 480;
 
 	# 起動チャイムを無効。
 	#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.startup.chime
@@ -40,9 +306,9 @@
 
 	# === DNS ===
 	#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-networking.localHostName:~:text=networking.computerName
-#	networking.computerName = "asakunotomohiroMacBook-Pro";
-#	networking.hostName = "MacBookPro2026";
-#	networking.localHostName = "asakunotomohiroLocalMacBook-Pro";
+	networking.computerName = "asakunotomohiroMacBook-Pro";	#	←☆名前設定。
+	networking.hostName = "MacBookPro2026";	#	←☆名前設定。
+	networking.localHostName = "asakunotomohiroLocalMacBook-Pro";	#	←☆名前設定。
 
 	# 時刻と日付を表示するときに使用するタイムゾーン。
 	#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-time.timeZone
@@ -51,12 +317,44 @@
 
 
 
-	# 下記のCapsLockをControlに差し替えるための準備。
-	system.keyboard.enableKeyMapping = true;
+	system.keyboard = {
+		# 下記のCapsLockをControlに差し替えるための準備。
+		enableKeyMapping = true;
 
-	# Caps Lock キーを Control に再マップ
-	#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.keyboard.remapCapsLockToControl
-	system.keyboard.remapCapsLockToControl = true;
+		# Caps Lock キーを Control に再マップ
+		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.keyboard.remapCapsLockToControl
+#		system.keyboard.remapCapsLockToControl = true;
+		remapCapsLockToControl = true;
+
+		# 適切なコマンド キーと適切なオプション キーを交換(デフォルト：false)。
+		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.keyboard.swapRightCommandAndRightOption
+		#system.keyboard.swapRightCommandAndRightOption
+	};
+
+
+
+	# 以下、キーボードのショートカット割り当てを変更する(しかし、反映されない)。
+#保留	system.activationScripts.keyboardShortcuts.text = ''
+#保留		USERS=(
+#保留			"/Users/asakunotomohiro"
+#保留			"/Users/mascot"
+#保留		)
+#保留
+#保留		for HOME in "''${USERS[@]}"; do
+#保留			if [ -d "$HOME" ]; then
+#保留				sudo -u "$(basename "$HOME")" \
+#保留				defaults import com.apple.symbolichotkeys \
+#保留				${../resources/symbolichotkeys.plist}
+#保留
+#保留				sudo -u "$(basename "$HOME")" \
+#保留				defaults read com.apple.symbolichotkeys >/dev/null
+#保留
+#保留				sudo -u "$(basename "$HOME")" \
+#保留				/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+#保留			fi
+#保留		done
+#保留	'';
+
 
 
 	# カーソルのサイズを設定(デフォルト1)。
@@ -72,10 +370,130 @@
 #	'';
 
 
-	# トラックパッドのタップ動作を設定(デフォルト：タップしてクリック)。
-	system.activationScripts.tapBehavior.text = ''
-		defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 0
-	'';
+	system.activationScripts = {
+		# --- === ディレクトリ作成 === ---
+#		createDirs.text = ''
+#			mkdir -p "~/Documents/screenshots"	←☆ユーザ権限での実行であるため、チルダ記号が展開されない。
+#		'';
+
+
+
+		# トラックパッドのタップ動作を設定(デフォルト：タップしてクリック)。
+		tapBehavior.text = ''
+			defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 0
+		'';
+
+
+
+		# --- 【Game Center設定】 ---
+		# Game Centerを無効化
+		gameCenter.text = ''
+			launchctl unload -w /System/Library/LaunchAgents/com.apple.gamed.plist 2>/dev/null || true
+		'';
+
+
+		# 電源管理設定(PMSet)
+		#	https://ss64.com/mac/pmset.html
+		powerSettings.text = ''
+			/usr/bin/pmset -b displaysleep 20	# バッテリ駆動時。
+			/usr/bin/pmset -c displaysleep 60	# 電源接続時。	←☆どれも有効化にできない。
+		'';
+
+
+
+		# 各プレーンファイルをNeoVimエディタで開く紐付け処理。
+#			```terminal
+#			$ mdls -name kMDItemCFBundleIdentifier /Applications/goneovim.app
+#			kMDItemCFBundleIdentifier = "com.goneovim.goneovim"
+#			$ defaults read com.goneovim.goneovim	←☆設定の取得。
+#			2026-07-06 16:31:55.703 defaults[2747:15794548]
+#			Domain com.goneovim.goneovim does not exist
+#			$
+#			```
+		defaultApps.text = ''
+			# Vimがインストールされているか確認
+			if [ -d "/Applications/goneovim.app" ]; then
+				# プレーンテキスト
+				${pkgs.duti}/bin/duti -s com.goneovim.goneovim public.plain-text all
+					#		.txt	一般的なテキストファイル
+					#		.text	テキストファイル
+					#		.log	ログファイル
+					#		.csv	カンマ区切りデータ
+					#		.tsv	タブ区切りデータ
+					#		.conf	設定ファイル
+					#		.cfg	設定ファイル
+					#		.ini	初期化ファイル
+					#		.properties	Java設定ファイル
+					#		.env	環境変数ファイル
+					#		.gitignore	Git除外設定
+					#		.gitattributes	Git属性設定
+					#		.editorconfig	エディタ設定
+					#		.makefile / Makefile	ビルド設
+				# ソースコード全般
+				${pkgs.duti}/bin/duti -s com.goneovim.goneovim public.source-code all
+					#		.c / .h	C言語
+					#		.cpp / .hpp / .cc / .cxx	C++
+					#		.java	Java
+					#		.m / .mm	Objective-C / Objective-C++
+					#		.swift	Swift
+					#		.rb	Ruby
+					#		.py	Python
+					#		.go	Go
+					#		.rs	Rust
+					#		.ts / .tsx	TypeScript
+					#		.js / .jsx	JavaScript
+					#		.php	PHP
+					#		.kt / .kts	Kotlin
+					#		.scala	Scala
+					#		.clj	Clojure
+					#		.hs	Haskell
+					#		.lua	Lua
+					#		.vim	Vimスクリプト
+					#		.sql	SQL
+					#		.dart	Dart
+					#		.ex / .exs	Elixir
+					#		.erl	Erlang
+					#		.elm	Elm
+					#		.r	R言語
+					#		.jl	Julia
+					#		.zig	Zig
+					#		.nim	Nim
+				# シェルスクリプト
+				${pkgs.duti}/bin/duti -s com.goneovim.goneovim public.shell-script all
+					#		.sh	Bourne Shell
+					#		.bash	Bash
+					#		.zsh	Zsh
+					#		.fish	Fish
+					#		.ksh	Korn Shell
+					#		.csh	C Shell
+				# JSON
+				${pkgs.duti}/bin/duti -s com.goneovim.goneovim public.json all
+				# YAML
+				${pkgs.duti}/bin/duti -s com.goneovim.goneovim public.yaml all
+					#		.yaml, .yml
+				# XML
+				${pkgs.duti}/bin/duti -s com.goneovim.goneovim public.xml all
+					#		.xml, .plist, .svg, .rss, .atom, .xsd, .xsl, .xslt
+				# Markdown
+				${pkgs.duti}/bin/duti -s com.goneovim.goneovim net.daringfireball.markdown all
+					#		.md, .markdown, .mdown, .mkd
+				# .conf/.cfg等の設定ファイル(実行ファイルも含むため、コメントアウト)
+#			${pkgs.duti}/bin/duti -s com.goneovim.goneovim public.unix-executable all
+				# 拡張子で直接指定。
+#			${pkgs.duti}/bin/duti -s com.goneovim.goneovim .xxx all
+			#${pkgs.duti}/bin/duti -s com.goneovim.goneovim .nix all
+#			${pkgs.duti}/bin/duti -s com.goneovim.goneovim .toml all
+#			${pkgs.duti}/bin/duti -s com.goneovim.goneovim .html all
+#			${pkgs.duti}/bin/duti -s com.goneovim.goneovim .htm all
+#			${pkgs.duti}/bin/duti -s com.goneovim.goneovim .css all
+#			${pkgs.duti}/bin/duti -s com.goneovim.goneovim .scss all
+#			${pkgs.duti}/bin/duti -s com.goneovim.goneovim .sass all
+				# 画像やPDFなどのすべてを対象にする(あり得ないが、とりあえずコマンドは用意した)。
+#			${pkgs.duti}/bin/duti -s com.goneovim.goneovim public.data all
+				# この処理を実行後、"duti -x txt"などのコマンドにて、紐付けができていることを確認すること。
+			fi
+		'';
+	};
 
 
 
@@ -90,37 +508,37 @@
 
 
 
-	# --- === vim設定 === ---
-	# vimを設定。
-	#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-programs.vim.enable
-	programs.vim.enable = true;
+	programs.vim = {
+		# --- === vim設定 === ---
+		# vimを設定。
 
-	# vim の適切な構成オプションを有効
-	#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-programs.vim.enableSensible
-	#programs.vim.enableSensible = true;
+		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-programs.vim.enable
+		enable = true;
 
-	# vim_configurable に使用する VAM プラグイン辞書。
-	#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-programs.vim.plugins
-	#programs.vim.plugins = true;
+		# vim の適切な構成オプションを有効
+		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-programs.vim.enableSensible
+		#programs.vim.enableSensible = true;
 
-	# vim_configurable に使用する追加の vimrcConfig。
-	#programs.vim.vimConfig = "";
+		# vim_configurable に使用する VAM プラグイン辞書。
+		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-programs.vim.plugins
+		#programs.vim.plugins = true;
+
+		# vim_configurable に使用する追加の vimrcConfig。
+		#programs.vim.vimConfig = "";
+	};
 
 
-
-
-
-	# --- === zsh設定 === ---
-	# 履歴サイズを変更(デフォルト：2000)。
-	#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-programs.zsh.histSize
-	programs.zsh.histSize = 30000;
+	environment.systemPackages = with pkgs; [
+		neovim	# ここに記載していいのか？	←☆homebrew.nixファイルでは？	CUIだからいいのか？
+	];
 
 
 
 	system.defaults = {
 
 		# スクリーンキャプチャの保存先
-		screencapture.location = "~/Documents/Screenshots";
+		#	※事前にディレクトリを作成しておく必要がある(ない場合、デスクトップにスクリーンショットが配置される)。
+		screencapture.location = "~/Documents/screenShots";
 
 		# スクリーンキャプチャの形式
 		#	利用可能な値: png, jpg, gif, tiff, pdf
@@ -152,7 +570,7 @@
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.defaults.dock.persistent-apps
 		# 以下、インストールされていなくても枠を用意するようで、とりあえず設定する(当然クリックしても何も起動しない)。
 		dock.persistent-apps = [
-			"/System/Applications/Finder.app"
+#err?			"/System/Applications/Finder.app"	←☆自動配置される場所であるため、手動配置は不要。
 			"/System/Applications/Utilities/Terminal.app"
 			"/Applications/Safari.app"	# ブラウザ。
 			#"/System/Cryptexes/App/System/Applications/Safari.app"	←☆正式Path。
@@ -162,7 +580,6 @@
 			"/Applications/DuckDuckGo.app"	# ブラウザ。
 			"/Applications/Firefox.app"	# ブラウザ。
 			"/Applications/Brave Browser.app"	# ブラウザ。
-			"/Applications/ProtonVPN.app"
 			"/Applications/Slack.app"	# チャットアプリ。
 			"/Applications/Thunderbird.app"	# メールクライアントアプリ。
 			"/Applications/MacVim.app"	# エディタ。
@@ -184,6 +601,10 @@
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.defaults.dock.wvous-bl-corner
 		dock.wvous-bl-corner = 13;
 		#system.defaults.dock.w-bl-tr-modifier = 0;  # 修飾キーなし
+
+		dock.wvous-br-corner = 1;
+		dock.wvous-tl-corner = 1;
+		dock.wvous-tr-corner = 1;
 
 
 
@@ -213,8 +634,7 @@
 		# バッテリー残量をパーセント表示(デフォルト：非表示)。
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.defaults.controlcenter.BatteryShowPercentage
 		# ※macOS Sonoma以降は別途設定が必要な場合あり。
-#	controlcenter.BatteryShowPercentage = true;	# 表示するはずなのに、しないぞ？
-		controlcenter.BatteryShowPercentage = false;	# 表示しないのが正解なのだが・・・どうなることやら。
+		controlcenter.BatteryShowPercentage = true;	# 表示する。
 
 		# Bluetoothコントロールを表示
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.defaults.controlcenter.Bluetooth
@@ -299,14 +719,6 @@
 #err		/usr/bin/pmset -b displaysleep 18
 #err		/usr/bin/pmset -c displaysleep 56
 #err	'';
-		system.activationScripts.powerSettings.text = ''
-			/usr/bin/pmset -b displaysleep 20	# バッテリ駆動時。
-			/usr/bin/pmset -c displaysleep 60	# 電源接続時。	←☆どれも有効化にできない。
-		'';
-
-
-		# ハードディスクがスリープするまでのアイドル時間(分単位)。
-		power.sleep.harddisk = 480;
 
 
 
@@ -342,14 +754,6 @@
 
 
 
-		# --- 【Game Center設定】 ---
-		# Game Centerを無効化
-		system.activationScripts.gameCenter.text = ''
-			launchctl unload -w /System/Library/LaunchAgents/com.apple.gamed.plist 2>/dev/null || true
-		'';
-
-
-
 		# --- 【iCloud設定】 ---
 		# デフォルトで新しいドキュメントをiCloudに保存しない。
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.defaults.NSGlobalDomain.NSDocumentSaveNewDocumentsToCloud
@@ -358,10 +762,6 @@
 
 		# --- 【キーボード設定】 ---
 
-		# 適切なコマンド キーと適切なオプション キーを交換(デフォルト：false)。
-		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.keyboard.swapRightCommandAndRightOption
-		#system.keyboard.swapRightCommandAndRightOption
-
 		# キーリピート開始までの遅延(短い = 早い)
 		#	15 = 標準より少し早い
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.defaults.NSGlobalDomain.InitialKeyRepeat
@@ -369,7 +769,8 @@
 		# キーリピート速度(速い = 小さい値)
 		#	2 = 最速に近い
 		#system.defaults.NSGlobalDomain.KeyRepeat = 7;
-		NSGlobalDomain.KeyRepeat = 25;
+#		NSGlobalDomain.KeyRepeat = 25;
+		NSGlobalDomain.KeyRepeat = 7;
 
 		# 自動大文字開始を無効化
 		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.defaults.NSGlobalDomain.NSAutomaticCapitalizationEnabled
@@ -403,7 +804,8 @@
 
 		# 押し続け機能を有効(デフォルト：有効)
 		#system.defaults.NSGlobalDomain.ApplePressAndHoldEnabled = true;
-		NSGlobalDomain.ApplePressAndHoldEnabled = true;
+#		NSGlobalDomain.ApplePressAndHoldEnabled = true;
+		NSGlobalDomain.ApplePressAndHoldEnabled = false;
 
 
 		# --- 【マウス設定】 ---
@@ -411,7 +813,12 @@
 		#	https://support.apple.com/ja-jp/guide/mac-help/mh29222/26/mac/26
 		#	詳細設定-オプション-ポインタを加速
 		#system.defaults.".GlobalPreferences"."com.apple.mouse.scaling" = 
-		".GlobalPreferences"."com.apple.mouse.scaling" = 2.5;
+#		".GlobalPreferences"."com.apple.mouse.scaling" = 2.5;
+		CustomUserPreferences = {
+			".GlobalPreferences" = {
+				"com.apple.mouse.scaling" = 2.5;
+			};
+		};
 
 
 		# --- 【トラックパッド設定】 ---

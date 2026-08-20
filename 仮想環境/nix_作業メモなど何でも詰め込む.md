@@ -46,6 +46,265 @@ AppleSilicon端末か、インテル端末かは気にしなくていいよう�
   * Keep up to date with the [Update Flake Lock] <https://github.com/marketplace/actions/update-nix-flake-lock>.
   * Speed up CI with the [Magic Nix Cache] <https://github.com/marketplace/actions/magic-nix-cache>.
 
+* nix環境構築(nix-darwinのインストール(Mac)まで)の手順。  
+  ここさえ確認すれば、ここ以降の説明は確認不要になると思って記述している([インストール作業ver1](#all_nixinstallandnixdarwininstall)・[インストール作業ver2](#all_nixinstallandnixdarwininstallver2))。  
+  1. [`curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install`を実行](#nixinstall_installdeterminatesystems)。  
+     これは、Nix環境をMac端末にインストールする(Determinate社による非公式版のインストール)。  
+  1. 新しいターミナル画面を用意する(第1弾)。  
+  1. [Homebrewのインストール](#nixinstall_homebrewinstall)。  
+  1. 新しいターミナル画面を用意する(第2弾)。  
+  1. [Homebrewのバージョン確認](#nixinstall_homebrewversion)。  
+  1. 新しいターミナル画面を用意する(第3弾)。  
+  1. [とりあえずnix-darwinインストールを試す](#nixinstall_Letitistryinstallingnixdarwinfirst)。  
+  1. ターミナルソフトウェアへのフルアクセスを許可する。  
+     * システム設定-->プライバシーとセキュリティ-->フルアクセス-->ターミナル-->許可。  
+  1. [nix-darwinインストール](#nixinstall_nixdarwininstall)。  
+  1. Mac端末再起動(必要なのか不明だが、とりあえず実施)。  
+
+<a name="all_nixinstallandnixdarwininstall"></a>
+<details><summary>nix環境構築(nix-darwinのインストール(Mac)まで)の手順。</summary>
+
+<a name="nixinstall_installdeterminatesystems"></a>
+以下、`curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install`を実行。
+```terminal
+% curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
+info: downloading the Determinate Nix Installer
+ INFO nix-installer v3.21.2
+`nix-installer` needs to run as `root`, attempting to escalate now via `sudo`...
+Password:
+ INFO nix-installer v3.21.2
+ INFO For a more robust Nix installation, use the Determinate package for macOS: https://dtr.mn/determinate-nix
+Nix install plan (v3.21.2)
+Planner: macos (with default settings)
+
+Planned actions:
+* Install Determinate Nixd
+* Create an encrypted APFS volume `Nix Store` for Nix on `disk3` and add it to `/etc/fstab` mounting on `/nix`
+* Extract the bundled Nix (originally from /nix/store/7c1li1gmi2basqxrhs1rcb6r9k9hhpdg-nix-binary-tarball-3.21.1/nix-3.21.1-aarch64-darwin.tar.xz) to `/nix/temp-install-dir`
+* Create a directory tree in `/nix`
+* Synchronize /nix and /nix/var ownership
+* Move the downloaded Nix into `/nix`
+* Synchronize /nix/store ownership
+* Create build users (UID 351-382) and group (GID 350)
+* Configure Time Machine exclusions
+* Setup the default Nix profile
+* Place the Nix configuration in `/etc/nix/nix.conf`
+* Configure the shell profiles
+* Configuring zsh to support using Nix in non-interactive shells
+* Create a `launchctl` plist to put Nix into your PATH
+* Configure the Determinate Nix daemon
+* Remove directory `/nix/temp-install-dir`
+
+
+Proceed? ([Y]es/[n]o/[e]xplain): Y	←☆きっとこの選択は正しい。
+ INFO Step: Install Determinate Nixd
+ INFO Step: Create an encrypted APFS volume `Nix Store` for Nix on `disk3` and add it to `/etc/fstab` mounting on `/nix`
+ INFO Step: Provision Nix
+ INFO Step: Create build users (UID 351-382) and group (GID 350)
+ INFO Step: Configure Time Machine exclusions
+ INFO Step: Configure Nix
+ INFO Step: Configuring zsh to support using Nix in non-interactive shells
+ INFO Step: Create a `launchctl` plist to put Nix into your PATH
+ INFO Step: Configure the Determinate Nix daemon
+ INFO Step: Remove directory `/nix/temp-install-dir`
+ INFO Running self test for shell sh
+ INFO Running self test for shell bash
+ INFO Running self test for shell zsh
+Nix was installed successfully!
+To get started using Nix, open a new shell or run `. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh`
+
+% echo $?
+0
+%
+```
+nixインストール完了。  
+
+<a name="nixinstall_homebrewinstall"></a>
+以下、Homebrewのインストール。
+```terminal
+% /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+==> Checking for `sudo` access (which may request your password)...
+Password:
+==> This script will install:
+/opt/homebrew/bin/brew
+/opt/homebrew/share/doc/homebrew
+/opt/homebrew/share/man/man1/brew.1
+/opt/homebrew/share/zsh/site-functions/_brew
+/opt/homebrew/etc/bash_completion.d/brew
+/opt/homebrew
+/etc/paths.d/homebrew
+==> The following new directories will be created:
+/opt/homebrew/bin
+/opt/homebrew/etc
+/opt/homebrew/include
+/opt/homebrew/lib
+/opt/homebrew/sbin
+/opt/homebrew/share
+/opt/homebrew/var
+/opt/homebrew/opt
+/opt/homebrew/share/zsh
+/opt/homebrew/share/zsh/site-functions
+/opt/homebrew/var/homebrew
+/opt/homebrew/var/homebrew/linked
+/opt/homebrew/Cellar
+/opt/homebrew/Caskroom
+/opt/homebrew/Frameworks
+==> The Xcode Command Line Tools will be installed.
+
+Press RETURN/ENTER to continue or any other key to abort:
+==> /usr/bin/sudo /usr/bin/install -d -o root -g wheel -m 0755 /opt/homebrew
+==> /usr/bin/sudo /bin/mkdir -p /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
+==> /usr/bin/sudo /bin/chmod ug=rwx /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
+==> /usr/bin/sudo /bin/chmod go-w /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions
+==> /usr/bin/sudo /usr/sbin/chown asakunotomohiro /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
+==> /usr/bin/sudo /usr/bin/chgrp admin /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
+==> /usr/bin/sudo /usr/sbin/chown -R asakunotomohiro:admin /opt/homebrew
+==> Searching online for the Command Line Tools
+==> /usr/bin/sudo /usr/bin/touch /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress
+==> Installing Command Line Tools for Xcode 26.6-26.6
+==> /usr/bin/sudo /usr/sbin/softwareupdate -i Command\ Line\ Tools\ for\ Xcode\ 26.6-26.6
+Software Update Tool
+
+Finding available software
+
+Downloading Command Line Tools for Xcode 26.6
+Downloaded Command Line Tools for Xcode 26.6
+Installing Command Line Tools for Xcode 26.6
+Done with Command Line Tools for Xcode 26.6
+Done.
+==> /usr/bin/sudo /usr/bin/xcode-select --switch /Library/Developer/CommandLineTools
+==> /usr/bin/sudo /bin/rm -f /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress
+==> Downloading and installing Homebrew...
+remote: Enumerating objects: 345029, done.
+remote: Counting objects: 100% (674/674), done.
+remote: Compressing objects: 100% (240/240), done.
+remote: Total 345029 (delta 514), reused 490 (delta 434), pack-reused 344355 (from 5)
+remote: Enumerating objects: 55, done.
+remote: Counting objects: 100% (33/33), done.
+remote: Total 55 (delta 33), reused 33 (delta 33), pack-reused 22 (from 1)
+==> /usr/bin/sudo /bin/mkdir -p /etc/paths.d
+==> /usr/bin/sudo tee /etc/paths.d/homebrew
+/opt/homebrew/bin
+==> /usr/bin/sudo /usr/sbin/chown root:wheel /etc/paths.d/homebrew
+==> /usr/bin/sudo /bin/chmod a+r /etc/paths.d/homebrew
+==> Updating Homebrew...
+==> Downloading https://ghcr.io/v2/homebrew/core/portable-ruby/blobs/sha256:4ba8d535df01e4bf97e6661c3815796fd77364ea2552606e891659133a76f0e1
+################################################################################################################# 100.0%
+==> Pouring portable-ruby-4.0.5_1.arm64_big_sur.bottle.tar.gz
+==> Installation successful!
+
+==> Homebrew has enabled anonymous aggregate formulae and cask analytics.
+Read the analytics documentation (and how to opt-out) here:
+  https://docs.brew.sh/Analytics
+No analytics data has been sent yet (nor will any be during this install run).
+
+==> Homebrew is run entirely by unpaid volunteers. Please consider donating:
+  https://github.com/Homebrew/brew#donations
+
+==> Next steps:
+- Run these commands in your terminal to add Homebrew to your PATH:
+    echo >> /Users/asakunotomohiro/.zprofile
+    echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' >> /Users/asakunotomohiro/.zprofile
+    eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+- Run brew help to get started
+- Further documentation:
+    https://docs.brew.sh
+
+% echo $?
+0
+%
+```
+homebrewインストール完了。  
+
+<a name="nixinstall_homebrewversion"></a>
+以下、Homebrewのバージョン確認。
+```terminal
+% brew --version
+Homebrew 6.0.9
+%
+```
+
+<a name="nixinstall_Letitistryinstallingnixdarwinfirst"></a>
+以下、とりあえずnix-darwinインストールを試す。
+```terminal
+% date; sudo -E nix run nix-darwin -- switch --flake ~/.config/nix#asakunotomohiroMacBook-Pro --show-trace; date
+2026年 7月 8日 水曜日 23時56分52秒 JST
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+evaluation warning: 'vam' attribute is deprecated. Use 'packages' instead in your vim configuration
+warning: Using 'builtins.derivation' to create a derivation named 'options.json' that references the store path '/nix/store/4k79ns9drp02wyvcix81c7nnz4hn8psi-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+fixing permissions on /etc/synthetic.conf...
+setting up /run via /etc/synthetic.conf...
+setting up /Applications/Nix Apps...
+setting up pam...
+applying patches...
+setting up /etc...
+system defaults...
+user defaults...
+2026-07-08 23:58:21.273 defaults[9101:50552] Could not write domain /Users/asakunotomohiro/Library/Containers/com.apple.Safari/Data/Library/Preferences/com.apple.Safari; exiting
+2026年 7月 8日 水曜日 23時58分21秒 JST
+%
+```
+Safariブラウザへの設定反映にターミナル作業の実行権限として、フルアクセスが無いため、失敗した。  
+
+<a name="nixinstall_nixdarwininstall"></a>
+以下、nix-darwinインストール。
+```terminal
+> date; sudo -E nix run nix-darwin -- switch --flake ~/.config/nix#asakunotomohiroMacBook-Pro; echo $?; date
+2026年 7月 9日 木曜日 00時00分09秒 JST
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+evaluation warning: 'vam' attribute is deprecated. Use 'packages' instead in your vim configuration
+warning: Using 'builtins.derivation' to create a derivation named 'options.json' that references the store path '/nix/store/4k79ns9drp02wyvcix81c7nnz4hn8psi-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+setting up /Applications/Nix Apps...
+setting up pam...
+applying patches...
+setting up /etc...
+system defaults...
+user defaults...
+restarting Dock...
+setting up launchd services...
+creating service org.nixos.activate-system
+configuring time...
+configuring networking...
+configuring application firewall...
+configuring power...
+configuring keyboard...
+setting up /Library/Fonts/Nix Fonts...
+setting nvram variables...
+Homebrew bundle...
+Warning: Calling the `--cleanup` switch is deprecated! There is no replacement.
+Fetching mas, visual-studio-code, docker-desktop, firefox, google-chrome, macvim-app, goneovim
+Installing mas
+Installing visual-studio-code
+Installing docker-desktop
+Installing firefox
+Installing google-chrome
+Installing macvim-app
+Installing goneovim
+`brew bundle` complete! 7 Brewfile dependencies now installed.
+Activating home-manager configuration for asakunotomohiro
+Starting Home Manager activation
+Activating checkAppManagementPermission
+Activating checkFilesChanged
+Activating checkLinkTargets
+Activating writeBoundary
+Activating installPackages
+Activating copyApps
+setting up ~/Applications/Home Manager Apps...
+Activating createDirs
+Activating defaultApps
+Activating linkGeneration
+Creating home file links in /Users/asakunotomohiro
+Activating onFilesChange
+Activating setupLaunchAgents
+0	←☆無事に終了。
+2026年 7月 9日 木曜日 00時03分08秒 JST
+>
+```
+
+</details>
+
 MacOSの**Tahoe**を使う場合は、以下の作業をすること。  
 ```terminal
 $ sw_vers	←☆OS情報。
@@ -55,8 +314,7 @@ BuildVersion:		25F80
 $
 ```
 
-
-**以下の手順不要だろう。**
+<details><summary>作業不要だろう。</summary>
 
 <https://mgaebler.me/en/blog/nix-macos-tahoe-btm-blocks-launchdaemons/>  
 システム設定-->一般-->ログイン項目と機能拡張-->アプリのバックグラウンドでのアクティビティ  
@@ -64,7 +322,249 @@ $
 それ以外にも識別できない項目を有効化する必要がある(**shutdown-gpg-agent**ではないもの)。  
 ※それはどれ？  
 
-**ここまでの手順不要だろう。**
+</details>
+
+<a name="all_nixinstallandnixdarwininstallver2"></a>
+<details><summary>nix環境構築(nix-darwinのインストール(Mac)まで)の手順ver2	←☆最新版の手順。</summary>
+
+* 手順目次。  
+  1. [Homebrewインストール](#all_nixinstallandnixdarwininstallver2homebrewinstall)。  `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`  
+  1. [非公式のNix(determinate.systems)インストール](#all_nixinstallandnixdarwininstallver2determinatesystemsinstall)。  `curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install`  
+  1. [Nix-Darwinビルド実施](#all_nixinstallandnixdarwininstallver2nixdarwinrunswitch)。  `sudo -E nix run nix-darwin -- switch --flake ~/.config/nix-darwin#"asakunotomohiroMacBook-Pro";`  
+
+<a name="all_nixinstallandnixdarwininstallver2homebrewinstall"></a>
+以下、Homebrewインストール作業。
+```terminal
+% /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+==> Checking for `sudo` access (which may request your password)...
+Password: 1234
+==> This script will install:
+/opt/homebrew/bin/brew
+/opt/homebrew/share/doc/homebrew
+/opt/homebrew/share/man/man1/brew.1
+/opt/homebrew/share/zsh/site-functions/_brew
+/opt/homebrew/etc/bash_completion.d/brew
+/opt/homebrew
+/etc/paths.d/homebrew
+==> The following new directories will be created:
+/opt/homebrew/bin
+/opt/homebrew/etc
+/opt/homebrew/include
+/opt/homebrew/lib
+/opt/homebrew/sbin
+/opt/homebrew/share
+/opt/homebrew/var
+/opt/homebrew/opt
+/opt/homebrew/share/zsh
+/opt/homebrew/share/zsh/site-functions
+/opt/homebrew/var/homebrew
+/opt/homebrew/var/homebrew/linked
+/opt/homebrew/Cellar
+/opt/homebrew/Caskroom
+/opt/homebrew/Frameworks
+==> The Xcode Command Line Tools will be installed.
+
+Press RETURN/ENTER to continue or any other key to abort:
+==> /usr/bin/sudo /usr/bin/install -d -o root -g wheel -m 0755 /opt/homebrew
+==> /usr/bin/sudo /bin/mkdir -p /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
+==> /usr/bin/sudo /bin/chmod ug=rwx /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
+==> /usr/bin/sudo /bin/chmod go-w /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions
+==> /usr/bin/sudo /usr/sbin/chown asakunotomohiro /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
+==> /usr/bin/sudo /usr/bin/chgrp admin /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
+==> /usr/bin/sudo /usr/sbin/chown -R asakunotomohiro:admin /opt/homebrew
+==> Searching online for the Command Line Tools
+==> /usr/bin/sudo /usr/bin/touch /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress
+==> Installing Command Line Tools for Xcode 26.6-26.6
+==> /usr/bin/sudo /usr/sbin/softwareupdate -i Command\ Line\ Tools\ for\ Xcode\ 26.6-26.6
+Software Update Tool
+
+Finding available software
+
+Downloading Command Line Tools for Xcode 26.6
+Downloaded Command Line Tools for Xcode 26.6
+Installing Command Line Tools for Xcode 26.6
+Done with Command Line Tools for Xcode 26.6
+Done.
+==> /usr/bin/sudo /usr/bin/xcode-select --switch /Library/Developer/CommandLineTools
+==> /usr/bin/sudo /bin/rm -f /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress
+==> Downloading and installing Homebrew...
+remote: Enumerating objects: 352578, done.
+remote: Counting objects: 100% (598/598), done.
+remote: Compressing objects: 100% (301/301), done.
+remote: Total 352578 (delta 413), reused 354 (delta 297), pack-reused 351980 (from 3)
+remote: Enumerating objects: 55, done.
+remote: Counting objects: 100% (33/33), done.
+remote: Total 55 (delta 33), reused 33 (delta 33), pack-reused 22 (from 1)
+==> /usr/bin/sudo /bin/mkdir -p /etc/paths.d
+==> /usr/bin/sudo tee /etc/paths.d/homebrew
+/opt/homebrew/bin
+==> /usr/bin/sudo /usr/sbin/chown root:wheel /etc/paths.d/homebrew
+==> /usr/bin/sudo /bin/chmod a+r /etc/paths.d/homebrew
+==> Updating Homebrew...
+==> Downloading https://ghcr.io/v2/homebrew/core/portable-ruby/blobs/sha256:83a3ff85d83acf0e3dd8105de0fdb01da96b7c0eaf2dfaae2ba6500ec2ae4a64
+###################################################################################################################################### 100.0%
+==> Pouring portable-ruby-4.0.6.arm64_big_sur.bottle.tar.gz
+==> Installation successful!
+
+==> Homebrew has enabled anonymous aggregate formulae and cask analytics.
+Read the analytics documentation (and how to opt-out) here:
+  https://docs.brew.sh/Analytics
+No analytics data has been sent yet (nor will any be during this install run).
+
+==> Homebrew is run entirely by unpaid volunteers. Please consider donating:
+  https://github.com/Homebrew/brew#donations
+
+==> Next steps:
+- Run these commands in your terminal to add Homebrew to your PATH:
+    echo >> /Users/asakunotomohiro/.zprofile
+    echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' >> /Users/asakunotomohiro/.zprofile
+    eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+- Run brew help to get started
+- Further documentation:
+    https://docs.brew.sh
+
+% echo $?
+0
+%
+```
+
+<a name="all_nixinstallandnixdarwininstallver2determinatesystemsinstall"></a>
+以下、非公式のNix(determinate.systems)インストール作業。
+```terminal
+% curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
+info: downloading the Determinate Nix Installer
+ INFO nix-installer v3.21.9
+`nix-installer` needs to run as `root`, attempting to escalate now via `sudo`...
+Password:
+ INFO nix-installer v3.21.9
+ INFO For a more robust Nix installation, use the Determinate package for macOS: https://dtr.mn/determinate-nix
+Nix install plan (v3.21.9)
+Planner: macos (with default settings)
+
+Planned actions:
+* Install Determinate Nixd
+* Create an encrypted APFS volume `Nix Store` for Nix on `disk3` and add it to `/etc/fstab` mounting on `/nix`
+* Extract the bundled Nix (originally from /nix/store/v64zcfjpzna353a13dhz05kxpmis744i-nix-binary-tarball-3.21.9/nix-3.21.9-aarch64-darwin.tar.xz) to `/nix/temp-install-dir`
+* Create a directory tree in `/nix`
+* Synchronize /nix and /nix/var ownership
+* Move the downloaded Nix into `/nix`
+* Synchronize /nix/store ownership
+* Create build users (UID 351-382) and group (GID 350)
+* Configure Time Machine exclusions
+* Setup the default Nix profile
+* Place the Nix configuration in `/etc/nix/nix.conf`
+* Configure the shell profiles
+* Configuring zsh to support using Nix in non-interactive shells
+* Create a `launchctl` plist to put Nix into your PATH
+* Configure the Determinate Nix daemon
+* Remove directory `/nix/temp-install-dir`
+
+
+Proceed? ([Y]es/[n]o/[e]xplain): Y
+ INFO Step: Install Determinate Nixd
+ INFO Step: Create an encrypted APFS volume `Nix Store` for Nix on `disk3` and add it to `/etc/fstab` mounting on `/nix`
+ INFO Step: Provision Nix
+ INFO Step: Create build users (UID 351-382) and group (GID 350)
+ INFO Step: Configure Time Machine exclusions
+ INFO Step: Configure Nix
+ INFO Step: Configuring zsh to support using Nix in non-interactive shells
+ INFO Step: Create a `launchctl` plist to put Nix into your PATH
+ INFO Step: Configure the Determinate Nix daemon
+ INFO Step: Remove directory `/nix/temp-install-dir`
+ INFO Running self test for shell sh
+ INFO Running self test for shell bash
+ INFO Running self test for shell zsh
+Nix was installed successfully!
+To get started using Nix, open a new shell or run `. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh`
+
+%
+% echo $?
+0
+%
+```
+この後、端末再起動。  
+
+<a name="all_nixinstallandnixdarwininstallver2nixdarwinrunswitch"></a>
+以下、Nix-Darwinビルド実施。
+```terminal
+> date; sudo -E nix run nix-darwin -- switch --flake ~/.config/nix-darwin#"asakunotomohiroMacBook-Pro"; echo $?; date
+2026年 8月 1日 土曜日 22時36分20秒 JST
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+evaluation warning: 'vam' attribute is deprecated. Use 'packages' instead in your vim configuration
+warning: Using 'builtins.derivation' to create a derivation named 'options.json' that references the store path '/nix/store/4k79ns9drp02wyvcix81c7nnz4hn8psi-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+warning: Using 'builtins.derivation' to create a derivation named 'hm_nvim' that references the store path '/nix/store/ajxhaz89mbph9qmdmp8har938h9lbccn-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+warning: Using 'builtins.derivation' to create a derivation named 'hm__gvimrc' that references the store path '/nix/store/ajxhaz89mbph9qmdmp8har938h9lbccn-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+warning: Using 'builtins.derivation' to create a derivation named 'hm__vimrc' that references the store path '/nix/store/ajxhaz89mbph9qmdmp8har938h9lbccn-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+warning: Using 'builtins.derivation' to create a derivation named 'hm__zprofile' that references the store path '/nix/store/ajxhaz89mbph9qmdmp8har938h9lbccn-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+warning: Using 'builtins.derivation' to create a derivation named 'hm__zshrc' that references the store path '/nix/store/ajxhaz89mbph9qmdmp8har938h9lbccn-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+setting up /Applications/Nix Apps...
+setting up pam...
+applying patches...
+setting up /etc...
+system defaults...
+user defaults...
+restarting Dock...
+setting up launchd services...
+configuring time...
+configuring networking...
+configuring application firewall...
+configuring power...
+configuring keyboard...
+setting up /Library/Fonts/Nix Fonts...
+setting nvram variables...
+Homebrew bundle...
+Warning: Calling the `--cleanup` switch is deprecated! There is no replacement.
+Using mas
+Using tor
+Using proxychains-ng
+Using docker-desktop
+Using vivaldi
+Using tor-browser
+Using firefox
+Using google-chrome
+Using duckduckgo
+Using chromium
+Using brave-browser
+Using mullvad-browser
+Using macvim-app
+Using neovide-app
+Using standard-notes
+Using bitwarden
+Using box-drive
+Using cryptomator
+Using gpg-suite
+Using izip
+Using libreoffice
+Using keybase
+Using openvpn-connect
+Using protonvpn
+Using tuta-mail
+Using slack
+Using thunderbird
+`brew bundle` complete! 27 Brewfile dependencies now installed.
+copy script executed
+Activating home-manager configuration for asakunotomohiro
+Starting Home Manager activation
+Activating checkAppManagementPermission
+Activating checkFilesChanged
+Activating checkLinkTargets
+Activating writeBoundary
+Activating installPackages
+Activating copyApps
+setting up ~/Applications/Home Manager Apps...
+Activating createDirs
+Activating linkGeneration
+Creating home file links in /Users/asakunotomohiro
+Activating onFilesChange
+Activating setupLaunchAgents
+0
+2026年 8月 1日 土曜日 22時36分37秒 JST
+>
+```
+成功したぞ。  
+
+</details>
 
 <details><summary>インストール作業失敗(全般)。</summary>
 
@@ -921,7 +1421,7 @@ disk3s7 was already unmounted
 Volume Nix Store on Nix Store mounted
 Encrypting with the new "Disk" crypto user on disk3s7
 The new "Disk" user will be the only one who has initial access to disk3s7
-The new APFS crypto user UUID will be 04D0577C-D82A-4161-BBE7-9B42D77A78F3
+The new APFS crypto user UUID will be BEFB95E2-84F2-4FC1-9C33-674C145AAE2A
 Encryption has likely completed due to AES hardware; see "diskutil apfs list"
 Volume Nix Store on disk3s7 force-unmounted
 
@@ -1472,79 +1972,70 @@ total 0
 drwxr-x---+ 85 asakunotomohiro  staff   2.7K  6月  7 15:53 asakunotomohiro/
 drwxrwxrwt  11 root             wheel   352B  6月  7 12:17 Shared/
 $ diskutil apfs list
-APFS Containers (3 found)
+APFS Containers (1 found)
 |
-+-- Container disk3 B4FA7A0B-15BB-4854-887B-4A06470E432D
++-- Container disk1 496E2E65-7B5A-478B-90CE-8D292591ECFE
     ====================================================
-    APFS Container Reference:     disk3
-    Size (Capacity Ceiling):      3996329328640 B (4.0 TB)
-    Capacity In Use By Volumes:   1081614450688 B (1.1 TB) (27.1% used)
-    Capacity Not Allocated:       2914714877952 B (2.9 TB) (72.9% free)
+    APFS Container Reference:     disk1
+    Size (Capacity Ceiling):      1500518756352 B (1.5 TB)
+    Capacity In Use By Volumes:   742330638336 B (742.3 GB) (49.5% used)
+    Capacity Not Allocated:       758188118016 B (758.2 GB) (50.5% free)
     |
-    +-< Physical Store disk0s2 BB887416-7C1C-41C3-B62C-01F740F242D7
+    +-< Physical Store disk0s2 B097261B-387B-4EB4-931F-35A418046527
     |   -----------------------------------------------------------
     |   APFS Physical Store Disk:   disk0s2
-    |   Size:                       3996329328640 B (4.0 TB)
+    |   Size:                       1500518756352 B (1.5 TB)
     |
-    +-> Volume disk3s1 EEAC5ECB-E73C-4D0D-9DB3-41484DB1C6D2
+    +-> Volume disk1s1 45283D4E-5F31-4B13-B699-8B41B0A343C0
     |   ---------------------------------------------------
-    |   APFS Volume Disk (Role):   disk3s1 (Data)
+    |   APFS Volume Disk (Role):   disk1s1 (Data)
     |   Name:                      Macintosh HD - Data (Case-insensitive)
     |   Mount Point:               /System/Volumes/Data
-    |   Capacity Consumed:         1058103193600 B (1.1 TB)
+    |   Capacity Consumed:         725162426368 B (725.2 GB)
     |   Sealed:                    No
     |   FileVault:                 Yes (Unlocked)
     |
-    +-> Volume disk3s3 B900D5FC-3CEE-480B-A1CB-0FC25576BB86
+    +-> Volume disk1s2 D469FB6B-BBAF-486C-A684-ED4882C5A183
     |   ---------------------------------------------------
-    |   APFS Volume Disk (Role):   disk3s3 (System)
-    |   Name:                      Macintosh HD (Case-insensitive)
+    |   APFS Volume Disk (Role):   disk1s2 (Preboot)
+    |   Name:                      Preboot (Case-insensitive)
+    |   Mount Point:               /System/Volumes/Preboot
+    |   Capacity Consumed:         3524313088 B (3.5 GB)
+    |   Sealed:                    No
+    |   FileVault:                 No
+    |
+    +-> Volume disk1s3 25910CC6-C67F-4334-96BB-A322DAE43DD4
+    |   ---------------------------------------------------
+    |   APFS Volume Disk (Role):   disk1s3 (Recovery)
+    |   Name:                      Recovery (Case-insensitive)
     |   Mount Point:               Not Mounted
-    |   Capacity Consumed:         12565028864 B (12.6 GB)
-    |   Sealed:                    Yes
+    |   Capacity Consumed:         1146765312 B (1.1 GB)
+    |   Sealed:                    No
+    |   FileVault:                 No
+    |
+    +-> Volume disk1s4 1EF9FBF2-78E8-4CDE-B687-05C021B699D3
+    |   ---------------------------------------------------
+    |   APFS Volume Disk (Role):   disk1s4 (System)
+    |   Name:                      Macintosh HD (Case-insensitive)
+    |   Mount Point:               /System/Volumes/Update/mnt1
+    |   Capacity Consumed:         12179259392 B (12.2 GB)
+    |   Sealed:                    Broken
     |   FileVault:                 Yes (Unlocked)
     |   Encrypted:                 No
     |   |
-    |   Snapshot:                  100489EA-6E0D-4B61-88DB-23BCEF0DCA1A
-    |   Snapshot Disk:             disk3s3s1
+    |   Snapshot:                  254C1F71-8C73-4522-80F3-B3299243B5CC
+    |   Snapshot Disk:             disk1s4s1
     |   Snapshot Mount Point:      /
     |   Snapshot Sealed:           Yes
     |
-    +-> Volume disk3s4 A6F73791-AD71-4288-849A-5B2840964044
-    |   ---------------------------------------------------
-    |   APFS Volume Disk (Role):   disk3s4 (Preboot)
-    |   Name:                      Preboot (Case-insensitive)
-    |   Mount Point:               /System/Volumes/Preboot
-    |   Capacity Consumed:         9091317760 B (9.1 GB)
-    |   Sealed:                    No
-    |   FileVault:                 No
-    |
-    +-> Volume disk3s5 77F8927F-F07A-4DDB-AFAB-1FD25A90452D
-    |   ---------------------------------------------------
-    |   APFS Volume Disk (Role):   disk3s5 (Recovery)
-    |   Name:                      Recovery (Case-insensitive)
-    |   Mount Point:               Not Mounted
-    |   Capacity Consumed:         1307967488 B (1.3 GB)
-    |   Sealed:                    No
-    |   FileVault:                 No
-    |
-    +-> Volume disk3s6 DB175933-F2E6-42FC-B1AF-516F5C19D315
-    |   ---------------------------------------------------
-    |   APFS Volume Disk (Role):   disk3s6 (VM)
-    |   Name:                      VM (Case-insensitive)
-    |   Mount Point:               /System/Volumes/VM
-    |   Capacity Consumed:         20480 B (20.5 KB)
-    |   Sealed:                    No
-    |   FileVault:                 No
-    |
-    +-> Volume disk3s7 04D0577C-D82A-4161-BBE7-9B42D77A78F3
+    +-> Volume disk1s6 89893317-BFB0-4898-9EA8-09980A89E920
         ---------------------------------------------------
-        APFS Volume Disk (Role):   disk3s7 (No specific role)
-        Name:                      Nix Store (Case-insensitive)
-        Mount Point:               /nix
-        Capacity Consumed:         32768 B (32.8 KB)
+        APFS Volume Disk (Role):   disk1s6 (VM)
+        Name:                      VM (Case-insensitive)
+        Mount Point:               /System/Volumes/VM
+        Capacity Consumed:         20480 B (20.5 KB)
         Sealed:                    No
-        FileVault:                 Yes (Unlocked)
+        FileVault:                 No
 $ diskutil apfs list | grep nix
 (standard input):69:        Name:                      Nix Store (Case-insensitive)
 (standard input):70:        Mount Point:               /nix
@@ -1552,7 +2043,7 @@ $ diskutil apfs deleteVolume disk3s7
 Started APFS operation
 Deleting APFS Volume from its APFS Container
 Unmounting disk3s7
-Erasing any xART session referenced by 04D0577C-D82A-4161-BBE7-9B42D77A78F3
+Erasing any xART session referenced by BEFB95E2-84F2-4FC1-9C33-674C145AAE2A
 Deleting Volume
 Removing any Preboot and Recovery Directories
 Finished APFS operation
@@ -1828,6 +2319,281 @@ copying path '/nix/store/h7wdlg8glf70h0y97apnwblbvrc3cwhl-stdenv-darwin' from 'h
 %
 ```
 
+<details><summary>一般ユーザアカウントでのMac端末管理(第1弾)。</summary>
+
+以下、作業。
+```terminal
+> nix run home-manager -- switch --flake .#mascot --show-trace
+warning: Using 'builtins.derivation' to create a derivation named 'options.json' that references the store path '/nix/store/4k79ns9drp02wyvcix81c7nnz4hn8psi-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+Home Managerの有効化を開始しました
+checkLinkTargets を有効化しています
+writeBoundary を有効化しています
+applySystemDefaults を有効化しています
+Applying macOS user defaults...
+Done applying user /usr/bin/defaults.
+checkAppManagementPermission を有効化しています
+checkFilesChanged を有効化しています
+installPackages を有効化しています
+installing 'home-manager-path'
+building '/nix/store/c22kjqm8ks58sybhs4yw79r01dvl9b4c-user-environment.drv'...
+copyApps を有効化しています
+setting up ~/Applications/Home Manager Apps...
+createDirs を有効化しています
+createScreenshotDir を有効化しています
+Creating screenshot directory...
+Screenshots directory created: /Users/mascot/Documents/Screenshots
+linkGeneration を有効化しています
+ホームファイルのリンクを /Users/mascot に作っています
+onFilesChange を有効化しています
+setupLaunchAgents を有効化しています
+
+未読のお知らせが213件あります。
+"home-manager news"コマンドで確認できます。
+
+> echo $?
+0
+>
+```
+
+</details>
+
+<details><summary>一般ユーザアカウントでのMac端末管理失敗(第1弾)。</summary>
+
+以下、作業。
+```terminal
+> nix run home-manager -- switch --flake .#mascot
+warning: creating lock file "/Users/Shared/_config／nix：(私の環境構築例)git管理版20260715/home.mascot/flake.lock": 
+• Added input 'home-manager':
+    'github:nix-community/home-manager/3ee51fb' (2026-05-23)
+• Added input 'home-manager/nixpkgs':
+    follows 'nixpkgs'
+• Added input 'nix-darwin':
+    'github:nix-darwin/nix-darwin/ebec37a' (2026-02-26)
+• Added input 'nix-darwin/nixpkgs':
+    follows 'nixpkgs'
+• Added input 'nixpkgs':
+    'github:NixOS/nixpkgs/b6018f8' (2026-06-30)
+error:
+       … while updating the lock file of flake 'path:/Users/Shared/_config%EF%BC%8Fnix%EF%BC%9A%28%E7%A7%81%E3%81%AE%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E4%BE%8B%29git%E7%AE%A1%E7%90%86%E7%89%8820260715/home.mascot'
+
+       error: opening file "/Users/Shared/_config／nix：(私の環境構築例)git管理版20260715/home.mascot/flake.lock": Permission denied
+>
+```
+原因は、利用可能なディレクトリ範囲を超えているため。  
+mascotユーザであるため、"/Users/Shared"は参照不可能になる。  
+
+</details>
+
+<details><summary>一般ユーザアカウントでのMac端末管理(第2弾)。</summary>
+
+以下、作業。
+```terminal
+Last login: Wed Jul 22 16:10:21 on console
+> nix --version	←☆なぜ、認識しないのか？
+zsh: command not found: nix
+> . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh	←☆毎回読み込みが必要なのはなぜ？
+>
+> cd /Users/mascot/Documents/home.mascot
+> date; nix run home-manager -- switch --flake .#mascot; echo $?; date
+2026年 7月22日 水曜日 16時20分51秒 JST
+warning: Using 'builtins.derivation' to create a derivation named 'options.json' that references the store path '/nix/store/4k79ns9drp02wyvcix81c7nnz4hn8psi-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+evaluation warning: `programs.zsh.initExtraFirst` is deprecated, use `programs.zsh.initContent` with `lib.mkBefore` instead.
+
+                    Example: programs.zsh.initContent = lib.mkBefore "your content here";
+Home Managerの有効化を開始しました
+checkLinkTargets を有効化しています
+writeBoundary を有効化しています
+applySystemDefaults を有効化しています
+Applying macOS user defaults...
+Done applying user /usr/bin/defaults.
+checkAppManagementPermission を有効化しています
+checkFilesChanged を有効化しています
+configureDock を有効化しています
+adding /System/Applications/Utilities/Terminal.app
+Notice: adding item at /System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app rather than /Applications/Safari.app
+adding /System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app
+adding /Applications/Nix Apps/Vivaldi.app
+adding /Applications/Mullvad Browser.app
+adding /Applications/DuckDuckGo.app
+adding /Applications/Firefox.app
+adding /Applications/Brave Browser.app
+adding /Applications/Slack.app
+adding /Applications/Thunderbird.app
+adding /Applications/MacVim.app
+No matching processes belonging to you were found
+installPackages を有効化しています
+installing 'home-manager-path'
+building '/nix/store/6bxxnn071f4g59g56krrxbzcrw8yqkn6-user-environment.drv'...
+copyApps を有効化しています
+setting up ~/Applications/Home Manager Apps...
+createDirs を有効化しています
+linkGeneration を有効化しています
+ホームファイルのリンクを /Users/mascot に作っています
+onFilesChange を有効化しています
+setDarwinDefaults を有効化しています
+setupLaunchAgents を有効化しています
+
+未読のお知らせが213件あります。
+"home-manager news"コマンドで確認できます。
+
+0
+2026年 7月22日 水曜日 16時24分54秒 JST
+>
+```
+
+</details>
+
+<details><summary>愚痴</summary>
+
+DuckDuckGoブラウザをNix環境を使わず、**手動でインストール実施した**。  
+その後、flake.nixを再ビルドしたのだが、DuckDuckGoブラウザは削除されなかった(管理外だから削除されると思ったのだが？)。  
+
+Vivaldiブラウザは、Nix環境を使い、一般ユーザ権限でインストールした。  
+しかし、ライセンス内容が独自であるため、Vivaldiブラウザのバージョン固定で管理することになり、最新版を取得できない。  
+それを考えれば手動インストールが適切な管理かもしれない。  
+※他の人は一般ユーザでNix環境をどのように管理しているのだろうか。  
+
+</details>
+
+以下、一般ユーザ権限で素直にインストールができない場合、管理者権限のユーザアカウントでインストールしてもらうのが吉。
+```terminal
+$ whereis nix
+nix:
+$ which nix
+nix not found
+$
+$ unset __ETC_PROFILE_NIX_SOURCED	←☆nix環境のインストールに失敗した場合に、実行する。
+$ . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh	←☆nix環境のインストールに失敗した場合に、実行する。
+$ nix --version
+nix (Determinate Nix 3.21.5) 2.34.8
+$ whereis nix
+nix: /nix/var/nix/profiles/default/bin/nix
+$ which nix
+/nix/var/nix/profiles/default/bin/nix
+$ nix eval nixpkgs#vivaldi.meta.license	←☆ライセンス状況の確認("Unfree"の場合、一般ユーザ権限では通常インストールできない)。
+{ deprecated = false; free = false; fullName = "Unfree"; licenseType = "simple"; redistributable = false; shortName = "unfree"; }
+$
+$
+```
+※"vivaldi.meta.license"の`meta`は、vivaldiブラウザのメタ情報のこと。  
+そして、メタ情報からライセンス情報を取得しているという意味になる。  
+
+<details><summary>ライセンス確認失敗。</summary>
+
+```terminal
+$ nix eval nixpkgs#iZip.meta.license	←☆ライセンス確認失敗。
+error: flake 'flake:nixpkgs' does not provide attribute 'packages.aarch64-darwin.iZip.meta.license', 'defaultPackage.aarch64-darwin.iZip.meta.license', 'legacyPackages.aarch64-darwin.iZip.meta.license' or 'iZip.meta.license'
+       Did you mean one of bip, clip, crip, drip or flip?
+$ nix eval nixpkgs#izip.meta.license	←☆ライセンス確認失敗。
+error: flake 'flake:nixpkgs' does not provide attribute 'packages.aarch64-darwin.izip.meta.license', 'defaultPackage.aarch64-darwin.izip.meta.license', 'legacyPackages.aarch64-darwin.izip.meta.license' or 'izip.meta.license'
+       Did you mean one of gzip, lzip, pzip, rzip or szip?
+$ nix search nixpkgs izip	←☆NixにiZipがあるか検索する(結局どれが該当品かわからない)。
+* legacyPackages.aarch64-darwin.haskellPackages.semialign-indexed (1.2)
+  SemialignWithIndex, i.e. izipWith and ialignWith
+
+* legacyPackages.aarch64-darwin.minizip (1.3.2)
+  Compression library implementing the deflate compression method found in gzip and PKZIP
+
+* legacyPackages.aarch64-darwin.haskellPackages.semialign-optics (1.2)
+  SemialignWithIndex, i.e. izipWith and ialignWith
+
+* legacyPackages.aarch64-darwin.minizip-ng-compat (4.2.1)
+  Fork of the popular zip manipulation library found in the zlib distribution
+
+* legacyPackages.aarch64-darwin.minizip-ng (4.2.1)
+  Fork of the popular zip manipulation library found in the zlib distribution
+Found 5 matching packages out of 109802.
+$ brew cat	←☆これで調べられる？
+Usage: brew cat [--formula] [--cask] formula|cask [...]
+
+Display the source of a formula or cask.
+
+      --formula, --formulae        Treat all named arguments as formulae.
+      --cask, --casks              Treat all named arguments as casks.
+  -d, --debug                      Display any debugging information.
+  -q, --quiet                      Make some output more quiet.
+  -v, --verbose                    Make some output more verbose.
+  -h, --help                       Show this message.
+
+Error: Invalid usage: This command requires at least 1 formula or cask argument.
+$ brew cat izip	←☆中身を出したところで、ライセンスがないため、意味がない。
+{
+  "full_token": "izip",
+  "old_tokens": [
+
+  ],
+  "tap": "homebrew/cask",
+  "name": [
+    "iZip"
+  ],
+  "desc": "App to manage ZIP, ZIPX, RAR, TAR, 7ZIP and other compressed files",
+  "homepage": "https://www.izip.com/",
+  "url": "https://www.izip.com/izip.dmg",
+  "url_specs": {
+  },
+  "version": "4.9.51",
+  "installed": null,
+  "installed_time": null,
+  "bundle_version": null,
+  "bundle_short_version": null,
+  "outdated": false,
+  "sha256": "no_check",
+  "artifacts": [
+    {
+      "app": [
+        "iZip.app"
+      ]
+    },
+    {
+      "zap": [
+        {
+          "trash": "~/Library/Preferences/com.codeius.izip.plist"
+        }
+      ]
+    }
+  ],
+  "caveats": null,
+  "depends_on": {
+  },
+  "conflicts_with": null,
+  "container": null,
+  "auto_updates": null,
+  "deprecated": false,
+  "deprecation_date": null,
+  "deprecation_reason": null,
+  "disabled": false,
+  "disable_date": null,
+  "disable_reason": null,
+  "tap_git_head": "082bf22e64fe2f6cb41f730ea774181c39f1e94d",
+  "languages": [
+
+  ],
+  "ruby_source_path": "Casks/i/izip.rb",
+  "ruby_source_checksum": {
+    "sha256": "60c6d2b31a18a9e695eb96e78b257d5a75d8d6117ad07ce842ef273cc3911b9a"
+  },
+  "variations": {
+  }
+}%
+$
+$ brew info izip	←☆Homebrewではあるんだが、Nixではどうすれば検索できる？
+==> izip ✔ (iZip): 26.07 (auto_updates)
+App to manage ZIP, ZIPX, RAR, TAR, 7ZIP and other compressed files
+https://www.izip.com/
+Installed (as dependency)
+/opt/homebrew/Caskroom/izip/4.9.51 (11.9MB)
+From: https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/i/izip.rb
+==> Requirements
+Required: macOS >= 13 ✔
+==> Artifacts
+iZip.app (App)
+==> Downloading https://formulae.brew.sh/api/cask/izip.json
+==> Analytics
+install: 16 (30 days), 73 (90 days), 402 (365 days)
+$
+```
+
+</details>
 
 
 <a name="nixTutorialAdhocshell"></a>
@@ -2402,7 +3168,7 @@ $ cat -n flake.nix
     36	  {
     37	    # Build darwin flake using:
     38	    # $ darwin-rebuild build --flake .#simple
-    39	    darwinConfigurations."simple" = nix-darwin.lib.darwinSystem {
+    39	    darwinConfigurations."simple" = nix-darwin.lib.darwinSystem {	←☆"simple"を以下のsedコマンドで書き換える。
     40	      modules = [ configuration ];
     41	    };
     42	  };
@@ -2411,58 +3177,8 @@ $
 $ scutil --get LocalHostName	←☆端末名の確認。
 asakunotomohironoMacBook-Pro
 $ sed -i '' "s/simple/$(scutil --get LocalHostName)/" flake.nix	←☆用意された名前から端末名に書き換える。
-$ cat -n 仮想環境/_config／nix：\(私の環境構築例\)/flake.nix	←☆ファイル内容を大幅に書き換え済み。
-     1	{
-     2		description = "My macOS";
-     3	
-     4		inputs = {
-     5			nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-     6			#nix-darwin.url = "github:nix-darwin/nix-darwin/master";
-     7			#nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
-     8	
-     9			nix-darwin = {
-    10				url = "github:nix-darwin/nix-darwin";
-    11				inputs.nixpkgs.follows = "nixpkgs";
-    12			};
-    13	
-    14			home-manager = {
-    15				url = "github:nix-community/home-manager";
-    16				inputs.nixpkgs.follows = "nixpkgs";
-    17			};
-    18		};
-    19	
-    20		outputs = inputs@{
-    21					self,
-    22					nix-darwin,
-    23					nixpkgs,
-    24					home-manager,
-    25				}:
-    26		{
-    27		# 私専用のMac用構成定義
-    28	#	darwinConfigurations."asakunotomohiroのMacBook Pro" = nix-darwin.lib.darwinSystem {
-    29		darwinConfigurations."asakunotomohironoMacBook-Pro" = nix-darwin.lib.darwinSystem {
-    30			# 各モジュール(外部ファイル)内で、このflakeのinputsを自由に使えるようにする記述。
-    31			specialArgs = {
-    32					inherit inputs;
-    33				};
-    34	
-    35			modules = [
-    36				# 1. 端末のメイン設計図(ここから"modules/"の各種設定が呼び出される)。
-    37				./hosts/macbook.nix
-    38	
-    39				# 2. home-managerをnix-darwinのシステムの一部として組み込むためのプラグイン。
-    40				home-manager.darwinModules.home-manager
-    41				{
-    42					# システム全体のパッケージと、ユーザー個人のパッケージを綺麗に調和させる設定。
-    43					home-manager.useGlobalPkgs = true;
-    44					home-manager.useUserPackages = true;
-    45	
-    46					# 一般ユーザー名に対して、個人の設定ファイルを紐付ける。
-    47					home-manager.users.asakunotomohiro = import ./home/home.nix;
-    48				}
-    49			];
-    50		};
-    51	};}
+$ cat -n 仮想環境/_config／nix：\(私の環境構築例\)/flake.nix
+		ファイル内容を大幅に書き換え済みであるため、中身省略。
 $
 ```
 ※他のファイルは、直接参照すること。  
@@ -2593,7 +3309,7 @@ asakunotomohiro
 $ nix run nix-darwin -- switch --flake ~/.config/nix-darwin
 /nix/store/8ngv02wsh1kq67sl31ni08k24v2w52z4-darwin-rebuild/bin/darwin-rebuild: system activation must now be run as root
 $ sudo nix run nix-darwin -- switch --flake ~/.config/nix-darwin
-Password:
+Password: 1234
 warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
 building the system configuration...
 error: Determinate detected, aborting activation
@@ -2984,8 +3700,11 @@ Activating setupLaunchAgents
 そして、大事を取って端末再起動した。  
 
 再起動後に設定が反映されているか確認したのだが、スクリーンセーバや画面施錠の時間指定が反映されていなかった。  
-TODO: また、設定可能なはずの設定値がエラー扱いになるのはなぜなのだろうか(調べる)。  
+※原因は、MacOSのセキュリティが上がり、手動のみで変更するしかないようだ(シェルやAutomatorでのやり方もありそうだが・・・)。  
 
+それとは別に、以下のコマンドを実行することで、**home-manager**コマンドを使えるようになる。  
+	`. "/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh"`  
+毎回実行する必要があるため、**.zprofile**に書き込んでおくのが吉。  
 
 
 <a name="nixFlakes"></a>
