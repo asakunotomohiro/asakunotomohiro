@@ -487,7 +487,58 @@ To get started using Nix, open a new shell or run `. /nix/var/nix/profiles/defau
 <a name="all_nixinstallandnixdarwininstallver2nixdarwinrunswitch"></a>
 以下、Nix-Darwinビルド実施。
 ```terminal
+% . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+% nix --version
+nix (Determinate Nix 3.21.9) 2.34.8
+% date
+2026年 8月 1日 土曜日 21時49分05秒 JST
+% date; sudo -E nix run nix-darwin -- switch --flake .#tesuto20260705noMacBook-Pro; echo $?; date
+2026年 8月 1日 土曜日 21時51分23秒 JST
+Password:
+warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+warning: creating lock file "/Users/asakunotomohiro/Downloads/_config／nix：(私の環境構築例)git管理版20260801/flake.lock":
+• Added input 'home-manager':
+    'github:nix-community/home-manager/3ee51fb' (2026-05-23)
+• Added input 'home-manager/nixpkgs':
+    follows 'nixpkgs'
+• Added input 'nix-darwin':
+    'github:nix-darwin/nix-darwin/ebec37a' (2026-02-26)
+• Added input 'nix-darwin/nixpkgs':
+    follows 'nixpkgs'
+• Added input 'nixpkgs':
+    'github:NixOS/nixpkgs/b6018f8' (2026-06-30)
+• Added input 'nixvim':
+    'github:nix-community/nixvim/a19efae' (2026-07-31)
+• Added input 'nixvim/flake-parts':
+    'github:hercules-ci/flake-parts/17c9d6c' (2026-07-01)
+• Added input 'nixvim/flake-parts/nixpkgs-lib':
+    follows 'nixvim/nixpkgs'
+• Added input 'nixvim/nixpkgs':
+    follows 'nixpkgs'
+• Added input 'nixvim/systems':
+    'github:nix-systems/default/c29398b' (2026-03-25)
+evaluation warning: 'vam' attribute is deprecated. Use 'packages' instead in your vim configuration
+warning: Using 'builtins.derivation' to create a derivation named 'options.json' that references the store path '/nix/store/4k79ns9drp02wyvcix81c7nnz4hn8psi-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+warning: Using 'builtins.derivation' to create a derivation named 'hm_nvim' that references the store path '/nix/store/l7wc6f39hmz3i42hb312kx7pzhha5fff-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+warning: Using 'builtins.derivation' to create a derivation named 'hm__gvimrc' that references the store path '/nix/store/l7wc6f39hmz3i42hb312kx7pzhha5fff-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+warning: Using 'builtins.derivation' to create a derivation named 'hm__vimrc' that references the store path '/nix/store/l7wc6f39hmz3i42hb312kx7pzhha5fff-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+warning: Using 'builtins.derivation' to create a derivation named 'hm__zprofile' that references the store path '/nix/store/l7wc6f39hmz3i42hb312kx7pzhha5fff-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+warning: Using 'builtins.derivation' to create a derivation named 'hm__zshrc' that references the store path '/nix/store/l7wc6f39hmz3i42hb312kx7pzhha5fff-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+fixing permissions on /etc/synthetic.conf...
+setting up /run via /etc/synthetic.conf...
+setting up /Applications/Nix Apps...
+setting up pam...
+applying patches...
+setting up /etc...
+system defaults...
+user defaults...
+2026-08-01 21:54:30.529 defaults[2665:19542] Could not write domain /Users/asakunotomohiro/Library/Containers/com.apple.Safari/Data/Library/Preferences/com.apple.Safari; exiting
+1
+2026年 8月 1日 土曜日 21時54分30秒 JST
+%
 ```
+ターミナルをフルアクセス許可にしていないのが原因だった。  
 
 </details>
 
