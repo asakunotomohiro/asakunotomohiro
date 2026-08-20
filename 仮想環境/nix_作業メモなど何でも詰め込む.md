@@ -487,17 +487,17 @@ To get started using Nix, open a new shell or run `. /nix/var/nix/profiles/defau
 <a name="all_nixinstallandnixdarwininstallver2nixdarwinrunswitch"></a>
 以下、Nix-Darwinビルド実施。
 ```terminal
-> date; sudo -E nix run nix-darwin -- switch --flake .#asakunotomohiro20260705noMacBook-Pro; echo $?; date
-2026年 8月 1日 土曜日 22時23分45秒 JST
+> date; sudo -E nix run nix-darwin -- switch --flake ~/.config/nix-darwin#"asakunotomohiroMacBook-Pro"; echo $?; date
+2026年 8月 1日 土曜日 22時36分20秒 JST
 warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
 building the system configuration...
 evaluation warning: 'vam' attribute is deprecated. Use 'packages' instead in your vim configuration
 warning: Using 'builtins.derivation' to create a derivation named 'options.json' that references the store path '/nix/store/4k79ns9drp02wyvcix81c7nnz4hn8psi-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
-warning: Using 'builtins.derivation' to create a derivation named 'hm_nvim' that references the store path '/nix/store/l7wc6f39hmz3i42hb312kx7pzhha5fff-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
-warning: Using 'builtins.derivation' to create a derivation named 'hm__gvimrc' that references the store path '/nix/store/l7wc6f39hmz3i42hb312kx7pzhha5fff-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
-warning: Using 'builtins.derivation' to create a derivation named 'hm__vimrc' that references the store path '/nix/store/l7wc6f39hmz3i42hb312kx7pzhha5fff-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
-warning: Using 'builtins.derivation' to create a derivation named 'hm__zprofile' that references the store path '/nix/store/l7wc6f39hmz3i42hb312kx7pzhha5fff-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
-warning: Using 'builtins.derivation' to create a derivation named 'hm__zshrc' that references the store path '/nix/store/l7wc6f39hmz3i42hb312kx7pzhha5fff-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+warning: Using 'builtins.derivation' to create a derivation named 'hm_nvim' that references the store path '/nix/store/ajxhaz89mbph9qmdmp8har938h9lbccn-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+warning: Using 'builtins.derivation' to create a derivation named 'hm__gvimrc' that references the store path '/nix/store/ajxhaz89mbph9qmdmp8har938h9lbccn-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+warning: Using 'builtins.derivation' to create a derivation named 'hm__vimrc' that references the store path '/nix/store/ajxhaz89mbph9qmdmp8har938h9lbccn-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+warning: Using 'builtins.derivation' to create a derivation named 'hm__zprofile' that references the store path '/nix/store/ajxhaz89mbph9qmdmp8har938h9lbccn-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
+warning: Using 'builtins.derivation' to create a derivation named 'hm__zshrc' that references the store path '/nix/store/ajxhaz89mbph9qmdmp8har938h9lbccn-source' without a proper context. The resulting derivation will not have a correct store reference, so this is unreliable and may stop working in the future.
 setting up /Applications/Nix Apps...
 setting up pam...
 applying patches...
@@ -515,42 +515,54 @@ setting up /Library/Fonts/Nix Fonts...
 setting nvram variables...
 Homebrew bundle...
 Warning: Calling the `--cleanup` switch is deprecated! There is no replacement.
-Fetching mas, tor, proxychains-ng, docker-desktop, vivaldi, tor-browser, firefox, google-chrome, duckduckgo, chromium, brave-browser, mullvad-browser, macvim-app, neovide-app, standard-notes, bitwarden, box-drive, cryptomator, gpg-suite, izip, libreoffice, keybase, openvpn-connect, protonvpn, tuta-mail, slack, thunderbird
-Installing mas
-Installing tor
-Installing proxychains-ng
-Installing docker-desktop
-Installing vivaldi
-Installing tor-browser
-Installing firefox
-Installing google-chrome
-Installing duckduckgo
-Installing chromium
-Installing brave-browser
-Installing mullvad-browser
-Installing macvim-app
-Installing neovide-app
-Installing standard-notes
-Installing bitwarden
-Installing box-drive
-Installing cryptomator
-Installing gpg-suite
-Installing izip
-Installing libreoffice
-Installing keybase
-Installing openvpn-connect
-Installing protonvpn
-Installing tuta-mail
-Installing slack
-Installing thunderbird
+Using mas
+Using tor
+Using proxychains-ng
+Using docker-desktop
+Using vivaldi
+Using tor-browser
+Using firefox
+Using google-chrome
+Using duckduckgo
+Using chromium
+Using brave-browser
+Using mullvad-browser
+Using macvim-app
+Using neovide-app
+Using standard-notes
+Using bitwarden
+Using box-drive
+Using cryptomator
+Using gpg-suite
+Using izip
+Using libreoffice
+Using keybase
+Using openvpn-connect
+Using protonvpn
+Using tuta-mail
+Using slack
+Using thunderbird
 `brew bundle` complete! 27 Brewfile dependencies now installed.
 copy script executed
-cp: cannot create directory '/Users/Shared/memo/home.main': No such file or directory
-1
-2026年 8月 1日 土曜日 22時30分22秒 JST
+Activating home-manager configuration for asakunotomohiro
+Starting Home Manager activation
+Activating checkAppManagementPermission
+Activating checkFilesChanged
+Activating checkLinkTargets
+Activating writeBoundary
+Activating installPackages
+Activating copyApps
+setting up ~/Applications/Home Manager Apps...
+Activating createDirs
+Activating linkGeneration
+Creating home file links in /Users/asakunotomohiro
+Activating onFilesChange
+Activating setupLaunchAgents
+0
+2026年 8月 1日 土曜日 22時36分37秒 JST
 >
 ```
-ファイルが存在しないぞ。  
+成功したぞ。  
 
 </details>
 
