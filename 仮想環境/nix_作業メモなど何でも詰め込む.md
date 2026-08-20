@@ -487,10 +487,8 @@ To get started using Nix, open a new shell or run `. /nix/var/nix/profiles/defau
 <a name="all_nixinstallandnixdarwininstallver2nixdarwinrunswitch"></a>
 以下、Nix-Darwinビルド実施。
 ```terminal
-> . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
-> 
 > date; sudo -E nix run nix-darwin -- switch --flake .#asakunotomohiro20260705noMacBook-Pro; echo $?; date
-2026年 8月 1日 土曜日 21時57分01秒 JST
+2026年 8月 1日 土曜日 22時23分45秒 JST
 warning: $HOME ('/Users/asakunotomohiro') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
 building the system configuration...
 evaluation warning: 'vam' attribute is deprecated. Use 'packages' instead in your vim configuration
@@ -508,7 +506,6 @@ system defaults...
 user defaults...
 restarting Dock...
 setting up launchd services...
-creating service org.nixos.activate-system
 configuring time...
 configuring networking...
 configuring application firewall...
@@ -519,53 +516,41 @@ setting nvram variables...
 Homebrew bundle...
 Warning: Calling the `--cleanup` switch is deprecated! There is no replacement.
 Fetching mas, tor, proxychains-ng, docker-desktop, vivaldi, tor-browser, firefox, google-chrome, duckduckgo, chromium, brave-browser, mullvad-browser, macvim-app, neovide-app, standard-notes, bitwarden, box-drive, cryptomator, gpg-suite, izip, libreoffice, keybase, openvpn-connect, protonvpn, tuta-mail, slack, thunderbird
-Fetching: mas, tor, proxychains-ng, docker-desktop, vivaldi, tor-browser, firefox, google-chrome, duckduckgo, chromium, brave-browser, mullvad-browser, macvim-app, neovide-app, standard-notes, bitwarden, box-drive, cryptomator, gpg-suite, izip, libreoffice, keybase, openvpn-connect, protonvpn, tuta-mail, slack, thunderbird
-✔︎ Bottle Manifest mas (7.0.0)
-✔︎ Bottle mas (7.0.0)
-✔︎ Bottle Manifest tor (0.4.9.11)
-✔︎ Bottle tor (0.4.9.11)
-✔︎ Bottle Manifest proxychains-ng (4.17)
-✔︎ Bottle proxychains-ng (4.17)
-✔︎ Cask vivaldi (8.1.4087.61)
-✔︎ Cask tor-browser (15.0.19)
-✔︎ Cask firefox (153.0.1)
-✔︎ Cask google-chrome (151.0.7922.72)
-✔︎ Cask brave-browser (1.93.129.0)
-✔︎ Cask macvim-app (183,9.2.321)
-✔︎ Cask neovide-app (0.16.2)
-✔︎ Cask standard-notes (3.201.21)
-✔︎ Cask cryptomator (1.19.3)
-✔︎ Cask gpg-suite (2023.3)
-✔︎ Cask izip (26.07)
-✔︎ Cask slack (4.51.180)
-✔︎ Cask keybase (6.6.3,20260603142618,f60f2ff97e)
-✔︎ Cask duckduckgo (1.200.1,772)
-✘ Cask tuta-mail (355.260720.0)
-Error: Download failed on Cask 'tuta-mail' with message: Download failed: https://app.tuta.com/desktop/tutanota-desktop-mac.dmg
-curl: (92) HTTP/2 stream 1 was not closed cleanly: CANCEL (err 8)
-✔︎ Cask libreoffice (26.2.5)
-✔︎ Cask thunderbird (153.0.1)
-✔︎ Cask chromium (latest)
-✘ Cask mullvad-browser (15.0.19)
-Error: Download failed on Cask 'mullvad-browser' with message: Download failed: https://cdn.mullvad.net/browser/15.0.19/mullvad-browser-macos-15.0.19.dmg
-curl: (92) HTTP/2 stream 1 was not closed cleanly: PROTOCOL_ERROR (err 1)
-✘ Cask protonvpn (6.5.1)
-Error: Download failed on Cask 'protonvpn' with message: Download failed: https://vpn.protondownload.com/download/macos/6.5.1/ProtonVPN_mac_v6.5.1.dmg
-curl: (18) Transferred a partial file
-✘ Cask openvpn-connect (3.8.2,6009)
-Error: Download failed on Cask 'openvpn-connect' with message: Download failed: https://swupdate.openvpn.net/downloads/connect/openvpn-connect-3.8.2.6009_signed.dmg
-curl: (18) Transferred a partial file
-✘ Cask box-drive (2.53.219)
-Error: Download failed on Cask 'box-drive' with message: Download failed: https://e3.boxcdn.net/desktop/releases/mac/BoxDrive-2.53.219.pkg
-curl: (18) Transferred a partial file
-✔︎ Cask docker-desktop (4.84.0,234817)
-✔︎ Cask bitwarden (2026.7.0)
-`brew bundle` failed! Failed to fetch mas, tor, proxychains-ng, docker-desktop, vivaldi, tor-browser, firefox, google-chrome, duckduckgo, chromium, brave-browser, mullvad-browser, macvim-app, neovide-app, standard-notes, bitwarden, box-drive, cryptomator, gpg-suite, izip, libreoffice, keybase, openvpn-connect, protonvpn, tuta-mail, slack, thunderbird
+Installing mas
+Installing tor
+Installing proxychains-ng
+Installing docker-desktop
+Installing vivaldi
+Installing tor-browser
+Installing firefox
+Installing google-chrome
+Installing duckduckgo
+Installing chromium
+Installing brave-browser
+Installing mullvad-browser
+Installing macvim-app
+Installing neovide-app
+Installing standard-notes
+Installing bitwarden
+Installing box-drive
+Installing cryptomator
+Installing gpg-suite
+Installing izip
+Installing libreoffice
+Installing keybase
+Installing openvpn-connect
+Installing protonvpn
+Installing tuta-mail
+Installing slack
+Installing thunderbird
+`brew bundle` complete! 27 Brewfile dependencies now installed.
+copy script executed
+cp: cannot create directory '/Users/Shared/memo/home.main': No such file or directory
 1
-2026年 8月 1日 土曜日 22時02分22秒 JST
-> 
+2026年 8月 1日 土曜日 22時30分22秒 JST
+>
 ```
-Homebrewでのダウンロードに時間が掛かってしまい、タイムアウトしたのだろう。  
+ファイルが存在しないぞ。  
 
 </details>
 
