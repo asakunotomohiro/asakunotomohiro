@@ -149,15 +149,15 @@ brew install --cask cyberghost-vpn
 brew install --cask expressvpn
 brew install --cask private-internet-access
 brew install --cask privadovpn
-☆brew install --cask keybase
-☆brew install --cask openvpn-connect
-☆brew install --cask proton-mail-bridge
-☆brew install --cask proton-meet
-☆brew install --cask protonvpn
-☆brew install --cask tuta-mail
-☆brew install --cask slack
-☆brew install --cask thunderbird
-☆brew install --cask windows-app
+brew install --cask keybase
+brew install --cask openvpn-connect
+brew install --cask proton-mail-bridge
+brew install --cask proton-meet
+brew install --cask protonvpn
+brew install --cask tuta-mail
+brew install --cask slack
+brew install --cask thunderbird
+brew install --cask windows-app
 brew install --cask youtube-to-mp3
 
 ○ゲーム。
@@ -180,10 +180,10 @@ pCloud Drive.app
 ☆brew install --cask yubico-yubikey-manager	←☆disabled扱い。
 old_Kindle.app
 
-○インストール非推奨(いずれインストール不可になる)。
+○インストール非推奨。
 ☆brew install --cask goneovim	←☆非推奨扱い。
 ☆brew install --cask qmk-toolbox	←☆非推奨扱い(なぜ？)。
-☆brew install --cask librewolf	←☆非推奨扱い(Mac向けのポリシーとして仕方ない)。
+☆brew install --cask librewolf	←☆非推奨扱い(なぜ？)。
 
 ○インストール再考。
 Microsoft To Do.app

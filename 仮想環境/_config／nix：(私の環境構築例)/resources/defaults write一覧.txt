@@ -1,0 +1,246 @@
+* リスクのある設定
+  * Loginwindow 系の設定はログイン不能になる可能性あり
+  * com.apple.universalaccess はシステム安定性に影響
+
+false==0
+true==1
+
+
+* Dock 関連 (com.apple.dock)
+#	defaults write com.apple.dock autohide -bool YES	Dock を自動的に隠す
+defaults write com.apple.dock autohide -bool false	# Dock を自動的に隠す
+#	defaults write com.apple.dock autohide-delay -float 0	自動非表示の遅延時間（秒）
+#	defaults write com.apple.dock autohide-time-modifier -float 0.5	自動非表示のアニメーション速度
+defaults write com.apple.dock mru-spaces -bool false	# スペースを最近使った順に並べない
+#不要？	defaults write com.apple.dock persistent-apps -array	Dock のアプリリストをクリア
+defaults write com.apple.dock show-recents -bool false	# 最近使ったアプリを表示しない
+defaults write com.apple.dock tilesize -int 74	# アイコンサイズ（ピクセル）
+#defaults write com.apple.dock orientation -string bottom	Dock の位置（bottom/left/right）
+#defaults write com.apple.dock mineffect -string sail	最小化エフェクト（genie/scale/sail）
+#defaults write com.apple.dock minimize-to-application -bool YES	ウィンドウをアプリアイコンへ最小化
+#defaults write com.apple.dock show-process-indicators -bool NO	アプリインジケーターを表示しない
+#defaults write com.apple.dock launchanim -bool YES	アプリ起動アニメーション
+#defaults write com.apple.dock springlock-show-all -bool NO	スプリングロードロック表示
+defaults write com.apple.dock wvous-bl-corner -int 13	# 左下ホットコーナー(0:なし)
+defaults write com.apple.dock wvous-br-corner -int 1	# 右下ホットコーナー(1も反応ないが？)
+defaults write com.apple.dock wvous-tl-corner -int 0	# 左上ホットコーナー
+defaults write com.apple.dock wvous-tr-corner -int 0	# 右上ホットコーナー
+killall Dock	← 変更を即座に反映させるための必須コマンド
+
+
+
+
+
+
+
+
+
+* Finder 関連 (com.apple.finder)
+#defaults write com.apple.finder AppleShowAllFiles -bool YES	隠しファイルを表示
+#defaults write com.apple.finder AppleShowAllExtensions -bool YES	すべての拡張子を表示
+#defaults write com.apple.finder FXEnableExtensionChangeWarning -bool NO	拡張子変更時の警告を無効
+defaults write com.apple.finder FXPreferredViewStyle -string Nlsv	# デフォルト表示（icnv:アイコン, Nlsv:リスト, Flwv:ギャラリー, Mac:カラム）
+#defaults write com.apple.finder FXDefaultSearchScope -string SCcf	検索範囲（SCcf:現在のフォルダ）
+defaults write com.apple.finder NewWindowTarget -string PfDe	# 新規ウィンドウ表示先
+defaults write com.apple.finder ShowPathbar -bool true	# パスバーを表示
+defaults write com.apple.finder ShowStatusBar -bool true	# ステータスバーを表示
+defaults write com.apple.finder ShowMountedServersOnDesktop -bool true	# サーバーをデスクトップに表示
+#defaults write com.apple.finder WarnOnEmptyTrash -bool YES	ゴミ箱空にする前警告
+#defaults write com.apple.finder CreateDesktop -bool NO	デスクトップにアイコンを表示しない
+defaults write com.apple.finder ShowHardDrivesOnDesktop -bool false	# ハードディスクをデスクトップに表示しない
+#defaults write com.apple.finder ExternalVolumesOnDesktop -bool YES	外部ボリュームを表示
+#defaults write com.apple.finder CleanUpDesktop -bool NO	デスクトップ整理
+#defaults write com.apple.finder _FXShowPosixPathInTitle -bool YES	タイトルバーに絶対パスを表示
+#defaults write com.apple.finder QuitMenuItem -bool YES	Cmd+Q で Finder を終了可能
+#defaults write com.apple.finder FXDefaultFolderCreationDate -date 2026-07-31	フォルダ作成日時デフォルト
+defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool TRUE	# ネットワーク共有でのブラウジング高速化	←☆実施。
+	# https://support.apple.com/ja-jp/102064
+killall Finder	← 変更を即座に反映させるための必須コマンド
+
+
+
+
+
+
+
+
+
+* 全般・グローバル設定 (NSGlobalDomain または -g)
+defaults write NSGlobalDomain AppleShowScrollBars -string Always	# スクロールバ表示（WhenScrolling/Always/Never）
+#defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool YES	保存ダイアログを展開
+#defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode2 -bool YES	保存ダイアログ2展開
+#defaults write NSGlobalDomain PMPrintingExpandedStateForPrint -bool YES	印刷パネル展開
+#defaults write NSGlobalDomain PMPrintingExpandedStateForPrint2 -bool YES	印刷パネル2展開
+defaults write NSGlobalDomain AppleMeasurementUnits -string Centimeters	# 測定単位（Centimeters/Inches）
+defaults write NSGlobalDomain AppleMetricUnits -bool true	# メートル法を使用
+defaults write NSGlobalDomain AppleTemperatureUnit -string Celsius	# 温度単位（Celsius/Fahrenheit）
+#変更する必要はあるが、GUIからでいいだろう。	defaults write NSGlobalDomain AppleLanguages -array ja-JP	優先言語（日本語）
+#変更する必要はあるが、GUIからでいいだろう。	defaults write NSGlobalDomain AppleLocale -string ja_JP.utf8	ロケール設定
+#defaults write NSGlobalDomain AppleICUForce24HourTime -bool YES	24時間表示
+defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false	# iCloud 保存しない
+defaults write NSGlobalDomain AppleKeyboardUIMode -int 2	# キーボードナビゲーション
+defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false	# 押し続け機能を無効(TODO [ ] 要検証)
+defaults write NSGlobalDomain InitialKeyRepeat -int 30	# キーリピート開始までの遅延
+defaults write NSGlobalDomain KeyRepeat -int 5	# キーリピート速度
+defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool ture	# 自動大文字開始を無効(TODO [ ] 要検証)
+defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool ture	# 自動ダッシュ置換を無効(TODO [ ] 要検証)
+defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool ture	# 自動ピリオド置換を無効(TODO [ ] 要検証)
+defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool ture	# 自動引用符を無効(TODO [ ] 要検証)
+defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool ture	# 自動スペル修正を無効(TODO [ ] 要検証)
+defaults write NSGlobalDomain NSAutomaticInlinePredictionEnabled -bool ture	# インライン予測を無効(TODO [ ] 要検証)
+#defaults write NSGlobalDomain NSTableViewDefaultSizeMode -int 2	テーブルビューサイズ
+#defaults write NSGlobalDomain NSScrollAnimationEnabled -bool YES	スクロールアニメーション
+defaults write NSGlobalDomain AppleScrollerPagingBehavior -bool true	# スクロールバークリック動作	←☆実施。
+#defaults write NSGlobalDomain NSWindowResizeTime -float 0.01	ウィンドウリサイズ速度
+#defaults write NSGlobalDomain NSTextShowsControlCharacters -bool YES	制御文字表示
+#defaults write NSGlobalDomain WebKitDeveloperExtras -bool YES	WebKit デベロッパーツール
+#defaults write NSGlobalDomain _HIHideMenuBar -bool NO	メニューバー表示
+
+
+
+
+
+
+
+
+
+* 時計・メニューバー関連 (com.apple.menuextra.clock, com.apple.controlcenter)
+#defaults write com.apple.controlcenter Battery -int 18	バッテリーアイコン表示
+#defaults write com.apple.controlcenter BatteryShowPercentage -bool YES	バッテリー残量％表示
+#defaults write com.apple.controlcenter Bluetooth -int 16	Bluetooth アイコン表示
+#defaults write com.apple.controlcenter WiFi -int 18	Wi-Fi アイコン表示
+#defaults write com.apple.controlcenter Sound -int 18	サウンドアイコン表示
+#defaults write com.apple.controlcenter Clock -int 18	時計アイコン表示
+#defaults write com.apple.controlcenter NowPlaying -int 18	ミュージックコントロール表示
+#defaults write com.apple.controlcenter UserSwitcher -int 18	ユーザー切替表示
+#defaults write com.apple.controlcenter KeyboardBrightness -int 18	画面明るさアイコン表示
+defaults write com.apple.menuextra.clock IsAnalog -bool false	# デジタル時計表示
+defaults write com.apple.menuextra.clock Show24Hour -bool true	# 24時間表示
+#defaults write com.apple.menuextra.clock ShowSeconds -bool YES	秒表示
+#defaults write com.apple.menuextra.clock ShowDayOfMonth -bool YES	日付表示
+defaults write com.apple.menuextra.clock ShowDayOfWeek -bool true	# 曜日表示
+#defaults write com.apple.menuextra.clock FlashDateSeparators -bool NO	コロン点滅無効
+#defaults write com.apple.menuextra.clock DateOptions -int 4	日時表示オプション
+
+
+
+
+
+
+
+
+
+* スクリーンショット・スクリーンセーバー (com.apple.screencapture, com.apple.screensaver)
+  * スクリーンショット (com.apple.screencapture)
+#defaults write com.apple.screencapture location -string "/Users/YOUR_NAME/Desktop"	保存先パス
+#defaults write com.apple.screencapture type -string png	保存形式（png/jpg/tiff/pdf/heic）
+#defaults write com.apple.screencapture disable-shadow -bool YES	影を付けず保存
+#defaults write com.apple.screencapture include-date -bool YES	ファイル名に日付を含める
+#defaults write com.apple.screencapture target-display -int 0	保存先ディスプレイ
+  * スクリーンセーバー (com.apple.screensaver)
+#defaults write com.apple.screensaver askForPassword -bool YES	起動時パスワード要求
+#defaults write com.apple.screensaver askForPasswordDelay -int 0	パスワード要求までの遅延（秒）
+#defaults write com.apple.screensaver moduleDict -dict moduleName "flurry" path "/System/Library/Frameworks/ScreenSaver.framework/Versions/A/Resources/Flurry.saver" type 1	セーバー設定
+
+
+
+
+
+
+
+
+
+* ログイン画面・セキュリティ (com.apple.loginwindow)
+#defaults write com.apple.loginwindow DisableConsoleAccess -bool YES	Console アクセス無効
+#defaults write com.apple.loginwindow SHOWFULLNAME -bool YES	フルネームでログイン
+#defaults write com.apple.loginwindow GuestEnabled -bool NO	ゲストログイン禁止
+#defaults write com.apple.loginwindow PowerOffDisabledWhileLoggedIn -bool NO	電源オフボタン有効
+#defaults write com.apple.loginwindow RestartDisabled -bool NO	再起動ボタン有効
+#defaults write com.apple.loginwindow ShutdownDisabled -bool NO	シャットダウンボタン有効
+#defaults write com.apple.loginwindow SleepDisabled -bool NO	スリープボタン有効
+#defaults write com.apple.loginwindow LoginwindowText -string "Copyright © Apple Inc."	ログイン画面文言
+
+
+
+
+
+
+
+
+* トラックパッド・マウス(com.apple.AppleMultitouchTrackpad, com.apple.AppleMultitouchMouse, .GlobalPreferences)
+  * トラックパッド (com.apple.AppleMultitouchTrackpad / .GlobalPreferences)
+defaults write com.apple.AppleMultitouchTrackpad TrackpadThreeFingerDrag -bool false	# 3本指ドラッグ有効
+defaults write com.apple.AppleMultitouchTrackpad Clicking -bool false	# タップでクリック有効
+defaults write com.apple.AppleMultitouchTrackpad TrackpadRightClick -bool true	# 副ボタンクリック有効
+defaults write .GlobalPreferences com.apple.trackpad.forceClick -bool true	# Force Touch 有効
+defaults write .GlobalPreferences com.apple.trackpad.scaling -float 0.875	# 軌道速度（0-1）
+#defaults write .GlobalPreferences com.apple.swipescrolldirection -bool YES	ナチュラルスクロール
+defaults write com.apple.AppleMultitouchTrackpad TrackpadPinch -bool true	# ピンチジェスチャ
+defaults write com.apple.AppleMultitouchTrackpad TrackpadRotate -bool true	# 2本指回転
+defaults write com.apple.AppleMultitouchTrackpad TrackpadTwoFingerDoubleTapGesture -bool true	# スマートズーム
+defaults write com.apple.AppleMultitouchTrackpad TrackpadFourFingerHorizSwipeGesture -int 2	# 4本指水平スワイプ
+defaults write com.apple.AppleMultitouchTrackpad TrackpadTwoFingerFromRightEdgeSwipeGesture -int 3	# 右端スワイプ
+defaults write com.apple.AppleMultitouchTrackpad FirstClickThreshold -int 1	# クリック感度1段階
+defaults write com.apple.AppleMultitouchTrackpad SecondClickThreshold -int 1	# クリック感度2段階
+  * マウス (com.apple.AppleMultitouchMouse / .GlobalPreferences)
+defaults write com.apple.AppleMultitouchMouse MouseButtonMode -string OneButton	# マウスボタンモード
+#defaults write .GlobalPreferences com.apple.mouse.scaling -float 2.0	マウス追跡速度
+#defaults write .GlobalPreferences com.apple.mouse.tapBehavior -int 1	タップ行为
+#defaults write .GlobalPreferences MouseAcceleration -float 0.5	マウス加速度
+
+
+
+
+
+
+
+* アクセシビリティ・ユニバーサルアクセス (com.apple.universalaccess)
+#defaults write com.apple.universalaccess reduceTransparency -bool YES	透明度削減
+#defaults write com.apple.universalaccess closeViewSleepEnabled -bool YES	ディスプレイスリープ
+#defaults write com.apple.universalaccess highContrastMode -bool YES	高コントラストモード
+defaults write com.apple.universalaccess mouseDriverCursorSize -float 2.5	# カーソルサイズ	←☆実施(2.8にしたほうがいい？)。
+#defaults write com.apple.universalaccess sightDisabled -bool NO	視覚障害者機能
+#defaults write com.apple.universalaccess hearingDisabled -bool NO	聴覚障害者機能
+#defaults write com.apple.universalaccess motorDisabled -bool NO	運動障害者機能
+#defaults write com.apple.universalaccess cognitiveDisabled -bool NO	認知障害者機能
+#defaults write com.apple.universalaccess mousePreferences -dict	マウス設定辞書
+#defaults write com.apple.universalaccess accessibilityPreferences -dict	アクセシビリティ設定
+
+
+
+
+
+
+
+
+
+
+* カメラ・計算機など個別アプリ設定
+#defaults write com.apple.camera CAMUserPreferenceCaptureEncodingBehavior -int 0	カメラエンコーディング
+#defaults write com.apple.camera CAMUserPreferenceCaptureEncodingBehaviorSource -int 1	エンコーダーソース
+#defaults write com.apple.calculateframework currencyCacheRefreshDate -string "2026-07-17"	通貨キャッシュ更新日
+defaults write com.apple.calculator LCDStringValueKey -int 571	# 表示桁数
+defaults write com.apple.calculator ViewDefaultsKey -string 基本	# 表示モード（基本/科学）(TODO [ ] 要検証)
+
+
+
+
+
+
+
+
+
+* iCloud・iWork・その他 Apple サービス
+#defaults write com.apple.cloudd CKPerBootTasks -array-delete ThrottleReset	クラウド起動タスク削除(TODO [ ] 要検証)
+#defaults write com.apple.cloudpaird MagicCloudPairingAccessoryEncryptionPreferences -int 1	ペアリング暗号化設定(TODO [ ] 要検証)
+#defaults write com.apple.commerce InAppReviewEnabled -bool NO	インアプリレビュー無効
+#defaults write com.apple.commerce AutoUpdateStartedTimestamp -date 2026-01-01	自動更新タイムスタンプ
+
+
+
+
+
+
+
+
+

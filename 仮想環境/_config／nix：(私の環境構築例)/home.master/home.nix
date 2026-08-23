@@ -1,14 +1,53 @@
 { config, lib, pkgs, ... }:
 
+let
+
+  nvimConfig = config.lib.file.mkOutOfStoreSymlink
+			"${config.home.homeDirectory}/.config/nix-darwin/home.master/presentConfig/nvimDir";
+#			./presentConfig/nvim;	←これを実行した場合、"/nix/store/〜"にコピーされるため、相対Pathは利用不可。
+#			 ※このリンク作成では、"home-manager generations"のrollbackでは戻らない。
+
+  zprofileConfig = config.lib.file.mkOutOfStoreSymlink
+			"${config.home.homeDirectory}/.config/nix-darwin/home.master/presentConfig/_zprofile";
+#			./presentConfig/_vimrc;	←これを実行した場合、"/nix/store/〜"にコピーされるため、相対Pathは利用不可。
+#			 ※このリンク作成では、"home-manager generations"のrollbackでは戻らない。
+
+  zshrcConfig = config.lib.file.mkOutOfStoreSymlink
+			"${config.home.homeDirectory}/.config/nix-darwin/home.master/presentConfig/_zshrc";
+#			./presentConfig/_zshrc;	←これを実行した場合、"/nix/store/〜"にコピーされるため、相対Pathは利用不可。
+#			 ※このリンク作成では、"home-manager generations"のrollbackでは戻らない。
+
+  vimrcConfig = config.lib.file.mkOutOfStoreSymlink
+			"${config.home.homeDirectory}/.config/nix-darwin/home.master/presentConfig/_vimrc";
+#			./presentConfig/_vimrc;	←これを実行した場合、"/nix/store/〜"にコピーされるため、相対Pathは利用不可。
+#			 ※このリンク作成では、"home-manager generations"のrollbackでは戻らない。
+
+  gvimrcConfig = config.lib.file.mkOutOfStoreSymlink
+			"${config.home.homeDirectory}/.config/nix-darwin/home.master/presentConfig/_gvimrc";
+#			./presentConfig/_gvimrc;	←これを実行した場合、"/nix/store/〜"にコピーされるため、相対Pathは利用不可。
+#			 ※このリンク作成では、"home-manager generations"のrollbackでは戻らない。
+
+  gitconfigConfig = config.lib.file.mkOutOfStoreSymlink
+			"${config.home.homeDirectory}/.config/nix-darwin/home.master/presentConfig/_gitconfig";
+##			./presentConfig/_gitconfig;	←これを実行した場合、"/nix/store/〜"にコピーされるため、相対Pathは利用不可。
+#			 ※このリンク作成では、"home-manager generations"のrollbackでは戻らない。
+
+  ignoreConfig = config.lib.file.mkOutOfStoreSymlink
+			"${config.home.homeDirectory}/.config/nix-darwin/home.master/presentConfig/_gitignore_global";
+##			./presentConfig/_gitignore_global;	←これを実行した場合、"/nix/store/〜"にコピーされるため、相対Pathは利用不可。
+#			 ※このリンク作成では、"home-manager generations"のrollbackでは戻らない。
+
+in
 {
-	home.username = "asakunotomohiro";	#	←☆名前設定。
-	home.homeDirectory = "/Users/asakunotomohiro";	#	←☆名前設定。
+	home.username = "asakunotomohiro";
+	home.homeDirectory = "/Users/asakunotomohiro";
 	home.stateVersion = "25.11";
 	imports = [
 #		./git.nix
-#		./zsh.nix
+		./zsh.nix
 #		./macvim.nix
-#		./nvim.nix
+		./nvim.nix
+#		./nixVim.nix　←私にはまだ早かった。
 #		./tmux.nix
 #err		/Users/Shared/nix-common/common-packages.nix	# 管理者権限が作成した共通ファイル。
 	];
@@ -17,58 +56,72 @@
 	home.activation.createDirs =
 		lib.hm.dag.entryAfter [ "writeBoundary" ] ''
 			mkdir -p ~/Documents/screenShots
-			mkdir -p ~/.config/home-manager/
+#			mkdir -p ~/.config/home-manager/
+			mkdir -p ~/.config/nix-darwin/
 			mkdir -p ~/.config/git/
 			mkdir -p ~/.config/shell/
 #			mkdir -p ~/.config/ssh/
+			mkdir -p ~/.ssh/
+			mkdir -p ~/.config/neovide/
+			mkdir -p ~/.config/nvim/
+
+			mkdir -p ~/.vim/pack/minpac/opt
+			mkdir -p ~/.vim/after/ftplugin
+			mkdir -p ~/.vim/colors
+			mkdir -p ~/.vim/compiler
+			mkdir -p ~/.vim/doc
+			mkdir -p ~/.vim/ftdetect
+			mkdir -p ~/.vim/ftplugin
+			mkdir -p ~/.vim/indent
+			mkdir -p ~/.vim/keymap
+			mkdir -p ~/.vim/plugin
+			mkdir -p ~/.vim/syntax
+
 			mkdir -p ~/.vim_backup/undofile/
 			mkdir -p ~/.vim_backup/sessions/
+
 #			mkdir -p /Users/Shared/nix-common
 		'';
 
-	home.file = {
-#		".zshrc".source = "./presentConfig/_zshrc";	# 現行のzsh設定ファイルを使い回す。
-#		".zshrc".source = "./home.master/presentConfig/_zshrc";	# 現行のzsh設定ファイルを使い回す。
-		# ※リンクファイル扱いではないため、作り直す必要がある。
-		".zshrc".source = ./presentConfig/_zshrc;	# 現行のzsh設定ファイルを使い回す。
-	};
 
-#	# 共有ディレクトリにあるcommon-packages.nixへのリンクを共有ディレクトリのhome-common内に配置する。
-#	home.file."/Users/Shared/nix-common/common-packages.nix".source = ../modules/common-packages.nix;
-#	#	一般ユーザは、このファイルを変更できない(編集権限がないため)。
+	home.file.".zprofile".source = zprofileConfig;
+#		config.lib.file.mkOutOfStoreSymlink
+#			"${config.home.homeDirectory}/.config/nix-darwin/home.master/presentConfig/_zprofile";
+##			./presentConfig/_zprofile;	←これを実行した場合、"/nix/store/〜"にコピーされるため、相対Pathは利用不可。
 
-	# 当ユーザだけが使う追加パッケージ
-#	home.packages = with pkgs; [
-#		ruby
-#	];
+			# ※このリンク作成では、"home-manager generations"のrollbackでは戻らない。
+#		読み込み順位。
+#			1. .zshenv
+#			      ↓
+#			2. .zprofile
+#			      ↓
+#			3. .zshrc
+#			      ↓
+#			4. .zlogin
 
-	# アクセシビリティは、Nixでの管理が不可能なようだ(理由は、Appleによるセキュリティ強化だと思う)。
-#err	home.activation.cursorSize =
-#err		config.lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-#err			# アクセシビリティは、rootから変更できない設定であるため、個人ユーザで実行した。
-#err			$DRY_RUN_CMD defaults write com.apple.universalaccess mouseDriverCursorSize -int 3
-#err	'';
-# ---
-#err	home.activation.cursorSize = ''
-#err		$DRY_RUN_CMD defaults write com.apple.universalaccess mouseDriverCursorSize -int 3
-#err	'';
-# ---
-#err	home.activation.cursorSize =
-#err		# カーソルのサイズを設定(デフォルト1)。
-#err		#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.defaults.universalaccess.mouseDriverCursorSize
-#err		lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-#err		run defaults write com.apple.universalaccess mouseDriverCursorSize -float 2.8	# 2.5以上3以下が望ましい。
-#err	'';
-	# 透明度を無効
-	#	https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.defaults.universalaccess.reduceTransparency
-#	system.defaults.universalaccess.reduceTransparency = true;
-#	universalaccess.reduceTransparency = true;
-#err	home.activation.reduceTransparency =
-#err		lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-#err		run defaults write com.apple.universalaccess reduceTransparency -bool true
-#err	'';
-# ---
-#err	system.defaults = {
-#err		universalaccess.mouseDriverCursorSize = 3;
-#err	};
+	home.file.".zshrc".source = zshrcConfig;
+#		config.lib.file.mkOutOfStoreSymlink
+#			"${config.home.homeDirectory}/.config/nix-darwin/home.master/presentConfig/_zshrc";
+##			./presentConfig/_zshrc;	←これを実行した場合、"/nix/store/〜"にコピーされるため、相対Pathは利用不可。
+##			 ※このリンク作成では、"home-manager generations"のrollbackでは戻らない。
+
+	home.file.".config/nvim".source = nvimConfig;
+
+	home.file.".vimrc".source = vimrcConfig;
+#		config.lib.file.mkOutOfStoreSymlink
+#			"${config.home.homeDirectory}/.config/nix-darwin/home.master/presentConfig/_vimrc";
+##			./presentConfig/_vimrc;	←これを実行した場合、"/nix/store/〜"にコピーされるため、相対Pathは利用不可。
+
+	home.file.".gvimrc".source = gvimrcConfig;
+#		config.lib.file.mkOutOfStoreSymlink
+#			"${config.home.homeDirectory}/.config/nix-darwin/home.master/presentConfig/_gvimrc";
+##			./presentConfig/_gvimrc;	←これを実行した場合、"/nix/store/〜"にコピーされるため、相対Pathは利用不可。
+
+	home.file.".gitconfig".source = gitconfigConfig;
+#		config.lib.file.mkOutOfStoreSymlink
+#			"${config.home.homeDirectory}/.config/nix-darwin/home.master/presentConfig/_gitconfig";
+
+	home.file.".config/git/ignore".source = ignoreConfig;
+#		config.lib.file.mkOutOfStoreSymlink
+#			"${config.home.homeDirectory}/.config/nix-darwin/home.master/presentConfig/_gitignore_global";
 }
