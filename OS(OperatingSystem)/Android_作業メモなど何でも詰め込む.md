@@ -46,6 +46,10 @@
     テキストエディタ  
   * [AquaMozc](#softwareAquamozcrimtitan)  
     IME。  
+  * [FUTO Keyboard](#softwareFUTOkeyboard)  
+    IME。  
+  * [threema](#softwareThreemagmbh)  
+    メッセンジャ。  
 
 
 <a id="android8peratingSystem"></a>
@@ -237,8 +241,11 @@ $
 
 * 既存のアプリ一覧。  
   * IME  
-    * [AquaMozc for Titan](https://play.google.com/store/apps/details?id=jp.gr.aqua.mozc.titan)  
+    * [~~AquaMozc for Titan~~](https://play.google.com/store/apps/details?id=jp.gr.aqua.mozc.titan)  
     * [ATOK(買い切り版)](https://play.google.com/store/apps/details?id=com.justsystems.atokmobile.service)  
+      現在配布が終わっており、サブスクリプションのみになっている(2026年でサブスク契約継続中)。  
+    * [FUTO Keyboard](https://play.google.com/store/apps/details?id=org.futo.inputmethod.latin.playstore)  
+    * [FUTO Voice Input](https://play.google.com/store/apps/details?id=org.futo.voiceinput)  
   * エディタ  
     * [QuickEditプロ](https://play.google.com/store/apps/details?id=com.rhmsoft.edit.pro)  
     * [Jota+](https://play.google.com/store/apps/details?id=jp.sblo.pandora.jota.plus)  
@@ -250,28 +257,40 @@ $
     * [Orbot(暗号化)](https://play.google.com/store/apps/details?id=org.torproject.android)  
     * [Signal(チャット)](https://play.google.com/store/apps/details?id=org.thoughtcrime.securesms)  
     * [Telegram(チャット)](https://play.google.com/store/apps/details?id=org.telegram.messenger)  
-      [whatsApp](https://www.whatsapp.com)より貧弱な暗号通信。  
+      [whatsApp](https://play.google.com/store/apps/details?id=com.whatsapp)より貧弱な暗号通信(だが、[whatsApp](https://www.whatsapp.com/legal/privacy-policy)とは違い個人情報収集はしない)。  
+      [WeChat](https://play.google.com/store/apps/details?id=com.tencent.mm)は[中国産](https://www.wechat.com/)であるため、論外。  
+      [カカオトーク](https://play.google.com/store/apps/details?id=com.kakao.talk)も[韓国産](https://www.kakaocorp.com/page/?lang=ENG)であるため、論外。  
+    * [Zoho Mail](https://play.google.com/store/apps/details?id=com.zoho.mail)  
     * [AOL(メールソフト)](https://play.google.com/store/apps/details?id=com.aol.mobile.aolapp)  
       個人情報ダダ漏れのサービス。  
     * [GitHub(ソースコード管理)](https://play.google.com/store/apps/details?id=com.github.android)  
+    * [Box](https://play.google.com/store/apps/details?id=com.box.android)  
+    * [pCloud](https://play.google.com/store/apps/details?id=com.pcloud.pcloud)  
   * 生活補助  
-    * [To Do](https://play.google.com/store/apps/details?id=com.microsoft.todos)  
-    * [Toggle Track](https://play.google.com/store/apps/details?id=com.toggl.giskard)  
+    * [~~To Do~~](https://play.google.com/store/apps/details?id=com.microsoft.todos)  
+      現在使っていない(2026年)。  
+    * [Toggl Track](https://play.google.com/store/apps/details?id=com.toggl.giskard)  
     * [ループ習慣トラッカー](https://play.google.com/store/apps/details?id=org.isoron.uhabits)  
     * [Y!天気](https://play.google.com/store/apps/details?id=jp.co.yahoo.android.weather.type1)  
     * [スマートアラーム](https://play.google.com/store/apps/details?id=jp.tanyu.SmartAlarm)  
     * [Starbucks](https://play.google.com/store/apps/details?id=com.starbucks.jp)  
+      アプリ起動すらできない([2026年](./README.md#grapheneoperatingsystemQuestions))。  
     * [Kindle](https://play.google.com/store/apps/details?id=com.amazon.kindle)  
+      辞書をダウンロードできない([2026年](./README.md#grapheneoperatingsystemQuestions))。  
     * [cryptomator](https://play.google.com/store/apps/details?id=org.cryptomator)  
     * [passwordkeeper](https://play.google.com/store/apps/details?id=com.blackberry.passwordkeeper)  
+      2022年に完全[配布終了](https://www.blackberry.com/en/secure-communications/support/smartphones-tablets-applications)。  
     * [Google Book](https://play.google.com/store/apps/details?id=com.google.android.apps.books)  
     * [Google レンズ](https://play.google.com/store/apps/details?id=com.google.ar.lens)  
     * [Google 翻訳](https://play.google.com/store/apps/details?id=com.google.android.apps.translate)  
   * SNS  
+    SNS全体で使わない生活になってきた(アプリはインストールしたままだが・・・)。  
     * [Reddit](https://play.google.com/store/apps/details?id=com.reddit.frontpage)  
     * [Slack](https://play.google.com/store/apps/details?id=com.Slack)  
+    * [Discord](https://play.google.com/store/apps/details?id=com.discord)  
     * [Twitter](https://play.google.com/store/apps/details?id=com.twitter.android)  
     * [Instagram](https://play.google.com/store/apps/details?id=com.instagram.android)  
+    * [mixi2](https://play.google.com/store/apps/details?id=social.mixi)  
   * ゲーム  
     * [Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)  
     * [Shredder Chess](https://play.google.com/store/apps/details?id=com.shredderchess.android)  
@@ -283,12 +302,20 @@ $
     * [ファイルマネージャ](https://play.google.com/store/apps/details?id=com.alphainventor.filemanager)  
     * [BlackBerry ランチャ](https://play.google.com/store/apps/details?id=com.blackberry.blackberrylauncher)  
       [BlackBerry Hub+サービス](https://play.google.com/store/apps/details?id=com.blackberry.infrastructure)も自動でインストールされるようだ。  
+      現在どちらも使っていない(2026年)。  
 
 <a id="softwareTermux"></a>
 ## [Termux](https://termux.com)
 AndroidOSで、Linux環境を擬似的に作れるというアプリケーションのひとつ。  
 しかも、結構有名になっているため、探せばすぐに見つかる。  
 使い方もすぐに見つかる。  
+
+> [!IMPORTANT]
+:::note warn  
+2026年6月に確認したとき、[F-Droid](#softwareTermuxinstallok)では以下のメッセージが表示されている。  
+`このアプリは古いバージョンのAndroid向けにビルドされたため、自動更新はできません。`  
+[GooglePlayアプリ](https://play.google.com/store/apps/details?id=com.termux)を利用するのが最適解？  
+:::  
 
 
 <a name="softwareTermuxstorage"></a>
@@ -300,6 +327,7 @@ AndroidOSで、Linux環境を擬似的に作れるというアプリケーショ
 <a name="softwareTermuxpackage"></a>
 ### パッケージ管理
 現在のGooglePlayからのバージョンでは利用できなくなっている。  
+
 
 <details><summary>GooglePlay版の操作。</summary>
 
@@ -539,8 +567,13 @@ $
 
 <a id="softwareAquamozcrimtitan"></a>
 ## [AquaMozc](https://play.google.com/store/apps/details?id=jp.gr.aqua.mozc)
-素晴らしいIME。  
+素晴らしいIMEだった(現在は[FUTO Keyboard](#softwareFUTOkeyboard)を使う)。  
 ノーマルのAquaMozcはBlackBerry用だが、[Titan](https://play.google.com/store/apps/details?id=jp.gr.aqua.mozc.titan)もある。  
+
+> [!NOTE]
+:::note info  
+※現在利用していない(2026年)。  
+:::  
 
 * BlackBerry用の設定  
   * キーマップの設定  
@@ -572,6 +605,36 @@ $
 
 なぜに設定をファイルに出力できないのだろう。  
 しかし、辞書はできる。  
+
+
+<a id="softwareFUTOkeyboard"></a>
+## [FUTO Keyboard](https://play.google.com/store/apps/details?id=org.futo.inputmethod.latin.playstore)
+[音声入力アプリ](./GrapheneOS_作業メモなど何でも詰め込む.md#grapheneOSaplManagerVoiceinputFutovoiceinput)との組み合わせように使っている。  
+西洋人作成品なためか、当然のように変換効率はよくない。  
+音声入力として使う場合は、誤変換が多く、使い物にならない。  
+しかし、オフラインで使えるため重宝することだろう。  
+
+ということで、有料版を買った。  
+　　1,880円  
+　　1,500円  
+音声入力とキーボードどちらも(どっちがどっちの金額が忘れた)。  
+
+変換効率で言えば、[Gboard](https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin)だよな・・・。  
+
+
+<a id="softwareThreemagmbh"></a>
+## [threema](https://play.google.com/store/apps/details?id=ch.threema.app)
+余計な機能が付いていないチャットに限定したメッセンジャ。  
+チャット限定という表現をしたが、通話なども可能。  
+要は、広告などが一切なく、個人情報収集されることも無く、純粋に交流だけを楽しむアプリケーションソフトウェアのこと。  
+そして、有料版ではあるが、買い切り型であり、600円ほどで手に入ることを考えれば、無茶苦茶安い。  
+そう思っていたが、現在は値上がっている。  
+私が購入したときも値上がっており、高いと思っていたのに、さらに高くなっている。  
+
+現在自前のサーバを構築しているため、[Threema OnPrem](https://play.google.com/store/apps/details?id=ch.threema.app.onprem&hl=ja)を使うのもありかもしれない。  
+<https://threema.com/en/products/onprem>  
+使う相手がいればの話だけど。  
+確認したら問い合わせをしなければ使えないようだ(何とも残念)。  
 
 
 <a id="memo99999"></a>
