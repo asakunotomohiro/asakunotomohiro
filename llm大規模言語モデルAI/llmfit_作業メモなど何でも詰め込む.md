@@ -593,6 +593,52 @@ $
 
 </details>
 
+<a name="llm_cmd_local_serverapi"></a>
+<details><summary>ローカルLLMのサーバ利用作業(API取得)。</summary>
+
+以下、サーバ起動実施。
+```terminal
+$ cd ~/local-llm
+$ ll -a
+total 0
+drwxr-x---+ 91 asakunotomohiro  staff   2.8K  8月 26 22:03 ../
+drwxr-xr-x   7 asakunotomohiro  staff   224B  8月 26 09:50 .venv/
+drwxr-xr-x   3 asakunotomohiro  staff    96B  8月 26 09:50 ./
+$ ll .venv/bin/activate
+-rw-r--r--  1 asakunotomohiro  staff   2.1K  8月 26 09:50 .venv/bin/activate
+$ source .venv/bin/activate
+$ mlx_lm.server --model mlx-community/Qwen3.5-35B-A3B-4bit --host 127.0.0.1 --port 8080 --max-tokens 4096	←☆サーバとして起動。
+/Users/asakunotomohiro/local-llm/.venv/lib/python3.14/site-packages/mlx_lm/server.py:1723: UserWarning: mlx_lm.server is not recommended for production as it only implements basic security checks.
+  warnings.warn(
+2026-08-26 22:04:23,866 - INFO - Starting httpd at 127.0.0.1 on port 8080...
+127.0.0.1 - - [26/Aug/2026 22:14:37] "GET /v1/models HTTP/1.1" 200 -
+127.0.0.1 - - [26/Aug/2026 22:14:37] "GET /v1/models HTTP/1.1" 200 -
+127.0.0.1 - - [26/Aug/2026 22:14:37] "GET /v1/models HTTP/1.1" 200 -
+127.0.0.1 - - [26/Aug/2026 22:23:00] "GET /v1/models HTTP/1.1" 200 -
+127.0.0.1 - - [26/Aug/2026 22:26:39] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-08-26 22:26:40,857 - INFO - Prompt processing progress: 737/739
+2026-08-26 22:26:40,889 - INFO - Prompt processing progress: 738/739
+2026-08-26 22:26:40,916 - INFO - Prompt processing progress: 739/739
+```
+API取得というか、利用だな。  
+
+以下、ブラウザの[拡張機能-ChatHub - ChatGPT、Gemini、Claudeが並んで](https://chromewebstore.google.com/detail/chathub-chatgpt-gemini-cl/iaakpnchhognanibcahlpcplchdfmgma)での操作。
+```terminal
+設定画面のCustom Chatbotsを設定する。
+API Host：Open AI
+　　　　：http://127.0.0.1:8080/v1
+API Key：xxx	←☆空にしなければ何を入力しても問題ない。
+Model：mlx-community/Qwen3.5-35B-A3B-4bit
+---
+私の質問：今年の年月日及び時間を教えてくれ。
+AIの返答：現在のシステム情報によると、**2026 年 8 月 26 日**です。ただし、**正確な時刻（時・分・秒）は提供されていません**。AI としての私はリアルタイムの時刻情報を取得できないため、日付のみをお伝えできます。
+もし特定の用途（例：スケジュール管理、記録の保存など）で正確な時刻が必要であれば、端末のシステム時刻を確認いただくか、外部の時刻サービスを利用することをお勧めします。
+```
+
+</details>
+
+
+
 
 <a name="llm_cmd_local_chat"></a>
 <details><summary>ローカルLLMのチャット利用作業。</summary>
