@@ -323,6 +323,35 @@ $
 </details>
 
 
+<a name="llmfitcmdsearch"></a>
+## llmfitからLLMを探す。
+コマンド：`llmfit search "Qwen/Qwen3.5-35B-A3B"`  
+自端末の性能でギリギリまで粘れば動くだろうLLMを含んだ検索コマンド。  
+
+<a name="llmfitsearch_cmd"></a>
+<details><summary>LLM一覧からの検索作業。</summary>
+
+以下、一部のみ表示。
+```terminal
+$ llmfit search "Qwen/Qwen3.5-35B-A3B"
+
+=== Search Results for 'Qwen/Qwen3.5-35B-A3B' ===
+Found 4 model(s)
+
+╭────────┬────────────────────────────────┬──────────┬───────┬───────┬────────────┬───────────┬─────────┬──────┬───────┬─────────┬─────────────╮
+│ Status │ Model                          │ Provider │ Size  │ Score │ tok/s est. │ Quant     │ Runtime │ Mode │ Mem % │ Context │ Added to HF │
+├────────┼────────────────────────────────┼──────────┼───────┼───────┼────────────┼───────────┼─────────┼──────┼───────┼─────────┼─────────────┤
+│ --     │ Qwen/Qwen3.5-35B-A3B-Base      │ Alibaba  │ 36.0B │ -     │ -          │ Q4_K_M    │ -       │ -    │ -     │ 262k    │ —           │
+│ --     │ Qwen/Qwen3.5-35B-A3B-GPTQ-Int4 │ Alibaba  │ 36.0B │ -     │ -          │ GPTQ-Int4 │ -       │ -    │ -     │ 262k    │ —           │
+│ --     │ Qwen/Qwen3.5-35B-A3B           │ Alibaba  │ 36.0B │ -     │ -          │ Q4_K_M    │ -       │ -    │ -     │ 262k    │ 2026-02-24  │
+│ --     │ Qwen/Qwen3.5-35B-A3B-FP8       │ Alibaba  │ 36.0B │ -     │ -          │ Q4_K_M    │ -       │ -    │ -     │ 262k    │ —           │
+╰────────┴────────────────────────────────┴──────────┴───────┴───────┴────────────┴───────────┴─────────┴──────┴───────┴─────────┴─────────────╯
+$
+```
+
+</details>
+
+
 <a id="memo1999"></a>
 ### 個人メモ
 
