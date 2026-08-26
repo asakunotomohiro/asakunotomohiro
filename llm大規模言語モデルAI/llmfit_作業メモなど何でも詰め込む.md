@@ -17,7 +17,7 @@ Githubページ：<https://github.com/AlexsJones/llmfit>
 
 
 
-<a name="nixinstall"></a>
+<a name="llmfitinstall"></a>
 ## llmfitのインストール
 **ターミナル**からインストールする。  
 コマンド：`brew install llmfit`  
@@ -219,7 +219,7 @@ Pruned 0 symbolic links and 4 directories from /opt/homebrew
 $
 ```
 
-以下、動作確認。
+以下、バージョン確認。
 ```terminal
 $ llmfit --version
 llmfit 1.1.10
@@ -227,6 +227,15 @@ $
 ```
 
 </details>
+
+
+
+<a name="llmfit"></a>
+## llmfitからLLMの取得？
+コマンド：`llmfit --cli`  
+大量に画面出力する。  
+これが何かわからない。  
+自端末の性能にあったLLMが提示される？  
 
 
 
