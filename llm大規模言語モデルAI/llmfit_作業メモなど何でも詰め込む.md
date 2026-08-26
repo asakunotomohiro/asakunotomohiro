@@ -594,6 +594,74 @@ $
 </details>
 
 
+<a name="llm_cmd_local_chat"></a>
+<details><summary>ローカルLLMのチャット利用作業。</summary>
+
+以下、チャット起動実施。
+```terminal
+$ mlx_lm.chat --model mlx-community/Qwen3.5-35B-A3B-4bit
+Fetching 14 files: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 14/14 [00:00<00:00, 2071.26it/s]
+Download complete: :                                                                                                                    |  0.00B
+Reconstruction complete: |                                                                                                     |  0.00B /  0.00B
+[INFO] Starting chat session with mlx-community/Qwen3.5-35B-A3B-4bit.
+The command list:
+- 'q' to exit
+- 'r' to reset the chat
+- 'h' to display these commands
+>> 今日の年月日及び時間を提示してくれ。
+Thinking Process:
+
+1.  **Analyze the Request:**
+    *   User asks for "Today's date and time" (今日の年月日及び時間を提示してくれ).
+    *   Language: Japanese.
+    *   Intent: Get the current date and time.
+
+2.  **Determine Capabilities & Limitations:**
+    *   I am an AI language model.
+    *   I do not have real-time access to the current date and time unless provided by the system context or tools.
+    *   However, as a standard AI model, I usually don't have direct access to the live clock unless the system provides it in the context.
+    *   *Self-Correction/Check:* In this specific environment, I need to check if I have access to the current date/time. Usually, for privacy and security reasons, I don't have real-time access unless explicitly provided by the system prompt.
+    *   *Wait, actually:* Most modern AI interfaces *do* provide the current date/time in the system prompt or context. If I don't see it, I should state that I don't have access to real-time data.
+    *   *However*, as a standard AI assistant,
+>> ここのチャットでは何が利用可能なのか。また日本語の返答が可能ならば言語を英語から切り替えてくれ。
+Thinking Process:
+
+1.  **Analyze the Request:**
+    *   User asks for "Today's date and time" (今日の年月日及び時間を提示してくれ).	←☆おーい。私の質問が更新されていない。
+    *   Language: Japanese.
+    *   Intent: Get the current date and time.
+    *   Constraint: I am an AI model. I need to check if I have access to real-time information.
+
+2.  **Determine Capabilities:**
+    *   I am a large language model.
+    *   I do not have direct access to the current real-time clock unless the system provides it in the context.
+    *   However, typically, the system prompt *does* include the current date/time information for the model to use.
+    *   *Wait, looking at the actual system context:* I don't see a specific timestamp provided in the *visible* system instructions for this specific turn.
+    *   *Standard Procedure:* If I don't have access to real-time data, I should inform the user that I cannot provide the exact current time. However, many AI interfaces *do* inject the current date/time into the context.
+    *   *Hypothesis:* Since I am an AI model running in
+>> hi,
+Thinking Process:
+
+1.  **Analyze the Request:**	←☆私の質問が更新されているというか、英語だから更新されたと言うことか!?
+    *   User input: "hi," (plus some garbled characters " which might be a backspace or control character, but effectively it's "hi").
+    *   Intent: Greeting.
+    *   Language: English (based on "hi").
+    *   Previous context: The user previously asked for today's date and time in Japanese ("今日の年月日及び時間を提示してくれ。").
+    *   Current task: Respond to the greeting "hi," appropriately.
+
+2.  **Determine Capabilities & Limitations:**
+    *   I am an AI assistant.
+    *   I need to respond politely.
+    *   I should acknowledge the greeting.
+    *   I should be ready to assist with further requests.
+    *   Note: The previous request was about date/time. I need to be careful about whether I can actually provide real-time date/time. As an AI, I don't have a live clock unless provided by the system. However, standard practice for this model is to acknowledge the limitation if I don't have access, or if I do have access via system context, use it. Since I don
+>> q
+$
+```
+
+</details>
+
+
 <a id="memo1999"></a>
 ### 個人メモ
 
