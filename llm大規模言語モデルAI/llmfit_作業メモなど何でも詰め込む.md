@@ -237,6 +237,18 @@ $
 これが何かわからない。  
 自端末の性能にあったLLMが提示される？  
 
+<a name="llmfitinstall_cmd"></a>
+<details><summary>XXXXXXXXX作業。</summary>
+
+以下、一部のみ表示。
+```terminal
+$ llmfit --cli | grep -i "nowdoor/gemma4-inspect-12b-v1"
+(1681 models hidden — incompatible backend)
+(standard input):96:│ 🟢 Perfect   │ nowdoor/gemma4-inspect-12b-v1                                                                                 │ nowdoor                         │ 12.0B   │ 89    │ 18.4       │ mlx-8bit  │ MLX     │ GPU  │ 24.2%   │ 262k→140k     │ 2026-08-12  │
+$
+```
+
+</details>
 
 
 <a id="memo1999"></a>
