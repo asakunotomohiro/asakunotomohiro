@@ -230,21 +230,47 @@ $
 
 
 
-<a name="llmfit"></a>
+<a name="llmfitcmdcli"></a>
 ## llmfitからLLMの取得？
 コマンド：`llmfit --cli`  
 大量に画面出力する。  
 これが何かわからない。  
 自端末の性能にあったLLMが提示される？  
 
-<a name="llmfitinstall_cmd"></a>
-<details><summary>XXXXXXXXX作業。</summary>
+<a name="llmfitcli_cmd"></a>
+<details><summary>自端末の性能にあったLLM一覧取得(?)作業。</summary>
 
 以下、一部のみ表示。
 ```terminal
 $ llmfit --cli | grep -i "nowdoor/gemma4-inspect-12b-v1"
 (1681 models hidden — incompatible backend)
 (standard input):96:│ 🟢 Perfect   │ nowdoor/gemma4-inspect-12b-v1                                                                                 │ nowdoor                         │ 12.0B   │ 89    │ 18.4       │ mlx-8bit  │ MLX     │ GPU  │ 24.2%   │ 262k→140k     │ 2026-08-12  │
+$
+```
+
+</details>
+
+
+<a name="llmfitcmdsystem"></a>
+## llmfitから自端末の性能取得。
+コマンド：`llmfit system --json`  
+自端末の性能が取得できる。  
+
+<a name="llmfitsystem_cmd"></a>
+<details><summary>自端末の性能取得作業。</summary>
+
+以下、一部のみ表示。
+```terminal
+$ llmfit system
+
+=== System Specifications ===
+CPU: Apple M1 Max (10 cores)
+Total RAM: 64.00 GB
+Available RAM: 57.41 GB
+RAM Bandwidth: ~244 GB/s (measured)
+Backend: Metal
+GPU: Apple M1 Max (unified memory, 51.84 GB GPU-available of 64.00 GB shared, Metal)
+
 $
 ```
 
