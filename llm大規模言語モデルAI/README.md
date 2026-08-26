@@ -11,8 +11,9 @@
 
 
 <a id=""></a>
-### 
-
+## ローカルLLM(mlx)を既存ブラウザで動かす。
+`mlx_lm.server --model mlx-community/Qwen3.5-35B-A3B-4bit --host 127.0.0.1 --port 8080 --max-tokens 4096`  
+詳細は、[llmfit_作業メモなど何でも詰め込む](./llmfit_作業メモなど何でも詰め込む.md#llm_cmd_local_serverapi)を参照すること。  
 
 
 以上。

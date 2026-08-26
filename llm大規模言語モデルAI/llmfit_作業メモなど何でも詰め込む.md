@@ -14,6 +14,10 @@ Githubページ：<https://github.com/AlexsJones/llmfit>
   * [llmfitからLLM一覧取得](#llmfitcmdfit_n10)  
   * [llmfitからLLMを探す](#llmfitcmdsearch)  
   * [ローカルLLM構築](#localLLMconstruction)  
+  * [ローカルLLM利用](#localLLMuse)  
+    * [ローカルLLMのサーバ利用作業](#llm_cmd_local_server)  
+    * [ローカルLLMのサーバ利用作業(API取得)](#llm_cmd_local_serverapi)  
+    * [ローカルLLMのチャット利用作業](#llm_cmd_local_chat)  
 
 
 ---
@@ -528,6 +532,10 @@ $
 
 </details>
 
+
+<a name="localLLMuse"></a>
+## ローカルLLM利用
+
 <a name="llm_cmd_local_server"></a>
 <details><summary>ローカルLLMのサーバ利用作業。</summary>
 
@@ -636,9 +644,6 @@ AIの返答：現在のシステム情報によると、**2026 年 8 月 26 日*
 ```
 
 </details>
-
-
-
 
 <a name="llm_cmd_local_chat"></a>
 <details><summary>ローカルLLMのチャット利用作業。</summary>
