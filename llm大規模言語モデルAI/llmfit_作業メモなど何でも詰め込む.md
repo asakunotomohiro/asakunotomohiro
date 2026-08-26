@@ -1,0 +1,251 @@
+# llmfit作業で得た知見全てをここに記録する。
+
+[個人メモ(総合的な優先度の高いメモ)](#memo99999)  
+
+
+---
+<a name="llmfitReferenceURL"></a>
+## 参考URL
+公式ページ：
+[llmfit](https://www.llmfit.org)  
+Githubページ：<https://github.com/AlexsJones/llmfit>  
+
+* 目次  
+  * [llmfitの概要](#llmfitsummary)  
+  * [llmfitのインストール(Mac)](#llmfitinstall)  
+
+
+---
+<a name="llmfitsummary"></a>
+## llmfitの概要
+
+
+
+
+<a name="nixinstall"></a>
+## llmfitのインストール
+
+
+<a name="llmfitinstall_cmdinstall"></a>
+**ターミナル**からインストールする。  
+コマンド：`brew install llmfit`  
+
+<details><summary>インストール作業。</summary>
+
+```terminal
+$ brew install llmfit
+==> Auto-updating Homebrew...
+Adjust how often this is run with `$HOMEBREW_AUTO_UPDATE_SECS` or disable with
+`$HOMEBREW_NO_AUTO_UPDATE=1`. Hide these hints with `$HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Auto-updated Homebrew!
+==> Updated Homebrew from 6.0.13 (f0315f66a7) to 6.0.18 (5df565fc5f).
+Updated 2 taps (homebrew/core and homebrew/cask).
+==> New Formulae
+awww: Answer to your Wayland Wallpaper Woes
+b4n: Terminal user interface (TUI) for Kubernetes API written in Rust
+bluetuith: Cross-platform TUI bluetooth manager
+cliphist: Wayland clipboard manager with support for multimedia
+cuttlefish: Build compacted de Bruijn graphs from references or reads
+delly: Structural variant discovery by paired-end and split-read analysis
+dnsglobe: Global DNS propagation checker TUI
+evnx: Comprehensive CLI tool for managing .env files
+flite: Small fast and portable speech synthesis system
+fluxcd: Open and extensible continuous delivery solution for Kubernetes
+fusesoc: Package manager and build abstraction tool for HDL code
+git-pkgs-brief: Tool that detects and reports a project's toolchain, configuration, and more
+git-pkgs-forge: Go library and CLI for working with git forges
+git-pkgs-proxy: Lightweight caching proxy for package registries
+honker: SQLite message queue extension
+httpx2: HTTP client library for Python
+inshellisense: IDE style command-line auto complete
+kata: Local-first, federated issue tracker for humans and coding agents
+lazy-tmux: Save all your tmux sessions and lazy restore them
+lazyrsync: Terminal UI for rsync, written in Rust
+lfk: Terminal user interface for navigating and managing Kubernetes clusters
+libyang: YANG data modeling language library
+livebook-cli: Code notebooks for Elixir developers
+lld@22: LLVM Project Linker
+lldb: Next generation, high-performance debugger
+llvm@22: Next-gen compiler infrastructure
+modal: Client library and CLI for Modal
+nats: Utility for NATS Server and JetStream administration
+network-doctor: Network troubleshooting TUI
+oh-my-reddit: Beautiful Reddit threads, live in your terminal
+open-code-review: AI-powered code review tool with deterministic pipelines and an LLM agent
+opencrabs: Autonomous, self-improving AI agent in a single Rust binary
+openkermit: Scriptable network and serial communication for UNIX and VMS
+openlore: Persistent architectural memory and structural cognition for AI coding agents
+oxvg: Fastest SVG toolchain for optimisation, minification, linting, and actions
+pear: Peer-to-peer application runtime
+podcast-dl: CLI for downloading and archiving podcasts
+rammap: Extensible and performant aligner and read mapper
+seqwish: Alignment to variation graph inducer
+svlang: SystemVerilog compiler and language services
+systemd-lsp: Language server for systemd unit files
+tracy-genomics: Basecalling, alignment, assembly and deconvolution of Sanger chromatograms
+tuicr: Code review TUI with vim keybindings
+tytanic: Test runner for Typst projects
+usbtree: Live USB device tree in your terminal
+vapoursynth-vszip: VapourSynth Zig Image Process
+vi-sql: Terminal UI for SQL databases
+worm-scraper: Scrape Worm, Ward, and Glow-worm web serials into EPUB ebooks
+xmedcon: Medical image conversion toolkit
+==> New Casks
+android-cli: Command-line interface for Android app development with AI agents
+bb: IDE for running and orchestrating coding agents
+bettercmdtab@beta: Replacement for the built-in Cmd+Tab app switcher
+canario: Terminal emulator
+caskhub: Native GUI for Homebrew casks
+cmtrace-open: Log viewer for ConfigMgr, Intune, and Windows diagnostic logs
+degr: Temperature and clock screensaver
+diversion: Cloud-native version control CLI and agent
+diversion-app: Desktop app for Diversion version control
+ds4-control: Menu bar pane for DeepSeek V4 via DwarfStar
+easydmg: One click DMG installs
+esphome-device-builder: Desktop app to create, edit and install your ESPHome device configurations
+font-annotationmono-nerd-font
+font-googlesanscode-nerd-font
+font-jetendard
+font-luciole
+font-nexon-bazzi
+font-nexon-football-gothic
+font-nexon-kart-gothic
+font-nexon-lv1-gothic
+font-nexon-lv2-gothic
+font-nexon-maplestory
+font-suite
+gamemaker@lts: Complete development tool for making 2D games
+glean: Workplace search and AI assistant
+grok-bot: AI teammates that work across your apps and tools
+headroom: Reduce token usage for Claude Code and Codex
+kirocrew: Persistent AI development workspace with multi-agent support
+koreader: Document viewer for e-ink devices
+lemonade-server: Local LLM server with GPU and NPU acceleration
+lm-studio-bionic: AI agent for working with open models
+luna-display: Use your iPad as a wireless second display
+luna-secondary: Turn a computer or tablet into a second display
+meetingrecorder: Recorder for meetings capturing mic and system audio
+mend: Application security scanning CLI
+mongrel: Database workbench with terminals, containers, Kubernetes, and API client
+muse-code: Interactive terminal coding agent
+orbit: Multiple Google accounts in isolated sessions in one window
+owlocr: On-device OCR for screenshots, images, and PDFs
+petdex: Desktop pet that reflects coding agent activity
+phosphene: Custom video wallpapers for the desktop and lock screen
+redot: Multi-platform 2D and 3D game engine
+sentry-cli: Command-line utility to interact with Sentry
+sina-finance: Stock market data and financial news platform
+space-rabbit: Removes animations when switching between Spaces
+spacejump: Menu bar utility to name and switch desktop Spaces
+subtitle-edit: Subtitle editor
+switchy: Switch Magic Keyboard, Trackpad and Mouse between Macs
+tauritavern: SillyTavern-compatible native client
+textream: Teleprompter that highlights scripts in real time as you speak
+tickernotch: Tickers, news, weather and social counters beside the notch or in the menu bar
+tight-studio: Screen recorder and video editor
+unity-cli: Command-line interface for Unity
+unity-hub@beta: Management tool for Unity
+warp-agent-cli: Agentic development environment for command-line workflows
+work-louder-input: Keyboard configurator for Work Louder devices
+zcode: AI-assisted development environment
+
+You have 47 outdated formulae and 1 outdated cask installed.
+
+
+The 6.0.18 changelog can be found at:
+  https://github.com/Homebrew/brew/releases/tag/6.0.18
+Warning: The following taps are not trusted:
+  osx-cross/arm
+  osx-cross/avr
+  qmk/qmk
+
+Homebrew is currently ignoring formulae, casks and commands from these taps because tap trust is required.
+
+Prefer trusting only the specific formulae, casks or commands you need.
+Trust installed formulae from these taps with:
+  brew trust --formula osx-cross/arm/arm-gcc-bin@8 osx-cross/arm/arm-none-eabi-binutils osx-cross/arm/arm-none-eabi-gcc@9
+  brew trust --formula osx-cross/avr/avr-binutils osx-cross/avr/avr-gcc@8 osx-cross/avr/avr-gcc@9
+  brew trust --formula qmk/qmk/hid_bootloader_cli qmk/qmk/mdloader qmk/qmk/qmk
+Trust other specific casks and commands with:
+  brew trust --cask <user>/<tap>/<cask>
+  brew trust --command <user>/<tap>/<command>
+Whole-tap trust is broader and includes all current and future formulae,
+casks and commands from the listed taps. Trust whole taps with:
+  brew trust osx-cross/arm osx-cross/avr qmk/qmk
+Untap them with:
+  brew untap osx-cross/arm osx-cross/avr qmk/qmk
+To disable trust checks:
+  export HOMEBREW_NO_REQUIRE_TAP_TRUST=1
+This is not recommended and will be removed in a later release.
+For more information, see:
+  https://docs.brew.sh/Tap-Trust
+==> Downloading bottle manifests
+✔︎ Bottle Manifest llmfit (1.1.10)                                                                    Downloaded   14.7KB/ 14.7KB
+==> Would install 1 formula:
+llmfit
+==> Fetching downloads for: llmfit
+✔︎ Bottle llmfit (1.1.10)                                                                             Downloaded    5.7MB/  5.7MB
+==> Pouring llmfit--1.1.10.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/llmfit/1.1.10: 7 files, 27.4MB
+==> Cleanup
+==> llmfit
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> `brew cleanup` has not been run in the last 30 days, running now...
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/direnv--2.37.1... (6.4MB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/direnv_bottle_manifest--2.37.1... (14.9KB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/libraqm--0.10.5... (17.0KB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/lua--5.5.0... (341.6KB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/portable-ruby-4.0.5_1.arm64_big_sur.bottle.tar.gz... (12.7MB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/clang-format--22.1.7... (1.4MB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/pillow--12.2.0... (1.3MB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/libvmaf--3.1.0... (1.1MB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/unbound--1.25.1... (3MB)
+Warning: Skipping avr-binutils: tap formula is not trusted
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/api-source/Homebrew/homebrew-cask/f7a7af2ead7ff78dba5dbce7badfb96c8a2fc237/Cask/goneovim.rb... (1.2KB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/Cask/Mac_Arm?type=snapshots--latest... (162.4MB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/bootsnap/d1c26bd52b6caf07d5d6d9181eec8ba7e0e2905add7461d906cd2fbbf1e855c4... (1,051 files, 9.4MB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/bootsnap/2233d6a0f396c1be812df8979fd02780c644f9d7eff8d545cb5f7a51a20ed57d... (1,061 files, 9.6MB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/bootsnap/0ea8e32e2d5779b2ee6b057296a62d6739c9c2dd1ff3a16117c0befbac9d2c64... (1,064 files, 9.7MB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/bootsnap/870722a565f75a2b7c5379250baeb6ee20ec734a0b92bab0dfe223f7699cd3df... (1,046 files, 9.3MB)
+Removing: /Users/asakunotomohiro/Library/Caches/Homebrew/bootsnap/148d3a0082c45793313d4cfa2955969a9805ea8fb6e34e5cf51ee0d39c52a728... (1,040 files, 9.3MB)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/fontconfig... (2KB)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/ca-certificates... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/node... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/gnupg... (64B)
+Removing: /Users/asakunotomohiro/Library/Logs/Homebrew/ruby... (64B)
+Removing: /opt/homebrew/lib/python3.12/site-packages/cffi/__pycache__/__init__.cpython-312.pyc... (525B)
+Removing: /opt/homebrew/lib/python3.12/site-packages/cffi/__pycache__/api.cpython-312.pyc... (50.1KB)
+Removing: /opt/homebrew/lib/python3.12/site-packages/cffi/__pycache__/error.cpython-312.pyc... (1.9KB)
+Removing: /opt/homebrew/lib/python3.12/site-packages/cffi/__pycache__/lock.cpython-312.pyc... (496B)
+Removing: /opt/homebrew/lib/python3.12/site-packages/cffi/__pycache__/model.cpython-312.pyc... (30KB)
+Pruned 0 symbolic links and 4 directories from /opt/homebrew
+$
+```
+
+</details>
+
+
+
+
+<a id="memo1999"></a>
+### 個人メモ
+
+
+
+
+---
+## 書籍：1冊目
+
+<a id=""></a>
+### 目次
+
+<a id="memo2999"></a>
+### 個人メモ
+
+
+---
+ーーー 最終行 ーーー
+<!-- vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=markdown expandtab: -->
