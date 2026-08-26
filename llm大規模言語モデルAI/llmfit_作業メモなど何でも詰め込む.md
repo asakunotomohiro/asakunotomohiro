@@ -528,6 +528,71 @@ $
 
 </details>
 
+<a name="llm_cmd_local_server"></a>
+<details><summary>ローカルLLMのサーバ利用作業。</summary>
+
+以下、サーバ起動実施。
+```terminal
+$ mlx_lm.server --model mlx-community/Qwen3.5-35B-A3B-4bit --max-tokens 4096
+/Users/asakunotomohiro/local-llm/.venv/lib/python3.14/site-packages/mlx_lm/server.py:1723: UserWarning: mlx_lm.server is not recommended for production as it only implements basic security checks.
+  warnings.warn(
+2026-08-26 17:58:25,346 - INFO - Starting httpd at 127.0.0.1 on port 8080...
+2026-08-26 17:58:25,688 - INFO - HTTP Request: GET https://huggingface.co/api/models/mlx-community/Qwen3.5-35B-A3B-4bit/revision/main "HTTP/1.1 200 OK"
+Fetching 14 files: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 14/14 [00:00<00:00, 3287.07it/s]
+Download complete: :                                                                                                                    |  0.00B
+Reconstruction complete: |                                                                                                     |  0.00B /  0.00B
+127.0.0.1 - - [26/Aug/2026 17:58:29] "GET / HTTP/1.1" 404 -
+2026-08-26 17:58:41,925 - INFO - Prompt Cache: 0 sequences, 0.00 GB
+2026-08-26 17:58:41,925 - INFO - - assistant: 0 sequences, 0.00 GB
+2026-08-26 17:58:41,925 - INFO - - user: 0 sequences, 0.00 GB
+2026-08-26 17:58:41,925 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [26/Aug/2026 18:03:24] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-08-26 18:03:24,989 - INFO - Prompt processing progress: 23/25
+2026-08-26 18:03:25,016 - INFO - Prompt processing progress: 24/25
+2026-08-26 18:03:25,039 - INFO - Prompt processing progress: 25/25
+```
+
+以下、別ターミナル画面でのAI問い合わせ実施作業。
+```terminal
+$ curl http://127.0.0.1:8080/v1/chat/completions -H "Content-Type: application/json" -d '{
+    "model": "mlx-community/Qwen3.5-35B-A3B-4bit",
+    "messages": [
+      {
+        "role": "user",
+        "content": "KotlinでHTTPサーバーを作る場合の基本的な構成を説明してください。"
+      }
+    ],
+    "max_tokens": 4096
+  }' | jq -r '.choices[0].message."reasoning"'	←☆jqコマンドは、日本語表記するために必須オプション。
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 10674  100 10417  100   257    332      8  0:00:32  0:00:31  0:00:01  3270
+ユーザーはKotlinでHTTPサーバーを作る場合の基本的な構成について知りたいようです。KotlinでHTTPサーバーを作成する方法はいくつかありますが、代表的なフレームワークやライブラリを説明する必要があります。
+
+主な選択肢：
+1. Ktor - Kotlin公式の非同期Webフレームワーク
+2. Spring Boot - Java/Kotlinの標準的なWebフレームワーク
+3. Exposed + Jetty - より低レベルなアプローチ
+4. Netty - 非常に低レベルなアプローチ
+
+最も一般的でKotlinに特化しているのはKtorとSpring Bootです。Kotlinの特性を活かすならKtorがおすすめです。
+
+基本的な構成要素として説明すべきこと：
+1. 必要なライブラリの選択
+2. サーバーのセットアップ
+3. ルートの定義
+4. ミドルウェアの追加
+5. 非同期処理
+6. 設定ファイル
+7. デプロイ
+
+具体的なコード例も示すと理解しやすいでしょう。
+
+$
+```
+
+</details>
+
 
 <a id="memo1999"></a>
 ### 個人メモ
