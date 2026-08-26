@@ -1,9 +1,5 @@
 # llmfit作業で得た知見全てをここに記録する。
 
-[個人メモ(総合的な優先度の高いメモ)](#memo99999)  
-
-
----
 <a name="llmfitReferenceURL"></a>
 ## 参考URL
 公式ページ：
@@ -21,17 +17,15 @@ Githubページ：<https://github.com/AlexsJones/llmfit>
 
 
 
-
 <a name="nixinstall"></a>
 ## llmfitのインストール
-
-
-<a name="llmfitinstall_cmdinstall"></a>
 **ターミナル**からインストールする。  
 コマンド：`brew install llmfit`  
 
+<a name="llmfitinstall_cmdinstall"></a>
 <details><summary>インストール作業。</summary>
 
+以下、実施。
 ```terminal
 $ brew install llmfit
 ==> Auto-updating Homebrew...
@@ -180,11 +174,11 @@ This is not recommended and will be removed in a later release.
 For more information, see:
   https://docs.brew.sh/Tap-Trust
 ==> Downloading bottle manifests
-✔︎ Bottle Manifest llmfit (1.1.10)                                                                    Downloaded   14.7KB/ 14.7KB
+✔︎ Bottle Manifest llmfit (1.1.10)                                Downloaded   14.7KB/ 14.7KB
 ==> Would install 1 formula:
 llmfit
 ==> Fetching downloads for: llmfit
-✔︎ Bottle llmfit (1.1.10)                                                                             Downloaded    5.7MB/  5.7MB
+✔︎ Bottle llmfit (1.1.10)                                         Downloaded    5.7MB/  5.7MB
 ==> Pouring llmfit--1.1.10.arm64_tahoe.bottle.tar.gz
 🍺  /opt/homebrew/Cellar/llmfit/1.1.10: 7 files, 27.4MB
 ==> Cleanup
@@ -225,8 +219,14 @@ Pruned 0 symbolic links and 4 directories from /opt/homebrew
 $
 ```
 
-</details>
+以下、動作確認。
+```terminal
+$ llmfit --version
+llmfit 1.1.10
+$
+```
 
+</details>
 
 
 
