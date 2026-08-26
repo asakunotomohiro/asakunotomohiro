@@ -494,6 +494,39 @@ $
 
 </details>
 
+<a name="llm_cmd_local_prompt"></a>
+<details><summary>ローカルLLMのプロンプト利用作業。</summary>
+
+以下、プロンプト利用。
+```terminal
+$ mlx_lm.generate --model mlx-community/Qwen3.5-35B-A3B-4bit --prompt "次のPythonコードの問題点を説明してください。
+
+def add_user(users, user):
+    users.append(user)
+    return users
+"
+Downloading bytes:                                                                                                                      |  0.00B            Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads./  0.00B
+Fetching 14 files: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████| 14/14 [08:09<00:00, 34.95s/it]
+Download complete: : ███████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 19.8GB, 31.0MB/s  ==========ction complete: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████| 20.4GB / 20.4GB,  135MB/s
+Download complete: : ███████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 19.8GB, 31.0MB/s  このPythonコードの問題点を説明する必要があります。コードは非常にシンプルですが、いくつかの問題点があります。███████████████████| 20.4GB / 20.4GB,  135MB/s
+
+1. **デフォルト引数の問題** - 実際にはこのコードにはデフォルト引数はありませんが、一般的にこのパターンでよくある問題です。
+
+2. **副作用（Side Effect）** - 関数が引数として渡されたリストを直接変更しています。これは予期せぬ副作用を引き起こす可能性があります。
+
+3. **戻り値の設計**
+==========
+Prompt: 36 tokens, 11.650 tokens-per-sec
+Generation: 100 tokens, 73.553 tokens-per-sec
+Peak memory: 19.659 GB
+Download complete: : ███████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 19.8GB, 31.0MB/s
+Reconstruction complete: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████| 20.4GB / 20.4GB,  135MB/s
+$ echo $?
+0
+$
+```
+
+</details>
 
 
 <a id="memo1999"></a>
