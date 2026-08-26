@@ -277,6 +277,52 @@ $
 </details>
 
 
+<a name="llmfitcmdfit_n10"></a>
+## llmfitから自端末の性能取得。
+コマンド：`llmfit fit`  
+自端末の性能にあった上位10位のLLMが提示される？  
+
+<a name="llmfitfit_cmd"></a>
+<details><summary>自端末にあった上位10位LLM名取得作業。</summary>
+
+以下、上位10位を取得。
+```terminal
+$ llmfit fit --perfect -n 10
+
+=== System Specifications ===
+CPU: Apple M1 Max (10 cores)
+Total RAM: 64.00 GB
+Available RAM: 57.65 GB
+RAM Bandwidth: ~243 GB/s (measured)
+Backend: Metal
+GPU: Apple M1 Max (unified memory, 51.84 GB GPU-available of 64.00 GB shared, Metal)
+
+(1681 models hidden — incompatible backend)
+
+=== Model Compatibility Analysis ===
+Found 10 compatible model(s)
+
+╭────────────┬─────────────────────────────────────────────────────────────────────┬────────────────────┬──────┬───────┬────────────┬──────────┬─────────┬──────┬───────┬───────────┬─────────────╮
+│ Status     │ Model                                                               │ Provider           │ Size │ Score │ tok/s est. │ Quant    │ Runtime │ Mode │ Mem % │ Context   │ Added to HF │
+├────────────┼─────────────────────────────────────────────────────────────────────┼────────────────────┼──────┼───────┼────────────┼──────────┼─────────┼──────┼───────┼───────────┼─────────────┤
+│ 🟢 Perfect │ lmstudio-community/DeepSeek-R1-0528-Qwen3-8B-MLX-4bit               │ lmstudio-community │ 8.2B │ 95    │ 26.9       │ mlx-8bit │ MLX     │ GPU  │ 15.3% │ 524k→402k │ 2025-05-29  │
+│ 🟢 Perfect │ lmstudio-community/DeepSeek-R1-0528-Qwen3-8B-MLX-8bit               │ lmstudio-community │ 8.2B │ 95    │ 26.9       │ mlx-8bit │ MLX     │ GPU  │ 15.3% │ 524k→402k │ 2025-05-29  │
+│ 🟢 Perfect │ unsloth/DeepSeek-R1-0528-Qwen3-8B-unsloth-bnb-4bit                  │ unsloth            │ 8.4B │ 95    │ 26.3       │ mlx-8bit │ MLX     │ GPU  │ 15.6% │ 524k→401k │ —           │
+│ 🟢 Perfect │ deepseek-ai/DeepSeek-R1-0528-Qwen3-8B                               │ DeepSeek           │ 8.2B │ 95    │ 26.9       │ mlx-8bit │ MLX     │ GPU  │ 15.3% │ 524k→402k │ 2025-05-29  │
+│ 🟢 Perfect │ AlSamCur123/gemma-4-E4B-it-uncensored-continued                     │ alsamcur123        │ 8.0B │ 94    │ 27.5       │ mlx-8bit │ MLX     │ GPU  │ 14.3% │ 131k      │ 2026-07-29  │
+│ 🟢 Perfect │ Jackrong/MLX-Qwen3.5-9B-Claude-4.6-Opus-Reasoning-Distilled-4bit    │ jackrong           │ 8.2B │ 94    │ 26.8       │ mlx-8bit │ MLX     │ GPU  │ 15.2% │ 262k      │ —           │
+│ 🟢 Perfect │ Jackrong/MLX-Qwen3.5-9B-Claude-4.6-Opus-Reasoning-Distilled-v2-4bit │ jackrong           │ 8.2B │ 94    │ 26.8       │ mlx-8bit │ MLX     │ GPU  │ 15.2% │ 262k      │ —           │
+│ 🟢 Perfect │ unsloth/DeepSeek-R1-Distill-Qwen-7B-unsloth-bnb-4bit                │ unsloth            │ 7.8B │ 94    │ 28.4       │ mlx-8bit │ MLX     │ GPU  │ 13.6% │ 131k      │ —           │
+│ 🟢 Perfect │ unsloth/DeepSeek-R1-Distill-Qwen-7B-bnb-4bit                        │ unsloth            │ 7.8B │ 94    │ 28.1       │ mlx-8bit │ MLX     │ GPU  │ 13.7% │ 131k      │ —           │
+│ 🟢 Perfect │ deepseek-ai/DeepSeek-R1-Distill-Qwen-7B                             │ DeepSeek           │ 7.6B │ 94    │ 28.9       │ mlx-8bit │ MLX     │ GPU  │ 13.4% │ 131k      │ 2025-01-20  │
+╰────────────┴─────────────────────────────────────────────────────────────────────┴────────────────────┴──────┴───────┴────────────┴──────────┴─────────┴──────┴───────┴───────────┴─────────────╯
+  Note: tok/s values are baseline estimates; real runtime depends on engine/runtime.
+$
+```
+
+</details>
+
+
 <a id="memo1999"></a>
 ### 個人メモ
 
