@@ -424,6 +424,10 @@
 ##		defaultEditor = true;
 #	};
 
+#err		services.tor.client = {
+#err			enable = true;
+#err			transparentProxy.enable = true;
+#err		};
 
 	system.defaults = {
 
@@ -479,6 +483,8 @@
 #			"/Applications/Slack.app"	# チャットアプリ。
 #			"/Applications/Thunderbird.app"	# メールクライアントアプリ。
 			"/Applications/MacVim.app"	# エディタ。
+#err			"/Applications/System Settings.app"	# システム設定。
+			"/System/Applications/System Settings.app"	# システム設定。
 		];
 #		dock.persistent-others = [
 ##			"/Applications/System Settings.app"			# システム設定。

@@ -28,7 +28,7 @@
 ### [Nix](https://nix.dev/)とは。
 詳細は、[別ファイル](./nix_作業メモなど何でも詰め込む.md)に記載している。  
 
-MacOSの**Tahoe**バージョンを使う場合は、セキュリティが高くなっているため、システム設定の変更などが必要になる(はず)。  
+MacOSの**Tahoe**バージョンを使う場合は、Mac側のセキュリティが高くなっているため、システム設定を手動変更などが必要になる(はず)。  
 
 
 <a id="virtualityDockercontents"></a>
@@ -45,9 +45,7 @@ MacOSの**Tahoe**バージョンを使う場合は、セキュリティが高く
 <a id="virtualityVirtualboxcontents"></a>
 ### [VirtualBox](https://www.oracle.com/jp/virtualization/virtualbox/)とは。
 昔から無償利用可能だった。  
-今もそうなのだろうが、最近はどの仮想環境ツールも使っていない。  
-今更利用再開するつもりはない。  
-ということで、dockerだけが頼りだ。  
+現在は使っておらず、その代わり、dockerを頼って使っている。  
 
 
 <a id="virtualityPythoncontents"></a>

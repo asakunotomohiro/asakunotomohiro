@@ -275,7 +275,7 @@ remote: Total 55 (delta 33), reused 33 (delta 33), pack-reused 22 (from 1)
 ==> /usr/bin/sudo /bin/chmod a+r /etc/paths.d/homebrew
 ==> Updating Homebrew...
 ==> Downloading https://ghcr.io/v2/homebrew/core/portable-ruby/blobs/sha256:83a3ff85d83acf0e3dd8105de0fdb01da96b7c0eaf2dfaae2ba6500ec2ae4a64
-################################################################################################################################################################ 100.0%
+######################################################################################### 100.0%
 ==> Pouring portable-ruby-4.0.6.arm64_big_sur.bottle.tar.gz
 ==> Installation successful!
 
@@ -304,7 +304,8 @@ No analytics data has been sent yet (nor will any be during this install run).
 <a name="all_nixinstallandnixdarwininstallver2determinatesystemsinstall"></a>
 以下、非公式のNix(determinate.systems)インストール作業。
 ```terminal
-% curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
+% Date; curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install; echo $?; date
+2026年 8月 2日 日曜日 17時48分21秒 JST
 info: downloading the Determinate Nix Installer
  INFO nix-installer v3.21.9
 `nix-installer` needs to run as `root`, attempting to escalate now via `sudo`...
@@ -350,7 +351,8 @@ Proceed? ([Y]es/[n]o/[e]xplain): Y
 Nix was installed successfully!
 To get started using Nix, open a new shell or run `. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh`
 
-%
+0
+2026年 8月 2日 日曜日 17時50分14秒 JST
 % echo $?
 0
 %

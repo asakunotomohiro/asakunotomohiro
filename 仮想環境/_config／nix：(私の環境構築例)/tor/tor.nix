@@ -1,246 +1,723 @@
-{ config, lib, pkgs, ... }:
+{ config, pkgs, lib, ... }:
+
+# 以下、設定状態が正常かどうかの確認コマンド。
+#	sudo tor -f /etc/torrc --verify-config --Log "notice stdout"
+#
+# 以下、Tor起動後の確認コマンド。
+#	172  nc -vz 127.0.0.1 9050
+#	173  nc -vz 127.0.0.1 9040
+#	174  nc -vz 127.0.0.1 9053
+#	175  curl --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/
+#
+# 以下、Tor経由確認コマンド。
+#	curl https://google.com
 
 let
-	cfg = config.services.torProxy;
+#	cfg = config.services.torProxy;
+#	torUser = "tor";
+	torUser = "$USER";
+#	torGroup = "tor";
 
-	torConfig = pkgs.writeText "torrc" ''
+	torDataDir = "/var/db/tor";
+
+	torrc = pkgs.writeText "torrc" ''
+		# ============================================================
+		# Tor client configuration for macOS
+		# ============================================================
+
+		# ------------------------------------------------------------
+		# SOCKS5
+		# ------------------------------------------------------------
 		SocksPort 127.0.0.1:9050
 
-		DataDirectory /var/db/tor
-
-		# Torへの接続が確立するまで起動完了扱いにしない
-		ClientOnly 1
-		ExitRelay 0
-
-		# 不要なリレー機能を無効化
-		ExitNodes {jp}
-#不要		StrictExitNodes 1
-		StrictNodes 1	# 可能なら指定出口を使う。
-#		ExcludeNodes {bd},{be},{bf},{bg},{ba},{bb},{wf},{bl},{bm},{bn},{bo},{bh},{bi},{bj},{bt},{jm},{bv},{bw},{ws},{bq},{br},{bs},{je},{by},{bz},{ru},{rw},{rs},{lt},{re},{lu},{lr},{ro},{ls},{gw},{gu},{gt},{gs},{gr},{gq},{gp},{gy},{gg},{gf},{ge},{gd},{gb},{ga},{gn},{gm},{gl},{kw},{gi},{gh},{om},{jo},{hr},{ht},{hu},{hk},{hn},{hm},{kr},{ad},{pr},{ps},{pw},{pt},{kn},{py},{ai},{pa},{pf},{pg},{pe},{pk},{ph},{pn},{pl},{pm},{zm},{eh},{ee},{eg},{za},{ec},{al},{ao},{kz},{et},{zw},{ky},{es},{er},{me},{md},{mg},{mf},{ma},{mc},{uz},{mm},{ml},{mo},{mn},{mh},{mk},{mu},{mt},{mw},{mv},{mq},{mp},{ms},{mr},{au},{ug},{my},{mx},{vu},{fr},{aw},{af},{ax},{fi},{fj},{fk},{fm},{fo},{ni},{nl},{no},{na},{nc},{ne},{nf},{ng},{nz},{np},{nr},{nu},{ck},{ci},{ch},{co},{cn},{cm},{cl},{cc},{ca},{cg},{cf},{cd},{cz},{cy},{cx},{cr},{kp},{cw},{cv},{cu},{sz},{sy},{sx},{kg},{ke},{ss},{sr},{ki},{kh},{sv},{km},{st},{sk},{sj},{si},{sh},{so},{sn},{sm},{sl},{sc},{sb},{sa},{sg},{se},{sd},{do},{dm},{dj},{dk},{de},{ye},{at},{dz},{us},{lv},{uy},{yt},{um},{tz},{lc},{la},{tv},{tw},{tt},{tr},{lk},{li},{tn},{to},{tl},{tm},{tj},{tk},{th},{tf},{tg},{td},{tc},{ly},{va},{vc},{ae},{ve},{ag},{vg},{iq},{vi},{is},{ir},{am},{it},{vn},{aq},{as},{ar},{im},{il},{io},{in},{lb},{az},{ie},{id},{ua},{qa},{mz}
-#		NumEntryGuards 4
-#		ExcludeNodes {jp},{us},{gb},{ca},{au},{nz},{dk},{fr},{nl},{no},{de},{be},{it},{es},{il},{sg},{kr},{se},127.0.0.1
-#		ExcludeExitNodes {jp},{us},{gb},{ca},{au},{nz},{dk},{fr},{nl},{no},{de},{be},{it},{es},{il},{sg},{kr},{se},{bg},{cz},{fi},{hu},{ie},{lv}
-		EntryNodes {jp}
-
-#		SocksPort 127.0.0.1:9050
-#		SocksPolicy accept 127.0.0.1:9050
+		# ------------------------------------------------------------
+		# Transparent proxy
+		# ------------------------------------------------------------
+		#
+		# Ordinary TCP connections are redirected by PF to this port.
+		#
+#		TransPort 127.0.0.1:9040
+#		TransPort 127.0.0.1:9040
+#.		DNSPort   127.0.0.1:9053
 		SocksPolicy accept 127.0.0.1
 		SocksPolicy reject *
+#		Bridge obfs4 <IP ADDRESS>:<PORT> <FINGERPRINT> cert=<CERTIFICATE> iat-mode=0
+#		Bridge obfs4 127.0.0.1:9040 <FINGERPRINT> cert=<CERTIFICATE> iat-mode=0
+#		Bridge webtunnel <IP ADDRESS>:<PORT> <FINGERPRINT> url=<URL> ver=0.0.1
+#		Bridge snowflake 192.0.2.3:80
 
-		TestSocks 1
-		SafeSocks 1
+		# ------------------------------------------------------------
+		# DNS through Tor
+		# ------------------------------------------------------------
+		DNSPort 127.0.0.1:9053
+		
+		# ------------------------------------------------------------
+		# Client mode only
+		# ------------------------------------------------------------
+		ClientOnly 1
+		ExitRelay 0
+		
+		ORPort 0
+		DirPort 0
+		
+		# ------------------------------------------------------------
+		# IPv4 / IPv6
+		# ------------------------------------------------------------
+		ClientUseIPv4 1
+		ClientUseIPv6 1
+		
+		# ------------------------------------------------------------
+		# Exit node policy
+		# ------------------------------------------------------------
+		#
+		# IMPORTANT:
+		# Do not put {jp} in ExcludeNodes while also requiring
+		# ExitNodes {jp}.
+		#
+		ExitNodes {jp}
+		StrictNodes 1
+		
+		# ------------------------------------------------------------
+		# Data directory
+		# ------------------------------------------------------------
+#		DataDirectory ${torDataDir}
+		DataDirectory /var/db/tor
 
-		Log notice stdout
+		# ------------------------------------------------------------
+		# Security
+		# ------------------------------------------------------------
+		#
+		# Tor is already started by launchd as user "tor".
+		# Do not use "User tor" here because launchd already performs
+		# the privilege separation.
+		#
+		
+		# ------------------------------------------------------------
+		# Logging
+		# ------------------------------------------------------------
+		Log notice file /var/log/tor.log
 	'';
 
-	torToggle = pkgs.writeShellScriptBin "tor-toggle" ''
-		#!/bin/bash
-		set -euo pipefail
+	#
+	# Main PF configuration.
+	#
+	# We deliberately keep the normal Apple com.apple/* anchors.
+	#
+	pfConf = pkgs.writeText "pf.conf" ''
+		#
+		# macOS PF base configuration
+		#
+		
+		#
+		# Apple system anchors.
+		#
+		scrub-anchor "com.apple/*"
+		nat-anchor "com.apple/*"
+		
+		#
+		# Tor transparent proxy.
+		#
+		rdr-anchor "tor-only"
 
-		TOR_PORT="9050"
-		TOR_HOST="127.0.0.1"
+		dummynet-anchor "com.apple/*"
 
-		# 現在のネットワークサービスを取得
-		SERVICES="$(networksetup -listallnetworkservices | tail -n +2)"
+		anchor "com.apple/*"
 
-		is_active() {
-			networksetup -getinfo "$1" >/dev/null 2>&1
-		}
+		load anchor "com.apple" from "/etc/pf.anchors/com.apple"
 
-		proxy_enabled() {
-			local service="$1"
+		#
+		# Tor filtering rules.
+		#
+		anchor "tor-only"
+		load anchor "tor-only" from "/etc/pf.anchors/tor-only"
+	'';
 
-			networksetup -getproxy "$service" 2>/dev/null \
-				| grep -q '^SOCKSEnabled: Yes$'
-		}
+	#
+	# PF rules.
+	#
+	# The important difference from the original configuration is:
+	#
+	#   Browser -> TCP -> PF -> 127.0.0.1:9040 -> Tor
+	#
+	# instead of:
+	#
+	#   Browser -> TCP -> Internet
+	#
+	#
+	# Tor itself is allowed to escape the redirect because it runs as
+	# the dedicated "tor" user.
+	#
+	pfAnchor = pkgs.writeText "tor-only" ''
+		#
+		# ============================================================
+		# Tor-only PF rules for macOS
+		# ============================================================
 
-		enable_proxy() {
-			local service="$1"
+		#
+		# ------------------------------------------------------------
+		# LOOPBACK
+		# ------------------------------------------------------------
+		#
 
-			if ! is_active "$service"; then
-				return 0
-			fi
+		pass quick on lo0 all
 
-			echo "Enabling Tor SOCKS proxy on: $service"
+		#
+		# ------------------------------------------------------------
+		# TOR TRANSPARENT PROXY
+		# ------------------------------------------------------------
+		#
+		# Redirect ordinary locally-generated TCP traffic to Tor.
+		#
+		# IMPORTANT:
+		# Do NOT redirect traffic generated by the tor user itself.
+		#
+		# The "user tor" exclusion prevents:
+		#
+		#   Tor -> PF -> Tor -> PF -> ...
+		#
+		# recursion.
+		#
+		# The rules are intentionally applied to non-loopback
+		# interfaces.
+		#
 
-			sudo networksetup \
-				-setsocksfirewallproxy \
-				"$service" \
-				"$TOR_HOST" \
-				"$TOR_PORT"
+		rdr pass inet proto tcp \
+			from ! 127.0.0.0/8 \
+			to any \
+			user != ${torUser} \
+			-> 127.0.0.1 port 9040
 
-			sudo networksetup \
-				-setsocksfirewallproxystate \
-				"$service" \
-				on
-		}
+		rdr pass inet6 proto tcp \
+			from ! ::1 \
+			to any \
+			user != ${torUser} \
+			-> ::1 port 9040
 
-		disable_proxy() {
-			local service="$1"
+		#
+		# ------------------------------------------------------------
+		# ALLOW TOR -> INTERNET
+		# ------------------------------------------------------------
+		#
+		# Only the dedicated Tor process is allowed to make direct
+		# outbound TCP connections.
+		#
 
-			if ! is_active "$service"; then
-				return 0
-			fi
+		pass out quick inet \
+			proto tcp \
+			user ${torUser} \
+			flags S/SA \
+			keep state
 
-			echo "Disabling Tor SOCKS proxy on: $service"
+		pass out quick inet6 \
+			proto tcp \
+			user ${torUser} \
+			flags S/SA \
+			keep state
 
-			sudo networksetup \
-				-setsocksfirewallproxystate \
-				"$service" \
-				off
-		}
+		#
+		# ------------------------------------------------------------
+		# ALLOW LOCAL APPLICATION -> TOR
+		# ------------------------------------------------------------
+		#
+		# Connections redirected to 9040 must be allowed.
+		#
 
-		tor_ready() {
-			${pkgs.netcat}/bin/nc \
-			-z \
-			"$TOR_HOST" \
-			"$TOR_PORT" \
-			>/dev/null 2>&1
-		}
+		pass in quick on lo0 \
+			inet proto tcp \
+			to 127.0.0.1 port 9040
 
-		show_status() {
-			echo
-			echo "=== Tor status ==="
+		pass in quick on lo0 \
+			inet6 proto tcp \
+			to ::1 port 9040
 
-			if tor_ready; then
-				echo "Tor SOCKS: READY ($TOR_HOST:$TOR_PORT)"
-			else
-				echo "Tor SOCKS: NOT READY"
-				return 1
-			fi
+		#
+		# SOCKS5 access from localhost.
+		#
 
-			echo
-			echo "=== Network proxy status ==="
+		pass in quick on lo0 \
+			inet proto tcp \
+			to 127.0.0.1 port 9050
 
-			while IFS= read -r service; do
-			[ -z "$service" ] && continue
+		pass in quick on lo0 \
+			inet6 proto tcp \
+			to ::1 port 9050
 
-			if proxy_enabled "$service"; then
-				echo "[ON]  $service"
-			else
-				echo "[OFF] $service"
-			fi
-			done <<< "$SERVICES"
-		}
+		#
+		# DNSPort.
+		#
 
-		case "''${1:-}" in
-		on)
-			echo "Waiting for Tor..."
+		pass in quick on lo0 \
+			inet proto tcp \
+			to 127.0.0.1 port 9053
 
-#			for i in {1..30}; do
-#			for i in {1..60}; do
-			for i in {1..15}; do
-				if tor_ready; then
-					break
-				fi
+		pass in quick on lo0 \
+			inet6 proto tcp \
+			to ::1 port 9053
 
-				sleep 1
-			done
+		#
+		# ------------------------------------------------------------
+		# BLOCK UDP
+		# ------------------------------------------------------------
+		#
 
-			if ! tor_ready; then
-				echo "ERROR: Tor is not listening on $TOR_HOST:$TOR_PORT"
-				exit 1
-			fi
+		block drop out quick inet proto udp all
+		block drop out quick inet6 proto udp all
 
-			while IFS= read -r service; do
-			[ -z "$service" ] && continue
-			enable_proxy "$service"
-			done <<< "$SERVICES"
+		#
+		# ------------------------------------------------------------
+		# BLOCK ICMP
+		# ------------------------------------------------------------
+		#
+		# This is deliberately strict.
+		#
+		# Note that completely disabling ICMPv6 means some native
+		# IPv6 functionality can break. That is acceptable here because
+		# the policy is "TCP only".
+		#
 
-			echo
-			echo "Tor proxy: ON"
-			show_status
-		;;
+		block drop out quick inet proto icmp all
+		block drop out quick inet6 proto icmp6 all
 
-		off)
-			while IFS= read -r service; do
-			[ -z "$service" ] && continue
-			disable_proxy "$service"
-			done <<< "$SERVICES"
+		#
+		# ------------------------------------------------------------
+		# BLOCK DIRECT TCP
+		# ------------------------------------------------------------
+		#
+		# If traffic reaches this point, it was NOT:
+		#
+		#   application -> PF -> Tor
+		#
+		# and it was NOT:
+		#
+		#   tor -> Internet
+		#
+		# Therefore fail closed.
+		#
 
-			echo
-			echo "Tor proxy: OFF"
-			show_status || true
-		;;
+		block drop out quick inet proto tcp all
+		block drop out quick inet6 proto tcp all
 
-		status)
-			show_status || true
-		;;
+		#
+		# ------------------------------------------------------------
+		# FINAL FAIL-CLOSED
+		# ------------------------------------------------------------
+		#
 
-		test)
-			echo "Testing Tor connection..."
+		block drop out quick inet all
+		block drop out quick inet6 all
+	'';
 
-			${pkgs.curl}/bin/curl \
-			--fail \
-			--silent \
-			--show-error \
-			--socks5-hostname "$TOR_HOST:$TOR_PORT" \
-			https://check.torproject.org/api/ip
+	#
+	# PF management command.
+	#
+	torMode = pkgs.writeShellScriptBin "tor-mode" ''
+	set -euo pipefail
 
-			echo
-		;;
+	PF="/sbin/pfctl"
+	#TOR="${pkgs.tor}/bin/tor"
+	TOR="tor"
 
-		*)
-			echo "Usage:"
-			echo
-			echo "  sudo tor-toggle on"
-			echo "  sudo tor-toggle off"
-			echo "  tor-toggle status"
-			echo "  tor-toggle test"
-			echo
+	PF_CONF="/etc/pf.conf"
+	PF_ANCHOR="/etc/pf.anchors/tor-only"
+
+	TORRC="/etc/torrc"
+
+	usage() {
+		echo "usage: sudo tor-mode {on|off|status|verify}"
+		exit 2
+	}
+
+	require_root() {
+		if [ "$(id -u)" != 0 ]; then
+			echo "error: root privileges are required" >&2
 			exit 1
-			;;
-			esac
+		fi
+	}
+
+	tor_verify() {
+		"$TOR" \
+			--verify-config \
+			-f "$TORRC"
+	}
+
+	tor_running() {
+		/usr/bin/nc -z 127.0.0.1 9050 >/dev/null 2>&1
+	}
+
+	transproxy_running() {
+		/usr/bin/nc -z 127.0.0.1 9040 >/dev/null 2>&1
+	}
+
+	dns_running() {
+		/usr/bin/nc -z 127.0.0.1 9053 >/dev/null 2>&1
+	}
+
+	enable_pf() {
+		#
+		# Verify the complete PF configuration first.
+		#
+		"$PF" -vnf "$PF_CONF"
+
+		#
+		# Enable PF and load the complete ruleset.
+		#
+		"$PF" -E >/dev/null
+		"$PF" -f "$PF_CONF"
+	}
+
+	disable_pf() {
+		#
+		# Flush only our Tor anchor.
+		#
+		"$PF" -a tor-only -F all >/dev/null 2>&1 || true
+
+		#
+		# Do NOT globally disable PF.
+		#
+		# macOS and other applications may have their own PF rules.
+		#
+	}
+
+	status() {
+		echo
+		echo "========== PF =========="
+		"$PF" -s info | grep -E 'Status|Enabled' || true
+
+		echo
+		echo "========== PF rules =========="
+		"$PF" -a tor-only -sr 2>/dev/null || true
+
+		echo
+		echo "========== PF NAT =========="
+		"$PF" -a tor-only -sn 2>/dev/null || true
+
+		echo
+		echo "========== Tor =========="
+
+		if tor_running; then
+			echo "SOCKS    : LISTENING 127.0.0.1:9050"
+		else
+			echo "SOCKS    : NOT LISTENING"
+		fi
+
+		if transproxy_running; then
+			echo "TransPort: LISTENING 127.0.0.1:9040"
+		else
+			echo "TransPort: NOT LISTENING"
+		fi
+
+		if dns_running; then
+			echo "DNSPort  : LISTENING 127.0.0.1:9053"
+		else
+			echo "DNSPort  : NOT LISTENING"
+		fi
+	}
+
+	case "''${1:-}" in
+
+		verify)
+		require_root
+
+		echo "[tor] verifying torrc..."
+		tor_verify
+
+		echo
+		echo "[pf] verifying pf.conf..."
+		"$PF" -vnf "$PF_CONF"
+
+		echo
+		echo "configuration OK"
+	;;
+
+	on)
+		require_root
+
+		echo "[tor] verifying configuration..."
+		tor_verify
+
+		echo "[tor] checking SOCKS..."
+		if ! tor_running; then
+			echo "ERROR: Tor SOCKS port 9050 is not listening." >&2
+			echo "Start the Tor launchd daemon first." >&2
+			exit 1
+		fi
+
+		echo "[tor] checking TransPort..."
+		if ! transproxy_running; then
+			echo "ERROR: Tor TransPort 9040 is not listening." >&2
+			exit 1
+		fi
+
+		echo "[tor] checking DNSPort..."
+		if ! dns_running; then
+			echo "ERROR: Tor DNSPort 9053 is not listening." >&2
+			exit 1
+		fi
+
+		echo "[pf] enabling Tor-only firewall..."
+		enable_pf
+
+		echo
+		echo "=================================================="
+		echo " Tor-only mode: ON"
+		echo "=================================================="
+		echo
+		echo "TCP applications -> PF -> Tor TransPort :9040"
+		echo "SOCKS5            -> 127.0.0.1:9050"
+		echo "DNS               -> 127.0.0.1:9053"
+		echo "UDP               -> BLOCKED"
+		echo "ICMP              -> BLOCKED"
+		echo "Direct TCP        -> BLOCKED"
+		echo "Direct IPv6       -> BLOCKED"
+		echo
+	;;
+
+	off)
+		require_root
+
+		echo "[pf] disabling Tor-only anchor..."
+		disable_pf
+
+		echo
+		echo "=================================================="
+		echo " Tor-only mode: OFF"
+		echo "=================================================="
+		echo
+	;;
+
+	status)
+		status
+	;;
+
+	*)
+		usage
+	;;
+
+	esac
 	'';
 
 in
 {
-	options.services.torProxy = {
-		enable = lib.mkEnableOption "Tor proxy";
+#	options.services.torProxy = {
+#		enable = lib.mkEnableOption "Tor proxy";
+#
+#		torPort = lib.mkOption {
+#			type = lib.types.port;
+#			default = 9050;
+#			description = "Local Tor SOCKS5 port.";
+#		};
+#	};
+#	config = lib.mkIf cfg.enable {
+#
+##		environment.systemPackages = [
+##			pkgs.tor
+##			pkgs.curl
+##			pkgs.netcat
+##			torToggle
+##		];
+#
+#		# Torのデータディレクトリ
+#		system.activationScripts.torProxy = {
+#			text = ''
+#				mkdir -p /var/db/tor
+#				chmod 700 /var/db/tor
+#			'';
+#		};
+#	};
+	#
+	# ============================================================
+	# SYSTEM USER
+	# ============================================================
+	#
 
-		torPort = lib.mkOption {
-			type = lib.types.port;
-			default = 9050;
-			description = "Local Tor SOCKS5 port.";
+#	users.groups.${torGroup} = {
+#		name = torGroup;
+#	};
+
+#	users.users.${torUser} = {
+##		name = torUser;
+#
+#		isSystemUser = true;
+#
+##		group = torGroup;
+#
+#		home = torDataDir;
+#
+#		createHome = true;
+#
+#		shell = "${pkgs.bash}/bin/bash";
+#	};
+
+	#
+	# ============================================================
+	# TOR CONFIGURATION
+	# ============================================================
+	#
+
+	environment.etc."torrc".source = torrc;
+
+	environment.etc."pf.anchors/tor-only".source = pfAnchor;
+
+	#
+	# ============================================================
+	# PF MAIN CONFIGURATION
+	# ============================================================
+	#
+	# IMPORTANT:
+	#
+	# This replaces /etc/pf.conf.
+	#
+	# It intentionally preserves the normal Apple com.apple/*
+	# anchors.
+	#
+
+	environment.etc."pf.conf".source = pfConf;
+
+	#
+	# ============================================================
+	# TOR DATA DIRECTORY
+	# ============================================================
+	#
+
+#	system.activationScripts.torDirectory.text = ''
+#		mkdir -p "${torDataDir}"
+#	
+#		chown -R ${torUser}:${torGroup} "${torDataDir}"
+#	
+#		chmod 700 "${torDataDir}"
+#	'';
+
+	#
+	# ============================================================
+	# TOR DAEMON
+	# ============================================================
+	#
+
+#	launchd.daemons.tor = {
+##		command = "${pkgs.tor}/bin/tor -f /etc/torrc";
+##		command = "tor -f /etc/torrc";
+#		command = "/opt/homebrew/bin/tor -f /etc/torrc";
+#
+#		serviceConfig = {
+#			Label = "org.torproject.tor";
+#
+##			UserName = torUser;
+#			UserName = torUser;
+##			GroupName = torGroup;
+#
+#			RunAtLoad = true;
+#			KeepAlive = true;
+#
+#			ProcessType = "Background";
+#
+#			WorkingDirectory = torDataDir;
+#
+#			StandardOutPath = "/var/log/tor.log";
+#			StandardErrorPath = "/var/log/tor-error.log";
+#
+#			#
+#			# Prevent accidental privilege escalation.
+#			#
+#			Umask = 63;
+#		};
+#	};
+#	launchd.user.agents.tor = {
+##		command = "${pkgs.tor}/bin/tor --SocksPort 127.0.0.1:9050 --DataDirectory /var/db/tor";
+#		command = "tor --SocksPort 127.0.0.1:9050 --DataDirectory /var/db/tor";
+##		Enable = true;
+##		KeepAlive = true;
+##		RunAtLoad = true;
+##		ProgramArguments = [
+##			"${pkgs.tor}/bin/tor"
+##			"--SocksPort" "127.0.0.1:9050"
+###			"--DataDirectory" "~/Library/Application Support/tor"
+##			"--DataDirectory" "/var/db/tor"
+##		];
+###		StandardOutPath = "~/Library/Logs/tor.log";
+##		StandardOutPath = "/var/log/tor.log";
+###		StandardErrorPath = "~/Library/Logs/tor-err.log";
+##		StandardErrorPath = "/var/log/tor-error.log";
+#		serviceConfig = {
+#			KeepAlive = true;
+#			RunAtLoad = true;
+#			StandardOutPath = "/var/log/tor.log";
+#			StandardErrorPath = "/var/log/tor-error.log";
+#		};
+#	};
+##	launchd.user.agents.tor = {
+##		command = "${pkgs.tor}/bin/tor --SocksPort 127.0.0.1:9050";
+##		serviceConfig = {
+##			KeepAlive = true;
+##			RunAtLoad = true;
+##		};
+##	};
+	launchd.user.agents.tor = {
+		command = "${pkgs.tor}/bin/tor --SocksPort 127.0.0.1:9050";
+		serviceConfig = {
+			KeepAlive = true;
+			RunAtLoad = true;
 		};
 	};
-
-	config = lib.mkIf cfg.enable {
-
-		environment.systemPackages = [
-			pkgs.tor
-			pkgs.curl
-			pkgs.netcat
-			torToggle
-		];
-
-		environment.etc."torrc".source = torConfig;
-
-		# Tor daemon
-		launchd.daemons.tor-proxy = {
-			serviceConfig = {
-				ProgramArguments = [
-					"${pkgs.tor}/bin/tor"
-					"-f"
-					"/etc/torrc"
-				];
-
-				RunAtLoad = true;
-				KeepAlive = true;
-
-				ProcessType = "Background";
-
-				StandardOutPath = "/var/log/tor.log";
-				StandardErrorPath = "/var/log/tor-error.log";
-			};
+#	environment.systemPackages = [
+#		(pkgs.writeShellScriptBin "tor-proxy" ''
+#			IFACES=("Wi-Fi" "Ethernet")
+#			HOST="127.0.0.1"
+#			PORT="9050"
+#
+#			case "$1" in
+#			on)
+#				for i in "${IFACES[@]}"; do
+#					networksetup -setsocksfirewallproxy "$i" "$HOST" "$PORT" 2>/dev/null
+#					networksetup -setsocksfirewallproxystate "$i" on 2>/dev/null
+#				done
+#				echo "Tor proxy ON"
+#			;;
+#			off)
+#				for i in "${IFACES[@]}"; do
+#					networksetup -setsocksfirewallproxystate "$i" off 2>/dev/null
+#				done
+#				echo "Tor proxy OFF"
+#			;;
+#			status)
+#				for i in "${IFACES[@]}"; do
+#					printf "%s: %s\n" "$i" \
+#					"$(networksetup -getsocksfirewallproxystate "$i" 2>/dev/null | tail -1)"
+#				done
+#			;;
+#			*)
+#				echo "Usage: sudo tor-proxy {on|off|status}" >&2; exit 1
+#			;;
+#			esac
+#		'')
+#	];
+	# システム SOCKS プロキシを設定（起動時に 1 回実行）
+	launchd.daemons.set-tor-proxy = {
+		serviceConfig = {
+			RunAtLoad = true;
+			# tor の起動を待つため少し遅延
+			ThrottleInterval = 5;
 		};
-
-		# Torのデータディレクトリ
-		system.activationScripts.torProxy = {
-			text = ''
-				mkdir -p /var/db/tor
-				chmod 700 /var/db/tor
-			'';
-		};
+		script = ''
+			#!/usr/bin/env bash
+			# Tor が listen するまで待機
+			for i in $(seq 1 30); do
+				if nc -z 127.0.0.1 9050 2>/dev/null; then
+					break
+				fi
+				sleep 1
+			done
+			networksetup -setsocksfirewallproxy "Wi-Fi" 127.0.0.1 9050
+			networksetup -setsocksfirewallproxystate "Wi-Fi" on
+		'';
 	};
+
+	#
+	# ============================================================
+	# MANAGEMENT COMMAND
+	# ============================================================
+	#
+
+	environment.systemPackages = [
+		torMode
+	];
 }

@@ -8,6 +8,9 @@
 #	date; sudo -E nix run nix-darwin -- switch --flake .#asakunotomohiroMacBook-Pro; echo $?; date
 #	date; sudo -E nix run nix-darwin -- switch --flake ~/.config/nix-darwin#asakunotomohiroMacBook-Pro; echo $?; date
 #	date; sudo -E nix run nix-darwin -- switch --flake ~/.config/nix-darwin#"asakunotomohiroMacBook-Pro"; echo $?; date
+# 最新化。
+#	nix flake lock --update-input nixpkgs
+#	nix flake update	←☆こっち？
 
 
 # ●ユーザとグループ
@@ -105,6 +108,10 @@
 								"${./resources}/defaults write一覧.txt"  \
 								/Users/Shared/memo/"defaults write一覧.txt"
 						'';
+#err				services.tor.client = {
+#err					enable = true;
+#err					transparentProxy.enable = true;
+#err				};
 				}
 			];
 		};

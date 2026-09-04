@@ -74,7 +74,8 @@
 			${pkgs.dockutil}/bin/dockutil --add "/Applications/Vivaldi.app"			# ブラウザ。
 			${pkgs.dockutil}/bin/dockutil --add "/Applications/Mullvad Browser.app"	# ブラウザ。
 			${pkgs.dockutil}/bin/dockutil --add "/Applications/DuckDuckGo.app"		# ブラウザ。
-			${pkgs.dockutil}/bin/dockutil --add "/Applications/Firefox.app"			# ブラウザ。
+#			${pkgs.dockutil}/bin/dockutil --add "/Applications/Firefox.app"			# ブラウザ。
+			${pkgs.dockutil}/bin/dockutil --add "/Applications/Waterfox.app"		# ブラウザ
 			${pkgs.dockutil}/bin/dockutil --add "/Applications/LibreWolf.app"		# ブラウザ。
 												# sudo xattr -rd com.apple.quarantine /Applications/LibreWolf.app
 			${pkgs.dockutil}/bin/dockutil --add "/Applications/Slack.app"			# チャットアプリ。
@@ -82,7 +83,7 @@
 			${pkgs.dockutil}/bin/dockutil --add "/Applications/MacVim.app"			# エディタ。
 			${pkgs.dockutil}/bin/dockutil --add "/Applications/System Settings.app"	# システム設定。
 			${pkgs.dockutil}/bin/dockutil --add "/Applications/ProtonVPN.app"		# 通信。
-			${pkgs.dockutil}/bin/dockutil --add "/Applications/Chromium.app"		# ブラウザ。
+#			${pkgs.dockutil}/bin/dockutil --add "/Applications/Chromium.app"		# ブラウザ	←☆一般ユーザアカウントで起動できない2026/08/29
 
 			${pkgs.dockutil}/bin/dockutil --add "${config.home.homeDirectory}/Downloads" --section others --before ゴミ箱 --no-restart
 

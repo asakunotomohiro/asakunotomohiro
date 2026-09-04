@@ -19,7 +19,22 @@ in
 #最悪設定⇒	system.configurationRevision = null;	# flake.nix側で管理しない場合はnull、または引数でselfを渡して処理
 	system.configurationRevision = self.rev or self.dirtyRev or null;	# Git管理にNix変更をバージョン管理として紐付ける。
 
-	services.torProxy.enable = true;
+#err	services.torProxy.enable = true;
+#err	services.tor.client.transparentProxy.enable = true;
+#err	services.tor.client = {
+#err		enable = true;
+#err		transparentProxy.enable = true;
+#err	};
+#err	services.tor = {	# NixOS専用モジュール(公式曰く、"高度な知識がない限り推奨されない"とのこと)。
+#err		enable = true;
+#err		client.enable = true;
+#err		settings = {
+#err			VirtualAddrNetworkIPv4 = "10.192.0.0/10";
+#err			AutomapHostsOnResolve = true;
+#err			TransPort = "127.0.0.1:9040";
+#err			DNSPort = "127.0.0.1:5353";
+#err		};
+#err	};
 
 	# ユーザのシステム登録
 
@@ -277,4 +292,9 @@ in
 #			sudo -E chmod -R 754 "${config.system.primaryUserHome}/.config/nix-darwin/home.guest/"
 			sudo -E chmod -R 754 "$guestDIR"
 		'';
+
+#err		services.tor.client = {
+#err			enable = true;
+#err			transparentProxy.enable = true;
+#err		};
 }
