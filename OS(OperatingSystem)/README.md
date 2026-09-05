@@ -64,6 +64,7 @@
 * 目次  
   * [ネットサーフィン](#operatingsystemnetwork_internetsurfing)  
   * [VPN](#operatingsystemnetwork_vpn)  
+  * [Tor](#operatingsystemnetwork_tor)  
   * [PGP](#operatingsystemnetwork_pgp)  
   * [セキュリティキー](#operatingsystemnetwork_yubico)  
   * [メール](#operatingsystemnetwork_mail)  
@@ -97,7 +98,7 @@
       * [Google Authenticator](https://security.googleblog.com/2023/04/google-authenticator-now-supports.html)  
 
 * ブラウザ  
-  * [Tor](https://www.torproject.org)  
+  * [Tor Browser](https://www.torproject.org)  
     通信の自由を保障されるネットサーフィンが可能(通信経路を多重にするため、通信速度が低下する)。  
   * [Firefox](#operatingsystemnetwork_mail_SendAndReceiveInBrowser)  
     通常利用のブラウザ。  
@@ -238,6 +239,143 @@ Googleドライブに限らず、他のクラウドストレージにも対応�
 
 * [IPアドレスから住所の割り出し](https://www.geolocation.com/ja)  
   本当か？  
+
+<a id="operatingsystemnetwork_tor"></a>
+### Tor接続
+[Torプロジェクト](https://www.torproject.org)とは、ブラウザのことを表していると思っていた。  
+しかし、プロトコルの仕組みを成立させるためのプロジェクトだと理解した。  
+正確にはプライバシー保護を念頭に活躍しているプロジェクトのことだと思う。  
+Tor自体がプロトコルを示していると思う・・・きっと・・・。  
+
+
+<a id="operatingsystemnetwork_tor_install"></a>
+#### Troインストール。
+
+以下、作業。
+```terminal
+$ brew list | grep tor
+$ brew install tor
+==> Auto-updating Homebrew...
+Adjust how often this is run with `$HOMEBREW_AUTO_UPDATE_SECS` or disable with
+`$HOMEBREW_NO_AUTO_UPDATE=1`. Hide these hints with `$HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Auto-updated Homebrew!
+==> Updated Homebrew from 6.0.12 (7484f8a873) to 6.0.13 (97b2643bf7).
+　　　・
+　　　・
+　　　・
+==> tor
+To start tor now and restart at login:
+  brew services start tor
+Or, if you don't want/need a background service you can just run:
+  /opt/homebrew/opt/tor/bin/tor
+$ echo $?
+0
+$ tor --version
+Tor version 0.4.9.11.
+Tor is running on Darwin with Libevent 2.1.13-stable, OpenSSL 3.6.3, Zlib 1.2.12, Liblzma N/A, Libzstd N/A and Unknown N/A as libc.
+Tor compiled with clang version 21.0.0
+$
+```
+
+
+<a id="operatingsystemnetwork_tor_start"></a>
+#### Troをバックグラウンド起動実施。
+
+以下、作業。
+```terminal
+$ brew list | grep tor
+(standard input):150:tor
+$ brew services start tor	←☆起動。
+==> Successfully started `tor` (label: homebrew.mxcl.tor)
+$ echo $?
+0
+$ ps -A | grep "\btor\b"	←☆これ？	←☆起動確認ではないようだ。
+(standard input):853:87393 ??         0:03.04 /opt/homebrew/opt/tor/bin/tor
+$
+```
+
+
+<a id="operatingsystemnetwork_tor_curl"></a>
+#### Troの接続確認。
+
+以下、作業。
+```terminal
+$ curl --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip
+{"IsTor":true,"IP":"192.42.116.57"}%	←☆成功している。
+$ echo $?
+0
+$
+```
+接続確認としては、私の手動では確認出来ず。  
+理由は、ブラウザ確認ではTor経由をしないのが原因だからだ。  
+
+そのため、システム設定を変更する必要がある。  
+* システム設定  
+  1. 現在接続しているネットワークの詳細画面からプロキシ画面を開く。  
+  1. SOCKSプロキシ設定。  
+     * サーバ：127.0.0.1  
+     * ポート：9050  
+  1. ブラウザから接続確認。  
+     <https://check.torproject.org>  
+
+以下、Torの起動確認。
+```terminal
+$ lsof -i :9050
+COMMAND   PID      USER         FD   TYPE             DEVICE SIZE/OFF NODE NAME
+tor     87393 asakunotomohiro    4u  IPv4 0x9c159252f8f0e193      0t0  TCP localhost:9050 (LISTEN)
+$
+```
+それでもブラウザでTor経由を確認出来なかった。  
+
+以下、Torの再起動。
+```terminal
+$ lsof -i :9050
+COMMAND   PID      USER         FD   TYPE             DEVICE SIZE/OFF NODE NAME
+tor     88803 asakunotomohiro    4u  IPv4 0x54637aa27c716176      0t0  TCP localhost:9050 (LISTEN)
+$ kill -9 88803
+$ lsof -i :9050	←☆自動で起動している。
+COMMAND   PID      USER         FD   TYPE             DEVICE SIZE/OFF NODE NAME
+tor     88933 asakunotomohiro    4u  IPv4 0xcf5885493f2e326d      0t0  TCP localhost:9050 (LISTEN)
+$
+```
+本当はプロセスを終了させたいだけだったのに、自動起動していることに気づいた。  
+
+以下、Torサービス終了。
+```terminal
+$ brew services stop tor
+Stopping `tor`... (might take a while)
+==> Successfully stopped `tor` (label: homebrew.mxcl.tor)
+$ lsof -i :9050
+$
+```
+
+以下、Torサービス起動。
+```terminal
+$ tor
+Jul 28 23:22:23.913 [notice] Tor 0.4.9.11 running on Darwin with Libevent 2.1.13-stable, OpenSSL 3.6.3, Zlib 1.2.12, Liblzma N/A, Libzstd N/A and Unknown N/A as libc.
+Jul 28 23:22:23.913 [notice] Tor can't help you if you use it wrong! Learn how to be safe at https://support.torproject.org/faq/staying-anonymous/
+Jul 28 23:22:23.913 [notice] Read configuration file "/opt/homebrew/etc/tor/torrc".
+Jul 28 23:22:23.916 [notice] Opening Socks listener on 127.0.0.1:9050
+Jul 28 23:22:23.916 [notice] Opened Socks listener connection (ready) on 127.0.0.1:9050
+Jul 28 23:22:23.000 [notice] Parsing GEOIP IPv4 file /opt/homebrew/Cellar/tor/0.4.9.11/share/tor/geoip.
+Jul 28 23:22:24.000 [notice] Parsing GEOIP IPv6 file /opt/homebrew/Cellar/tor/0.4.9.11/share/tor/geoip6.
+Jul 28 23:22:24.000 [notice] Set list of supported TLS groups to: ?*X25519MLKEM768 / ?SecP256r1MLKEM768 / *P-256:?X25519:P-224
+Jul 28 23:22:24.000 [notice] Bootstrapped 0% (starting): Starting
+Jul 28 23:22:24.000 [notice] Starting with guard context "default"
+Jul 28 23:22:25.000 [notice] Bootstrapped 5% (conn): Connecting to a relay
+Jul 28 23:22:25.000 [notice] Bootstrapped 10% (conn_done): Connected to a relay
+Jul 28 23:22:26.000 [notice] Bootstrapped 14% (handshake): Handshaking with a relay
+Jul 28 23:22:26.000 [notice] Bootstrapped 15% (handshake_done): Handshake with a relay done
+Jul 28 23:22:26.000 [notice] Bootstrapped 75% (enough_dirinfo): Loaded enough directory info to build circuits
+Jul 28 23:22:26.000 [notice] Bootstrapped 90% (ap_handshake_done): Handshake finished with a relay to build circuits
+Jul 28 23:22:26.000 [notice] Bootstrapped 95% (circuit_create): Establishing a Tor circuit
+Jul 28 23:22:27.000 [notice] Bootstrapped 100% (done): Done
+
+※このまま別ターミナルを開き、`curl --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip`を実行する。
+```
+上記`curl`コマンド結果：**{"IsTor":true,"IP":"192.42.116.13"}%**  
+このIPアドレスは、Netherlands([オランダ](https://ja.wikipedia.org/wiki/オランダ))になっているため、Tor経由になっているのがわかる。  
+
 
 <a id="operatingsystemnetwork_pgp"></a>
 ### PGP
