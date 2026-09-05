@@ -1,0 +1,238 @@
+以下のメッセージが返ってきた場合、標準値から変更していないことを表している。
+　　`The domain/default pair of (****) does not exist`
+
+
+* Dock 関連 (com.apple.dock)
+defaults read com.apple.dock autohide
+defaults read com.apple.dock autohide-delay
+defaults read com.apple.dock autohide-time-modifier
+defaults read com.apple.dock mru-spaces
+defaults read com.apple.dock persistent-apps
+defaults read com.apple.dock show-recents
+defaults read com.apple.dock tilesize
+defaults read com.apple.dock orientation
+defaults read com.apple.dock mineffect
+defaults read com.apple.dock minimize-to-application
+defaults read com.apple.dock show-process-indicators
+defaults read com.apple.dock launchanim
+defaults read com.apple.dock springlock-show-all
+defaults read com.apple.dock wvous-bl-corner
+defaults read com.apple.dock wvous-br-corner
+defaults read com.apple.dock wvous-tl-corner
+defaults read com.apple.dock wvous-tr-corner
+
+
+
+
+
+
+
+
+
+* Finder 関連 (com.apple.finder)
+defaults read com.apple.finder AppleShowAllFiles
+defaults read com.apple.finder AppleShowAllExtensions
+defaults read com.apple.finder FXEnableExtensionChangeWarning
+defaults read com.apple.finder FXPreferredViewStyle
+defaults read com.apple.finder FXDefaultSearchScope
+defaults read com.apple.finder NewWindowTarget
+defaults read com.apple.finder ShowPathbar
+defaults read com.apple.finder ShowStatusBar
+defaults read com.apple.finder ShowMountedServersOnDesktop
+defaults read com.apple.finder WarnOnEmptyTrash
+defaults read com.apple.finder CreateDesktop
+defaults read com.apple.finder ShowHardDrivesOnDesktop
+defaults read com.apple.finder ExternalVolumesOnDesktop
+defaults read com.apple.finder CleanUpDesktop
+defaults read com.apple.finder _FXShowPosixPathInTitle
+defaults read com.apple.finder QuitMenuItem
+defaults read com.apple.finder FXDefaultFolderCreationDate
+killall Finder	← 変更を即座に反映させるための必須コマンド
+
+
+
+
+
+
+
+
+
+* 全般・グローバル設定 (NSGlobalDomain または
+defaults read NSGlobalDomain AppleShowScrollBars
+defaults read NSGlobalDomain NSNavPanelExpandedStateForSaveMode
+defaults read NSGlobalDomain NSNavPanelExpandedStateForSaveMode2
+defaults read NSGlobalDomain PMPrintingExpandedStateForPrint
+defaults read NSGlobalDomain PMPrintingExpandedStateForPrint2
+defaults read NSGlobalDomain AppleMeasurementUnits
+defaults read NSGlobalDomain AppleMetricUnits
+defaults read NSGlobalDomain AppleTemperatureUnit
+defaults read NSGlobalDomain AppleLanguages
+defaults read NSGlobalDomain AppleLocale
+defaults read NSGlobalDomain AppleICUForce24HourTime
+defaults read NSGlobalDomain NSDocumentSaveNewDocumentsToCloud
+defaults read NSGlobalDomain AppleKeyboardUIMode
+defaults read NSGlobalDomain ApplePressAndHoldEnabled
+defaults read NSGlobalDomain InitialKeyRepeat
+defaults read NSGlobalDomain KeyRepeat
+defaults read NSGlobalDomain NSAutomaticCapitalizationEnabled
+defaults read NSGlobalDomain NSAutomaticDashSubstitutionEnabled
+defaults read NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled
+defaults read NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled
+defaults read NSGlobalDomain NSAutomaticSpellingCorrectionEnabled
+defaults read NSGlobalDomain NSAutomaticInlinePredictionEnabled
+defaults read NSGlobalDomain NSTableViewDefaultSizeMode
+defaults read NSGlobalDomain NSScrollAnimationEnabled
+defaults read NSGlobalDomain AppleScrollerPagingBehavior
+defaults read NSGlobalDomain NSWindowResizeTime
+defaults read NSGlobalDomain NSTextShowsControlCharacters
+defaults read NSGlobalDomain WebKitDeveloperExtras
+defaults read NSGlobalDomain _HIHideMenuBar
+
+
+
+
+
+
+
+
+
+* 時計・メニューバー関連 (com.apple.menuextra.clock, com.apple.controlcenter)
+defaults read com.apple.controlcenter Battery
+defaults read com.apple.controlcenter BatteryShowPercentage
+defaults read com.apple.controlcenter Bluetooth
+defaults read com.apple.controlcenter WiFi
+defaults read com.apple.controlcenter Sound
+defaults read com.apple.controlcenter Clock
+defaults read com.apple.controlcenter NowPlaying
+defaults read com.apple.controlcenter UserSwitcher
+defaults read com.apple.controlcenter KeyboardBrightness
+defaults read com.apple.menuextra.clock IsAnalog
+defaults read com.apple.menuextra.clock Show24Hour
+defaults read com.apple.menuextra.clock ShowSeconds
+defaults read com.apple.menuextra.clock ShowDayOfMonth
+defaults read com.apple.menuextra.clock ShowDayOfWeek
+defaults read com.apple.menuextra.clock FlashDateSeparators
+defaults read com.apple.menuextra.clock DateOptions
+
+
+
+
+
+
+
+
+
+* スクリーンショット・スクリーンセーバー (com.apple.screencapture, com.apple.screensaver)
+  * スクリーンショット (com.apple.screencapture)
+defaults read com.apple.screencapture location
+defaults read com.apple.screencapture type
+defaults read com.apple.screencapture disable-shadow
+defaults read com.apple.screencapture include-date
+defaults read com.apple.screencapture target-display
+  * スクリーンセーバー (com.apple.screensaver)
+defaults read com.apple.screensaver askForPassword
+defaults read com.apple.screensaver askForPasswordDelay
+defaults read com.apple.screensaver moduleDict
+
+
+
+
+
+
+
+
+
+* ログイン画面・セキュリティ (com.apple.loginwindow)
+defaults read com.apple.loginwindow DisableConsoleAccess
+defaults read com.apple.loginwindow SHOWFULLNAME
+defaults read com.apple.loginwindow GuestEnabled
+defaults read com.apple.loginwindow PowerOffDisabledWhileLoggedIn
+defaults read com.apple.loginwindow RestartDisabled
+defaults read com.apple.loginwindow ShutdownDisabled
+defaults read com.apple.loginwindow SleepDisabled
+defaults read com.apple.loginwindow LoginwindowText
+
+
+
+
+
+
+
+
+* トラックパッド・マウス(com.apple.AppleMultitouchTrackpad, com.apple.AppleMultitouchMouse, .GlobalPreferences)
+  * トラックパッド (com.apple.AppleMultitouchTrackpad / .GlobalPreferences)
+defaults read com.apple.AppleMultitouchTrackpad TrackpadThreeFingerDrag
+defaults read com.apple.AppleMultitouchTrackpad Clicking
+defaults read com.apple.AppleMultitouchTrackpad TrackpadRightClick
+defaults read .GlobalPreferences com.apple.trackpad.forceClick
+defaults read .GlobalPreferences com.apple.trackpad.scaling
+defaults read .GlobalPreferences com.apple.swipescrolldirection
+defaults read com.apple.AppleMultitouchTrackpad TrackpadPinch
+defaults read com.apple.AppleMultitouchTrackpad TrackpadRotate
+defaults read com.apple.AppleMultitouchTrackpad TrackpadTwoFingerDoubleTapGesture
+defaults read com.apple.AppleMultitouchTrackpad TrackpadFourFingerHorizSwipeGesture
+defaults read com.apple.AppleMultitouchTrackpad TrackpadTwoFingerFromRightEdgeSwipeGesture
+defaults read com.apple.AppleMultitouchTrackpad FirstClickThreshold
+defaults read com.apple.AppleMultitouchTrackpad SecondClickThreshold
+  * マウス (com.apple.AppleMultitouchMouse / .GlobalPreferences)
+defaults read com.apple.AppleMultitouchMouse MouseButtonMode
+defaults read .GlobalPreferences com.apple.mouse.scaling
+defaults read .GlobalPreferences com.apple.mouse.tapBehavior
+defaults read .GlobalPreferences MouseAcceleration
+
+
+
+
+
+
+
+* アクセシビリティ・ユニバーサルアクセス (com.apple.universalaccess)
+defaults read com.apple.universalaccess reduceTransparency
+defaults read com.apple.universalaccess closeViewSleepEnabled
+defaults read com.apple.universalaccess highContrastMode
+defaults read com.apple.universalaccess mouseDriverCursorSize
+defaults read com.apple.universalaccess sightDisabled
+defaults read com.apple.universalaccess hearingDisabled
+defaults read com.apple.universalaccess motorDisabled
+defaults read com.apple.universalaccess cognitiveDisabled
+defaults read com.apple.universalaccess mousePreferences
+defaults read com.apple.universalaccess accessibilityPreferences
+
+
+
+
+
+
+
+
+
+
+* カメラ・計算機など個別アプリ設定
+defaults read com.apple.camera CAMUserPreferenceCaptureEncodingBehavior
+defaults read com.apple.camera CAMUserPreferenceCaptureEncodingBehaviorSource
+defaults read com.apple.calculateframework currencyCacheRefreshDate
+defaults read com.apple.calculator LCDStringValueKey
+defaults read com.apple.calculator ViewDefaultsKey
+
+
+
+
+
+
+
+
+
+* iCloud・iWork・その他 Apple サービス
+defaults read com.apple.cloudd CKPerBootTasks
+defaults read com.apple.cloudpaird MagicCloudPairingAccessoryEncryptionPreferences
+defaults read com.apple.commerce InAppReviewEnabled
+defaults read com.apple.commerce AutoUpdateStartedTimestamp
+
+
+
+
+
+
+
+
+

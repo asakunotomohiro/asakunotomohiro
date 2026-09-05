@@ -1,0 +1,112 @@
+{ config, lib, pkgs, ... }:
+
+let
+	cfg = config.services.torProxy;
+in
+{
+	options.services.torProxy = {
+
+		enable = lib.mkEnableOption "Tor proxy";
+
+		scriptPath = lib.mkOption {
+			type = lib.types.str;
+			#　以下コマンド。
+			#		find /run/current-system/sw/bin -name tor-toggle
+			#		/run/current-system/sw/bin/tor-toggle
+			#		ちなみに、以下のコマンドで、使っているネット環境が判断できる。
+			#		networksetup -listallnetworkservices
+			#		そして、使っていない環境の場合、setsocksfirewallproxystateで対処していた時にエラーが発生する。
+#			default = "/usr/local/bin/tor-toggle";
+			default = "/run/current-system/sw/bin/tor-toggle";
+#			default = "tor-toggle";
+#			default = "${pkgs.writeShellScriptBin "tor-toggle" ''
+#					"/run/current-system/sw/bin/tor-toggle";
+#				''}/bin/tor-toggle";
+		};
+
+	};
+
+	config = lib.mkIf cfg.enable {
+
+		environment.systemPackages = with pkgs; [
+
+		tor
+		curl
+
+			(pkgs.writeShellScriptBin "tor-toggle" ''
+				#!/bin/bash
+				set -e
+
+				TOR_PID=$(pgrep -x tor || true)
+
+				if [ -n "$TOR_PID" ]; then
+
+					echo "Stopping Tor..."
+
+					kill "$TOR_PID"
+
+					sudo networksetup -setsocksfirewallproxystate Wi-Fi off || true
+					sudo networksetup -setsocksfirewallproxystate Ethernet off || true
+#					networksetup -setsocksfirewallproxystate Wi-Fi off || true
+#					networksetup -setsocksfirewallproxystate Ethernet off || true
+
+					echo "Done."
+
+					exit 0
+				fi
+
+				echo "Starting Tor..."
+
+				${pkgs.tor}/bin/tor -f /etc/torrc \
+					>/tmp/tor.log 2>&1 &
+
+				sleep 3
+
+				sudo networksetup \
+#				networksetup \
+					-setsocksfirewallproxy \
+					Wi-Fi \
+					127.0.0.1 \
+					9050 \
+					|| true
+
+				sudo networksetup \
+#				networksetup \
+					-setsocksfirewallproxystate \
+					Wi-Fi \
+					on \
+					|| true
+
+				sudo networksetup \
+#				networksetup \
+					-setsocksfirewallproxy \
+					Ethernet \
+					127.0.0.1 \
+					9050 \
+					|| true
+
+				sudo networksetup \
+#				networksetup \
+					-setsocksfirewallproxystate \
+					Ethernet \
+					on \
+					|| true
+
+				echo
+				echo "Checking..."
+
+				curl \
+					--socks5-hostname 127.0.0.1:9050 \
+					https://check.torproject.org \
+					|| true
+			'')
+		];
+
+		environment.etc."torrc".text = ''
+			SocksPort 9050
+			DataDirectory /tmp/tor-data
+			Log notice stdout
+		'';
+
+	};
+}
