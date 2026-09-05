@@ -2,35 +2,6 @@
 
 	let
 	# NayaFlowの独自の設計図(Derivation)を作成します
-#ok	nayaFlowMacARM = pkgs.hello;
-#ok	nayaFlowMacARM = pkgs.stdenv.mkDerivation {
-#ok		pname = "nayaflow";
-#ok		version = "1";
-#ok
-#ok		dontUnpack = true;
-#ok
-#ok		installPhase = ''
-#ok			mkdir -p "$out"
-#ok			touch "$out/test"
-#ok		'';
-#ok	};
-#ok	nayaFlowMacARM = pkgs.stdenv.mkDerivation {
-#ok		pname = "nayaflow";
-#ok		version = "1";
-#ok
-#ok		src = pkgs.fetchurl {
-#ok			url = "https://github.com/NayaTech/NayaFlow-releases/releases/latest/download/NayaFlow-arm64.dmg";
-#ok#			sha256 = "0000000000000000000000000000000000000000000000000000";
-#ok			sha256 = "BzQrF8DFmMDGgC/MGZV2OFCe4kjG6UDxIprU0ajSXJU=";
-#ok		};
-#ok
-#ok		dontUnpack = true;
-#ok
-#ok		installPhase = ''
-#ok			mkdir -p "$out"
-#ok			touch "$out/test"
-#ok		'';
-#ok	};
 	nayaFlowMacARM = pkgs.stdenv.mkDerivation rec {
 		pname = "nayaflow";
 		version = "latest";
@@ -45,61 +16,17 @@
 		};
 
 		# DMGファイルを解凍するための専用の道具(undmg)を用意する。
-#		buildInputs = [ pkgs.undmg ];
-#		nativeBuildInputs = [ pkgs.undmg ];	# nix-shell -p undmg
-#		nativeBuildInputs = [ pkgs.darling-dmg ];	# nix-shell -p darling-dmg
-#err		nativeBuildInputs = [
-#err			pkgs.darwin.DarwinTools
-#err		];
-#		nativeBuildInputs = [
-#			pkgs._7zz
-#		];
-		# 7-Zip（7zz）を解凍ツールとして指定
+		#	7-Zip（7zz）を解凍ツールとして指定
 		nativeBuildInputs = [
 				pkgs._7zz
 			];
 
 		unpackPhase = ''
-#err			undmg "$src"
-#err			darling-dmg "$src"
-#err			hdiutil attach "NayaFlow.app"
-			7zz x "$src" -o.
-		'';
-#err		unpackPhase = ''
-#err			mkdir dmg
-#err			hdiutil attach "$src" -mountpoint dmg
-#err
-#err			cp -R dmg/*.app .
-#err
-#err			hdiutil detach dmg
-#err		'';
-#		dontUnpack = true;
+				7zz x "$src" -o.
+			'';
 
-
-#		sourceRoot = ".";
 		sourceRoot = ".";
 		# インストールの具体的な手順(解凍したアプリをフォルダにコピーする)
-#		installPhase = ''
-#			mkdir -p $out/Applications
-#			cp -pr "NayaFlow.app" "$out/Applications/"
-#		'';
-#		installPhase = ''
-#			mkdir -p "$out"
-#			touch "$out/test"
-#		'';
-#		installPhase = ''
-#			pwd
-#			ls -la
-#			find . -maxdepth 2
-#
-#			mkdir -p "$out"
-#			touch "$out/test"
-#		'';
-#		installPhase = ''
-#			mkdir -p "$out/Applications"
-#			cp -R *.app "$out/Applications/"
-#		'';
-		# インストールの具体的な手順
 		installPhase = ''
 			mkdir -p "$out/Applications"
 			# 解凍された中身から.appを探してコピー
@@ -118,21 +45,26 @@
 
 		pkgs.duti	# dutiパッケージを有効化。
 
-#err		pkgs.librewolf
-#err		librewolf
-#			error: Package ‘librewolf-152.0.2-1’ in /nix/store/lj48y0rcs2ybjzvk3iz86alg4ql4hbwq-source/pkgs/applications/networking/browsers/firefox/wrapper.nix:577 is marked as insecure, refusing to evaluate.
 
-#		undmg
-#		go	# プログラミング言語。
+#ここに存在しない。		tor				# 通信系。
+#		torsocks		# 通信系。
+#ここに存在しない。		proxychains-ng	# 通信系。
+#ここに存在しない。		dns2tcp			# 通信系。
+
 #botu		vim		# GUIソフトウェアは、このファイルに記述せず、homebrew.nixファイルで管理する。
 #botu		neovim	# GUIソフトウェアは、このファイルに記述せず、homebrew.nixファイルで管理する。
-		wget	# ツール。
+#err		ykman # ICカードやスマートカードの利用ツール(PKCS11・PKCS15など)
+#インストールされないぞ。		"opensc"	# ICカードやスマートカードの利用ツール(PKCS11・PKCS15など)
+		wget		# ツール。
 		dockutil	# ツール。
+#err		systemctl	# ツール。
+#err		journalctl	# ツール。
 
-		perl
-		go
+		neovim	# ここでインストールしなくても使えるのだが、どういうこと？
+
+		perl	# プログラミング言語。
+		go		# プログラミング言語。
 
 #		nayaFlowMacARM	# Mac用DMGファイルを直接取得してインストール。
 	];
-
 }
