@@ -11,6 +11,8 @@
   * [自己啓発シリーズ](#selfEnlightenment)  
     * [チーズはどこへ消えた？](#selfEnlightenmentWhereDidTheCheeseDisappear)  
     * [誰も教えてくれない計画するスキル](#selfEnlightenmentPlanningskillsthatnoonewilltellyou)  
+  * [ライトノベル](#seriesLightnovelNovel)  
+    * [28歳からやり直す、おっさん高校生活。まさかモテてしまうとは。](https://kakuyomu.jp/works/2912051598284759514)  
   * [その他：シリーズ](#seriesOthers)  
 
 ※将棋などは、別途ブランチを設けようと思っている。  
@@ -67,6 +69,13 @@
   * 計画方法の全体像を理解する。  
   * 成果物の役割と作成時期を知る。  
   * 成果物の作成完了。  
+
+
+<a id="seriesLightnovelNovel"></a>
+### ライトノベル
+ノベルというのは小説のこと。  
+そのため、ライトノベル小説とは、「軽い小説小説」という意味になる。  
+そんなことはさておき、ファイル名の先頭に**ノベル**をつけることにする(接頭辞)。  
 
 
 <a id="seriesOthers"></a>
