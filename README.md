@@ -11,6 +11,7 @@
   * [生活用途のコンピューティング](#computingforMylife)  
     コンピュータを使った日常生活の紹介  
   * [読書](#study2bookLife4asakunotomohiro)  
+    生活を豊かにするための読書を記録する。  
   * [プログラミング言語](#computerProgramming)  
     仕事や生活で使うプログラミングの詳解  
 
@@ -18,7 +19,7 @@
 <a name="computingforMylife"></a>
 ## 生活用途のコンピューティング
 ブランチ名：study2computerLife
-日常生活でのパソコン利用にて、頻繁に利用している技術をメモ対象にする。  
+日常生活でのパソコン利用にて、利用している技術をメモ対象にする。  
 
 <details><summary>詳細</summary>
 
@@ -89,13 +90,15 @@ Macであれば、CotEditorも使っている。
 
 
 <a id="study2bookLife4asakunotomohiro"></a>
-### "study2bookLife"ブランチ
-生活で読んだ本を記録に残すための読書用ブランチ。  
+## 生活向上のための読書記録。
+ブランチ：study2bookLife
+読んだ本もしくは読んでいる途中の内容を記録に残す。  
 
 <details><summary>詳細</summary>
 
 * 読書目録  
   * [自己啓発](#study2bookLife4asakunotomohiroSelfenlightenment)  
+  * [史記](#study2bookLife4asakunotomohiroHistory)  
 
 
 <a id="study2bookLife4asakunotomohiroSelfenlightenment"></a>
@@ -105,6 +108,12 @@ Macであれば、CotEditorも使っている。
 > 「より高い能力」、「より大きい成功」、「より充実した生き方」、「より優れた人格」などの獲得を目指す。  
 > 他に、自己開発、自己啓蒙、自己変革、自己改革などの表現も使用される。  
 
+
+<a id="study2bookLife4asakunotomohiroHistory"></a>
+#### 史記(司馬遷・中国の歴史書)
+横山光輝さんの著書から読み始めることにする(司馬遷どこいったんやん)。  
+
+※自己啓発の一つではあるが、別枠とする。  
 
 </details>
 
