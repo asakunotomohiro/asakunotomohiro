@@ -13,6 +13,9 @@
     * [誰も教えてくれない計画するスキル](#selfEnlightenmentPlanningskillsthatnoonewilltellyou)  
   * [ライトノベル](#seriesLightnovelNovel)  
     * [28歳からやり直す、おっさん高校生活。まさかモテてしまうとは。](https://kakuyomu.jp/works/2912051598284759514)  
+
+
+    * [貞操逆転学園で男友達が近すぎる](https://ncode.syosetu.com/n4833le/)  
   * [その他：シリーズ](#seriesOthers)  
 
 ※将棋などは、別途ブランチを設けようと思っている。  
