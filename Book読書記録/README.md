@@ -11,6 +11,14 @@
   * [自己啓発シリーズ](#selfEnlightenment)  
     * [チーズはどこへ消えた？](#selfEnlightenmentWhereDidTheCheeseDisappear)  
     * [誰も教えてくれない計画するスキル](#selfEnlightenmentPlanningskillsthatnoonewilltellyou)  
+  * [ライトノベル](#seriesLightnovelNovel)  
+
+
+
+
+
+
+    * [本好きの下剋上](https://ncode.syosetu.com/n4830bu/)  
   * [その他：シリーズ](#seriesOthers)  
 
 ※将棋などは、別途ブランチを設けようと思っている。  
