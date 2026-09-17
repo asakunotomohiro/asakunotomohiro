@@ -20,6 +20,7 @@
 
   * [官能小説](#seriesEroticnovelNovel)  
     * [貞操逆転運動会](./官能小説_貞操逆転運動会.md)  
+  * [Webシリーズ](#onlineExclusiveSeries)  
   * [その他：シリーズ](#seriesOthers)  
 
 ※将棋などは、別途ブランチを設けようと思っている。  
@@ -89,6 +90,23 @@
 ### 官能小説
 18禁であるため、18歳以下は見ないこと。  
 
+
+<a id="onlineExclusiveSeries"></a>
+### Webシリーズ
+ここは、[ライトノベル](https://ja.wikipedia.org/wiki/ライトノベル)としてWeb限定で公開している小説のみに限定する。  
+当たり前のことかもしれないが、言いたいことは紙媒体にしておらず、選択肢がWebのみに限定するということ。  
+
+* 一覧  
+  * [NOVEL IA](https://novelia.site/jp)  
+    AI生成した小説？  
+  * [カクヨム](https://kakuyomu.jp/)  
+  * [ノベルアップ＋](https://novelup.plus/)  
+  * [小説家になろう](https://syosetu.com/)  
+    * 18禁：[ムーンライトノベルズ](https://mnlt.syosetu.com/)  
+
+
+※ライトノベルの定義がないため、とりあえずちょろっと検索して出てきたサービスを一覧化したが、まだあることだろう。  
+※ライトノベルの省略語は、**ラノベ**とのこと。  
 
 <a id="seriesOthers"></a>
 ## その他：シリーズ
