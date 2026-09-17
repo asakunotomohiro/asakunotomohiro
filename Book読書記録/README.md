@@ -115,6 +115,7 @@
   * [ノベルアップ＋](https://novelup.plus/)  
     * [逆転世界の男騎士『貞操の危機が日常です！』](https://novelup.plus/story/128552207)  
     * [種付け奴隷剣闘士として売られた僕が貞操逆転世界で地位を得るには](https://novelup.plus/story/309157986)  
+    * [貞操逆転世界の部活動だと男マネージャーが当たり前の存在らしいので、弱小野球部を甲子園優勝に導きたい](https://novelup.plus/story/749529482)  
   * [小説家になろう](https://syosetu.com/)  
     * 18禁：[ムーンライトノベルズ](https://mnlt.syosetu.com/)  
 
