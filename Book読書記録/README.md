@@ -131,6 +131,7 @@
     * [~~黒猫と白猫と？神の願い~~](https://novelup.plus/story/236882153)  
     * [白黒リスタート](https://novelup.plus/story/106574756)  
     * [~~幼馴染は魔術師で、殺し屋で、いろんな意味でカンペキで。~~](https://novelup.plus/story/274811074)  
+    * [散々なトラウマを植え付けられた僕が、男女比１対１０の壊れた世界にうまれかわり、判らせられ判らせていく話](https://novelup.plus/story/679535085)  
   * [小説家になろう](https://syosetu.com/)  
     * 18禁：[ムーンライトノベルズ](https://mnlt.syosetu.com/)  
 
