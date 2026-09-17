@@ -119,6 +119,7 @@
     * [貞操逆転世界で出会い系アプリをしたら](https://novelup.plus/story/359481474)  
     * [貞操逆転世界に転移したら、彼女いない歴＝年齢の俺が清楚系美男子としてモテだした](https://novelup.plus/story/834919470)  
     * [貞操逆転世界に転生したのに思っていたのと違う。](https://novelup.plus/story/911794703)  
+    * [男女比1:20の異世界。意外に馴染めてると思っていたら、この生徒会がヤバすぎる！](https://novelup.plus/story/946993706)  
   * [小説家になろう](https://syosetu.com/)  
     * 18禁：[ムーンライトノベルズ](https://mnlt.syosetu.com/)  
 
