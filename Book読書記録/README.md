@@ -122,6 +122,7 @@
     * [男女比1:20の異世界。意外に馴染めてると思っていたら、この生徒会がヤバすぎる！](https://novelup.plus/story/946993706)  
     * [【悲報】みんながボクを狙ってる？～婚姻したら裸にされるし拐われそうになるし、挙げ句、狙われてるって誰得ですか？～](https://novelup.plus/story/696956822)  
     * [目が覚めたら貞操逆転世界で男女比１対10000の世界だった。](https://novelup.plus/story/598879287)  
+    * [悪役令嬢の護衛](https://novelup.plus/story/954517466)  
   * [小説家になろう](https://syosetu.com/)  
     * 18禁：[ムーンライトノベルズ](https://mnlt.syosetu.com/)  
 
