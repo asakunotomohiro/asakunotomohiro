@@ -124,6 +124,7 @@
     * [目が覚めたら貞操逆転世界で男女比１対10000の世界だった。](https://novelup.plus/story/598879287)  
     * [悪役令嬢の護衛](https://novelup.plus/story/954517466)  
     * [貞操逆転世界の男騎士](https://novelup.plus/story/127898483)  
+    * [貞操観念逆転世界の腐女子の日常](https://novelup.plus/story/849409704)  
   * [小説家になろう](https://syosetu.com/)  
     * 18禁：[ムーンライトノベルズ](https://mnlt.syosetu.com/)  
 
