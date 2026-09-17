@@ -133,6 +133,7 @@
     * [~~幼馴染は魔術師で、殺し屋で、いろんな意味でカンペキで。~~](https://novelup.plus/story/274811074)  
     * [散々なトラウマを植え付けられた僕が、男女比１対１０の壊れた世界にうまれかわり、判らせられ判らせていく話](https://novelup.plus/story/679535085)  
     * [【短編】「恋バナしよ？」と言ったら彼氏が出来た。](https://novelup.plus/story/435327957)  
+    * [最強ニートはスローライフを送りたい！](https://novelup.plus/story/357233711)  
   * [小説家になろう](https://syosetu.com/)  
     * 18禁：[ムーンライトノベルズ](https://mnlt.syosetu.com/)  
 
