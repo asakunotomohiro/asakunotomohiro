@@ -128,6 +128,7 @@
     * [その飲みかけ、致死量につき。――男女比1:4の世界で普通に生活する俺が、飲みかけボトルを置き忘れた結果――](https://novelup.plus/story/268155958)  
     * [男女比１：８の野球部で甲子園に出場する](https://novelup.plus/story/364797352)  
     * [推し活のススメ・玉石](https://novelup.plus/story/361164245)  
+    * [~~黒猫と白猫と？神の願い~~](https://novelup.plus/story/236882153)  
   * [小説家になろう](https://syosetu.com/)  
     * 18禁：[ムーンライトノベルズ](https://mnlt.syosetu.com/)  
 
