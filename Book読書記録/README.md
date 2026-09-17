@@ -126,6 +126,7 @@
     * [貞操逆転世界の男騎士](https://novelup.plus/story/127898483)  
     * [貞操観念逆転世界の腐女子の日常](https://novelup.plus/story/849409704)  
     * [その飲みかけ、致死量につき。――男女比1:4の世界で普通に生活する俺が、飲みかけボトルを置き忘れた結果――](https://novelup.plus/story/268155958)  
+    * [男女比１：８の野球部で甲子園に出場する](https://novelup.plus/story/364797352)  
   * [小説家になろう](https://syosetu.com/)  
     * 18禁：[ムーンライトノベルズ](https://mnlt.syosetu.com/)  
 
