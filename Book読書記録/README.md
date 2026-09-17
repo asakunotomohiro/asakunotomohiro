@@ -129,6 +129,7 @@
     * [男女比１：８の野球部で甲子園に出場する](https://novelup.plus/story/364797352)  
     * [推し活のススメ・玉石](https://novelup.plus/story/361164245)  
     * [~~黒猫と白猫と？神の願い~~](https://novelup.plus/story/236882153)  
+    * [白黒リスタート](https://novelup.plus/story/106574756)  
   * [小説家になろう](https://syosetu.com/)  
     * 18禁：[ムーンライトノベルズ](https://mnlt.syosetu.com/)  
 
