@@ -114,6 +114,7 @@
     * [男女比１：１０００の世界でも野球観戦がしたい](https://kakuyomu.jp/works/16818093085400694941)  
   * [ノベルアップ＋](https://novelup.plus/)  
     * [逆転世界の男騎士『貞操の危機が日常です！』](https://novelup.plus/story/128552207)  
+    * [種付け奴隷剣闘士として売られた僕が貞操逆転世界で地位を得るには](https://novelup.plus/story/309157986)  
   * [小説家になろう](https://syosetu.com/)  
     * 18禁：[ムーンライトノベルズ](https://mnlt.syosetu.com/)  
 
