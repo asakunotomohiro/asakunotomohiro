@@ -100,6 +100,7 @@
   * [NOVEL IA](https://novelia.site/jp)  
     AI生成した小説？  
   * [カクヨム](https://kakuyomu.jp/)  
+    * [転生したおっさんゲーマー、周りの美少女達をNPCと勘違いした結果〜男女比１：２００の世界で気づけば外堀を完璧に埋められていた件～](https://kakuyomu.jp/works/2912051601164089962)  
   * [ノベルアップ＋](https://novelup.plus/)  
   * [小説家になろう](https://syosetu.com/)  
     * 18禁：[ムーンライトノベルズ](https://mnlt.syosetu.com/)  
