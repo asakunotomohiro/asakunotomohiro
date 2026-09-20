@@ -149,6 +149,7 @@
     * [最強ニートはスローライフを送りたい！](https://novelup.plus/story/357233711)  
     * [多人数ハーレムを作ろう！！　～ハグ好きの少年が成り上がるまで～](https://novelup.plus/story/746459712)  
   * [小説家になろう](https://syosetu.com/)  
+    * [貞操逆転異世界転移～男女比1：15の異世界に若返り転移した俺は生き残ることができるのか？～](https://ncode.syosetu.com/n3043gy/)  
     * 18禁：[ムーンライトノベルズ](https://mnlt.syosetu.com/)  
 
 
