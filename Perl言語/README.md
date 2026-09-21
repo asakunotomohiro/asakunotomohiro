@@ -244,6 +244,7 @@ $
   * [x] [パッケージ](#practicalusePackages)  
   * [ ] [SQL/DBI](#practicalusesqlDBI)  
   * [ ] [GUI/Tk](#practicaluseGUIPerlTk)  
+  * [ ] [Microsoft Excel](#practicalusemsExcel)  
   * [x] [eval(例外処理)](#practicaluseevalexceptionhandling)  
 
 </details>
@@ -1145,6 +1146,8 @@ Perlの[演算子](https://perldoc.jp/docs/perl/perlop.pod)。
 
 <details><summary>undefとの比較</summary>
 
+基本のPerlは、0が偽になる。  
+
 以下、**undef**の取扱い。
 ```perl
 use v5.24;
@@ -1152,32 +1155,37 @@ use v5.24;
 my @boo = (20211205, 20211206, );
 
 if ( 0 == undef ) {
-	say 'undefと0の比較, $boo[1]';
+	say 'undefと0の比較, $boo[1]';	←☆別物なのに"真"扱い。
 }
-	# 出力結果：undefと0の比較, $boo[1]	←☆出力されたら失敗。
+	# 出力結果：undefと0の比較, $boo[1]	←☆出力されたため失敗。
+
+if ( defined 0 ) {
+	say 'undefと0の比較, 出力されたら成功';	←☆本来0は偽だが、今回は真になる(変数に0を代入しても同じ結果になる)。
+}
+	# 出力結果：undefと0の比較, 出力されたら成功
 
 if ( $boo[1] == undef ) {
-	say 'undefとの比較成功, $boo[1]';
+	say 'undefとの比較成功, $boo[1]';	←☆中身がある状態の比較になるため、偽になる。
 }
 	# 出力結果：	←☆出力されない(undefではないため、当然のこと)。
 
 if ( $boo[2] == undef ) {
-	say 'undefとの比較成功, $boo[2]';
+	say 'undefとの比較成功, $boo[2]';	←☆中身がない状態の比較になるため、真になる。
 }
 	# 出力結果：undefとの比較成功, $boo[2]	←☆文字列ではないが、気にせずundef
 
 if ( "$boo[2]" == undef ) {
-	say 'undefとの比較成功, $boo[2]';
+	say 'undefとの比較成功, $boo[2]';	←☆中身がない状態の比較になるため、真になる。
 }
 	# 出力結果：undefとの比較成功, $boo[2]	←☆文字列だが、気にせずundef
 
 if ( defined "$boo[2]" ) {	←☆変数に値は入っていない。
 	say "ここが出力されたら失敗";
 }
-	# 出力結果：ここが出力されたら失敗	←☆文字列として定義されている認識をされた。
+	# 出力結果：ここが出力されたら失敗	←☆文字列として定義されている認識をされたのだろう。
 	# 	いわば、この比較方法は失敗。
 
-if ( defined $boo[2] ) {	←☆変数に値は入っていない。
+if ( defined $boo[2] ) {	←☆変数に値は入っていない(空は偽)。
 	say "出力されないため、成功。";
 }
 	# 出力結果：	←☆出力されない。
@@ -3206,6 +3214,7 @@ Python限定にしたくなかったが、他のプログラミング言語に�
   * [SQL/DBI](#practicalusesqlDBI)  
   * [Perl/Tk(GUI)](#practicaluseGUIPerlTk)  
   * [モジュール利用(cpanm)](#practicalusecpanm)  
+  * [Microsoft-Excel](#practicalusemsExcel)  
   * 今後も機会があれば増やしていく。  
 
 <a name="practicaluseArrangement配列"></a>
@@ -16215,6 +16224,566 @@ foreach my $row ( @$tabledata ) {
 ### DBIシェルとデータベースプロキシ。
 
 [応用知識の目次に戻る](#appliedknowledgeContents)  
+
+</details>
+
+<a name="practicalusemsExcel"></a>
+<details><summary>応用知識-Microsoft製品(Excel)</summary>
+
+今回は、マイクロソフト製品のExcelを取り扱えるようにする。  
+そして、やり方は複数ある(Perlなのだから当たり前)。  
+
+現在、OLEと言うのは廃止されており、ActiveXという名称に変わっているようだ。  
+しかし、Perlから操作できる方法はOLEに留まっているようでもある・・・情報が無く、全く分からない。  
+
+* Excelの操作種類(モジュールの種類)  
+  * [Win32::OLE](#practicalusemsExcelwinold)  
+    Perl本体に同封モジュール。  
+  * [Spreadsheet::ParseExcel](#practicalusemsExcelparseExcel)  
+    別途モジュール導入が必須。  
+    ※Excel2003まで対応可能(拡張子xlsのみ)。  
+  * [Spreadsheet::ParseXLSX](#practicalusemsExcelparseXLSX)  
+    別途モジュール導入が必須。  
+    ※Excel2007以降も対応可能(拡張子xlsx)。  
+
+きっとMacではどれも動きそうにない。  
+そもそもMS-Office入れていないのだから動くわけないのだが・・・それとは別に、オフィス本体を入れている場合にモジュールを導入することで同じように動かせるのだろうか。  
+だったらうれしいな(MacにMS-Office入れる気は無いけど)。  
+
+
+<a name="practicalusemsExcelwinold"></a>
+### Win32::OLE
+[Win32::OLE](https://metacpan.org/pod/Win32::OLE)は・・・10年ほど前から更新が止まっているようだ(最終更新日は2014年？)。  
+しかし、Perlプログラム本体に標準装備されていると思われるモジュールである。  
+[OLEオートメーション拡張](https://perldoc.jp/docs/modules/libwin32-0.26/Win32/OLE.pod)(日本語訳)。  
+
+α版というやる気の無い感じが何とも・・・もっとも、ソースコードは一般公開されているため、使いたければ自分で構築しろと言うことなのだろう・・・辛い(α版部分は、OLEイベントに限ってのことだと思うが・・・)。  
+
+利用断念。  
+名前通り、64ビットWindowsOSでは動かない。  
+レジストリをいじることで動くようにできるのだろうが、Perlの範疇を超えるため、一時中断する。  
+
+* メソッド一覧。  
+  * new([プログラムID](#practicalusemsExcelwinoldprogidtable), [終了メソッド名] )  
+    新しいインスタンスを開始する(失敗した場合はundefが返る)。  
+    * 引数：プログラムID  
+      アプリケーションのOLEプログラムIDもしくはクラスIDを指定する。  
+      また、リモートサーバ上でDCOMを介して作成するには、配列参照を使用する(端末名も含んでいる必要がある)。  
+      プログラムIDを指定する場合は、ローカル端末で解決を試み、可能であればリモートレジストリを参照する。  
+      安全に動かすにはクラスIDを用いること(こちらのほうが高速に動く)。  
+    * 引数：終了メソッド名  
+  * EnumAllObjects( [関数リファレンス] )  
+    利用できるOLEオブジェクト数を取得する。  
+    基本的にはデバッグツールとして用いる。  
+    todo: 全く理解できない説明。  
+  * FreeUnusedLibraries()  
+  * GetActiveObject( クラス, [終了メソッド名] )  
+  * GetObject( MONIKER, [DESTRUCTOR])  
+    todo: 全く分からない。モニカって何？  
+  * Initialize( [COINIT定数] )  
+    スレッド関係のようだ。  
+    todo: 理解できない説明(完全に後回しにする内容だろう)。  
+  * Invoke( メソッド, [引数] )  
+    メソッドを呼び出す代わりに使う(メソッド名に使えない文字列を使っている場合に用いる)。  
+  * LastError()  
+    最後のエラー値を取得する。  
+  * LetProperty( NAME, ARGS, VALUE )  
+    プロパティ割り当て。  
+  * MessageLoop()  
+    OLEイベントの待機用に使う？  
+  * QuitMessageLoop()  
+    MessageLoopメソッドの中止をするメソッド。  
+  * Option( オプション )  
+    オプションの取得？  
+  * QueryObjectType( オブジェクト )  
+  * SetProperty( NAME, ARGS, VALUE )  
+  * SpinMessageLoop  
+  * Uninitialize  
+  * WithEvents( OBJECT, [HANDLER, [INTERFACE] ] )  
+
+* 関数一覧。  
+  * HRESULT(ERROR)  
+  * in(COLLECTION)  
+  * valof(OBJECT)  
+  * with(OBJECT, PROPERTYNAME => VALUE, ...)  
+
+* モジュールオプション一覧。  
+  オプションと変数名の違いが分からない。  
+  * 変数名：CP  
+  * 変数名：LCID  
+  * オプション名：Variant  
+  * 変数名：Warn  
+  * オプション名：_NewEnum  
+  * オプション名：_Unique  
+
+<details><summary>読み取りのみのプログラム例）</summary>
+
+以下、サンプルプログラム）
+```perl
+use v5.24;
+use Win32::OLE qw(in with CP_UTF8);
+use Win32::OLE::Const 'Microsoft Excel';
+use Cwd;
+use Encode;
+use utf8;
+use strict;
+
+binmode STDOUT, ':encoding(UTF-8)';
+binmode STDERR, ':encoding(UTF-8)';
+
+sub excelRead() {
+	my $workBook;
+	my $currentDir = Cwd::getcwd();
+
+	my $excel = Win32::OLE->new('Excel.Application', 'Quit') or die "cannot get active excel!";
+	Win32::OLE->Option(CP=>CP_UTF8, Warn=>3 );	←☆これが必須になったが、これは何をしている？
+	my $fileName = 'メモYYYYMMDD.xlsx';	# xlsxファイル名。
+	my $dirFilename = "$currentDir/$fileName";
+	my $utf8 = find_encoding('UTF-8');
+	my $shiftJIS = find_encoding('Shift-JIS');
+
+	if( -f $shiftJIS->encode($dirFilename) ){
+		$workBook = $excel->Workbooks->Open( $dirFilename );
+	}
+	else{
+		print "ファイルを見つけられない($dirFilename)";
+		return 0;
+	}
+	my $sheet = $workBook->Worksheets("用語集");
+	my $ii = 1;
+	for( my $hashTmp = $sheet->Cells(1, $ii); $hashTmp->{Value} ne ""; $ii++ ) {
+		# 1行目のA列から1列づつ右にづれてセル内容を表示する(連続することが前提であり、空セルになったった時点で処理を抜ける)。
+		$hashTmp = $sheet->Cells(1, $ii);
+		say $hashTmp->{Value};
+	}
+	$workBook->Close();
+	$excel->Quit();
+}
+&excelRead();
+```
+他のモジュールでは、エンコードとデコードを駆使する必要があり、投げ出した。  
+そして、純正品(?)に戻ってきたのだが、やっぱり必要だった。  
+それでもある程度は少ないが。  
+
+</details>
+
+<details><summary>別名保存のプログラム例）</summary>
+
+```perl
+use v5.24;
+use Win32::OLE qw(in with CP_UTF8);
+use Win32::OLE::Const 'Microsoft Excel';
+use Cwd;
+use Encode;
+use utf8;
+use strict;
+
+binmode STDOUT, ':encoding(UTF-8)';
+binmode STDERR, ':encoding(UTF-8)';
+
+sub excelRead() {
+	my $workBook;
+	my $currentDir = Cwd::getcwd();
+
+	my $excel = Win32::OLE->new('Excel.Application', 'Quit') or die "cannot get active excel!";
+	Win32::OLE->Option(CP=>CP_UTF8, Warn=>3 );	←☆これが必須になったが、これは何をしている？
+	my $fileName = 'メモYYYYMMDD.xlsx';	# このファイルを開く。
+	my $dirFilename = "$currentDir/$fileName";
+	my $utf8 = find_encoding('UTF-8');
+	my $shiftJIS = find_encoding('Shift-JIS');
+
+	if( -f $shiftJIS->encode($dirFilename) ){
+		$workBook = $excel->Workbooks->Open( $dirFilename );
+	}
+	else{
+		print "ファイルを見つけられない($dirFilename)";
+		return 0;
+	}
+	my $sheet = $workBook->Worksheets("用語集");	# このシート内容を読み込む。
+	my $ii = 1;
+	say "以下、Excel内容。";
+	for( my $hashTmp = $sheet->Cells(1, $ii); $hashTmp->{Value} ne ""; $ii++, $hashTmp = $sheet->Cells(1, $ii) ) {
+		say "\t$hashTmp->{Value}";
+	}
+	say "以下、書き換え。";
+	my @write = qw(本日は 晴天 なり。);
+	my $newfile = "new_$fileName";	# 別名保存時のファイル名。
+	while( my( $ii, $value) = each @write ) {
+		$sheet->Cells(1, $ii+1)->{Value} = "<$value>";
+	}
+	$ii = 1;
+	for( my $hashTmp = $sheet->Cells(1, $ii); $hashTmp = $sheet->Cells(1, $ii), $hashTmp->{Value} ne ""; $ii++ ) {	←☆こんなfor文が出来るんだね(,記号はどの論理演算子にあたるのだろうか)。
+		say "\t$hashTmp->{Value}";
+	}
+	$excel->{DisplayAlerts} = 0;	# 上書き保存の問い合わせをせずに上書く。
+	$workBook->SaveAs($newfile);
+	$excel->{DisplayAlerts} = 1;
+	$workBook->Close();
+	$excel->Quit();
+	say "以上。";
+}
+&excelRead();
+```
+
+</details>
+
+<details><summary>上書き保存のプログラム例）</summary>
+
+```perl
+use v5.24;
+use Win32::OLE qw(in with CP_UTF8);
+use Win32::OLE::Const 'Microsoft Excel';
+use Cwd;
+use Encode;
+use utf8;
+use strict;
+
+binmode STDOUT, ':encoding(UTF-8)';
+binmode STDIN, ':encoding(UTF-8)';
+binmode STDERR, ':encoding(UTF-8)';
+
+sub excelRead() {
+	my $currentDir = Cwd::getcwd();
+
+	Win32::OLE->Option(CP=>CP_UTF8, Warn=>3 );
+	my $excel = Win32::OLE->new('Excel.Application', 'Quit') or die "cannot get active excel!";
+	my $fileName = 'メモYYYYMMDD.xlsx';	# 既存ファイルそして、上書き保存ファイルでもある。
+	my $dirFilename = "$currentDir/$fileName";
+	my $shiftJIS = find_encoding('Shift-JIS');
+
+	$dirFilename = $shiftJIS->encode($dirFilename);	# SJISになったまま作業を継続するため、正規表現や比較演算子に使う場合は、utf8に戻す必要がある。
+	unless( -f $dirFilename ) {
+		print "ファイルを見つけられない($dirFilename)";
+		return 0;
+	}
+	my $workBook = $excel->Workbooks->Open( $dirFilename );
+	my $sheet = $workBook->Worksheets("用語集");
+	my @write = qw(本日は 晴天 なり。);
+	my $newfile = "new_$fileName";
+	while( my( $ii, $value) = each @write ) {
+		say $sheet->Cells(1, $ii+1)->{Value};	# 書き換え前の値を出力。
+		$sheet->Cells(1, $ii+1)->{Value} = "<$value>";	# 書き換え。
+	}
+	say "-" x 30;
+	my $read = $sheet->Cells(1, 1)->{Value};
+	for( my $ii = 2; $read ne ""; $ii++ ) {
+		say $read;	# 書き換えられたか確認。
+		$read = $sheet->Cells(1, $ii)->{Value};
+	}
+	$excel->{DisplayAlerts} = 0;	# 上書き保存の問い合わせをせずに上書く。
+	#$workBook->SaveAs($newfile);	別名保存。
+	$workBook->Save();	# 上書き保存。
+	$workBook->Close();
+	$excel->{DisplayAlerts} = 1;
+	$excel->Quit();
+	say "以上。";
+}
+&excelRead();
+```
+文字コードの扱いは、相変わらず難しい。  
+Perl7では、普通に多バイト文字を何もせずに使えるようになって欲しい。  
+しかし、Unicodeのセマンティクスは含めないこが絶対的に決まっているようだ。  
+それがどういう意味か分かってないけど。  
+
+</details>
+
+
+<a name="practicalusemsExcelwinoldprogidtable"></a>
+#### Win32::OLE-プログラムID
+指定可能なプログラムIDを以下に示す。
+
+|Microsoftオブジェクト名|プログラムID|
+|-----------------------|------------|
+|Microsoft Excel|Excel.Application|	←☆今回は、これのみ使う。
+|Microsoft Word|Word.Application|
+|Microsoft Word Document|Word.Document|
+|Microsoft Access|Access.Application|
+|Microsoft Outlook|Outlook.Application|
+|ADODB Connection|ADODB.Connection|
+|ADODB Recordset|ADODB.Recordset|
+|Windows Scripting Host|Wscript.Shell|
+|Microsoft Internet Explorer|InternetExplorer.Application|
+
+
+<a name="practicalusemsExcelparseExcel"></a>
+### [Spreadsheet::ParseExcel](https://metacpan.org/pod/Spreadsheet::ParseExcel)
+[CPAN](#practicalusecpan)を用いて、モジュール導入が必要になる。  
+本モジュールは、2003年版のExcelファイルまでの形式のみに対応する。  
+そのため、[Office Open XML形式](https://docs.microsoft.com/ja-jp/previous-versions/office-development/aa338205(v=office.12)?redirectedfrom=MSDN)の2007年版以降のExcel(xlsx)ファイルの対応は、[Spreadsheet::ParseXLSX](https://metacpan.org/pod/Spreadsheet::ParseXLSX)を利用すること。  
+
+[Win32::OLE](#practicalusemsExcelwinold)に比べれば、専用に作られるだけあって使い勝手は良いのだろう。  
+しかし、2007年以降のみのExcelファイルを対象にすることが多いため、今回のモジュール利用は、導入のみに留める。  
+
+<details><summary>モジュールのインストール。</summary>
+
+以下、インストール。
+```terminal
+$ perl -e 'use Spreadsheet::ParseExcel;'	←☆モジュール未導入確認。
+Can't locate Spreadsheet/ParseExcel.pm in @INC (you may need to install the Spreadsheet::ParseExcel module) (@INC contains: perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0 perl5/perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level perl5/perlbrew/perls/perl-5.34.0/lib/5.34.0) at -e line 1.
+BEGIN failed--compilation aborted at -e line 1.
+$ cpanm -v Spreadsheet::ParseExcel	←☆モジュールインストール。
+cpanm (App::cpanminus) 1.9018 on perl 5.034000 built for darwin-2level
+Work directory is .cpanm/work/1649769206.34168
+You have make /usr/bin/make
+You have /usr/bin/curl: curl 7.54.0 (x86_64-apple-darwin18.0) libcurl/7.54.0 LibreSSL/2.6.5 zlib/1.2.11 nghttp2/1.24.1
+You have /usr/bin/tar: bsdtar 2.8.3 - libarchive 2.8.3
+You have /usr/bin/unzip
+Searching Spreadsheet::ParseExcel () on cpanmetadb ...
+--> Working on Spreadsheet::ParseExcel
+Fetching http://www.cpan.org/authors/id/D/DO/DOUGW/Spreadsheet-ParseExcel-0.65.tar.gz ... OK
+Unpacking Spreadsheet-ParseExcel-0.65.tar.gz
+　　　・
+　　　・
+　　　・
+Expiring 56 work directories.
+cannot unlink file for .cpanm/work/1645789912.89736/build.log: Permission denied at /usr/local/bin/cpanm line 549.
+cannot restore permissions to 0100644 for .cpanm/work/1645789912.89736/build.log: Permission denied at /usr/local/bin/cpanm line 549.
+cannot remove directory for .cpanm/work/1645789912.89736: Directory not empty at /usr/local/bin/cpanm line 549.
+5 distributions installed
+$ perl -e 'use Spreadsheet::ParseExcel;'	←☆エラーが出ないため、インストールに成功したと見なす。
+$
+```
+
+</details>
+
+
+<a name="practicalusemsExcelparseXLSX"></a>
+### [Spreadsheet::ParseXLSX](https://metacpan.org/pod/Spreadsheet::ParseXLSX)
+[CPAN](#practicalusecpan)を用いて、モジュール導入が必要になる。  
+本モジュールは、2007年版以降のExcelファイル形式(拡張子xlsx)にも対応している([Spreadsheet::ParseExcel](#practicalusemsExcelparseExcel)は2003年版まで)。  
+
+
+<details><summary>Mac側へのモジュールのインストール。</summary>
+
+以下、インストール。
+```terminal
+$ perl -e 'use Spreadsheet::ParseXLSX;'	←☆モジュール未導入確認。
+Can't locate Spreadsheet/ParseXLSX.pm in @INC (you may need to install the Spreadsheet::ParseXLSX module) (@INC contains: perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0 perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level perlbrew/perls/perl-5.34.0/lib/5.34.0) at -e line 1.
+BEGIN failed--compilation aborted at -e line 1.
+$ cpanm -v Spreadsheet::ParseXLSX	←☆モジュールインストール。
+cpanm (App::cpanminus) 1.9018 on perl 5.034000 built for darwin-2level
+Work directory is .cpanm/work/1649771298.37054
+You have make /usr/bin/make
+You have /usr/bin/curl: curl 7.54.0 (x86_64-apple-darwin18.0) libcurl/7.54.0 LibreSSL/2.6.5 zlib/1.2.11 nghttp2/1.24.1
+You have /usr/bin/tar: bsdtar 2.8.3 - libarchive 2.8.3
+You have /usr/bin/unzip
+Searching Spreadsheet::ParseXLSX () on cpanmetadb ...
+--> Working on Spreadsheet::ParseXLSX
+Fetching http://www.cpan.org/authors/id/D/DO/DOY/Spreadsheet-ParseXLSX-0.27.tar.gz ... OK
+Unpacking Spreadsheet-ParseXLSX-0.27.tar.gz
+x Spreadsheet-ParseXLSX-0.27
+　　　・
+　　　・
+　　　・
+cannot remove directory for .cpanm/work/1645789912.89736: Directory not empty at /usr/local/bin/cpanm line 549.
+27 distributions installed
+$ perl -e 'use Spreadsheet::ParseXLSX;'	←☆エラーが出ないため、インストールに成功したと見なす。
+$
+```
+
+<details><summary>モジュールのインストール失敗。</summary>
+
+```terminal
+$ perl -e 'use Spreadsheet::ParseXLSX;'Can't locate Spreadsheet/ParseXLSX.pm in @INC (you may need to install the Spreadsheet::ParseXLSX module) (@INC contains: perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0 perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level perlbrew/perls/perl-5.34.0/lib/5.34.0) at -e line 1.
+BEGIN failed--compilation aborted at -e line 1.
+$ perl -MCPAN -e shell
+
+cpan shell -- CPAN exploration and modules installation (v2.29)
+Enter 'h' for help.
+
+cpan[1]> install Spreadsheet::ParseXLSX
+Reading '.cpan/Metadata'
+  Database was generated on Sat, 15 Jan 2022 03:55:46 GMT
+Fetching with HTTP::Tiny:
+　　　・
+　　　・
+　　　・
+Giving up on '.cpan/sources/authors/id/D/DO/DOY/Spreadsheet-ParseXLSX-0.27.tar.gz'
+Note: Current database in memory was generated on Sat, 15 Jan 2022 03:55:46 GMT
+
+cpan[2]> q
+Lockfile removed.
+$ perl -e 'use Spreadsheet::ParseXLSX;'
+Can't locate Spreadsheet/ParseXLSX.pm in @INC (you may need to install the Spreadsheet::ParseXLSX module) (@INC contains: perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0 perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level perlbrew/perls/perl-5.34.0/lib/5.34.0) at -e line 1.
+BEGIN failed--compilation aborted at -e line 1.
+$
+```
+
+</details>
+
+</details>
+
+<details><summary>Windows側へのモジュールのインストール失敗。</summary>
+
+以下、インストール失敗。
+```terminal
+$ cpanm Spreadsheet::ParseXLSX
+!
+! Can't write to /usr/local/share/perl/5.22.1 and /usr/local/bin: Installing modules to perl5
+! To turn off this warning, you have to do one of the following:
+　　　・
+　　　・
+　　　・
+! Bailing out the installation for Spreadsheet-ParseXLSX-0.27.
+7 distributions installed
+$ echo $?
+1
+$
+```
+なぜに失敗する？  
+
+</details>
+
+<details><summary>Windows側へのモジュールのインストール成功(ActivePerl限定方法？)。</summary>
+
+時代後れながらコマンドプロンプトから実行した。  
+
+以下、インストール。
+```terminal
+$ perl -e "use Spreadsheet::ParseXLSX;"	←☆モジュール未導入確認。
+Can't locate Spreadsheet/ParseXLSX.pm in @INC (you may need to install the Spreadsheet::ParseXLSX module) (@INC contains: C:/Perl64/site/lib C:/Perl64/lib .) at -e line 1.
+BEGIN failed--compilation aborted at -e line 1.
+$ ppm-shell	←☆PerlPackageManager起動。
+ppm 4.21 (ActivePerl 2404)
+Copyright (C) 2013 ActiveState Software Inc.  All rights reserved.
+ppm> install Spreadsheet::ParseXLSX	←☆モジュールインストール。
+Downloading Spreadsheet-ParseXLSX-0.27...redirect
+Downloading Spreadsheet-ParseXLSX-0.27...done
+　　　・
+　　　・
+　　　・
+Updating files in site area...done
+ 317 files installed
+ppm> quit
+$ perl -e "use Spreadsheet::ParseXLSX;"	←☆エラーが出ないため、インストールに成功したと見なす。
+$
+```
+※空行削除。  
+
+今回、ActiveState社の[Perl](https://www.activestate.com/products/perl/)による**Perl Package Manage**を使っているため、それ以外のPerlディストリビューションでは同じ方法でインストールできないだろう。  
+
+</details>
+
+[Spreadsheet::ParseExcel](#practicalusemsExcelparseExcel)をXMLに拡張したようだ。  
+これぞ、オブジェクト指向プログラミングって感じか？  
+
+* 小さい目次。  
+  * [読み取りサンプル](#practicalusemsExcelparseXLSXsampleprogram)  
+  * [メソッド](#practicalusemsExcelparseXLSXMethod)  
+
+
+<a name="practicalusemsExcelparseXLSXsampleprogram"></a>
+##### サンプルプログラム
+
+以下、既存のエクセルファイル内容の読み込みのみ。
+```perl
+use v5.24;
+use strict;
+use Spreadsheet::ParseXLSX;
+use Encode qw(encode decode);
+use Cwd;
+use utf8;
+
+sub main() {
+	my $currentDir = Cwd::getcwd();
+
+	my $fileName = 'メモYYYYMMDD.xlsx';
+	my $dirFilename = "$currentDir/dotfiles/$fileName";
+	unless( -f encode('cp932', $dirFilename) ) {
+		say "ファイルが存在しない(" . decode('cp932', $dirFilename ) . ")。";
+		return;
+	}
+	my $excelObj = Spreadsheet::ParseXLSX->new();	# ParseXLSX用のインスタンス生成
+
+	my $workBook = $excelObj->parse(encode('cp932', $dirFilename));	# xlsxファイル読み込み
+	say encode('utf8', "ファイル名：") . encode('utf8', decode('cp932', $workBook->get_filename()) );
+
+	for my $sheet ( $workBook->worksheets() ) {	# worksheetオブジェクト取得
+		if( $sheet->get_name eq decode('utf-8', "5W1H") ) {
+			# 指定シートに限り、そのシートの指定セル値を読み込む。
+			&getExcelCellDATA($sheet);	# セル内のデータ表示。
+		}
+		next;
+	}
+}
+
+sub getExcelCellDATA() {
+	# 指定のセルデータを読み込み、表示する。
+	my $sheet = shift;
+
+	say encode('utf8', "シート名：") . encode('utf-8', $sheet->get_name());	# 5W1H	←☆シート名
+
+	my $cell = $sheet->get_cell(1, 2);
+	say encode('utf-8', $cell->value());	# 意味イミ	←☆末尾に振り仮名がついている(当然Excel側にはない片仮名)。
+}
+&main(@ARGV);
+```
+私には使いこなせない。  
+エンコードとデコードの組み合わせとか無理。  
+何より、末尾にゴミが付くのは勘弁願いたい。  
+
+<details><summary>簡易プログラム</summary>
+
+以下、既存のExcelファイルの読み込み。
+```terminal
+use v5.24;
+use Spreadsheet::ParseXLSX;
+use Encode qw(encode decode find_encoding);
+use Cwd;
+use strict;
+
+sub excelXLSX() {
+	my $currentDir = Cwd::getcwd();
+
+	my $fileName = 'メモYYYYMMDD.xlsx';	# xlsxファイル名。
+	my $dirFilename = "$currentDir/$fileName";
+	my $excelObj = Spreadsheet::ParseXLSX->new();	# ParseXLSX用のインスタンス生成
+	my $utf8 = find_encoding('UTF-8');
+	my $shiftJIS = find_encoding('Shift-JIS');
+	unless( -f $dirFilename ) {
+		print "ファイルが存在しない";
+		say "($dirFilename)";
+		return;
+	}
+
+	my $workBook = $excelObj->parse( $dirFilename );	# xlsxファイル読み込み
+	for my $sheet ( $workBook->worksheets() ) {			# worksheetオブジェクト取得
+		say "シート名：" . $shiftJIS->encode($sheet->get_name);
+		if( $sheet->get_name eq $shiftJIS->decode("用語集") ) {	←☆こんなところでもデコード。
+			for( my $ii = 0; 12 > $ii; $ii++ ) {	# 1行目のA列からK列のセルを順に読む。
+				#my $cell = $sheet->get_cell(0, $ii);
+				#say $shiftJIS->encode($cell->value);	←☆分割しても出力可能。
+				say $shiftJIS->encode( $sheet->get_cell(0, $ii)->value );
+			}
+		}
+		else{
+			next;
+		}
+	}
+}
+&excelXLSX();
+```
+※UTF8プラグマはない及び、ファイルのエンコードはShift-JIS。  
+
+どんなにこねくり回そうが、エンコード問題はついて回る。  
+そして、このモジュール固有の問題として、振り仮名も末尾について回る。  
+使い物にならない。  
+
+</details>
+
+
+<a name="practicalusemsExcelparseXLSXMethod"></a>
+##### メソッド
+
+日本語が入力されているセル内容は、振り仮名が末尾に付くようだった。  
+それは、今でも変わらない(5年以上も前からある問題なのに解決されていない)。  
+
+* 一覧  
+  * new( %opts )  
+    * Password  
+      どうやらインスタンス生成時にオプションとして使うようだ。  
+  * parse( $file, $formatter )  
+
 
 </details>
 
