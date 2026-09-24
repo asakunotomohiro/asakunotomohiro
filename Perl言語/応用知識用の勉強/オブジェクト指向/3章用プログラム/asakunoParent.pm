@@ -14,18 +14,26 @@ use Carp;	# パッケージ外に出した場合、利用できなくなる。
 use vars '$AUTOLOAD';	# strictの検査対象外。
 
 {
-	my %hash = (	# ここでの宣言はほぼ無駄(機能していない？)。
-		_name => 'read',
+#botu	my %hash = (	# ここでの宣言はほぼ無駄(機能していない？)。
+#botu		_name => 'read',
+#botu		_editor => 'read/write',
+#botu		@_,
+#botu	);
+	# クラス共通のアクセス権限定義（インスタンスデータとは分離する）
+	my %PERMISSIONS = (
+		_name   => 'read',
 		_editor => 'read/write',
-		@_,
 	);
-	sub instanceHash() {
-		# ボツ関数
-		return \%hash;
-	}
+#botu	sub instanceHash() {
+#botu		# ボツ関数
+#botu		return \%hash;
+#botu	}
 	sub _accessible() {
 		my ($self, $attr, $mode) = @_;
-		$hash{$attr} =~ /$mode/;
+#		$hash{$attr} =~ /$mode/;
+
+		# 権限テーブルに属性が存在し、指定されたモードが含まれているかチェック
+		return exists $PERMISSIONS{$attr} && ($PERMISSIONS{$attr} =~ /$mode/);
 	}
 
 	sub AUTOLOAD() {
@@ -40,7 +48,15 @@ use vars '$AUTOLOAD';	# strictの検査対象外。
 #			*{$AUTOLOAD} = sub { return $_[0]->{$attr_name} };
 #			return $self->{$attr_name};
 #		}
-		$AUTOLOAD =~ /.*::get(_\w+)/ and $self->_accessible($1, 'read') and return $self->{$1};
+#botu		$AUTOLOAD =~ /.*::get(_\w+)/ and $self->_accessible($1, 'read') and return $self->{$1};
+		# 以下、ゲッター処理(get_xxx)
+		if ($AUTOLOAD =~ /.*::get(_\w+)/) {
+			my $attr = $1;
+			if ($self->_accessible($attr, 'read')) {
+				return $self->{$attr};
+			}
+			croak "読み取り権限がありません: $attr";
+		}
 
 		# 以下、セッター
 #		if( $AUTOLOAD =~ /.*::set(_\w+)/ && $self->_accessible($1, 'write') ) {
@@ -49,7 +65,19 @@ use vars '$AUTOLOAD';	# strictの検査対象外。
 #			$self->{$1} = $newval;
 #			return;
 #		}
-		$AUTOLOAD =~ /.*::set(_\w+)/ and $self->_accessible($1, 'write') and return do {$self->{$1} = $newval; return };
+#botu		$AUTOLOAD =~ /.*::set(_\w+)/ and $self->_accessible($1, 'write') and return do {$self->{$1} = $newval; return };
+		# 以下、セッター処理(set_xxx)
+		if ($AUTOLOAD =~ /.*::set(_\w+)/) {
+			my $attr = $1;
+			if ($self->_accessible($attr, 'write')) {
+				$self->{$attr} = $newval;
+				return $self->{$attr};
+			}
+			croak "書き込み権限がありません: $attr";
+		}
+
+		# プログラム終了時の自動クリーンアップ用メソッドを拾わないようにする。
+		return if $AUTOLOAD =~ /::DESTROY$/;
 
 		# 現在のオートロードメソッドの役割は、ゲッターとセッターを自動生成することに特化している(そのため、それ以外の呼び出しでは強制終了する)。  
 		croak "不明メソッド：$AUTOLOAD";
@@ -57,7 +85,8 @@ use vars '$AUTOLOAD';	# strictの検査対象外。
 
 	my $_count = 0;
 	sub get_count() {
-		$_count
+#		$_count
+		return $_count;
 	}
 	my $_incrementCount = sub {
 		# クロージャにより、関数の存在を隠蔽している。
@@ -65,18 +94,30 @@ use vars '$AUTOLOAD';	# strictの検査対象外。
 	};
 
 	sub new() {
-		my $self = shift;
-		$self = ref($self) || $self;
-#		my $instance = instanceHash();
+#		my $self = shift;
+#		$self = ref($self) || $self;
+##		my $instance = instanceHash();
+#		$_incrementCount->();
+#
+#		# インスタンス生成。
+##		bless {
+##			_name => undef,
+##			_editor => 'vi',
+##			@_,
+##		}, $self;
+#		bless \%hash, $self;
+		my $class = shift;
+		$class = ref($class) || $class;
+#		$_count++;
 		$_incrementCount->();
 
-		# インスタンス生成。
-#		bless {
-#			_name => undef,
-#			_editor => 'vi',
-#			@_,
-#		}, $self;
-		bless \%hash, $self;
+		# インスタンスごとに独立したハッシュを生成する
+		my $self = {
+			_name   => 'Default Name',
+			_editor => 'Default Editor',
+		};
+
+		return bless $self, $class;
 	}
 }
 

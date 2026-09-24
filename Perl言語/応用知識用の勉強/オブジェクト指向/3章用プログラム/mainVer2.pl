@@ -35,7 +35,7 @@ sub main() {
 	#say $object->_count;	 Can't locate object method "_count" via package "child::tomohiro" at XXXX.pl line 30.
 
 	say '-' x 30;
-	say $object->get_editor();	# read/write
+	say $object->get_editor();	# read/write	←☆存在しないメソッド。
 	say $object->get_name();	# read
 	# 上記2行の処理では、以下のエラーが発生する。
 	#	Can't use string ("child::tomohiro::get_editor") as a symbol ref while "strict refs" in use at asakunoParent.pm line 39.
@@ -47,8 +47,16 @@ sub main() {
 	say '-' x 30;
 	#say $object->set_name('asakuno');	# 不明メソッド：child::tomohiro::set_name at XXXX.pl line 47.	←☆どういうこと？使い物にならないぞ。
 	say $object->get_name();	# read	←☆こんなものが得たいのではない。
-	say $object->set_editor('vi');	# vi	←☆こんなメソッドは存在しない(AUTOLOADメソッドで自動生成されている)。
-	#say $object->get_editor();	# vi	←☆不明メソッド：child::tomohiro::get_editor at XXXX.pl line 50.	←☆どういうこと？使い物にならないぞ。
+#?	say $object->set_editor('vi');	# vi	←☆こんなメソッドは存在しない(AUTOLOADメソッドで自動生成されている)。
+#	say $object->set_editor('vi');	# vi	←☆このメソッドを作成した(しかし、Getterは未作成)。
+	my $object2 = child::tomohiro->new();
+	say child::tomohiro->get_count;	# 2
+	say parent::asakuno->get_count;	# 2
+	say $object2->get_count;	# 2
+	say $object->get_count;	# 2
+	$object->set_editor('vi');	# vi	←☆このメソッドを作成した(しかし、Getterは未作成)。
+#err	say $object->get_editor();	# 	←☆不明メソッド：child::tomohiro::get_editor at XXXX.pl line 50.	←☆どういうこと？使い物にならないぞ(セットせずに呼び出せば成功する)。
+	say $object->get_editor();	# 	←☆不明メソッド：child::tomohiro::get_editor at XXXX.pl line 50.	←☆どういうこと？使い物にならないぞ(セットせずに呼び出せば成功する)。
 	#say $object->_accessible();	# 空文字列(undef)
 #	say $object->get_hoge();	# 属性発見できず(_hoge)。 at main.pl line 42.
 #	say $object->_read_count();	# メソッドが存在しない：child::tomohiro::_read_count at main.pl line 43.
