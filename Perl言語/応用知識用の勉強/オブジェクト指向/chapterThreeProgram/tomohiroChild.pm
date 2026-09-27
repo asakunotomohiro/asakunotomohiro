@@ -21,6 +21,7 @@ sub new() {
 #	my $self = shift;
 #	$self = ref($self) || $self;
 	my ($class, @args) = @_;	#	←☆上記の書き方よりいいらしいのだが、、、本当か？
+	my $_test_ = 0;
 
 	# 親クラスのnewメソッドを呼び出してオブジェクトを生成
 	my $self = $class->SUPER::new(@args);

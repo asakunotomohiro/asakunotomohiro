@@ -27,7 +27,7 @@ sub main() {
 #	say $object->showEditor();	# 秀丸エディタ
 #	#say $object->showEditor('arg');	読み取り専用-引数不要(arg) at main.pl line 26.	←☆呼び出し元を提示する。
 
-	say $object->{_editor};	# vi	←☆データを直接触れるのはオブジェクト指向プログラミングに反している。
+	say $object->{_editor};	# vi	←☆データを直接触れるのはオブジェクト指向プログラミングに反している？
 	#say get_count();	Undefined subroutine &main::get_count called at XXXX.pl line 29.
 	#say main->get_count;	Can't locate object method "get_count" via package "main" at XXXX.pl line 30.
 	say child::tomohiro->get_count;	# 1
@@ -61,6 +61,15 @@ sub main() {
 #	say $object->get_hoge();	# 属性発見できず(_hoge)。 at main.pl line 42.
 #	say $object->_read_count();	# メソッドが存在しない：child::tomohiro::_read_count at main.pl line 43.
 	#say $object->get_read_count();	# 不明メソッド：child::tomohiro::get_read_count at XXXX.pl line 44.
+#err	say parent::asakuno::$_count;
+#err	say parent::asakuno->$_count;
+#err	say parent::asakuno->{$_count};
+#err	say $object->{$_count};
+#err	say $object->$_count;
+#err	say $object->$_test_;
+#err	say $object->{$_test_};
+#err	say child::tomohiro->{$_test_};
+#err	say child::tomohiro->$_test_;
 }
 &main();
 
