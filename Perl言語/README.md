@@ -11903,6 +11903,103 @@ $
 　　※ローカルディレクトリへのインストール方法(管理者権限不要)。  
 →しかし、今回私は別の方法でインストールする。  
 
+以下、簡易[インストール記録](./環境構築(インストール).md)。
+```terminal
+$ mkdir cpanm	←☆このディレクトリにcpanmモジュールを作る。
+$ cd cpanm
+$ curl -LOk https://raw.githubusercontent.com/miyagawa/cpanminus/master/cpanm
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  295k  100  295k    0     0   626k      0 --:--:-- --:--:-- --:--:--  626k
+$ echo $?
+0
+$ ll
+total 592
+-rw-r--r--  1 asakunotomohiro  staff   296K  9月 29 17:32 cpanm	←☆これが今回欲しかったモジュール。
+$ chmod 744 cpanm	←☆実行権限変更。
+$ ll
+total 592
+-rwxr--r--  1 asakunotomohiro  staff   296K  9月 29 17:32 cpanm*	←☆実行可能にした。
+$
+$ echo $PERL_CPANM_OPT
+
+$ echo $PERL5LIB
+
+$ export PERL_CPANM_OPT="--local-lib=~/ cpanm/"
+$ export PERL5LIB="$HOME/.:cpanm/lib/perl5:$PERL5LIB"
+$
+$ echo $PERL_CPANM_OPT
+--local-lib=~/ cpanm/
+$ echo $PERL5LIB
+/Users/asakunotomohiro/.:cpanm/lib/perl5:
+$
+$ cpanm --self-upgrade	←☆コマンド実行失敗(何でだよ)。
+zsh: command not found: cpanm
+$ ./cpanm --self-upgrade
+Unknown option: 1ocal-1ib
+You are running cpanm from the path where your current perl won't install executables to.
+Because of that, cpanm --self-upgrade won't upgrade the version of cpanm you're running.
+
+  cpanm path   : ./cpanm
+  Install path : /usr/local/bin
+
+It means you either installed cpanm globally with system perl, or use distro packages such
+as rpm or apt-get, and you have to use them again to upgrade cpanm.
+$ cpanm -h	←☆コマンド実行失敗(何でだよ)。
+zsh: command not found: cpanm
+$ ./cpanm -h	←☆cpanmコマンドのヘルプ内容。
+Unknown option: 1ocal-1ib
+Usage: cpanm [options] Module [...]
+
+Options:
+  -v,--verbose              Turns on chatty output
+  -q,--quiet                Turns off the most output
+  --interactive             Turns on interactive configure (required for Task:: modules)
+  -f,--force                force install
+  -n,--notest               Do not run unit tests
+  --test-only               Run tests only, do not install
+  -S,--sudo                 sudo to run install commands
+  --installdeps             Only install dependencies
+  --showdeps                Only display direct dependencies
+  --reinstall               Reinstall the distribution even if you already have the latest version installed
+  --mirror                  Specify the base URL for the mirror (e.g. http://cpan.cpantesters.org/)
+  --mirror-only             Use the mirror's index file instead of the CPAN Meta DB
+  -M,--from                 Use only this mirror base URL and its index file
+  --prompt                  Prompt when configure/build/test fails
+  -l,--local-lib            Specify the install base to install modules
+  -L,--local-lib-contained  Specify the install base to install all non-core modules
+  --self-contained          Install all non-core modules, even if they're already installed.
+  --auto-cleanup            Number of days that cpanm's work directories expire in. Defaults to 7
+
+Commands:
+  --self-upgrade            upgrades itself
+  --info                    Displays distribution info on CPAN
+  --look                    Opens the distribution with your SHELL
+  -U,--uninstall            Uninstalls the modules (EXPERIMENTAL)
+  -V,--version              Displays software version
+
+Examples:
+
+  cpanm Test::More                                          # install Test::More
+  cpanm MIYAGAWA/Plack-0.99_05.tar.gz                       # full distribution path
+  cpanm http://example.org/LDS/CGI.pm-3.20.tar.gz           # install from URL
+  cpanm ~/dists/MyCompany-Enterprise-1.00.tar.gz            # install from a local file
+  cpanm --interactive Task::Kensho                          # Configure interactively
+  cpanm .                                                   # install from local directory
+  cpanm --installdeps .                                     # install all the deps for the current directory
+  cpanm -L extlib Plack                                     # install Plack and all non-core deps into extlib
+  cpanm --mirror http://cpan.cpantesters.org/ DBI           # use the fast-syncing mirror
+  cpanm -M https://cpan.metacpan.org App::perlbrew          # use only this secure mirror and its index
+
+You can also specify the default options in PERL_CPANM_OPT environment variable in the shell rc:
+
+  export PERL_CPANM_OPT="--prompt --reinstall -l ~/perl --mirror http://cpan.cpantesters.org"
+
+Type `man cpanm` or `perldoc cpanm` for the more detailed explanation of the options.
+
+$
+```
+
 [Perl/附録](https://ja.wikibooks.org/wiki/Perl/%E9%99%84%E9%8C%B2#CPAN_Minus_(cpanm))  
 > CPANのフル機能を使う必要がない場合、軽量で素早いcpanmも便利です。以下の手順でインストールできます。  
 > curl -L https://cpanmin.us | perl - --sudo App::cpanminus  
