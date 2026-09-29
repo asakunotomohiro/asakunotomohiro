@@ -11788,7 +11788,7 @@ MainWindow->new() at xxxx.pl line 12.
 そのため、Xサーバの準備をする。  
 
 一昔前は、[Macにも導入済み](https://support.apple.com/ja-jp/HT201341)だったようだが、今は個別に入れる必要がある。  
-今回は、MacのXサーバ(X11？)である[XQuartz](https://www.xquartz.org)を入手し、インストールする。  
+今回は、MacのXサーバ(X11？)である[XQuartz](https://www.xquartz.org)を入手し、インストールする(GUI操作)。  
 また、インストール後は、**端末のログアウトが必要**になるため、事前にありとあらゆるソフトウェアでの編集作業を保存しておいた方が良い。  
 現時点の最新バージョンは**2.8.5**のリリース日**2023-01-26**が存在している。  
 
@@ -11809,12 +11809,14 @@ $
 ```
 エラーが発生したため、インストールされていないと言うこと・・・。  
 
-<details><summary>CPAN経由のインストール。</summary>
+<details><summary>CPAN経由のインストール(古いやり方→最新方法cpanm)。</summary>
 
+[CPAN@wikipedia](https://ja.wikipedia.org/wiki/CPAN)：簡易的な説明があるため読んでおくこと。  
 せっかくcpanに入れるのに、なぜかインストールが行われない。  
+最新インストール方法：[cpanm](#practicaluseTkinstall_cpanm_install)  
 
-インストール方法はいくつかあるようだが、せっかくなので[CPAN](#practicalusecpan)を利用したい。  
-以下、簡易[インストール記録](./環境構築(インストール).md)。
+インストール方法はいくつかあるようだが、~~せっかくなので[CPAN](#practicalusecpan)を利用したい~~ 今はcpanmだ。  
+以下、簡易[インストール記録](./環境構築(インストール).md#guiProgramPerltkuse)。
 ```terminal
 $ sudo perl -MCPAN -e shell	←☆sudo権限が必要なのか不明。
 cpan[1]> install Tk
@@ -11890,6 +11892,16 @@ Manifying 2 pod documents
 　　　・
 $
 ```
+
+</details>
+
+<a name="practicaluseTkinstall_cpanm_install"></a>
+<details><summary>CPANM経由のインストール。</summary>
+
+[公式のインストール方法](https://github.com/miyagawa/cpanminus/tree/master)：`curl -L https://cpanmin.us | perl - App::cpanminus`  
+　　※ローカルディレクトリへのインストール方法(管理者権限不要)。  
+→しかし、今回私は別の方法でインストールする。  
+
 
 </details>
 
