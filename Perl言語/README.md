@@ -12215,6 +12215,76 @@ Internet, point your browser at http://www.perl.org/, the Perl Home Page.
 $
 ```
 
+以下、ローカルディレクトリにcpanm環境を構築する。
+```terminal
+$ which cpanm
+cpanm not found
+$ perlbrew install-cpanm	←☆cpanmインストール実施。
+
+cpanm is installed to
+
+    /Users/asakunotomohiro/perl/bin/cpanm
+
+$ which cpanm	←☆成功。
+/Users/asakunotomohiro/perl/bin/cpanm
+$ cpanm --version	←☆バージョン確認。
+cpanm (App::cpanminus) version 1.7049 (/Users/asakunotomohiro/perl/bin/cpanm)
+perl version 5.038005 (/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl)
+
+  %Config:
+    archname=darwin-2level
+    installsitelib=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5
+    installsitebin=/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin
+    sitearchexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5/darwin-2level
+    sitelibexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5
+    archlibexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level
+    privlibexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5
+  %ENV:
+    PERLBREW_HOME=/Users/asakunotomohiro/.perlbrew
+    PERLBREW_MANPATH=/Users/asakunotomohiro/perl/perls/perl-5.38.5/man
+    PERLBREW_PATH=/Users/asakunotomohiro/perl/bin:/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin
+    PERLBREW_PERL=perl-5.38.5
+    PERLBREW_ROOT=/Users/asakunotomohiro/perl
+    PERLBREW_SHELLRC_VERSION=1.02
+    PERLBREW_VERSION=1.02
+  @INC:
+    FatPacked::51887815416=HASH(0xc14c13af8)
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5/darwin-2level
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5
+$
+$ head -n 1 "$(which cpanm)"
+#!/usr/bin/env perl
+$ cpanm -V
+cpanm (App::cpanminus) version 1.7049 (/Users/asakunotomohiro/perl/bin/cpanm)
+perl version 5.038005 (/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl)
+
+  %Config:
+    archname=darwin-2level
+    installsitelib=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5
+    installsitebin=/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin
+    sitearchexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5/darwin-2level
+    sitelibexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5
+    archlibexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level
+    privlibexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5
+  %ENV:
+    PERLBREW_HOME=/Users/asakunotomohiro/.perlbrew
+    PERLBREW_MANPATH=/Users/asakunotomohiro/perl/perls/perl-5.38.5/man
+    PERLBREW_PATH=/Users/asakunotomohiro/perl/bin:/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin
+    PERLBREW_PERL=perl-5.38.5
+    PERLBREW_ROOT=/Users/asakunotomohiro/perl
+    PERLBREW_SHELLRC_VERSION=1.02
+    PERLBREW_VERSION=1.02
+  @INC:
+    FatPacked::47093889784=HASH(0xaf703baf8)
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5/darwin-2level
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5
+$
+```
+
 [Perl/附録](https://ja.wikibooks.org/wiki/Perl/%E9%99%84%E9%8C%B2#CPAN_Minus_(cpanm))  
 > CPANのフル機能を使う必要がない場合、軽量で素早いcpanmも便利です。以下の手順でインストールできます。  
 > curl -L https://cpanmin.us | perl - --sudo App::cpanminus  
