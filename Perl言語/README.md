@@ -12003,8 +12003,48 @@ Type `man cpanm` or `perldoc cpanm` for the more detailed explanation of the opt
 $
 ```
 
-以下、ローカルディレクトリにPerl環境を構築する。
+以下、ローカルディレクトリにPerl環境を構築する準備。
 ```terminal
+$ curl -L https://install.perlbrew.pl -o /tmp/install-perlbrew.sh	←☆ダウンロード。
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   170  100   170    0     0    241      0 --:--:-- --:--:-- --:--:--   241
+100  1689  100  1689    0     0   1577      0  0:00:01  0:00:01 --:--:--  1577
+$ echo $?
+0
+$
+$ head -n 30 /tmp/install-perlbrew.sh	←☆冒頭30行分の内容確認。
+#!/bin/sh
+
+
+if [ -z "${PERLBREWURL}" ]; then
+    PERLBREWURL=https://raw.githubusercontent.com/gugod/App-perlbrew/master/perlbrew
+fi
+
+clean_exit () {
+    [ ! -z "${LOCALINSTALLER:-}" -a -f "${LOCALINSTALLER:-}" ] && rm ${LOCALINSTALLER:-}
+    exit $1
+}
+
+if [ -z "${TMPDIR:-}" -o ! -d "${TMPDIR:-}" ]; then
+    if [ -d "/tmp" ]; then
+        TMPDIR="/tmp"
+    else
+        TMPDIR="."
+    fi
+fi
+
+# TMPDIR could have been exported as variable
+# so it is required to change to such directory always
+cd $TMPDIR || clean_exit 1
+LOCALINSTALLER=$(mktemp perlbrew.XXXXXX)
+
+echo
+if type curl >/dev/null 2>&1; then
+  PERLBREWDOWNLOAD="curl -f -sS -Lo $LOCALINSTALLER $PERLBREWURL"
+elif type fetch >/dev/null 2>&1; then
+  PERLBREWDOWNLOAD="fetch -o $LOCALINSTALLER $PERLBREWURL"
+$
 $ perlbrew version	←☆通常の状態で確認する(問題なくバージョンが出る)。
 /Users/asakunotomohiro/perl5/perlbrew/bin/perlbrew  - App::perlbrew/1.02
 $ echo "$PERLBREW_ROOT"
@@ -12015,11 +12055,6 @@ $ echo "$PERLBREW_ROOT"	←☆ローカルディレクトリに変更した。
 $ perlbrew init	←☆ローカルディレクトリを使う準備。
 
 perlbrew root (~/perl) is initialized.
-$ perlbrew root
-Unknown command: `root`. Did you mean one of the following?
-    init
-    list
-    off
 $ source "$HOME/perl/etc/bashrc"	←☆perlbrewをシェル関数として扱う準備。
 $ ll "$HOME/perl/etc/bashrc"
 -rw-r--r--  1 asakunotomohiro  staff   3.2K  9月 30 13:51 /Users/asakunotomohiro/perl/etc/bashrc
@@ -12107,6 +12142,78 @@ $
 ```
 当たり前だが、ターミナルを立ち上げ直したら上記設定は消えているため、シェルファイルに設定を書き込んでおくのが吉。  
 
+以下、ローカルディレクトリにPerl実行環境を一時的に構築する。
+```terminal
+$ perlbrew available	←☆インストール可能な一覧。
+# perl
+   perl-5.44.0
+   perl-5.42.3
+   perl-5.40.5
+   perl-5.38.5
+   perl-5.36.3
+   perl-5.34.3
+   perl-5.32.1
+   perl-5.30.3
+   perl-5.28.3
+   perl-5.26.3
+   perl-5.24.4
+   perl-5.22.4
+   perl-5.20.3
+   perl-5.18.4
+   perl-5.16.3
+   perl-5.14.4
+   perl-5.12.5
+   perl-5.10.1
+    perl-5.8.9
+    perl-5.6.2
+
+
+$ perlbrew install perl-5.38.5	←☆インストール実施。
+Fetching perl 5.38.5 as /Users/asakunotomohiro/perl/dists/perl-5.38.5.tar.gz
+Download https://cpan.metacpan.org/src/5.0/perl-5.38.5.tar.gz to /Users/asakunotomohiro/perl/dists/perl-5.38.5.tar.gz
+Installing /Users/asakunotomohiro/perl/build/perl-5.38.5/perl-5.38.5 into ~/perl/perls/perl-5.38.5
+
+This could take a while. You can run the following command on another shell to track the status:
+
+  tail -f ~/perl/build.perl-5.38.5.log
+
+perl-5.38.5 is successfully installed.
+$ echo $?
+0
+$ perlbrew list	←☆インストール済みのバージョン違い一覧。
+  perl-5.38.5
+$ perlbrew use perl-5.38.5	←☆今回指定したバージョンPerlに切り替え実施。
+$ which perl	←☆バージョン確認。
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl
+$ perl -v	←☆バージョン確認。
+
+This is perl 5, version 38, subversion 5 (v5.38.5) built for darwin-2level
+
+Copyright 1987-2025, Larry Wall
+
+Perl may be copied only under the terms of either the Artistic License or the
+GNU General Public License, which may be found in the Perl 5 source kit.
+
+Complete documentation for Perl, including FAQ lists, should be found on
+this system using "man perl" or "perldoc perl".  If you have access to the
+Internet, point your browser at https://www.perl.org/, the Perl Home Page.
+
+$ /usr/bin/perl -v	←☆本来のPerlバージョン確認(こっちの方が古いぞ)。
+
+This is perl 5, version 34, subversion 1 (v5.34.1) built for darwin-thread-multi-2level
+(with 2 registered patches, see perl -V for more detail)
+
+Copyright 1987-2022, Larry Wall
+
+Perl may be copied only under the terms of either the Artistic License or the
+GNU General Public License, which may be found in the Perl 5 source kit.
+
+Complete documentation for Perl, including FAQ lists, should be found on
+this system using "man perl" or "perldoc perl".  If you have access to the
+Internet, point your browser at http://www.perl.org/, the Perl Home Page.
+
+$
+```
 
 [Perl/附録](https://ja.wikibooks.org/wiki/Perl/%E9%99%84%E9%8C%B2#CPAN_Minus_(cpanm))  
 > CPANのフル機能を使う必要がない場合、軽量で素早いcpanmも便利です。以下の手順でインストールできます。  
