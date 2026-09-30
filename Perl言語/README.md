@@ -11897,9 +11897,12 @@ $
 </details>
 
 <a name="practicaluseTkinstall_cpanm_install"></a>
-<details><summary>CPANM経由のインストール。</summary>
+<details><summary>CPANMのインストール。</summary>
 
 [公式のインストール方法](https://github.com/miyagawa/cpanminus/tree/master)：`curl -L https://cpanmin.us | perl - App::cpanminus`  
+Perlドキュメント：[App::cpanminus](https://perldoc.jp/docs/modules/App-cpanminus-1.7001/lib/App/cpanminus.pod)  
+Perlドキュメント：[Tk](https://metacpan.org/pod/Tk)  
+
 　　※ローカルディレクトリへのインストール方法(管理者権限不要)。  
 →しかし、今回私は別の方法でインストールする。  
 
@@ -11999,6 +12002,111 @@ Type `man cpanm` or `perldoc cpanm` for the more detailed explanation of the opt
 
 $
 ```
+
+以下、ローカルディレクトリにPerl環境を構築する。
+```terminal
+$ perlbrew version	←☆通常の状態で確認する(問題なくバージョンが出る)。
+/Users/asakunotomohiro/perl5/perlbrew/bin/perlbrew  - App::perlbrew/1.02
+$ echo "$PERLBREW_ROOT"
+/Users/asakunotomohiro/perl5/perlbrew
+$ export PERLBREW_ROOT="$HOME/perl"
+$ echo "$PERLBREW_ROOT"	←☆ローカルディレクトリに変更した。
+/Users/asakunotomohiro/perl
+$ perlbrew init	←☆ローカルディレクトリを使う準備。
+
+perlbrew root (~/perl) is initialized.
+$ perlbrew root
+Unknown command: `root`. Did you mean one of the following?
+    init
+    list
+    off
+$ source "$HOME/perl/etc/bashrc"	←☆perlbrewをシェル関数として扱う準備。
+$ ll "$HOME/perl/etc/bashrc"
+-rw-r--r--  1 asakunotomohiro  staff   3.2K  9月 30 13:51 /Users/asakunotomohiro/perl/etc/bashrc
+$ perlbrew available
+perlbrew:45: command not found: perlbrew
+$ perlbrew version	←☆失敗している。
+perlbrew:45: command not found: perlbrew
+$ echo "$PERLBREW_ROOT"
+/Users/asakunotomohiro/perl
+$ /bin/bash /tmp/install-perlbrew.sh	←☆ローカルディレクトリにperlbrewをインストール実施。
+
+## Download the latest perlbrew
+
+## Installing perlbrew
+Using Perl </usr/bin/perl>
+perlbrew is installed: ~/perl/bin/perlbrew
+
+perlbrew root (~/perl) is initialized.
+## Installing patchperl
+
+## Done.
+$ ls -l "$HOME/perl/bin/perlbrew"
+-rwxr-xr-x  1 asakunotomohiro  staff  357117  9月 30 13:55 /Users/asakunotomohiro/perl/bin/perlbrew
+$ perlbrew version	←☆認識した。
+/Users/asakunotomohiro/perl/bin/perlbrew  - App::perlbrew/1.02
+$ source "$HOME/perl/etc/bashrc"
+$ ll "$HOME/perl/etc/bashrc"
+-rw-r--r--  1 asakunotomohiro  staff   3.2K  9月 30 13:55 /Users/asakunotomohiro/perl/etc/bashrc
+$ which perlbrew	←☆bashrcが勝手に作った関数。
+perlbrew () {
+	local exit_status
+	local short_option
+	export SHELL
+	if [[ $1 == -* ]]
+	then
+		short_option=$1 
+		shift
+	else
+		short_option="" 
+	fi
+	case $1 in
+		(use) if [[ -z "$2" ]]
+			then
+				echo -n "Currently using ${PERLBREW_PERL:-system perl}"
+				[ -n "${PERLBREW_LIB:-}" ] && echo -n "@${PERLBREW_LIB:-}"
+				echo
+			else
+				__perlbrew_set_env "$2" && {
+					__perlbrew_set_path
+					true
+				}
+				exit_status="$?" 
+			fi ;;
+		(switch) if [[ -z "$2" ]]
+			then
+				command perlbrew switch
+			else
+				perlbrew use $2 && {
+					__perlbrew_reinit $2
+					true
+				}
+				exit_status=$? 
+			fi ;;
+		(off) __perlbrew_deactivate
+			echo "perlbrew is turned off." ;;
+		(switch-off) __perlbrew_deactivate
+			__perlbrew_reinit
+			echo "perlbrew is switched off." ;;
+		(*) command perlbrew $short_option "$@"
+			exit_status=$?  ;;
+	esac
+	hash -r
+	return ${exit_status:-0}
+}
+$
+$ type perlbrew
+perlbrew is a shell function from /Users/asakunotomohiro/perl/etc/bashrc
+$ command -v perlbrew	←☆実行ファイルperlbrewが実体として得られる。
+perlbrew
+$ ls -l "$HOME/perl/bin/perlbrew"
+-rwxr-xr-x  1 asakunotomohiro  staff  357117  9月 30 13:55 /Users/asakunotomohiro/perl/bin/perlbrew
+$ ls -l "$HOME/perl5/perlbrew/bin/perlbrew"
+-rwxr-xr-x  1 asakunotomohiro  staff  357117  9月 29 23:57 /Users/asakunotomohiro/perl5/perlbrew/bin/perlbrew
+$
+```
+当たり前だが、ターミナルを立ち上げ直したら上記設定は消えているため、シェルファイルに設定を書き込んでおくのが吉。  
+
 
 [Perl/附録](https://ja.wikibooks.org/wiki/Perl/%E9%99%84%E9%8C%B2#CPAN_Minus_(cpanm))  
 > CPANのフル機能を使う必要がない場合、軽量で素早いcpanmも便利です。以下の手順でインストールできます。  
