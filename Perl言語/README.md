@@ -11897,7 +11897,7 @@ $
 </details>
 
 <a name="practicaluseTkinstall_cpanm_install"></a>
-<details><summary>CPANMのインストール。</summary>
+<details><summary>CPANMのインストール(失敗・正確にはC言語周りが古いため、個別コンパイルが発生する)。</summary>
 
 [公式のインストール方法](https://github.com/miyagawa/cpanminus/tree/master)：`curl -L https://cpanmin.us | perl - App::cpanminus`  
 Perlドキュメント：[App::cpanminus](https://perldoc.jp/docs/modules/App-cpanminus-1.7001/lib/App/cpanminus.pod)  
