@@ -11788,9 +11788,10 @@ MainWindow->new() at xxxx.pl line 12.
 そのため、Xサーバの準備をする。  
 
 一昔前は、[Macにも導入済み](https://support.apple.com/ja-jp/HT201341)だったようだが、今は個別に入れる必要がある。  
-今回は、MacのXサーバ(X11？)である[XQuartz](https://www.xquartz.org)を入手し、インストールする。  
+今回は、MacのXサーバ(X11？)である[XQuartz](https://www.xquartz.org)を入手し、インストールする(GUI操作)。  
 また、インストール後は、**端末のログアウトが必要**になるため、事前にありとあらゆるソフトウェアでの編集作業を保存しておいた方が良い。  
-現時点の最新バージョンは**2.8.5**のリリース日**2023-01-26**が存在している。  
+~~現時点の最新バージョンは**2.8.5**のリリース日**2023-01-26**が存在している~~。  
+現時点の最新バージョンは**2.8.6**のリリース日**2026-07-14**が存在している(`XQuartz-2.8.6.pkg`)。  
 
 
 <a name="practicaluseTkinstall"></a>
@@ -11809,12 +11810,14 @@ $
 ```
 エラーが発生したため、インストールされていないと言うこと・・・。  
 
-<details><summary>CPAN経由のインストール。</summary>
+<details><summary>CPAN経由のインストール(古いやり方→最新方法cpanm)。</summary>
 
+[CPAN@wikipedia](https://ja.wikipedia.org/wiki/CPAN)：簡易的な説明があるため読んでおくこと。  
 せっかくcpanに入れるのに、なぜかインストールが行われない。  
+最新インストール方法：[cpanm](#practicaluseTkinstall_cpanm_install)  
 
-インストール方法はいくつかあるようだが、せっかくなので[CPAN](#practicalusecpan)を利用したい。  
-以下、簡易[インストール記録](./環境構築(インストール).md)。
+インストール方法はいくつかあるようだが、~~せっかくなので[CPAN](#practicalusecpan)を利用したい~~ 今はcpanmだ。  
+以下、簡易[インストール記録](./環境構築(インストール).md#guiProgramPerltkuse)。
 ```terminal
 $ sudo perl -MCPAN -e shell	←☆sudo権限が必要なのか不明。
 cpan[1]> install Tk
@@ -11893,6 +11896,653 @@ $
 
 </details>
 
+<a name="practicaluseTkinstall_cpanm_install"></a>
+<details><summary>CPANMのインストール(失敗・正確にはC言語周りが古いため、個別コンパイルが発生する)。</summary>
+
+[公式のインストール方法](https://github.com/miyagawa/cpanminus/tree/master)：`curl -L https://cpanmin.us | perl - App::cpanminus`  
+Perlドキュメント：[App::cpanminus](https://perldoc.jp/docs/modules/App-cpanminus-1.7001/lib/App/cpanminus.pod)  
+Perlドキュメント：[Tk](https://metacpan.org/pod/Tk)  
+
+　　※ローカルディレクトリへのインストール方法(管理者権限不要)。  
+→しかし、今回私は別の方法でインストールする。  
+
+以下、簡易[インストール記録](./環境構築(インストール).md)。
+```terminal
+$ mkdir cpanm	←☆このディレクトリにcpanmモジュールを作る。
+$ cd cpanm
+$ curl -LOk https://raw.githubusercontent.com/miyagawa/cpanminus/master/cpanm
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  295k  100  295k    0     0   626k      0 --:--:-- --:--:-- --:--:--  626k
+$ echo $?
+0
+$ ll
+total 592
+-rw-r--r--  1 asakunotomohiro  staff   296K  9月 29 17:32 cpanm	←☆これが今回欲しかったモジュール。
+$ chmod 744 cpanm	←☆実行権限変更。
+$ ll
+total 592
+-rwxr--r--  1 asakunotomohiro  staff   296K  9月 29 17:32 cpanm*	←☆実行可能にした。
+$
+$ echo $PERL_CPANM_OPT	←☆環境変数設定ない。
+
+$ echo $PERL5LIB	←☆環境変数設定ない。
+
+$ export PERL_CPANM_OPT="--local-lib=~/ cpanm/"	←☆環境変数設定実施。
+$ export PERL5LIB="$HOME/.:cpanm/lib/perl5:$PERL5LIB"	←☆環境変数設定実施。
+$
+$ echo $PERL_CPANM_OPT
+--local-lib=~/ cpanm/
+$ echo $PERL5LIB
+/Users/asakunotomohiro/.:cpanm/lib/perl5:
+$
+$ cpanm --self-upgrade	←☆コマンド実行失敗(何でだよ)。
+zsh: command not found: cpanm
+$ ./cpanm --self-upgrade
+Unknown option: 1ocal-1ib
+You are running cpanm from the path where your current perl won't install executables to.
+Because of that, cpanm --self-upgrade won't upgrade the version of cpanm you're running.
+
+  cpanm path   : ./cpanm
+  Install path : /usr/local/bin
+
+It means you either installed cpanm globally with system perl, or use distro packages such
+as rpm or apt-get, and you have to use them again to upgrade cpanm.
+$ cpanm -h	←☆コマンド実行失敗(何でだよ)。
+zsh: command not found: cpanm
+$ ./cpanm -h	←☆cpanmコマンドのヘルプ内容。
+Unknown option: 1ocal-1ib
+Usage: cpanm [options] Module [...]
+
+Options:
+  -v,--verbose              Turns on chatty output
+  -q,--quiet                Turns off the most output
+  --interactive             Turns on interactive configure (required for Task:: modules)
+  -f,--force                force install
+  -n,--notest               Do not run unit tests
+  --test-only               Run tests only, do not install
+  -S,--sudo                 sudo to run install commands
+  --installdeps             Only install dependencies
+  --showdeps                Only display direct dependencies
+  --reinstall               Reinstall the distribution even if you already have the latest version installed
+  --mirror                  Specify the base URL for the mirror (e.g. http://cpan.cpantesters.org/)
+  --mirror-only             Use the mirror's index file instead of the CPAN Meta DB
+  -M,--from                 Use only this mirror base URL and its index file
+  --prompt                  Prompt when configure/build/test fails
+  -l,--local-lib            Specify the install base to install modules
+  -L,--local-lib-contained  Specify the install base to install all non-core modules
+  --self-contained          Install all non-core modules, even if they're already installed.
+  --auto-cleanup            Number of days that cpanm's work directories expire in. Defaults to 7
+
+Commands:
+  --self-upgrade            upgrades itself
+  --info                    Displays distribution info on CPAN
+  --look                    Opens the distribution with your SHELL
+  -U,--uninstall            Uninstalls the modules (EXPERIMENTAL)
+  -V,--version              Displays software version
+
+Examples:
+
+  cpanm Test::More                                          # install Test::More
+  cpanm MIYAGAWA/Plack-0.99_05.tar.gz                       # full distribution path
+  cpanm http://example.org/LDS/CGI.pm-3.20.tar.gz           # install from URL
+  cpanm ~/dists/MyCompany-Enterprise-1.00.tar.gz            # install from a local file
+  cpanm --interactive Task::Kensho                          # Configure interactively
+  cpanm .                                                   # install from local directory
+  cpanm --installdeps .                                     # install all the deps for the current directory
+  cpanm -L extlib Plack                                     # install Plack and all non-core deps into extlib
+  cpanm --mirror http://cpan.cpantesters.org/ DBI           # use the fast-syncing mirror
+  cpanm -M https://cpan.metacpan.org App::perlbrew          # use only this secure mirror and its index
+
+You can also specify the default options in PERL_CPANM_OPT environment variable in the shell rc:
+
+  export PERL_CPANM_OPT="--prompt --reinstall -l ~/perl --mirror http://cpan.cpantesters.org"
+
+Type `man cpanm` or `perldoc cpanm` for the more detailed explanation of the options.
+
+$
+```
+
+以下、ローカルディレクトリにPerl環境を構築する準備。
+```terminal
+$ curl -L https://install.perlbrew.pl -o /tmp/install-perlbrew.sh	←☆ダウンロード。
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   170  100   170    0     0    241      0 --:--:-- --:--:-- --:--:--   241
+100  1689  100  1689    0     0   1577      0  0:00:01  0:00:01 --:--:--  1577
+$ echo $?
+0
+$
+$ head -n 30 /tmp/install-perlbrew.sh	←☆冒頭30行分の内容確認。
+#!/bin/sh
+
+
+if [ -z "${PERLBREWURL}" ]; then
+    PERLBREWURL=https://raw.githubusercontent.com/gugod/App-perlbrew/master/perlbrew
+fi
+
+clean_exit () {
+    [ ! -z "${LOCALINSTALLER:-}" -a -f "${LOCALINSTALLER:-}" ] && rm ${LOCALINSTALLER:-}
+    exit $1
+}
+
+if [ -z "${TMPDIR:-}" -o ! -d "${TMPDIR:-}" ]; then
+    if [ -d "/tmp" ]; then
+        TMPDIR="/tmp"
+    else
+        TMPDIR="."
+    fi
+fi
+
+# TMPDIR could have been exported as variable
+# so it is required to change to such directory always
+cd $TMPDIR || clean_exit 1
+LOCALINSTALLER=$(mktemp perlbrew.XXXXXX)
+
+echo
+if type curl >/dev/null 2>&1; then
+  PERLBREWDOWNLOAD="curl -f -sS -Lo $LOCALINSTALLER $PERLBREWURL"
+elif type fetch >/dev/null 2>&1; then
+  PERLBREWDOWNLOAD="fetch -o $LOCALINSTALLER $PERLBREWURL"
+$
+$ perlbrew version	←☆通常の状態で確認する(問題なくバージョンが出る)。
+/Users/asakunotomohiro/perl5/perlbrew/bin/perlbrew  - App::perlbrew/1.02
+$ echo "$PERLBREW_ROOT"
+/Users/asakunotomohiro/perl5/perlbrew
+$ export PERLBREW_ROOT="$HOME/perl"	←☆環境変数設定実施。
+$ echo "$PERLBREW_ROOT"	←☆ローカルディレクトリに変更した。
+/Users/asakunotomohiro/perl
+$ perlbrew init	←☆ローカルディレクトリを使う準備。
+
+perlbrew root (~/perl) is initialized.
+$ source "$HOME/perl/etc/bashrc"	←☆perlbrewをシェル関数として扱う準備。
+$ ll "$HOME/perl/etc/bashrc"
+-rw-r--r--  1 asakunotomohiro  staff   3.2K  9月 30 13:51 /Users/asakunotomohiro/perl/etc/bashrc
+$ perlbrew available
+perlbrew:45: command not found: perlbrew
+$ perlbrew version	←☆失敗している。
+perlbrew:45: command not found: perlbrew
+$ echo "$PERLBREW_ROOT"
+/Users/asakunotomohiro/perl
+$ /bin/bash /tmp/install-perlbrew.sh	←☆ローカルディレクトリにperlbrewをインストール実施。
+
+## Download the latest perlbrew
+
+## Installing perlbrew
+Using Perl </usr/bin/perl>
+perlbrew is installed: ~/perl/bin/perlbrew
+
+perlbrew root (~/perl) is initialized.
+## Installing patchperl
+
+## Done.
+$ ls -l "$HOME/perl/bin/perlbrew"
+-rwxr-xr-x  1 asakunotomohiro  staff  357117  9月 30 13:55 /Users/asakunotomohiro/perl/bin/perlbrew
+$ perlbrew version	←☆認識した。
+/Users/asakunotomohiro/perl/bin/perlbrew  - App::perlbrew/1.02
+$ ll "$HOME/perl/etc/bashrc"
+-rw-r--r--  1 asakunotomohiro  staff   3.2K  9月 30 13:55 /Users/asakunotomohiro/perl/etc/bashrc
+$ head "$HOME/perl/etc/bashrc"
+export PERLBREW_SHELLRC_VERSION=1.02
+export PERLBREW_ROOT=/Users/asakunotomohiro/perl
+
+
+__perlbrew_reinit() {
+    if [[ ! -d "$PERLBREW_HOME" ]]; then
+        mkdir -p "$PERLBREW_HOME"
+    fi
+
+    [ -f "$PERLBREW_HOME/init" ] && rm "$PERLBREW_HOME/init"
+$ source "$HOME/perl/etc/bashrc"	←☆ローカルディレクトリ内のPerlBrewシェル設定読み込み。
+$ which perlbrew	←☆bashrcが勝手に作った関数。
+perlbrew () {
+	local exit_status
+	local short_option
+	export SHELL
+	if [[ $1 == -* ]]
+	then
+		short_option=$1 
+		shift
+	else
+		short_option="" 
+	fi
+	case $1 in
+		(use) if [[ -z "$2" ]]
+			then
+				echo -n "Currently using ${PERLBREW_PERL:-system perl}"
+				[ -n "${PERLBREW_LIB:-}" ] && echo -n "@${PERLBREW_LIB:-}"
+				echo
+			else
+				__perlbrew_set_env "$2" && {
+					__perlbrew_set_path
+					true
+				}
+				exit_status="$?" 
+			fi ;;
+		(switch) if [[ -z "$2" ]]
+			then
+				command perlbrew switch
+			else
+				perlbrew use $2 && {
+					__perlbrew_reinit $2
+					true
+				}
+				exit_status=$? 
+			fi ;;
+		(off) __perlbrew_deactivate
+			echo "perlbrew is turned off." ;;
+		(switch-off) __perlbrew_deactivate
+			__perlbrew_reinit
+			echo "perlbrew is switched off." ;;
+		(*) command perlbrew $short_option "$@"
+			exit_status=$?  ;;
+	esac
+	hash -r
+	return ${exit_status:-0}
+}
+$
+$ type perlbrew
+perlbrew is a shell function from /Users/asakunotomohiro/perl/etc/bashrc
+$ command -v perlbrew	←☆実行ファイルperlbrewが実体として得られる。
+perlbrew
+$ ls -l "$HOME/perl/bin/perlbrew"
+-rwxr-xr-x  1 asakunotomohiro  staff  357117  9月 30 13:55 /Users/asakunotomohiro/perl/bin/perlbrew
+$ ls -l "$HOME/perl5/perlbrew/bin/perlbrew"
+-rwxr-xr-x  1 asakunotomohiro  staff  357117  9月 29 23:57 /Users/asakunotomohiro/perl5/perlbrew/bin/perlbrew
+$
+```
+当たり前だが、ターミナルを立ち上げ直したら上記設定は消えているため、シェルファイルに設定を書き込んでおくのが吉。  
+
+以下、ローカルディレクトリにPerl実行環境を一時的に構築する。
+```terminal
+$ perlbrew available	←☆インストール可能な一覧。
+# perl
+   perl-5.44.0
+   perl-5.42.3
+   perl-5.40.5
+   perl-5.38.5
+   perl-5.36.3
+   perl-5.34.3
+   perl-5.32.1
+   perl-5.30.3
+   perl-5.28.3
+   perl-5.26.3
+   perl-5.24.4
+   perl-5.22.4
+   perl-5.20.3
+   perl-5.18.4
+   perl-5.16.3
+   perl-5.14.4
+   perl-5.12.5
+   perl-5.10.1
+    perl-5.8.9
+    perl-5.6.2
+
+
+$ perlbrew install perl-5.38.5	←☆インストール実施。
+Fetching perl 5.38.5 as /Users/asakunotomohiro/perl/dists/perl-5.38.5.tar.gz
+Download https://cpan.metacpan.org/src/5.0/perl-5.38.5.tar.gz to /Users/asakunotomohiro/perl/dists/perl-5.38.5.tar.gz
+Installing /Users/asakunotomohiro/perl/build/perl-5.38.5/perl-5.38.5 into ~/perl/perls/perl-5.38.5
+
+This could take a while. You can run the following command on another shell to track the status:
+
+  tail -f ~/perl/build.perl-5.38.5.log
+
+perl-5.38.5 is successfully installed.
+$ echo $?
+0
+$ perlbrew list	←☆インストール済みのバージョン違い一覧。
+  perl-5.38.5
+$ perlbrew use perl-5.38.5	←☆今回指定したバージョンPerlに切り替え実施。
+$ which perl	←☆Perl実体モジュール確認。
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl
+$ perl -v	←☆バージョン確認。
+
+This is perl 5, version 38, subversion 5 (v5.38.5) built for darwin-2level
+
+Copyright 1987-2025, Larry Wall
+
+Perl may be copied only under the terms of either the Artistic License or the
+GNU General Public License, which may be found in the Perl 5 source kit.
+
+Complete documentation for Perl, including FAQ lists, should be found on
+this system using "man perl" or "perldoc perl".  If you have access to the
+Internet, point your browser at https://www.perl.org/, the Perl Home Page.
+
+$ /usr/bin/perl -v	←☆本来のPerlバージョン確認(こっちの方が古いぞ)。
+
+This is perl 5, version 34, subversion 1 (v5.34.1) built for darwin-thread-multi-2level
+(with 2 registered patches, see perl -V for more detail)
+
+Copyright 1987-2022, Larry Wall
+
+Perl may be copied only under the terms of either the Artistic License or the
+GNU General Public License, which may be found in the Perl 5 source kit.
+
+Complete documentation for Perl, including FAQ lists, should be found on
+this system using "man perl" or "perldoc perl".  If you have access to the
+Internet, point your browser at http://www.perl.org/, the Perl Home Page.
+
+$
+```
+
+以下、ローカルディレクトリにcpanm環境を構築する。
+```terminal
+$ which cpanm
+cpanm not found
+$ perlbrew install-cpanm	←☆cpanmインストール実施。
+
+cpanm is installed to
+
+    /Users/asakunotomohiro/perl/bin/cpanm
+
+$ which cpanm	←☆成功。
+/Users/asakunotomohiro/perl/bin/cpanm
+$ cpanm --version	←☆バージョン確認。
+cpanm (App::cpanminus) version 1.7049 (/Users/asakunotomohiro/perl/bin/cpanm)
+perl version 5.038005 (/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl)
+
+  %Config:
+    archname=darwin-2level
+    installsitelib=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5
+    installsitebin=/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin
+    sitearchexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5/darwin-2level
+    sitelibexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5
+    archlibexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level
+    privlibexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5
+  %ENV:
+    PERLBREW_HOME=/Users/asakunotomohiro/.perlbrew
+    PERLBREW_MANPATH=/Users/asakunotomohiro/perl/perls/perl-5.38.5/man
+    PERLBREW_PATH=/Users/asakunotomohiro/perl/bin:/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin
+    PERLBREW_PERL=perl-5.38.5
+    PERLBREW_ROOT=/Users/asakunotomohiro/perl
+    PERLBREW_SHELLRC_VERSION=1.02
+    PERLBREW_VERSION=1.02
+  @INC:
+    FatPacked::51887815416=HASH(0xc14c13af8)
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5/darwin-2level
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5
+$
+$ head -n 1 "$(which cpanm)"
+#!/usr/bin/env perl
+$ cpanm -V
+cpanm (App::cpanminus) version 1.7049 (/Users/asakunotomohiro/perl/bin/cpanm)
+perl version 5.038005 (/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl)
+
+  %Config:
+    archname=darwin-2level
+    installsitelib=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5
+    installsitebin=/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin
+    sitearchexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5/darwin-2level
+    sitelibexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5
+    archlibexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level
+    privlibexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5
+  %ENV:
+    PERLBREW_HOME=/Users/asakunotomohiro/.perlbrew
+    PERLBREW_MANPATH=/Users/asakunotomohiro/perl/perls/perl-5.38.5/man
+    PERLBREW_PATH=/Users/asakunotomohiro/perl/bin:/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin
+    PERLBREW_PERL=perl-5.38.5
+    PERLBREW_ROOT=/Users/asakunotomohiro/perl
+    PERLBREW_SHELLRC_VERSION=1.02
+    PERLBREW_VERSION=1.02
+  @INC:
+    FatPacked::47093889784=HASH(0xaf703baf8)
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5/darwin-2level
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5
+$
+```
+
+<a name="cpanm_tk_installFailure"></a>
+<details><summary>インストール失敗。</summary>
+
+以下、ローカルディレクトリにcpanmからTkモジュールをインストール(失敗)。
+```terminal
+$ perl -v
+
+This is perl 5, version 38, subversion 5 (v5.38.5) built for darwin-2level
+
+Copyright 1987-2025, Larry Wall
+
+Perl may be copied only under the terms of either the Artistic License or the
+GNU General Public License, which may be found in the Perl 5 source kit.
+
+Complete documentation for Perl, including FAQ lists, should be found on
+this system using "man perl" or "perldoc perl".  If you have access to the
+Internet, point your browser at https://www.perl.org/, the Perl Home Page.
+
+$
+$ cpanm Tk
+--> Working on Tk
+Fetching http://www.cpan.org/authors/id/S/SR/SREZIC/Tk-804.036.tar.gz ... OK
+Configuring Tk-804.036 ... N/A
+! Configure failed for Tk-804.036. See /Users/asakunotomohiro/.cpanm/work/1790827280.10703/build.log for details.
+$ echo $?
+1
+$ perl -MTk -e 'print "$Tk::VERSION\n"'
+Can't locate Tk.pm in @INC (you may need to install the Tk module) (@INC entries checked: /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5/darwin-2level /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5 /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5).
+BEGIN failed--compilation aborted.
+$
+$ sed -n '1,240p' /Users/asakunotomohiro/.cpanm/work/1790827280.10703/build.log
+cpanm (App::cpanminus) 1.7049 on perl 5.038005 built for darwin-2level
+Work directory is /Users/asakunotomohiro/.cpanm/work/1790827280.10703
+You have make /usr/bin/make
+You have /run/current-system/sw/bin/wget
+You have /usr/bin/tar: bsdtar 3.5.3 - libarchive 3.7.4 zlib/1.2.12 liblzma/5.4.3 bz2lib/1.0.8 
+You have /usr/bin/unzip
+Searching Tk () on cpanmetadb ...
+--> Working on Tk
+Fetching http://www.cpan.org/authors/id/S/SR/SREZIC/Tk-804.036.tar.gz
+-> OK
+Unpacking Tk-804.036.tar.gz
+Entering Tk-804.036
+　　　・
+　　　・
+　　　・
+Extracting tkUtil.c
+Extracting tkVisual.c
+Extracting tkWindow.c
+$ sed -n '240,480p' /Users/asakunotomohiro/.cpanm/work/1790827280.10703/build.log
+Extracting tkWindow.c
+Extracting xbytes.h
+Finding dependencies for ClientWin.c
+Finding dependencies for Lang_f.c
+Finding dependencies for Xlib_f.c
+　　　・
+　　　・
+　　　・
+checking for ANSI C header files... no
+checking for sys/types.h... yes
+checking for sys/stat.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+$
+$ cd /Users/asakunotomohiro/.cpanm/work/1790827280.10703	←☆移動。
+$ grep -n -i -E 'error|failed|cannot|not found|fatal|undefined|warning' build.log | tail -50	←☆ログファイル内容確認。
+build.log:85:Extracting tixError.c
+build.log:149:Extracting tkError.c
+build.log:279:Finding dependencies for tixError.c
+build.log:332:Finding dependencies for tkError.c
+build.log:414:Warning: LINKTYPE set to '', no longer necessary
+build.log:439:'pkg-config libpng' failed, continue with fallback values for cflags and libs...
+build.log:440:'pkg-config zlib' failed, continue with fallback values for cflags and libs...
+build.log:570:configure: WARNING: *** You have not enabled versioned symbols.
+build.log:600:configure: error: installation or configuration problem: C compiler cannot create executables.
+build.log:601:ERROR from evaluation of /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/JPEG/Makefile.PL: ERROR from evaluation of /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/JPEG/jpeg/Makefile.PL: Error opening Makefile: No such file or directory at ./Makefile.PL line 41.
+build.log:656:-> FAIL Configure failed for Tk-804.036. See /Users/asakunotomohiro/.cpanm/work/1790827280.10703/build.log for details.
+$ tail -100 build.log	←☆ログファイル内容確認。
+checking for strings.h... (cached) yes
+checking for an ANSI C-conforming const... yes
+checking for size_t... yes
+checking whether struct tm is in sys/time.h or time.h... time.h
+checking for stdlib.h... (cached) yes
+checking for GNU libc compatible malloc... yes
+checking for working strtod... no
+　　　・
+　　　・
+　　　・
+	Tk::MMutil::TkExtMakefile("VERSION", 804.036, "EXE_FILES", ARRAY(0x9681f3708), "NAME", "Tk", "DIR", ARRAY(0x968c13f30), ...) called at Makefile.PL line 80
+ at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 249.
+	ExtUtils::MakeMaker::eval_in_subdirs(PACK001=HASH(0x968e85438)) called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 823
+	ExtUtils::MakeMaker::new("MM", PACK001=HASH(0x968e85438)) called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 78
+	ExtUtils::MakeMaker::WriteMakefile("VERSION", 804.036, "XS_VERSION", 804.036, "DEFINE", "", "INC", "-I/usr/X11R6/include -I/opt/X11/include/freetype2", ...) called at /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/MMutil.pm line 588
+	Tk::MMutil::TkExtMakefile("VERSION", 804.036, "EXE_FILES", ARRAY(0x9681f3708), "NAME", "Tk", "DIR", ARRAY(0x968c13f30), ...) called at Makefile.PL line 80
+-> N/A
+-> FAIL Configure failed for Tk-804.036. See /Users/asakunotomohiro/.cpanm/work/1790827280.10703/build.log for details.
+$
+$ cd /Users/asakunotomohiro/.cpanm/work/1790827280.10703	←☆移動。
+$ grep -n -A20 -B10 'C compiler.*works' build.log	←☆ログファイル内容確認。
+build.log-443-checking for a BSD-compatible install... /usr/bin/install -c
+build.log-444-checking whether build environment is sane... yes
+build.log-445-checking for gawk... no
+build.log-446-checking for mawk... no
+build.log-447-checking for nawk... no
+build.log-448-checking for awk... awk
+　　　・
+　　　・
+　　　・
+build.log-614-	ExtUtils::MakeMaker::new("MM", PACK001=HASH(0x968e85438)) called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 78
+build.log-615-	ExtUtils::MakeMaker::WriteMakefile("VERSION", 804.036, "XS_VERSION", 804.036, "DEFINE", "", "INC", "-I/usr/X11R6/include -I/opt/X11/include/freetype2", ...) called at /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/MMutil.pm line 588
+build.log-616-	Tk::MMutil::TkExtMakefile("VERSION", 804.036, "EXE_FILES", ARRAY(0x9681f3708), "NAME", "Tk", "DIR", ARRAY(0x968c13f30), ...) called at Makefile.PL line 80
+build.log-617- at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 266.
+build.log-618-	ExtUtils::MakeMaker::eval_in_x(PACK021=HASH(0x967e0bdc8), "/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.03"...) called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 245
+build.log-619-	eval {...} called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 245
+$
+$ cd /Users/asakunotomohiro/.cpanm/work/1790827280.10703	←☆移動。
+$ #grep -n -A30 -B10 -F 'checking whether the C compiler (cc -fno-common' build.log
+$ cd /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/JPEG/jpeg	←☆移動。
+$ ls -l config.log
+-rw-r--r--  1 asakunotomohiro  staff  1173 10月  1 13:01 config.log
+$ grep -n -A10 -B10 -E 'error:|failed|cannot create' config.log | tail -80	←☆ログファイル内容確認。
+config.log-1-This file contains any messages produced by compilers while
+config.log-2-running configure, to aid debugging if configure makes a mistake.
+config.log-3-
+config.log-4-configure:538: checking for gcc
+　　　・
+　　　・
+　　　・
+config.log-8-  626 | main(){return(0);}
+config.log-9-      | ^
+config.log-10-      | int
+config.log-11-1 error generated.
+config.log:12:configure: failed program was:
+config.log-13-#line 625 "configure"
+config.log-14-#include "confdefs.h"
+config.log-15-main(){return(0);}
+$ grep -n -A10 -B10 -F 'error:' config.log | tail -80	←☆ログファイル内容確認。
+config.log-1-This file contains any messages produced by compilers while
+config.log-2-running configure, to aid debugging if configure makes a mistake.
+config.log-3-
+config.log-4-configure:538: checking for gcc
+config.log-5-configure:615: checking whether the C compiler (cc -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong  -mmacosx-version-min=26.6 -fstack-protector-strong) works
+config.log-6-configure:629: cc -o conftest -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong    -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong  -mmacosx-version-min=26.6 -fstack-protector-strong conftest.c  1>&5
+config.log:7:configure:626:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+config.log-8-  626 | main(){return(0);}
+config.log-9-      | ^
+config.log-10-      | int
+config.log-11-1 error generated.
+config.log-12-configure: failed program was:
+config.log-13-#line 625 "configure"
+config.log-14-#include "confdefs.h"
+config.log-15-main(){return(0);}
+$
+```
+
+</details>
+
+以下、Tkモジュールインストール準備。
+```terminal
+$ cd /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036	←☆ディレクトリ移動。
+$ printf "#include <math.h>\n" | cat - PNG/libpng/pngrtran.c > PNG/libpng/pngrtran.c.tmp && mv PNG/libpng/pngrtran.c.tmp PNG/libpng/pngrtran.c	←☆ソースファイル書き換え。
+$ head -n 5 PNG/libpng/pngrtran.c
+#include <math.h>
+
+/* pngrtran.c - transforms the data in a row for PNG readers
+
+ *
+$ make	←☆準備作業。
+cd pTk && make DEFINE="" LIBPERL_A="libperl.a" LINKTYPE="dynamic" OPTIMIZE="-O3" PREFIX="/Users/asakunotomohiro/perl/perls/perl-5.38.5" PASTHRU_DEFINE=' ' PASTHRU_INC='-I/usr/X11R6/include -I/opt/X11/include/freetype2 '
+　　　・
+　　　・
+　　　・
+Reading pTk/mTk/unix/pTk.exc
+Reading pTk/mTk/win/pTk.exc
+Reading pTk/mTk/xlib/pTk.exc
+cp gedi blib/script/gedi
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/gedi
+cp ptked blib/script/ptked
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/ptked
+cp ptksh blib/script/ptksh
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/ptksh
+Sorry no HTML building yet
+$ echo $?
+0
+$
+```
+コンパイル作業完了。  
+
+<a name="cpanm_tk_ModuleTESTCompilationFailure"></a>
+<details><summary>Tkモジュールテストコンパイル失敗。</summary>
+
+以下、Tkモジュールテスト導入実施。
+```terminal
+$ export DISPLAY=:0
+$ make test
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Tk.bs blib/arch/auto/Tk/Tk.bs 644
+cd pTk && make DEFINE="" LIBPERL_A="libperl.a" LINKTYPE="dynamic" OPTIMIZE="-O3" PREFIX="/Users/asakunotomohiro/perl/perls/perl-5.38.5" PASTHRU_DEFINE=' ' PASTHRU_INC='-I/usr/X11R6/include -I/opt/X11/include/freetype2 '
+　　　・
+　　　・
+　　　・
+cd zlib && make libz.a "CC=cc  " RANLIB="ranlib"
+make[2]: `libz.a' is up to date.
+/Library/Developer/CommandLineTools/usr/bin/make  all-am
+make[2]: Nothing to be done for `all'.
+make[2]: Nothing to be done for `test_dynamic'.
+make[2]: Nothing to be done for `test_dynamic'.
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" "-I../t" "-MTkTest" "-e" "checked_test_harness('../xt', 0, '../blib/lib', '../blib/arch')" t/*.t
+t/basic.t .. 1/5 ^C	←☆XQuartzが動くのを待っているのだが、起動しているのに動かないため、中断した。
+make[1]: *** [test_dynamic] Interrupt: 2
+make: *** [subdirs-test_dynamic] Interrupt: 2
+
+$
+```
+仕方ないため、テストせずにインストールしようと思う。  
+
+</details>
+
+以下、Tkモジュール導入実施。
+```terminal
+$ cd /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036	←☆Tkモジュールディレクトリに移動。
+$ make install	←☆インストール実施。
+cd pTk && make DEFINE="" LIBPERL_A="libperl.a" LINKTYPE="dynamic" OPTIMIZE="-O3" PREFIX="/Users/asakunotomohiro/perl/perls/perl-5.38.5" PASTHRU_DEFINE=' ' PASTHRU_INC='-I/usr/X11R6/include -I/opt/X11/include/freetype2 '
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- X.bs ../../blib/arch/auto/Tk/X/X.bs 644
+　　　・
+　　　・
+　　　・
+Installing /Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/widget
+Installing /Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/ptked
+Installing /Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/tkjpeg
+Installing /Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/ptksh
+Installing /Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/gedi
+Appending installation info to /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/perllocal.pod
+$ echo $?
+0
+$
+```
+
+[Perl/附録](https://ja.wikibooks.org/wiki/Perl/%E9%99%84%E9%8C%B2#CPAN_Minus_(cpanm))  
+> CPANのフル機能を使う必要がない場合、軽量で素早いcpanmも便利です。以下の手順でインストールできます。  
+> curl -L https://cpanmin.us | perl - --sudo App::cpanminus  
+
+どういうこと？  
+CPANMはフル機能使えない？  
+TODO: 調べること。  
+
+</details>
+
 以下、Tkモジュール導入済みか確認する。
 ```terminal
 $ perl -e 'use Tk'
@@ -11902,6 +12552,54 @@ $
 ```
 エラーは発生せず(インストールされており、Pathも通っていると言うことだろう)。  
 
+<a name="perl_tk_PerformOperationalCheckAgain"></a>
+<details><summary>もう一度動作確認実施。</summary>
+
+以下、もう一度動作確認実施。
+```terminal
+$ cd /Users/asakunotomohiro/study勉強用Githubリポジトリ/Perl言語
+$ perl -v
+
+This is perl 5, version 34, subversion 1 (v5.34.1) built for darwin-thread-multi-2level
+(with 2 registered patches, see perl -V for more detail)
+
+Copyright 1987-2022, Larry Wall
+
+Perl may be copied only under the terms of either the Artistic License or the
+GNU General Public License, which may be found in the Perl 5 source kit.
+
+Complete documentation for Perl, including FAQ lists, should be found on
+this system using "man perl" or "perldoc perl".  If you have access to the
+Internet, point your browser at http://www.perl.org/, the Perl Home Page.
+
+$ perl ./gui_Helloworld.pl
+Can't locate Tk.pm in @INC (you may need to install the Tk module) (@INC contains: /Library/Perl/5.34/darwin-thread-multi-2level /Library/Perl/5.34 /Network/Library/Perl/5.34/darwin-thread-multi-2level /Network/Library/Perl/5.34 /Library/Perl/Updates/5.34.1 /System/Library/Perl/5.34/darwin-thread-multi-2level /System/Library/Perl/5.34 /System/Library/Perl/Extras/5.34/darwin-thread-multi-2level /System/Library/Perl/Extras/5.34) at ./gui_Helloworld.pl line 4.
+BEGIN failed--compilation aborted at ./gui_Helloworld.pl line 4.
+$ export PERLBREW_ROOT="$HOME/perl"	←☆環境変数設定実施。
+$ source "$HOME/perl/etc/bashrc"	←☆perlbrewをシェル関数として扱う準備。
+$ perlbrew use perl-5.38.5	←☆今回指定したバージョンPerlに切り替え実施。
+$ perl -v
+
+This is perl 5, version 38, subversion 5 (v5.38.5) built for darwin-2level
+
+Copyright 1987-2025, Larry Wall
+
+Perl may be copied only under the terms of either the Artistic License or the
+GNU General Public License, which may be found in the Perl 5 source kit.
+
+Complete documentation for Perl, including FAQ lists, should be found on
+this system using "man perl" or "perldoc perl".  If you have access to the
+Internet, point your browser at https://www.perl.org/, the Perl Home Page.
+
+$ perl ./gui_Helloworld.pl	←☆GUI画面起動確認。
+Perl/TK開発でのハローワールド
+say 'hello World.'
+$ echo $?
+0
+$
+```
+
+</details>
 
 <a name="practicaluseTksummary"></a>
 ### Perl/Tkの概要
