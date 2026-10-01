@@ -12913,6 +12913,72 @@ ERROR from evaluation of /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-
 -> N/A
 -> FAIL Configure failed for Tk-804.036. See /Users/asakunotomohiro/.cpanm/work/1790827280.10703/build.log for details.
 $
+$ cd /Users/asakunotomohiro/.cpanm/work/1790827280.10703
+$ grep -n -A20 -B10 'C compiler.*works' build.log
+build.log-443-checking for a BSD-compatible install... /usr/bin/install -c
+build.log-444-checking whether build environment is sane... yes
+build.log-445-checking for gawk... no
+build.log-446-checking for mawk... no
+build.log-447-checking for nawk... no
+build.log-448-checking for awk... awk
+build.log-449-checking whether make sets $(MAKE)... yes
+build.log-450-checking whether to enable maintainer-specific portions of Makefiles... no
+build.log-451-checking for gcc... cc
+build.log-452-checking for C compiler default output file name... a.out
+build.log:453:checking whether the C compiler works... yes
+build.log-454-checking whether we are cross compiling... no
+build.log-455-checking for suffix of executables... 
+build.log-456-checking for suffix of object files... o
+build.log-457-checking whether we are using the GNU C compiler... yes
+build.log-458-checking whether cc accepts -g... yes
+build.log-459-checking for cc option to accept ANSI C... none needed
+build.log-460-checking for style of include used by make... GNU
+build.log-461-checking dependency style of cc... gcc3
+build.log-462-checking for a sed that does not truncate output... /usr/bin/sed
+build.log-463-checking build system type... arm-apple-darwin25.6.0
+build.log-464-checking host system type... arm-apple-darwin25.6.0
+build.log-465-checking for egrep... grep -E
+build.log-466-checking for ld used by cc... /Library/Developer/CommandLineTools/usr/bin/ld
+build.log-467-checking if the linker (/Library/Developer/CommandLineTools/usr/bin/ld) is GNU ld... no
+build.log-468-checking how to run the C preprocessor... cc -E
+build.log-469-checking for sed... /usr/bin/sed
+build.log-470-checking for a BSD-compatible install... /usr/bin/install -c
+build.log-471-checking whether ln -s works... yes
+build.log-472-checking whether make sets $(MAKE)... (cached) yes
+build.log-473-checking for /Library/Developer/CommandLineTools/usr/bin/ld option to reload object files... -r
+--
+build.log-589-Finding dependencies for Menubutton.xs
+build.log-590-Finding dependencies for Listbox.xs
+build.log-591-Test Compile/Run config/has_jpeg.c
+build.log-592-Writing MYMETA.yml and MYMETA.json
+build.log-593-Writing MYMETA.yml and MYMETA.json
+build.log-594-Writing MYMETA.yml and MYMETA.json
+build.log-595-Writing MYMETA.yml and MYMETA.json
+build.log-596-Writing MYMETA.yml and MYMETA.json
+build.log-597-Building jpeg/libjpeg.a
+build.log-598-checking for gcc... cc
+build.log:599:checking whether the C compiler (cc -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong  -mmacosx-version-min=26.6 -fstack-protector-strong) works... no
+build.log-600-configure: error: installation or configuration problem: C compiler cannot create executables.
+build.log-601-ERROR from evaluation of /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/JPEG/Makefile.PL: ERROR from evaluation of /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/JPEG/jpeg/Makefile.PL: Error opening Makefile: No such file or directory at ./Makefile.PL line 41.
+build.log-602- at ./Makefile.PL line 41.
+build.log-603-	require ./Makefile.PL called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 258
+build.log-604-	ExtUtils::MakeMaker::eval_in_x(PACK021=HASH(0x967e0bdc8), "/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.03"...) called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 245
+build.log-605-	eval {...} called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 245
+build.log-606-	ExtUtils::MakeMaker::eval_in_subdirs(PACK021=HASH(0x967e0bdc8)) called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 823
+build.log-607-	ExtUtils::MakeMaker::new("MM", PACK021=HASH(0x967e0bdc8)) called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 78
+build.log-608-	ExtUtils::MakeMaker::WriteMakefile("VERSION", 804.036, "XS_VERSION", 804.036, "DEFINE", "", "INC", "-I.. -Ijpeg -I/usr/X11R6/include -I/opt/X11/include/freetype2", ...) called at /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/MMutil.pm line 588
+build.log-609-	Tk::MMutil::TkExtMakefile("MYEXTLIB", "jpeg/libjpeg.a", "INC", "-Ijpeg", "NAME", "Tk::JPEG", "EXE_FILES", ARRAY(0x967e83c60), ...) called at ./Makefile.PL line 26
+build.log-610-	require ./Makefile.PL called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 258
+build.log-611-	ExtUtils::MakeMaker::eval_in_x(PACK001=HASH(0x968e85438), "/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.03"...) called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 245
+build.log-612-	eval {...} called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 245
+build.log-613-	ExtUtils::MakeMaker::eval_in_subdirs(PACK001=HASH(0x968e85438)) called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 823
+build.log-614-	ExtUtils::MakeMaker::new("MM", PACK001=HASH(0x968e85438)) called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 78
+build.log-615-	ExtUtils::MakeMaker::WriteMakefile("VERSION", 804.036, "XS_VERSION", 804.036, "DEFINE", "", "INC", "-I/usr/X11R6/include -I/opt/X11/include/freetype2", ...) called at /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/MMutil.pm line 588
+build.log-616-	Tk::MMutil::TkExtMakefile("VERSION", 804.036, "EXE_FILES", ARRAY(0x9681f3708), "NAME", "Tk", "DIR", ARRAY(0x968c13f30), ...) called at Makefile.PL line 80
+build.log-617- at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 266.
+build.log-618-	ExtUtils::MakeMaker::eval_in_x(PACK021=HASH(0x967e0bdc8), "/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.03"...) called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 245
+build.log-619-	eval {...} called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 245
+$
 ```
 
 [Perl/附録](https://ja.wikibooks.org/wiki/Perl/%E9%99%84%E9%8C%B2#CPAN_Minus_(cpanm))  
