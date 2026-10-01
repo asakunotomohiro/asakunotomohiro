@@ -12558,20 +12558,6 @@ $
 以下、もう一度動作確認実施。
 ```terminal
 $ cd /Users/asakunotomohiro/study勉強用Githubリポジトリ/Perl言語
-$ ll
-total 1432
--rw-r--r--@  1 asakunotomohiro  staff   640K 10月  1 21:26 README.md
--rw-r--r--@  1 asakunotomohiro  staff    60K 10月  1 21:05 環境構築(インストール).md
-drwxr-xr-x  18 asakunotomohiro  staff   576B  9月 29 14:59 応用知識用の勉強/
-drwxr-xr-x   7 asakunotomohiro  staff   224B  9月 29 14:59 基礎知識用の勉強/
--rwxr-xr-x   1 asakunotomohiro  staff   132B  9月 29 14:59 version.pl*
--rwxr-xr-x   1 asakunotomohiro  staff   160B  9月 29 14:59 helloWorld.pl*
--rwxr-xr-x   1 asakunotomohiro  staff   980B  9月 29 14:59 gui_Helloworld.pl*
--rwxr-xr-x   1 asakunotomohiro  staff   936B  9月 29 14:59 guiPrima_Helloworld.pl*
-drwxr-xr-x   9 asakunotomohiro  staff   288B  9月 29 14:59 Pythonで学ぶアルゴリズムの教科書 一生モノの知識と技術を身につける/
-$ perl ./gui_Helloworld.pl
-Can't locate Tk.pm in @INC (you may need to install the Tk module) (@INC contains: /Library/Perl/5.34/darwin-thread-multi-2level /Library/Perl/5.34 /Network/Library/Perl/5.34/darwin-thread-multi-2level /Network/Library/Perl/5.34 /Library/Perl/Updates/5.34.1 /System/Library/Perl/5.34/darwin-thread-multi-2level /System/Library/Perl/5.34 /System/Library/Perl/Extras/5.34/darwin-thread-multi-2level /System/Library/Perl/Extras/5.34) at ./gui_Helloworld.pl line 4.
-BEGIN failed--compilation aborted at ./gui_Helloworld.pl line 4.
 $ perl -v
 
 This is perl 5, version 34, subversion 1 (v5.34.1) built for darwin-thread-multi-2level
@@ -12586,29 +12572,12 @@ Complete documentation for Perl, including FAQ lists, should be found on
 this system using "man perl" or "perldoc perl".  If you have access to the
 Internet, point your browser at http://www.perl.org/, the Perl Home Page.
 
-$
-$ export PERL_CPANM_OPT="--local-lib=~/ cpanm/"
-$ export PERL5LIB="$HOME/.:cpanm/lib/perl5:$PERL5LIB"
-$
-$ echo $PERL_CPANM_OPT
---local-lib=~/ cpanm/
-$ echo $PERL5LIB
-/Users/asakunotomohiro/.:cpanm/lib/perl5:
-$
-$ echo "$PERLBREW_ROOT"
-/Users/asakunotomohiro/perl5/perlbrew
-$ export PERLBREW_ROOT="$HOME/perl"
-$ echo "$PERLBREW_ROOT"
-/Users/asakunotomohiro/perl
-$ source "$HOME/perl/etc/bashrc"
-$ 
-$ type perlbrew
-perlbrew is a shell function from /Users/asakunotomohiro/perl/etc/bashrc
-$ command -v perlbrew
-perlbrew
-$ perlbrew list
-  perl-5.38.5
-$ perlbrew use perl-5.38.5
+$ perl ./gui_Helloworld.pl
+Can't locate Tk.pm in @INC (you may need to install the Tk module) (@INC contains: /Library/Perl/5.34/darwin-thread-multi-2level /Library/Perl/5.34 /Network/Library/Perl/5.34/darwin-thread-multi-2level /Network/Library/Perl/5.34 /Library/Perl/Updates/5.34.1 /System/Library/Perl/5.34/darwin-thread-multi-2level /System/Library/Perl/5.34 /System/Library/Perl/Extras/5.34/darwin-thread-multi-2level /System/Library/Perl/Extras/5.34) at ./gui_Helloworld.pl line 4.
+BEGIN failed--compilation aborted at ./gui_Helloworld.pl line 4.
+$ export PERLBREW_ROOT="$HOME/perl"	←☆環境変数設定実施。
+$ source "$HOME/perl/etc/bashrc"	←☆perlbrewをシェル関数として扱う準備。
+$ perlbrew use perl-5.38.5	←☆今回指定したバージョンPerlに切り替え実施。
 $ perl -v
 
 This is perl 5, version 38, subversion 5 (v5.38.5) built for darwin-2level
@@ -12622,14 +12591,7 @@ Complete documentation for Perl, including FAQ lists, should be found on
 this system using "man perl" or "perldoc perl".  If you have access to the
 Internet, point your browser at https://www.perl.org/, the Perl Home Page.
 
-$ which perl
-/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl
-$ ll /Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl
--rwxr-xr-x  2 asakunotomohiro  staff   3.4M  9月 30 23:33 /Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl*
-$
-$ perl -MTk -e 'print "$Tk::VERSION\n"'
-804.036
-$ perl ./gui_Helloworld.pl
+$ perl ./gui_Helloworld.pl	←☆GUI画面起動確認。
 Perl/TK開発でのハローワールド
 say 'hello World.'
 $ echo $?
