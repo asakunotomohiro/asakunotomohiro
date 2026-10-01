@@ -12285,6 +12285,519 @@ perl version 5.038005 (/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl)
 $
 ```
 
+以下、ローカルディレクトリにcpanmからTkモジュールをインストール(失敗)。
+```terminal
+$ perl -v
+
+This is perl 5, version 38, subversion 5 (v5.38.5) built for darwin-2level
+
+Copyright 1987-2025, Larry Wall
+
+Perl may be copied only under the terms of either the Artistic License or the
+GNU General Public License, which may be found in the Perl 5 source kit.
+
+Complete documentation for Perl, including FAQ lists, should be found on
+this system using "man perl" or "perldoc perl".  If you have access to the
+Internet, point your browser at https://www.perl.org/, the Perl Home Page.
+
+$
+$ cpanm Tk
+--> Working on Tk
+Fetching http://www.cpan.org/authors/id/S/SR/SREZIC/Tk-804.036.tar.gz ... OK
+Configuring Tk-804.036 ... N/A
+! Configure failed for Tk-804.036. See /Users/asakunotomohiro/.cpanm/work/1790827280.10703/build.log for details.
+$ echo $?
+1
+$ perl -MTk -e 'print "$Tk::VERSION\n"'
+Can't locate Tk.pm in @INC (you may need to install the Tk module) (@INC entries checked: /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5/darwin-2level /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5 /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5).
+BEGIN failed--compilation aborted.
+$
+$ sed -n '1,240p' /Users/asakunotomohiro/.cpanm/work/1790827280.10703/build.log
+cpanm (App::cpanminus) 1.7049 on perl 5.038005 built for darwin-2level
+Work directory is /Users/asakunotomohiro/.cpanm/work/1790827280.10703
+You have make /usr/bin/make
+You have /run/current-system/sw/bin/wget
+You have /usr/bin/tar: bsdtar 3.5.3 - libarchive 3.7.4 zlib/1.2.12 liblzma/5.4.3 bz2lib/1.0.8 
+You have /usr/bin/unzip
+Searching Tk () on cpanmetadb ...
+--> Working on Tk
+Fetching http://www.cpan.org/authors/id/S/SR/SREZIC/Tk-804.036.tar.gz
+-> OK
+Unpacking Tk-804.036.tar.gz
+Entering Tk-804.036
+Checking configure dependencies from META.json
+Checking if you have ExtUtils::MakeMaker 6.58 ... Yes (7.70)
+Configuring Tk-804.036
+Running Makefile.PL
+PPM for perl5.038005
+Test Compiling config/perlrx.c
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl is installed in /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level okay
+Test Compiling config/pmop.c
+Test Compiling config/pregcomp2.c
+Test Compiling config/regexp511.c
+Test Compiling config/signedchar.c
+Test Compile/Run config/unsigned.c
+Test Compiling config/Ksprintf.c
+Test Compiling config/svtrv.c
+Test Compiling config/copstashset.c
+Test Compiling config/tod.c
+Generic gettimeofday()
+Test Compile/Run config/xft.c
+Using -L/usr/X11R6/lib to find /usr/X11R6/lib/libX11.dylib
+Using -I/usr/X11R6/include to find /usr/X11R6/include/X11/Xlib.h
+Using -I/opt/X11/include/freetype2 to find /opt/X11/include/freetype2/freetype/freetype.h
+xlib='-L/usr/X11R6/lib' xinc='-I/usr/X11R6/include'
+Seem to have -lXft
+Writing Tk/Config.pm
+Writing pTk/tkConfig.h
+Checking if your kit is complete...
+Looks good
+Generating Dependencies for darwin, win_arch=x
+Test Compiling config/Hstrtoul.c
+Test Compiling config/Hstrdup.c
+Test Compiling config/Hstrcasecmp.c
+Extracting ClientWin.c
+Extracting default.h
+Extracting exWinHandle.c
+Extracting img.h
+Extracting imgBMP.c
+Extracting imgInit.c
+Extracting imgInt.h
+Extracting imgObj.c
+Extracting imgUtil.c
+Extracting imgWindow.c
+Extracting imgXBM.c
+Extracting imgXPM.c
+Extracting ks_names.h
+Extracting moredefs.h
+Extracting port.h
+Extracting stbDItem.c
+Extracting stbDiStyle.c
+Extracting tclAsync.c
+Extracting tclDecls.h
+Extracting tclEvent.c
+Extracting tclHash.c
+Extracting tclIntDecls.h
+Extracting tclIntPlatDecls.h
+Extracting tclMath.h
+Extracting tclNotify.c
+Extracting tclPlatDecls.h
+Extracting tclPreserve.c
+Extracting tclTimer.c
+Extracting tclUnixEvent.c
+Extracting tclUnixNotfy.c
+Extracting tclUnixTime.c
+Extracting tix.h
+Extracting tixBitmaps.h
+Extracting tixCompat.c
+Extracting tixDItem.c
+Extracting tixDef.h
+Extracting tixDiITxt.c
+Extracting tixDiImg.c
+Extracting tixDiStyle.c
+Extracting tixDiText.c
+Extracting tixDiWin.c
+Extracting tixError.c
+Extracting tixForm.c
+Extracting tixForm.h
+Extracting tixFormMisc.c
+Extracting tixGrData.c
+Extracting tixGrData.h
+Extracting tixGrFmt.c
+Extracting tixGrRC.c
+Extracting tixGrSel.c
+Extracting tixGrSort.c
+Extracting tixGrUtl.c
+Extracting tixGrid.c
+Extracting tixGrid.h
+Extracting tixHLCol.c
+Extracting tixHLHdr.c
+Extracting tixHLInd.c
+Extracting tixHList.c
+Extracting tixHList.h
+Extracting tixImgCmp.c
+Extracting tixImgXpm.c
+Extracting tixImgXpm.h
+Extracting tixInputO.c
+Extracting tixInt.h
+Extracting tixList.c
+Extracting tixMwm.c
+Extracting tixNBFrame.c
+Extracting tixPort.h
+Extracting tixScroll.c
+Extracting tixSmpLs.c
+Extracting tixTList.c
+Extracting tixTList.h
+Extracting tixUnixDraw.c
+Extracting tixUnixInt.h
+Extracting tixUnixPort.h
+Extracting tixUnixWm.c
+Extracting tixUnixXpm.c
+Extracting tixUtils.c
+Extracting tk.h
+Extracting tk3d.c
+Extracting tk3d.h
+Extracting tkAtom.c
+Extracting tkBind.c
+Extracting tkBitmap.c
+Extracting tkButton.c
+Extracting tkButton.h
+Extracting tkCanvArc.c
+Extracting tkCanvBmap.c
+Extracting tkCanvImg.c
+Extracting tkCanvLine.c
+Extracting tkCanvPoly.c
+Extracting tkCanvPs.c
+Extracting tkCanvText.c
+Extracting tkCanvUtil.c
+Extracting tkCanvWind.c
+Extracting tkCanvas.c
+Extracting tkCanvas.h
+Extracting tkClipboard.c
+Extracting tkCmds.c
+Extracting tkColor.c
+Extracting tkColor.h
+Extracting tkConfig.c
+Extracting tkCursor.c
+Extracting tkDecls.h
+Extracting tkEntry.c
+Extracting tkError.c
+Extracting tkEvent.c
+Extracting tkFileFilter.c
+Extracting tkFileFilter.h
+Extracting tkFocus.c
+Extracting tkFont.c
+Extracting tkFont.h
+Extracting tkFrame.c
+Extracting tkGC.c
+Extracting tkGeometry.c
+Extracting tkGet.c
+Extracting tkGrab.c
+Extracting tkGrid.c
+Extracting tkImage.c
+Extracting tkImgBmap.c
+Extracting tkImgGIF.c
+Extracting tkImgPPM.c
+Extracting tkImgPhoto.c
+Extracting tkImgUtil.c
+Extracting tkInitScript.h
+Extracting tkInt.h
+Extracting tkIntDecls.h
+Extracting tkIntPlatDecls.h
+Extracting tkIntXlibDecls.h
+Extracting tkListbox.c
+Extracting tkMacWinMenu.c
+Extracting tkMenu.c
+Extracting tkMenu.h
+Extracting tkMenuDraw.c
+Extracting tkMenubutton.c
+Extracting tkMenubutton.h
+Extracting tkMessage.c
+Extracting tkObj.c
+Extracting tkOldConfig.c
+Extracting tkOption.c
+Extracting tkPack.c
+Extracting tkPanedWindow.c
+Extracting tkPlace.c
+Extracting tkPlatDecls.h
+Extracting tkPointer.c
+Extracting tkPort.h
+Extracting tkRectOval.c
+Extracting tkScale.c
+Extracting tkScale.h
+Extracting tkScrollbar.c
+Extracting tkScrollbar.h
+Extracting tkSelect.c
+Extracting tkSelect.h
+Extracting tkSquare.c
+Extracting tkStubImg.c
+Extracting tkStyle.c
+Extracting tkText.c
+Extracting tkText.h
+Extracting tkTextBTree.c
+Extracting tkTextDisp.c
+Extracting tkTextImage.c
+Extracting tkTextIndex.c
+Extracting tkTextMark.c
+Extracting tkTextTag.c
+Extracting tkTextWind.c
+Extracting tkTrig.c
+Extracting tkUndo.c
+Extracting tkUndo.h
+Extracting tkUnix.c
+Extracting tkUnix3d.c
+Extracting tkUnixButton.c
+Extracting tkUnixColor.c
+Extracting tkUnixConfig.c
+Extracting tkUnixCursor.c
+Extracting tkUnixDefault.h
+Extracting tkUnixDialog.c
+Extracting tkUnixDraw.c
+Extracting tkUnixEmbed.c
+Extracting tkUnixEvent.c
+Extracting tkUnixFocus.c
+Extracting tkUnixFont.c
+Extracting tkUnixInit.c
+Extracting tkUnixInt.h
+Extracting tkUnixKey.c
+Extracting tkUnixMenu.c
+Extracting tkUnixMenubu.c
+Extracting tkUnixPort.h
+Extracting tkUnixScale.c
+Extracting tkUnixScrlbr.c
+Extracting tkUnixSelect.c
+Extracting tkUnixSend.c
+Extracting tkUnixWm.c
+Extracting tkUnixXId.c
+Extracting tkUnixXft.c
+Extracting tkUtil.c
+Extracting tkVisual.c
+Extracting tkWindow.c
+$ sed -n '240,480p' /Users/asakunotomohiro/.cpanm/work/1790827280.10703/build.log
+Extracting tkWindow.c
+Extracting xbytes.h
+Finding dependencies for ClientWin.c
+Finding dependencies for Lang_f.c
+Finding dependencies for Xlib_f.c
+Finding dependencies for XrmOption.c
+Finding dependencies for imgBMP.c
+Finding dependencies for imgInit.c
+Finding dependencies for imgInt_f.c
+Finding dependencies for imgObj.c
+Finding dependencies for imgUtil.c
+Finding dependencies for imgWindow.c
+Finding dependencies for imgXBM.c
+Finding dependencies for imgXPM.c
+Finding dependencies for ptkCanvGrid.c
+Finding dependencies for ptkCanvGroup.c
+Finding dependencies for stbDItem.c
+Finding dependencies for stbDashCustom.c
+Finding dependencies for stbDiStyle.c
+Finding dependencies for strGlue.c
+Finding dependencies for strdup.c
+Finding dependencies for strtoul.c
+Finding dependencies for tclAsync.c
+Finding dependencies for tclDecls_f.c
+Finding dependencies for tclEvent.c
+Finding dependencies for tclHash.c
+Finding dependencies for tclNotify.c
+Finding dependencies for tclPreserve.c
+Finding dependencies for tclTimer.c
+Finding dependencies for tclUnixEvent.c
+Finding dependencies for tclUnixNotfy.c
+Finding dependencies for tclUnixTime.c
+Finding dependencies for tixCompat.c
+Finding dependencies for tixDItem.c
+Finding dependencies for tixDiITxt.c
+Finding dependencies for tixDiImg.c
+Finding dependencies for tixDiStyle.c
+Finding dependencies for tixDiText.c
+Finding dependencies for tixDiWin.c
+Finding dependencies for tixError.c
+Finding dependencies for tixForm.c
+Finding dependencies for tixFormMisc.c
+Finding dependencies for tixGrData.c
+Finding dependencies for tixGrFmt.c
+Finding dependencies for tixGrRC.c
+Finding dependencies for tixGrSel.c
+Finding dependencies for tixGrSort.c
+Finding dependencies for tixGrUtl.c
+Finding dependencies for tixGrid.c
+Finding dependencies for tixHLCol.c
+Finding dependencies for tixHLHdr.c
+Finding dependencies for tixHLInd.c
+Finding dependencies for tixHList.c
+Finding dependencies for tixImgCmp.c
+Finding dependencies for tixImgXpm.c
+Finding dependencies for tixImgXpm_f.c
+Finding dependencies for tixInputO.c
+Finding dependencies for tixInt_f.c
+Finding dependencies for tixList.c
+Finding dependencies for tixMwm.c
+Finding dependencies for tixNBFrame.c
+Finding dependencies for tixScroll.c
+Finding dependencies for tixSmpLs.c
+Finding dependencies for tixTList.c
+Finding dependencies for tixUnixDraw.c
+Finding dependencies for tixUnixWm.c
+Finding dependencies for tixUnixXpm.c
+Finding dependencies for tixUtils.c
+Finding dependencies for tixVars.c
+Finding dependencies for tix_f.c
+Finding dependencies for tk3d.c
+Finding dependencies for tkAtom.c
+Finding dependencies for tkBind.c
+Finding dependencies for tkBitmap.c
+Finding dependencies for tkButton.c
+Finding dependencies for tkCanvArc.c
+Finding dependencies for tkCanvBmap.c
+Finding dependencies for tkCanvImg.c
+Finding dependencies for tkCanvLine.c
+Finding dependencies for tkCanvPoly.c
+Finding dependencies for tkCanvPs.c
+Finding dependencies for tkCanvText.c
+Finding dependencies for tkCanvUtil.c
+Finding dependencies for tkCanvWind.c
+Finding dependencies for tkCanvas.c
+Finding dependencies for tkClipboard.c
+Finding dependencies for tkCmds.c
+Finding dependencies for tkColor.c
+Finding dependencies for tkConfig.c
+Finding dependencies for tkCursor.c
+Finding dependencies for tkDecls_f.c
+Finding dependencies for tkEntry.c
+Finding dependencies for tkError.c
+Finding dependencies for tkEvent.c
+Finding dependencies for tkEvent_f.c
+Finding dependencies for tkFileFilter.c
+Finding dependencies for tkFocus.c
+Finding dependencies for tkFont.c
+Finding dependencies for tkFrame.c
+Finding dependencies for tkGC.c
+Finding dependencies for tkGeometry.c
+Finding dependencies for tkGet.c
+Finding dependencies for tkGrab.c
+Finding dependencies for tkGrid.c
+Finding dependencies for tkImage.c
+Finding dependencies for tkImgBmap.c
+Finding dependencies for tkImgGIF.c
+Finding dependencies for tkImgPPM.c
+Finding dependencies for tkImgPhoto.c
+Finding dependencies for tkImgPhoto_f.c
+Finding dependencies for tkIntDecls_f.c
+Finding dependencies for tkIntPlatDecls_f.c
+Finding dependencies for tkIntXlibDecls_f.c
+Finding dependencies for tkInt_f.c
+Finding dependencies for tkListbox.c
+Finding dependencies for tkMenu.c
+Finding dependencies for tkMenuDraw.c
+Finding dependencies for tkMenubutton.c
+Finding dependencies for tkMessage.c
+Finding dependencies for tkObj.c
+Finding dependencies for tkOldConfig.c
+Finding dependencies for tkOption.c
+Finding dependencies for tkOption_f.c
+Finding dependencies for tkPack.c
+Finding dependencies for tkPanedWindow.c
+Finding dependencies for tkPlace.c
+Finding dependencies for tkPlatDecls_f.c
+Finding dependencies for tkPointer.c
+Finding dependencies for tkProperty.c
+Finding dependencies for tkRectOval.c
+Finding dependencies for tkScale.c
+Finding dependencies for tkScrollbar.c
+Finding dependencies for tkSelect.c
+Finding dependencies for tkSquare.c
+Finding dependencies for tkStubImg.c
+Finding dependencies for tkStyle.c
+Finding dependencies for tkText.c
+Finding dependencies for tkTextBTree.c
+Finding dependencies for tkTextDisp.c
+Finding dependencies for tkTextImage.c
+Finding dependencies for tkTextIndex.c
+Finding dependencies for tkTextMark.c
+Finding dependencies for tkTextTag.c
+Finding dependencies for tkTextWind.c
+Finding dependencies for tkTrig.c
+Finding dependencies for tkUndo.c
+Finding dependencies for tkUnix.c
+Finding dependencies for tkUnix3d.c
+Finding dependencies for tkUnixButton.c
+Finding dependencies for tkUnixColor.c
+Finding dependencies for tkUnixConfig.c
+Finding dependencies for tkUnixCursor.c
+Finding dependencies for tkUnixDialog.c
+Finding dependencies for tkUnixDraw.c
+Finding dependencies for tkUnixEmbed.c
+Finding dependencies for tkUnixEvent.c
+Finding dependencies for tkUnixFocus.c
+Finding dependencies for tkUnixFont.c
+Finding dependencies for tkUnixInit.c
+Finding dependencies for tkUnixKey.c
+Finding dependencies for tkUnixMenu.c
+Finding dependencies for tkUnixMenubu.c
+Finding dependencies for tkUnixScale.c
+Finding dependencies for tkUnixScrlbr.c
+Finding dependencies for tkUnixSelect.c
+Finding dependencies for tkUnixSend.c
+Finding dependencies for tkUnixWm.c
+Finding dependencies for tkUnixXId.c
+Finding dependencies for tkUnixXft.c
+Finding dependencies for tkUtil.c
+Finding dependencies for tkVisual.c
+Finding dependencies for tkWindow.c
+Finding dependencies for tk_f.c
+Writing MYMETA.yml and MYMETA.json
+Warning: LINKTYPE set to '', no longer necessary
+Writing MYMETA.yml and MYMETA.json
+Checking if your kit is complete...
+Looks good
+Writing MYMETA.yml and MYMETA.json
+Finding dependencies for X.xs
+Finding dependencies for Xlib.xs
+Finding dependencies for WinPhoto.xs
+Finding dependencies for Pixmap.xs
+Finding dependencies for TixGrid.xs
+Finding dependencies for Text.xs
+Finding dependencies for TList.xs
+Finding dependencies for Scrollbar.xs
+Writing MYMETA.yml and MYMETA.json
+Writing MYMETA.yml and MYMETA.json
+Writing MYMETA.yml and MYMETA.json
+Writing MYMETA.yml and MYMETA.json
+Writing MYMETA.yml and MYMETA.json
+Writing MYMETA.yml and MYMETA.json
+Writing MYMETA.yml and MYMETA.json
+Writing MYMETA.yml and MYMETA.json
+Writing MYMETA.yml and MYMETA.json
+Writing MYMETA.yml and MYMETA.json
+Finding dependencies for Scale.xs
+Writing MYMETA.yml and MYMETA.json
+'pkg-config libpng' failed, continue with fallback values for cflags and libs...
+'pkg-config zlib' failed, continue with fallback values for cflags and libs...
+Test Compile/Run config/has_png.c
+Building libpng.a
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for gawk... no
+checking for mawk... no
+checking for nawk... no
+checking for awk... awk
+checking whether make sets $(MAKE)... yes
+checking whether to enable maintainer-specific portions of Makefiles... no
+checking for gcc... cc
+checking for C compiler default output file name... a.out
+checking whether the C compiler works... yes
+checking whether we are cross compiling... no
+checking for suffix of executables... 
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether cc accepts -g... yes
+checking for cc option to accept ANSI C... none needed
+checking for style of include used by make... GNU
+checking dependency style of cc... gcc3
+checking for a sed that does not truncate output... /usr/bin/sed
+checking build system type... arm-apple-darwin25.6.0
+checking host system type... arm-apple-darwin25.6.0
+checking for egrep... grep -E
+checking for ld used by cc... /Library/Developer/CommandLineTools/usr/bin/ld
+checking if the linker (/Library/Developer/CommandLineTools/usr/bin/ld) is GNU ld... no
+checking how to run the C preprocessor... cc -E
+checking for sed... /usr/bin/sed
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether ln -s works... yes
+checking whether make sets $(MAKE)... (cached) yes
+checking for /Library/Developer/CommandLineTools/usr/bin/ld option to reload object files... -r
+checking for BSD-compatible nm... /usr/bin/nm -B
+checking how to recognise dependent libraries... pass_all
+checking for ANSI C header files... no
+checking for sys/types.h... yes
+checking for sys/stat.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+$
+```
+
 [Perl/附録](https://ja.wikibooks.org/wiki/Perl/%E9%99%84%E9%8C%B2#CPAN_Minus_(cpanm))  
 > CPANのフル機能を使う必要がない場合、軽量で素早いcpanmも便利です。以下の手順でインストールできます。  
 > curl -L https://cpanmin.us | perl - --sudo App::cpanminus  
