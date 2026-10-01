@@ -12296,6 +12296,9 @@ perl version 5.038005 (/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl)
 $
 ```
 
+<a name="cpanm_tk_installFailure"></a>
+<details><summary>インストール失敗。</summary>
+
 以下、ローカルディレクトリにcpanmからTkモジュールをインストール(失敗)。
 ```terminal
 $ perl -v
@@ -13027,6 +13030,2817 @@ config.log-12-configure: failed program was:
 config.log-13-#line 625 "configure"
 config.log-14-#include "confdefs.h"
 config.log-15-main(){return(0);}
+$
+```
+
+</details>
+
+以下、Tkモジュールインストール準備。
+```terminal
+$ cd /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036	←☆ディレクトリ移動。
+$ printf "#include <math.h>\n" | cat - PNG/libpng/pngrtran.c > PNG/libpng/pngrtran.c.tmp && mv PNG/libpng/pngrtran.c.tmp PNG/libpng/pngrtran.c	←☆ソースファイル書き換え。
+$ head -n 5 PNG/libpng/pngrtran.c
+#include <math.h>
+
+/* pngrtran.c - transforms the data in a row for PNG readers
+
+ *
+$ make	←☆準備作業。
+cd pTk && make DEFINE="" LIBPERL_A="libperl.a" LINKTYPE="dynamic" OPTIMIZE="-O3" PREFIX="/Users/asakunotomohiro/perl/perls/perl-5.38.5" PASTHRU_DEFINE=' ' PASTHRU_INC='-I/usr/X11R6/include -I/opt/X11/include/freetype2 '
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- X.bs ../../blib/arch/auto/Tk/X/X.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Xlib.bs ../blib/arch/auto/Tk/Xlib/Xlib.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- WinPhoto.bs ../blib/arch/auto/Tk/WinPhoto/WinPhoto.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Pixmap.bs ../blib/arch/auto/Tk/Pixmap/Pixmap.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- TixGrid.bs ../blib/arch/auto/Tk/TixGrid/TixGrid.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Text.bs ../blib/arch/auto/Tk/Text/Text.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- TList.bs ../blib/arch/auto/Tk/TList/TList.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Scrollbar.bs ../blib/arch/auto/Tk/Scrollbar/Scrollbar.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Scale.bs ../blib/arch/auto/Tk/Scale/Scale.bs 644
+cd zlib && make libz.a "CC=cc  " RANLIB="ranlib"
+make[2]: `libz.a' is up to date.
+cd libpng && make libpng.a "CC=cc  " RANLIB="ranlib"
+/Library/Developer/CommandLineTools/usr/bin/make  all-am
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng12_la-pngrtran.lo -MD -MP -MF ".deps/libpng12_la-pngrtran.Tpo" -c -o libpng12_la-pngrtran.lo `test -f 'pngrtran.c' || echo './'`pngrtran.c; \
+	then mv -f ".deps/libpng12_la-pngrtran.Tpo" ".deps/libpng12_la-pngrtran.Plo"; else rm -f ".deps/libpng12_la-pngrtran.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng12_la-pngrtran.lo -MD -MP -MF .deps/libpng12_la-pngrtran.Tpo -c pngrtran.c  -fno-common -DPIC -o .libs/libpng12_la-pngrtran.o
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng12_la-pngrtran.lo -MD -MP -MF .deps/libpng12_la-pngrtran.Tpo -c pngrtran.c -o libpng12_la-pngrtran.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng12_la-pngwtran.lo -MD -MP -MF ".deps/libpng12_la-pngwtran.Tpo" -c -o libpng12_la-pngwtran.lo `test -f 'pngwtran.c' || echo './'`pngwtran.c; \
+	then mv -f ".deps/libpng12_la-pngwtran.Tpo" ".deps/libpng12_la-pngwtran.Plo"; else rm -f ".deps/libpng12_la-pngwtran.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng12_la-pngwtran.lo -MD -MP -MF .deps/libpng12_la-pngwtran.Tpo -c pngwtran.c  -fno-common -DPIC -o .libs/libpng12_la-pngwtran.o
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng12_la-pngwtran.lo -MD -MP -MF .deps/libpng12_la-pngwtran.Tpo -c pngwtran.c -o libpng12_la-pngwtran.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng12_la-pngmem.lo -MD -MP -MF ".deps/libpng12_la-pngmem.Tpo" -c -o libpng12_la-pngmem.lo `test -f 'pngmem.c' || echo './'`pngmem.c; \
+	then mv -f ".deps/libpng12_la-pngmem.Tpo" ".deps/libpng12_la-pngmem.Plo"; else rm -f ".deps/libpng12_la-pngmem.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng12_la-pngmem.lo -MD -MP -MF .deps/libpng12_la-pngmem.Tpo -c pngmem.c  -fno-common -DPIC -o .libs/libpng12_la-pngmem.o
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng12_la-pngmem.lo -MD -MP -MF .deps/libpng12_la-pngmem.Tpo -c pngmem.c -o libpng12_la-pngmem.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng12_la-pngerror.lo -MD -MP -MF ".deps/libpng12_la-pngerror.Tpo" -c -o libpng12_la-pngerror.lo `test -f 'pngerror.c' || echo './'`pngerror.c; \
+	then mv -f ".deps/libpng12_la-pngerror.Tpo" ".deps/libpng12_la-pngerror.Plo"; else rm -f ".deps/libpng12_la-pngerror.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng12_la-pngerror.lo -MD -MP -MF .deps/libpng12_la-pngerror.Tpo -c pngerror.c  -fno-common -DPIC -o .libs/libpng12_la-pngerror.o
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng12_la-pngerror.lo -MD -MP -MF .deps/libpng12_la-pngerror.Tpo -c pngerror.c -o libpng12_la-pngerror.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng12_la-pngpread.lo -MD -MP -MF ".deps/libpng12_la-pngpread.Tpo" -c -o libpng12_la-pngpread.lo `test -f 'pngpread.c' || echo './'`pngpread.c; \
+	then mv -f ".deps/libpng12_la-pngpread.Tpo" ".deps/libpng12_la-pngpread.Plo"; else rm -f ".deps/libpng12_la-pngpread.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng12_la-pngpread.lo -MD -MP -MF .deps/libpng12_la-pngpread.Tpo -c pngpread.c  -fno-common -DPIC -o .libs/libpng12_la-pngpread.o
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng12_la-pngpread.lo -MD -MP -MF .deps/libpng12_la-pngpread.Tpo -c pngpread.c -o libpng12_la-pngpread.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng12_la-pnggccrd.lo -MD -MP -MF ".deps/libpng12_la-pnggccrd.Tpo" -c -o libpng12_la-pnggccrd.lo `test -f 'pnggccrd.c' || echo './'`pnggccrd.c; \
+	then mv -f ".deps/libpng12_la-pnggccrd.Tpo" ".deps/libpng12_la-pnggccrd.Plo"; else rm -f ".deps/libpng12_la-pnggccrd.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng12_la-pnggccrd.lo -MD -MP -MF .deps/libpng12_la-pnggccrd.Tpo -c pnggccrd.c  -fno-common -DPIC -o .libs/libpng12_la-pnggccrd.o
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng12_la-pnggccrd.lo -MD -MP -MF .deps/libpng12_la-pnggccrd.Tpo -c pnggccrd.c -o libpng12_la-pnggccrd.o >/dev/null 2>&1
+rm -f libpng.sym libpng.sym.new
+cc -E -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE  -DPNG_BUILDSYMS ./png.h | \
+		/usr/bin/sed -n -e 's|^.*PNG_FUNCTION_EXPORT[ 	]*\([a-zA-Z0-9_]*\).*$|\1|p' \
+			-e 's|^.*PNG_DATA_EXPORT[ 	]*\([a-zA-Z0-9_]*\).*$|\1|p' \
+			>libpng.sym.new
+mv libpng.sym.new libpng.sym
+/bin/sh ./libtool --tag=CC --mode=link cc    -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong     -o libpng12.la -rpath /usr/local/lib -no-undefined -export-dynamic -version-number 0:12:0  -export-symbols libpng.sym libpng12_la-png.lo libpng12_la-pngset.lo libpng12_la-pngget.lo libpng12_la-pngrutil.lo libpng12_la-pngtrans.lo libpng12_la-pngwutil.lo libpng12_la-pngread.lo libpng12_la-pngrio.lo libpng12_la-pngwio.lo libpng12_la-pngwrite.lo libpng12_la-pngrtran.lo libpng12_la-pngwtran.lo libpng12_la-pngmem.lo libpng12_la-pngerror.lo libpng12_la-pngpread.lo libpng12_la-pnggccrd.lo  -lz 
+sed -e "s,#.*,," -e "s,^[ ]*,," -e "s,^\(..*\),_&," < libpng.sym > .libs/libpng12-symbols.expsym
+cc -dynamiclib  -o .libs/libpng12.0.12.0.dylib  .libs/libpng12_la-png.o .libs/libpng12_la-pngset.o .libs/libpng12_la-pngget.o .libs/libpng12_la-pngrutil.o .libs/libpng12_la-pngtrans.o .libs/libpng12_la-pngwutil.o .libs/libpng12_la-pngread.o .libs/libpng12_la-pngrio.o .libs/libpng12_la-pngwio.o .libs/libpng12_la-pngwrite.o .libs/libpng12_la-pngrtran.o .libs/libpng12_la-pngwtran.o .libs/libpng12_la-pngmem.o .libs/libpng12_la-pngerror.o .libs/libpng12_la-pngpread.o .libs/libpng12_la-pnggccrd.o  -lz  -mmacosx-version-min=26.6 -install_name  /usr/local/lib/libpng12.0.dylib -Wl,-compatibility_version -Wl,13 -Wl,-current_version -Wl,13.0
+nmedit -s .libs/libpng12-symbols.expsym .libs/libpng12.0.12.0.dylib
+(cd .libs && rm -f libpng12.0.dylib && ln -s libpng12.0.12.0.dylib libpng12.0.dylib)
+(cd .libs && rm -f libpng12.dylib && ln -s libpng12.0.12.0.dylib libpng12.dylib)
+ar cru .libs/libpng12.a  libpng12_la-png.o libpng12_la-pngset.o libpng12_la-pngget.o libpng12_la-pngrutil.o libpng12_la-pngtrans.o libpng12_la-pngwutil.o libpng12_la-pngread.o libpng12_la-pngrio.o libpng12_la-pngwio.o libpng12_la-pngwrite.o libpng12_la-pngrtran.o libpng12_la-pngwtran.o libpng12_la-pngmem.o libpng12_la-pngerror.o libpng12_la-pngpread.o libpng12_la-pnggccrd.o
+ranlib .libs/libpng12.a
+creating libpng12.la
+(cd .libs && rm -f libpng12.la && ln -s ../libpng12.la libpng12.la)
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng_la-png.lo -MD -MP -MF ".deps/libpng_la-png.Tpo" -c -o libpng_la-png.lo `test -f 'png.c' || echo './'`png.c; \
+	then mv -f ".deps/libpng_la-png.Tpo" ".deps/libpng_la-png.Plo"; else rm -f ".deps/libpng_la-png.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-png.lo -MD -MP -MF .deps/libpng_la-png.Tpo -c png.c  -fno-common -DPIC -o .libs/libpng_la-png.o
+png.c:695:9: warning: comparison of address of 'png_ptr' not equal to a null pointer is always true
+      [-Wtautological-pointer-compare]
+  695 |    if (&png_ptr != NULL)  /* silence compiler warning about unused png_ptr */
+      |         ^~~~~~~    ~~~~
+png.c:715:9: warning: comparison of address of 'png_ptr' not equal to a null pointer is always true
+      [-Wtautological-pointer-compare]
+  715 |    if (&png_ptr != NULL)  /* silence compiler warning about unused png_ptr */
+      |         ^~~~~~~    ~~~~
+png.c:724:9: warning: comparison of address of 'png_ptr' not equal to a null pointer is always true
+      [-Wtautological-pointer-compare]
+  724 |    if (&png_ptr != NULL)  /* silence compiler warning about unused png_ptr */
+      |         ^~~~~~~    ~~~~
+png.c:733:9: warning: comparison of address of 'png_ptr' not equal to a null pointer is always true
+      [-Wtautological-pointer-compare]
+  733 |    if (&png_ptr != NULL)  /* silence compiler warning about unused png_ptr */
+      |         ^~~~~~~    ~~~~
+4 warnings generated.
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-png.lo -MD -MP -MF .deps/libpng_la-png.Tpo -c png.c -o libpng_la-png.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng_la-pngset.lo -MD -MP -MF ".deps/libpng_la-pngset.Tpo" -c -o libpng_la-pngset.lo `test -f 'pngset.c' || echo './'`pngset.c; \
+	then mv -f ".deps/libpng_la-pngset.Tpo" ".deps/libpng_la-pngset.Plo"; else rm -f ".deps/libpng_la-pngset.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngset.lo -MD -MP -MF .deps/libpng_la-pngset.Tpo -c pngset.c  -fno-common -DPIC -o .libs/libpng_la-pngset.o
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngset.lo -MD -MP -MF .deps/libpng_la-pngset.Tpo -c pngset.c -o libpng_la-pngset.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng_la-pngget.lo -MD -MP -MF ".deps/libpng_la-pngget.Tpo" -c -o libpng_la-pngget.lo `test -f 'pngget.c' || echo './'`pngget.c; \
+	then mv -f ".deps/libpng_la-pngget.Tpo" ".deps/libpng_la-pngget.Plo"; else rm -f ".deps/libpng_la-pngget.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngget.lo -MD -MP -MF .deps/libpng_la-pngget.Tpo -c pngget.c  -fno-common -DPIC -o .libs/libpng_la-pngget.o
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngget.lo -MD -MP -MF .deps/libpng_la-pngget.Tpo -c pngget.c -o libpng_la-pngget.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng_la-pngrutil.lo -MD -MP -MF ".deps/libpng_la-pngrutil.Tpo" -c -o libpng_la-pngrutil.lo `test -f 'pngrutil.c' || echo './'`pngrutil.c; \
+	then mv -f ".deps/libpng_la-pngrutil.Tpo" ".deps/libpng_la-pngrutil.Plo"; else rm -f ".deps/libpng_la-pngrutil.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngrutil.lo -MD -MP -MF .deps/libpng_la-pngrutil.Tpo -c pngrutil.c  -fno-common -DPIC -o .libs/libpng_la-pngrutil.o
+pngrutil.c:563:9: warning: comparison of address of 'info_ptr' equal to a null pointer is always false
+      [-Wtautological-pointer-compare]
+  563 |    if (&info_ptr == NULL) /* quiet compiler warnings about unused info_ptr */
+      |         ^~~~~~~~    ~~~~
+1 warning generated.
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngrutil.lo -MD -MP -MF .deps/libpng_la-pngrutil.Tpo -c pngrutil.c -o libpng_la-pngrutil.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng_la-pngtrans.lo -MD -MP -MF ".deps/libpng_la-pngtrans.Tpo" -c -o libpng_la-pngtrans.lo `test -f 'pngtrans.c' || echo './'`pngtrans.c; \
+	then mv -f ".deps/libpng_la-pngtrans.Tpo" ".deps/libpng_la-pngtrans.Plo"; else rm -f ".deps/libpng_la-pngtrans.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngtrans.lo -MD -MP -MF .deps/libpng_la-pngtrans.Tpo -c pngtrans.c  -fno-common -DPIC -o .libs/libpng_la-pngtrans.o
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngtrans.lo -MD -MP -MF .deps/libpng_la-pngtrans.Tpo -c pngtrans.c -o libpng_la-pngtrans.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng_la-pngwutil.lo -MD -MP -MF ".deps/libpng_la-pngwutil.Tpo" -c -o libpng_la-pngwutil.lo `test -f 'pngwutil.c' || echo './'`pngwutil.c; \
+	then mv -f ".deps/libpng_la-pngwutil.Tpo" ".deps/libpng_la-pngwutil.Plo"; else rm -f ".deps/libpng_la-pngwutil.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngwutil.lo -MD -MP -MF .deps/libpng_la-pngwutil.Tpo -c pngwutil.c  -fno-common -DPIC -o .libs/libpng_la-pngwutil.o
+pngwutil.c:1286:21: warning: expression which evaluates to zero treated as a null pointer constant of type 'char *'
+      [-Wnon-literal-null-conversion]
+ 1286 |       new_key[79] = '\0';
+      |                     ^~~~
+1 warning generated.
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngwutil.lo -MD -MP -MF .deps/libpng_la-pngwutil.Tpo -c pngwutil.c -o libpng_la-pngwutil.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng_la-pngread.lo -MD -MP -MF ".deps/libpng_la-pngread.Tpo" -c -o libpng_la-pngread.lo `test -f 'pngread.c' || echo './'`pngread.c; \
+	then mv -f ".deps/libpng_la-pngread.Tpo" ".deps/libpng_la-pngread.Plo"; else rm -f ".deps/libpng_la-pngread.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngread.lo -MD -MP -MF .deps/libpng_la-pngread.Tpo -c pngread.c  -fno-common -DPIC -o .libs/libpng_la-pngread.o
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngread.lo -MD -MP -MF .deps/libpng_la-pngread.Tpo -c pngread.c -o libpng_la-pngread.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng_la-pngrio.lo -MD -MP -MF ".deps/libpng_la-pngrio.Tpo" -c -o libpng_la-pngrio.lo `test -f 'pngrio.c' || echo './'`pngrio.c; \
+	then mv -f ".deps/libpng_la-pngrio.Tpo" ".deps/libpng_la-pngrio.Plo"; else rm -f ".deps/libpng_la-pngrio.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngrio.lo -MD -MP -MF .deps/libpng_la-pngrio.Tpo -c pngrio.c  -fno-common -DPIC -o .libs/libpng_la-pngrio.o
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngrio.lo -MD -MP -MF .deps/libpng_la-pngrio.Tpo -c pngrio.c -o libpng_la-pngrio.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng_la-pngwio.lo -MD -MP -MF ".deps/libpng_la-pngwio.Tpo" -c -o libpng_la-pngwio.lo `test -f 'pngwio.c' || echo './'`pngwio.c; \
+	then mv -f ".deps/libpng_la-pngwio.Tpo" ".deps/libpng_la-pngwio.Plo"; else rm -f ".deps/libpng_la-pngwio.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngwio.lo -MD -MP -MF .deps/libpng_la-pngwio.Tpo -c pngwio.c  -fno-common -DPIC -o .libs/libpng_la-pngwio.o
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngwio.lo -MD -MP -MF .deps/libpng_la-pngwio.Tpo -c pngwio.c -o libpng_la-pngwio.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng_la-pngwrite.lo -MD -MP -MF ".deps/libpng_la-pngwrite.Tpo" -c -o libpng_la-pngwrite.lo `test -f 'pngwrite.c' || echo './'`pngwrite.c; \
+	then mv -f ".deps/libpng_la-pngwrite.Tpo" ".deps/libpng_la-pngwrite.Plo"; else rm -f ".deps/libpng_la-pngwrite.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngwrite.lo -MD -MP -MF .deps/libpng_la-pngwrite.Tpo -c pngwrite.c  -fno-common -DPIC -o .libs/libpng_la-pngwrite.o
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngwrite.lo -MD -MP -MF .deps/libpng_la-pngwrite.Tpo -c pngwrite.c -o libpng_la-pngwrite.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng_la-pngrtran.lo -MD -MP -MF ".deps/libpng_la-pngrtran.Tpo" -c -o libpng_la-pngrtran.lo `test -f 'pngrtran.c' || echo './'`pngrtran.c; \
+	then mv -f ".deps/libpng_la-pngrtran.Tpo" ".deps/libpng_la-pngrtran.Plo"; else rm -f ".deps/libpng_la-pngrtran.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngrtran.lo -MD -MP -MF .deps/libpng_la-pngrtran.Tpo -c pngrtran.c  -fno-common -DPIC -o .libs/libpng_la-pngrtran.o
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngrtran.lo -MD -MP -MF .deps/libpng_la-pngrtran.Tpo -c pngrtran.c -o libpng_la-pngrtran.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng_la-pngwtran.lo -MD -MP -MF ".deps/libpng_la-pngwtran.Tpo" -c -o libpng_la-pngwtran.lo `test -f 'pngwtran.c' || echo './'`pngwtran.c; \
+	then mv -f ".deps/libpng_la-pngwtran.Tpo" ".deps/libpng_la-pngwtran.Plo"; else rm -f ".deps/libpng_la-pngwtran.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngwtran.lo -MD -MP -MF .deps/libpng_la-pngwtran.Tpo -c pngwtran.c  -fno-common -DPIC -o .libs/libpng_la-pngwtran.o
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngwtran.lo -MD -MP -MF .deps/libpng_la-pngwtran.Tpo -c pngwtran.c -o libpng_la-pngwtran.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng_la-pngmem.lo -MD -MP -MF ".deps/libpng_la-pngmem.Tpo" -c -o libpng_la-pngmem.lo `test -f 'pngmem.c' || echo './'`pngmem.c; \
+	then mv -f ".deps/libpng_la-pngmem.Tpo" ".deps/libpng_la-pngmem.Plo"; else rm -f ".deps/libpng_la-pngmem.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngmem.lo -MD -MP -MF .deps/libpng_la-pngmem.Tpo -c pngmem.c  -fno-common -DPIC -o .libs/libpng_la-pngmem.o
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngmem.lo -MD -MP -MF .deps/libpng_la-pngmem.Tpo -c pngmem.c -o libpng_la-pngmem.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng_la-pngerror.lo -MD -MP -MF ".deps/libpng_la-pngerror.Tpo" -c -o libpng_la-pngerror.lo `test -f 'pngerror.c' || echo './'`pngerror.c; \
+	then mv -f ".deps/libpng_la-pngerror.Tpo" ".deps/libpng_la-pngerror.Plo"; else rm -f ".deps/libpng_la-pngerror.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngerror.lo -MD -MP -MF .deps/libpng_la-pngerror.Tpo -c pngerror.c  -fno-common -DPIC -o .libs/libpng_la-pngerror.o
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngerror.lo -MD -MP -MF .deps/libpng_la-pngerror.Tpo -c pngerror.c -o libpng_la-pngerror.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng_la-pngpread.lo -MD -MP -MF ".deps/libpng_la-pngpread.Tpo" -c -o libpng_la-pngpread.lo `test -f 'pngpread.c' || echo './'`pngpread.c; \
+	then mv -f ".deps/libpng_la-pngpread.Tpo" ".deps/libpng_la-pngpread.Plo"; else rm -f ".deps/libpng_la-pngpread.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngpread.lo -MD -MP -MF .deps/libpng_la-pngpread.Tpo -c pngpread.c  -fno-common -DPIC -o .libs/libpng_la-pngpread.o
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pngpread.lo -MD -MP -MF .deps/libpng_la-pngpread.Tpo -c pngpread.c -o libpng_la-pngpread.o >/dev/null 2>&1
+if /bin/sh ./libtool --tag=CC --mode=compile cc   -DHAVE_CONFIG_H -I. -I. -I.  -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -MT libpng_la-pnggccrd.lo -MD -MP -MF ".deps/libpng_la-pnggccrd.Tpo" -c -o libpng_la-pnggccrd.lo `test -f 'pnggccrd.c' || echo './'`pnggccrd.c; \
+	then mv -f ".deps/libpng_la-pnggccrd.Tpo" ".deps/libpng_la-pnggccrd.Plo"; else rm -f ".deps/libpng_la-pnggccrd.Tpo"; exit 1; fi
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pnggccrd.lo -MD -MP -MF .deps/libpng_la-pnggccrd.Tpo -c pnggccrd.c  -fno-common -DPIC -o .libs/libpng_la-pnggccrd.o
+ cc -DHAVE_CONFIG_H -I. -I. -I. -DPNG_CONFIGURE_LIBPNG -DPNG_NO_ASSEMBLER_CODE -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -MT libpng_la-pnggccrd.lo -MD -MP -MF .deps/libpng_la-pnggccrd.Tpo -c pnggccrd.c -o libpng_la-pnggccrd.o >/dev/null 2>&1
+/bin/sh ./libtool --tag=CC --mode=link cc    -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong     -o libpng.la  -rpath '/usr/local/lib' -no-undefined -export-dynamic -version-number 3:12:0 libpng_la-png.lo libpng_la-pngset.lo libpng_la-pngget.lo libpng_la-pngrutil.lo libpng_la-pngtrans.lo libpng_la-pngwutil.lo libpng_la-pngread.lo libpng_la-pngrio.lo libpng_la-pngwio.lo libpng_la-pngwrite.lo libpng_la-pngrtran.lo libpng_la-pngwtran.lo libpng_la-pngmem.lo libpng_la-pngerror.lo libpng_la-pngpread.lo libpng_la-pnggccrd.lo  -lz 
+cc -dynamiclib  -o .libs/libpng.3.12.0.dylib  .libs/libpng_la-png.o .libs/libpng_la-pngset.o .libs/libpng_la-pngget.o .libs/libpng_la-pngrutil.o .libs/libpng_la-pngtrans.o .libs/libpng_la-pngwutil.o .libs/libpng_la-pngread.o .libs/libpng_la-pngrio.o .libs/libpng_la-pngwio.o .libs/libpng_la-pngwrite.o .libs/libpng_la-pngrtran.o .libs/libpng_la-pngwtran.o .libs/libpng_la-pngmem.o .libs/libpng_la-pngerror.o .libs/libpng_la-pngpread.o .libs/libpng_la-pnggccrd.o  -lz  -mmacosx-version-min=26.6 -install_name  /usr/local/lib/libpng.3.dylib -Wl,-compatibility_version -Wl,16 -Wl,-current_version -Wl,16.0
+(cd .libs && rm -f libpng.3.dylib && ln -s libpng.3.12.0.dylib libpng.3.dylib)
+(cd .libs && rm -f libpng.dylib && ln -s libpng.3.12.0.dylib libpng.dylib)
+ar cru .libs/libpng.a  libpng_la-png.o libpng_la-pngset.o libpng_la-pngget.o libpng_la-pngrutil.o libpng_la-pngtrans.o libpng_la-pngwutil.o libpng_la-pngread.o libpng_la-pngrio.o libpng_la-pngwio.o libpng_la-pngwrite.o libpng_la-pngrtran.o libpng_la-pngwtran.o libpng_la-pngmem.o libpng_la-pngerror.o libpng_la-pngpread.o libpng_la-pnggccrd.o
+ranlib .libs/libpng.a
+creating libpng.la
+(cd .libs && rm -f libpng.la && ln -s ../libpng.la libpng.la)
+cp libpng-config libpng12-config
+cp libpng.pc libpng12.pc
+cp .libs/libpng.a libpng.a
+/Library/Developer/CommandLineTools/usr/bin/make  all-am
+cc   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -DUSE_MMAP   -c -o example.o example.c
+example.c:59:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+   59 | void test_compress(compr, comprLen, uncompr, uncomprLen)
+      |      ^
+example.c:85:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+   85 | void test_gzio(fname, uncompr, uncomprLen)
+      |      ^
+example.c:169:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  169 | void test_deflate(compr, comprLen)
+      |      ^
+example.c:207:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  207 | void test_inflate(compr, comprLen, uncompr, uncomprLen)
+      |      ^
+example.c:248:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  248 | void test_large_deflate(compr, comprLen, uncompr, uncomprLen)
+      |      ^
+example.c:303:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  303 | void test_large_inflate(compr, comprLen, uncompr, uncomprLen)
+      |      ^
+example.c:344:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  344 | void test_flush(compr, comprLen)
+      |      ^
+example.c:382:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  382 | void test_sync(compr, comprLen, uncompr, uncomprLen)
+      |      ^
+example.c:426:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  426 | void test_dict_deflate(compr, comprLen)
+      |      ^
+example.c:463:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  463 | void test_dict_inflate(compr, comprLen, uncompr, uncomprLen)
+      |      ^
+example.c:514:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  514 | int main(argc, argv)
+      |     ^
+11 warnings generated.
+cc   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -DUSE_MMAP -o example example.o -L. libz.a
+cc   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -DUSE_MMAP   -c -o minigzip.o minigzip.c
+minigzip.c:87:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+   87 | void error(msg)
+      |      ^
+minigzip.c:98:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+   98 | void gz_compress(in, out)
+      |      ^
+minigzip.c:131:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  131 | int gz_compress_mmap(in, out)
+      |     ^
+minigzip.c:166:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  166 | void gz_uncompress(in, out)
+      |      ^
+minigzip.c:193:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  193 | void file_compress(file, mode)
+      |      ^
+minigzip.c:223:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  223 | void file_uncompress(file)
+      |      ^
+minigzip.c:269:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  269 | int main(argc, argv)
+      |     ^
+7 warnings generated.
+cc   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -DUSE_MMAP -o minigzip minigzip.o -L. libz.a
+Running Mkbootstrap for PNG ()
+chmod 644 "PNG.bs"
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- PNG.bs ../blib/arch/auto/Tk/PNG/PNG.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" "/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/xsubpp"  -typemap '/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/typemap' -typemap '/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/typemap'  PNG.xs > PNG.xsc
+mv PNG.xsc PNG.c
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -Ilibpng -Izlib -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"4.004\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ PNG.c
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -Ilibpng -Izlib -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"4.004\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ imgPNG.c
+imgPNG.c:224:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  224 | tk_png_error(png_ptr, error_msg)
+      | ^
+imgPNG.c:234:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  234 | tk_png_warning(png_ptr, error_msg)
+      | ^
+imgPNG.c:242:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  242 | tk_png_read(png_ptr, data, length)
+      | ^
+imgPNG.c:254:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  254 | tk_png_write(png_ptr, data, length)
+      | ^
+imgPNG.c:266:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  266 | tk_png_flush(png_ptr)
+      | ^
+imgPNG.c:274:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  274 | static int ChnMatchPNG(chan, fileName, format, widthPtr, heightPtr,interp)
+      |            ^
+imgPNG.c:295:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  295 | static int ObjMatchPNG(data, format, widthPtr, heightPtr, interp)
+      |            ^
+imgPNG.c:312:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  312 | static int CommonMatchPNG(handle, widthPtr, heightPtr)
+      |            ^
+imgPNG.c:332:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  332 | load_png_library(interp)
+      | ^
+imgPNG.c:344:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  344 | static int ChnReadPNG(interp, chan, fileName, format, imageHandle,
+      |            ^
+imgPNG.c:380:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  380 | static int ObjReadPNG(interp, dataObj, format, imageHandle,
+      |            ^
+imgPNG.c:416:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  416 | static int CommonReadPNG(png_ptr, format, imageHandle, destX, destY,
+      |            ^
+imgPNG.c:482:9: warning: comparison of function 'png_set_strip_16' not equal to a null pointer is always true
+      [-Wtautological-pointer-compare]
+  482 |     if (png_set_strip_16 != NULL) {
+      |         ^~~~~~~~~~~~~~~~    ~~~~
+imgPNG.c:482:9: note: prefix with the address-of operator to silence this warning
+  482 |     if (png_set_strip_16 != NULL) {
+      |         ^
+      |         &
+imgPNG.c:489:9: warning: comparison of function 'png_set_expand' not equal to a null pointer is always true
+      [-Wtautological-pointer-compare]
+  489 |     if (png_set_expand != NULL) {
+      |         ^~~~~~~~~~~~~~    ~~~~
+imgPNG.c:489:9: note: prefix with the address-of operator to silence this warning
+  489 |     if (png_set_expand != NULL) {
+      |         ^
+      |         &
+imgPNG.c:551:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  551 | static int ChnWritePNG(interp, filename, format, blockPtr)
+      |            ^
+imgPNG.c:600:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  600 | static int StringWritePNG(interp, format, blockPtr)
+      |            ^
+imgPNG.c:641:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  641 | static int CommonWritePNG(interp, png_ptr, info_ptr, format, blockPtr)
+      |            ^
+17 warnings generated.
+rm -f ../blib/arch/auto/Tk/PNG/PNG.bundle
+LD_RUN_PATH="/usr/lib" cc -Wl,-rpath,"/usr/lib" -mmacosx-version-min=26.6 -bundle -undefined dynamic_lookup -fstack-protector-strong  PNG.o imgPNG.o  -o ../blib/arch/auto/Tk/PNG/PNG.bundle libpng/libpng.a zlib/libz.a \
+	   -lm   \
+	  
+chmod 755 ../blib/arch/auto/Tk/PNG/PNG.bundle
+cp NBFrame.pm ../blib/lib/Tk/NBFrame.pm
+Running Mkbootstrap for NBFrame ()
+chmod 644 "NBFrame.bs"
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- NBFrame.bs ../blib/arch/auto/Tk/NBFrame/NBFrame.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" "/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/xsubpp"  -typemap '/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/typemap' -typemap '/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/typemap'  NBFrame.xs > NBFrame.xsc
+mv NBFrame.xsc NBFrame.c
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ NBFrame.c
+rm -f ../blib/arch/auto/Tk/NBFrame/NBFrame.bundle
+cc  -mmacosx-version-min=26.6 -bundle -undefined dynamic_lookup -fstack-protector-strong  NBFrame.o  -o ../blib/arch/auto/Tk/NBFrame/NBFrame.bundle ../pTk/libpTk.a \
+	      \
+	  
+chmod 755 ../blib/arch/auto/Tk/NBFrame/NBFrame.bundle
+cp Mwm.pm ../blib/lib/Tk/Mwm.pm
+Running Mkbootstrap for Mwm ()
+chmod 644 "Mwm.bs"
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Mwm.bs ../blib/arch/auto/Tk/Mwm/Mwm.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" "/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/xsubpp"  -typemap '/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/typemap' -typemap '/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/typemap'  Mwm.xs > Mwm.xsc
+mv Mwm.xsc Mwm.c
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ Mwm.c
+rm -f ../blib/arch/auto/Tk/Mwm/Mwm.bundle
+cc  -mmacosx-version-min=26.6 -bundle -undefined dynamic_lookup -fstack-protector-strong  Mwm.o  -o ../blib/arch/auto/Tk/Mwm/Mwm.bundle ../pTk/libpTk.a \
+	      \
+	  
+chmod 755 ../blib/arch/auto/Tk/Mwm/Mwm.bundle
+cp Menubutton.pm ../blib/lib/Tk/Menubutton.pm
+Running Mkbootstrap for Menubutton ()
+chmod 644 "Menubutton.bs"
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Menubutton.bs ../blib/arch/auto/Tk/Menubutton/Menubutton.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" "/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/xsubpp"  -typemap '/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/typemap' -typemap '/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/typemap'  Menubutton.xs > Menubutton.xsc
+mv Menubutton.xsc Menubutton.c
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ Menubutton.c
+rm -f ../blib/arch/auto/Tk/Menubutton/Menubutton.bundle
+cc  -mmacosx-version-min=26.6 -bundle -undefined dynamic_lookup -fstack-protector-strong  Menubutton.o  -o ../blib/arch/auto/Tk/Menubutton/Menubutton.bundle ../pTk/libpTk.a \
+	      \
+	  
+chmod 755 ../blib/arch/auto/Tk/Menubutton/Menubutton.bundle
+cp Listbox.pm ../blib/lib/Tk/Listbox.pm
+AutoSplitting ../blib/lib/Tk/Listbox.pm (../blib/lib/auto/Tk/Listbox)
+Running Mkbootstrap for Listbox ()
+chmod 644 "Listbox.bs"
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Listbox.bs ../blib/arch/auto/Tk/Listbox/Listbox.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" "/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/xsubpp"  -typemap '/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/typemap' -typemap '/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/typemap'  Listbox.xs > Listbox.xsc
+mv Listbox.xsc Listbox.c
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ Listbox.c
+rm -f ../blib/arch/auto/Tk/Listbox/Listbox.bundle
+cc  -mmacosx-version-min=26.6 -bundle -undefined dynamic_lookup -fstack-protector-strong  Listbox.o  -o ../blib/arch/auto/Tk/Listbox/Listbox.bundle ../pTk/libpTk.a \
+	      \
+	  
+chmod 755 ../blib/arch/auto/Tk/Listbox/Listbox.bundle
+cp JPEG.pm ../blib/lib/Tk/JPEG.pm
+cd jpeg && make libjpeg.a
+gcc -Wno-error=implicit-int  -I.   -c -o jcapimin.o jcapimin.c
+gcc -Wno-error=implicit-int  -I.   -c -o jcapistd.o jcapistd.c
+gcc -Wno-error=implicit-int  -I.   -c -o jctrans.o jctrans.c
+gcc -Wno-error=implicit-int  -I.   -c -o jcparam.o jcparam.c
+gcc -Wno-error=implicit-int  -I.   -c -o jdatadst.o jdatadst.c
+gcc -Wno-error=implicit-int  -I.   -c -o jcinit.o jcinit.c
+gcc -Wno-error=implicit-int  -I.   -c -o jcmaster.o jcmaster.c
+gcc -Wno-error=implicit-int  -I.   -c -o jcmarker.o jcmarker.c
+gcc -Wno-error=implicit-int  -I.   -c -o jcmainct.o jcmainct.c
+gcc -Wno-error=implicit-int  -I.   -c -o jcprepct.o jcprepct.c
+gcc -Wno-error=implicit-int  -I.   -c -o jccoefct.o jccoefct.c
+gcc -Wno-error=implicit-int  -I.   -c -o jccolor.o jccolor.c
+gcc -Wno-error=implicit-int  -I.   -c -o jcsample.o jcsample.c
+gcc -Wno-error=implicit-int  -I.   -c -o jchuff.o jchuff.c
+gcc -Wno-error=implicit-int  -I.   -c -o jcphuff.o jcphuff.c
+gcc -Wno-error=implicit-int  -I.   -c -o jcdctmgr.o jcdctmgr.c
+gcc -Wno-error=implicit-int  -I.   -c -o jfdctfst.o jfdctfst.c
+gcc -Wno-error=implicit-int  -I.   -c -o jfdctflt.o jfdctflt.c
+gcc -Wno-error=implicit-int  -I.   -c -o jfdctint.o jfdctint.c
+gcc -Wno-error=implicit-int  -I.   -c -o jdapimin.o jdapimin.c
+gcc -Wno-error=implicit-int  -I.   -c -o jdapistd.o jdapistd.c
+gcc -Wno-error=implicit-int  -I.   -c -o jdtrans.o jdtrans.c
+gcc -Wno-error=implicit-int  -I.   -c -o jdatasrc.o jdatasrc.c
+gcc -Wno-error=implicit-int  -I.   -c -o jdmaster.o jdmaster.c
+gcc -Wno-error=implicit-int  -I.   -c -o jdinput.o jdinput.c
+gcc -Wno-error=implicit-int  -I.   -c -o jdmarker.o jdmarker.c
+gcc -Wno-error=implicit-int  -I.   -c -o jdhuff.o jdhuff.c
+jdhuff.c:454:13: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  454 |   { 0, ((-1)<<1) + 1, ((-1)<<2) + 1, ((-1)<<3) + 1, ((-1)<<4) + 1,
+      |         ~~~~^
+jdhuff.c:454:28: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  454 |   { 0, ((-1)<<1) + 1, ((-1)<<2) + 1, ((-1)<<3) + 1, ((-1)<<4) + 1,
+      |                        ~~~~^
+jdhuff.c:454:43: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  454 |   { 0, ((-1)<<1) + 1, ((-1)<<2) + 1, ((-1)<<3) + 1, ((-1)<<4) + 1,
+      |                                       ~~~~^
+jdhuff.c:454:58: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  454 |   { 0, ((-1)<<1) + 1, ((-1)<<2) + 1, ((-1)<<3) + 1, ((-1)<<4) + 1,
+      |                                                      ~~~~^
+jdhuff.c:455:10: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  455 |     ((-1)<<5) + 1, ((-1)<<6) + 1, ((-1)<<7) + 1, ((-1)<<8) + 1,
+      |      ~~~~^
+jdhuff.c:455:25: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  455 |     ((-1)<<5) + 1, ((-1)<<6) + 1, ((-1)<<7) + 1, ((-1)<<8) + 1,
+      |                     ~~~~^
+jdhuff.c:455:40: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  455 |     ((-1)<<5) + 1, ((-1)<<6) + 1, ((-1)<<7) + 1, ((-1)<<8) + 1,
+      |                                    ~~~~^
+jdhuff.c:455:55: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  455 |     ((-1)<<5) + 1, ((-1)<<6) + 1, ((-1)<<7) + 1, ((-1)<<8) + 1,
+      |                                                   ~~~~^
+jdhuff.c:456:10: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  456 |     ((-1)<<9) + 1, ((-1)<<10) + 1, ((-1)<<11) + 1, ((-1)<<12) + 1,
+      |      ~~~~^
+jdhuff.c:456:25: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  456 |     ((-1)<<9) + 1, ((-1)<<10) + 1, ((-1)<<11) + 1, ((-1)<<12) + 1,
+      |                     ~~~~^
+jdhuff.c:456:41: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  456 |     ((-1)<<9) + 1, ((-1)<<10) + 1, ((-1)<<11) + 1, ((-1)<<12) + 1,
+      |                                     ~~~~^
+jdhuff.c:456:57: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  456 |     ((-1)<<9) + 1, ((-1)<<10) + 1, ((-1)<<11) + 1, ((-1)<<12) + 1,
+      |                                                     ~~~~^
+jdhuff.c:457:10: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  457 |     ((-1)<<13) + 1, ((-1)<<14) + 1, ((-1)<<15) + 1 };
+      |      ~~~~^
+jdhuff.c:457:26: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  457 |     ((-1)<<13) + 1, ((-1)<<14) + 1, ((-1)<<15) + 1 };
+      |                      ~~~~^
+jdhuff.c:457:42: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  457 |     ((-1)<<13) + 1, ((-1)<<14) + 1, ((-1)<<15) + 1 };
+      |                                      ~~~~^
+15 warnings generated.
+gcc -Wno-error=implicit-int  -I.   -c -o jdphuff.o jdphuff.c
+jdphuff.c:214:13: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  214 |   { 0, ((-1)<<1) + 1, ((-1)<<2) + 1, ((-1)<<3) + 1, ((-1)<<4) + 1,
+      |         ~~~~^
+jdphuff.c:214:28: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  214 |   { 0, ((-1)<<1) + 1, ((-1)<<2) + 1, ((-1)<<3) + 1, ((-1)<<4) + 1,
+      |                        ~~~~^
+jdphuff.c:214:43: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  214 |   { 0, ((-1)<<1) + 1, ((-1)<<2) + 1, ((-1)<<3) + 1, ((-1)<<4) + 1,
+      |                                       ~~~~^
+jdphuff.c:214:58: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  214 |   { 0, ((-1)<<1) + 1, ((-1)<<2) + 1, ((-1)<<3) + 1, ((-1)<<4) + 1,
+      |                                                      ~~~~^
+jdphuff.c:215:10: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  215 |     ((-1)<<5) + 1, ((-1)<<6) + 1, ((-1)<<7) + 1, ((-1)<<8) + 1,
+      |      ~~~~^
+jdphuff.c:215:25: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  215 |     ((-1)<<5) + 1, ((-1)<<6) + 1, ((-1)<<7) + 1, ((-1)<<8) + 1,
+      |                     ~~~~^
+jdphuff.c:215:40: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  215 |     ((-1)<<5) + 1, ((-1)<<6) + 1, ((-1)<<7) + 1, ((-1)<<8) + 1,
+      |                                    ~~~~^
+jdphuff.c:215:55: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  215 |     ((-1)<<5) + 1, ((-1)<<6) + 1, ((-1)<<7) + 1, ((-1)<<8) + 1,
+      |                                                   ~~~~^
+jdphuff.c:216:10: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  216 |     ((-1)<<9) + 1, ((-1)<<10) + 1, ((-1)<<11) + 1, ((-1)<<12) + 1,
+      |      ~~~~^
+jdphuff.c:216:25: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  216 |     ((-1)<<9) + 1, ((-1)<<10) + 1, ((-1)<<11) + 1, ((-1)<<12) + 1,
+      |                     ~~~~^
+jdphuff.c:216:41: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  216 |     ((-1)<<9) + 1, ((-1)<<10) + 1, ((-1)<<11) + 1, ((-1)<<12) + 1,
+      |                                     ~~~~^
+jdphuff.c:216:57: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  216 |     ((-1)<<9) + 1, ((-1)<<10) + 1, ((-1)<<11) + 1, ((-1)<<12) + 1,
+      |                                                     ~~~~^
+jdphuff.c:217:10: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  217 |     ((-1)<<13) + 1, ((-1)<<14) + 1, ((-1)<<15) + 1 };
+      |      ~~~~^
+jdphuff.c:217:26: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  217 |     ((-1)<<13) + 1, ((-1)<<14) + 1, ((-1)<<15) + 1 };
+      |                      ~~~~^
+jdphuff.c:217:42: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  217 |     ((-1)<<13) + 1, ((-1)<<14) + 1, ((-1)<<15) + 1 };
+      |                                      ~~~~^
+15 warnings generated.
+gcc -Wno-error=implicit-int  -I.   -c -o jdmainct.o jdmainct.c
+gcc -Wno-error=implicit-int  -I.   -c -o jdcoefct.o jdcoefct.c
+gcc -Wno-error=implicit-int  -I.   -c -o jdpostct.o jdpostct.c
+gcc -Wno-error=implicit-int  -I.   -c -o jddctmgr.o jddctmgr.c
+gcc -Wno-error=implicit-int  -I.   -c -o jidctfst.o jidctfst.c
+gcc -Wno-error=implicit-int  -I.   -c -o jidctflt.o jidctflt.c
+gcc -Wno-error=implicit-int  -I.   -c -o jidctint.o jidctint.c
+gcc -Wno-error=implicit-int  -I.   -c -o jidctred.o jidctred.c
+gcc -Wno-error=implicit-int  -I.   -c -o jdsample.o jdsample.c
+gcc -Wno-error=implicit-int  -I.   -c -o jdcolor.o jdcolor.c
+gcc -Wno-error=implicit-int  -I.   -c -o jquant1.o jquant1.c
+gcc -Wno-error=implicit-int  -I.   -c -o jquant2.o jquant2.c
+gcc -Wno-error=implicit-int  -I.   -c -o jdmerge.o jdmerge.c
+gcc -Wno-error=implicit-int  -I.   -c -o jcomapi.o jcomapi.c
+gcc -Wno-error=implicit-int  -I.   -c -o jutils.o jutils.c
+gcc -Wno-error=implicit-int  -I.   -c -o jerror.o jerror.c
+gcc -Wno-error=implicit-int  -I.   -c -o jmemmgr.o jmemmgr.c
+gcc -Wno-error=implicit-int  -I.   -c -o jmemnobs.o jmemnobs.c
+rm -f libjpeg.a
+ar rc libjpeg.a  jcapimin.o jcapistd.o jctrans.o jcparam.o jdatadst.o jcinit.o jcmaster.o jcmarker.o jcmainct.o jcprepct.o jccoefct.o jccolor.o jcsample.o jchuff.o jcphuff.o jcdctmgr.o jfdctfst.o jfdctflt.o jfdctint.o jdapimin.o jdapistd.o jdtrans.o jdatasrc.o jdmaster.o jdinput.o jdmarker.o jdhuff.o jdphuff.o jdmainct.o jdcoefct.o jdpostct.o jddctmgr.o jidctfst.o jidctflt.o jidctint.o jidctred.o jdsample.o jdcolor.o jquant1.o jquant2.o jdmerge.o jcomapi.o jutils.o jerror.o jmemmgr.o jmemnobs.o
+ranlib libjpeg.a
+gcc -Wno-error=implicit-int  -I.   -c -o cjpeg.o cjpeg.c
+gcc -Wno-error=implicit-int  -I.   -c -o rdppm.o rdppm.c
+gcc -Wno-error=implicit-int  -I.   -c -o rdgif.o rdgif.c
+gcc -Wno-error=implicit-int  -I.   -c -o rdtarga.o rdtarga.c
+gcc -Wno-error=implicit-int  -I.   -c -o rdrle.o rdrle.c
+gcc -Wno-error=implicit-int  -I.   -c -o rdbmp.o rdbmp.c
+gcc -Wno-error=implicit-int  -I.   -c -o rdswitch.o rdswitch.c
+gcc -Wno-error=implicit-int  -I.   -c -o cdjpeg.o cdjpeg.c
+gcc  -o cjpeg cjpeg.o rdppm.o rdgif.o rdtarga.o rdrle.o rdbmp.o rdswitch.o cdjpeg.o libjpeg.a 
+gcc -Wno-error=implicit-int  -I.   -c -o djpeg.o djpeg.c
+gcc -Wno-error=implicit-int  -I.   -c -o wrppm.o wrppm.c
+gcc -Wno-error=implicit-int  -I.   -c -o wrgif.o wrgif.c
+gcc -Wno-error=implicit-int  -I.   -c -o wrtarga.o wrtarga.c
+gcc -Wno-error=implicit-int  -I.   -c -o wrrle.o wrrle.c
+gcc -Wno-error=implicit-int  -I.   -c -o wrbmp.o wrbmp.c
+gcc -Wno-error=implicit-int  -I.   -c -o rdcolmap.o rdcolmap.c
+gcc  -o djpeg djpeg.o wrppm.o wrgif.o wrtarga.o wrrle.o wrbmp.o rdcolmap.o cdjpeg.o libjpeg.a 
+gcc -Wno-error=implicit-int  -I.   -c -o jpegtran.o jpegtran.c
+gcc -Wno-error=implicit-int  -I.   -c -o transupp.o transupp.c
+gcc  -o jpegtran jpegtran.o rdswitch.o cdjpeg.o transupp.o libjpeg.a 
+gcc -Wno-error=implicit-int  -I.   -c -o rdjpgcom.o rdjpgcom.c
+gcc  -o rdjpgcom rdjpgcom.o 
+gcc -Wno-error=implicit-int  -I.   -c -o wrjpgcom.o wrjpgcom.c
+gcc  -o wrjpgcom wrjpgcom.o 
+Running Mkbootstrap for JPEG ()
+chmod 644 "JPEG.bs"
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- JPEG.bs ../blib/arch/auto/Tk/JPEG/JPEG.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" "/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/xsubpp"  -typemap '/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/typemap' -typemap '/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/typemap'  JPEG.xs > JPEG.xsc
+mv JPEG.xsc JPEG.c
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -Ijpeg -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"4.003\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ JPEG.c
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -Ijpeg -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"4.003\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ imgJPEG.c
+imgJPEG.c:405:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  405 | load_jpeg_library(interp)
+      | ^
+imgJPEG.c:422:9: warning: address of function 'jpeg_abort' will always evaluate to 'true' [-Wpointer-bool-conversion]
+  422 |             && jpeg_abort) {
+      |             ~~ ^~~~~~~~~~
+imgJPEG.c:422:9: note: prefix with the address-of operator to silence this warning
+  422 |             && jpeg_abort) {
+      |                ^
+      |                &
+imgJPEG.c:421:9: warning: address of function 'jpeg_read_raw_data' will always evaluate to 'true' [-Wpointer-bool-conversion]
+  421 |             && jpeg_read_raw_data
+      |             ~~ ^~~~~~~~~~~~~~~~~~
+imgJPEG.c:421:9: note: prefix with the address-of operator to silence this warning
+  421 |             && jpeg_read_raw_data
+      |                ^
+      |                &
+imgJPEG.c:420:9: warning: address of function 'jpeg_write_tables' will always evaluate to 'true' [-Wpointer-bool-conversion]
+  420 |             && jpeg_write_tables
+      |             ~~ ^~~~~~~~~~~~~~~~~
+imgJPEG.c:420:9: note: prefix with the address-of operator to silence this warning
+  420 |             && jpeg_write_tables
+      |                ^
+      |                &
+imgJPEG.c:419:9: warning: address of function 'jpeg_suppress_tables' will always evaluate to 'true' [-Wpointer-bool-conversion]
+  419 |             && jpeg_suppress_tables
+      |             ~~ ^~~~~~~~~~~~~~~~~~~~
+imgJPEG.c:419:9: note: prefix with the address-of operator to silence this warning
+  419 |             && jpeg_suppress_tables
+      |                ^
+      |                &
+imgJPEG.c:418:9: warning: address of function 'jpeg_write_raw_data' will always evaluate to 'true' [-Wpointer-bool-conversion]
+  418 |             && jpeg_write_raw_data
+      |             ~~ ^~~~~~~~~~~~~~~~~~~
+imgJPEG.c:418:9: note: prefix with the address-of operator to silence this warning
+  418 |             && jpeg_write_raw_data
+      |                ^
+      |                &
+imgJPEG.c:417:9: warning: address of function 'jpeg_destroy' will always evaluate to 'true' [-Wpointer-bool-conversion]
+  417 |             && jpeg_destroy
+      |             ~~ ^~~~~~~~~~~~
+imgJPEG.c:417:9: note: prefix with the address-of operator to silence this warning
+  417 |             && jpeg_destroy
+      |                ^
+      |                &
+imgJPEG.c:454:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  454 | CreateCompress(cinfo, version, size)
+      | ^
+imgJPEG.c:464:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  464 | CreateDecompress(cinfo, version, size)
+      | ^
+imgJPEG.c:474:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  474 | Imgjpeg_CreateCompress(cinfo, version, size)
+      | ^
+imgJPEG.c:483:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  483 | Imgjpeg_CreateDecompress(cinfo, version, size)
+      | ^
+imgJPEG.c:492:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  492 | Imgjpeg_resync_to_restart(a,b)
+      | ^
+imgJPEG.c:500:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  500 | Imgjpeg_read_scanlines(a,b,c)
+      | ^
+imgJPEG.c:509:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  509 | Imgjpeg_set_colorspace(a,b)
+      | ^
+imgJPEG.c:518:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  518 | Imgjpeg_set_defaults(a)
+      | ^
+imgJPEG.c:526:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  526 | Imgjpeg_start_decompress(a)
+      | ^
+imgJPEG.c:533:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  533 | Imgjpeg_destroy(a)
+      | ^
+imgJPEG.c:540:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  540 | Imgjpeg_std_error(a)
+      | ^
+imgJPEG.c:546:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  546 | JDIMENSION Imgjpeg_write_raw_data(a,b,c)
+      |            ^
+imgJPEG.c:555:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  555 | Imgjpeg_suppress_tables(a,b)
+      | ^
+imgJPEG.c:563:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  563 | Imgjpeg_abort(a)
+      | ^
+imgJPEG.c:570:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  570 | Imgjpeg_read_header(a,b)
+      | ^
+imgJPEG.c:578:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  578 | Imgjpeg_start_compress(a,b)
+      | ^
+imgJPEG.c:587:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  587 | Imgjpeg_write_tables(a)
+      | ^
+imgJPEG.c:594:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  594 | Imgjpeg_finish_decompress(a)
+      | ^
+imgJPEG.c:601:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  601 | Imgjpeg_finish_compress(a)
+      | ^
+imgJPEG.c:609:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  609 | Imgjpeg_read_raw_data(a,b,c)
+      | ^
+imgJPEG.c:618:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  618 | Imgjpeg_set_quality(a,b,c)
+      | ^
+imgJPEG.c:628:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  628 | Imgjpeg_write_scanlines(a,b,c)
+      | ^
+imgJPEG.c:661:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  661 | ChnMatchJPEG(chan, fileName, format, widthPtr, heightPtr, interp)
+      | ^
+imgJPEG.c:703:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  703 | ObjMatchJPEG(data, format, widthPtr, heightPtr, interp)
+      | ^
+imgJPEG.c:740:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  740 | CommonMatchJPEG(handle, widthPtr, heightPtr)
+      | ^
+imgJPEG.c:819:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  819 | ChnReadJPEG(interp, chan, fileName, format, imageHandle, destX, destY,
+      | ^
+imgJPEG.c:891:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  891 | ObjReadJPEG(interp, data, format, imageHandle, destX, destY,
+      | ^
+imgJPEG.c:962:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  962 | CommonReadJPEG(interp, cinfo, format, imageHandle, destX, destY,
+      | ^
+imgJPEG.c:1121:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1121 | ChnWriteJPEG(interp, fileName, format, blockPtr)
+      | ^
+imgJPEG.c:1192:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1192 | StringWriteJPEG(interp, format, blockPtr)
+      | ^
+imgJPEG.c:1261:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1261 | CommonWriteJPEG(interp, cinfo, format, blockPtr)
+      | ^
+imgJPEG.c:1319:11: warning: comparison of function 'jpeg_simple_progression' not equal to a null pointer is always true
+      [-Wtautological-pointer-compare]
+ 1319 |                     if (jpeg_simple_progression != NULL) {
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~    ~~~~
+imgJPEG.c:1319:11: note: prefix with the address-of operator to silence this warning
+ 1319 |                     if (jpeg_simple_progression != NULL) {
+      |                         ^
+      |                         &
+imgJPEG.c:1358:10: warning: comparison of function 'jpeg_set_colorspace' not equal to a null pointer is always true
+      [-Wtautological-pointer-compare]
+ 1358 |     if ((jpeg_set_colorspace != NULL) &&
+      |          ^~~~~~~~~~~~~~~~~~~    ~~~~
+imgJPEG.c:1358:10: note: prefix with the address-of operator to silence this warning
+ 1358 |     if ((jpeg_set_colorspace != NULL) &&
+      |          ^
+      |          &
+imgJPEG.c:1413:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1413 | jpeg_obj_src (cinfo, dataObj)
+      | ^
+imgJPEG.c:1437:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1437 | fill_input_buffer(cinfo)
+      | ^
+imgJPEG.c:1443:34: warning: passing 'JOCTET[4096]' (aka 'unsigned char[4096]') to parameter of type 'char *' converts between
+      pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1443 |   nbytes = ImgRead(&src->handle, src->buffer, STRING_BUF_SIZE);
+      |                                  ^~~~~~~~~~~
+imgJPEG.c:1459:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1459 | skip_input_data(cinfo, num_bytes)
+      | ^
+imgJPEG.c:1476:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1476 | dummy_source(cinfo)
+      | ^
+imgJPEG.c:1486:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1486 | jpeg_channel_src (cinfo, chan)
+      | ^
+imgJPEG.c:1517:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1517 | jpeg_string_dest (cinfo, dstring)
+      | ^
+imgJPEG.c:1541:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1541 | jpeg_channel_dest (cinfo, chan)
+      | ^
+imgJPEG.c:1562:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1562 | my_init_destination (cinfo)
+      | ^
+imgJPEG.c:1571:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1571 | my_empty_output_buffer (cinfo)
+      | ^
+imgJPEG.c:1586:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1586 | my_term_destination (cinfo)
+      | ^
+imgJPEG.c:1608:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1608 | my_error_exit (cinfo)
+      | ^
+imgJPEG.c:1617:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1617 | append_jpeg_message (interp, cinfo)
+      | ^
+imgJPEG.c:1628:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1628 | my_output_message (cinfo)
+      | ^
+54 warnings generated.
+rm -f ../blib/arch/auto/Tk/JPEG/JPEG.bundle
+cc  -mmacosx-version-min=26.6 -bundle -undefined dynamic_lookup -fstack-protector-strong  JPEG.o imgJPEG.o  -o ../blib/arch/auto/Tk/JPEG/JPEG.bundle jpeg/libjpeg.a \
+	      \
+	  
+chmod 755 ../blib/arch/auto/Tk/JPEG/JPEG.bundle
+cp tkjpeg ../blib/script/tkjpeg
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::MY -e 'MY->fixin(shift)' -- ../blib/script/tkjpeg
+cp InputO.pm ../blib/lib/Tk/InputO.pm
+Running Mkbootstrap for InputO ()
+chmod 644 "InputO.bs"
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- InputO.bs ../blib/arch/auto/Tk/InputO/InputO.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" "/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/xsubpp"  -typemap '/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/typemap' -typemap '/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/typemap'  InputO.xs > InputO.xsc
+mv InputO.xsc InputO.c
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ InputO.c
+rm -f ../blib/arch/auto/Tk/InputO/InputO.bundle
+cc  -mmacosx-version-min=26.6 -bundle -undefined dynamic_lookup -fstack-protector-strong  InputO.o  -o ../blib/arch/auto/Tk/InputO/InputO.bundle ../pTk/libpTk.a \
+	      \
+	  
+chmod 755 ../blib/arch/auto/Tk/InputO/InputO.bundle
+cp IO.pm ../blib/lib/Tk/IO.pm
+Running Mkbootstrap for IO ()
+chmod 644 "IO.bs"
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- IO.bs ../blib/arch/auto/Tk/IO/IO.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" "/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/xsubpp"  -typemap '/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/typemap' -typemap '/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/typemap'  IO.xs > IO.xsc
+mv IO.xsc IO.c
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ IO.c
+IO.xs:42:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23
+      [-Wdeprecated-non-prototype]
+   42 | read_handler(clientData, mask)
+      | ^
+IO.xs:147:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23
+      [-Wdeprecated-non-prototype]
+  147 | static int has_nl(sv)
+      |            ^
+2 warnings generated.
+rm -f ../blib/arch/auto/Tk/IO/IO.bundle
+cc  -mmacosx-version-min=26.6 -bundle -undefined dynamic_lookup -fstack-protector-strong  IO.o  -o ../blib/arch/auto/Tk/IO/IO.bundle  \
+	      \
+	  
+chmod 755 ../blib/arch/auto/Tk/IO/IO.bundle
+cp HList.pm ../blib/lib/Tk/HList.pm
+Running Mkbootstrap for HList ()
+chmod 644 "HList.bs"
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- HList.bs ../blib/arch/auto/Tk/HList/HList.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" "/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/xsubpp"  -typemap '/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/typemap' -typemap '/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/typemap'  HList.xs > HList.xsc
+mv HList.xsc HList.c
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ HList.c
+rm -f ../blib/arch/auto/Tk/HList/HList.bundle
+cc  -mmacosx-version-min=26.6 -bundle -undefined dynamic_lookup -fstack-protector-strong  HList.o  -o ../blib/arch/auto/Tk/HList/HList.bundle ../pTk/libpTk.a \
+	      \
+	  
+chmod 755 ../blib/arch/auto/Tk/HList/HList.bundle
+cp Event/IO.pm ../blib/lib/Tk/Event/IO.pm
+cp Event.pm ../blib/lib/Tk/Event.pm
+Running Mkbootstrap for Event ()
+chmod 644 "Event.bs"
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Event.bs ../blib/arch/auto/Tk/Event/Event.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" "/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/xsubpp"  -typemap '/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/typemap' -typemap '/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Event/typemap' -typemap '/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/typemap' -typemap '/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Event/typemap'  Event.xs > Event.xsc
+mv Event.xsc Event.c
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ Event.c
+Event.xs:364:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  364 | Lang_OSHandle(fd)
+      | ^
+Event.xs:466:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  466 | PerlIO_handle(filePtr)
+      | ^
+Event.xs:597:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  597 | PerlIO_wait(filePtr,mask)
+      | ^
+Event.xs:646:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  646 | TkPerlIO_debug(filePtr,s)
+      | ^
+Event.xs:824:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  824 | SVtoPerlIOHandler(sv)
+      | ^
+Event.xs:836:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  836 | PerlIO_TIEHANDLE(class, fh, mask)
+      | ^
+Event.xs:872:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  872 | PerlIO_DESTROY(thisPtr)
+      | ^
+Event.xs:920:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  920 | PerlIO_handler(filePtr, mask, cb)
+      | ^
+Event.xs:1042:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1042 | SetupProc(clientData,flags)
+      | ^
+Event.xs:1060:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1060 | CheckProc(clientData,flags)
+      | ^
+Event.xs:1084:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1084 | EventProc(evPtr, flags)
+      | ^
+Event.xs:1122:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1122 | handle_signal(sig)
+      | ^
+Event.xs:1154:18: warning: 'Perl_dowantarray' is deprecated [-Wdeprecated-declarations]
+ 1154 |  int wantarray = GIMME;
+      |                  ^
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/op.h:182:14: note: expanded from macro 'GIMME'
+  182 |            : dowantarray())
+      |              ^
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/embed.h:217:49: note: expanded from macro
+      'dowantarray'
+  217 | # define dowantarray()                          Perl_dowantarray(aTHX)
+      |                                                 ^
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/proto.h:1020:9: note: 'Perl_dowantarray' has been
+      explicitly marked deprecated here
+ 1020 |         __attribute__deprecated__
+      |         ^
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/perl.h:406:60: note: expanded from macro
+      '__attribute__deprecated__'
+  406 | #  define __attribute__deprecated__         __attribute__((deprecated))
+      |                                                            ^
+Event.xs:1171:30: warning: 'Perl_dowantarray' is deprecated [-Wdeprecated-declarations]
+ 1171 |  count = LangCallCallback(cb,GIMME|G_EVAL);
+      |                              ^
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/op.h:182:14: note: expanded from macro 'GIMME'
+  182 |            : dowantarray())
+      |              ^
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/embed.h:217:49: note: expanded from macro
+      'dowantarray'
+  217 | # define dowantarray()                          Perl_dowantarray(aTHX)
+      |                                                 ^
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/proto.h:1020:9: note: 'Perl_dowantarray' has been
+      explicitly marked deprecated here
+ 1020 |         __attribute__deprecated__
+      |         ^
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/perl.h:406:60: note: expanded from macro
+      '__attribute__deprecated__'
+  406 | #  define __attribute__deprecated__         __attribute__((deprecated))
+      |                                                            ^
+Event.xs:1535:7: warning: incompatible pointer types initializing 'SV *' (aka 'struct sv *') with an expression of type
+      'char *' [-Wincompatible-pointer-types]
+ 1535 |   SV *old_warn = PL_curcop->cop_warnings;
+      |       ^          ~~~~~~~~~~~~~~~~~~~~~~~
+Event.xs:1540:26: warning: incompatible pointer types assigning to 'char *' from 'SV *' (aka 'struct sv *')
+      [-Wincompatible-pointer-types]
+ 1540 |  PL_curcop->cop_warnings = old_warn;
+      |                          ^ ~~~~~~~~
+16 warnings generated.
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ eventWin32Dll.c
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ pTkCallback.c
+pTkCallback.c:35:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported
+      in C23 [-Wdeprecated-non-prototype]
+   35 | LangMakeCallback(sv)
+      | ^
+pTkCallback.c:99:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported
+      in C23 [-Wdeprecated-non-prototype]
+   99 | LangCopyCallback(sv)
+      | ^
+pTkCallback.c:114:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported
+      in C23 [-Wdeprecated-non-prototype]
+  114 | LangFreeCallback(sv)
+      | ^
+pTkCallback.c:127:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported
+      in C23 [-Wdeprecated-non-prototype]
+  127 | LangCallbackObj(sv)
+      | ^
+pTkCallback.c:140:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported
+      in C23 [-Wdeprecated-non-prototype]
+  140 | LangOldCallbackArg(sv,file,line)
+      | ^
+pTkCallback.c:153:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported
+      in C23 [-Wdeprecated-non-prototype]
+  153 | LangCallCallback(sv, flags)
+      | ^
+pTkCallback.c:278:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported
+      in C23 [-Wdeprecated-non-prototype]
+  278 | LangCmpCallback(a, b)
+      | ^
+pTkCallback.c:343:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported
+      in C23 [-Wdeprecated-non-prototype]
+  343 | Tcl_GetThreadData(keyPtr, size)
+      | ^
+pTkCallback.c:359:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported
+      in C23 [-Wdeprecated-non-prototype]
+  359 | TclThreadDataKeyGet(keyPtr)
+      | ^
+pTkCallback.c:379:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported
+      in C23 [-Wdeprecated-non-prototype]
+  379 | TclpAsyncMark(async)
+      | ^
+10 warnings generated.
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ tclAsync.c
+In file included from tclAsync.c:2:
+./../pTk/tclAsync.c:128:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  128 | Tcl_AsyncCreate(proc, clientData)
+      | ^
+./../pTk/tclAsync.c:175:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  175 | Tcl_AsyncMark(async)
+      | ^
+./../pTk/tclAsync.c:209:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  209 | Tcl_AsyncInvoke(interp, code)
+      | ^
+./../pTk/tclAsync.c:282:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  282 | Tcl_AsyncDelete(async)
+      | ^
+4 warnings generated.
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ tclEvent.c
+In file included from tclEvent.c:2:
+./../pTk/tclEvent.c:417:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  417 | Tcl_CreateExitHandler(proc, clientData)
+      | ^
+./../pTk/tclEvent.c:452:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  452 | Tcl_DeleteExitHandler(proc, clientData)
+      | ^
+./../pTk/tclEvent.c:495:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  495 | Tcl_CreateThreadExitHandler(proc, clientData)
+      | ^
+./../pTk/tclEvent.c:529:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  529 | Tcl_DeleteThreadExitHandler(proc, clientData)
+      | ^
+./../pTk/tclEvent.c:569:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  569 | Tcl_Exit(status)
+      | ^
+./../pTk/tclEvent.c:687:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  687 | TclInitSubsystems(argv0)
+      | ^
+6 warnings generated.
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ tclNotify.c
+In file included from tclNotify.c:2:
+./../pTk/tclNotify.c:205:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  205 | Tcl_SetNotifier(notifierProcPtr)
+      | ^
+./../pTk/tclNotify.c:257:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  257 | Tcl_CreateEventSource(setupProc, checkProc, clientData)
+      | ^
+./../pTk/tclNotify.c:295:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  295 | Tcl_DeleteEventSource(setupProc, checkProc, clientData)
+      | ^
+./../pTk/tclNotify.c:342:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  342 | Tcl_QueueEvent(evPtr, position)
+      | ^
+./../pTk/tclNotify.c:373:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  373 | Tcl_ThreadQueueEvent(threadId, evPtr, position)
+      | ^
+./../pTk/tclNotify.c:428:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  428 | QueueEvent(tsdPtr, evPtr, position)
+      | ^
+./../pTk/tclNotify.c:504:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  504 | Tcl_DeleteEvents(proc, clientData)
+      | ^
+./../pTk/tclNotify.c:560:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  560 | Tcl_ServiceEvent(flags)
+      | ^
+./../pTk/tclNotify.c:723:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  723 | Tcl_SetServiceMode(mode)
+      | ^
+./../pTk/tclNotify.c:758:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  758 | Tcl_SetMaxBlockTime(timePtr)
+      | ^
+./../pTk/tclNotify.c:810:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  810 | Tcl_DoOneEvent(flags)
+      | ^
+./../pTk/tclNotify.c:1085:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+ 1085 | Tcl_ThreadAlert(threadId)
+      | ^
+./../pTk/tclNotify.c:1112:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+ 1112 | Tcl_QueueProcEvent(proc, evPtr, position)
+      | ^
+13 warnings generated.
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ tclPlatEvent.c
+In file included from tclPlatEvent.c:5:
+./../pTk/tclUnixEvent.c:45:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+   45 | Tcl_Sleep(ms)
+      | ^
+1 warning generated.
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ tclPlatNotfy.c
+In file included from tclPlatNotfy.c:34:
+./../pTk/tclUnixNotfy.c:303:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  303 | Tcl_FinalizeNotifier(clientData)
+      | ^
+./../pTk/tclUnixNotfy.c:370:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  370 | Tcl_AlertNotifier(clientData)
+      | ^
+./../pTk/tclUnixNotfy.c:401:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  401 | Tcl_SetTimer(timePtr)
+      | ^
+./../pTk/tclUnixNotfy.c:432:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  432 | Tcl_ServiceModeHook(mode)
+      | ^
+./../pTk/tclUnixNotfy.c:455:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  455 | Tcl_CreateFileHandler(fd, mask, proc, clientData)
+      | ^
+./../pTk/tclUnixNotfy.c:532:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  532 | Tcl_DeleteFileHandler(fd)
+      | ^
+./../pTk/tclUnixNotfy.c:628:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  628 | FileHandlerEventProc(evPtr, flags)
+      | ^
+./../pTk/tclUnixNotfy.c:698:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  698 | Tcl_WaitForEvent(timePtr)
+      | ^
+8 warnings generated.
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ tclPlatTime.c
+In file included from tclPlatTime.c:5:
+./../pTk/tclUnixTime.c:288:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  288 | Tcl_GetTime(timePtr)
+      | ^
+./../pTk/tclUnixTime.c:322:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  322 | TclpGetDate(time, useGMT)
+      | ^
+./../pTk/tclUnixTime.c:393:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  393 | ThreadSafeGMTime(timePtr)
+      | ^
+./../pTk/tclUnixTime.c:433:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  433 | ThreadSafeLocalTime(timePtr)
+      | ^
+4 warnings generated.
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ tclTimer.c
+In file included from tclTimer.c:2:
+./../pTk/tclTimer.c:201:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  201 | TimerExitProc(clientData)
+      | ^
+./../pTk/tclTimer.c:240:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  240 | Tcl_CreateTimerHandler(milliseconds, proc, clientData)
+      | ^
+./../pTk/tclTimer.c:273:30: warning: cast to 'Tcl_TimerToken' (aka 'struct Tcl_TimerToken_ *') from smaller integer type 'int'
+      [-Wint-to-pointer-cast]
+  273 |     timerHandlerPtr->token = (Tcl_TimerToken) tsdPtr->lastTimerId;
+      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./../pTk/tclTimer.c:320:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  320 | Tcl_DeleteTimerHandler(token)
+      | ^
+./../pTk/tclTimer.c:363:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  363 | TimerSetupProc(data, flags)
+      | ^
+./../pTk/tclTimer.c:422:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  422 | TimerCheckProc(data, flags)
+      | ^
+./../pTk/tclTimer.c:485:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  485 | TimerHandlerEventProc(evPtr, flags)
+      | ^
+./../pTk/tclTimer.c:552:24: warning: cast to smaller integer type 'int' from 'Tcl_TimerToken' (aka 'struct Tcl_TimerToken_ *')
+      [-Wpointer-to-int-cast]
+  552 |         if ((currentTimerId - (int)timerHandlerPtr->token) < 0) {
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+./../pTk/tclTimer.c:589:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  589 | Tcl_DoWhenIdle(proc, clientData)
+      | ^
+./../pTk/tclTimer.c:633:1: warning: a function definition without a prototype is deprecated in all versions of C and is not
+      supported in C23 [-Wdeprecated-non-prototype]
+  633 | Tcl_CancelIdleCall(proc, clientData)
+      | ^
+10 warnings generated.
+rm -f ../blib/arch/auto/Tk/Event/Event.bundle
+LD_RUN_PATH="/usr/lib" cc -Wl,-rpath,"/usr/lib" -mmacosx-version-min=26.6 -bundle -undefined dynamic_lookup -fstack-protector-strong  Event.o eventWin32Dll.o pTkCallback.o tclAsync.o tclEvent.o tclNotify.o tclPlatEvent.o tclPlatNotfy.o tclPlatTime.o tclTimer.o  -o ../blib/arch/auto/Tk/Event/Event.bundle  \
+	   -lm   \
+	  
+chmod 755 ../blib/arch/auto/Tk/Event/Event.bundle
+cp Entry.pm ../blib/lib/Tk/Entry.pm
+Running Mkbootstrap for Entry ()
+chmod 644 "Entry.bs"
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Entry.bs ../blib/arch/auto/Tk/Entry/Entry.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" "/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/xsubpp"  -typemap '/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/typemap' -typemap '/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/typemap'  Entry.xs > Entry.xsc
+mv Entry.xsc Entry.c
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ Entry.c
+rm -f ../blib/arch/auto/Tk/Entry/Entry.bundle
+cc  -mmacosx-version-min=26.6 -bundle -undefined dynamic_lookup -fstack-protector-strong  Entry.o  -o ../blib/arch/auto/Tk/Entry/Entry.bundle ../pTk/libpTk.a \
+	      \
+	  
+chmod 755 ../blib/arch/auto/Tk/Entry/Entry.bundle
+cp DragDrop/Common.pod ../blib/lib/Tk/DragDrop/Common.pod
+cp DragDrop/Rect.pm ../blib/lib/Tk/DragDrop/Rect.pm
+cp DragDrop/SunConst.pod ../blib/lib/Tk/DragDrop/SunConst.pod
+cp DragDrop/SunDrop.pm ../blib/lib/Tk/DragDrop/SunDrop.pm
+cp DragDrop/XDNDSite.pm ../blib/lib/Tk/DragDrop/XDNDSite.pm
+cp DragDrop/Common.pm ../blib/lib/Tk/DragDrop/Common.pm
+cp DropSite.pod ../blib/lib/Tk/DropSite.pod
+cp DropSite.pm ../blib/lib/Tk/DropSite.pm
+cp DragDrop/SunConst.pm ../blib/lib/Tk/DragDrop/SunConst.pm
+cp DragDrop.pm ../blib/lib/Tk/DragDrop.pm
+cp DragDrop/LocalDrop.pm ../blib/lib/Tk/DragDrop/LocalDrop.pm
+cp DragDrop/XDNDDrop.pm ../blib/lib/Tk/DragDrop/XDNDDrop.pm
+cp DragDrop/SunSite.pm ../blib/lib/Tk/DragDrop/SunSite.pm
+cp Compound.pm ../blib/lib/Tk/Compound.pm
+Running Mkbootstrap for Compound ()
+chmod 644 "Compound.bs"
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Compound.bs ../blib/arch/auto/Tk/Compound/Compound.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" "/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/xsubpp"  -typemap '/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/typemap' -typemap '/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/typemap'  Compound.xs > Compound.xsc
+mv Compound.xsc Compound.c
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ Compound.c
+rm -f ../blib/arch/auto/Tk/Compound/Compound.bundle
+cc  -mmacosx-version-min=26.6 -bundle -undefined dynamic_lookup -fstack-protector-strong  Compound.o  -o ../blib/arch/auto/Tk/Compound/Compound.bundle ../pTk/libpTk.a \
+	      \
+	  
+chmod 755 ../blib/arch/auto/Tk/Compound/Compound.bundle
+cp Canvas.pm ../blib/lib/Tk/Canvas.pm
+Running Mkbootstrap for Canvas ()
+chmod 644 "Canvas.bs"
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Canvas.bs ../blib/arch/auto/Tk/Canvas/Canvas.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" "/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/xsubpp"  -typemap '/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/typemap' -typemap '/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/typemap'  Canvas.xs > Canvas.xsc
+mv Canvas.xsc Canvas.c
+cc -c -I/usr/X11R6/include -I/opt/X11/include/freetype2  -I.. -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ Canvas.c
+rm -f ../blib/arch/auto/Tk/Canvas/Canvas.bundle
+LD_RUN_PATH="/usr/lib" cc -Wl,-rpath,"/usr/lib" -mmacosx-version-min=26.6 -bundle -undefined dynamic_lookup -fstack-protector-strong  Canvas.o  -o ../blib/arch/auto/Tk/Canvas/Canvas.bundle ../pTk/libpTk.a \
+	   -lm   \
+	  
+chmod 755 ../blib/arch/auto/Tk/Canvas/Canvas.bundle
+Running Mkbootstrap for Tk ()
+chmod 644 "Tk.bs"
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Tk.bs blib/arch/auto/Tk/Tk.bs 644
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" "/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/xsubpp"  -typemap '/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/typemap' -typemap '/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/typemap'  Tk.xs > Tk.xsc
+Warning: Found a 'CODE' section which seems to be using 'RETVAL' but no 'OUTPUT' section. in Tk.xs, line 1030
+mv Tk.xsc Tk.c
+cc -c  -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ Tk.c
+Tk.xs:576:51: warning: passing 'unsigned char *' to parameter of type 'const char *' converts between pointers to integer types
+      where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  576 |      if (Tk_DefineBitmap(interp, Tk_GetUid(name), data, width, height) != TCL_OK)
+      |                                                   ^~~~
+./pTk/tkDecls.h:202:37: note: passing argument to parameter 'source' here
+  202 |                                 CONST char * name, CONST char * source,
+      |                                                                 ^
+1 warning generated.
+cc -c  -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ chnGlue.c
+chnGlue.c:20:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+   20 | Tcl_OpenFileChannel(interp,fileName,modeString,permissions)
+      | ^
+chnGlue.c:37:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+   37 | Tcl_FSOpenFileChannel(interp, pathPtr, modeString, permissions)
+      | ^
+chnGlue.c:61:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+   61 | Tcl_Read(chan,bufPtr,toRead)
+      | ^
+chnGlue.c:71:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+   71 | Tcl_Write(chan, buf, count)
+      | ^
+chnGlue.c:105:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  105 | Tcl_Close(interp,chan)
+      | ^
+5 warnings generated.
+cc -c  -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ encGlue.c
+encGlue.c:50:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+   50 | Tcl_UtfCharComplete(str, len)
+      | ^
+encGlue.c:173:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  173 | Tcl_UniCharToUtfDString(wString, numChars, dsPtr)
+      | ^
+encGlue.c:206:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  206 | Tcl_UtfToUniCharDString(string, length, dsPtr)
+      | ^
+encGlue.c:246:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  246 | Tcl_UniCharLen(str)
+      | ^
+encGlue.c:420:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  420 | Tcl_StringMatch(string, pattern)
+      | ^
+encGlue.c:605:4: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  605 |    PUSHMARK(sp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:69:5: note: expanded from macro 'PUSHMARK'
+   69 |     STMT_START {                                                      \
+      |     ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:605:4: note: '{' token is here
+  605 |    PUSHMARK(sp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:69:16: note: expanded from macro 'PUSHMARK'
+   69 |     STMT_START {                                                      \
+      |                ^
+encGlue.c:605:4: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  605 |    PUSHMARK(sp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:78:5: note: expanded from macro 'PUSHMARK'
+   78 |     } STMT_END
+      |     ^
+encGlue.c:605:4: note: ')' token is here
+  605 |    PUSHMARK(sp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:78:7: note: expanded from macro 'PUSHMARK'
+   78 |     } STMT_END
+      |       ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:606:4: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  606 |    XPUSHs(sv_2mortal(newSVpv("Tk",0)));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:19: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:606:4: note: '{' token is here
+  606 |    XPUSHs(sv_2mortal(newSVpv("Tk",0)));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:30: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                    ^
+encGlue.c:606:4: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  606 |    XPUSHs(sv_2mortal(newSVpv("Tk",0)));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:25: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:606:4: note: '{' token is here
+  606 |    XPUSHs(sv_2mortal(newSVpv("Tk",0)));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:36: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                                    ^
+encGlue.c:606:4: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  606 |    XPUSHs(sv_2mortal(newSVpv("Tk",0)));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:25: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                         ^
+encGlue.c:606:4: note: ')' token is here
+  606 |    XPUSHs(sv_2mortal(newSVpv("Tk",0)));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:27: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                           ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:606:4: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  606 |    XPUSHs(sv_2mortal(newSVpv("Tk",0)));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:59: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                 ^
+encGlue.c:606:4: note: ')' token is here
+  606 |    XPUSHs(sv_2mortal(newSVpv("Tk",0)));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:61: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                   ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:607:4: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  607 |    XPUSHs(nmsv);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:19: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:607:4: note: '{' token is here
+  607 |    XPUSHs(nmsv);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:30: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                    ^
+encGlue.c:607:4: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  607 |    XPUSHs(nmsv);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:25: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:607:4: note: '{' token is here
+  607 |    XPUSHs(nmsv);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:36: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                                    ^
+encGlue.c:607:4: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  607 |    XPUSHs(nmsv);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:25: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                         ^
+encGlue.c:607:4: note: ')' token is here
+  607 |    XPUSHs(nmsv);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:27: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                           ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:607:4: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  607 |    XPUSHs(nmsv);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:59: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                 ^
+encGlue.c:607:4: note: ')' token is here
+  607 |    XPUSHs(nmsv);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:61: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                   ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:738:21: warning: passing 'U8 *' (aka 'unsigned char *') to parameter of type 'const char *' converts between pointers
+      to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  738 |      sv_setpvn(stmp,s,len);
+      |                     ^
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/proto.h:4783:56: note: passing argument to
+      parameter 'ptr' here
+ 4783 | Perl_sv_setpvn(pTHX_ SV * const sv, const char * const ptr, const STRLEN len);
+      |                                                        ^
+encGlue.c:739:22: warning: passing 'U8 *' (aka 'unsigned char *') to parameter of type 'const char *' converts between pointers
+      to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  739 |      if (has_highbit(s,len))
+      |                      ^
+./tkGlue.h:65:36: note: passing argument to parameter 's' here
+   65 | extern int      has_highbit(CONST char *s,int l);
+      |                                         ^
+encGlue.c:744:21: warning: passing 'U8 *' (aka 'unsigned char *') to parameter of type 'const char *' converts between pointers
+      to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  744 |      sv_setpvn(stmp,s,len);
+      |                     ^
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/proto.h:4783:56: note: passing argument to
+      parameter 'ptr' here
+ 4783 | Perl_sv_setpvn(pTHX_ SV * const sv, const char * const ptr, const STRLEN len);
+      |                                                        ^
+encGlue.c:747:4: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  747 |    PUSHMARK(sp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:69:5: note: expanded from macro 'PUSHMARK'
+   69 |     STMT_START {                                                      \
+      |     ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:747:4: note: '{' token is here
+  747 |    PUSHMARK(sp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:69:16: note: expanded from macro 'PUSHMARK'
+   69 |     STMT_START {                                                      \
+      |                ^
+encGlue.c:747:4: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  747 |    PUSHMARK(sp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:78:5: note: expanded from macro 'PUSHMARK'
+   78 |     } STMT_END
+      |     ^
+encGlue.c:747:4: note: ')' token is here
+  747 |    PUSHMARK(sp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:78:7: note: expanded from macro 'PUSHMARK'
+   78 |     } STMT_END
+      |       ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:748:4: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  748 |    XPUSHs(PerlEncObj(encoding));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:19: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:748:4: note: '{' token is here
+  748 |    XPUSHs(PerlEncObj(encoding));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:30: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                    ^
+encGlue.c:748:4: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  748 |    XPUSHs(PerlEncObj(encoding));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:25: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:748:4: note: '{' token is here
+  748 |    XPUSHs(PerlEncObj(encoding));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:36: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                                    ^
+encGlue.c:748:4: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  748 |    XPUSHs(PerlEncObj(encoding));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:25: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                         ^
+encGlue.c:748:4: note: ')' token is here
+  748 |    XPUSHs(PerlEncObj(encoding));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:27: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                           ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:748:4: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  748 |    XPUSHs(PerlEncObj(encoding));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:59: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                 ^
+encGlue.c:748:4: note: ')' token is here
+  748 |    XPUSHs(PerlEncObj(encoding));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:61: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                   ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:749:4: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  749 |    XPUSHs(stmp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:19: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:749:4: note: '{' token is here
+  749 |    XPUSHs(stmp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:30: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                    ^
+encGlue.c:749:4: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  749 |    XPUSHs(stmp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:25: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:749:4: note: '{' token is here
+  749 |    XPUSHs(stmp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:36: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                                    ^
+encGlue.c:749:4: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  749 |    XPUSHs(stmp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:25: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                         ^
+encGlue.c:749:4: note: ')' token is here
+  749 |    XPUSHs(stmp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:27: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                           ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:749:4: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  749 |    XPUSHs(stmp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:59: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                 ^
+encGlue.c:749:4: note: ')' token is here
+  749 |    XPUSHs(stmp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:61: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                   ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:750:4: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  750 |    XPUSHs(quiet);
+      |    ^~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:19: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:750:4: note: '{' token is here
+  750 |    XPUSHs(quiet);
+      |    ^~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:30: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                    ^
+encGlue.c:750:4: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  750 |    XPUSHs(quiet);
+      |    ^~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:25: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:750:4: note: '{' token is here
+  750 |    XPUSHs(quiet);
+      |    ^~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:36: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                                    ^
+encGlue.c:750:4: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  750 |    XPUSHs(quiet);
+      |    ^~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:25: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                         ^
+encGlue.c:750:4: note: ')' token is here
+  750 |    XPUSHs(quiet);
+      |    ^~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:27: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                           ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:750:4: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  750 |    XPUSHs(quiet);
+      |    ^~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:59: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                 ^
+encGlue.c:750:4: note: ')' token is here
+  750 |    XPUSHs(quiet);
+      |    ^~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:61: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                   ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:864:4: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  864 |    PUSHMARK(sp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:69:5: note: expanded from macro 'PUSHMARK'
+   69 |     STMT_START {                                                      \
+      |     ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:864:4: note: '{' token is here
+  864 |    PUSHMARK(sp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:69:16: note: expanded from macro 'PUSHMARK'
+   69 |     STMT_START {                                                      \
+      |                ^
+encGlue.c:864:4: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  864 |    PUSHMARK(sp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:78:5: note: expanded from macro 'PUSHMARK'
+   78 |     } STMT_END
+      |     ^
+encGlue.c:864:4: note: ')' token is here
+  864 |    PUSHMARK(sp);
+      |    ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:78:7: note: expanded from macro 'PUSHMARK'
+   78 |     } STMT_END
+      |       ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:865:4: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  865 |    XPUSHs(PerlEncObj(encoding));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:19: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:865:4: note: '{' token is here
+  865 |    XPUSHs(PerlEncObj(encoding));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:30: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                    ^
+encGlue.c:865:4: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  865 |    XPUSHs(PerlEncObj(encoding));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:25: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:865:4: note: '{' token is here
+  865 |    XPUSHs(PerlEncObj(encoding));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:36: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                                    ^
+encGlue.c:865:4: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  865 |    XPUSHs(PerlEncObj(encoding));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:25: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                         ^
+encGlue.c:865:4: note: ')' token is here
+  865 |    XPUSHs(PerlEncObj(encoding));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:27: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                           ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:865:4: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  865 |    XPUSHs(PerlEncObj(encoding));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:59: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                 ^
+encGlue.c:865:4: note: ')' token is here
+  865 |    XPUSHs(PerlEncObj(encoding));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:61: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                   ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:869:4: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  869 |    XPUSHs(sv_2mortal(sv));
+      |    ^~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:19: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:869:4: note: '{' token is here
+  869 |    XPUSHs(sv_2mortal(sv));
+      |    ^~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:30: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                    ^
+encGlue.c:869:4: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  869 |    XPUSHs(sv_2mortal(sv));
+      |    ^~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:25: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:869:4: note: '{' token is here
+  869 |    XPUSHs(sv_2mortal(sv));
+      |    ^~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:36: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                                    ^
+encGlue.c:869:4: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  869 |    XPUSHs(sv_2mortal(sv));
+      |    ^~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:25: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                         ^
+encGlue.c:869:4: note: ')' token is here
+  869 |    XPUSHs(sv_2mortal(sv));
+      |    ^~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:27: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                           ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:869:4: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  869 |    XPUSHs(sv_2mortal(sv));
+      |    ^~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:59: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                 ^
+encGlue.c:869:4: note: ')' token is here
+  869 |    XPUSHs(sv_2mortal(sv));
+      |    ^~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:61: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                   ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:870:4: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  870 |    XPUSHs(fallback);
+      |    ^~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:19: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:870:4: note: '{' token is here
+  870 |    XPUSHs(fallback);
+      |    ^~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:30: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                    ^
+encGlue.c:870:4: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  870 |    XPUSHs(fallback);
+      |    ^~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:25: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:870:4: note: '{' token is here
+  870 |    XPUSHs(fallback);
+      |    ^~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:36: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                                    ^
+encGlue.c:870:4: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  870 |    XPUSHs(fallback);
+      |    ^~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:25: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                         ^
+encGlue.c:870:4: note: ')' token is here
+  870 |    XPUSHs(fallback);
+      |    ^~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:27: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                           ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:870:4: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  870 |    XPUSHs(fallback);
+      |    ^~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:59: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                 ^
+encGlue.c:870:4: note: ')' token is here
+  870 |    XPUSHs(fallback);
+      |    ^~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:61: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                   ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:929:2: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  929 |  PUSHMARK(sp);
+      |  ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:69:5: note: expanded from macro 'PUSHMARK'
+   69 |     STMT_START {                                                      \
+      |     ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:929:2: note: '{' token is here
+  929 |  PUSHMARK(sp);
+      |  ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:69:16: note: expanded from macro 'PUSHMARK'
+   69 |     STMT_START {                                                      \
+      |                ^
+encGlue.c:929:2: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  929 |  PUSHMARK(sp);
+      |  ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:78:5: note: expanded from macro 'PUSHMARK'
+   78 |     } STMT_END
+      |     ^
+encGlue.c:929:2: note: ')' token is here
+  929 |  PUSHMARK(sp);
+      |  ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:78:7: note: expanded from macro 'PUSHMARK'
+   78 |     } STMT_END
+      |       ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:930:2: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  930 |  XPUSHs(PerlEncObj(encoding));
+      |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:19: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:930:2: note: '{' token is here
+  930 |  XPUSHs(PerlEncObj(encoding));
+      |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:30: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                    ^
+encGlue.c:930:2: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  930 |  XPUSHs(PerlEncObj(encoding));
+      |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:25: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:930:2: note: '{' token is here
+  930 |  XPUSHs(PerlEncObj(encoding));
+      |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:36: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                                    ^
+encGlue.c:930:2: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  930 |  XPUSHs(PerlEncObj(encoding));
+      |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:25: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                         ^
+encGlue.c:930:2: note: ')' token is here
+  930 |  XPUSHs(PerlEncObj(encoding));
+      |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:27: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                           ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:930:2: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  930 |  XPUSHs(PerlEncObj(encoding));
+      |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:59: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                 ^
+encGlue.c:930:2: note: ')' token is here
+  930 |  XPUSHs(PerlEncObj(encoding));
+      |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:61: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                   ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:933:2: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  933 |  XPUSHs(sv_2mortal(sv));
+      |  ^~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:19: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:933:2: note: '{' token is here
+  933 |  XPUSHs(sv_2mortal(sv));
+      |  ^~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:30: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                    ^
+encGlue.c:933:2: warning: '(' and '{' tokens introducing statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  933 |  XPUSHs(sv_2mortal(sv));
+      |  ^~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:25: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                         ^~~~~~~~~~
+./ppport.h:5372:31: note: expanded from macro 'STMT_START'
+ 5372 | #  define STMT_START    (void)( /* gcc supports ``({ STATEMENTS; })'' */
+      |                               ^
+encGlue.c:933:2: note: '{' token is here
+  933 |  XPUSHs(sv_2mortal(sv));
+      |  ^~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:404:36: note: expanded from macro 'EXTEND'
+  404 | #  define EXTEND(p,n)   STMT_START {                                    \
+      |                                    ^
+encGlue.c:933:2: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  933 |  XPUSHs(sv_2mortal(sv));
+      |  ^~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:25: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                         ^
+encGlue.c:933:2: note: ')' token is here
+  933 |  XPUSHs(sv_2mortal(sv));
+      |  ^~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:32: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                      ^~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:410:27: note: expanded from macro 'EXTEND'
+  410 |                         } STMT_END
+      |                           ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+encGlue.c:933:2: warning: '}' and ')' tokens terminating statement expression appear in different macro expansion contexts
+      [-Wcompound-token-split-by-macro]
+  933 |  XPUSHs(sv_2mortal(sv));
+      |  ^~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:59: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                 ^
+encGlue.c:933:2: note: ')' token is here
+  933 |  XPUSHs(sv_2mortal(sv));
+      |  ^~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/pp.h:498:61: note: expanded from macro 'XPUSHs'
+  498 | #define XPUSHs(s)       STMT_START { EXTEND(sp,1); *++sp = (s); } STMT_END
+      |                                                                   ^~~~~~~~
+./ppport.h:5373:25: note: expanded from macro 'STMT_END'
+ 5373 | #  define STMT_END      )
+      |                         ^
+56 warnings generated.
+cc -c  -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ evtGlue.c
+evtGlue.c:54:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+   54 | PerlCheckProc(data, flags)
+      | ^
+1 warning generated.
+cc -c  -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ objGlue.c
+objGlue.c:500:26: warning: passing 'char *' to parameter of type 'const U8 *' (aka 'const unsigned char *') converts between
+      pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  500 |      if (!is_utf8_string(s,len))
+      |                          ^
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/inline.h:1408:38: note: passing argument to
+      parameter 's' here
+ 1408 | Perl_is_utf8_string_loclen(const U8 *s, STRLEN len, const U8 **ep, STRLEN *el)
+      |                                      ^
+objGlue.c:506:26: warning: passing 'char *' to parameter of type 'const U8 *' (aka 'const unsigned char *') converts between
+      pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  506 |      if (!is_utf8_string(s,len))
+      |                          ^
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/inline.h:1408:38: note: passing argument to
+      parameter 's' here
+ 1408 | Perl_is_utf8_string_loclen(const U8 *s, STRLEN len, const U8 **ep, STRLEN *el)
+      |                                      ^
+objGlue.c:564:26: warning: passing 'char *' to parameter of type 'const U8 *' (aka 'const unsigned char *') converts between
+      pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  564 |      if (!is_utf8_string(s,len))
+      |                          ^
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/inline.h:1408:38: note: passing argument to
+      parameter 's' here
+ 1408 | Perl_is_utf8_string_loclen(const U8 *s, STRLEN len, const U8 **ep, STRLEN *el)
+      |                                      ^
+objGlue.c:571:28: warning: passing 'char *' to parameter of type 'const U8 *' (aka 'const unsigned char *') converts between
+      pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  571 |        if (!is_utf8_string(s,len))
+      |                            ^
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/inline.h:1408:38: note: passing argument to
+      parameter 's' here
+ 1408 | Perl_is_utf8_string_loclen(const U8 *s, STRLEN len, const U8 **ep, STRLEN *el)
+      |                                      ^
+objGlue.c:597:26: warning: passing 'char *' to parameter of type 'const U8 *' (aka 'const unsigned char *') converts between
+      pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  597 |      if (!is_utf8_string(s,strlen(s)))
+      |                          ^
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/inline.h:1408:38: note: passing argument to
+      parameter 's' here
+ 1408 | Perl_is_utf8_string_loclen(const U8 *s, STRLEN len, const U8 **ep, STRLEN *el)
+      |                                      ^
+objGlue.c:630:29: warning: incompatible pointer types passing 'int *' to parameter of type 'STRLEN *' (aka 'unsigned long *')
+      [-Wincompatible-pointer-types]
+  630 |    return (unsigned char *) SvPV(objPtr, *lengthPtr);
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/sv.h:1972:37: note: expanded from macro 'SvPV'
+ 1972 | #define SvPV(sv, len)               SvPV_flags(sv, len, SV_GMAGIC)
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/sv.h:1952:31: note: expanded from macro
+      'SvPV_flags'
+ 1952 |    Perl_SvPV_helper(aTHX_ sv, &len, flags, SvPVnormal_type_,                \
+      |                               ^~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/sv_inline.h:921:33: note: passing argument to
+      parameter 'lp' here
+  921 |                  STRLEN * const lp,
+      |                                 ^
+objGlue.c:719:43: warning: passing 'unsigned char *' to parameter of type 'const char *' converts between pointers to integer
+      types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  719 |          av_store(av,i++,Tcl_NewStringObj(base,(s-base)));
+      |                                           ^~~~
+objGlue.c:367:31: note: passing argument to parameter 'bytes' here
+  367 | Tcl_NewStringObj (CONST char *bytes, int length)
+      |                               ^
+objGlue.c:773:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  773 | Tcl_AppendElement(interp, string)
+      | ^
+objGlue.c:992:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  992 | Tcl_DStringAppendElement(dsPtr, string)
+      | ^
+objGlue.c:1065:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1065 | Tcl_GetIndexFromObj(interp, objPtr, tablePtr, msg, flags, indexPtr)
+      | ^
+objGlue.c:1135:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1135 | Tcl_AppendToObj(objPtr, bytes, length)
+      | ^
+objGlue.c:1174:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1174 | Tcl_WrongNumArgs(interp, objc, objv, message)
+      | ^
+objGlue.c:1720:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1720 | LangCopyArg(sv)
+      | ^
+13 warnings generated.
+cc -c  -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ tixGlue.c
+cc -c  -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ tkGlue.c
+tkGlue.c:229:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  229 | LangCatArg(out, sv, refs)
+      | ^
+tkGlue.c:312:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  312 | LangNull(sv)
+      | ^
+tkGlue.c:322:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  322 | LangMergeString(argc, args)
+      | ^
+tkGlue.c:345:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  345 | LangPrint(sv)
+      | ^
+tkGlue.c:454:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  454 | MakeReference(sv)
+      | ^
+tkGlue.c:464:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  464 | Blessed(package, sv)
+      | ^
+tkGlue.c:513:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  513 | InterpHv(interp,fatal)
+      | ^
+tkGlue.c:628:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  628 | Tcl_GetObjResult(interp)
+      | ^
+tkGlue.c:636:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  636 | Tcl_ResetResult(interp)
+      | ^
+tkGlue.c:657:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  657 | Tcl_SetObjResult(interp, sv)
+      | ^
+tkGlue.c:694:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  694 | Lang_SetBinaryResult(interp, string, len, freeProc)
+      | ^
+tkGlue.c:715:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  715 | Tcl_SetResult(interp, string, freeProc)
+      | ^
+tkGlue.c:725:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  725 | Tcl_CallWhenDeleted(interp, proc, clientData)
+      | ^
+tkGlue.c:807:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  807 | Tcl_DeleteInterp(interp)
+      | ^
+tkGlue.c:825:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  825 | Lang_DeadMainWindow(interp,tkwin)
+      | ^
+tkGlue.c:864:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  864 | struct_sv(ptr,sz)
+      | ^
+tkGlue.c:899:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  899 | tilde_magic(hv,sv)
+      | ^
+tkGlue.c:948:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  948 | LangSetString(sp, s)
+      | ^
+tkGlue.c:972:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  972 | LangSetDefault(sp, s)
+      | ^
+tkGlue.c:999:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+  999 | LangSetObj(sp, arg)
+      | ^
+tkGlue.c:1030:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1030 | LangOldSetArg(sp, arg, file, line)
+      | ^
+tkGlue.c:1043:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1043 | LangSetVar(sp,sv)
+      | ^
+tkGlue.c:1058:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1058 | LangSetInt(sp, v)
+      | ^
+tkGlue.c:1075:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1075 | LangSetDouble(sp, v)
+      | ^
+tkGlue.c:1112:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1112 | WindowCommand(sv, hv_ptr, need)
+      | ^
+tkGlue.c:1155:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1155 | SVtoWindow(sv)
+      | ^
+tkGlue.c:1165:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1165 | SVtoHWND(sv)
+      | ^
+tkGlue.c:1306:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1306 | ObjectRef(interp, path)
+      | ^
+tkGlue.c:1322:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1322 | WidgetRef(interp, path)
+      | ^
+tkGlue.c:1341:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1341 | TkToWidget(tkwin,pinterp)
+      | ^
+tkGlue.c:1370:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1370 | TkToMainWindow(tkwin)
+      | ^
+tkGlue.c:1386:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1386 | LangWidgetObj(interp, tkwin)
+      | ^
+tkGlue.c:1395:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1395 | LangObjectObj(interp, name)
+      | ^
+tkGlue.c:1434:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1434 | LangFontObj(interp, tkfont, name)
+      | ^
+tkGlue.c:1485:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1485 | Lang_ClearErrorInfo(interp)
+      | ^
+tkGlue.c:1497:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1497 | Tcl_AddErrorInfo(interp, message)
+      | ^
+tkGlue.c:1514:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1514 | Check_Eval(interp)
+      | ^
+tkGlue.c:1570:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1570 | Set_widget(widget)
+      | ^
+tkGlue.c:1608:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1608 | PushObjCallbackArgs(interp, svp ,obj)
+      | ^
+tkGlue.c:1763:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1763 | PushCallbackArgs(interp, svp)
+      | ^
+tkGlue.c:1783:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1783 | SetTclResult(interp,count)
+      | ^
+tkGlue.c:1812:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1812 | PushVarArgs(ap,argc)
+      | ^
+tkGlue.c:1959:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1959 | void HandleBgErrors(clientData)
+      |      ^
+tkGlue.c:1999:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 1999 | Tcl_BackgroundError(interp)
+      | ^
+tkGlue.c:2039:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 2039 | Lang_MaybeError(interp,code,why)
+      | ^
+tkGlue.c:2054:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 2054 | ClearErrorInfo(win)
+      | ^
+tkGlue.c:2213:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 2213 | Call_Tk(info, items, args)
+      | ^
+tkGlue.c:2409:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 2409 | SelGetProc(clientData,interp,portion,numItems,format,type,tkwin)
+      | ^
+tkGlue.c:2515:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 2515 | isSwitch(s)
+      | ^
+tkGlue.c:2618:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 2618 | InsertArg(mark,posn,sv)
+      | ^
+tkGlue.c:2648:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 2648 | NameFromCv(cv)
+      | ^
+tkGlue.c:2670:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 2670 | Tk_MainWindow(interp)
+      | ^
+tkGlue.c:2687:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 2687 | InfoFromArgs(info,proc,mwcd,items,args)
+      | ^
+tkGlue.c:3103:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3103 | Lang_TkCommand(name,proc)
+      | ^
+tkGlue.c:3111:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3111 | Lang_TkSubCommand(name,proc)
+      | ^
+tkGlue.c:3182:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3182 | LangDeadWindow(interp, tkwin)
+      | ^
+tkGlue.c:3228:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3228 | Tcl_DeleteCommandFromToken(interp, info)
+      | ^
+tkGlue.c:3249:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3249 | Lang_DeleteWidget(interp, info)
+      | ^
+tkGlue.c:3280:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3280 | Lang_DeleteObject(interp, info)
+      | ^
+tkGlue.c:3294:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3294 | Lang_NewMainWindow(interp,tkwin)
+      | ^
+tkGlue.c:3303:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3303 | Lang_CreateWidget(interp, tkwin, proc, clientData, deleteProc)
+      | ^
+tkGlue.c:3341:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3341 | Lang_CreateObject(interp, cmdName, proc, clientData, deleteProc)
+      | ^
+tkGlue.c:3372:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3372 | Lang_CreateImage(interp, cmdName, proc, clientData, deleteProc, typePtr)
+      | ^
+tkGlue.c:3384:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3384 | Tcl_CreateObjCommand(interp, cmdName, proc, clientData, deleteProc)
+      | ^
+tkGlue.c:3473:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3473 | Tcl_IsSafe(interp)
+      | ^
+tkGlue.c:3492:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3492 | Tcl_SetCommandInfo(interp,cmdName,infoPtr)
+      | ^
+tkGlue.c:3544:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3544 | Tcl_CreateCommand(interp, cmdName, proc, clientData, deleteProc)
+      | ^
+tkGlue.c:3557:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3557 | LangVar2(interp, sv, part2, store)
+      | ^
+tkGlue.c:3583:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3583 | Tcl_ObjGetVar2(interp, sv, part2, flags)
+      | ^
+tkGlue.c:3618:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3618 | Tcl_ObjSetVar2(interp, sv, part2, newValue, flags)
+      | ^
+tkGlue.c:3637:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3637 | Tcl_SetVarArg(interp, sv, newValue, flags)
+      | ^
+tkGlue.c:3652:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3652 | LangCmpOpt(opt,arg,len)
+      | ^
+tkGlue.c:3677:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3677 | LangCmpArg(a,b)
+      | ^
+tkGlue.c:3878:19: warning: assigning to 'MGVTBL *' (aka 'struct mgvtbl *') from 'const MGVTBL *' (aka 'const struct mgvtbl *')
+      discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 3878 |    mg->mg_virtual = &PL_vtbl_uvar;
+      |                   ^ ~~~~~~~~~~~~~
+tkGlue.c:3791:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3791 | Lang_TraceVar2(interp, sv, part2, flags, tkproc, clientData)
+      | ^
+tkGlue.c:3889:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3889 | FindTkVarName(varName,flags)
+      | ^
+tkGlue.c:3957:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 3957 | Tcl_LinkVar(interp,varName,addr,type)
+      | ^
+tkGlue.c:4000:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 4000 | Tcl_UnlinkVar(interp,varName)
+      | ^
+tkGlue.c:4013:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 4013 | Lang_UntraceVar(interp, sv, flags, tkproc, clientData)
+      | ^
+tkGlue.c:4088:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 4088 | Lang_TraceVar(interp, varName, flags, proc, clientData)
+      | ^
+tkGlue.c:4099:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 4099 | LangFindVar(interp, tkwin, name)
+      | ^
+tkGlue.c:4131:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 4131 | LangStringMatch(string, match)
+      | ^
+tkGlue.c:4142:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 4142 | LangSaveVar(interp,sv,vp,type)
+      | ^
+tkGlue.c:4241:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 4241 | LangFreeVar(sv)
+      | ^
+tkGlue.c:4277:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 4277 | Lang_CallWithArgs(interp, sub, argc, argv)
+      | ^
+tkGlue.c:4577:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 4577 | LangClientMessage(interp, tkwin, event)
+      | ^
+tkGlue.c:4653:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 4653 | LangEventCallback(cdata, interp, event, tkwin, keySym)
+      | ^
+tkGlue.c:4741:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 4741 | LangFreeArg(sv, freeProc)
+      | ^
+tkGlue.c:4750:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 4750 | handle_generic(clientData, eventPtr)
+      | ^
+tkGlue.c:4813:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 4813 | Perl_GeomRequest(clientData,tkwin)
+      | ^
+tkGlue.c:4835:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 4835 | Perl_GeomLostSlave(clientData,tkwin)
+      | ^
+tkGlue.c:4896:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 4896 | handle_idle(clientData)
+      | ^
+tkGlue.c:4980:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 4980 | XEvent_Info(obj,s)
+      | ^
+tkGlue.c:5023:45: warning: cast to 'void *' from smaller integer type 'int' [-Wint-to-void-pointer-cast]
+ 5023 |         sv_setref_pv(eventSv, "DisplayPtr", (void *) number);
+      |                                             ^~~~~~~~~~~~~~~
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE/embed.h:701:77: note: expanded from macro
+      'sv_setref_pv'
+  701 | # define sv_setref_pv(a,b,c)                    Perl_sv_setref_pv(aTHX_ a,b,c)
+      |                                                                             ^
+tkGlue.c:5084:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 5084 | Tk_ChangeScreen(interp, dispName, screenIndex)
+      | ^
+tkGlue.c:5096:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 5096 | Tcl_TranslateFileName(interp, name, bufferPtr)
+      | ^
+tkGlue.c:5120:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 5120 | Tcl_PosixError(interp)
+      | ^
+tkGlue.c:5160:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 5160 | Lang_SetErrorCode(interp, code)
+      | ^
+tkGlue.c:5174:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 5174 | Lang_GetErrorCode(interp)
+      | ^
+tkGlue.c:5182:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 5182 | Lang_GetErrorInfo(interp)
+      | ^
+tkGlue.c:5190:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 5190 | LangBadFile(fd)
+      | ^
+tkGlue.c:5197:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 5197 | LangEventHook(flags)
+      | ^
+tkGlue.c:5234:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 5234 | Lang_FreeRegExp(re)
+      | ^
+tkGlue.c:5361:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 5361 | Tcl_RegExpExec(interp, re, cstring, cstart)
+      | ^
+tkGlue.c:5394:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 5394 | Tcl_RegExpRange(wrap, index, startPtr, endPtr)
+      | ^
+tkGlue.c:5444:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 5444 | Tcl_GetAssocData(interp,name,procPtr)
+      | ^
+tkGlue.c:5466:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 5466 | Tcl_SetAssocData(interp,name,proc,clientData)
+      | ^
+tkGlue.c:5495:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 5495 | install_vtab(name, table, size)
+      | ^
+tkGlue.c:5552:20: warning: incompatible pointer types initializing 'STRLEN *' (aka 'unsigned long *') with an expression of
+      type 'char *' [-Wincompatible-pointer-types]
+ 5552 |  COP_WARNINGS_TYPE old_warn = PL_curcop->cop_warnings;
+      |                    ^          ~~~~~~~~~~~~~~~~~~~~~~~
+tkGlue.c:5560:26: warning: incompatible pointer types assigning to 'char *' from 'STRLEN *' (aka 'unsigned long *')
+      [-Wincompatible-pointer-types]
+ 5560 |  PL_curcop->cop_warnings = old_warn;
+      |                          ^ ~~~~~~~~
+tkGlue.c:5619:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 5619 | Tk_GetUid(key)
+      | ^
+tkGlue.c:5637:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 5637 | Tcl_FSGetCwd(interp)
+      | ^
+tkGlue.c:5665:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in
+      C23 [-Wdeprecated-non-prototype]
+ 5665 | Tcl_GetCwd(interp, cwdPtr)
+      | ^
+113 warnings generated.
+cc -c  -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ tkGlue_f.c
+cc -c  -I/usr/X11R6/include -I/opt/X11/include/freetype2 -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong -Wno-error=implicit-function-declaration -O3   -DVERSION=\"804.036\" -DXS_VERSION=\"804.036\"  "-I/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/CORE"   -Wall -Wno-implicit-int -Wno-comment -Wno-unused -D__USE_FIXED_PROTOTYPES__ tkWin32Dll.c
+rm -f blib/arch/auto/Tk/Tk.bundle
+LD_RUN_PATH="/usr/X11R6/lib" cc -Wl,-rpath,"/usr/X11R6/lib" -mmacosx-version-min=26.6 -bundle -undefined dynamic_lookup -fstack-protector-strong  Tk.o chnGlue.o encGlue.o evtGlue.o objGlue.o tixGlue.o tkGlue.o tkGlue_f.o tkWin32Dll.o  -o blib/arch/auto/Tk/Tk.bundle pTk/libpTk.a \
+	   -L/usr/X11R6/lib -lXft -lX11 -lfontconfig   \
+	  
+chmod 755 blib/arch/auto/Tk/Tk.bundle
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" "-Iblib/arch" "-Iblib/lib" MANIFEST.SKIP.PL MANIFEST.SKIP 
+Reading pTk/mTk/additions/pTk.exc
+Reading pTk/mTk/generic/pTk.exc
+Reading pTk/mTk/tclGeneric/pTk.inc
+Reading pTk/mTk/tclUnix/pTk.inc
+Reading pTk/mTk/tclWin/pTk.inc
+Reading pTk/mTk/tixGeneric/pTk.exc
+Reading pTk/mTk/tixUnix/pTk.exc
+Reading pTk/mTk/tixWin/pTk.exc
+Reading pTk/mTk/unix/pTk.exc
+Reading pTk/mTk/win/pTk.exc
+Reading pTk/mTk/xlib/pTk.exc
+cp gedi blib/script/gedi
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/gedi
+cp ptked blib/script/ptked
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/ptked
+cp ptksh blib/script/ptksh
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/ptksh
+Sorry no HTML building yet
+$ echo $?
+0
 $
 ```
 
