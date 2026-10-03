@@ -18410,6 +18410,55 @@ todo:
 多数の品目や項目などを一覧化した目録(1行に1品目(項目)を列挙)のこと。  
 1行もしくは複数を選択し、他の操作を行うことができる。  
 
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "リストボックス(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '未選択';
+
+	# 以下、ウィジェット生成。
+		# リストボックス。
+	my $listbox = $mw->Listbox(
+				-height => 5,
+				-width => 10,
+				-background => 'white',
+			)->pack();
+	#
+	# 表示する項目定義。
+	my $strList = decode('utf8', '一覧化');
+	my @itemsList = ("リスト1", "List2", $strList, decode('utf8', "りすと三"), );
+	# リストボックスの項目を挿入。
+	foreach my $item (@itemsList) {
+		$listbox->insert('end', $item);
+	}
+
+	# ラベル(リストボックスへの入力文字列をボタン押下によりここに表示する)。
+	$output = decode('utf8', $output);
+	my $label = $mw->Label(
+			-textvariable => \$output,
+		)->pack();
+
+	# 選択イベントのバインド（単一選択）
+	my $fmt = decode('utf8', "選択項目: ");
+	$listbox->bind('<<ListboxSelect>>', sub {
+		# curselection()はインデックスの「リスト」として返る。
+		my ($index) = $listbox->curselection;
+		return unless defined $index;	# 未選択(解除)なら何もしない。
+		my $text = $listbox->get($index);
+		$output = $fmt . $text;	# 文字列追加。
+	});
+
+	MainLoop;
+	say "終了。";
+}
+&widget();
+```
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
