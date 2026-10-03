@@ -11965,6 +11965,38 @@ drwxr-xr-x    7 asakunotomohiro  staff   224B  2月 14  2021 xt/
 $
 ```
 
+以下、makeファイル作成作業(失敗)。
+```terminal
+$ perl -v
+
+This is perl 5, version 34, subversion 1 (v5.34.1) built for darwin-thread-multi-2level
+(with 2 registered patches, see perl -V for more detail)
+
+Copyright 1987-2022, Larry Wall
+
+Perl may be copied only under the terms of either the Artistic License or the
+GNU General Public License, which may be found in the Perl 5 source kit.
+
+Complete documentation for Perl, including FAQ lists, should be found on
+this system using "man perl" or "perldoc perl".  If you have access to the
+Internet, point your browser at http://www.perl.org/, the Perl Home Page.
+
+$ perl Makefile.PL	←☆これをやることでmakeコマンドを実行できるようになるのだが、失敗。
+Cannot find '/System/Library/Perl/5.34/darwin-thread-multi-2level/CORE/perl.h' have you installed perl?
+Compilation failed in require at Makefile.PL line 37.
+BEGIN failed--compilation aborted at Makefile.PL line 39.
+$ make
+make: *** No targets specified and no makefile found.  Stop.
+$
+$ ll /System/Library/Perl/5.34/darwin-thread-multi-2level/CORE/perl.h	←☆必要なヘッダファイルが存在しないことが原因。
+ls: /System/Library/Perl/5.34/darwin-thread-multi-2level/CORE/perl.h: No such file or directory
+$
+```
+
+以下、手動インストール。
+```terminal
+```
+
 </details>
 
 
