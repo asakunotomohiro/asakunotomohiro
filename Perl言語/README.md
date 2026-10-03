@@ -11772,7 +11772,7 @@ $
 
 </details>
 
-<details><summary>手動のインストール。</summary>
+<details><summary>手動のインストール(少し古い)。</summary>
 
 以下、手動インストール。
 ```terminal
@@ -11814,6 +11814,14 @@ $
 ```
 
 </details>
+
+<details><summary>手動のインストール(MacOS.Tahoe向け)。</summary>
+
+C言語周りの状況が古いため、上記の手動インストールでは対応できない。  
+そのため、今回の入り組んだ手続きが必須になる(言うほど複雑ではないが)。  
+
+</details>
+
 
 以下、Tkモジュール導入済みか確認する。
 ```terminal
