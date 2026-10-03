@@ -11772,7 +11772,7 @@ $
 
 </details>
 
-<details><summary>手動のインストール。</summary>
+<details><summary>手動のインストール(少し古い)。</summary>
 
 以下、手動インストール。
 ```terminal
@@ -11812,6 +11812,9 @@ Manifying 2 pod documents
 　　　・
 $
 ```
+
+MacOS.Tahoe向けの手動のインストールでは、Perlのバージョンが古く、ヘッダファイルが用意されていないため、Tkモジュールを用意できない。  
+
 
 </details>
 
