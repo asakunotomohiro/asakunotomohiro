@@ -15071,7 +15071,7 @@ sub guiPlace() {
   * [x] [エントリ](#practicaluseTkwidgetscompendiumnormalentry)2022/02/10  
   * [x] [スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)2023/03/28  
   * [x] [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)2022/02/17  
-  * [ ] [リストボックス](#practicaluseTkwidgetscompendiumnormallistbox)  
+  * [x] [リストボックス](#practicaluseTkwidgetscompendiumnormallistbox)2026/10/03  
   * [x] [テキスト](#practicaluseTkwidgetscompendiumnormaltext)2022/04/10  
   * [x] [スケール](#practicaluseTkwidgetscompendiumnormalscale)2022/02/18  
   * [ ] [フレーム](#practicaluseTkwidgetscompendiumnormalframe)  
