@@ -15086,7 +15086,7 @@ sub guiPlace() {
   * [x] [アジャスタ](#practicaluseTkwidgetscompendiumnormaladjuster)2022/02/18  
     todo: プログラムなし。  
   * [x] [バルーン](#practicaluseTkwidgetscompendiumnormalballoon)2022/02/14  
-  * [ ] [ブラウズエントリ](#practicaluseTkwidgetscompendiumnormalbrowseentry)  
+  * [x] [ブラウズエントリ](#practicaluseTkwidgetscompendiumnormalbrowseentry)2026/10/04  
   * [ ] [カラーエディタ](#practicaluseTkwidgetscompendiumnormalcoloreditor)  
   * [x] [ファイルセレクト](#practicaluseTkwidgetscompendiumnormalfileselect)2022/02/16  
   * [ ] [階層構造ウィジェット](#practicaluseTkwidgetscompendiumnormalhierarchicalstructure)  
@@ -19729,7 +19729,54 @@ sub widget() {
 様式：
 `$mainWindow->BrowseEntry(-label => ラベル内容, -variable => 変数ポインタ, オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+[エントリ](#practicaluseTkwidgetscompendiumnormalentry)ウィジェットの読み取り専用テキストボックス機能のように1行表示だが、矢印ボタンから一覧表示から選択できる。  
+※もしかしたらエントリウィジェットのように入力可能にできるのかもしれない。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::BrowseEntry;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "ブラウズエントリウィジェット(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '未選択';
+
+	# 端末利用可能なフォント群取得。
+	my @fontFamilies = sort($mw->fontFamilies);
+	my $fontName = $fontFamilies[0];
+
+	# 以下、ウィジェット生成。
+		# ブラウズエントリ。
+	my $browseEntry = $mw->BrowseEntry(
+				-label => "Font ",
+				-variable => \$fontName,
+				-choices => \@fontFamilies,
+				-browsecmd => \&PrintFont,
+			)->pack(
+					-side => 'top',
+					-fill => 'x',
+				);
+
+	# ラベル(リストボックスへの入力文字列をボタン押下によりここに表示する)。
+	$output = decode('utf8', $output);
+	my $label = $mw->Label(
+			-textvariable => \$output,
+		)->pack();
+
+	MainLoop;
+	say "終了。";
+
+	sub PrintFont {
+		print "${fontName}選択。";
+		$output = "${fontName}";
+	}
+}
+&widget();
+```
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -19740,6 +19787,20 @@ sub widget() {
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * arrowimage  
+  * autolimitheight  
+  * autolistwidth  
+  * browsecmd  
+  * browse2cmd  
+  * buttontakefocus  
+  * choices  
+  * colorstate  
+  * listcmd  
+  * listheight  
+  * listwidth  
+  * state  
+  * style  
+  * variable  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
