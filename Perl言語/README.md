@@ -16793,19 +16793,13 @@ sub widget() {
 				);
 		# メニューバの一覧。
 	$menu->add('cascade',
-#				-label => "ファイル",
 				-label => decode('utf8', 'ファイル'),
-#				-label => "File",
 			);
 	$menu->add('cascade',
-#				-label => '編集',
 				-label => decode('utf8', '編集'),
-#				-label => 'Edit',
 			);
 		# 各メニューバ一覧の各項目に、さらに項目追加。
 	my $menuItem_File = $menu->Menu();
-#	$menu->entryconfigure("ファイル",
-#	$menu->entryconfigure("File",
 	$menu->entryconfigure(decode('utf8', 'ファイル'),
 							-menu => $menuItem_File,
 						);
@@ -16814,66 +16808,42 @@ sub widget() {
 						);
 	$menuItem_File->add('separator');
 	$menuItem_File->add('cascade',
-#							-label => "印刷...",
 							-label => decode('utf8', '印刷...'),
-#							-label => "Print...",
 						);
 	$menuItem_File->add('separator');
 	$menuItem_File->add('command',
-#							-label => "終了",
 							-label => decode('utf8', '終了'),
-#							-label => "Exit",
 							-command => sub { exit; },
 						);
 
 	# カスケード
 	my $cas = $menuItem_File->Menu();
-#	$menuItem_File->entryconfigure("印刷...",
-#	$menuItem_File->entryconfigure("Print...",
 	$menuItem_File->entryconfigure(decode('utf8', '印刷...'),
 									-menu => $cas,
 								);
 	$cas->add('command',
-#						-label => "設定",
-#						-label => "Setting",
 						-label => decode('utf8', '設定'),
 				);
 	$cas->add('command',
-#						-label => "印刷",
-#						-label => "Print",
 						-label => decode('utf8', '印刷'),
 				);
 
 		# 各メニューバ一覧の各項目に、さらに項目追加。
 	my $menuItem_Edit = $menu->Menu();
-#	$menu->entryconfigure("編集",
-#	$menu->entryconfigure("Edit",
 	$menu->entryconfigure(decode('utf8', '編集'),
 							-menu => $menuItem_Edit,
 						);
 	$menuItem_Edit->add('command',
-#							-label => "戻る",
-#							-label => "Undo",
 							-label => decode('utf8', '戻る'),
 						);
 	$menuItem_Edit->add('command',
-#							-label => "進む",
-#							-label => "Go",
 							-label => decode('utf8', '進む'),
 						);
 	$menuItem_Edit->add('separator');
 	$menuItem_Edit->add('command',
-#							-label => "終了",
-#							-label => "Exit",
 							-label => decode('utf8', '終了'),
 							-command => sub { exit; },
 						);
-
-		# ラベル(エントリへの入力文字列をボタン押下によりここに表示する)。
-	$output = decode('utf8', $output);
-	my $label = $mw->Label(
-			-textvariable => \$output,
-		)->pack();
 
 	MainLoop;
 	say "終了。";
