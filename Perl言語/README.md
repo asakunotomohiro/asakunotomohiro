@@ -143,6 +143,7 @@ $
     * [x] [if修飾子](#practicaluseConditionalifmodifier)  
   * [ ] [繰り返し](#practicaluseRepetition繰り返し)  
   * [ ] [関数](#practicaluseFunction関数)  
+    [x] [wantarray関数での戻り値判定(スカラー・リスト)](#practicaluseFunctionReturnScalarList)  
     [x] [ライブラリ作成(`require`)](#practicaluseFunctionLibrequire)  
     [x] [モジュール作成(`use`)](#practicaluseFunctionLibuse)  
     **todo**あり。  
@@ -209,8 +210,10 @@ $
   * [x] [JSONデータ](#practicalusejsonfile)  
   * [ ] [オブジェクト指向](#practicaluseObjectorientation)  
     [x] オブジェクト指向入門(読み切っていない)  
+        todo: やり残しあり。  
         * [オブジェクト指向入門(1章)](#objectorientedPerl4894713004one)を読み直す。  
     [x] Perl入門(todoあり)  
+        todo: やり残しあり。  
         * [モジュール](#practicaluseFunctionLibuse)部分読み直し。  
     [ ] オブジェクト指向Perl入門  
     [ ] 配列とスカラのbless  
@@ -225,6 +228,15 @@ $
     [ ] 多重ディスパッチ  
     [ ] 永続オブジェクト  
   * [ ] [テスト方法](#practicaluseTester)  
+  * [ ] [bless演算子](#practicaluseblessoperator)  
+    todo: 理解していないため、調べ直す。  
+  * [ ] [tie演算子(タイ変数)](#practicalusetiemagically)  
+    todo: 理解していないため、調べ直す。  
+    * [x] スカラーのタイ変数  
+    * [x] 配列のタイ変数  
+      ある程度調査終了(todoあり)。  
+    * [ ] ハッシュのタイ変数  
+    * [ ] ファイルハンドルのタイ変数  
   * [x] [標準関数(モジュール)](#practicaluseFunctionLibuse)  
     [インストール](#practicalusecpan)利用などは別にある。  
   * [x] [プロセス管理](#practicaluseSystemfunc)  
@@ -448,7 +460,7 @@ sub gui() {
 
 
 ##### デフォルト変数(`$_`)
-変数を指定する場所で変数が指定されていない場合、`$_`が自動的に使われる(ユーザからの目には見えないが、あえてそれを指定することもできる)。  
+変数を指定する場所で変数が指定されていない場合、[`$_`](https://perldoc.jp/docs/perl/5.20.1/perlvar.pod)が自動的に使われる(ユーザからの目には見えないが、あえてそれを指定することもできる)。  
 
 ```Perl
 $_ = "hoge";	# myを付けてはならない(暗黙宣言)。
@@ -712,6 +724,7 @@ say $hoge;	# 83
     ビット否定演算子。  
   * [x] [マッチ演算子(正規表現)](#practicaluseRegularexpression)  
     [x] 結合演算子`=~`  
+  * [x] [bless演算子](#practicaluseblessoperator)  
   * [ ] 優先順位  
     [C言語での優先順位と代わらない](https://perldoc.jp/docs/perl/5.10.0/perlfaq7.pod#Why32do32Perl32operators32have32different32precedence32than32C32operators63)  
 
@@ -1191,9 +1204,9 @@ if ( defined $boo[2] ) {	←☆変数に値は入っていない(空は偽)。
 	# 出力結果：	←☆出力されない。
 
 unless ( defined $boo[2] ) {	←☆変数に値は入っていない。
-	say "出力されるため、成功。";
+	say "出力されるため、成功($boo[2])。";
 }
-	# 出力結果：	←☆出力されない。
+	# 出力結果：出力されるため、成功()。	←☆出力される。
 ```
 **undef**との比較は、`==`だろうが、`eq`だろうが、気にしなくて良いようだな。  
 
@@ -1455,6 +1468,7 @@ while( ( my $index, my $value ) = each @hoge ) {
 
 ### 関数
 Perlでは、サブルーチンというようだ。  
+[オブジェクト指向プログラミング](#practicaluseObjectorientation)では、[メソッド](#objectorientedPerl4894713004oneMethod)とも言う。  
 
 * 絶対的に勉強する一覧  
   * [x] 使い回せるようにまとめること。  
@@ -1547,88 +1561,6 @@ print( hoge($test) );		# 戻り値がリストコンテクスト。
   * `1`  
     真であり定義済みである、リストを返す。  
 
-<a name="functionReturnScalarList"></a>
-<details><summary>関数からの戻り値の挙動確認(wantarray関数)</summary>
-
-呼び出し側による戻り値の期待に沿った型で戻せる。  
-
-以下、プログラム。
-```perl
-use v5.24;
-
-sub func
-{
-	# ここは、サブルーチン
-	my $boo = "本日は晴天なり。";
-	my @bar = ("boo", "bar",);
-
-	say "関数内部処理。";
-
-	return @bar if wantarray();				# 呼び出し側が配列を期待する場合は配列で戻す。
-	return $boo if defined(wantarray());	# 呼び出し側が変数を期待する場合は変数で戻す。
-}
-
-func();	# 戻り値を受け取らないため、何も返されない。
-		#		関数内部処理。
-		# は、出力された。
-
-my $scalar = func();	# 戻り値の種類がスカラコンテクスト。
-say $scalar;	# 本日は晴天なり。
-
-my @list = func();	# 戻り値の種類がリストコンテクスト。
-say "@list";	# boo bar
-say $list[0];	# boo
-say $list[1];	# bar
-```
-
-また、戻り値を常に受け取ってもらう前提のサブルーチンの場合、以下のように警告を出せる。
-```perl
-use v5.24;
-use Carp;	# ←☆警告表示にはこれが必要。
-
-sub function
-{
-	# ここは、サブルーチン。
-	say "戻り値受け取り警告。";
-	carp "戻り値は使うため、受け取るようにしましょう。";
-}
-
-function();
-	# 以下、出力結果。
-	#	戻り値は使うため、受け取るようにしましょう。 at 関数戻り値の種類.pl line 8.
-	#	main::function() called at 関数戻り値の種類.pl line 11
-	#	戻り値受け取り警告。	←☆警告後に処理が走る(上から順番に処理が動くわけではないって事)。
-```
-
-※警告を出すための関数呼び込み(要は、インクルード)が必須。  
-付け忘れた場合、エラーが出る。  
-```terminal
-String found where operator expected at 関数戻り値の種類.pl line 7, near "carp "戻り値は使うため、受け取るようにしましょう。""
-	(Do you need to predeclare carp?)
-syntax error at 関数戻り値の種類.pl line 7, near "carp "戻り値は使うため、受け取るようにしましょう。""
-Execution of 関数戻り値の種類.pl aborted due to compilation errors.
-```
-
-以下、関数の呼び出し元の特定関数利用プログラム。
-```perl
-use v5.24;
-
-sub hoge {
-	say "関数内";
-
-	my ($package, $file, $line) = caller();
-
-	return ($package, $file, $line);
-}
-
-my ($retpack, $retFile, $retLine) = hoge();
-say $retpack;	# main	←☆呼び出し元のパッケージ。
-say $retFile;	# 関数の呼び出し元.pl	←☆呼び出し元のコードを含んでいるファイルの名前。
-say $retLine;	# 11	←☆呼び出し元のファイル内の行。
-```
-
-</details>
-
 * スカラーコンテキスト(長音記号不要？)。  
   これは、普通に変数1つを戻り値扱いするため、気にすることはないだろう。  
 
@@ -1705,10 +1637,11 @@ print $hoge . '   <$count：' . "$count>\n";
   * [ ] 高階関数  
     変数の応用部分で説明する？  
 * オブジェクト指向  
-  * [ ] クラスの定義  
+  **関数名 パッケージ名();**の形式で呼び出す場合は、勝手が異なってくるため、気をつけること。  
+  * [x] クラスの定義  
   * [ ] フィールド  
-  * [ ] メソッド  
-  * [ ] コンストラクタ  
+  * [x] メソッド  
+  * [x] コンストラクタ  
 * オブジェクト指向  
   * [ ] カプセル化  
   * [ ] 継承  
@@ -1824,7 +1757,7 @@ Perlでオブジェクト指向開発ができるだけでなく、そのやり�
 勉強内容はPythonと基本同じ。  
 それをPerl用に移植する。  
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 * ルールもPythonと同じ。  
   * 点数を配列で定義する。  
@@ -1941,7 +1874,7 @@ say &addup3(10, 20);	# 55
     * 開始の数字を任意にする。  
     * 終了の数字を任意にする。  
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 以下、実際のプログラム。
 ```Perl
@@ -1983,7 +1916,7 @@ say &AddupGauss(1, 100);	# 5050
 Pythonでやったように、九九の式を出すのではなく、九九表を出すことにする。  
 ルールはPythonと同じ。  
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 * 作業ルール。  
   * 二重ループを使う。  
@@ -2033,7 +1966,7 @@ Pythonに倣い、試す数は**2〜2分のn**までの数で割ることを調�
 そのことを利用した方法で素数を求める。  
 後日、[エラトステネスの篩](#eratosthenesSieveChapter2)を使った効率のいいアルゴリズムを勉強する。  
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 * 素数を求めるルール  
   * 二重ループを使う。  
@@ -2114,7 +2047,7 @@ sub factorial() {
 
 </details>
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 * ルール1  
   再帰関数を使わない。  
@@ -2322,7 +2255,7 @@ sub prime_eratosthenes() {
 アルゴリズムの1つとして勉強することではない。  
 普通の一般説明。  
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 ```perl
 use v5.24;
@@ -2368,7 +2301,7 @@ sub main() {
 後から入れたデータを先に取り出す。  
 入れることを"Push"と言い、取り出すことを"Pop"と言う。  
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 以下、スタックアルゴリズム用プログラム。
 ```perl
@@ -2448,7 +2381,7 @@ Perlで関数にまとめるのが馬鹿らしいほど間抜けなプログラ�
 **キュー(queue)**とは、最初に入れたデータを最初に取り出すこと。  
 それを先入れ先出し(First In First Out)と言い、**FIFO**と略す。  
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 以下、キュープログラム。
 ```perl
@@ -2522,7 +2455,7 @@ sub main() {
 例）**データ1--->データ2--->データ3--->End**  
 しかし、それでは普通のアルゴリズムになってしまうため、そんなものを用いずに、普通にPerl言語特有の機能を活用することにした。  
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 以下、プログラム。
 ```perl
@@ -2639,7 +2572,7 @@ bar削除：
 そして、その葉から枝が2種類下に伸び、それぞれ葉が付く。
 それを繰り返す。  
 
-<details><summary>展開</summary>
+<details><summary>展開。</summary>
 
 以下、プログラム。
 ```perl
@@ -3200,6 +3133,8 @@ Python限定にしたくなかったが、他のプログラミング言語に�
     * [バッククォート(外部コマンド実行)](#practicalusebackquote)  
       結果を受け取る。  
     * [シグナルの送受信](#practicalusesignal)  
+  * [bless演算子](#practicaluseblessoperator)  
+  * [タイ変数](#practicalusetiemagically)  
   * [オブジェクト指向](#practicaluseObjectorientation)  
     2021/11/11〜  
   * [switchステートメント](#practicaluseGivenwhen)  
@@ -3218,7 +3153,7 @@ Python限定にしたくなかったが、他のプログラミング言語に�
   * 今後も機会があれば増やしていく。  
 
 <a name="practicaluseArrangement配列"></a>
-<details><summary>応用知識-配列</summary>
+<details><summary>応用知識-配列(splice含む)</summary>
 
 ### スプライス(任意の場所への追加・削除)
 配列への操作方法の応用として、配列途中への追加・削除を行う。  
@@ -3450,13 +3385,13 @@ sub typedef() {
 以下、悪手。
 ```perl
 sub hoge{
-    my %bar = @_;	←☆引数のハッシュがコピーとして受け取る。
+    my %bar = @_;	←☆引数のハッシュをコピーとして受け取る。
 }
 &hoge(%boo);	←☆ハッシュを引数に指定する。
 ```
 大変無駄な処理になっている。  
 
-以下、通常の関数への渡し方。
+以下、効率を考慮した関数への渡し方(第2引数部分)。
 ```perl
 use v5.24;
 
@@ -3578,6 +3513,204 @@ say $hoge	if $hoge;	# 出力なし。
 </details>
 
 <a name="practicaluseFunction関数"></a>
+<a name="practicaluseFunctionReturnScalarList"></a>
+<details><summary>応用知識-関数からの戻り値の挙動確認(wantarray関数)</summary>
+
+この関数の命名は[失敗](https://perldoc.jp/func/wantarray)だったそうだ。  
+
+呼び出し側による戻り値の期待に沿った型で戻せる。  
+
+以下、簡易的なプログラム。
+```perl
+use v5.24;
+
+sub func() {
+	my $scalar = 'スカラー変数';
+	my @array = qw(配列1 配列2);
+	if( wantarray ) {	←☆ここの記述方法を間違えた場合、間違った結果を返す(当たり前)。
+		say '配列で返す必要がある。';
+		return @array;
+	}
+	else{
+		say 'スカラーで返す必要がある。';
+		return $scalar;
+	}
+}
+&func();				# スカラーで返す必要がある。
+my @array = &func();	# 配列で返す必要がある。
+my $scalar = &func();	# スカラーで返す必要がある。
+my %hash = &func();		# 配列で返す必要がある。
+
+say "配列：@array";		# 配列：配列1 配列2
+say "変数：$scalar";	# 変数：スカラー変数
+say "ハッシュ：" . %hash;	# 1
+```
+
+以下、上記を短くした書き方。
+```perl
+use v5.24;
+
+sub func() {
+	my $scalar = 'スカラー変数';
+	my @array = qw(配列1 配列2);
+
+	return @array  if wantarray();
+	return $scalar if defined(wantarray());
+}
+my @array = &func();	# 配列で返ってくることを期待する。
+my $scalar = &func();	# スカラーで返ってくることを期待する。
+my ($one, $two) = &func();	# リストで返ってくることを期待する。
+
+say "配列：@array";		# 配列：配列1 配列2
+say "変数：$scalar";	# 変数：スカラー変数
+say "変数：$one, $two";	# 変数：配列1, 配列2
+say "ハッシュ：" . %hash;			# 1
+say "ハッシュ：" . values %hash;	# 1
+say "ハッシュ：" . keys %hash;		# 1
+```
+
+<details><summary>通常の変数での受け取り。</summary>
+
+```perl
+use v5.24;
+
+sub func() {
+	my $scalar = 'スカラー変数';
+}
+my $scalar = &func();	# スカラーで受ける。
+my @array = &func();	# スカラーで受けるべき結果を配列で受け取ってしまう。
+my ($one, $two) = &func();	# スカラーで受けるべき結果をリストで受け取ってしまう。
+my %hash = &func();	# スカラーで受けるべき結果をハッシュで受け取ってしまう。
+
+say "変数：$scalar";	# 変数：スカラー変数
+say "配列：@array";		# 配列：スカラー変数	←☆問題なさそうに見えるだけだが・・・(これが本来の挙動だからな)。
+say "変数：$one,$two";	# 変数：スカラー変数,
+say "ハッシュ：" . %hash;	# 1
+```
+
+</details>
+
+<details><summary>通常の配列での受け取り。</summary>
+
+```perl
+use v5.24;
+
+sub func() {
+	my @array = qw(配列1 配列2);
+}
+my $scalar = &func();	# 配列で受けるべき結果をスカラーで受け取ってしまう。
+my @array = &func();	# 配列で受け取る。
+my ($one, $two) = &func();	# 配列で受けるべき結果をリストで受け取ってしまう。
+my %hash = &func();	# 配列で受けるべき結果をハッシュで受け取ってしまう。
+
+say "変数：$scalar";	# 変数：2	←☆この結果は結構恐ろしいが、これが本来の挙動。
+say "配列：@array";		# 配列：配列1 配列2
+say "変数：$one, $two";	# 変数：配列1, 配列2
+say "ハッシュ：" . %hash;	# 1
+```
+
+</details>
+
+以下、上記のプログラムを詳細に説明したプログラム。  
+```perl
+use v5.24;
+
+sub func
+{
+	# ここは、サブルーチン
+	my $boo = "本日は晴天なり。";
+	my @bar = ("boo", "bar",);
+
+	say "関数内部処理。";
+
+	return @bar if wantarray();				# 呼び出し側が配列を期待する場合は配列で戻す。
+	return $boo if defined(wantarray());	# 呼び出し側が変数を期待する場合は変数で戻す。
+}
+
+func();	# 戻り値を受け取らないため、何も返されない。
+		#		関数内部処理。
+		# は、出力された。
+
+my $scalar = func();	# 戻り値の種類がスカラコンテクスト。
+say $scalar;	# 本日は晴天なり。
+
+my @list = func();	# 戻り値の種類がリストコンテクスト。
+say "@list";	# boo bar
+say $list[0];	# boo
+say $list[1];	# bar
+```
+
+また、戻り値を常に受け取ってもらう前提のサブルーチンの場合、以下のように警告を出せる。
+```perl
+use v5.24;
+use Carp;	# ←☆警告表示にはこれが必要。
+
+sub function
+{
+	# ここは、サブルーチン。
+	say "戻り値受け取り警告。";
+	carp "戻り値は使うため、受け取るようにしましょう。";
+}
+
+function();
+	# 以下、出力結果。
+	#	戻り値は使うため、受け取るようにしましょう。 at 関数戻り値の種類.pl line 8.
+	#	main::function() called at 関数戻り値の種類.pl line 11
+	#	戻り値受け取り警告。	←☆警告後に処理が走る(上から順番に処理が動くわけではないって事)。
+```
+
+※警告を出すための関数呼び込み(要は、インクルード)が必須。  
+付け忘れた場合、エラーが出る。  
+```terminal
+String found where operator expected at 関数戻り値の種類.pl line 7, near "carp "戻り値は使うため、受け取るようにしましょう。""
+	(Do you need to predeclare carp?)
+syntax error at 関数戻り値の種類.pl line 7, near "carp "戻り値は使うため、受け取るようにしましょう。""
+Execution of 関数戻り値の種類.pl aborted due to compilation errors.
+```
+
+以下、関数の呼び出し元の特定関数利用プログラム。
+```perl
+use v5.24;
+
+sub hoge {
+	say "関数内";
+
+	my ($package, $file, $line) = caller();
+
+	return ($package, $file, $line);
+}
+
+my ($retpack, $retFile, $retLine) = hoge();
+say $retpack;	# main	←☆呼び出し元のパッケージ。
+say $retFile;	# 関数の呼び出し元.pl	←☆呼び出し元のコードを含んでいるファイルの名前。
+say $retLine;	# 11	←☆呼び出し元のファイル内の行。
+```
+
+以下、関数呼び出し後の結果を受け取るかどうか判定するプログラム。
+```perl
+use v5.24;
+
+sub func() {
+	my $scalar = 'スカラー変数';
+	my @array = qw(配列1 配列2);
+
+	#if( wantarray ) {	←☆これの場合は、リストで受け取る場合は真になり、スカラーで受け取る場合は偽になる。
+	if( defined wantarray ) {	←☆defined関数により、引数にundefが渡された場合偽を返す。
+		say '受取手がいる。';	←☆受取手がいる場合、defined関数により、真を返す。
+	}
+	else{
+		say '受取手がいない。';	←☆受取手がいない場合、defined関数により、偽を返す。
+	}
+}
+&func();					# 受取手がいない。
+my $scalar = &func();		# 受取手がいる。
+my @array = &func();		# 受取手がいる。
+my ($one, $two) = &func();	# 受取手がいる。
+my %hash = &func();			# 受取手がいる。
+```
+
+</details>
+
 <a name="practicaluseFunctionLibrequire"></a>
 <details><summary>応用知識-関数(ライブラリ作成require)</summary>
 
@@ -3647,9 +3780,20 @@ sub hoge {
 汎用性を高める場合、限度を超える場合は使い勝手が低下してしまうため、設計をしっかり行い、役割と目的をしっかり認識して作成に取り組むこと。  
 **use**ステートメントにより、標準ディレクトリから探し出し、一致ファイルの内部コードを使えるようにする。  
 
+* 簡易目次  
+  * [ヘルプ利用方法](#practicaluseFunctionLibusehelp)  
+  * [Perlのプログラム実行順序](#practicaluseFunctionLibuseexecutionorder)  
+  * [OSごとにPathの読み替え](#practicaluseFunctionLibuseoscolonpath)  
+  * [モジュールの作成手順](#practicaluseFunctionLibusemodulecreation)  
+  * [グローバル配列変数](#practicaluseFunctionLibuseglobalarray)  
+  * [モジュール内のバージョン制御](#practicaluseFunctionLibuseversioninmodule)  
+
+
+<a name="practicaluseFunctionLibusehelp"></a>
 * モジュール  
   利用のためのヘルプ利用例）`perldoc File::Basename`  
 
+<a name="practicaluseFunctionLibuseexecutionorder"></a>
 * Perlのプログラム実行順序  
   ※以下、useでのファイル読み込み前提説明。  
   1. コンパイル  
@@ -3685,8 +3829,8 @@ sub hoge {
     催眠術だとか超スピードだとか、そんなチャチなもんじゃあ断じてねえ。
     もっと恐ろしいものの片鱗を味わったぜ・・・。
 
+<a name="practicaluseFunctionLibuseoscolonpath"></a>
 * OSごとに、**::** を適切なPathに置き換える。  
-  利用している最中の出来事に関係するため、開発に影響ない？  
   利用例）`use Database::Access::Control;`  
   以下のように書き換わる。  
   * Unix・Linux・OS/2  
@@ -3698,6 +3842,7 @@ sub hoge {
   * VMS  
     `[Database:Access]Control.pm`  
 
+<a name="practicaluseFunctionLibusemodulecreation"></a>
 * モジュールの作成手順  
   1. モジュールの配置場所の決定。  
      `~/Hoge/`など？  
@@ -3720,6 +3865,7 @@ sub hoge {
      `1;`  
      ※真になれば何でも構わないが、慣例的に**1**を使う(固定文字列と思うべし)。  
 
+<a name="practicaluseFunctionLibuseglobalarray"></a>
 * グローバル配列変数  
   * **@INC**  
     以下を変更もしくは、追加できる。  
@@ -3728,6 +3874,7 @@ sub hoge {
   * import文  
     **import**と言うサブルーチンから探し出し、使う。  
 
+<a name="practicaluseFunctionLibuseversioninmodule"></a>
 * モジュール内のバージョン制御  
   * 使うモジュールのバージョン指定。  
     `use Database::Access::Control 1.20;`  
@@ -3784,6 +3931,18 @@ sub xxxyyyzzz {
 しかし、それではパッケージ名を知っておく必要が出てくるため、オブジェクト指向の考え方から遠ざかる。  
 どうやって回避する？  
 
+作成例）  
+abc.pm  
+　　package def::ghi;  
+　　sub jkl() {};  
+
+呼び出し例）  
+main.pl  
+　　use abc;	←☆ファイル名を指定する。  
+　　def::ghi->jkl();	←☆パッケージ名及び関数名の組み合わせで使う。  
+
+※通常は、上記のように、ファイル名・パッケージ名を分けない。  
+
 
 #### useモジュールの実体
 `use モジュール名;`の実体は、内部で、以下の動きをしている。
@@ -3825,6 +3984,17 @@ todo: ファイル名とパッケージ名の相違がある場合のuse方法�
 **defreferencing**のスペルあっていますか？  
 誤字と思うが？  
 
+* [目次](#practicalusePointerreference)  
+  * [配列リファレンス](#practicalusePointerArrayreference)  
+  * [ハッシュリファレンス](#practicalusePointerHashreference)  
+  * [無名変数リファレンス](#practicalusePointerAnonymousscalarreference)  
+  * [無名配列リファレンス](#practicalusePointerAnonymousarrayreference)  
+  * [無名ハッシュリファレンス](#practicalusePointerAnonymoushashreference)  
+  * [無名関数リファレンス](#practicalusePointerAnonymousfuncreference)  
+  * [シンボリックリファレンス](#practicalusePointerAnonymoussymbolicreference)  
+  * [デリファレンス](#practicalusePointerdereference)  
+  * [入れ子](#practicalusePointernesting)  
+
 
 <a name="practicalusePointerreference"></a>
 #### リファレンス
@@ -3860,6 +4030,7 @@ say *{$globref}  ;	# \*foo     	←☆個人的には、同名の変数・配列
 当たり前だが、配列のリファレンスに対して、ハッシュのリファレント扱いした場合、エラーになる([解決っぽい何か](#practicalusePointerreferentidentification))。  
 ※上記は、配列やハッシュの個々の取得にアロー演算子を活用した。  
 
+<a name="practicalusePointerArrayreference"></a>
 配列リファレンス例）
 ```perl
 use v5.24;
@@ -3892,6 +4063,7 @@ say $hoge[1];	# 書き換え：リファレンスを書き換える
 難しいが、C言語のポインタと思えば良いだろう。  
 しかし、記号を使い分けるのは慣れないと思う。  
 
+<a name="practicalusePointerHashreference"></a>
 ハッシュリファレンス例）
 ```perl
 use v5.24;
@@ -3901,7 +4073,7 @@ my %hoge = (20211216=>"Perlのハッシュリファレンス", 20211217=>"本日
 sub hashReference() {
 	my $refHash   = shift;	# ハッシュのアドレスを取得している。
 
-	say "以下、ハッシュリファレンス ";
+	say "以下、ハッシュリファレンス";
 	say "%$refHash";	# %HASH(0x7f9fc5805328)
 	say %$refHash;		# 20211216Perlのハッシュリファレンス20211217本日は晴天なり。
 	say "-" x 10;
@@ -3911,13 +4083,13 @@ sub hashReference() {
 	my @boo = sort keys %$refHash;
 	say "@boo";	# 20211216 20211217
 	foreach my $value (@boo) {
-		say "$$refHash{$value}";
+		say "$$refHash{$value}";	←☆見にくい書き方。
 		# Perlのハッシュリファレンス
 		# 本日は晴天なり。
 	}
 	# 以下、上記と同じ事。
 	foreach my $value (@boo) {
-		say "$refHash->{$value}";
+		say "$refHash->{$value}";	←☆見やすい書き方。
 		# Perlのハッシュリファレンス
 		# 本日は晴天なり。
 	}
@@ -3932,6 +4104,7 @@ sub hashReference() {
 そのエラーを事前に回避するには、`ref`関数を用いることで、識別し、適切なリファレントとして扱える。  
 ※間違った使い方が可能なのは、**シンボルリファレンス(ソフトリファレンス)**のために存在しているため(私に理解できない部分)。  
 
+以下、プログラム。
 ```perl
 use v5.24;
 
@@ -4021,6 +4194,7 @@ refの戻り値
 ##### 名前無し変数へのリファレンス(無名変数)
 ※"名前なし"とは、変数からリファレンスを作らずに、いきなり変数リファレンスを作ることを指す。  
 
+以下、プログラム。
 ```perl
 use v5.10;
 
@@ -4220,6 +4394,9 @@ say $hashref->{SpiderMan}{nickname1};	# 空文字列(undef)
 ※"名前なし"とは、サブルーチンからリファレンスを作らずに、いきなりサブルーチンリファレンスを作ることを指す。  
 > 無名サブルーチンのへのリファレンスは、サブルーチン名の無い sub を使って 作ることができます:  
 
+そもそもサブルーチンへのリファレンスは、別名コードレフ(coderef)と言うそうだ(基本的に、その使い方はオブジェクト指向プログラミング的に問題があるようだが、作り方によるのかもしれない)。  
+
+
 以下、無名の関数例）
 ```perl
 use v5.24;
@@ -4228,36 +4405,38 @@ my $boo = "本日は晴天なり。";
 my @boo = ("本日は", "晴天なり。");
 
 my $subfunc = sub {
-			say $boo;	# 本日は晴天なり。
 			$boo = "boo";
 			say "引数：" . $_[0];	# 引数：関数内から関数外の無名関数を呼ぶ。
 
 			return $boo;
-	};
+	};	←☆最後の;記号を付け忘れないこと。
 
 sub funcReference() {
-	my $bar = say $subfunc->("関数内から関数外の無名関数を呼ぶ。");
+	my $bar = $subfunc->("関数内から関数外の無名関数を呼ぶ。");
 	say $bar;	# boo
-				# 1
 	$bar = sub {
-			say $boo . "関数内の無名サブルーチンからの表記" . $boo[0];
-		};
+			$boo . "関数内の無名サブルーチンからの表記" . $boo[0];
+		};	←☆最後の;記号を付け忘れないこと。
 	say $bar->();	# boo関数内の無名サブルーチンからの表記本日は
-					# 1
 }
 my $hoge = \&funcReference;
 $hoge->($boo, \@boo);
+say "-" x 30;
+&$hoge;	←☆通常呼び出し？しかし、見にくい。
+	# 引数：関数内から関数外の無名関数を呼ぶ。
+	# boo
+	# boo関数内の無名サブルーチンからの表記本日は
 ```
-関数呼び出し後に表示される**1**は、抑止できない？  
-正常終了したかどうかを暗黙的に教えてもらいたいとは思っていない。  
 
 ※**クロージャ**によるオブジェクト指向の概念で説明が行われる。  
 また、第5章と11章にも今回の無名サブルーチンを使う。  
 
 
+<a name="practicalusePointerAnonymoussymbolicreference"></a>
 #### シンボリックリファレンス
 リファレンスとして使われた値が既に定義されていたときには、それはシンボリックリファレンスとして扱われるようだが、何を言っている？  
 
+以下、プログラム。
 ```perl
 $name = "foo";
 
@@ -4328,7 +4507,7 @@ sub dereferenceHash() {
 	say "以下、ハッシュ用のデリファレンス";
 	say '通常のハッシュ%hoge                    ：' . "%hoge";
 					# 出力結果：通常のハッシュ%hoge                    ：%hoge
-	while( my ($key, $value) = each %$refhoge ) {
+	while( my ($key, $value) = each %hoge ) {
 		say '通常のハッシュ%hoge(%key, $value)      ：' . "$key -> $value";
 					# 出力結果：通常のハッシュ%hoge(%key, $value)      ：本日は晴天なり。 -> bar
 	}
@@ -4341,11 +4520,12 @@ sub dereferenceHash() {
 }
 &dereferenceHash();
 ```
-※そもそもの[ハッシュとは](#practicaluseHash)  
+※[ハッシュとは](#practicaluseHash)  
 
 当然関数用など他にもデリファレンスが必要なリファレンスもある。  
 
 
+<a name="practicalusePointernesting"></a>
 #### 入れ子
 入れ子にできる種類は、複数ある。  
 
@@ -4511,7 +4691,8 @@ sub hashReference() {
 }
 &hashReference();
 ```
-また、以下は、無名ハッシュリファレンスを配列に代入している。
+
+また、以下は、無名ハッシュリファレンスを無名配列に代入している(主体は配列？)。
 ```perl
 use v5.24;
 
@@ -4541,51 +4722,57 @@ sub hashReference() {
 ```
 どちらが見やすいかは人それぞれだろうか。  
 
-
-<a name="practicaluseReferencefunc"></a>
-#### サブルーチンへのリファレンス(別名コードレフと言う)。
-コードレフ(coderef)  
-関数呼び出し時には、関数名を記載するだけで呼び出せた。  
-通常の関数呼び出し例）
-```per
-use v5.24;
-sub function
-{
-	say "関数";
-}
-function();	←☆関数呼び出し。
-```
-その関数を無名関数リファレンスにする場合、必ずアンパサンド`&`記号を関数名の先頭に付ける必要が出てくる(上記で言う`\&function`となる)。  
-
-以下、関数リファレンスの作成及び利用例）
+そして、以下は、無名ハッシュに無名配列を代入している(主体はハッシュ？)。
 ```perl
 use v5.24;
 
-sub function
-{
-	say "関数";
+sub hashReference() {
+	my $hashRef = {
+				20220201=>[
+						'ブラック企業',
+						'避けたい',
+					],
+				44016164327=>[
+						'本日は晴天なり。',
+						'就職活動日和',
+					],
+			};
+	say $hashRef;						# HASH(0x7ffd79814278)
+	say $hashRef->{20220201};			# ARRAY(0x7ffd79803448)
+	say $hashRef->{20220201}[0];		# ブラック企業
+	say $hashRef->{20220201}[1];		# 避けたい
+	say $hashRef->{20220201}[2];		# 空文字列(undef)
+	#say $hashRef->[0];	#	Not an ARRAY reference at XXX.pl line 19.
+	#say $hashRef->[0]{20220201};	#	Not an ARRAY reference at XXX.pl line 20.
+	say $hashRef->{44016164327};		# ARRAY(0x7ffd798141a0)
+	say $hashRef->{44016164327}[0];		# 本日は晴天なり。
+	say $hashRef->{44016164327}[1];		# 就職活動日和
+	say $hashRef->{44016164327}[2];		# 空文字列(undef)
 }
-
-my $funcRef = \&function;
-$funcRef->();
-	# 出力結果：関数
-
-say $funcRef;	# CODE(0x7fc6db002850)
+&hashReference();
 ```
-また、`&$funcRef();`の呼び出し方法も可能(見にくいように思うが、人それぞれ)。  
 
-以下、無名関数リファレンスの作成及び利用例）
+上記の組み合わせで悩んだことがあり、入れ替えて試したのが以下になる。
 ```perl
 use v5.24;
 
-our $function = sub
-{
-	say "無名関数リファレンス";
-};	←☆最後の;記号を付け忘れないこと。
-$function->();
-	# 出力結果：無名関数リファレンス
+sub hashReference() {
+	my $hashRef = {
+				20220201=>[
+						99,
+					],
+				'本日は晴天なり。'=>[
+						'就職活動日和',
+					],
+			};
+	say $hashRef->{20220201}[0];			# 99
+	say $hashRef->{'本日は晴天なり。'}[0];	# 就職活動日和
 
-say $function;	# CODE(0x7f90fc01c608)
+	say $hashRef->{'本日は晴天なり。'}[2];	# 空文字列(undef)	←☆代入前。
+	$hashRef->{'本日は晴天なり。'}[2]       = '求人に応募';		←☆代入。
+	say $hashRef->{'本日は晴天なり。'}[2];	# 求人に応募		←☆代入後の結果。
+}
+&hashReference();
 ```
 
 
@@ -4602,7 +4789,7 @@ say $function;	# CODE(0x7f90fc01c608)
 > リストコンテキストでは、指定したハッシュのすべての値を返します。  
 
 [キー/値のハッシュスライス](https://perldoc.jp/docs/perl/5.34.0/perldata.pod#Key47Value32Hash32Slices)  
-※[リファレンス](#practicalusePointer)のハッシュもある。
+※[リファレンス](#practicalusePointer)のハッシュもある(例：`%hash = (abc=>'Perl'); $hashref   = \%hash; say $hashref->{key1};`)。
 
 * 3つの特徴  
   * キーは重複不可(一意であること)。  
@@ -4642,6 +4829,7 @@ my %hoge = (
 `$ハッシュ名{キー};`  
 
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4682,6 +4870,7 @@ sub associativearray() {
 ##### キーと値を入れ替える。
 **reverse**により、入れ替えが可能。  
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4718,6 +4907,7 @@ sub associativearray() {
 順不同ではあるが、かならず対になる取得ができる。  
 先頭から末尾までを1つづつ取り出すには、**keys**・**values**・[**each**](#practicaluseHasheach)の3種類が使える。  
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4786,6 +4976,7 @@ sub associativearray() {
 ##### キーの並べ替え
 以下のプログラムで良いようだ。
 
+以下、プログラム。
 ```perl
 my %hoge = (
 	hoge => 20210922,
@@ -4803,6 +4994,7 @@ foreach ( sort keys %hoge ) {
 ##### 値での並べ替え
 以下のプログラムで良いようだ。
 
+以下、プログラム。
 ```perl
 my %hoge = (
 	hoge => 20210922,
@@ -4873,6 +5065,7 @@ sub associativearray() {
 <a name="practicaluseHasheach"></a>
 #### 繰り返し処理(`each`関数)。
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4899,6 +5092,7 @@ sub associativearray() {
 ##### 既存キーの確認方法(`exists`関数)。
 キーが存在すれば、どのようなキーだろうが、存在するとして扱われる。  
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -4924,6 +5118,7 @@ sub associativearray() {
 #### 値の削除方法(`delete`関数)。
 削除すると言うことは、ハッシュ定義内から消すと言うことであり、`undef`を代入することではない。  
 
+以下、プログラム。
 ```perl
 sub associativearray() {
 	my %hoge = (
@@ -5011,6 +5206,7 @@ for (1..1000000) {
 	say $_ . "回目の実行";
 }
 ```
+
 以下、実行結果
 ```terminal
 　　　省略）
@@ -11358,6 +11554,7 @@ todo:
 <details><summary>応用知識-パッケージ</summary>
 
 どちらかと言えば、基礎知識5種類の関数のうちスコープに当てはまりそうな気がする。  
+また、[オブジェクト指向プログラミング](#practicaluseObjectorientation)では、[クラス](#objectorientedPerl4894713004oneClass)とも言う。  
 
 
 <a name="practicalusePackagesmain"></a>
@@ -12294,37 +12491,1925 @@ cpanとcpanmは互換性がない？
 
 </details>
 
+<a name="practicaluseblessoperator"></a>
+<details><summary>応用知識-Bless演算子</summary>
+
+todo:
+いずれ、演算子を1つにまとめる。  
+
+オブジェクトはリファレンスであるが、リファレンスはオブジェクトとは限らない。  
+実体(リファレント)が所属するパッケージに紐付けることにより、リファレンスはオブジェクトとして動作する。  
+これをブレスと呼ぶ。  
+紐付けは、パッケージに実体を記載することではなく、そのままブレス演算子を使うことを指す。  
+
+様式：
+[`bless(リファレンス)`](https://perldoc.jp/func/bless)  
+`bless(リファレンス, リファレントに紐付くパッケージ)`  
+※第2引数を省略した場合、カレントパッケージがブレスされる。  
+第1引数には、変数・配列・関数・ハッシュ・型グロブなどありとあらゆるものを指定できる。  
+
+以下、参考プログラム。
+```perl
+package blessTest;
+use v5.24;
+
+sub respiration() {
+	my $breath = ['本日は', '晴天なり。'];	# 無名配列リファレンス。
+	bless $breath, "blessTest";
+	#bless $breath;	#	上記と同じ結果(オブジェクト指向プログラミングでは、異なる結果になることだろう)。
+
+	return $breath;
+}
+
+package blessTest::main;
+my $scalar = blessTest->respiration();
+say $scalar->[0];	# 本日は
+say $scalar->[1];	# 晴天なり。
+say $scalar;	# blessTest=ARRAY(0x7f9f7f803448)
+say ref $scalar;	# blessTest	←☆パッケージ名が得られる(オブジェクト指向をするからには、得てはならない)。
+```
+blessされるのはリファレンスが指しているデータである。  
+
+ブレスが何かを知りたいのに、ブレスという言葉を使って解説しているという・・・。  
+
+<details><summary>継承として使っている？</summary>
+
+bless全く使っておらず、無関係だと思っていたが、使っているようだ。  
+再調査が必要。  
+
+以下、応用例）
+```perl
+use v5.24;
+
+package boo;
+sub respiration() {
+	my $breath = ['本日は', '晴天なり。', ];	# 無名配列リファレンス
+
+	return $breath;
+}
+
+package bar;
+sub respiration() {
+	my $breath = ['today', '20220127', ];	# 無名配列リファレンス
+
+	return $breath;
+}
+
+package main;
+sub respiration() {
+	my $class = shift;
+	my $breath = [];	# 無名配列リファレンス
+	bless $breath, $class;	# 指定パッケージに$breath変数を紐付けている(逆か？)。$breath変数を指定パッケージに紐付けている？
+
+	return $breath;
+}
+my $scalar = &respiration('boo');	←☆この処理が、mainクラス内の関数を呼び出し、そこで外部のクラスに紐付けているのだろう。
+                # そのため、この呼び出し方の場合は、必ずmainクラス内に関数を作成する必要が出てくる。
+                # 逆に言えば、この呼び出し方をするからこそ、blessが役に立つ。
+say $scalar->respiration->[0];	# 本日は
+say $scalar->respiration->[1];	# 晴天なり。
+my $scalar = respiration boo;	# 上記の別の記述方法。
+say $$scalar[0];	# 本日は
+say $scalar->[1];	# 晴天なり。
+
+my $scalar = &respiration('bar');
+say $scalar->respiration->[0];	# today
+say $scalar->respiration->[1];	# 20220127
+```
+mainパッケージ内の関数を呼び出すときに、パッケージ(クラス)名を渡し、その結果からパッケージに紐付いた関数を呼び出している。  
+これこそが、blessを利用した醍醐味なのだろう。  
+そして、ここからオブジェクト指向プログラミングに発展していく・・・はず。  
+
+</details>
+
+<details><summary>パッケージ名の指定間違いによるエラー。</summary>
+
+以下、存在しないパッケージ名を指定した場合の結果。
+```perl
+use v5.24;
+
+package test;
+sub respiration() {
+	my $breath = ['test', 'テスト', ];
+}
+
+package main;
+sub respiration() {
+	my $class = shift;
+	my $breath = [];	# 無名配列リファレンス
+	bless $breath, $class;
+
+	return $breath;
+}
+my $scalar = &respiration('hoge');	←☆この時点ではエラーにならない。
+say $scalar->respiration->[0];	# Can't locate object method "respiration" via package "hoge" at 複数のパッケージを跨ぐ場合のbless利用.pl line 17.
+
+my $scalar = &respiration('test');	←☆今回の使い方として、この呼び出し方が正解。
+say $scalar->respiration->[0];	# test
+say $scalar->respiration->[1];	# テスト
+
+my $scalar = respiration test;	←☆この呼び出し方では、blessが無関係になってくる。
+say $scalar->[0];	# test
+say $scalar->[1];	# テスト
+```
+当たり前だが、エラーになる。  
+しかし、宣言時ではなく、呼び出し時にエラーになる。  
+
+</details>
+
+</details>
+
+<a name="practicalusetiemagically"></a>
+<details><summary>応用知識-tie演算子(タイ変数・タイ関数)</summary>
+
+todo:
+いずれ、演算子を1つにまとめる。  
+
+そもそも、検索に掛けるための単語ではない。  
+**タイム**や**ネクタイ**って・・・。  
+そんなの求めていない。  
+しかし、ネクタイを付けることで、紳士に見せかけることができるように、今回のタイ変数を使うことで、変数を欺くことができるのも事実だ。  
+
+
+<a name="practicalusetiemagicallytiefuncparlance"></a>
+### 用語-[タイ関数](https://perldoc.jp/func/tie#tie32VARIABLE44CLASSNAME44LIST)
+tie関数を利用し、変数(スカラー)・配列・ハッシュ・ファイルハンドルを適切な名前の関数(メソッド)があるパッケージ(クラス)に結びつけることにより、これら(変数・配列・ハッシュ・ファイルハンドルをまとめて変数と呼ぶ)に対する通常利用を横取りし、エミュレートすることができる・・・とのこと。  
+エミュレートって何？  
+横取りした変数のことをタイ変数(**tied variable**)と言う。  
+
+* 種類  
+  * [スカラー(変数)](#practicalusetiemagicallytievariableparlance)  
+    **$!** のようなマジック変数を自作できる。  
+  * [配列](#practicalusetiemagicallytiearrangementTie)  
+  * [ハッシュ](#practicalusetiemagicallytiemishmash)  
+  * [ファイルハンドル](#practicalusetiemagicallytienamegivenconnection)  
+
+様式：
+`$newオブジェクト = tie 変数名, パッケージ名, リスト;`
+により、変数をパッケージに紐付けることができる。  
+変数を呼び出すことで、パッケージ内の関数を呼び出すことができる。  
+そして、以下を用いて破棄できる(使い方を間違えた場合破棄に[失敗](#practicalusetiemagicallytieuntiepitfall)する)。  
+`untie $変数名;`  
+
+それは、[bless演算子](#practicaluseblessoperator)のようだが、違うのは、今回変数をブレスすると言うこと。  
+Blessの場合は、オブジェクトリファレンスを取る。  
+また、tieブレスできない関数がある。  
+
+そして、tieブレスでは、引数を渡せる。  
+これは、コンストラクタ(**new**生成が一般)と同じ扱いをしているためでもある。  
+リスト部分に引数を与えるのだが、このリストは、、、（調査中）。  
+変数の型(スカラー・配列・ハッシュ・ファイルハンドル)に応じて、**TIESCALAR**・**TIEARRAY**・**TIEHASH**・**TIEHANDLE**のいずれかが決まる。  
+
+tie変数にあらかじめ組み込まれている変数は、大文字で定義されている(**FETCH**・**STORE**など)。  
+ちなみに、組み込み演算子やプラグマの場合は、すべて小文字で定義されている。  
+
+
+<a name="practicalusetiemagicallytieuntiepitfall"></a>
+### untieの落とし穴。
+todo:
+要調査。  
+
+
+<a name="practicalusetiemagicallytievariableparlance"></a>
+### スカラーのタイ変数
+スカラーのタイ変数実装には、**TIESCALAR**・**FETCH**・**STORE**を定義する必要がある。  
+
+* 挙動  
+  1. スカラー変数をtieで結びつける。  
+  1. その時に、TIESCALARが呼び出される。  
+
+  1. タイ変数の値を取得する場合、FETCHが呼び出される(この関数定義は必須のようだ)。  
+  1. タイ変数に値を代入する場合、STOREが呼び出される(この関数定義は必須のようだ)。  
+  1. tie関数が最初に返したオブジェクトを持っている場合への取得・代入では、FETCH・STOREが呼び出されない。  
+     [`$これ = tie $変数名, パッケージ名, リスト`](#practicalusetiemagicallytievariableparlancecopy)  
+
+  1. タイされているオブジェクトの消滅時に、DESTROYメソッドが呼ばれる。  
+     もしくは、untie関数で消滅させるときにもDESTROYメソッドが呼び出されるが、untie関数で消滅させることができるのは、指定したオブジェクトだけになるため、他に生き残っている場合は、DESTROYメソッドの呼び出しは発生しない。  
+
+  1. **Tie::Scalar**モジュールには、**Tie::Scalar**及び**Tie::StdScalar**が含まれている。  
+     手の込んだことをしない場合は、このモジュールを使うのがいい。  
+     しかし、冒頭の3種類のメソッド定義は必須であり、省略できない。  
+
+
+<a name="practicalusetiemagicallytievariableparlancetiescalar"></a>
+以下、スカラーのタイ変数用プログラム。
+```perl
+use v5.24;
+
+package tieClass;
+sub TIESCALAR() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+	my $self;
+
+	bless \$self, $pkg;
+}
+
+sub STORE() {
+	${$_[0]} = $_[1];	# 何も変更せずに代入する(この代入方法は何？)。
+						# 解：スカラー変数のリファレンス扱い。
+	${$_[0]} = "[${$_[0]}]";	# 改造。
+}
+
+sub FETCH() {
+	my $self = shift;
+	sprintf "<%s>", ${$self};	# ここでもリファレンス変数として扱う必要がある。
+}
+
+package main;
+sub main() {
+	tie my $tieVariable , "tieClass";
+	$tieVariable = '本日は';
+	$tieVariable .= '晴天なり。';	# ここで変数への代入だけでなく、取り出しも発生しているようだ。
+	say $tieVariable;	# <[<[本日は]>晴天なり。]>
+}
+main();
+```
+
+<a name="practicalusetiemagicallytievariableparlancecopy"></a>
+以下、スカラーのタイ変数をコピーするプログラム。
+```perl
+use v5.24;
+
+package tieClass;
+sub TIESCALAR() {
+	bless \my $self, shift;
+}
+
+sub output() {
+	return 'output関数';
+}
+
+sub STORE() {
+	my $store = $_[1];
+	${$_[0]} = "[$store]";
+}
+
+sub FETCH() {
+	sprintf "<%s>", ${ my $self = shift};
+}
+
+package main;
+sub main() {
+	my $tieCopy = tie my $tieVariable , "tieClass";
+	$tieVariable = '本日は';
+	$tieVariable .= '晴天なり。';
+	say $tieVariable;	# <[<[本日は]>晴天なり。]>
+	my $copy = $tieVariable;	# 変数から値を取り出す。
+	say $copy;			# <[<[本日は]>晴天なり。]>
+	my $copy = $tieCopy;		# オブジェクト自体をコピー。
+	say $copy;			# tieClass=SCALAR(0x7fc4e5006298)
+	say $copy->FETCH();	# <[<[本日は]>晴天なり。]>
+	say $copy->output();	# output関数	←☆$tieVariable変数からの呼び出し方法が分からない。
+
+	say "クラス内の関数を直接呼び出す：" . tieClass::output;	# クラス内の関数を直接呼び出す：output関数
+}
+main();
+```
+
+<a name="practicalusetiemagicallytievariableparlancesimplecount"></a>
+以下、簡易カウンタ。
+```perl
+use v5.24;
+
+package tieClass;
+sub TIESCALAR() {
+	my ($pkg, $self) = @_;
+	$self = 0 unless defined $self;
+	bless \$self=>$pkg;
+}
+
+sub STORE() {
+	${$_[0]} = $_[1];
+}
+
+sub FETCH() {
+	++${ $_[0] };
+}
+
+package main;
+sub main() {
+	my $tieCopy = tie my $tieVariable , "tieClass", 44016164327;
+	foreach my $value ( qw(本日は 晴天なり。 就職活動 頑張るなり。) ) {
+		say "$tieVariable\t$value";
+	}
+}
+main();
+```
+
+以下、出力結果。
+```terminal
+44016164328	本日は
+44016164329	晴天なり。
+44016164330	就職活動
+44016164331	頑張るなり。
+```
+賃金未払いで頑張れるわけないだろうに・・・。  
+どうせぇと・・・(辞めたから問題ないが、、、問題はあるが、、、あぁ)。  
+
+<a name="practicalusetiemagicallytievariableparlancedefault"></a>
+[デフォルト変数(`$_`)](#variable変数)を消し去るには、`no Underscore;`を実行する必要がある。  
+しかし、私の環境ではエラーが発生した。  
+どうすればいい？  
+**Can't locate Underscore.pm in @INC (you may need to install the Underscore module) (@INC contains: darwin-2level 5.34.0) at XXXX.pl line xx.**  
+明らかに使えないよね。  
+どういうこと？  
+
+
+<a name="practicalusetiemagicallytiearrangementTie"></a>
+### 配列のタイ変数
+配列のタイ変数実装には、[**TIEARRAY**](#practicalusetiemagicallytiearrangementTiemethodtiearray)・[**FETCH**](#practicalusetiemagicallytiearrangementTiemethodfetch)・[**STORE**](#practicalusetiemagicallytiearrangementTiemethodstore)を定義する必要がある。  
+また、汎用性を高めるにためにも **$#array** ・**scalar(@array)** が使えるような下地作りが必要になる。  
+そのためには、[**STORESIZE**](#practicalusetiemagicallytiearrangementTiemethodstoresize)・[**FETCHSIZE**](#practicalusetiemagicallytiearrangementTiemethodfetchsize)を定義する。  
+そして、配列内の削除には[**CLEAR**](#practicalusetiemagicallytiearrangementTiemethodclear)、さらに配列拡張に[**EXTEND**](#practicalusetiemagicallytiearrangementTiemethodextend)を起動できるようにする。  
+それらは、[メソッド](#practicalusetiemagicallytiearrangementTiemethod)にて対応する。  
+
+タイ配列に対応するには、[**POP**](#practicalusetiemagicallytiearrangementTiemethodpop)・[**PUSH**](#practicalusetiemagicallytiearrangementTiemethodpush)・[**SHIFT**](#practicalusetiemagicallytiearrangementTiemethodshift)・[**UNSHIFT**](#practicalusetiemagicallytiearrangementTiemethodunshift)・[**SPLICE**](#practicalusetiemagicallytiearrangementTiemethodsplice)・[**DELETE**](#practicalusetiemagicallytiearrangementTiemethoddelete)・[**EXISTS**](#practicalusetiemagicallytiearrangementTiemethodexists)らの定義も必要になる。
+前半五つは、**Tie::Array**クラスを用いることで**FETCH**・**STORE**が補う。  
+それらは、[メソッド](#practicalusetiemagicallytiearrangementTiemethod)にて対応する。  
+
+もうひとつの**Tie::StdArray**クラスは、通常配列を含むことを前提とした作りになっている。  
+そのため、独自に作りたい関数(メソッド)のみを作れば良いことになる。  
+
+<a name="practicalusetiemagicallytiearrangementTiesample"></a>
+以下、参考プログラム）
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub STORE() {
+	# 配列への初期化は、一度に代入するのではなく、個数分ループして1つづつ入れている？
+	my $pkg = shift;	# パッケージ(要素値？)。	ref $pkg == sample
+	my $self = shift;	# 配列(添え字？)。
+	my $value = shift;	# 引数(要素値)。
+	if( $value =~ /[a-zA-Z]+/ ) {
+		$pkg->[ $self ] = "\U$value";	# 大文字化
+	}
+	else{
+		# ここの処理をコメントアウトした場合、配列内に代入しない部分がundefになってしまう(なぜ？)。
+		$pkg->[ $self ] = "$value";	# アルファベット以外の場合は、そのまま代入。
+	}
+}
+
+sub FETCH() {
+	my $pkg = shift;
+	my $self = shift;
+	$pkg->[ $self ];
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+	@word = qw( today 20220131 本日は晴天なり。 hello world . );
+	say "@word";	# TODAY 20220131 本日は晴天なり。 HELLO WORLD .
+	push @word, 'we are';	# この追加方法では、STORE関数を呼び出さないようだ(当然か)。
+	say "@word";	# TODAY 20220131 本日は晴天なり。 HELLO WORLD . we are
+	$word[$#word] = 'the world';	# 通常追加になるため、STORE関数を呼び出すようだ。
+	say "@word";	# TODAY 20220131 本日は晴天なり。 HELLO WORLD . THE WORLD
+	push @word, 'small talk';
+	say pop @word;	# これもPushと同じで、FETCH関数の影響を受けない。
+}
+
+main();
+```
+パッケージ内の先頭に、`our @ISA = 'Tie::StdArray';`を付けているが、もし付けない場合、コンストラクタが定義されていないことでエラーになる。  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethod"></a>
+#### 配列のタイ変数用メソッド
+
+* メソッドの種類。  
+  * [`パッケージ(クラス)名->TIEARRAY(リスト)`](#practicalusetiemagicallytiearrangementTiemethodtiearray)  
+    コンストラクタ  
+    ブレス済みのリファレンスを返す(型不問)。  
+  * [`オブジェクト名->FETCH(添え字)`](#practicalusetiemagicallytiearrangementTiemethodfetch)  
+    配列内の要素を読み出し。  
+  * [`オブジェクト名->STORE(添え字, 値)`](#practicalusetiemagicallytiearrangementTiemethodstore)  
+    要素を配列に格納。  
+  * [`オブジェクト名->DESTROY`](#practicalusetiemagicallytiearrangementTiemethoddestroy)  
+    オブジェクト消滅時に呼び出される。  
+  * [`オブジェクト名->FETCHSIZE`](#practicalusetiemagicallytiearrangementTiemethodfetchsize)  
+    要素の個数を返す。  
+    **scalar(@array)** と等価。  
+    もしくは、 **$#array+1**と等しい。  
+  * [`オブジェクト名->STORESIZE(拡張数)`](#practicalusetiemagicallytiearrangementTiemethodstoresize)  
+    要素の個数を指定数に変更する。  
+    拡張だけでなく、縮むこともあり、その場合は後ろの要素が削除される。  
+    拡張の場合は、新しい追加部分が未定義になっていること。  
+  * [`オブジェクト名->EXTEND(拡張予定数)`](#practicalusetiemagicallytiearrangementTiemethodextend)  
+    配列要素数が指定数にまで膨れ上がる可能性の通知を行う(誰に？)。  
+  * [`オブジェクト名->EXISTS(添え字)`](#practicalusetiemagicallytiearrangementTiemethodexists)  
+    添え字の要素値が存在するかを調べる。  
+  * [`オブジェクト名->DELETE(添え字)`](#practicalusetiemagicallytiearrangementTiemethoddelete)  
+    添え字の要素値を削除する。  
+  * [`オブジェクト名->CLEAR`](#practicalusetiemagicallytiearrangementTiemethodclear)  
+    配列を空にするときに必ず呼び出される。  
+    その条件は、新規に代入が発生するとき。  
+    また、undef値の代入では呼び出されない。  
+  * [`オブジェクト名->PUSH(リスト)`](#practicalusetiemagicallytiearrangementTiemethodpush)  
+    配列の末尾に追加する。  
+  * [`オブジェクト名->UNSHIFT(リスト)`](#practicalusetiemagicallytiearrangementTiemethodunshift)  
+    配列の先頭に追加する。  
+  * [`オブジェクト名->POP`](#practicalusetiemagicallytiearrangementTiemethodpop)  
+    最後の要素を取り出して返す(そのため、最後の要素は配列から消える)。  
+  * [`オブジェクト名->SHIFT`](#practicalusetiemagicallytiearrangementTiemethodshift)  
+    先頭の要素を取り出して返す(そのため、先頭の要素は配列から消える)。  
+  * [`オブジェクト名->SPLICE(オフセット, 長さ, リスト)`](#practicalusetiemagicallytiearrangementTiemethodsplice)  
+    普段から[splice関数](#practicaluseArrangement配列)を付かないのであれば、このメソッドを作成するのは無駄骨になる。  
+    独自の拡張をせず、既存(**Tie::Array**)に身を委ねた方が良い。  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodtiearray"></a>
+##### 配列のタイメソッド-TIEARRAY
+※変数のタイ変数メソッドと同じ。  
+基本は、コンストラクタであることに変わりは無い。  
+
+今回は、配列ではなく、ハッシュリファレンスを用いることにする。  
+※型不問の証明のため。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。	←☆コンストラクタで、これを定義しておく必要は無い。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,	←☆配列の添え字にあたる()。
+			DATA  => [],		←☆無名配列リファレンスをハッシュ値で紐付けている。。
+		}, $class;
+            # 構造
+            #   DATA[$index]
+            #   DATA[0] = 'a'
+            #   DATA[1] = 'b'
+            #   DATA[2] = 'c'
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+            # 上記の構造を具体的にした代入。
+            # 例）
+            #   Hash_A[0] = 'a';
+            #   Hash_A[1] = 'b';
+            #   Hash_A[2] = 'c';
+            # 1つのハッシュを起点に、配列への代入を行っている。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+package main;
+sub main() {
+	tie my @word, "sample", 3;
+	# 以下、STOREとFETCHを未構築の状態。
+	#$word[0] = '1番目の要素';
+	#	Not an ARRAY reference at 配列のタイ変数.pl line 25.
+	#$word{0} = '1番目の要素';
+	#	Global symbol "%word" requires explicit package name (did you forget to declare "my %word"?) at 配列のタイ変数.pl line 40.
+	#	Execution of 配列のタイ変数.pl aborted due to compilation errors.
+
+	# 以下、STOREとFETCHを構築済み。
+	$word[0] = '1番目の要素';
+	#say "@word";	←☆これが出来ないのは致命的だよね。
+	#	Not an ARRAY reference at Array.pm line 89.
+	say $word[0];	# 1番目の要素
+}
+
+main();
+```
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodfetch"></a>
+##### 配列のタイメソッド-FETCH(引数：インデックス)
+※変数のタイ変数メソッドと同じ([配列のタイ変数プログラム例に使用済み](#practicalusetiemagicallytiearrangementTiesample))。  
+　他のプログラム例は、上記の[TIEARRAY](#practicalusetiemagicallytiearrangementTiemethodtiearray)にも記載済み。  
+
+このメソッドの機能は、(配列の)タイ変数が呼び出されるたびに、ここのメソッドも呼び出される。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodstore"></a>
+##### 配列のタイメソッド-STORE(引数：インデックス, 値)
+※変数のタイ変数メソッドと同じ([配列のタイ変数プログラム例に使用済み](#practicalusetiemagicallytiearrangementTiesample))。  
+　他のプログラム例は、上記の[TIEARRAY](#practicalusetiemagicallytiearrangementTiemethodtiearray)にも記載済み。  
+
+このメソッドの機能は、(配列の)タイ変数に書き出すたびに、ここのメソッドを呼び出す。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethoddestroy"></a>
+##### 配列のタイメソッド-DESTROY
+基本的に、Perlは、ガーベージコレクション(略称**GC**と言うらしい)が備わっているため、このメソッドを使うことは稀。  
+そして、[bless演算子](#objectorientedPerl4894713004oneDestructor)での呼び出し動作(挙動？)と異なる。  
+
+使用例）
+```perl
+sub DESTROY() {
+	say '指定配列破棄';
+}
+```
+配列のタイ変数での破棄時に呼び出すのだが、手動で呼び出せないため、いつ呼ばれるのか分からない。  
+むしろ、このメソッドを自作する必要が無いのも確かではあるが・・・。  
+ファイルハンドルを閉じるときに必要？  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless {
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub DESTROY() {
+	say '指定配列破棄';
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+
+	# 以下、STOREとFETCHを構築済み。
+	say $word[0];	# 空文字列(undef)
+	$word[0] = '1番目の要素';
+	say $word[0];	# 1番目の要素
+	#@word = ('代入');
+	#	Not an ARRAY reference at perlbrew/perls/perl-5.34.0/lib/5.34.0/Tie/Array.pm line 93.
+	my @word = ('代入');
+	say '配列に新規代入。';
+	say $word[0];	# 代入
+	say "@word";	# 代入
+					# 指定配列破棄	←☆これが最後に出力される(どういうこと？)。
+                                  # 配列への新規代入時に発生するとばかり思っていたぞ。
+                                  # 要は、上記の代入時に破棄されていないということなのだろう。
+                                  # ここのブロックから抜け出たときに破棄されているのが証明されている。
+}
+main();
+```
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodfetchsize"></a>
+##### 配列のタイメソッド-FETCHSIZE
+タイ配列の要素数を扱う(返却する)。  
+これは、**scalar(@配列名)**と等価であり、**$#配列名 + 1**と等しい。  
+
+使用例）
+```perl
+sub FETCHSIZE() {
+    # このメソッド内での加工はできない？
+	my $pkg = shift;
+	scalar @{$pkg};
+}
+```
+文字列などを構築して返却したかったが、できなかった。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless {
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub FETCHSIZE() {
+	my $pkg = shift;
+
+	scalar @{$pkg->{DATA}};
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+	say "@word";	# 1番目の要素 2番目の要素	←☆この出力が出来るようになったのは、FETCHSIZEメソッドで対処したおかげ。
+					# このメソッドがない場合、
+					#	Not an ARRAY reference at perlbrew/perls/perl-5.34.0/lib/5.34.0/Tie/Array.pm line 89.
+					# エラーが発生する。
+	say scalar(@word);	# 2
+	say $#word;	# 1
+}
+
+main();
+```
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodstoresize"></a>
+##### 配列のタイメソッド-STORESIZE(引数：指定数)
+タイ配列の要素数を引数の個数に変更する。  
+※引数の0番目は、パッケージ名が格納されている。  
+難しい。  
+ちょっと触っただけではこの[メソッド](https://perldoc.jp/docs/perl/5.34.0/perltie.pod)に触れることが出来ない。  
+
+使用例）
+```perl
+sub STORESIZE() {
+	my $pkg = shift;
+	my $count = shift;
+
+	say 'STORESIZE関数';
+}
+```
+文字列などを構築して返却したかったが、できなかった。  
+むしろ、呼び出し方が全く分からない。  
+同じパッケージ内(例：`$pkg->STORESIZE(5);`)からは呼び出せるが、外部(例：`$word[0] = '代入';`)からは無理だった。  
+では、配列への代入は無理だったため、パッケージ内から呼び出して使うのかもしれない。  
+
+todo:
+使い方を調べる(むしろ、フック条件を調べる)。  
+※フックの言葉の使い方はあっているよね？  
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodextend"></a>
+##### 配列のタイメソッド-EXTEND(引数：指定数)
+このメソッドは普段[使わない](https://perldoc.jp/docs/perl/5.34.0/perltie.pod)そうだ。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+> 配列の割り当てサイズがperlプログラマが配列サイズを検査して見える物よりも大きい可能性があるtie配列実装にのみ関係があります。  
+> 多くのtie配列実装ではこれを実装する理由はありません。  
+
+**注意**
+> これをSTORESIZEと等価にするのは一般的に誤りです。
+> Perlは時々、実際に配列のサイズを直接変更する目的なしにEXTENDを呼び出すことがあります。
+> tie配列は、例えおそらくこのメソッドが実装されている場合ほど効率ではない場合でも、このメソッドがなにもしない場合正しく動作するべきです。  
+
+todo:
+使い方を調べる(呼び出し動作のきっかけが全く分からない)。  
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodexists"></a>
+##### 配列のタイメソッド-EXISTS(引数：添え字番号)
+タイ配列の指定添え字に、要素が存在するかどうかを調べるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+使用例）
+```perl
+sub EXISTS() {
+	my $pkg = shift;
+	my $index = shift;
+
+	exists $pkg->[ $count ];
+}
+```
+※**$pkg**に紐付くのが配列である前提の例。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+our @ISA = ("Tie::Array");
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub EXISTS() {
+	my $pkg = shift;
+	my $index = shift;
+
+	# returnで返すつもりだったが、文字列を返すことは出来なかった。
+	# そのため、ここのメソッド内で文字列を出力することにした。
+	if( exists $pkg->{DATA}[$index] ) {
+		say "値あり[$pkg->{DATA}[$index]]";
+	}
+	else{
+		say "値なし[---]";
+	}
+}
+
+package main;
+sub main() {
+	tie my @word, "sample", 2;
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+
+	exists $word[1];	# 値あり[2番目の要素]
+	exists $word[2];	# 値なし[---]
+}
+
+main();
+```
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethoddelete"></a>
+##### 配列のタイメソッド-DELETE(引数：添え字番号)
+タイ配列の指定添え字から要素を削除するメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+使用例）
+```perl
+sub DELETE() {
+	my $pkg = shift;
+	my $index = shift;
+
+	delete $pkg->[$index];
+}
+```
+プログラムの作りによっては、独自にこのメソッドを用いて削除させる必要がある。  
+※今回、**$pkg**に紐付くのが配列である前提の例。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub DELETE() {
+	my $pkg = shift;
+	my $index = shift;
+
+	if( exists $pkg->{DATA}[$index] ) {
+		say "指定添え字の要素削除実施：[$pkg->{DATA}[$index]]";
+	}
+
+	delete $pkg->{DATA}[$index];
+}
+
+package main;
+sub main() {
+	tie my @word, "sample", 2;
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+
+	say $word[1];		# 2番目の要素
+	delete $word[1];	# 指定添え字の要素削除実施：[2番目の要素]
+	say $word[1];		# 空文字列(undef)
+}
+
+main();
+```
+今回は、配列と言う名のハッシュを使っているため、今回のメソッドで削除する必要がある(独自に作らずに削除する場合エラーになる)。  
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodclear"></a>
+##### 配列のタイメソッド-CLEAR
+配列を空にするときに必ず呼び出される必須のメソッド。  
+配列への新規代入(空リスト含む)時に呼び出される。  
+また、undef関数を代入したときには、呼び出されないそうだ(そんなことなかったが？)。  
+
+使用例）
+```perl
+sub CLEAR() {
+	my $pkg = shift;
+
+	$pkg->{DATA} = [];
+}
+```
+初期化時に呼ばれるため、消去しているのか代入しているのか判断できかねるのが困る。  
+※今回、**$pkg**に紐付くのが配列である前提の例。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub CLEAR() {
+	my $pkg = shift;
+
+	say "配列消去" if $pkg->{DATA} = [];
+}
+
+package main;
+sub main() {
+	tie my @word, "sample", 2;
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+
+	say $word[1];	# 2番目の要素
+	@word = [];		# 配列消去
+	say $word[1];	# 空文字列(undef)
+}
+
+main();
+```
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodpush"></a>
+##### 配列のタイメソッド-PUSH(引数：要素's)
+配列末尾にリスト要素を追加する。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+使用例）
+```perl
+sub PUSH() {
+	my $pkg = shift;
+
+	push @$pkg, @_;
+}
+```
+※今回、**$pkg**に紐付くのが配列である前提の例。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub PUSH() {
+	my $pkg = shift;
+
+	say "配列末尾追加" if push @{$pkg->{DATA}}, @_;
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+
+	tie my @today, "sample";
+	$today[0] = '20220203';
+
+	say $word[1];	# 2番目の要素
+	say $word[2];	# 空文字列(undef)
+	#push @word, @today;	Not an ARRAY reference at perlbrew/perls/perl-5.34.0/lib/5.34.0/Tie/Array.pm line 89.
+	say $word[1];	# 2番目の要素
+	say $word[2];	# 
+
+	say "-" x 30;
+
+	my @vocabulary = qw(20220203);
+	push @word, @vocabulary;	# 配列末尾追加
+	say $word[1];	# 2番目の要素
+	say $word[2];	# 20220203
+}
+
+main();
+```
+今回、どう考えても異常なほどハッシュを配列として使っているため、面倒くさいことになっている。  
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodunshift"></a>
+##### 配列のタイメソッド-UNSHIFT(引数：要素's)
+配列先頭にリスト要素を追加する。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+使用例）
+```perl
+sub UNSHIFT() {
+	my $pkg = shift;
+
+	unshift @$pkg, @_;
+}
+```
+※今回、**$pkg**に紐付くのが配列である前提の例。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub UNSHIFT() {
+	my $pkg = shift;
+
+	say "配列先頭追加" if unshift @{$pkg->{DATA}}, @_;
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+
+	tie my @today, "sample";
+	$today[0] = '20220203';
+
+	say $word[1];	# 2番目の要素
+	say $word[2];	# 空文字列(undef)
+	#unshift @word, @today;	Not an ARRAY reference at perlbrew/perls/perl-5.34.0/lib/5.34.0/Tie/Array.pm line 89.
+	say $word[1];	# 2番目の要素
+	say $word[2];	# 空文字列(undef)
+
+	say "-" x 30;
+
+	my @vocabulary = qw(20220203);
+	unshift @word, @vocabulary;	# 配列先頭追加
+	say $word[0];	# 20220203
+	say $word[1];	# 1番目の要素
+	say $word[2];	# 2番目の要素
+}
+
+main();
+```
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodpop"></a>
+##### 配列のタイメソッド-POP
+配列末尾から要素を取り除き、それを返却する。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+使用例）
+```perl
+sub POP() {
+	my $pkg = shift;
+
+	pop @$pkg;
+}
+```
+※今回、**$pkg**に紐付くのが配列である前提の例。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub POP() {
+	my $pkg = shift;
+
+	say "配列末尾除去" if pop @{$pkg->{DATA}};
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+
+	say "-" x 30;
+
+	pop @word;		# 配列末尾除去
+	say $word[0];	# 1番目の要素
+	say $word[1];	# 空文字列(undef)
+	say $word[2];	# 空文字列(undef)
+}
+
+main();
+```
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodshift"></a>
+##### 配列のタイメソッド-SHIFT
+配列先頭から要素を取り除き、それを返却する。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+使用例）
+```perl
+sub SHIFT() {
+	my $pkg = shift;
+
+	shift @$pkg;
+}
+```
+※今回、**$pkg**に紐付くのが配列である前提の例。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名ハッシュリファレンスをブレスする。
+	bless { index => $index,
+			DATA  => [],
+		}, $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;	# パッケージ(要素値？)。
+	my $index = shift;	# インデックス
+	my $value = shift;	# データ
+
+	$pkg->{DATA}[$index] = $value;	# ハッシュとしてデータを格納する。
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->{DATA}[$index];	# ハッシュからデータを取り出す。
+}
+
+sub SHIFT() {
+	my $pkg = shift;
+
+	say "配列先頭除去" if shift @{$pkg->{DATA}};
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+
+	$word[0] = '1番目の要素';
+	$word[1] = '2番目の要素';
+
+	say "-" x 30;
+
+	shift @word;	# 配列先頭除去
+	say $word[0];	# 2番目の要素
+	say $word[1];	# 空文字列(undef)
+	say $word[2];	# 空文字列(undef)
+}
+
+main();
+```
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiearrangementTiemethodsplice"></a>
+##### 配列のタイメソッド-SPLICE(引数：オフセット, 長さ, 要素's)
+splice関数を呼び出したときに呼び出されるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+* 引数  
+  * オフセット  
+    省略可能(その場合、0扱い)。  
+    負値の場合は、末尾から先頭に向かう。  
+  * 長さ  
+    省略可能(その場合、配列の全体を表す)。  
+  * 要素(リスト)  
+    空の場合がある。  
+    オフセットから指定長さの要素をリストとして返却する必要がある。  
+
+使用例）
+```perl
+sub SPLICE() {
+	my $pkg = shift;
+	my $offset = shift;
+	my $length = shift;
+
+	splice @$pkg, $offset, $length, @_;
+}
+```
+※今回、**$pkg**に紐付くのが配列である前提の例。  
+
+通常は、独自に作成不要のメソッドになる。  
+普段から使わない関数だろうから・・・。  
+
+<details><summary>全文プログラム</summary>
+
+```perl
+use v5.24;
+use Tie::Array;
+
+package sample;
+our @ISA = 'Tie::StdArray';	# 先頭(パッケージ外)に置いてはエラーになる。
+sub TIEARRAY() {
+	my $class = shift;	# クラス(パッケージ)名
+	my $index = shift;	# 配列数(要素数)。
+
+	# 以下、無名配列リファレンスをブレスする。
+	bless [], $class;
+}
+
+sub STORE() {
+	my $pkg   = shift;
+	my $self = shift;
+	my $value = shift;
+
+	$pkg->[ $self ] = $value;
+}
+
+sub FETCH() {
+	my $pkg   = shift;
+	my $index = shift;	# インデックス
+
+	$pkg->[ $index ];
+}
+
+sub SPLICE() {
+	my $pkg = shift;
+	my $offset = shift;
+	my $length = shift;
+
+	say "splice関数発動(オフセット$offset, 長さ$length, 要素@_)" if splice @$pkg, $offset, $length, @_;
+}
+
+package main;
+sub main() {
+	tie my @word, "sample";
+
+	@word = qw(1番目の要素 2番目の要素 3番目の要素);
+
+	say "-" x 30;
+
+	say "@word";		# 1番目の要素 2番目の要素 3番目の要素
+	splice @word, 1, 1;	# splice関数発動(オフセット1, 長さ1, 要素)
+	say "@word";		# 1番目の要素 3番目の要素
+}
+
+main();
+```
+
+</details>
+
+[先頭(メソッド用目次)に戻る](#practicalusetiemagicallytiearrangementTiemethod)  
+
+
+<a name="practicalusetiemagicallytiemishmash"></a>
+### ハッシュのタイ変数
+ハッシュのタイ変数実装には、8個のメソッドを定義する必要がある(必須ではないと思うが・・・)。  
+コンストラクタであるTIEHASHが1個目。  
+2個目と3個目は、キーと値の組を格納取りだし用に、STORE・FETCHを定義する。  
+4個目は、ハッシュ内のキー存在確認用に、EXISTSを定義する。  
+5個目は、キーと値の組を削除する用に、DELETEを定義する。  
+6個目は、ハッシュ内の全てのキーと値の組を削除するために、CLEARを定義する(要は、空にする)。  
+7個目と8個目は、**keys**・**values**・**each**を呼び出したときに、ハッシュ内のキーと値の組を順に処理する用に、FIRSTKEY・NEXTKEYを定義する。  
+9個目の定義をするならば、オブジェクト破棄用に、DESTROYメソッドを作成する。  
+
+デフォルトメソッドを**Tie::Hash**モジュールから継承し、必要なメソッドを作成するのは、配列のタイ変数と変わらない。  
+**Tie::StdHash**は、メソッド作成にハッシュを使う前提のクラスになる(`our @ISA = ("Tie::StdHash");`)。  
+
+
+<a name="practicalusetiemagicallytiemishmashtiemethod"></a>
+#### ハッシュのタイメソッド
+コンストラクタを含めて、合計で9つのメソッドが存在する。  
+
+* メソッド一覧  
+  * [TIEHASH](#practicalusetiemagicallytiemishmashtiemethodtiehash)  
+    コンストラクタ  
+  * [FETCH](#practicalusetiemagicallytiemishmashtiemethodfetch)  
+    ハッシュ内のキーを元に値を読み出し。  
+  * [STORE](#practicalusetiemagicallytiemishmashtiemethodstore)  
+    要素(キー・値)をハッシュに格納。  
+  * [DELETE](#practicalusetiemagicallytiemishmashtiemethoddelete)  
+    ハッシュ内から指定キーを元に値削除。  
+  * [CLEAR](#practicalusetiemagicallytiemishmashtiemethodclear)  
+    全ての要素を初期化。  
+  * [EXISTS](#practicalusetiemagicallytiemishmashtiemethodexists)  
+    値の存在有無確認。  
+  * [FIRSTKEY](#practicalusetiemagicallytiemishmashtiemethodfirstkey)  
+    todo: 使い方分からず。  
+  * [NEXTKEY](#practicalusetiemagicallytiemishmashtiemethodnextkey)  
+    todo: 使い方分からず。  
+  * [DESTROY](#practicalusetiemagicallytiemishmashtiemethoddestroy)  
+  * SCALAR  
+    ハッシュがスカラコンテキストで評価されたときに呼び出される。  
+
+基本的な機能は、既出の配列のタイ変数と同じ。  
+反復子部分は異なるが、説明していない。  
+todo:
+不足部分のプログラミング方法を調べる。  
+
+
+<a name="practicalusetiemagicallytiemishmashtiemethodtiehash"></a>
+##### ハッシュのタイメソッド-TIEHASH(引数：キー)
+コンストラクタ  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+our @ISA = ('Tie::StdHash');	←☆他にも必須のメソッドを記述する必要あるが、省略するためにこの処理が必要。
+sub TIEHASH() {
+	# コンストラクタ。
+	my $pkg = shift;
+	my $self = shift;
+
+	my $value = "<$self>";	←☆ハッシュ変数作成時に、初期値として訳の分からないことをしてみる。
+
+	bless {
+			KEY => $value,
+		}, $pkg;	←☆それをブレスでまとめる。
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+	say $mainHash{KEY};	# <>	←☆呼び出す。
+}
+main();
+```
+利点が全く分からない。  
+
+
+<a name="practicalusetiemagicallytiemishmashtiemethodfetch"></a>
+##### ハッシュのタイメソッド-FETCH(引数：キー)
+タイハッシュからの読み出しをするメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+our @ISA = ('Tie::StdHash');	←☆他にも必須のメソッドを記述する必要あるが、省略するためにこの処理が必要。
+sub TIEHASH() {
+	# コンストラクタ。
+	my $pkg = shift;
+	my $self = shift;
+
+	my $value = "<$self>";
+
+	bless {
+			KEY => $value,
+		}, $pkg;
+}
+
+sub FETCH() {
+	# 値の取り出し。
+	my $pkg = shift;
+	my $key = shift;
+
+	my $hashvalue = "[$pkg->{$key}]";	←☆この部分が全く理解できない(なぜ$pkgでハッシュの中身にたどり着く？)。
+	$hashvalue;
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+	say $mainHash{KEY};	# <>
+
+	$mainHash{today} = 20220204;
+	say $mainHash{today};	# [20220204]
+}
+main();
+```
+
+
+<a name="practicalusetiemagicallytiemishmashtiemethodstore"></a>
+##### ハッシュのタイメソッド-STORE(引数：キー, 値)
+タイハッシュの要素に値を設定するメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+* 引数  
+  1. キー  
+  1. 値  
+
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+#our @ISA = ('Tie::StdHash');	←☆必須のメソッドを記載しているため、この処理不要。
+sub TIEHASH() {
+	# コンストラクタ。
+	my $pkg = shift;
+	my $self = shift;
+
+	my $value = "<$self>";
+
+	bless {
+			KEY => $value,
+		}, $pkg;
+}
+
+sub FETCH() {
+	# 値の取り出し。
+	my $pkg = shift;
+	my $key = shift;
+
+	my $hashvalue = "[$pkg->{$key}]";
+	$hashvalue;
+}
+
+sub STORE() {
+	# 値の格納。
+	my $pkg = shift;
+	my $key = shift;
+	my $value = shift;
+
+	$pkg->{$key} = "{$value}";
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+	say $mainHash{KEY};	# <>
+
+	$mainHash{today} = 20220204;
+	say $mainHash{today};	# [{20220204}]
+
+	say $mainHash{Yesterday};	# []
+}
+main();
+```
+
+
+<a name="practicalusetiemagicallytiemishmashtiemethoddelete"></a>
+##### ハッシュのタイメソッド-DELETE(引数：キー)
+タイハッシュの要素を削除するメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+our @ISA = ('Tie::StdHash');
+sub DELETE() {
+	# 値の削除。
+	my $pkg = shift;
+	my $key = shift;
+
+	say "値削除($pkg->{$key})";
+	delete $pkg->{$key};	←☆直接削除させている。
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+	say $mainHash{KEY};	# 空文字列(undef)
+
+	$mainHash{today} = 20220204;
+	say $mainHash{today};		# 20220204
+	delete $mainHash{today};	# 値削除(20220204)
+	say $mainHash{today};		# 空文字列(undef)
+
+	say $mainHash{Yesterday};	# 空文字列(undef)
+}
+main();
+```
+
+
+<a name="practicalusetiemagicallytiemishmashtiemethodclear"></a>
+##### ハッシュのタイメソッド-CLEAR
+タイハッシュの要素を全削除(オールクリア)するメソッド。  
+空リストが渡されたときに呼び出される。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+our @ISA = ('Tie::StdHash');
+
+sub CLEAR() {
+	# ハッシュ内容全削除。
+	my $pkg = shift;
+
+	%$pkg = ();
+	$pkg->{clear} = "全クリ";
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+
+	$mainHash{today} = 20220204;
+	say $mainHash{today};	# 20220204	←☆当然ある。
+	say $mainHash{clear};	# 空文字列(undef)	←☆当然存在しない。
+	%mainHash = ();
+	say $mainHash{today};	# 空文字列(undef)	←☆消えている。
+	say $mainHash{clear};	# 全クリ	←☆ここのクラス内で代入したわけでもないのに出力される。
+}
+main();
+```
+
+
+<a name="practicalusetiemagicallytiemishmashtiemethodexists"></a>
+##### ハッシュのタイメソッド-EXISTS(引数：キー)
+タイハッシュの要素を存在確認するメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+our @ISA = ('Tie::StdHash');
+
+sub EXISTS() {
+	# ハッシュ内容存在確認。
+	my $pkg = shift;
+	my $key = shift;
+
+	if( exists $pkg->{$key}) {
+		say "ハッシュ内に値あり。";
+	}
+	else{
+		say "ハッシュ内に値なし。";
+		return 0;	←☆値がない場合、何を返すのが正解？
+	}
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+
+	$mainHash{today} = 20220204;
+	if( exists $mainHash{today} ) {			# ハッシュ内に値あり。
+		say "exists結果：$mainHash{today}";	# exists結果：20220204
+	}
+	if( exists $mainHash{Yesterday} ) {		# ハッシュ内に値なし。
+		say "exists結果：$mainHash{Yesterday}";
+	}
+	else{
+		say "exists結果見たくない。";	# exists結果見たくない。
+	}
+	if( defined(exists $mainHash{Yesterday} )) {	# ハッシュ内に値なし。
+		say "exists結果：$mainHash{Yesterday}";		# exists結果：
+	}
+}
+main();
+```
+アホなことやってないで、普通に結果を返せば良いだけだよね。  
+
+
+<a name="practicalusetiemagicallytiemishmashtiemethodfirstkey"></a>
+##### ハッシュのタイメソッド-FIRSTKEY
+タイハッシュの要素を1つづつ取得するメソッド。  
+正確に言うならば、**keys**・**values**・**each**の繰り返し時に呼び出されるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+調査断念。  
+難しい。  
+
+
+<a name="practicalusetiemagicallytiemishmashtiemethodnextkey"></a>
+##### ハッシュのタイメソッド-NEXTKEY(引数：前回のキーを引数に取るがPerlがやる)
+**keys**・**values**・**each**の関数に対する反復子(iterator)メソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+調査断念。  
+難しい。  
+
+
+<a name="practicalusetiemagicallytiemishmashtiemethoddestroy"></a>
+##### ハッシュのタイメソッド-DESTROY
+タイハッシュが破棄される直前に起動されるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tie::Hash;
+
+package sample;
+our @ISA = ('Tie::StdHash');
+
+sub DESTROY() {
+	my $pkg = shift;
+
+	say "ハッシュのタイ変数破棄。";
+}
+
+package main;
+sub main() {
+	tie my %mainHash, "sample";
+
+	$mainHash{'today'} = '本日は晴天なり。';
+	say $mainHash{'today'};
+}
+main();
+```
+
+以下、出力結果。
+```terminal
+本日は晴天なり。
+ハッシュのタイ変数破棄。
+```
+
+
+<a name="practicalusetiemagicallytienamegivenconnection"></a>
+### ファイルハンドルのタイ変数
+最低でも[**TIEHANDLE**](#practicalusetiemagicallytienamegivenconnectiontiehandle)メソッドの定義が必須になる。  
+
+* 作成可能なメソッド一覧。  
+  * [PRINT](#practicalusetiemagicallytienamegivenconnectionprint)  
+  * [PRINTF](#practicalusetiemagicallytienamegivenconnectionprintf)  
+  * [WRITE](#practicalusetiemagicallytienamegivenconnectionwrite)  
+    このメソッドは、SYSWRITE組み込み関数に対応しており、format宣言時の出力用write関数とは関係ない。  
+  * [READLINE](#practicalusetiemagicallytienamegivenconnectionreadline)  
+  * [GETC](#practicalusetiemagicallytienamegivenconnectiongetc)  
+  * [READ](#practicalusetiemagicallytienamegivenconnectionread)  
+  * [DESTROY](#practicalusetiemagicallytienamegivenconnectiondestroy)  
+
+そして、タイファイルハンドルに対して、対応するPerl組み込み関数を使えるようにするメソッド作成が別途発生する。  
+
+* その一覧  
+  * [BINMODE](#practicalusetiemagicallytienamegivenconnectionbinmode)  
+  * [OPEN](#practicalusetiemagicallytienamegivenconnectionopen)  
+  * [CLOSE](#practicalusetiemagicallytienamegivenconnectionclose)  
+  * [EOF](#practicalusetiemagicallytienamegivenconnectioneof)  
+  * [FILENO](#practicalusetiemagicallytienamegivenconnectionfileno)  
+  * [SEEK](#practicalusetiemagicallytienamegivenconnectionseek)  
+  * [TELL](#practicalusetiemagicallytienamegivenconnectiontell)  
+
+今回のタイ変数は、PerlプログラムをApacheやviの中に組み込んだときに、STDOUT・STDERRへの出力を特殊な方法でリダイレクトする必要があるときに使うそうだ。  
+この説明だけで何を言っているのか分からない。  
+
+通常は、タイファイルハンドルというだけで通じる？  
+
+todo:
+プログラム例を作成する。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectiontiehandle"></a>
+#### ファイルハンドルのタイメソッド-TIEHANDLE
+コンストラクタ。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionprint"></a>
+#### ファイルハンドルのタイメソッド-PRINT(引数：リスト)
+printに渡された引数をそのまま受け取り、それをPRINTメソッドとして実装する(どういうこと？)。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionprintf"></a>
+#### ファイルハンドルのタイメソッド-PRINTF(引数：リスト)
+printf呼び出し時に呼ばれるメソッド。  
+引数のリストには、フォーマット指定および出力すべき値がある。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionwrite"></a>
+#### ファイルハンドルのタイメソッド-WRITE
+syswrite経由にて、ファイルハンドルへのデータ書き込みをしたときに呼び出されるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionreadline"></a>
+#### ファイルハンドルのタイメソッド-READLINE
+山括弧演算子(`<FH>`)またはreadlineからファイルハンドルを読むときに、データ供給をするメソッド。  
+データが無くなったときは、undefを返却する。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectiongetc"></a>
+#### ファイルハンドルのタイメソッド-GETC
+getc呼び出し時に呼ばれるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionread"></a>
+#### ファイルハンドルのタイメソッド-READ(引数：リスト)
+readもしくは、sysreadのファイルハンドルからデータ読み出し時に呼ばれるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectiondestroy"></a>
+#### ファイルハンドルのタイメソッド-DESTROY
+タイファイルハンドルが破棄される直前に起動されるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+このメソッドを実装するときは、[CLOSE](#practicalusetiemagicallytienamegivenconnectionclose)メソッドを呼び出して後始末した方が良い。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionbinmode"></a>
+#### ファイルハンドルのタイメソッド-BINMODE(引数：ディシプリン)
+ファイルハンドルに対して、適用すべきI/Oディシプリンを指定する。  
+また、引数がない場合、テキストファイルとバイナリファイルを区別するファイルシステムでは、バイナリモード(:rawディシプリン)に設定する。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+何を説明しているのか全く分からない。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionopen"></a>
+#### ファイルハンドルのタイメソッド-OPEN(引数：リスト)
+open呼び出し時に呼ばれるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+このメソッドを実装するときは、open前に[CLOSE](#practicalusetiemagicallytienamegivenconnectionclose)メソッドを呼び出してからopenした方が良い。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionclose"></a>
+#### ファイルハンドルのタイメソッド-CLOSE
+ファイルハンドルを閉じたときに呼ばれるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectioneof"></a>
+#### ファイルハンドルのタイメソッド-EOF
+ファイルハンドルがファイルの終わりに到達したかどうかをeof関数によってテストされたときに呼び出されるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+呼び出し側を実装する必要は無い？  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionfileno"></a>
+#### ファイルハンドルのタイメソッド-FILENO
+OS(オペレーティングシステム)がタイファイルハンドルに関連付けたファイル記述子(fileno)を返さなければならない。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+どういう意味？  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectionseek"></a>
+#### ファイルハンドルのタイメソッド-SEEK
+seek発生時に呼ばれるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytienamegivenconnectiontell"></a>
+#### ファイルハンドルのタイメソッド-TELL
+tell発生時に呼ばれるメソッド。  
+※引数の0番目は、パッケージ名が格納されている。  
+
+
+<a name="practicalusetiemagicallytieuncpangettiemodule"></a>
+### CPANから入手できるタイモジュール
+todo:
+要記載。  
+
+
+</details>
+
 <a name="practicaluseObjectorientation"></a>
 <details><summary>応用知識-オブジェクト指向</summary>
 
 <details><summary>参考文献</summary>
 
-* 1冊目  
+* 参考書籍  
   書籍名：オブジェクト指向Perlマスターコース―オブジェクト指向の概念とPerlによる実装方法  
 概要
 > Perlによるオブジェクト指向プログラミングの実践技法を紹介します。  
 > 継承、ポリモーフィズム、カプセル化などのオブジェクト指向の概念を分かりやすく解説し、それら概念をPerlで実装する具体的な方法をサンプルコードを示しながら詳説します。  
 > 保守性と再利用性に富んだPerlプログラムを構築するためのテクニックが凝縮された一冊といえるでしょう。  
 
-20年以上前の本ではあるが、最近出版されたオブジェクト指向を対象とした、かつ、Perl言語の2つを組み合わせはない。  
-Java言語当たりを対象としたオブジェクト指向本が主流になっている。  
+20年以上前の本ではあるが、最近出版されたオブジェクト指向を対象かつ、Perl言語の組み合わせはない。  
 残念ではあるが、そもそもがオブジェクト指向向けの言語ではないのだから当たり前と言えば当たり前ではある。  
 
 * 目次  
-  1. 章 オブジェクト指向入門
-  1. 章 Perl入門
-  1. 章 オブジェクト指向Perl入門
-  1. 章 配列とスカラのbless
-  1. 章 その他のデータ型のbless
-  1. 章 継承
-  1. 章 ポリモーフィズム
-  1. 章 クラス生成の自動化
-  1. 章 統合
-  1. 章 演算子のオーバーロード
-  1. 章 カプセル化
-  1. 章 総称
-  1. 章 多重ディスパッチ
-  1. 章 永続オブジェクト
+  1. 章 [オブジェクト指向入門](#objectorientedPerl4894713004one)  
+  1. 章 [Perl入門](#objectorientedPerl4894713004two)  
+  1. 章 [オブジェクト指向Perl入門](#objectorientedPerl4894713004three)  
+  1. 章 [配列とスカラのbless](#objectorientedPerl4894713004four)  
+  1. 章 [その他のデータ型のbless](#objectorientedPerl4894713004five)  
+  1. 章 [継承](#objectorientedPerl4894713004six)  
+  1. 章 [ポリモーフィズム](#objectorientedPerl4894713004seven)  
+  1. 章 [クラス生成の自動化](#objectorientedPerl4894713004eight)  
+  1. 章 [統合](#objectorientedPerl4894713004nine)  
+  1. 章 [演算子のオーバーロード](#objectorientedPerl4894713004ten)  
+  1. 章 [カプセル化](#objectorientedPerl4894713004eleven)  
+  1. 章 [総称](#objectorientedPerl4894713004twelve)  
+  1. 章 [多重ディスパッチ](#objectorientedPerl4894713004thirteen)  
+  1. 章 [永続オブジェクト](#objectorientedPerl4894713004fourteen)  
   1. 付録
   * 付録A クイックリファレンス
   * 付録B 他の言語との比較
@@ -12338,13 +14423,106 @@ Java言語当たりを対象としたオブジェクト指向本が主流にな�
 オブジェクト指向とは何かという初心者として始める。  
 C言語出身なもので・・・。  
 
+オブジェクト指向とは、型によって関数を選択する仕事をプログラミング言語に任せること。  
+
 Perlとオブジェクト指向との関係は、後付けのものであり、生来ではない。  
-そのため、中途半端になっているそうだ。  
+そのため、実装が中途半端になっているそうだ。  
 例えば、型保証と適切なデータカプセル化を強制しておらず、継承も完全なサポートになっていないそうだ。  
 そして、オブジェクト経由でのメソッド呼び出しは、通常のPerlサブルーチン呼び出しよりも著しく遅いそうだ。  
 もっとも、今から20年以上前のことなので、今はどうなっているのか分からない。  
 
-非オブジェクト指向プログラムに比べて20〜50%の速度低下があるとは言え、20年以上前の出来事であるため、最近発売された[MacBook Pro-Apple M1 Maxチップ](https://www.apple.com/jp/mac/)を使いさえすれば、瞬く間にコンパイルが終わるだろう。  
+非オブジェクト指向プログラムに比べて20〜50%の速度低下があるとは言え、20年以上前の出来事であるため、最新機種のコンピュータを使いさえすれば、瞬く間にコンパイルが終わるようだ。  
+
+
+<details><summary>非オブジェクト指向プログラミング</summary>
+
+オブジェクト指向と対極を成すプログラム。
+```perl
+use v5.24;
+
+sub guipoison() {
+	my $typeref = shift;
+
+	if( $typeref->{key} eq 'LogMsg' ) {
+		return "type == LogMsg";
+	}
+	elsif( $typeref->{key} eq 'errMsg' ) {
+		return "type == errMsg";
+	}
+	elsif( $typeref->{key} eq 'warnMsg' ) {
+		return "type == warnMsg";
+	}
+	else{
+		return "？";
+	}
+}
+
+my %type = ();
+$type{'key'} = 'LogMsg';
+say "LogMsg：" . &guipoison(\%type);	# LogMsg：type == LogMsg
+$type{'key'} = 'errMsg';
+say "errMsg：" . &guipoison(\%type);	# errMsg：type == errMsg
+$type{'key'} = 'warnMsg';
+say "warnMsg：" . &guipoison(\%type);	# warnMsg：type == warnMsg
+$type{'eky'} = 'LogMsg';	# 間違ったキー名に代入している。
+say "LogMsg：" . &guipoison(\%type);	# LogMsg：type == warnMsg	←☆意図しない結果。
+```
+
+以下、出力結果。
+```terminal
+LogMsg：type == LogMsg
+errMsg：type == errMsg
+warnMsg：type == warnMsg
+warnMsg：type == LogMsg	←☆本来ならば、""が意図した内容。
+```
+
+以下、上記をオブジェクト指向プログラミングに置き換える。
+```perl
+use v5.24;
+
+package LogMsg;
+sub message() {
+	my ($pkg, $data) = @_;
+	$pkg = ref($pkg) || $pkg;
+	bless { value => $data }, $pkg;	←☆第2引数必要。
+}
+sub output() {
+	my $self = shift;
+	say "$self->{value}";
+}
+
+package errMsg;
+sub message() {
+	my ($pkg, $data) = @_;
+	$pkg = ref($pkg) || $pkg;
+	bless { errValue => $data }, $pkg;	←☆第2引数必要。
+}
+sub output() {
+	my $self = shift;
+	say STDERR "$self->{errValue}";	←☆warnではエラーになった(異常はどうやって実装するのが正常？)。
+                                        Warning: something's wrong at 非オブジェクト指向プログラミング.pl line 19.
+}
+
+package main;
+sub main() {
+	my $objectMsg;
+	$objectMsg = message LogMsg('正常メッセージ');	←☆関数名の後ろにパッケージ名が来る場合、渡される関数の第1引数がそのパッケージ名になる(message関数内の第1引数は"LogMsg"になっている)。
+	$objectMsg->output();	←☆正常メッセージ。
+	$objectMsg = message errMsg('異常メッセージ');
+	$objectMsg->output();	←☆異常メッセージ。
+}
+
+main();
+```
+これぞオブジェクト指向って感じかな。  
+
+以下、出力結果。
+```terminal
+異常メッセージ	←☆指定した順番ではなく、警告メッセージが先に出てきた。
+正常メッセージ
+```
+
+</details>
 
 
 <a name="objectorientedPerl4894713004one"></a>
@@ -12353,18 +14531,29 @@ Perlとオブジェクト指向との関係は、後付けのものであり、�
 オブジェクト指向の基本事項(オブジェクト・クラス・属性・メソッド・継承・ポリモーフィズム・集約・インタフェイス・総称性・永続性)について復習する。  
 
 * オブジェクト指向理論5種類。  
-  この5種類を把握することで、オブジェクト指向の大半を理解したと言い切れる(残りの少しを会得しづらいのだろう)。  
-  * **[オブジェクトとは](#objectorientedPerl4894713004oneObject)**  
+  この5種類を把握することで、オブジェクト指向の大半を理解したと言い切れる(残った少しを会得しづらいのだろう)。  
+  * [オブジェクト(インスタンス)とは](#objectorientedPerl4894713004oneObject)  
     データの特定・アクセス・修正・保護を行う手段の提供。  
-  * **[クラスとは](#objectorientedPerl4894713004oneClass)**  
+  * [クラスとは](#objectorientedPerl4894713004oneClass)  
     特定オブジェクトからのアクセス可能なデータ種類及びアクセス方法を記述したものの提供。  
-  * **[メソッドとは](#objectorientedPerl4894713004oneMethod)**  
+  * [コンストラクタとは](#objectorientedPerl4894713004oneConstructor)  
+  * [デストラクタとは](#objectorientedPerl4894713004oneDestructor)  
+  * [メソッドとは](#objectorientedPerl4894713004oneMethod)  
     オブジェクトのデータに対するアクセス・修正・処理を行うための手段の提供。  
-  * **[継承とは](#objectorientedPerl4894713004oneInheritance)**  
+  * [継承とは](#objectorientedPerl4894713004oneInheritance)  
     オブジェクトの既存クラスにデータもしくはメソッドを追加する手段の提供。  
-  * **[ポリモーフィズム(多態性)とは](#objectorientedPerl4894713004oneDiversity)**  
+    * 多重継承  
+    * メソッド継承  
+    * データの明示継承  
+    * データ継承  
+  * [ポリモーフィズム(多態性)とは](#objectorientedPerl4894713004oneDiversity)  
     個々のオブジェクトに属するクラスに応じて、同じメッセージに対して異なった応答を行うことが可能な手段の提供。  
     プログラミング言語によっては、かなりしんどい定義方法になる。  
+  * [オーバーロードとは](#objectorientedPerl4894713004oneOverloading)  
+  * [オーバーライドとは](#objectorientedPerl4894713004oneOverride)  
+  * [インタフェイスとは](#objectorientedPerl4894713004oneInterface)  
+  * [カプセル化とは](#objectorientedPerl4894713004oneEncapsulation)  
+
 
 余談：
 執筆時点でオブジェクト指向プログラミングは30年の歴史があったようだ。  
@@ -12379,41 +14568,1748 @@ todo: 後日読み直す。
 
 
 <a name="objectorientedPerl4894713004oneObject"></a>
-##### オブジェクトとは
-
-
+##### [オブジェクト](https://perldoc.jp/docs/perl/5.8.8/perlobj.pod)とは
 別名：
-クラスインスタンス・インスタンス変数  
+クラスインスタンス・インスタンス変数・(Perlではメンバ変数とは言わない)  
+
+メソッドの呼び出しに使うオブジェクトのことを呼び出しオブジェクトもしくは、メッセージターゲットと呼ぶ。  
+
+Perlでは、ハッシュ・配列・スカラー変数などの通常データ型がパッケージに[**bless**](#practicaluseblessoperator)されたもの。  
+一般的にはスカラーは用いない(ほぼ使い道がないためだが、着想によっては素晴らしいものになる)。  
+
+* オブジェクト生成。  
+  * [スカラーリファレンス](#objectorientedPerl4894713004oneObjectscalarreference)  
+  * [ハッシュリファレンス](#objectorientedPerl4894713004oneObjecthashreference)  
+    詳細⇒[無名ハッシュリファレンス](#practicaluseArrangementArrayStructurehashreference)  
+  * [クラス専用・メソッド専用切り分け方法](#objectorientedPerl4894713004oneObjectclassmethod)  
+  * [配列リファレンス](#objectorientedPerl4894713004oneObjectarrayreference)  
+
+###### 簡易なインスタンス生成プログラム例。
+
+以下、簡易なインスタンス生成プログラム例）
+```perl
+use v5.24;
+
+package Package::object;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $self = shift;
+	$self = ref($self) || $self;	# 既存オブジェクトからインスタンス生成可能にする処理。
+
+	# ハッシュリファレンス
+	my $hash = {
+			instance=>'インスタンス',
+			@_,
+		};
+
+	# インスタンス生成。
+	bless $hash, $self;
+	return $hash;
+}
+
+sub output() {
+	my $pkg = shift;
+	my $key = shift;
+	return $pkg->{$key};
+}
+
+package main;
+sub main() {
+	my $object = Package::object->new(data=>'文字列', value=>'2つ目' );
+	say $object->output('instance');	# インスタンス
+	say $object->output('data');		# 文字列
+	say $object->output('value');		# 2つ目
+
+    # 以下、上記の呼び出しを内部では以下のように置き換えて呼び出している。
+	my $object = &Package::object::new( 'Package::object', new=>'新規追加', );
+	#my $object = &Package::object::new( qw(Package::object new 新規追加) );	←☆こちらの書き方でも可能(同じ結果になる)。※ハッシュへの格納方法の別記法。
+	say $object->output('instance');	# インスタンス
+	say $object->output('new');	# 新規追加	←☆無事に呼び出せた。
+}
+main();
+```
+
+<details><summary>呼び出し方を変えたプログラム。</summary>
+
+<details><summary>エラー(呼び出し失敗)。</summary>
+
+※意識せずに、ただ呼ぶだけの呼び出し方ではエラーになる。  
+
+以下、呼び出し方を変更するが、エラーになる。
+```perl
+package main;
+sub main() {
+	# Package::object::new('引数');	これがエラーになる原因がようやく分かった(分かっていなかった)。
+	#	Too many arguments for Package::object::new at XXXX.pl line XX, near "'引数')"
+	# Package::object::new('引数');	Too many arguments for Package::object::new at XXXX.pl line XX, near "'引数')"
+		#	なぜにエラーになる？
+	# Package::object::output( qw(Package::object 引数) );	Too many arguments for Package::object::output at XXXX.pl line XX, near "qw(Package::object 引数) )"
+	my $object = Package::object::new();
+	#say $object->output('data');	# Can't locate object method "output" via package "main" at XXXX.pl line XX.
+	#say $object->output('instance');	# Can't locate object method "output" via package "main" at XXXX.pl line XX.
+}
+main();
+```
+エラー理由を突き止めたと思ったが、甘かった。  
+
+以下、かろうじてインスタンス生成だけは成功した(要は失敗)。
+```perl
+package main;
+sub main() {
+	my $object = &Package::object::new('引数');	←☆これだけならばエラーは出ない(第1引数にはパッケージ名が必須)。
+	say $object->output('data');	←☆メソッドを呼び出すことでエラーになる(ここでエラーになるのはインスタンス生成も失敗？)。
+	#	Can't locate object method "output" via package "引数" at XXXX.pl line XX.
+}
+main();
+```
+関数呼び出しを関数として認識させることでエラーなく呼び出せた。  
+当然オブジェクト指向呼び出しでは無いため、メソッドという概念はない。  
+
+</details>
+
+以下、関数呼び出し成功。
+```perl
+package main;
+sub main() {
+	# my $object = &new('Package::object');	←☆失敗。
+		# Undefined subroutine &main::new called at XXXX.pl line XX.
+	my $object = &Package::object::new('Package::object');
+	say "<$object>";					# <Package::object=HASH(0x7ffba2003448)>
+	say $object->output('data');		# 空文字列(undef)	←☆値を入れていないのだから当たり前だ。
+	say $object->output('instance');	# インスタンス
+}
+main();
+```
+普通に関数として呼び出しているが、インスタンス生成扱いされている。  
+むしろ、内部処理で行われているのが、今回の呼び出し方法。  
+要は、new関数内の第1引数に**Package::object**が渡される。  
+
+</details>
+
+<a name="objectorientedPerl4894713004oneObjecthashreference"></a>
+以下、ハッシュリファレンスからのオブジェクト(インスタンス)生成。
+
+<details><summary>展開。</summary>
+
+```perl
+use v5.24;
+
+package Package::object;
+sub instance() {
+	my $self = shift;	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	$self = ref($self) || $self;
+
+	# ハッシュリファレンス
+	my $hash = {
+			instance=>'インスタンス',
+			package=>$self->defaultPackage,	# ここでデフォルト値を設定している。
+		};
+
+	# インスタンス生成。
+	bless $hash, $self;	←☆処理速度に懸念がある場合は、$selfではなく、$_[0]にする(目に見えて高速にはならないが)。
+}
+
+sub defaultPackage() {
+	# デフォルト値(オブジェクト指向なのでパッケージはクラス扱い)。
+	'クラス'
+}
+
+sub set_package() {
+	my $pkg = shift;
+	my $data = shift;
+
+	if( defined wantarray ) {
+		my $old = $pkg->{package};
+		my $name = $pkg->classname;
+		unless( $name eq 'パッケージ' ) {
+			$pkg->{package} = $data;	←☆処理速度に懸念がある場合は、$dataではなく、$_[1]にする(目に見えて高速にはならないが)。
+		}
+		$old;
+	}
+	else{
+		# 受取手がいない場合、ここの処理が走る(戻り値を不要とした呼び出しの場合)。
+		$pkg->{package} = $data;
+	}
+}
+
+sub classname() {
+	# パッケージ名を返す関数。
+	my $pkg = shift;
+	my $class = ref $pkg
+		? ref $pkg
+		: 'パッケージ';
+}
+
+package main;
+sub main() {
+	my $object = instance Package::object;	←☆この呼び出し方法を間接オブジェクト構文という(悪手らしい)。
+	say $object;	# Package::object=HASH(0x7fb79d003448)
+	say %$object;	# packageパッケージinstanceインスタンス
+	say '-' x 30;
+	while( my( $key, $value ) = each %$object ){
+		say "悪手：$key->$value";
+			# 悪手：package->クラス
+			# 悪手：instance->インスタンス
+	}
+	say '-' x 30;
+	my $instance = Package::object->instance();	←☆この呼び出し方法を直接オブジェクト構文という(好手)。
+	while( my( $key, $value ) = each %$instance ){
+		say "好手：$key->$value";
+			# 好手：package->クラス
+			# 好手：instance->インスタンス
+	}
+	say '-' x 30;
+	$$object{package} = 'mainパッケージ';	# デフォルト値の書き換え。
+					# この書き換えは、オブジェクト指向プログラミングに反している。
+	while( my( $key, $value ) = each %$object ){
+		say "$key->$value";
+			# package->mainパッケージ
+			# instance->インスタンス
+	}
+
+	say '-' x 30;
+	say $object->classname;	# Package::object
+	my $old = $object->set_package('メインパッケージ');	←☆カプセル化に貢献している。
+	while( my( $key, $value ) = each %$object ){
+		say "$key->$value";
+			# package->メインパッケージ
+			# instance->インスタンス
+	}
+	say "書き換え前の値：$old";
+	# 書き換え前の値：mainパッケージ
+
+	$object->set_package('変数テスト');	# 戻り値を受け取らない呼び出し(値書き換えのみ実施)。
+
+	#Package::object->set_package('間違った呼び出し。');	←☆現時点のプログラムでは、そもそも呼び出せない(blessされたオブジェクトが無いため)。
+	# Can't use string ("Package::object") as a HASH ref while "strict refs" in use at オブジェクト(インスタンス).pl line 25.
+}
+main();
+```
+基本的に、**直接オブジェクト構文**を使うべきであり、**間接オブジェクト構文**での呼び出しはしないほうがいいようだ。  
+間接オブジェクト構文の呼び出しがメソッドコール構文となり、特別な呼び出し方法で扱われる ~~ため、間接オブジェクト構文も使う必要があるはずだが？~~  
+実際に試したところでは、結果が同じになった。  
+そして、この好手版は、[DBI](#practicalusesqlDBI)を勉強したときに気づいた(このときは、newではなく**connect**だったが)。  
+
+</details>
+
+※何より、余計な処理が多く、ぱっと見何をしているのか分かりづらくなっているのが残念なところ。  
+todo:
+機会を見て、余計な処理をそぎ落とすこと。  
+
+<a name="objectorientedPerl4894713004oneObjectarrayreference"></a>
+以下、配列リファレンスからのオブジェクト(インスタンス)生成。
+
+<details><summary>展開。</summary>
+
+```perl
+use v5.24;
+
+package Package::object;
+sub instance() {
+	my $pkg = shift;	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	$pkg = ref($pkg) || $pkg;
+
+	# 配列リファレンス
+	my $array = [];
+
+	# インスタンス生成。
+	bless $array, $pkg;
+}
+
+sub set(){
+	my $pkg = shift;
+	my @data = @_;
+
+	if( scalar(@_) > 0 ) {
+		# 引数がある場合、配列の末尾に追加。
+		push @$pkg, @data;
+	}
+}
+
+sub get() {
+	my $pkg = shift;
+	my $index = shift;
+
+	if( defined $index ) {
+		if( scalar(@$pkg) > $index and $index =~ /[0-9]+/ ) {
+			# 引数値が配列数より小さい場合、かつ引数が数字の場合。
+			$index = $pkg->[$index];	# 第2引数($index)の数値を元に要素を取り出す。
+		}
+	}
+	else{
+		$index = "<$pkg->[0]>";	# 第2引数($index)が空のため、先頭要素を取り出す。
+	}
+
+	return $index;
+}
+
+package main;
+sub main() {
+	my $object = instance Package::object;	# 悪手なインスタンス生成。
+	$object = Package::object->instance;	# 好手なインスタンス生成。
+
+	say $object->get();				# <>	←☆先頭要素を無条件に取り出す。
+	$object->set( qw(本日は晴天なり。 早起きは三文の得 ) );
+	say $object->get(1);			# 早起きは三文の得
+	say $object->get(0);			# 本日は晴天なり。
+	say '-' x 30;
+	my $instance = Package::object->instance;	# 好手なインスタンス生成。
+	$instance->set('仕事');
+	say $instance->get();	# <仕事>
+	say $instance->get(0);	# 仕事
+	say $object->get(0);	# 本日は晴天なり。
+}
+main();
+```
+配列リファレンスを祝福(bless)したプログラム結果。  
+配列を利用する場合は、使い道に困り、意図していない添え字場所に格納や取り出しを行う可能性がある。  
+そのため、出来ることならばハッシュリファレンスに祝福を与えた方が良いだろう。  
+そして、疑似ハッシュなるものがあり、それを用いることで、配列とは違い、ハッシュとも違う運用が可能になる。  
+
+<details><summary>疑似ハッシュ用プログラミング途中。</summary>
+
+思った以上に難しいため、作業中断。  
+todo:
+技術力が身につき次第、作業再開。  
+
+<a name="objectorientedPerl4894713004oneObjectpseudohashreference"></a>
+以下、疑似ハッシュプログラム。
+```perl
+use v5.24;
+
+package first;
+use fields qw( name );	# パッケージの外に置くことが出来ない。
+sub new() {
+	# new(インスタンス)関数。
+	my $self = shift;
+	my first $self = fields::new( ref $self || $self);
+
+	$self->{name} = '名無し';
+
+	# インスタンス生成？
+	return $self;
+}
+
+sub name() {
+	my first $pkg = shift;
+	$pkg->{name} = shift if @_;
+
+	return $pkg->{name};
+}
+
+package main;
+sub main() {
+	my $object = first->new();
+	say $object;				# first=HASH(0x7fc97d003460)
+	say $object->name();		# 名無し
+	say $object->name('名前');	# 名前
+	say $object->name();		# 名前
+}
+main();
+```
+使いこなせていないため、これをどのように実運用させるのか分からない。  
+
+</details>
+
+</details>
+
+<a name="objectorientedPerl4894713004oneObjectscalarreference"></a>
+以下、スカラーリファレンスからのオブジェクト(インスタンス)生成。
+
+<details><summary>展開。</summary>
+
+```perl
+use v5.24;
+
+package Package::object;
+sub instance() {
+	my $pkg = shift;	←☆インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	$pkg = ref($pkg) || $pkg;
+
+	# スカラーリファレンス
+	my $scalar = 'スカラーオブジェクト';
+
+	# インスタンス生成。
+	bless \$scalar, $pkg;
+}
+
+sub className() {	←☆この関数で、パッケージ名を取得するようにした。そのため、A::B::shoutのように呼び出すことが出来ない。
+	my $pkg = shift;
+	my $ret = ref $pkg
+		? $$pkg	# インスタンス認定。
+		: 'クラス認定';
+}
+
+sub speak() {
+	my $pkg = shift;
+	my $data = shift;
+	return "($pkg)引数：$data。"
+}	←☆クラス内からこのメソッドを個別に呼び出すだけでもエラーになる。
+	# say speak('テスト呼び出し');	Too many arguments for Package::object::speak at オブジェクト(インスタンス).pl line 20, near "'テスト呼び出し')"
+	# 関数として認識されていないのが原因だろう(関数先頭にアンパサンド記号を付け、&speak('テスト呼び出し')であれば、問題なく呼び出せる)。
+
+sub shout() {
+	my $pkg = shift;
+	my $data = shift;
+
+	my $name = $pkg->className();
+	return "引数：$data。及び($name)。"
+}	←☆クラス内からこのメソッドを個別に呼び出すだけでもエラーになる。
+	# say shout('テスト呼び出し。');	Too many arguments for Package::object::shout at オブジェクト(インスタンス).pl line 31, near "'テスト呼び出し。')"
+	#	エラー内容が変わったぞ。
+	# Can't call method "className" on an undefined value at オブジェクト(インスタンス).pl line 33.
+	# (テスト呼び出し)引数：。
+
+package main;
+sub main() {
+	my $object = instance Package::object;
+	say $object;	# Package::object=SCALAR(0x7fe4b300a8c8)
+	say $$object;	# スカラーオブジェクト	←☆こんな呼び出し方をしてはならない(インスタンス生成したのが無駄になる)。
+
+	say $object->speak();		# (Package::object=SCALAR(0x7fe4b300a8c8))引数：。
+	say Package::object::speak;	# ()引数：。	←☆こうなるのは分かる。
+	#say Package::object::speak('本日は晴天なり。');	←☆なぜエラーになる？
+				# Too many arguments for Package::object::speak at オブジェクト(インスタンス).pl line 41, near "'本日は晴天なり。')"
+				# Execution of オブジェクト(インスタンス).pl aborted due to compilation errors.
+				# 行頭に&記号を付け、'&Package::object::speak'にすることで、正常に呼び出せる。
+	say Package::object->speak;	# (Package::object)引数：。
+	say Package::object->speak('本日は晴天なり。');	# (Package::object)引数：本日は晴天なり。。
+
+	say "-" x 30;
+	say $object->shout();							# 引数：。及び(スカラーオブジェクト)。
+	say $object->shout('我思う故に我あり');			# 引数：我思う故に我あり。及び(スカラーオブジェクト)。
+	#say Package::object::shout;					Can't call method "className" on an undefined value at オブジェクト(インスタンス).pl line 33.	←☆speakメソッドのように呼べなくなった。
+	#say &Package::object::shout;					&記号関係なく、エラーになるのは、関数内での処理方法によるため。
+	#say Package::object::shout('吾輩は猫である');	Too many arguments for Package::object::shout at オブジェクト(インスタンス)
+	#say &Package::object::shout('吾輩は猫である');	&記号関係なく、エラーになるのは、関数内での処理方法によるため。
+	say Package::object->shout;						# 引数：。及び(クラス認定)。
+	say Package::object->shout('本日は晴天なり。');	# 引数：本日は晴天なり。。及び(クラス認定)。
+}
+main();
+```
+上記 **$object->speak();** の呼び出しは、Perlから見た場合、**main::speak();** で呼び出した前提の解釈で処理が行われる。  
+
+</details>
+
+<a name="objectorientedPerl4894713004oneObjectclassmethod"></a>
+以下、クラスとして呼ばれたのか、インスタントして呼ばれたのか区別するプログラム。
+
+<details><summary>展開。</summary>
+
+```perl
+use v5.24;
+
+package Package::instance::object;
+use Carp qw(croak);
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $self = shift;
+	$self = ref($self) || $self;
+
+	# 配列リファレンスのインスタンス生成。
+	bless ['初期値instance', ], $self;
+}
+
+sub speak() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	ref(my $self = shift) or croak "インスタンス限定のメソッド。";	←☆ここで区別している？
+
+	return "$self->[0]";
+}
+
+package Package::class::object;
+use Carp qw(croak);
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $class = shift;
+	$class = ref($class) || $class;
+
+	# 配列リファレンスのインスタンス生成。
+	bless ['初期値class', ], $class;
+}
+
+sub speak() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	ref(my $class = shift) and croak "クラス限定のメソッド。";	←☆ここで区別している？
+
+	return "$class->[0]";
+}
+
+package main;
+sub main() {
+	my $instance = new Package::instance::object;	# 古い呼び出し方。
+	my $class = new Package::class::object;			# 古い呼び出し方。
+	my $instance = Package::instance::object->new();
+	my $class = Package::class::object->new();
+
+	say $instance->speak();	# 初期値instance	←☆これを直接オブジェクト構文というようだ。
+	say $class->speak();	# クラス限定のメソッド。 at XXXX.pl line 33.	←☆インスタンス限定とどう違うの？
+   #say Package::class::object->speak();	# Can't use string ("Package::class::object") as an ARRAY ref while "strict refs" in use at XXXX.pl line 36.
+	say Package::class::object::speak();	# 空文字列(undef)
+	say Package::instance::object::speak();	# インスタンス限定のメソッド。 at XXXX.pl line 50.
+	say Package::instance::object->speak();	# インスタンス限定のメソッド。 at XXXX.pl line 51.
+	my $new = $instance->new();
+	say $new->speak();	# 初期値instance
+	my $new = $class->new();
+	say $new->speak();	# クラス限定のメソッド。 at XXXX.pl line 61.
+	say Package::instance::object->speak( qw(Package::instance::object) );	# 何も出力されない。
+}
+main();
+```
+違いが全く分からない。  
+そのため、このプログラムは間違えているだろう。  
+クラスで呼び出すとはどういうこと？  
+
+補足：
+インスタンスとは、blessによってデータ構造化されたリファレンスのこと。  
+クラスで呼び出すとは、その名の通りクラス名から関数を呼び出すこと。  
+
+以下、改良版？
+```perl
+use v5.24;
+
+package Package::instance::object;
+use Carp qw(croak);
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $class = shift;
+	$class = ref($class) || $class;
+
+	# 配列リファレンスのインスタンス生成。
+	bless ['初期値instance', ], $class;
+}
+
+sub speak() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	ref(my $self = shift) or croak "インスタンス限定のメソッド。";	←☆ここで区別している？
+	#defined(my $self = shift) or croak "インスタンス限定のメソッド。";	←☆warnにしていたのが原因だろう。
+		# インスタンス呼び出しの場合は、ref関数により真になるため警告は出ない。
+		# クラス呼び出しの場合は、ref関数により偽になるため、警告が出る。
+        # todo: この区別方法で本当にあっているのか調べる。
+
+	return "$self->[0]";
+}
+
+package Package::class::object;
+use Carp qw(croak);
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $class = shift;
+	$class = ref($class) || $class;	# blessしないため、比較が無駄になる。
+	#say "$class";	# Package::class::object	←☆mainClassNewから呼び出されたときの出力
+
+	# 配列リファレンスのインスタンス生成。
+	#bless ['初期値class', ], $class;	←☆クラス呼び出し用クラス(パッケージ)のため、bless処理不要。
+	['初期値class', ]
+}
+
+sub speak() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	ref(my $class = shift) or croak "クラス限定のメソッド。";	←☆ここで区別している？
+
+	say "Package::class::object::speak($class)";
+	new();	# newでの文字列を取り出す。
+}
+
+package main;
+sub mainInstance() {
+	say '-' x 30;
+	my $instance = new Package::instance::object;	# 古い呼び出し方。
+	say $instance->speak();		# 初期値instance
+	say Package::instance::object::speak;
+								# インスタンス限定のメソッド。 at XXXX.pl line 51.
+}
+&mainInstance();
+sub mainClassNew() {
+	say '-' x 30;
+	my $class = Package::class::object->new;	←☆文字列を返してくるだけなので無駄な作業。
+	say "$class";		# ARRAY(0x7fc6ed003610)
+	say "@$class";		# 初期値class
+	say "${$class}[0]";	# 初期値class
+	#say $class->speak();	Can't call method "speak" on unblessed reference at XXXX.pl line 61.
+}
+&mainClassNew();
+sub mainClassSpeak() {
+	say '-' x 30;
+	my $classSpeak = Package::class::object->speak();	# クラス限定のメソッド。 at XXXX.pl line 66.
+	say $classSpeak;		# 出力なし(ここまで処理が来ていない)。
+	say @$classSpeak;		# 出力なし(ここまで処理が来ていない)。
+	say ${$classSpeak}[0];	# 出力なし(ここまで処理が来ていない)。
+}
+&mainClassSpeak();
+sub maincClassclass() {
+	say '-' x 30;
+	my $class = Package::class::object::speak();	# クラス限定のメソッド。 at XXXX.pl line 74.
+	my $instance = speak Package::class::object;	# クラス限定のメソッド。 at XXXX.pl line 75.
+						# 最初の1行目でこけているため、ここまでは本来来ない。
+	my $instance = Package::class::object->speak();	# クラス限定のメソッド。 at XXXX.pl line 77.
+						# 最初の1行目でこけているため、ここまでは本来来ない。
+}
+&maincClassclass();
+```
+ようやく理解したように思うが、どうだろう。  
+
+todo:
+もう一度何をしたいのかを見返す。  
+
+</details>
+
+todo:
+クラスとメソッドの呼び出しが違う場合の区別方法を調べる。  
+
+TODO:
+croakを詳細説明する(大雑把に言えば、エラーメッセージを詳細に出力する関数)。
+別途die関数も調べる。  
 
 
 <a name="objectorientedPerl4894713004oneClass"></a>
 ##### クラスとは
-
-
 別名：
 ユーザ定義型・オブジェクトテンプレート・メタオブジェクト・パッケージ・モジュール  
+
+Perlでは、パッケージがクラスである。  
+リファレンスの実体をリファレントとし、そのリファレントにパッケージ名を紐付けることをブレス([Blessing](#practicaluseblessoperator))と言う。  
+
+<a name="objectorientedPerl4894713004oneClassprogram"></a>
+以下、簡易的なクラスを作成し、それを呼び出すプログラム。
+
+<details><summary>展開。</summary>
+
+```perl
+use v5.24;
+
+package package::string;
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名	package::string	←☆関数名の後ろにパッケージ名が来るため、こうなる。
+	$pkg = ref($pkg) || $pkg;	# 汎用性を高くする対応。
+	my $name = shift;	# 第2引数：ブレス内容。	today	←☆その次に渡される引数に、直接渡した値が続く。
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	bless { created => $name }, $pkg;	←☆パッケージ名が自身になるのだから第2引数不要だと思うが？	←☆間違い(必要)。
+}
+sub uppercaseletter() {
+	# ブレス内容を大文字化して呼び出す(英字に限る)。
+	my $self = shift;
+	return "\U$self->{created}";
+}
+
+package main;
+sub main() {
+	say '-' x 30;
+	my $object = new package::string( qw(today) );	←☆new関数の後ろにパッケージ名が来るため、new関数内の第1引数はそのパッケージ名が渡される(todayは、第2引数値になる)。
+	say $object->uppercaseletter();	# TODAY
+	say '-' x 30;
+	my $new = package::string->new( qw(today) );	# 上記と同じ意味であり、この宣言方法が正しい。
+	say $new->uppercaseletter();	# TODAY
+	say '-' x 30;
+	my $twoNew = $new->new( qw(20220223) );
+	say $twoNew->uppercaseletter();	# 汎用性が高い対応が成されているため、新規にインスタンス生成が可能になっている。
+			# 出力結果：20220223
+}
+main();
+```
+`$object = new package::string( qw(today) );`の場合、`$object = package::string::new ( qw(package::string today) );`と等価になる(インスタンス生成？)。  
+そして、この前者での関数定義をすることにより、これをメソッドコールの構文と解釈され、特別な呼び出し方法として扱われる。  
+故に、呼び出した先の関数内(第1引数)に、パッケージ名が渡されることになる。  
+後者での呼び出しでは、わざわざパッケージ名を渡す必要がある。  
+
+</details>
+
+今回クラスとして作成しているのだが、[クラス限定](#objectorientedPerl4894713004oneObjectclassmethod)になっているのか分からない。  
+
+
+<a name="objectorientedPerl4894713004oneConstructor"></a>
+##### コンストラクタとは
+別名：？  
+
+Perlでは、新しく作成し、初期化したオブジェクト(blessされたデータ)へのリファレンスを返す関数。  
+[クラス](#objectorientedPerl4894713004oneClass)で説明したとおり、関数名の後ろにパッケージ名を付けた場合が特別な呼び出し方法(メソッドコール構文)になり、呼び出された関数の第1引数には、パッケージ名が渡される。  
+そのプログラム例で定義している**new**や**uppercaseletter**がメソッドにあたる。  
+そして、**new**がパッケージから呼び出すのが一般的である(例：`new package::string( 'today' );`)。  
+
+
+<a name="objectorientedPerl4894713004oneDestructor"></a>
+##### デストラクタとは
+別名：？  
+
+Perlでは、オブジェクトの有効範囲から外れるか、他のオブジェクトから使われなくなったときに呼び出される関数。  
+また、blessされたデータの場合は、**DESTROY**メソッドが定義されている場合、それが呼び出されてから破棄(解放)される。  
+そして、一度見つけたデストラクタメソッドを使うが、それ以上継承をたどることが無いため、定義する場所はよくよく考える必要がある。  
+しかし、基本は定義する必要が無いはず。  
+
+今回のメソッドは、事前に定義がない場合の呼び出しにもエラーは発生しない(通常、定義がない場合のメソッド呼び出しはエラーになる)。  
+
+<details><summary>展開。</summary>
+
+以下、プログラム。
+```perl
+use v5.24;
+
+package endofworld;
+sub hello() {
+	say "世界の終わりクラス";
+	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref($pkg) || $pkg;
+	my $name = shift;	# 第2引数：ブレス内容。
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	bless { created => $name }, $pkg;	# 第2引数必須。
+}
+sub world() {
+	# ブレス内容を大文字化して呼び出す。
+	my $self = shift;
+	return "\U$self->{created}";
+}
+sub DESTROY {
+	# 処理が終了するときに破棄されるが、その前に呼び出される。
+	my $self = shift;
+	say "破棄$self->{created}";
+
+	$self->SUPER::DESTROY;	# 上位クラスを呼ぶ(例え呼び出す親がなくとも？)。
+}
+
+package main;
+sub main() {
+	my $object = hello endofworld( 'We Are The World.' );
+	say $object->world(); #         WE ARE THE WORLD.
+	say '変数に代入';
+	$object = '終了';	←☆この時点で破棄されたのが分かる。
+	say 'main抜ける。';
+}
+
+say "main関数呼び出し開始。";
+main();
+say "main関数呼び出し終了。";
+```
+
+```terminal
+main関数呼び出し開始。
+世界の終わりクラス
+WE ARE THE WORLD.
+変数に代入
+破棄We Are The World.	←☆呼び出したつもりはないが、勝手に呼び出されている。
+main抜ける。
+main関数呼び出し終了。
+```
+
+</details>
 
 
 <a name="objectorientedPerl4894713004oneMethod"></a>
 ##### メソッドとは
+パッケージから呼び出されたメソッドの別名：静的メソッド・クラスメソッド・パッケージメソッド  
+オブジェクトから呼び出されたメソッドの別名：オブジェクトメソッド・動的メソッド  
+
+Perlでは、通常の関数を特別な呼び出し方にしたもの。  
+[クラス](#objectorientedPerl4894713004oneClass)で説明したとおり、関数名の後ろにパッケージ名を付けた場合が特別な呼び出し方法(**メソッドコール構文**)になり、呼び出された関数の第1引数には、パッケージ名が渡される。  
+上記[プログラム例](#objectorientedPerl4894713004oneClassprogram)で定義している**new**や**uppercaseletter**がメソッドにあたる。  
+例）`my $object = new package::string( qw(today) );`(new関数内の第1引数で受け取った値はパッケージ名)。  
+そして、**uppercaseletter**メソッドは、**$object**から間接的(?)に呼び出すのが一般的であり、パッケージ名と関数名を連ねた呼び出し(`package::string::uppercaseletter`など)はメソッド流儀に反する。  
+例：`$object->uppercaseletter();`  
+
+このとき **$object** は、クラス(パッケージ)を探すところから始めるが、通常はblessにより紐付けられているため、その作業は省略される？  
+その次に、クラス内から必要な関数を探すことになる。  
+呼び出された関数内では、第1引数として、左側から呼ばれた( **$object**->メソッド )オブジェクト(クラス)名が設定される。  
+この第1引数のことをメソッドのインボカント(invocant)と呼ぶ。  
+もし、必要な関数を探し出せない場合、[継承](#objectorientedPerl4894713004oneInheritance)問題が発生し、親クラスを探し始めることになる。  
+
+※インボカントとは、パッケージ名のことであり、インスタントメソッドの場合のインボカントはオブジェクトを指すリファレンスとのことになる。  
+別の言い方をするならば、メソッドはインボカントと共に起動される。  
 
 
-別名：？  
+<a name="objectorientedPerl4894713004oneMethodprivate"></a>
+###### プライベートメソッド
+[変数](#variable変数)のひとつに、[レキシカル変数](#subVariable2lexical)がある。  
+これを用いることで、隔絶されたメソッドを作ることができる。  
+
+<details><summary>展開。</summary>
+
+以下、プログラム。
+```perl
+use v5.24;
+
+package parent;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $self = shift;
+	$self = ref($self) || $self;
+	my $data = [];
+
+	# インスタンス生成。
+	bless $data, $self;
+}
+
+sub AUTOLOAD {
+	return if our $AUTOLOAD =~ /::DESTROY$/;
+
+	my $self = shift;
+	$self = ref($self) || $self;	←☆これは自己満足のために必要(もとい、出力結果が判断しやすくするため)。
+	return "$selfパッケージのAUTOLOADが呼ばれた。";
+}
+
+package child;
+our @ISA = qw( parent );	# 継承作業。
+
+my $set = sub {	←☆関数を変数に代入。
+	my $pkg = shift;
+	push @{$pkg}, @_;
+};
+
+my $get = sub {	←☆関数を変数に代入。
+	my $pkg = shift;
+	shift @{$pkg};
+};
+
+sub setget() {
+	my $pkg = shift;
+	my $arg = shift;
+
+	if( "$arg" eq 'set' ) {	←☆セッター。
+		return $pkg->$set(@_);
+	}
+	elsif( "$arg" eq 'get' ) {	←☆ゲッター。
+		return $pkg->$get;	←☆shiftで取り出しているため、配列からなくなる。
+	}
+}
+
+package main;
+sub main() {
+	my $object = child->new();
+	$object->setget(qw(set 値1 値2));	←☆第1引数で指定するのがめんどくさい。
+	my $data = $object->setget('get');	←☆第1引数で指定するのがめんどくさい。
+	say "$data";	# 値1
+	$data = $object->setget('get');
+	say "$data";	# 値2
+	$data = $object->get();
+	say "$data";	# childパッケージのAUTOLOADが呼ばれた。
+}
+main();
+```
+要は、[カプセル化](#objectorientedPerl4894713004oneEncapsulation)で行ったことの別版と言えるだろう。  
+
+</details>
 
 
 <a name="objectorientedPerl4894713004oneInheritance"></a>
 ##### 継承とは
-
-
 別名：
 サブクラス化・クラスの特殊化・導出  
+
+Perlでは、データの継承はしないが、クラス(パッケージ)は継承(単一継承・多重継承)する。  
+正確に言うならば、メソッド(関数)継承がある。  
+
+そもそもの継承とは、既存の関数を引き継ぐこと。  
+自分で定義(作成)していない関数をさも作成したように使えるようになる。  
+
+
+パッケージ内で、**@ISA**を使う。  
+```terminal
+$ perl -E 'say @ISA';
+
+$
+```
+現在は空になっているが、継承するときに、ここにクラスを持たせる。  
+様式：
+`our @ISA = qw( パッケージ名1 パッケージ名2 );`  
+※多重継承例。  
+
+* 探すメソッド優先順位。  
+  1. 自身のクラス内からメソッドを探す。  
+     ない場合、継承が行われ、次の方法で探す。  
+  1. @ISAの先頭に追加されているクラス内からメソッドを探す。  
+     ない場合、2番目・3番目と追加されたクラスを順に探し、それでも見つからない場合、次の方法に移る。  
+     ※その継承元でも継承していた場合は、その継承をたどることを優先する。  
+  1. 'UNIVERSAL::メソッド'を探す。  
+     ない場合、次の方法で探す。  
+  1. 自身のクラス内のAUTOLOADメソッドを探す(呼び出す名前で探すことを諦めた)。  
+     ない場合、継承元から探す。  
+  1. @ISAの先頭に追加されているクラス内からAUTOLOADメソッドを探す。  
+     ない場合、2番目・3番目と追加されたクラスを順に探し、それでも見つからない場合、次の方法に移る。  
+     ※その継承元でも継承していた場合は、その継承をたどることを優先する。  
+  1. UNIVERSAL::AUTOLOADメソッドを探す。  
+     ない場合、エラーが発生する。  
+
+<a name="objectorientedPerl4894713004oneInheritancesample"></a>
+以下、具体例）
+
+<details><summary>展開。</summary>
+
+```perl
+use v5.24;
+
+package succession;	# 親クラス定義
+sub main() {
+	say "succession Package main関数";
+	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref($pkg) || $pkg;
+	my $name = shift;	# 第2引数：ブレス内容。
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	bless { created => $name }, $pkg;	←☆第2引数必要。
+}
+sub output() {
+	my $self = shift;
+	return "\U$self->{created}";	# ブレス内容を大文字化して呼び出す。
+}
+sub parent() {
+	my $self = shift;
+	return '本当の親クラスのメソッド。';
+}
+
+package accession;	#	子クラス定義
+our @ISA = qw( succession );	# 継承作業。
+		#	blessの第2引数を省略した場合、このクラス内に上位関数と同名の関数を作成に関わらず、上位の関数を呼ぶ(日本語が可笑しい)。
+
+sub output() {
+	my $pkg = shift;
+	my $data = $pkg->SUPER::output();	# 親クラスのメソッドを呼び出す。
+	return "accession--->output($data)";
+}
+
+sub accession_output() {
+	return "accession_output関数";
+}
+
+package inheritance;	# 孫クラス定義。
+our @ISA = qw( accession );	# 継承作業。
+
+sub output() {
+	my $pkg = shift;
+	#my $data = $pkg->SUPER::output();		# 子クラスのメソッドを呼び出す。
+	my $data = $pkg->succession::output();	# 親クラスのメソッドを呼び出す。
+	return "third_third($data)";
+}
+
+package main;
+sub main() {
+	my $objectFirst = succession->main( qw(helloWorld.) );	# succession Package main関数
+	say $objectFirst->output();				# HELLOWORLD.	←☆親クラスの関数。
+
+	my $objectSecond = accession->main( '20220one130' );	# accession Package main関数
+	say $objectSecond->output();			# accession--->output(20220ONE130)	←☆子クラスの関数(大文字化されている)。
+
+	my $objectThird = inheritance->main( qw(third) );	# inheritance Package main関数
+	say $objectThird->output();	# third_third(THIRD)	←☆孫クラスの関数(大本の親クラスを利用している)。
+						# もし、1つ上の子クラスを呼び出す場合は、処理が変わってくる。
+						#	third_third(accession--->output(THIRD))
+	say $objectThird->accession_output();	# accession_output関数	←☆孫から子(1つ上)クラスの関数を呼び出せている。
+	say $objectThird->parent();	# 本当の親クラスのメソッド。	←☆子クラスに無いため、親クラスから探し出す。
+}
+main();
+```
+**@ISA**は、「イズア(〜is a)」と呼ぶ。  
+
+以下、出力結果。
+```terminal
+succession Package main関数
+HELLOWORLD.
+succession Package main関数
+accession--->output(20220ONE130)
+succession Package main関数
+third_third(THIRD)
+accession_output関数
+本当の親クラスのメソッド。
+```
+
+</details>
+
+また、**our @ISA = qw( XXX );** は、**use base qw( XXX );** に書き換えることができる。  
+書き換える利点は、コンパイル時に実行されるため、@ISAが引き起こすエラーを以前に知ることができる。  
+
+
+<a name="objectorientedPerl4894713004oneInheritanceMultipleinheritance"></a>
+###### 多重継承
+他のプログラミング言語では、多重継承は忌み嫌われているほど尻尾を巻いて逃げ出すほどの存在で有名だ。  
+しかし、Perlの場合は、継承するのは関数のみであり、データは継承しない。  
+そのため、Perlでの多重継承はよく使われているとのこと。  
+
+<a name="objectorientedPerl4894713004oneInheritanceMultipleinheritancesample"></a>
+以下、多重継承プログラム。
+
+<details><summary>展開。</summary>
+
+```perl
+use v5.24;
+
+package ALPHABET::AAA;
+sub AAAMethod() {
+	return "AAA::AAAMethod";
+}
+sub output() {
+	return "AAA::output";
+}
+
+package ALPHABET::BBB;
+sub BBBMethod() {
+	return "BBB::BBBMethod";
+}
+sub output() {
+	return "BBB::output";
+}
+
+package HORNBOOK::ABC;
+our @ISA = qw( ALPHABET::AAA ALPHABET::BBB );	# 多重継承作業(クォートする順番重要)。
+
+sub new {
+	bless{};
+}
+
+package main;
+sub main() {
+	#my $objectAAA = AAAMethod ALPHABET::AAA();	←☆下記のメソッド呼び出しにて、エラーが出る(blessしていないのが原因)。
+	#my $objectBBB = BBBMethod ALPHABET::BBB();	←☆下記のメソッド呼び出しにて、エラーが出る(blessしていないのが原因)。
+	#my $objectABC = new HORNBOOK::ABC();		←☆古い呼び出し方。
+	my $objectABC = HORNBOOK::ABC->new();
+
+	#say $objectAAA->AAAMethod();	←☆ここでエラー。
+	#say $objectBBB->BBBMethod();	←☆ここでエラー。
+	say $objectABC->output();
+}
+main();
+```
+今回、**HORNBOOK::ABC**クラス内に、outputメソッドを作成した場合は、問題なく呼び出せる。  
+上記[継承](#objectorientedPerl4894713004oneInheritancesample)のときに、**bless**の第2引数を省略した場合呼び出せない説明をしたのは、bless処理を親クラスで行っていたからであって、今回は、blessを子クラスで行うため、問題なく呼び出せる。  
+
+以下、出力結果。
+```terminal
+AAA::output
+```
+
+</details>
+
+<a name="objectorientedPerl4894713004oneInheritanceMultipleinheritancesampleparent"></a>
+以下、多重継承したことにより、どの親の関数を使うかを示したプログラム。
+
+<details><summary>展開。</summary>
+
+```perl
+package main;
+sub main() {
+	my $objectABC = new HORNBOOK::ABC();	←☆古い呼び出し方。
+	my $objectABC = HORNBOOK::ABC->new ();	# qw( ALPHABET::AAA ALPHABET::BBB )が基準になったオブジェクト。
+	say $objectABC->output();	# AAA::output	←☆これは、多重継承作業で、先頭にAAAが来ていたため(上記)。
+	@ISA = qw( ALPHABET::BBB ALPHABET::AAA );	# 多重継承作業の入れ込む順番を変える。
+	say $objectABC->output();	# BBB::output	←☆入れ替えたことで、出力結果が変わった。
+}
+main();
+```
+※一部のみ抜粋(他の部分が同じため)。  
+
+</details>
+
+
+<a name="objectorientedPerl4894713004oneInheritanceautoloaduniversal"></a>
+###### メソッド継承-AUTOLOAD・UNIVERSAL
+※バグを含む(過去のPerlバージョンのみであり、現在解消済み)。  
+
+**@ISA**探索後、さらに[**AUTOLOAD関数**](#objectorientedPerl4894713004oneInheritanceautoloaduniversalautoload)・[**UNIVERSALパッケージ(クラス)**](#objectorientedPerl4894713004oneInheritanceautoloaduniversaluniversal)を探す。  
+パッケージの中に存在しない関数があり、かつAUTOLOAD関数がある場合は、そのAUTOLOAD関数を呼び出す。  
+また、複数の親クラスがあり、その呼び出し方(継承方法)が特別な呼び出し方法(メソッドコール構文)の場合、親クラスの中から関数を探し出し、見つからなければ、さらに親をたどっていく。  
+そして、それでも見つからない場合に、今回の機能が働く。  
+
+* メソッド継承  
+  * [AUTOLOAD関数呼び出し](#objectorientedPerl4894713004oneInheritanceautoloaduniversalautoload)  
+    呼び出した関数がどこにもない場合、かつ、AUTOLOAD関数がある場合は、それを呼び出す。  
+    また、DESTROY関数があれば、それも呼び出す。  
+  * [UNIVERSALパッケージ内関数呼び出し](#objectorientedPerl4894713004oneInheritanceautoloaduniversaluniversal)  
+    呼び出した関数がどこにもない場合、かつ、AUTOLOAD関数もない場合は、UNIVERSALクラス内から該当の関数を探す。  
+    そして、このクラス内に上記のAUTOLOAD関数があれば、それを使う。  
+    それだけでなく、DESTROY関数があれば、それも呼び出す。  
+
+
+<a name="objectorientedPerl4894713004oneInheritanceautoloaduniversalautoload"></a>
+以下、AUTOLOAD関数呼び出し用プログラム。
+
+<details><summary>展開。</summary>
+
+```perl
+use v5.24;
+
+package first;
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref($pkg) || $pkg;
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	bless {}, $pkg;	# 第2引数必須。
+}
+sub AUTOLOAD {	←☆下記の"$object->theThird();"時に、この関数が呼ばれる。
+	our $AUTOLOAD;
+	my $self = shift;
+	$self = ref $self;
+
+	my $method = $AUTOLOAD =~ s/.*:://sr;	# パッケージ名除去。
+	if( $method eq "four" ) {
+		# 文字列の羅列(呼び出されて初めて関数が作成される)。
+		eval q{
+			# 関数定義(現時点では関数ではない)。
+			sub four() {
+				return '4つ目の関数。';
+			}
+		};
+		die $@ if $@;	# 入力漏れがある場合強制終了。
+		goto &four;	# 上記で作成した関数にジャンプ。
+	}
+
+	return "$selfパッケージのAUTOLOADが呼ばれた。";
+}
+
+package second;
+our @ISA = qw( first );	# 継承作業。
+
+sub secondFunc() {
+	my $self = shift;
+	$self = ref $self;
+	return "$selfパッケージのsecondFunc関数";
+}
+
+package main;
+say "クラス利用";
+sub main() {
+	my $object = new second();	←☆古い呼び出し方。
+	my $object = second->new();
+		#	パッケージ名が引数に使われるため、出力内容にsecondパッケージ名が使われる。
+	say $object->secondFunc();	# secondパッケージのsecondFunc関数
+	say $object->theThird();	# secondパッケージのAUTOLOADが呼ばれた。
+
+	say second::secondFunc();	# パッケージのsecondFunc関数
+
+	say $object->four();		# 4つ目の関数。	←☆文字列としてだけ存在していた関数を実際に呼び出したため、関数として定義され、そこで処理が行われた。
+
+'以下、余談処理。';
+	my $new = $object->new();
+	say $new->secondFunc();	# secondパッケージのsecondFunc関数
+	say $new->theThird();	# secondパッケージのAUTOLOADが呼ばれた。
+	say $new->four();		# 4つ目の関数。
+}
+main();
+```
+これ以降にも出来ることはあるが、理解の範疇を超えているため、後日調べる。  
+
+</details>
+
+todo:
+grep・ucfirst・strictなど。  
+[strict](#practicalusePointerAnonymoussymbolicreference)は調べたことあるのだが・・・結局なんだっけ？  
+
+todo:
+デストロイではない同名のデストロイを呼び出したときにオートロードメソッドが呼ばれるようだ。  
+その呼び出し契機を調べる(対策できるかも確認する)。  
+
+
+<a name="objectorientedPerl4894713004oneInheritanceautoloaduniversaluniversal"></a>
+以下、UNIVERSALパッケージ内関数呼び出し用プログラム。
+
+<details><summary>展開。</summary>
+
+```perl
+use v5.24;
+
+package UNIVERSAL;	# 存在しない関数を呼んだ場合、ここが使われる。
+sub AUTOLOAD {
+	my $self = shift;
+	$self = ref $self;
+	return "$selfパッケージのAUTOLOADが呼ばれた。";
+}
+
+sub speak {
+	my $self = shift;
+	$self = ref $self;
+
+	return "$selfパッケージのspeakが呼ばれた。";
+}
+
+package first;
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref($pkg) || $pkg;
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	bless {}, $pkg;	# 第2引数必須。
+}
+sub output() {
+	return 'first';
+}
+
+package second;
+our @ISA = qw( first );	# 継承作業。
+
+sub output() {
+	my $pkg = shift;
+	#if( $pkg->can('output') ) {
+	if( eval { $pkg->SUPER::can('output') } ) {
+		# evalブロック内でエラーが発生した場合、if文に入ってくる。
+		# しかし、今回の判定方法であれば、エラーが発生しない場合に、if文に入ってくる。
+		# 上記の比較だけではメソッドの存在確認だけで、実際にメソッドを呼んだわけではない。
+		say "outputメソッドは継承先にある。";	←☆継承元と言う表現が正しい？
+			# outputメソッドは継承先にある。	←☆出力された。
+			#say $pkg->SUPER::output();	←☆これで親クラスのメソッドを呼ぶ(自身を呼んでは無限ループに陥る)。
+	}
+
+	if( eval { $pkg->isa('first') } ) {
+		# isaメソッドは、リファレンスもしくは、クラスを含んだように見えるスカラーのみから呼び出せる。
+		# そうでない場合、エラーが発生する。その対処に、evalを使っている。
+		say "secondは、firstから継承している。";
+	}
+
+	eval {
+			$pkg->SUPER::output()
+		};	# ここで親クラスのメソッドを呼んでいる。
+	print "親クラスのoutputメソッド呼び出し失敗$@" if $@;
+	#say "";
+	#say;
+	return '2番目のクラス名';
+}
+
+package main;
+sub main() {
+	my $object = second->new();
+	say $object->output();	# outputメソッドは継承先にある。
+							# secondは、firstから継承している。
+							# 2番目のクラス名
+	say $object->third();	# secondパッケージのAUTOLOADが呼ばれた。	←☆メソッドが存在しないため。
+	say $object->speak();	# secondパッケージのspeakが呼ばれた。	←☆UNIVERSALのメソッドを呼ぶ。
+
+	say second::output();	# 親クラスのoutputメソッド呼び出し失敗Can't call method "output" on an undefined value at XXXX.pl line 51.
+							# 2番目のクラス名
+							# eval対応がない場合、以下のエラーが発生する。
+							# Can't call method "isa" on an undefined value at 継承時のuniversal呼び出し.pl line 36.
+	say &second::output('second');	# outputメソッドは継承先にある
+									# secondは、firstから継承している。
+									# 2番目のクラス名
+
+	if( $object->can('input') ) {
+		say 'inputメソッド存在する。';
+	}
+	elsif( $object->can('output') ) {
+		say 'outputメソッド存在する。';		# outputメソッド存在する。
+		say 'main：' . $object->output();	# main：2番目のクラス名
+	}
+
+say '以下、余談作業。';
+	my $new = $object->new();
+	say $new->output();	# outputメソッドは継承先にある。
+						# secondは、firstから継承している。
+						# 2番目のクラス名
+	say $new->third();	# secondパッケージのAUTOLOADが呼ばれた。
+	say $new->speak();	# secondパッケージのspeakが呼ばれた。
+}
+main();
+```
+※[eval](#practicaluseevalexceptionhandling)は別途解説済み。  
+
+</details>
+
+ユニバーサルクラスは、他のメソッドと衝突を起こす可能性があるため、普段使わない方が良いようだ。  
+定義するならば、普遍的な誰でも気兼ねなく使えるようなメソッドにしておく必要がある。
+
+canメソッドにより、親クラス以降に使いたいメソッドがあるかどうかを調べることができる。  
+当たり前だが、isaメソッドと同じくリファレンス利用が必須になるため、その対処も必須になる。  
+VERSIONメソッドにより、クラス内の **$VERSION** 変数値を返す(使い方不明)。  
+
+todo:
+evalを調べる。  
+
+
+<a name="objectorientedPerl4894713004oneInheritanceExplicitdata"></a>
+###### データの明示継承
+Perlにデータ継承できない仕組みは問題ないことの説明。  
+1. 基本的にPerlのオブジェクトは無名ハッシュリファレンスを使うため、キーと値の組みになり、親クラスでの変数宣言が不要である。  
+1. コンストラクタ(一般に**new**で生成)は継承可能であり、非常に**薄く**汎用的にできる(1つの親のコンストラクタだけで、他の派生関数に応じられる)。  
+
+<details><summary>展開。</summary>
+
+以下、データ継承不要を証明するプログラム・・・らしい。
+```perl
+use v5.24;
+
+package first;
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref $pkg || $pkg;
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	bless { @_ }, $pkg;	# 第2引数必須。
+}
+sub output() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+
+	for my $key (keys(%$pkg)) {
+		my $value = $pkg->{$key};
+		say "$key -> $value";
+	}
+}
+
+package second;
+our @ISA = qw( first );	# 継承作業。
+
+package main;
+sub main() {
+	#my $objectA = new first(	古い呼び出し方。
+	my $objectA = first->new(
+				first=>'1番',
+				'ファースト'=>'First',
+			);
+	$objectA->output();
+				# ファースト -> First
+				# first -> 1番
+
+	#my $objectB = new second(	古い呼び出し方。
+	my $objectB = $objectA->new(	# こんな呼び出し方(生成方法)も可能。
+				second=>'2番',
+				'セコンド'=>'Second',
+			);
+	$objectB->output();
+				# セコンド -> Second
+				# second -> 2番
+}
+main();
+```
+よく考えれば、そもそものデータ継承が必要な理由を知らないのだから不要な理由を突きつけられても分からない。  
+
+</details>
+
+todo:
+他のプログラミング言語でオブジェクト指向を理解したときに、ここに帰ってくること。  
+
+
+<a name="objectorientedPerl4894713004oneInheritancedatainheritance"></a>
+###### データ継承
+結局なんだかんだ言いながらデータ継承する方法はある。  
+
+<details><summary>展開。</summary>
+
+以下、そのプログラム。
+```perl
+use v5.24;
+
+package first;
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref $pkg || $pkg;
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	bless {
+			first=>'1番',
+			@_,
+		}, $pkg;	# 第2引数必須。
+}
+sub output() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+
+	for my $key (keys(%$pkg)) {
+		my $value = $pkg->{$key};
+		say "$key -> $value";
+	}
+}
+
+package second;
+our @ISA = qw( first );	# 継承作業。
+
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref($pkg) || $pkg;
+
+	# 以下、無名ハッシュリファレンスを指定パッケージにブレスする。
+	#SUPER::new $pkg(	古い呼び出し方。
+	$pkg->SUPER::new(	# ここで、親の初期値を取り込む(親データの継承)。
+			second=>'2番',
+			@_,
+		);
+}
+
+package main;
+sub main() {
+	#my $objectA = new first(	古い呼び出し方。
+	my $objectA = first->new(
+				'ファースト'=>'First',
+			);
+	$objectA->output();
+			# ファースト -> First
+			# first -> 1番	←☆デフォルト値。
+
+	#my $objectB = new second(	古い呼び出し方。
+	my $objectB = second->new(
+				'セコンド'=>'Second',
+			);
+	$objectB->output();
+			# セコンド -> Second
+			# first -> 1番	←☆デフォルト値。
+			# second -> 2番	←☆デフォルト値。
+
+	my $object = $objectB->new(
+				'子'=>'child',
+				first=>'ファースト',
+			);
+	$object->output();
+			# 子 -> child
+			# second -> 2番	←☆デフォルト値。
+			# first -> ファースト	←☆デフォルト値を上書き。
+}
+main();
+```
+デフォルト値があることをデータ継承という？
+想像と違うデータ継承なのだが、これでいいのか？  
+絶対に違うよね。  
+
+</details>
+
+todo:
+データ継承とは何かを調べること。  
 
 
 <a name="objectorientedPerl4894713004oneDiversity"></a>
 ##### ポリモーフィズム(多態性)とは
-
-
 別名：？  
+
+子クラスが親クラスのプロパティとメソッドを引き継いだ上で、それらを変更できるというもの。  
+プロパティとは、クラスが定義するデータのこと。  
+
+
+<a name="objectorientedPerl4894713004oneOverloading"></a>
+##### オーバーロードとは
+別名：？  
+
+Perlでは、オーバーローディング可能であり、**overload**プラグマモジュールを使う場合は、さらに演算子のオーバーロードも(C++のように)可能になる。  
+
+
+<a name="objectorientedPerl4894713004oneOverride"></a>
+##### オーバーライドとは
+別名：？  
+
+同名のメソッド(関数)を定義すること。  
+親クラスのメソッドを子クラスで定義した場合、子クラスのメソッドが使われ、親クラスの同名メソッドは呼び出されない。  
+もし、呼び出す場合は、親クラスの同名クラスだという明示した呼び出し方が必要になる。  
+
+<details><summary>展開。</summary>
+
+以下、プログラム例）
+```perl
+use v5.24;
+
+package parent;
+sub new() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+	$pkg = ref($pkg) || $pkg;
+
+	# 以下、無名配列リファレンスを指定パッケージにブレスする。
+	bless [@_], $pkg;	# blessへの第2引数必須。
+}
+
+sub speak() {
+	my $pkg = shift;	# 第1引数：パッケージ名
+	my $pkgname = ref $pkg;
+
+	say "\L\u$pkgname\E：配列内容出力。";
+	for my $value ( @$pkg ) {
+		say "\t$value";
+	}
+}
+
+package child;
+our @ISA = qw( parent );	# 継承作業。
+
+sub speak() {
+	# オーバーライド
+	my $pkg = shift;	# 第1引数：パッケージ名
+	my $pkgname = ref $pkg;
+
+	$pkg->SUPER::speak(@_);	# 親クラスのメソッドを呼び出している(引数渡し)。	←☆@_を付けない場合も出力結果は変わらなかった(todo: 調べる)。
+	# 以下、親クラスのメソッドに存在しない処理を追加している(ゆえに、オーバーライドする価値がある)。
+	say "\l\U$pkgname\Eでの実行(オーバーライド)終了。";
+}
+
+package main;
+sub main() {
+	# 親クラスを直接呼ぶ。
+	#my $objectParent = new parent( qw(本日は 晴天なり。 我思う故に我あり。) );	古い呼び出し方。
+	my $objectParent = parent->new( qw(本日は 晴天なり。 我思う故に我あり。) );
+	$objectParent->speak();
+	#	以下、出力結果。
+		#Parent：配列内容出力。
+		#	本日は
+		#	晴天なり。
+		#	我思う故に我あり。
+
+	# 子クラス(オーバーライド済み)メソッドを呼ぶ。
+	#my $objectChild = new child( qw( 就職 天職 蜀魏呉) );	古い呼び出し方。
+	my $objectChild = child->new( qw( 就職 天職 蜀魏呉) );
+	$objectChild->speak();
+	#	以下、出力結果。
+		#Child：配列内容出力。
+		#	就職
+		#	天職
+		#	蜀魏呉
+		#cHILDでの実行(オーバーライド)終了。
+
+	my $new = $objectChild->new();
+	$new->speak();
+	#	以下、出力結果。
+		#Child：配列内容出力。
+		#cHILDでの実行(オーバーライド)終了。
+}
+main();
+```
+引数の渡し方に問題があるのか、継承方法に問題があるのか分からないが、小さいプログラムでは引数を渡さない方法が分からない。  
+　　↑  
+どういう意味で追記したのか忘れた。  
+ありがたいことに、他の部分で説明されていた。  
+
+</details>
+
+todo:
+@_なしの場合の引数を渡さない方法を調べる。  
+
+
+<a name="objectorientedPerl4894713004oneInterface"></a>
+##### インタフェイスとは
+別名：？  
+
+残念なことに、基本的には、[tie変数](#practicalusetiemagically)の[ハッシュ](#practicalusetiemagicallytiemishmash)を用いて実装するそうだ。  
+あぁさすがに、そこまで不要だと思った矢先に、こんな結果になってしまった。  
+余談だが、タイ変数のなかで最初に作られたのがハッシュとのこと(配列版が最後なのだろう)。  
+
+しかし、タイ変数をどのようにインタフェイス作成に紐付けるのかが分からないため、実装断念。  
+
+todo:
+小さいプログラム例を作る。  
+
+
+<a name="objectorientedPerl4894713004oneEncapsulation"></a>
+##### カプセル化とは
+別名：？  
+
+クラス内で値を設定・取得するメソッドを作成するが、Perlの場合は、その値を直接書き換えできる。  
+要は、メソッドを経由せずに書き換えることが出来るため、オブジェクト指向プログラミングの概念から逸脱している。  
+そのため、それを避けるためにもgetter/setterメソッドを作成する。  
+※今の時代は、遺物と言われているようだが・・・どうなんだろう。  
+
+<details><summary>展開(破綻プログラム)。</summary>
+
+以下、1つのメソッドでセッターとゲッターを担うプログラム。
+```perl
+use v5.24;
+
+package Package::hashObject;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $self = shift;
+	$self = ref $self || $self;
+
+	# ハッシュ向けのインスタンス生成。
+	bless {}, $self;
+}
+
+sub package() {	←☆セッター・ゲッター
+	my $pkg = shift;
+	# 値の変更などを直接行わず、ここでカプセル化を行うことにより、安全に値の変更などができている。
+	# ※今回の場合は単純だから以下の処理で対処できているが、本来であれば、セッターゲッターは分けた方が良い。
+
+	if( @_ ) {
+		# 引数がある場合、値を代入する。
+		$pkg->{package} = shift;	←☆セッター処理。
+	}
+	else{
+		# 引数が無いため、値を取り出す。
+		$pkg->{package};	←☆ゲッター処理。
+	}
+}
+
+package main;
+sub main() {
+	my $object = Package::hashObject->new();
+	say $object->package();	# 空文字列(undef)	←☆値の取り出し。
+	$object->package('メインパッケージ');	←☆値の代入(カプセル化により、直接渡さずに代入している)。
+	while( my( $key, $value ) = each %$object ){
+		say "$key->$value";	# package->メインパッケージ
+	}
+	say $object->package();	# メインパッケージ	←☆値の取り出し。
+}
+main();
+```
+欠点は、処理が複雑化すること。  
+そのため、このやり方は採用してはならないとのこと。  
+
+下位クラスのメソッド処理にも独自処理を入れられるが、その前に親クラスのメソッドを呼ぶ。
+```perl
+use v5.24;
+
+package Package::parent;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $self = shift;
+	$self = ref $self || $self;
+
+	# 無名配列リファレンスのインスタンス生成。
+	bless [], $self;
+}
+
+sub get_package() {
+	my $pkg = shift;
+	my $index = shift;
+
+	# 値を取り出す。
+	return $$pkg[0] if "$index" eq '';
+	return $$pkg[$index] unless "$index" eq '';
+}
+
+sub set_package() {
+	my $pkg = shift;
+	#my $data =shift;
+
+	# 値を代入する。
+	push @$pkg, shift;
+}
+
+package Package::hashObject;
+our @ISA = qw( Package::parent );	# 継承作業。
+
+sub set_package() {	←☆セッターではなく、インスタンス生成メソッドにすべきだったようだ。
+	my $pkg = shift;
+
+	# 値を代入する。
+	foreach my $value (@_) {
+		# 下位専用の処理をする前に、親クラスのメソッドを呼び出す。
+		# その渡す前に、ここで加工している(加工後の値が親クラスのメソッドに渡される)。
+		$pkg->SUPER::set_package("<$value>");
+	}
+	#push @$pkg, $_ for qw(one two three);	←☆値を代入するたびにこの処理も走るため、バグになっている。
+}
+
+package main;
+sub main() {
+	my $object = new Package::hashObject;	# 古い呼び出し方。
+	my $object = Package::hashObject->new;
+	say $object->get_package();		# 空文字列(undef)
+	say $object->get_package(1);	# 空文字列(undef)	←☆セッターが動いていないため、何も取り出せない。
+	$object->set_package('1つ目追加');	# この時点で、下位クラスのメソッドを呼び出しているため、3つの値も代入されている。
+	my $get =  $object->get_package();
+	say "$get";						# <1つ目追加>
+	say $object->get_package();		# <1つ目追加>
+	say '-' x 30;
+	$object->set_package('2つ目追加');
+	say $object->get_package();		# <1つ目追加>
+	say $object->get_package(1);	# <2つ目追加>
+}
+main();
+```
+~~一部バグはあるが、やりたいことは分かるだろう~~。  
+
+以下、ゲッターの自動生成により、値を取り出すだけならば、自動化できる。
+```perl
+sub _accessible() {
+	exists $hash{$_[1]};
+}
+
+sub AUTOLOAD() {
+	# ここでゲッターメソッドを定義する。
+	my $self = shift;
+
+	#say "呼び出しメソッド名：$AUTOLOAD";
+	#$AUTOLOAD =~ /.*::get(_\w+)/	# 変数名取りだし。
+	#	or croak "メソッドが存在しない：$AUTOLOAD";
+	# exists $self->{$1}	# 属性を探す(変数の存在確認)。
+	# 	or croak "属性が存在しない：$1";
+	#$self->_accessible($1)	# getから始まるがそれ以降に存在しない変数の場合に呼び出される(例：get_hoge)。
+	#	or croak "属性発見できず($1)。";
+	#$self->{_read_count}++;	# 本メソッドの呼び出し回数を数える。  
+	if( $AUTOLOAD =~ /.*::get(_\w+)/ && $self->_accessible($1, 'read') ) {
+		my $attr_name = $1;
+		say $_[0]->{$attr_name};
+		*{$AUTOLOAD} = sub { return $_[0]->{$attr_name} };	←☆*{$AUTOLOAD}で警告が出る。
+		return $self->{$attr_name};
+	}
+
+	#return $self->{$1};	# 値を返す。
+	croak "不明メソッド：$AUTOLOAD";	←☆当たり前だが、異なる返し方をすることで、柔軟性を生むオートロードメソッドになる。
+}
+```
+※ソースコードの一部のみ。  
+呼び出し例）`$object->get_editor();`  
+
+<details><summary>オブジェクト指向とは真逆の価値観(グローバル変数)。</summary>
+
+親クラスと子クラスに関係なく、代入した配列内容を一度に取得する場合は、カプセル化とは真逆の価値観として、対象の配列をグローバルとして扱う必要がある。  
+以下、それっぽいプログラム。
+```perl
+use v5.24;
+
+our %ABSURDITY;	# どのようなパッケージだろうが、全ての配列リファレンスを格納するハッシュ変数。
+
+package Package::parent;
+sub new() {
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my $self = shift;
+	$self = ref $self || $self;
+
+	# 無名配列リファレンスのインスタンス生成。
+	bless [], $self;
+}
+
+sub get_package() {
+	my $pkg = shift;
+	my $index = shift;
+
+	# 値を取り出す。
+	return @$pkg if "$index" eq '';
+	return $$pkg[$index] unless "$index" eq '';
+}
+
+sub set_package() {
+	my $pkg = shift;
+
+	# 値を代入する。
+	push @$pkg, shift;	←☆セッター処理。
+	my $hash = ref $pkg;
+	$ABSURDITY{$hash} = $pkg;	# ここで値を格納している($pkgではなく@$pkgのほうがよかったか？)。
+}
+
+package Package::hashObject;
+our @ISA = qw( Package::parent );	# 継承作業。
+
+sub set_package() {
+	my $pkg = shift;
+
+	# 値を代入する。
+	foreach (@_){
+		$pkg->SUPER::set_package(">$_<");	# 親クラスのメソッドを呼び出す前に加工する。
+	}
+}
+
+package main;
+sub main() {
+	my $object = new Package::hashObject;
+	say $object->get_package();		# 空文字列(undef)
+	$object->set_package('1つ目追加');
+	my ($get) =  $object->get_package();
+	say "$get";						# >1つ目追加<
+	$object->set_package(qw(2つ目追加 3つ目追加 4つ目追加));
+	say $object->get_package();		# >1つ目追加<>2つ目追加<>3つ目追加<>4つ目追加<
+	say $object->get_package(2);	# >3つ目追加<
+	say "-" x 30;
+	say $ABSURDITY{'Package::hashObject'};	# Package::hashObject=ARRAY(0x7fb9bb806320)
+	say $ABSURDITY{'Package::parent'};		# 空文字列(undef)
+	say "-" x 30;
+	my $array = $ABSURDITY{'Package::hashObject'};	# グローバルハッシュ変数から取り出す。
+	say "$array";	# Package::hashObject=ARRAY(0x7fb9bb806320)
+	say "@$array";	# >1つ目追加< >2つ目追加< >3つ目追加< >4つ目追加<	←☆グローバルハッシュからさらに中身を取り出す。
+}
+main();
+```
+要は、今回ハッシュにしたことにより、パッケージごとに個別に取り出せるハッシュグローバル変数を使った。  
+配列ならば、パッケージにかかわらず、全ての値を1つのグローバル配列に格納できると言うこと・・・だろう。  
+このプログラムのどこにオブジェクト指向プログラミング要素が詰まっているのだろう・・・唾棄すべきプログラムを作ってしまったと思うべきだよね。  
+
+</details>
+
+</details>
+
+循環参照を避けるには、弱い参照カウントとして、
+`weaken( $変数など )`;
+を使うことで解決できる。  
+呼び出し：`use WeakRef qw(weaken);`  
+しかし、私の環境では、呼び出せず、エラーになった。  
+※[CPANモジュール](https://metacpan.org/pod/WeakRef)の導入が必須のようだ。  
 
 
 <a name="objectorientedPerl4894713004two"></a>
@@ -12443,6 +16339,127 @@ Perlにおけるオブジェクト指向は、標準的な言語機能(ハッシ
 
 <a name="objectorientedPerl4894713004three"></a>
 #### 第3章 オブジェクト指向Perl入門
+オブジェクト指向プログラミングをPerl言語でやる場合、ルールは3つしかない。  
+
+* ルール。  
+  * クラス作成には、パッケージを付ける。  
+    `package パッケージ名;`  
+  * メソッド作成には、関数定義を行う(パッケージ内に処理を直接書くな)。  
+    `sub 関数名{ 処理; }`  
+  * オブジェクト作成には、リファレンスを[bless](#practicaluseblessoperator)する。  
+    `bless Perlにある型, パッケージ名`  
+    ※第1引数：スカラ・配列・ハッシュ・関数・正規表現・型グロブなどありとあらゆる型を指定できる。  
+    ※第2引数：パッケージ指定必須。  
+
+* 細かいルール  
+  * ハッシュリファレンス利用時。  
+    キーは、アンダースコアから名前を付けるのが暗黙の了解になっている。  
+    例）`{_key => 'value'}`  
+
+※基本は第1章の各項目で説明している部分で補われているだろう。  
+
+<a name="objectorientedPerl4894713004treeconstructor"></a>
+他の言語の場合は、**new**メソッド(コンストラクタ)により、新規オブジェクトを作成後に初期化用メソッドを呼び出すのが一般である。  
+しかし、Perlの場合は、分けるのは短所になってしまうため、新規オブジェクト作成と初期化処理は一緒で構わない(構わないと言うより推奨というか必須とする)。  
+当然、一緒にするため、コンストラクタメソッド内で新規オブジェクト作成と初期化処理を分けるのは意味が無い(複雑な処理のときは分ける場合がある)。  
+ただし、どんな理由があろうが、**メソッド呼び出し**はアロー演算子を使うように統一すること。  
+
+
+<a name="objectorientedPerl4894713004threereadonly"></a>
+以下、ユーザへの正しい操作を示すやり方のひとつ。
+```perl
+use v5.24;	# 現時点でv5.38が端末にある最新版。
+use Carp 'croak';
+use utf8;
+use Encode;
+
+use Devel::Peek;	# 組み込みモジュールではない。
+
+binmode STDOUT, ':encoding(UTF-8)';
+
+package Package::object;	←☆オブジェクト指向プログラミングのルールの1つ(パッケージ作成)。
+sub readOnly() {	←☆オブジェクト指向プログラミングのルールの1つ(関数定義)。
+	my ($this, @args) = @_;	# レキシカルスコープ配列(@args)に(残りの)引数リストをコピーする。
+	$self = ref($self) || $self;	# 既存オブジェクトからインスタンス生成可能にする処理。
+
+	print "処理続行(@args)" if @args == 0;
+
+	Dump $args[0];
+	croak "読み取り専用-引数不要(@args)" if @args > 0;#	←☆引数値がある場合は、書き換える意図があると判断し、終了する。
+}
+
+&readOnly();	# 処理続行()
+&readOnly('引数を渡す', 'その2');	# 読み取り専用-引数不要(その2) at main.pl line 16.
+```
+このやり方でも構わないが、使わない限り判断できないと言うことであり、スムースにコーディングが出来ない。  
+~~そのため、やり方のひとつではあるが、お勧めではない~~ (どういう理由で勧められなかったか覚えていない3/13)。  
+
+※croakは、仕様上日本語表記することができない(する場合は、モジュール導入が必須になるだろう)。  
+
+<a name="objectorientedPerl4894713004threesetterreadonly"></a>
+読み取り専用メソッドだと判明するのは呼び出してから判明するのは煩わしいため、最初からメソッド名で示しておけば良い。  
+と言うことで、以下のように**set**と言う文字を付けることで、メソッドの利用時に引数設定を意識させることができる。
+```perl
+sub set_editor() {
+	my ($self, $editor, @option) = @_;
+	$self->{_editor} = $editor if $editor;
+
+	return ($self->{_editor}, );
+}
+```
+逆に、**get**とメソッド名に付けることで、設定値を呼び出すメソッドだと理解してもらえる(読み取り専用メソッド)。  
+
+<a name="objectorientedPerl4894713004threenotencapsulation"></a>
+以下、オブジェクト指向プログラミングに反したデータ取得。
+```perl
+sub main() {
+	my $object = child::hoge->new();
+
+	say $object->{_editor};	# vi	←☆データを直接触れるのはオブジェクト指向プログラミングに反している。
+}
+&main();
+```
+なぜか、データが裸になった状態なので、かなり危険なプログラムになっている。  
+しかし、カプセル化する方法が分からない。  
+
+<a name="objectorientedPerl4894713004threeFollowTheRules"></a>
+以下、[冒頭](#objectorientedPerl4894713004three)のルールに従ったオブジェクト指向プログラム。
+```perl
+$VERSION = "0.002";
+use v5.24;	# 現時点で端末に最新版のv5.42.0がある。
+
+package Package::sample;#	←☆オブジェクト指向プログラミングのルールの1つ(パッケージ作成)。
+sub new() {#	←☆オブジェクト指向プログラミングのルールの1つ(関数定義)。
+	# インスタンスメソッドの第1引数は、$pkgではなく、$selfを使うのが伝統とのこと。
+	my ($self, @args) = @_;	# レキシカルスコープ配列(@args)に(残りの)引数リストをコピーする。
+	$self = ref($self) || $self;	# 既存オブジェクトからインスタンス生成可能にする処理。
+
+	# ハッシュリファレンス
+	my $hash = {
+			@args,
+		};
+
+	# インスタンス生成。
+	bless $hash, $self;	#	←☆オブジェクト指向プログラミングのルールの1つ(オブジェクト作成にblessを使う)。
+	return $hash;
+}
+
+sub output() {
+	my ($pkg, $key) = @_;
+
+	return $pkg->{$key};
+}
+
+package main;
+sub main() {
+	my $object = Package::sample->new(data=>"デ\tタ", value=>'バリュ\t' );
+	say $object->output('data');		# 	デ	タ
+	say $object->output('value');		# 	バリュ\t
+	say $object->output();				#	(空行)	←☆croakで処理を中断したかったが、croakを(私の技術がなくて)動かせない。
+}
+main();
+```
+
 
 
 <a name="objectorientedPerl4894713004four"></a>
