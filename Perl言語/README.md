@@ -19729,7 +19729,9 @@ sub widget() {
 様式：
 `$mainWindow->BrowseEntry(-label => ラベル内容, -variable => 変数ポインタ, オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+[エントリ](#practicaluseTkwidgetscompendiumnormalentry)ウィジェットの読み取り専用テキストボックス機能のように1行表示だが、矢印ボタンから一覧表示から選択できる。  
+※もしかしたらエントリウィジェットのように入力可能にできるのかもしれない。  
+
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
