@@ -19732,6 +19732,51 @@ sub widget() {
 [エントリ](#practicaluseTkwidgetscompendiumnormalentry)ウィジェットの読み取り専用テキストボックス機能のように1行表示だが、矢印ボタンから一覧表示から選択できる。  
 ※もしかしたらエントリウィジェットのように入力可能にできるのかもしれない。  
 
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::BrowseEntry;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "ブラウズエントリウィジェット(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '未選択';
+
+	# 端末利用可能なフォント群取得。
+	my @fontFamilies = sort($mw->fontFamilies);
+	my $fontName = $fontFamilies[0];
+
+	# 以下、ウィジェット生成。
+		# ブラウズエントリ。
+	my $browseEntry = $mw->BrowseEntry(
+				-label => "Font ",
+				-variable => \$fontName,
+				-choices => \@fontFamilies,
+				-browsecmd => \&PrintFont,
+			)->pack(
+					-side => 'top',
+					-fill => 'x',
+				);
+
+	# ラベル(リストボックスへの入力文字列をボタン押下によりここに表示する)。
+	$output = decode('utf8', $output);
+	my $label = $mw->Label(
+			-textvariable => \$output,
+		)->pack();
+
+	MainLoop;
+	say "終了。";
+
+	sub PrintFont {
+		print "${fontName}選択。";
+		$output = "${fontName}";
+	}
+}
+&widget();
+```
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
