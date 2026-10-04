@@ -15086,7 +15086,7 @@ sub guiPlace() {
   * [x] [アジャスタ](#practicaluseTkwidgetscompendiumnormaladjuster)2022/02/18  
     todo: プログラムなし。  
   * [x] [バルーン](#practicaluseTkwidgetscompendiumnormalballoon)2022/02/14  
-  * [ ] [ブラウズエントリ](#practicaluseTkwidgetscompendiumnormalbrowseentry)  
+  * [x] [ブラウズエントリ](#practicaluseTkwidgetscompendiumnormalbrowseentry)2026/10/04  
   * [ ] [カラーエディタ](#practicaluseTkwidgetscompendiumnormalcoloreditor)  
   * [x] [ファイルセレクト](#practicaluseTkwidgetscompendiumnormalfileselect)2022/02/16  
   * [ ] [階層構造ウィジェット](#practicaluseTkwidgetscompendiumnormalhierarchicalstructure)  
@@ -19787,6 +19787,20 @@ sub widget() {
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * arrowimage  
+  * autolimitheight  
+  * autolistwidth  
+  * browsecmd  
+  * browse2cmd  
+  * buttontakefocus  
+  * choices  
+  * colorstate  
+  * listcmd  
+  * listheight  
+  * listwidth  
+  * state  
+  * style  
+  * variable  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
