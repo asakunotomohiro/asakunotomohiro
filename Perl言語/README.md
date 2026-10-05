@@ -16863,6 +16863,12 @@ sub widget() {
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * postCommand  
+  * selectColor  
+  * tearOff  
+  * tearOffCommand  
+  * title  
+  * type  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
