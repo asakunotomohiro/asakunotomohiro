@@ -26,7 +26,7 @@ sub asakunoGUIWidget() {
 				-command => sub { exit },
 			)->pack();
 
-		# 言わずもがなのリストボックスウィジェット(今回の本命)。
+		# 言わずもがなのテーブルウィジェット(今回の本命)。
 	my $table = $mw->Table(
 				-rows => 10,
 				-columns => 5,
