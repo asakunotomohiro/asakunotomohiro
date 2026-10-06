@@ -20328,7 +20328,8 @@ todo:
 様式：
 `$mainWindow->Table( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+2次元の表形式で文字列やウィジェットを表示できる。  
+状況に応じてスクロールバーを付けられる。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
