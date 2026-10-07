@@ -15096,7 +15096,7 @@ sub guiPlace() {
   * [x] [枠フレーム](#practicaluseTkwidgetscompendiumnormallabframe)2022/02/14  
   * [x] [ノートブック](#practicaluseTkwidgetscompendiumnormalnotebook)2022/02/15  
   * [x] [読み専用テキスト](#practicaluseTkwidgetscompendiumnormalrotext)2022/02/17  
-  * [ ] [テーブル](#practicaluseTkwidgetscompendiumnormaltable)  
+  * [x] [テーブル](#practicaluseTkwidgetscompendiumnormaltable)2026/10/06  
   * [x] [タイルフレームロール](#practicaluseTkwidgetscompendiumnormaltiler)  
   * [ ] [格子テーブル](#practicaluseTkwidgetscompendiumnormaltixgrid)  
   * [x] [笊リスト](#practicaluseTkwidgetscompendiumnormaltlist)2022/02/21  
@@ -20328,7 +20328,78 @@ todo:
 様式：
 `$mainWindow->Table( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+2次元の表形式で文字列やウィジェットを表示できる。  
+状況に応じてスクロールバーを付けられる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::Table;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "テーブルウィジェット(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '空';
+
+	# 以下、ウィジェット生成。
+		# テーブルウィジェット。
+	my $table = $mw->Table(
+				-rows => 10,
+				-columns => 5,
+				-scrollbars => 'se',
+				-fixedrows => 1,
+				-fixedcolumns => 1,
+				-takefocus => 1,
+			)->pack(
+				-side => 'top',
+				-fill => 'both',
+				-expand => 'yes',
+				);
+	my $msg = "";
+	my $rel = "";
+	for my $yy ( 0 .. 19 ) {
+		for my $xx ( 0 .. 19 ) {
+			my $cells = "cell$xx$yy";
+			if($xx == 0) {
+				$msg = "R$yy";
+				$rel = "raised";
+			}
+			elsif(($yy == 0) and ($xx > 0)) {
+				$msg = "C$xx";
+				$rel = "raised";
+			}
+			else {
+				$msg = "($xx, $yy)";
+				$rel = "flat";
+			}
+			my $btn = $table->Button(
+				-text    => $msg,
+				-relief  => $rel,
+				-command => [ sub {
+									my ( $text ) = @_;	# Tkがクリック時に引数を渡す。
+									$output = $text;
+								},
+								$msg,
+							],
+			);
+			$table->put( $yy, $xx, $btn, );
+		}
+	}
+
+		# ラベル(エントリへの入力文字列をボタン押下によりここに表示する)。
+	$output = decode('utf8', $output);
+	my $label = $mw->Label(
+			-textvariable => \$output,
+		)->pack();
+
+	MainLoop;
+	say "終了。";
+}
+&widget();
+```
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
