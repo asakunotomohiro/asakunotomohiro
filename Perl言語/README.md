@@ -15098,7 +15098,7 @@ sub guiPlace() {
   * [x] [読み専用テキスト](#practicaluseTkwidgetscompendiumnormalrotext)2022/02/17  
   * [x] [テーブル](#practicaluseTkwidgetscompendiumnormaltable)2026/10/06  
   * [x] [タイルフレームロール](#practicaluseTkwidgetscompendiumnormaltiler)  
-  * [ ] [格子テーブル](#practicaluseTkwidgetscompendiumnormaltixgrid)  
+  * [x] [格子テーブル](#practicaluseTkwidgetscompendiumnormaltixgrid)2026/10/08  
   * [x] [笊リスト](#practicaluseTkwidgetscompendiumnormaltlist)2022/02/21  
   * その他  
     * [ ] [複合ウィジェット](#practicaluseTkwidgetscompendiumnormalisaconstruct)  
@@ -20464,7 +20464,12 @@ sub widget() {
 様式：
 `$mainWindow->TixGrid( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+[テーブルウィジェット](#practicaluseTkwidgetscompendiumnormaltable)より機能が豊富にある。  
+しかし、
+> The port of Tix C code and some of the bindings to perl/Tk is done but still need further work. In several places the intent of the Tix code is not yet understood.
+
+とのことで、まだ十分に使えるとは思えず、使ったとしても仕様変更が入るかもしれない。  
+
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -20475,6 +20480,19 @@ sub widget() {
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * browseCmd  
+  * Command  
+  * editDoneCmd  
+  * editNotifyCmd  
+  * FloatingCols  
+  * FloatingRows  
+  * formatCmd  
+  * leftMargin  
+  * itemType  
+  * selectMode  
+  * selectUnit  
+  * sizeCmd  
+  * topMargin  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
