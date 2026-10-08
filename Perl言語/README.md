@@ -20464,7 +20464,12 @@ sub widget() {
 様式：
 `$mainWindow->TixGrid( オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+[テーブルウィジェット](#practicaluseTkwidgetscompendiumnormaltable)より機能が豊富にある。  
+しかし、
+> The port of Tix C code and some of the bindings to perl/Tk is done but still need further work. In several places the intent of the Tix code is not yet understood.
+
+とのことで、まだ十分に使えるとは思えず、使ったとしても仕様変更が入るかもしれない。  
+
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
