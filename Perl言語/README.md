@@ -20480,6 +20480,19 @@ sub widget() {
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * browseCmd  
+  * Command  
+  * editDoneCmd  
+  * editNotifyCmd  
+  * FloatingCols  
+  * FloatingRows  
+  * formatCmd  
+  * leftMargin  
+  * itemType  
+  * selectMode  
+  * selectUnit  
+  * sizeCmd  
+  * topMargin  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
