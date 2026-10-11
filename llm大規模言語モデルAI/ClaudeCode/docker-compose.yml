@@ -1,0 +1,37 @@
+version: "3"
+
+services:
+    claudeCodeAI:               # サービス名(操作方法：docker compose run --rm claude)。
+    build:
+        context: .              # Composeファイルがあるディレクトリ指定(同じディレクトリ)。
+        dockerfile: Dockerfile  # イメージの構築手順を記述したファイルを指定する。
+
+    init: true                  # 子プロセスの終了処理やゾンビプロセスの回収を助ける。
+    stdin_open: true            # コンテナの標準入力を開いた状態にする。
+    tty: true                   # コンテナに仮想端末を割り当てる。
+
+    working_dir: /workspace     # コンテナ内でコマンドを実行するときの初期ディレクトリを指定する。
+
+    read_only: true             # コンテナのルートファイルシステムを読み取り専用にする。
+
+    cap_drop:                   # コンテナから削除するLinux権限削除対象指定。
+        - ALL                   # 権限をすべて削除する。
+
+    security_opt:               # コンテナに適用するセキュリティ関連のオプションを指定する。
+        - no-new-privileges:true    # プロセスが新たな権限を取得することを防ぐ設定(すでに与えた権限は削除できない)。
+
+    tmpfs:                      # コンテナ内に一時的なファイルシステムを作成する。
+        - /tmp:rw,nosuid,nodev,size=256m    # コンテナ内の /tmp に一時的な書き込み領域を用意する。
+
+    volumes:                    # コンテナ内に接続するファイルや保存領域を指定する。
+        - ./workspace/my-project:/workspace:rw  # Mac端末側のPath：Dockerコンテナ側のPath(読み書き可能)。
+        - claude-home:/home/node    # "claude-home"という名前付きボリュームを、コンテナ内の"/home/node"に接続する。
+
+    pids_limit: 256             # コンテナ内で作成できるプロセス数などの上限を256に設定する。
+    mem_limit: 4g               # コンテナが使用できるメモリの上限を4GBに設定する。
+
+volumes:                        # Compose全体で使用する名前付きボリュームを宣言する。
+    claude-home:                # claude-homeという名前付きボリュームを定義する。
+
+
+# vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=yaml expandtab:

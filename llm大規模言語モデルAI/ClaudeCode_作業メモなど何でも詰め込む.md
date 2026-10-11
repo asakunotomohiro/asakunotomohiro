@@ -1,4 +1,4 @@
-# llmfit作業で得た知見全てをここに記録する。
+# Claude Code作業で得た知見全てをここに記録する。
 
 <a name="llmReferenceURL"></a>
 * [Claude Code](#claudeCodeWhole)  
