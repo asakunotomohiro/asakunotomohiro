@@ -20085,9 +20085,36 @@ sub widget() {
 <a name="practicaluseTkwidgetscompendiumnormalhierarchicalstructureoption"></a>
 ##### 階層構造ウィジェット-オプション
 
+* 種類  
+  * [列リストツリー](#practicaluseTkwidgetscompendiumnormalhierarchicalstructureoption_HListpod)  
+  * ツリー  
+  * ディレクトリツリー  
+
+<a name="practicaluseTkwidgetscompendiumnormalhierarchicalstructureoption_HListpod"></a>
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * browsecmd  
+  * columns  
+  * command  
+  * drawBranch  
+  * foreground  
+  * gap  
+  * header  
+  * height  
+  * indent  
+  * indicator  
+  * indicatorCmd  
+  * itemType  
+  * padX  
+  * padY  
+  * selectBackground  
+  * selectBorderWidth  
+  * selectForeground  
+  * selectMode  
+  * sizeCmd  
+  * separator  
+  * width  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
