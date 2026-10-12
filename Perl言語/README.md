@@ -19974,7 +19974,7 @@ sub widget() {
 ウィジェットの説明。  
 
 * 種類  
-  * 列リストツリー  
+  * [列リストツリー](#practicaluseTkwidgetscompendiumnormalhierarchicalstructure_HListpod)  
     様式：`$mainWindow->HList( オプションなど )->packなど;`  
     <https://metacpan.org/dist/Tk/view/pod/HList.pod>  
   * ツリー  
@@ -19983,6 +19983,101 @@ sub widget() {
   * ディレクトリツリー  
     様式：`$mainWindow->DirTree( オプションなど )->packなど;`  
     <https://metacpan.org/dist/Tk/view/pod/DirTree.pod>  
+
+<a name="practicaluseTkwidgetscompendiumnormalhierarchicalstructure_HListpod"></a>
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::HList;	# 明示的にロードしておくのが無難。
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "HListウィジェット(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '空';
+
+	# 選択結果を表示するラベル。
+	my $output = decode('utf8', '空');
+	my $label = $mw->Label(
+				-textvariable => \$output,
+				-anchor => 'w',
+			)->pack(-fill => 'x');
+
+	# 以下、ウィジェット生成。
+		# HList(2列構成でヘッダー付き)。
+	my $hlist = $mw->HList(
+				-columns => 2,		# 列数。
+				-header => 1,		# ヘッダーを表示。
+				-width => 40,
+				-height => 8,
+				-background => 'white',
+				-selectmode => 'single',	# 単一選択。
+			)->pack(
+					-fill => 'both',
+					-expand => 1,
+				);
+
+	# ヘッダー部(行番号-1を指定する決まり。0行目ではなく「header」)。
+	$hlist->headerCreate(0,
+				-itemtype => 'text',
+				-text => decode('utf8', "名前"),
+			);
+	$hlist->headerCreate(1,
+				-itemtype => 'text',
+				-text => decode('utf8', "分類"),
+			);
+
+	# データ(項目定義)。
+	my @rows = (
+		[ 'item1', 'ラリー・ウォール', '人物' ],
+		[ 'item2', '東京',   '場所' ],
+		[ 'item3', 'Perl',   '言語' ],
+		[ 'item4', '猫',     '動物' ],
+	);
+	# 行の追加。第1引数の文字列が「エントリーパス」(行の識別名)になる。
+	foreach my $row (@rows) {
+		my ($path, $col0, $col1) = @$row;
+		$hlist->add($path);	# 行を追加してパスを登録。
+		$hlist->itemCreate($path, 0,
+				-itemtype => 'text',
+				-text => decode('utf8', $col0),
+			);
+		$hlist->itemCreate($path, 1,
+				-itemtype => 'text',
+				-text => decode('utf8', $col1),
+			);
+	}
+
+	# 選択イベント(リストボックスと同じく<<選択時の仮想イベント>>)。
+	#	HListの場合は<<selectYndlListboxSelect相当>>(正確にはbelowを参照)。
+	$hlist->bind('<Double-1>', sub {
+			# infoSelectionは選択中のパスのリストを返す。
+			my ($path) = $hlist->infoSelection;
+			return unless defined $path;
+			# 各セルの文字列はitemCgetで取り出す。
+			my $name = $hlist->itemCget($path, 0, '-text');
+			my $cat  = $hlist->itemCget($path, 1, '-text');
+			$output = decode('utf8', "選択: ") . $name . " / " . $cat;
+		});
+
+	# 削除ボタン(選択行を削除する例)。
+	my $delButton = $mw->Button(
+				-text => decode('utf8', '選択行を削除'),
+				-command => sub {
+					my ($path) = $hlist->infoSelection;
+					return unless defined $path;
+					$hlist->delete('entry', $path);	# パス指定で削除。
+					$output = decode('utf8', "削除: ") . $path;
+				},
+			)->pack();
+
+	MainLoop;
+	say "終了。";
+}
+&widget();
+```
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
