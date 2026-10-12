@@ -12,6 +12,11 @@
 　　[Claude Codeにおける適切なエフォートレベルの選択](https://academy.claude.com/ja/tutorials/choosing-the-right-effort-level-in-claude-code)  
 とりあえず、ざっと確認する。  
 
+そして、[Docker](https://ja.wikipedia.org/wiki/Docker)をインストールする。  
+ターミナルからのインストール方法：`brew trust docker/tap && brew install docker/tap/sbx`  
+しかし、一般ユーザ権限しかないため、brewコマンド使えない。  
+ゆえに、[GUI](https://www.docker.com/products/docker-desktop/)インストールする。  
+
 
 <details><summary>Claude Code利用作業。</summary>
 
