@@ -19899,6 +19899,52 @@ sub widget() {
 
 ウィジェットの説明。  
 
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::ColorEditor;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "カラーエディタウィジェット(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '空';
+
+	# 現在の色を表示するラベル(編集対象の1つ)。
+	my $output = decode('utf8', '空');
+	my $label = $mw->Label(
+				-textvariable => \$output,
+				-anchor => 'w',
+				-relief => 'groove',
+			)->pack(
+					-fill => 'x',
+					-padx => 5,
+					-pady => 5,
+				);
+
+	# 先に宣言だけ行い、その後で代入する。
+	my $button;
+
+	# 以下、ウィジェット生成。
+		# カラーエディタウィジェット。
+	$button = $mw->Button(
+				-text => decode('utf8', '色編集'),
+				-command => sub {
+					my $editor = $mw->ColorEditor(	←☆生成。
+								-widgets => [$mw, $label, $button,],
+							);
+					$editor->Show;	# 非モーダル表示。
+				},
+			)->pack();
+
+	MainLoop;
+	say "終了。";
+}
+&widget();
+```
+
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
