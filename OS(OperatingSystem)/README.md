@@ -4909,6 +4909,8 @@ Microsoft社が無償で[Outlook](https://www.microsoft.com/ja-jp/microsoft-365/
   * 着信音  
     不明や非通知設定の電話は音が鳴らない。  
     そんな設定していないのに、無音になる理由がわからない。どういうこと？  
+    他にもフリーダイヤルも鳴らないのだが、理由があるのか？  
+    ちなみに、その番号は[0120](https://www.jpnumber.com/freedial/numberinfo_0120_762_065.html)[762](https://www.telnavi.jp/phone/0120762065)[065](https://www.netbk.co.jp/contents/company/info/2026/0715_006069.html)[株式会社ドコモSMTBネット銀行（旧 住信SBIネット銀行株式会社）](https://www.netbk.co.jp/contents/company/info/2023/0713_001754.html)だった(要は迷惑電話)。  
 
 * Google Pixel端末への不満点  
   * 電源ボタンの位置  
