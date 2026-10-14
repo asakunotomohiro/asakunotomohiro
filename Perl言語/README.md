@@ -19954,6 +19954,12 @@ sub widget() {
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * 以下有効か不明。  
+    * command  
+    * widgets  
+    * display_status  
+    * add_menu_item  
+    * delete_menu_item  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
