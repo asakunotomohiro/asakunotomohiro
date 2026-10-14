@@ -18,6 +18,7 @@
 
 
 
+    * [貞操逆転ハードモード異世界を鋼メンタル冒険者が生き抜く](https://syosetu.org/novel/370181/)  
   * [官能小説](#seriesEroticnovelNovel)  
     * [貞操逆転運動会](./官能小説_貞操逆転運動会.md)  
   * [Webシリーズ](#onlineExclusiveSeries)  
