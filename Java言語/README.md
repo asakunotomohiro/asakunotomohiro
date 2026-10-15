@@ -36,17 +36,23 @@ Java難しい(他のもだけど)。
   * 勉強環境のコンパイルバージョン：javac 17  
 ```terminal
 $ javac --version
-javac 19.0.2
+javac 20
 $ java --version
-openjdk 19.0.2 2023-01-17
-OpenJDK Runtime Environment Homebrew (build 19.0.2)
-OpenJDK 64-Bit Server VM Homebrew (build 19.0.2, mixed mode, sharing)
+openjdk 20 2023-03-21
+OpenJDK Runtime Environment Homebrew (build 20)
+OpenJDK 64-Bit Server VM Homebrew (build 20, mixed mode, sharing)
 $
 ```
-今回のアルゴリズムの勉強以降このバージョンを使う。  
+今回のアルゴリズムの勉強以降このバージョンを~~使う~~。  
 ※それまでは、openjdk16とOracleVer13を使っていた。  
-Javaを16にしてから補完が効かなくなったように思う。  
-そもそも公式の17を避ける理由もないしな・・・個人勉強範囲内だし・・・。  
+Homebrew管理では、勝手にバージョンが上がるため、その都度変化があり、ここに記録付けできない。  
+```terminal
+$ /usr/libexec/java_home -V
+Matching Java Virtual Machines (1):
+    20 (arm64) "Homebrew" - "OpenJDK 20" /opt/homebrew/Cellar/openjdk/20/libexec/openjdk.jdk/Contents/Home
+/opt/homebrew/Cellar/openjdk/20/libexec/openjdk.jdk/Contents/Home
+$
+```
 
   * プログラムファイルの拡張子：`*.java`  
   * 実行方式：コンパイラ方式  
@@ -116,7 +122,7 @@ $
 
 <a name="algorithmGUIHelloWorld"></a>
 ### GUI版ハローワールドプログラム
-Swing版のGUIハローワールド。  
+[GUI/Swing版](#practicaluseGUIJavaSwing)のハローワールド。  
 
 以下、そのプログラム。
 ```java
@@ -124,7 +130,7 @@ import javax.swing.*;	// 何を使っているのか分からない。
 
 class guiHelloWorld {
 	public static void main(String[] args){
-		JFrame frame = new JFrame ( "GUI版 Hello World." );	// JFrameを使う。
+		JFrame frame = new JFrame ( "GUI版 Hello World." );	// JFrameを使う(ウィンドウのタイトルバーに表示する)。
 
 		frame.setSize( 400, 300 );	// ウィンドウの大きさ
 		frame.setVisible( true );	// ウィンドウの可視化
@@ -214,6 +220,1287 @@ CUIと違い、GUIはそれなりにインポート作業が必須になる。
 <a name="practicaluseGUIJavaSwing"></a>
 <details><summary>応用知識-Java/Swing(GUI)</summary>
 
+[Eclipse](https://www.eclipse.org/downloads/)を使う場合、プラグイン導入が必要になる。  
+Appleシリコン向け(と思う)：**Download AArch64**  
+
+オラクルの[Swing](https://docs.oracle.com/javase/jp/7/api/javax/swing/package-summary.html)仕様書。  
+
+<details><summary>Eclipseへのプラグイン導入手順。</summary>
+
+* プラグインの導入手順  
+  1. Eclipse本体のメニューから**Help---\>Eclipse Marketplace...を選ぶ。  
+  1. マーケットプレイス画面の**Find**の右側に**windowbuilder**を入力後に検索する。  
+  1. 2種類のうちの**WindowBuilder Current**を選ぶ(**Install**ボタンクリック)。  
+  1. 次の画面にて、**Confirm**ボタンクリック。  
+  1. ライセンスに同意する。  
+     Eclipse本体右下に、進捗バーが出てくる(100%になるまで待つ)。  
+  1. 導入完了。  
+  1. Eclipse本体を再起動する(**Restart Now**ボタンクリック)。  
+
+以下、WindowBuilderプラグインの説明(ピリオドで勝手に改行した)。
+```text
+WindowBuilder is composed of SWT Designer and Swing Designer and makes it very easy to create Java GUI applications without spending a lot of time writing code.
+Use the WYSIWYG visual designer and layout tools to create simple forms to complex windows; the Java code will be generated for you.
+Easily add controls using drag-and-drop, add event handlers to your controls, change various properties of controls using a property editor, internationalize your app, and much more.
+
+Ask your questions here: https://github.com/eclipse/windowbuilder/discussions
+```
+2種類あるうちのもう一つが**Nightly Build**版になり、こちらは早期アクセス版になるため、私の手に負えず、導入見送り。  
+
+<details><summary>cleanオプション付き手動再起動方法。</summary>
+
+以下、クリーン起動作業。
+```terminal
+$ pwd	←☆インストール場所。
+/Users/asakunotomohiro/eclipse/java-2023-03/Eclipse.app/Contents/MacOS
+$ ll
+total 152
+-rwxr-xr-x  1 asakunotomohiro  staff  75344  3  9 16:05 eclipse*
+$ ./eclipse -clean	←☆クリーン起動実施。
+[MacOS] $ ./eclipse -clean
+WARNING: Using incubator modules: jdk.incubator.concurrent, jdk.incubator.vector
+21:19:13.988 [main] DEBUG org.eclipse.m2e.core.internal.project.registry.ProjectRegistryRefreshJob - Queued refresh request: [/swingTest/pom.xml]
+
+
+ ______                        _
+(____  \                      (_)
+ ____)  ) _   _   ____  ____   _  ____    ____  _ _ _  _____  _   _  _____
+|  __  ( | | | | / ___)|  _ \ | ||  _ \  / _  || | | |(____ || | | || ___ |
+| |__)  )| |_| || |    | | | || || | | |( (_| || | | |/ ___ | \ V / | ____|
+|______/ |____/ |_|    |_| |_||_||_| |_| \___ | \___/ \_____|  \_/  |_____)
+                                        (_____|
+
+2023-04-16 09:19:16.200 [main] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:354) - No custom properties found for file burningwave.static.properties
+2023-04-16 09:19:16.200 [main] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:356) - Instantiated org.burningwave.core.SimpleManagedLoggerRepository
+2023-04-16 09:19:16.202 [main] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:357) -
+
+    Configuration values for static components:
+
+        background-executor.all-tasks-monitoring.enabled=\
+            true
+        background-executor.all-tasks-monitoring.interval=\
+            30000
+        background-executor.all-tasks-monitoring.logger.enabled=\
+            false
+        background-executor.all-tasks-monitoring.minimum-elapsed-time-to-consider-a-task-as-probable-dead-locked=\
+            300000
+        background-executor.all-tasks-monitoring.probable-dead-locked-tasks-handling.policy=\
+            log only
+        background-executor.queued-task-executor[0].name=\
+            Low priority tasks
+        background-executor.queued-task-executor[0].priority=\
+            1
+        background-executor.queued-task-executor[1].name=\
+            Normal priority tasks
+        background-executor.queued-task-executor[1].priority=\
+            5
+        background-executor.queued-task-executor[2].name=\
+            High priority tasks
+        background-executor.queued-task-executor[2].priority=\
+            10
+        background-executor.task-creation-tracking.enabled=\
+            ${background-executor.all-tasks-monitoring.enabled}
+        banner.file=\
+            org/burningwave/banner.bwb
+        banner.hide=\
+            false
+        buffer-handler.default-allocation-mode=\
+            ByteBuffer::allocateDirect
+        buffer-handler.default-buffer-size=\
+            1024
+        group-name-for-named-elements=\
+            Burningwave
+        iterable-object-helper.default-values-separator=\
+            ;
+        iterable-object-helper.parallel-iteration.applicability.default-minimum-collection-size=\
+            2
+        iterable-object-helper.parallel-iteration.applicability.max-runtime-thread-count-threshold=\
+            autodetect
+        iterable-object-helper.parallel-iteration.applicability.output-collection-enabled-types=\
+            java.util.concurrent.ConcurrentHashMap$CollectionView;\
+            java.util.Collections$SynchronizedCollection;\
+            java.util.concurrent.CopyOnWriteArrayList;\
+            java.util.concurrent.CopyOnWriteArraySet;\
+            java.util.concurrent.BlockingQueue;\
+            java.util.concurrent.ConcurrentSkipListSet;\
+            java.util.concurrent.ConcurrentSkipListMap$EntrySet;\
+            java.util.concurrent.ConcurrentSkipListMap$KeySet;\
+            java.util.concurrent.ConcurrentSkipListMap$Values;
+        jvm.driver.init=\
+            false
+        managed-logger.repository=\
+            autodetect
+        managed-logger.repository.enabled=\
+            true
+        managed-logger.repository.logging.warn.disabled-for=\
+            org.burningwave.core.assembler.ComponentContainer$ClassLoader;\
+            org.burningwave.core.classes.MemoryClassLoader;\
+            org.burningwave.core.classes.PathScannerClassLoader;
+        modules.export-all-to-all=\
+            true
+        resource-releaser.enabled=\
+            true
+        synchronizer.all-threads-monitoring.enabled=\
+            false
+        synchronizer.all-threads-monitoring.interval=\
+            90000
+        thread-supplier.default-daemon-flag-value=\
+            true
+        thread-supplier.default-thread-priority=\
+            5
+        thread-supplier.max-detached-thread-count=\
+            ${thread-supplier.max-poolable-thread-count}
+        thread-supplier.max-detached-thread-count.elapsed-time-threshold-from-last-increase-for-gradual-decreasing-to-initial-value=\
+            30000
+        thread-supplier.max-detached-thread-count.increasing-step=\
+            autodetect
+        thread-supplier.max-poolable-thread-count=\
+            autodetect
+        thread-supplier.poolable-thread-request-timeout=\
+            6000
+
+
+2023-04-16 09:19:16.204 [main] - org.burningwave.core.jvm.BufferHandler - (BufferHandler.java:127) - default buffer size: 1024 bytes
+2023-04-16 09:19:16.204 [main] - org.burningwave.core.jvm.BufferHandler - (BufferHandler.java:141) - default allocation mode: ByteBuffer::allocateDirect
+2023-04-16 09:19:16.206 [main] - org.burningwave.core.Cache - (Cache.java:76) - Building cache
+2023-04-16 09:19:16.216 [main] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:432) - org.burningwave.core.assembler.StaticComponentContainer initialized in 0.056345833 seconds
+jdk.internal.loader.ClassLoaders$PlatformClassLoader@8b329ae instantiated
+2023-04-16 09:19:58.065 [Burningwave - Resource releaser] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:380) - ... Waiting for all tasks ending
+2023-04-16 09:19:58.066 [Burningwave - Resource releaser] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:386) - Closing all component containers
+2023-04-16 09:19:58.067 [Burningwave - Resource releaser] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:392) - Closing FileSystemHelper
+2023-04-16 09:19:58.067 [Burningwave - Resource releaser] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:398) - ... Waiting for all tasks ending before shutting down the BackgroundExecutor
+2023-04-16 09:19:58.067 [Burningwave - Resource releaser] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:403) - Shutting down BackgroundExecutor
+2023-04-16 09:19:58.067 [Burningwave - Resource releaser] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:409) - Stopping all threads monitoring thread
+2023-04-16 09:19:58.067 [Burningwave - Resource releaser] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:414) - Closing ThreadHolder
+2023-04-16 09:19:58.068 [Burningwave - Resource releaser] - org.burningwave.core.assembler.StaticComponentContainer - (StaticComponentContainer.java:419) - Shutting down ThreadSupplier
+$
+```
+再起動後、有効になっている。  
+しかし、私のGUI開発プログラムを認識してくれない(swingインポートが有効化されず、エラーになる)。  
+
+</details>
+
+プロジェクトごとにLibrariesのPath(Classpathなど？)を変更する必要があるようだ。  
+
+* クラスPathの正しく紐付ける手順  
+  1. プロジェクトを右クリック。  
+  1. **Properties**を選ぶ。  
+  1. 左ペインから**Java Build Path**を選ぶ。  
+  1. **Libraries**タブを開く。  
+  1. **Classpath**を変更する。  
+     * **Workspace default JRE(Home)**を選ぶ。  
+  1. **Apply**ボタン後に画面を閉じる。  
+  1. クラスPathが紐付き、コンパイルできる(はず)。  
+     ※この手順でできない場合、他のやり方を模索する必要がある。  
+
+</details>
+
+※Swingは、マルチスレッドで動作するように作られていない(ゆえに、処理時間が長くなる処理は避けねばならぬ)。  
+
+<a name="practicaluseGUIJavaSwing1Chapter"></a>
+#### 第1章 ウィンドウ（JFrame）  
+基本的にウィンドウは、終了ボタン(macでは左上の赤い○)からは完全に終了しない。  
+
+以下は、[プログラム](#algorithmGUIHelloWorld)起動直後のプロセス。
+```terminal
+$ ps -ef | grep gui
+(standard input):645:  501 15653 15622   0  2:41PM ??         0:00.83 /usr/bin/java -cp /Users/asakunotomohiro/study勉強用Githubリポジトリ/Java言語 guiHelloWorld
+(standard input):815:  501 15680 15658   0  2:42PM ttys021    0:00.00 grep --color=always -EHin gui
+$
+```
+終了ボタンだけでは、javaのバーチャルマシン(VM)が起動したままになるため、プロセスが消えることはない。  
+
+以下、完全にプログラムを終了したときのプロセス。
+```terminal
+$ ps -ef | grep gui
+(standard input):815:  501 15698 15658   0  2:42PM ttys021    0:00.00 grep --color=always -EHin gui
+$
+```
+
+Swingの標準ではプログラム本体まで終了することはできないが、挙動を変えるメソッド(**setDefaultCloseOperation**)が用意されている。  
+
+|挙動変更引数|動作|
+|------------|----|
+|**JFrame.DO_NOTHING_ON_CLOSE**|何もしない(AWTのFrame同様)|
+|**JFrame.HIDE_ON_CLOSE**|ウィンドウを隠す(Swingの標準挙動)|
+|**JFrame.DISPOSE_ON_CLOSE**|ウィンドウ破棄後、アプリケーション終了|
+|**JFrame.EXIT_ON_CLOSE**|ウィンドウ破棄後、アプリケーション終了|
+
+下二つは同じ挙動に思えるが、どう違うのだろうか。  
+
+<a name="practicaluseGUIJavaSwing1Chapter_actionSpecification"></a>
+ウィンドウクローズの際の動作を指定する。  
+以下、**DISPOSE_ON_CLOSE**引数の挙動確認用プログラム。
+```terminal
+import javax.swing.*;
+
+class dispose_on_close挙動確認jframe {
+	public static void main(String[] args){
+		JFrame frame = new JFrame ( "GUI dispose_on_closeメソッド確認" );
+
+		frame.setDefaultCloseOperation( JFrame.DISPOSE_ON_CLOSE );
+
+		frame.setSize( 400, 300 );	// ウィンドウの大きさ
+		frame.setVisible( true );	// ウィンドウの可視化
+
+	}
+}
+```
+※終了直前に**WINDOW_CLOSED**イベント通知後にアプリケーション終了する。  
+完全に終了するまで時間がかかる。  
+
+ウィンドウクローズの際の動作を指定する。  
+以下、**EXIT_ON_CLOSE**引数の挙動確認用プログラム。
+```terminal
+import javax.swing.*;
+
+class exit_on_close挙動確認jframe {
+	public static void main(String[] args){
+		JFrame frame = new JFrame ( "GUI exit_on_closeメソッド確認" );
+
+		frame.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+
+		frame.setSize( 400, 300 );	// ウィンドウの大きさ
+		frame.setVisible( true );	// ウィンドウの可視化
+
+	}
+}
+```
+※終了直前に**System.exit()**を呼び出し、アプリケーション終了する。  
+そのため、一瞬で完全に終了する。  
+
+<a name="practicaluseGUIJavaSwing1Chapter_onCloseEvent"></a>
+ウィンドウクローズ時のイベント。  
+以下、**EXIT_ON_CLOSE**引数と同等の挙動確認用プログラム。
+```terminal
+import java.awt.event.*;
+import javax.swing.*;
+
+class window_closingイベント挙動確認jframe {
+	public static void main(String[] args){
+		JFrame frame = new JFrame ( "GUI window_closingイベント挙動確認" );
+
+		frame.addWindowListener( new WindowAdapter() {
+			public void windowClosing( WindowEvent e ) {
+                // ウィンドウの終了ボタンクリックにより、ここの処理が呼び出される。
+				System.exit( 0 );	// プログラム終了処理。
+			}
+		});
+
+		frame.setSize( 400, 300 );	// ウィンドウの大きさ
+		frame.setVisible( true );	// ウィンドウの可視化
+	}
+}
+```
+こちらのほうが終了処理を細かく制御できる。  
+
+<a name="practicaluseGUIJavaSwing1Chapter_exitConfirmationDialogBox"></a>
+ウィンドウクローズ時の終了確認ダイアログボックス。  
+以下、ウィンドウクローズ時のwindowClosingイベントを拡張し、**EXIT_ON_CLOSE**引数と同等の挙動確認用プログラムを広げる。
+```terminal
+import java.awt.event.*;
+import javax.swing.*;
+
+public class dialog_In_window_closingEvent4jframe extends JFrame {
+	public static void main(String[] args){
+		new dialog_In_window_closingEvent4jframe ( "GUI window_closingイベント挙動確認(ダイアログにて終了確認)" );
+            // この引数値(文字列)がウィンドウのタイトルバーにそのまま表示される。
+	}
+
+	public dialog_In_window_closingEvent4jframe( String title ) {
+		super( title );	// 今回作成したプログラムをスーパクラス(JFrame)と同じにしている。
+                        //  第1引数は、ウィンドウのタイトルバーに表示する文字列。
+		setDefaultCloseOperation( JFrame.DO_NOTHING_ON_CLOSE );	// ダイアログボックスで「いいえ」を選んだ場合、何もしないようにしている。
+		addWindowListener( new WindowClosing() );	// 
+		setSize( 400, 300 );	// ウィンドウの大きさ
+		setVisible( true );	// ウィンドウの可視化
+	}
+
+	class WindowClosing extends WindowAdapter {
+		public void windowClosing( WindowEvent e ) {
+			int ans = JOptionPane.showConfirmDialog( dialog_In_window_closingEvent4jframe.this, "終了しますか？");	// 終了確認メッセージの出力。
+			if( ans == JOptionPane.YES_OPTION ) {
+                // 「はい」を選んだ場合の処理。
+				System.exit( 0 );
+			}
+		}
+
+	}
+}
+```
+警告：**dialog_In_window_closingEvent4jframe.java|4 error| 警告:[serial] 直列化可能なクラスdialog_In_window_closingEvent4jframeには、serialVersionUIDが定義されていません**
+この警告を消すために試行錯誤したが、解決せず(実行できないと思っていたが、警告なので一応動く)。  
+クラス名の長さは無関係だった(とはいえ、長いのは迷惑だよね)。  
+
+TODO: この警告が何かを調べること(解決したと思ったが、ルックアンドフィールにて発生)。  
+
+<a name="practicaluseGUIJavaSwing1Chapter_iconize"></a>
+JFrameのアイコン化として、2種類ある。  
+
+* アイコン化。  
+  * 通常(デフォルト)：`JFrame.NORMAL`  
+  * アイコン化：`JFrame.ICONIFIED`  
+
+以下、アイコン化のプログラム。
+```java
+import javax.swing.*;
+
+class iconifiedアイコン化jframe {
+	public static void main(String[] args){
+		JFrame frame = new JFrame ( "GUI iconifiedアイコン化jframe" );
+		frame.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		frame.setVisible( true );
+
+		frame.setState( JFrame.ICONIFIED );	// アイコン化。
+	}
+}
+```
+これで、ウィンドウ(このプログラム)がタスクバーのなかに潜む(アイコン化する)。  
+
+<a name="practicaluseGUIJavaSwing1Chapter_maximize"></a>
+JFrameの最大化は、3種類ある。  
+
+* 最大化。  
+  * 水平方向に最大化：`JFrame.MAXIMIZED_HORIZ`  
+  * 垂直方向に最大化：`JFrame.MAXIMIZED_VERT`  
+  * 画面全体に最大化：`JFrame.MAXIMIZED_BOTH`  
+
+また、上記3種類がすべてのOSで対応しているかは別問題になるため、別途調べる必要がある。  
+`isFrameStateSupported`メソッドにて、対応可否が判断できる。  
+
+以下、対応有無判断および最大化のプログラム。
+```java
+import javax.swing.*;
+import java.awt.*;	// Toolkit用のインポート。
+
+class maximized最大化jframe {
+	public static void main(String[] args){
+		JFrame frame = new JFrame ( "GUI maximized最大化jframe" );
+		frame.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );	// 即終了引数の処理。
+		frame.setSize( 400, 300 );	// ウィンドウの大きさ
+		frame.setVisible( true );	// ウィンドウの可視化
+
+		boolean maxframeHoriz = Toolkit.getDefaultToolkit().isFrameStateSupported( JFrame.MAXIMIZED_HORIZ );
+		boolean maxframeVert = Toolkit.getDefaultToolkit().isFrameStateSupported( JFrame.MAXIMIZED_VERT );
+		boolean maxframeBoth = Toolkit.getDefaultToolkit().isFrameStateSupported( JFrame.MAXIMIZED_BOTH );
+		if( maxframeHoriz == true ) {
+			System.out.println("水平方向に最大化はサポートあり。");
+			frame.setExtendedState( JFrame.MAXIMIZED_HORIZ );
+		}
+		else if( maxframeVert == true ) {
+			System.out.println("垂直方向に最大化はサポートあり。");
+			frame.setExtendedState( JFrame.MAXIMIZED_VERT );
+		}
+		else if( maxframeBoth == true ) {
+			System.out.println("画面全体に最大化はサポートあり。");	←☆私の環境ではこれが動いた(要は、上記2つは未対応)。
+			frame.setExtendedState( JFrame.MAXIMIZED_BOTH );
+		}
+		else{
+			System.out.println("不明なエラー。");
+		}
+	}
+}
+```
+
+<a name="practicaluseGUIJavaSwing1Chapter_eventandlistener"></a>
+WindowEventと[WindowListener](https://docs.oracle.com/javase/jp/8/docs/api/java/awt/event/WindowListener.html)  
+WindowEventは、ウィンドウの状態変化(ウィンドウの表示・閉じるなど)を通知する。  
+別の言い方をするならば、アプリケーションの開始・終了を通知するとも表現できるため、メインウィンドウ(SwingではJFらめだけ)のみに関連したイベントである。  
+※ウィンドウの大きさ変更は、[ComponentEvent](#practicaluseGUIJavaSwing1Chapter_componenteventandcomponentlistener)として通知される。  
+
+WindowEvent発生後に、WindowListenerを実装しているクラスの対応メソッドが呼び出される。  
+対応させるには、WindowEventのaddWindowListenerメソッドを使い、WindowListenerを実装しているクラスのインスタンスを登録する。  
+
+|WindowEvent|WindowListenerメソッド|説明|備考|
+|-----------|----------------------|----|----|
+|WINDOW\_OPENED|`public void windowOpened(WindowEvent e)`|ウィンドウが最初に表示された直後に一度だけ通知される。||
+|WINDOW\_CLOSING|`public void windowClosing(WindowEvent e)`|ウィンドウの閉じるボタンを押された直後に通知される(閉じる処理はまだ)。||
+|WINDOW\_CLOSED|`public void windowClosed(WindowEvent e)`|アプリケーション終了時に一度だけ通知される。|[DISPOSE\_ON\_CLOSE](#practicaluseGUIJavaSwing1Chapter_actionSpecification)が設定されている場合は、WINDOW\_CLOSING後に呼び出される。|
+|WINDOW\_ICONIFIED|`public void windowIconified(WindowEvent e)`|ウィンドウがアイコン化されたときに通知される。|アイコン化とは、最小化のことでいいよね。|
+|WINDOW\_DEICONIFIED|`public void windowDeiconified(WindowEvent e)`|ウィンドウがアイコン化から通常の大きさに戻ったときに通知される。||
+|WINDOW\_ACTIVATED|`public void windowActivated(WindowEvent e)`|ウィンドウにフォーカスが移ってきたときに通知される。|通知条件(最初にウィンドウが開くとき・ウィンドウ内をクリックしたとき・アイコン化から通常の大きさに戻ったとき・JFrameのsetVisible(true)で表示をオンにしたとき)|
+|WINDOW\_DEACTIVATED|`public void windowDeactivated(WindowEvent e)`|ウィンドウからフォーカスが失われるときに通知される。|通知条件(他のウィンドウorデスクトップをクリックしたとき・アイコン化したとき・JFrameのsetVisible(false)で表示をオフにしたとき))|
+
+以下、プログラム例）
+```java
+import java.awt.event.*;
+import javax.swing.*;
+
+public class WindowEventとWindowListener extends JFrame {
+	private static final long serialVersionUID = 1L;    // 不要か？
+
+	public static void main(String[] args){
+		new WindowEventとWindowListener( "GUI WindowEventとWindowListener" );
+	}
+
+	public WindowEventとWindowListener(String title) {
+		super(title);
+		setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );	// 即終了引数の処理。
+		addWindowListener(new WindowEventHandler() );
+		setSize( 400, 300 );	// ウィンドウの大きさ
+		System.out.println("ウィンドウの準備完了");
+		setVisible(true);
+		System.out.println("ウィンドウの表示完了");
+		setVisible(false);
+		setVisible(true);
+	}
+}
+
+class WindowEventHandler implements WindowListener {
+	// 下記7種類を実装しなければエラーになる。
+	public void windowOpened(WindowEvent e) {
+		System.out.println("ウィンドウ開く");
+	}
+	public void windowClosing(WindowEvent e) {
+		System.out.println("ウィンドウ閉じる手前");
+	}
+	public void windowClosed(WindowEvent e) {
+		System.out.println("ウィンドウ閉じる実施");	←☆これが表示されないため、本当にここに処理が来ているのか不安になる。
+	}
+	public void windowIconified(WindowEvent e) {
+		System.out.println("ウィンドウ最小化実施");
+	}
+	public void windowDeiconified(WindowEvent e) {
+		System.out.println("ウィンドウ標準化実施");
+	}
+	public void windowActivated(WindowEvent e) {
+		System.out.println("ウィンドウ活性化実施");
+	}
+	public void windowDeactivated(WindowEvent e) {
+		System.out.println("ウィンドウ非活性化実施");
+	}
+}
+```
+
+<a name="practicaluseGUIJavaSwing1Chapter_shutdownhook"></a>
+シャットダウンフックとは、ソフトウェア終了時に、前もって登録済み処理を自動実行させることができる。  
+登録件数に制限はないようだ。  
+そして、登録処理には、Threadクラスを継承したクラスの**run()**メソッド内に記述することで意味をなす。  
+何より、確実に呼びされるため、終了時に必要な処理を記述しておくことで、後始末をしてくれることに役立つ。  
+先入れ先出し技法が用いられているようだ(後から入れたものから先に出す)。  
+
+以下、プログラム例）
+```java
+import java.awt.event.*;
+import javax.swing.*;
+
+public class シャットダウンフック extends JFrame {
+	private static final long serialVersionUID = 1L;    // 不要か？
+
+	public static void main(String[] args){
+		new シャットダウンフック( "GUI シャットダウンフック" );
+	}
+
+	public シャットダウンフック(String title) {
+		super(title);
+		setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );	// 即終了引数の処理。
+		Runtime.getRuntime().addShutdownHook(new Shutdown1());	←☆今回の目的の処理。
+		Runtime.getRuntime().addShutdownHook(new Shutdown2());	←☆今回の目的の処理。
+		setSize( 400, 300 );	// ウィンドウの大きさ
+		setVisible(true);	// ウィンドウ可視化
+	}
+
+	class Shutdown1 extends Thread {
+		// 今回の目的のクラス(メソッド処理)。
+		public void run() {
+			System.out.println("シャットダウンフック1が呼び出された。");
+		}
+	}
+
+	class Shutdown2 extends Thread {
+		// 今回の目的のクラス(メソッド処理)。
+		public void run() {
+			System.out.println("シャットダウンフック2が呼び出された。");
+		}
+	}
+}
+```
+
+<a name="practicaluseGUIJavaSwing1Chapter_componentLocationSizeBound"></a>
+ウィンドウの(コンポーネント)位置の変更・サイズの変更・占有矩形の変更が可能になっている。  
+コンポーネントに対して故に、すべてのウィンドウが対象になっている(逆か？)。  
+数値単位は、ピクセル。  
+
+* 位置変更用メソッド  
+  * `public void setLocation( int x, int y )`  
+    **x**・**y**は、ウィンドウの左上隅を基準とした座標位置を示している。  
+    メインウィンドウ(JFrame)の場合は、画面全体(ディスプレイ)の左上隅が基準。  
+    サブウィンドウは、親ウィンドウの左上隅が基準。  
+  * `public void setLocation( Point p )`  
+    **x**・**y**の代わりにPoint指定も可能。  
+
+* サイズ変更用メソッド  
+  * `public void setSize( int width, int height )`  
+    * **width**：ウィンドウの幅。  
+    * **height**：ウィンドウの高さ。  
+  * `public void setSize( Dimension d )`  
+    **width**・**height**の代わりに、Dimension指定も可能。  
+
+* 位置およびサイズを同時変更するメソッド  
+  上記2種類を同時変更できるメソッド(占有矩形の変更と言うらしい)。  
+  * `public void setBounds( int x, int y, int width, int height )`  
+  * `public void setBounds( Rectangle r )`  
+    4つの引数の代わりに、Rectangle指定も可能。  
+
+* 最低サイズ指定用メソッド  
+  指定サイズより小さくできない制限をかける。  
+  * `public void setMinimumSize( Dimension d )`  
+
+以下、プログラム例）
+```java
+import java.awt.*;	// 他のプログラムに比べて利用する範囲が広いようだ。
+import javax.swing.*;
+
+public class コンポーネント位置サイズ占有矩形の変更 extends JFrame {
+	private static final long serialVersionUID = 1L;    // 不要か？
+
+	public static void main(String[] args){
+		JFrame frame = new JFrame("GUI コンポーネント位置の変更・サイズの変更・占有矩形の変更");
+		frame.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );	// 即終了引数の処理。
+
+		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();	// 今回の目的の処理。
+		int w = screenSize.width;	// 幅
+		int h = screenSize.height;	// 高さ
+		frame.setBounds( w / 4, h / 4, w / 2, h / 2 );	// 今回の目的の処理。
+		frame.setMinimumSize( new Dimension( 300, 200 ));	// 今回の目的の処理。
+
+		frame.setVisible( true );
+	}
+}
+```
+
+<a name="practicaluseGUIJavaSwing1Chapter_componenteventandcomponentlistener"></a>
+[ComponentEvent](https://docs.oracle.com/javase/jp/7/api/java/awt/event/ComponentEvent.html)と[ComponentListener](https://docs.oracle.com/javase/jp/7/api/java/awt/event/ComponentListener.html)とは。  
+ウィンドウ状態変化通知は、[WindowEvent](#practicaluseGUIJavaSwing1Chapter_eventandlistener)で対応する。  
+今回のComponentEventは、コンポーネントの表示状態変化通知イベントとして対応する。  
+これは、メインウィンドウ(JFrame)だけに限らず、すべてのGUIコンポーネントに適用される。  
+
+ComponentEvent発生後に、ComponentListenerを実装しているクラスの対応メソッドが呼び出される。  
+対応させるには、ComponentEventのaddComponentListenerメソッドを使い、ComponentEventを実装しているクラスのインスタンスを登録する。  
+
+|ComponentEvent|ComponentListenerメソッド|説明|備考|
+|-----------|----------------------|----|----|
+|COMPONENT\_MOVED|`public void componentMoved(ComponentEvent e)`|コンポーネントの位置が変更されたときに通知される。|非表示状態でも通知される(`setLocation()`・`setBounds()`メソッド)。|
+|COMPONENT\_RESIZED|`public void componentResized(ComponentEvent e)`|コンポーネントのサイズが変更されたときに通知される。|非表示状態でも通知される(`setLocation()`・`setBounds()`メソッド)。|
+|COMPONENT\_SHOWN|`public void componentShown(ComponentEvent e)`|コンポーネントが可視になったときに通知される。|表示状態に通知される(最初にウィンドウが開く時・`setVisible(true)`が実行されたとき)。|
+|COMPONENT\_HIDDEN|`public void componentHidden(ComponentEvent e)`|コンポーネントが不可視になったときに通知される。|非表示状態に通知される(`setVisible(false)`が実行されたとき)。|
+|COMPONENT\_FIRST|`public void componentFirst(ComponentEvent e)`|コンポーネントイベントに使用されるIDの範囲内の最初の番号||
+|COMPONENT\_LAST|`public void componentLast(ComponentEvent e)`|コンポーネントイベントに使用されるIDの範囲内の最後の番号||
+
+・`getComponent()`メソッド  
+ComponentEvent自体には、コンポーネントの状態を調べるメソッドはない。  
+しかし、ComponentEventの`getComponent()`メソッドにより、変化が起きたコンポーネントのインスタンスを取得できる。  
+Componentのメソッドを呼び出すことにより、その状態を調べることができる。  
+
+* Componentのメソッドを使い、位置の変更・サイズの変更・占有矩形を調べることができる。  
+  数値単位は、ピクセル。  
+  * `public Point getLocation()`  
+    コンポーネントの左上隅座標をPointオブジェクトとして返す(そのメンバは、x・y)。  
+  * `public Dimension getSize()`  
+    コンポーネントのサイズをDimensionオブジェクトとして返す(そのメンバは、width・height)。  
+  * `public Rectangle getBounds()`  
+    コンポーネントの占有矩形をRectangleオブジェクトとして返す(そのメンバは、x・y・width・height)。  
+
+以下、プログラム例）
+```java
+import java.awt.*;	// 他のプログラムに比べて範囲が広くなっているわけではないようだ。
+import java.awt.event.*;
+import javax.swing.*;
+
+public class コンポーネント位置サイズ占有矩形の取得 extends JFrame {
+	private static final long serialVersionUID = 1L;    // 不要か？
+
+	public static void main(String[] args){
+		new コンポーネント位置サイズ占有矩形の取得( "GUI コンポーネント位置の取得・サイズの取得・占有矩形の取得" );
+	}
+
+	public コンポーネント位置サイズ占有矩形の取得(String title) {
+		super(title);
+		setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );	// 即終了引数の処理。
+
+		addComponentListener(new ComponentEventHandler() );	// 今回の目的の処理確認。
+
+		setLocation( 136, 127 );	// ウィンドウの位置。
+		setSize( 400, 300 );	// ウィンドウの大きさ
+
+		System.out.println("ウィンドウの準備完了");
+		setVisible(true);
+		System.out.println("ウィンドウの表示完了");
+		setVisible(false);	←☆これで非表示にする必要がある(他ウィンドウの後ろに隠す程度では非表示にできない)。
+		setVisible(true);
+	}
+}
+
+class ComponentEventHandler implements ComponentListener {
+	// 今回の目的のクラス(メソッド処理)。
+	// 下記4種類を実装しなければエラーになる。
+	public void componentMoved(ComponentEvent e) {
+		System.out.println("ウィンドウの移動");
+	}
+
+	public void componentResized(ComponentEvent e) {
+		System.out.println("ウィンドウのサイズ変更");
+	}
+
+	public void componentShown(ComponentEvent e) {
+		System.out.println("ウィンドウの表示");
+	}
+
+	public void componentHidden(ComponentEvent e) {
+		System.out.println("ウィンドウの非表示");
+	}
+}
+```
+
+<a name="practicaluseGUIJavaSwing1Chapter_jMenubarContentpaneTooltip"></a>
+JMenuBar・ContentPane・ツールチップとは。  
+メニューバー([JMenuBar](#practicaluseGUIJavaSwing1Chapter_jmenubarprogram))：コンテンツパネルを使わずに、唯一JFrameに直接配置できる。  
+コンテンツパネル([ContentPane](#practicaluseGUIJavaSwing1Chapter_contentpaneprogram))：ここに各々のコンポーネントを配置する(強制)。  
+ツールチップ([ToolTip](#practicaluseGUIJavaSwing1Chapter_tooltipprogram))：ヘルプ機能の一種(マウスホバーにて説明文が出る)。  
+
+<a name="practicaluseGUIJavaSwing1Chapter_jmenubarprogram"></a>
+以下、メニューバー(JMenuBar)について。  
+このオブジェクトのみ、コンテンツパネルを利用せずに直接**JFrame**に配置できる。  
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class menuBarの利用 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		new menuBarの利用( "GUI メニューバーの利用" );
+	}
+
+	public menuBarの利用(String title) {
+		super(title);
+		setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+
+		JMenuBar menuBar = new JMenuBar();	// 今回の目的の処理確認(インスタンス生成)。要はオブジェクト。
+		super.setJMenuBar(menuBar);	// そのオブジェクトを引数に渡したことにより、タイトルバー直下に配置する。
+
+		JMenu file = new JMenu("ファイル");	// メニューバー上の各項目インスタンス生成
+		JMenu edit = new JMenu("編集");
+		JMenu help = new JMenu("ヘルプ");
+
+		menuBar.add(file);	// メニューバーオブジェクトの引数に渡すことにより、メニューバー上に項目として並べることができる。
+		menuBar.add(edit);
+		menuBar.add(help);
+
+		super.setSize( 400, 300 );
+		super.setVisible( true );
+	}
+}
+```
+
+<a name="practicaluseGUIJavaSwing1Chapter_contentpaneprogram"></a>
+以下、コンテンツパネル(ContentPane)について。  
+上記のメニューバー以外のオブジェクトを任意の場所に配置する場合、今回のコンテンツパネル上に配置することが強制されている。  
+その理由は、座標原点を**(0, 0)**にするためであり、もし使わない場合、ウィンドウの左上が座標原点になってしまい、タイトルバーやメニューバの高さを考慮した上で配置するプログラム作成が必要になってくる。  
+そのため、コンテンツパネルを使うことで、その煩わしさから解放される。
+```java
+他のプログラム参照のこと。
+JPanel contentPanel = (JPanel)this.getContentPane();
+contentPanel.add( jToolBar, BorderLayout.North );
+など。
+```
+正確には、コンテントパネルと言うべきか？  
+1つしかないと断言できるから複数形の**s**が付かないのだろうな。  
+
+JPanelから生成されたオブジェクトは、JPanel型とのこと。  
+当たり前のように思うが、本来の**JFrame.getContentPane**は、Container型を返却することになっている。  
+
+<a name="practicaluseGUIJavaSwing1Chapter_tooltipprogram"></a>
+以下、ツールチップ(ToolTip)について。  
+マウスカーソルをコンポーネント(オブジェクト・部品)の上にとどめた場合、事前設定の説明文が表示される(ヘルプ機能の一種)。  
+様式：`public void setToolTipText(String text)`  
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class toolTipの利用 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+	JPanel contentPanel = (JPanel)getContentPane();	// 今回の目的とはずれるが、今回に大事(ここにツールチップを配置する)。
+
+	public static void main(String[] args){
+		new toolTipの利用( "GUI ツールチップの利用" );
+	}
+
+	public toolTipの利用(String title) {
+		super(title);
+		super.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );	// 即終了引数の処理。
+
+		JMenuBar menuBar = new JMenuBar();	// 今回の目的の処理確認のために、利用するオブジェクト。
+		super.setJMenuBar(menuBar);
+
+		JMenu file = new JMenu("ファイル");
+		JMenu edit = new JMenu("編集");
+		JMenu help = new JMenu("ヘルプ");
+
+		menuBar.add(file);
+		menuBar.add(edit);
+		menuBar.add(help);
+
+		menuBar.setToolTipText("ここはメニューバです。");	// ファイル・編集・ヘルプ上では表示されない。
+		contentPanel.setToolTipText("ContentPaneはSwingコンポーネントです。");
+
+		super.setSize( 400, 300 );
+		super.setVisible( true );
+	}
+}
+```
+
+<a name="practicaluseGUIJavaSwing1Chapter_MyContentPaneprogram"></a>
+以下、ContentPaneを自作する。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class setContentPanelの利用 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		new setContentPanelの利用("GUI コンテンツパネルの自作" );
+	}
+
+	public setContentPanelの利用(String title) {
+		super(title);
+		super.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+
+		super.setContentPane(new MyContentPanel());	// 今回の目的の処理確認のために、利用するオブジェクト。
+
+		super.setSize( 400, 300 );
+		super.setVisible( true );
+	}
+
+	class MyContentPanel extends JPanel{
+		// 自作したコンテンツパネル(こいつをコンテンツパネルとして利用する)。
+		private static final long serialVersionUID = 1L;
+
+		MyContentPanel() {
+			super.setLayout(null);
+			JLabel label = new JLabel("自作パネルをContentPaneにする。");
+			label.setBounds(0, 0, 300, 28);
+			JButton b1 = new JButton("ボタン1");
+			b1.setBounds(0, 30, 100, 28);
+			JButton b2 = new JButton("ボタン2");
+			b2.setBounds(0, 60, 100, 28);
+			super.add(label);
+			super.add(b1);
+			super.add(b2);
+		}
+	}
+}
+```
+
+<a name="practicaluseGUIJavaSwing1Chapter_lookandfeel"></a>
+以下、[ルックアンドフィール](https://docs.oracle.com/javase/jp/7/api/javax/swing/LookAndFeel.html)について。  
+
+```java
+import java.awt.*;
+import java.awt.event.*;
+import java.util.*;
+import javax.swing.*;
+import javax.swing.plaf.metal.*;
+
+public class ルックフィール表示切り替え extends JFrame implements ActionListener {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	UIManager.LookAndFeelInfo[] laf;	// error| 警告: [serial] 直列化可能なクラスの常駐インスタンス・フィールドは、直列不可のベース・コンポーネント・タイプLookAndFeelInfoを持つ配列で宣言されています
+
+	public static void main(String[] args){
+		ルックフィール表示切り替え w = new ルックフィール表示切り替え("ルックフィール表示切り替え");
+		w.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);	// 即終了引数の処理。
+		w.setSize( 400, 300 );	// ウィンドウの大きさ
+		w.setVisible(true);
+	}
+
+	ルックフィール表示切り替え(String title) {
+		super(title);
+		JToolBar toolBar = new JToolBar();
+		getContentPane().add(toolBar, BorderLayout.NORTH);
+		JSlider slider = new JSlider();
+		getContentPane().add(slider, BorderLayout.SOUTH);
+
+		laf = UIManager.getInstalledLookAndFeels();
+
+		JButton[] button = new JButton[laf.length];
+		for( int ii = 0; ii < laf.length; ii++ ) {
+			String text = ii + " " + laf[ii].getName();
+			button[ii] = new JButton(text); // ボタン押下を判明しやすくするために、識別番号を埋め込む。
+			toolBar.add(button[ii]);
+			button[ii].addActionListener(this);
+		}
+	}
+
+	public void actionPerformed(ActionEvent ev) {
+		JButton button = (JButton)ev.getSource();
+		String text = button.getText();
+		int index = (int)(text.charAt(0)) - '0';	// 事前に仕込んだ識別番号を取り出す。
+
+		try {
+			UIManager.setLookAndFeel(laf[index].getClassName());	// ルックアンドフィールのクラス名を指定するが、変化はまだ起こらない。
+			SwingUtilities.updateComponentTreeUI(this);	// 上記のクラス名指定がここで反映される。
+		}
+		// 以下の4種類でルックアンドフィールの指定時に発生する可能性のある例外を処理する(この4種類を用いるのは必須)。
+		catch(UnsupportedLookAndFeelException ex) {
+			System.out.println( ex );
+		}
+		catch(ClassNotFoundException ex) {
+			System.out.println( ex );
+		}
+		catch(InstantiationException ex) {
+			System.out.println( ex );
+		}
+		catch(IllegalAccessException ex) {
+			System.out.println( ex );
+		}
+	}
+}
+```
+
+コンポーネント単位でルックアンドフィール利用可否を選べる。  
+
+TODO: 上記警告が何かを調べること。  
+※書籍上では、WindowsOS以外で実行した場合例外発生する説明だったが、私の環境では発生していない。  
+4つ目のボタン表記が**3 Windows Classic**ではなく、**3 Mac OS X**だったのも気になる(だからこそ、例外が発生しなかったのだろうが・・・)。  
+
+
+<a name="practicaluseGUIJavaSwing1Chapter_applet"></a>
+以下、アプレットについて。  
+省略。  
+
+<a name="practicaluseGUIJavaSwing1Chapter_layout"></a>
+##### 第1章 ウィンドウ-レイアウトについて。  
+レイアウトはコンテントパネル(ContentPane)に設定することが多い。  
+しかし、Swingコンポーネントの祖先クラスのJComponentはコンテナなので、どのSwingコンポーネントに対しても設定できる。  
+
+* レイアウトの種類  
+  * [GridLayout](#practicaluseGUIJavaSwing1Chapter_layout_gridlayout)  
+    行列指定の格子状にコンポーネントを配置する。  
+  * [FlowLayout](#practicaluseGUIJavaSwing1Chapter_layout_flowlayout)  
+    コンポーネントを大雑把に配置する。  
+  * [BoxLayout](#practicaluseGUIJavaSwing1Chapter_layout_boxlayout)  
+    縦横どちらか1列に並べて配置する。  
+  * [BorderLayout](#practicaluseGUIJavaSwing1Chapter_layout_borderlayout)  
+    ウィンドウいっぱい(東西南北中)にまでコンポーネント配置をする。  
+  * [SpringLayout](#practicaluseGUIJavaSwing1Chapter_layout_springlayout)  
+    コンポーネントにつっかえ棒を付けて配置する。  
+  * GroupLayout  
+
+<a name="practicaluseGUIJavaSwing1Chapter_layout_gridlayout"></a>
+###### [GridLayout](https://docs.oracle.com/javase/jp/7/api/java/awt/GridLayout.html)について。  
+行と列をそれぞれ数を指定し、格子状にコンポーネントを配置する。  
+
+以下、そのプログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトGridLayout基本 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトGridLayout基本 layout = new レイアウトGridLayout基本( "GUI レイアウトgridLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトGridLayout基本(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
+		pane.setLayout( new GridLayout( 4, 3) );	// ここでレイアウトを決める(4行3列)。
+
+		for( int ii = 0; ii < 10; ii++ ) {
+			pane.add( new JButton( Integer.toString(ii)));	// ボタン生成および配置。
+		}
+	}
+}
+```
+1行目の3列目に配置が終わった時に、次の行に移動し、配置が始まる。  
+それは、ウィンドウの大きさを変更する場合に、コンポーネントの配置が換わらないことを意味する。  
+
+以下、ボタンを縦1列に配置するプログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトGridLayout基本の縦1列 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトGridLayout基本の縦1列 layout = new レイアウトGridLayout基本の縦1列( "GUI レイアウトgridLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトGridLayout基本の縦1列(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
+		pane.setLayout( new GridLayout( 10, 1) );	// ここでレイアウトを決める(8行1列)。	←☆要は、縦に長い。
+
+		for( int ii = 0; ii < 10; ii++ ) {
+			pane.add( new JButton( Integer.toString(ii)));	// ボタン生成および配置。
+		}
+	}
+}
+```
+
+
+<a name="practicaluseGUIJavaSwing1Chapter_layout_flowlayout"></a>
+###### [FlowLayout](https://docs.oracle.com/javase/jp/7/api/java/awt/FlowLayout.html)について。  
+コンポーネントを追加順に、大雑把に配置する。  
+また、コンポーネントの大きさを指定しない場合、必要最小限の大きさで配置される(今回はボタンを使うが、そのボタンへの表記分の大きさになる)。  
+
+以下、プログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトFlowLayout基本 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトFlowLayout基本 layout = new レイアウトFlowLayout基本( "GUI レイアウトflowLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトFlowLayout基本(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// ここ以降が、今回の目的の処理確認のために、利用するオブジェクト。
+		pane.setLayout( new FlowLayout() );	// ここでレイアウトを決めるようだ(以下のボタン配置をベタにするためかな)。
+		for( int ii = 0; ii < 16; ii++ ) {
+			pane.add( new JButton( Integer.toString(ii)));	// ボタン生成および配置。
+		}
+	}
+}
+```
+ウィンドウの大きさを変更するたびに配置が変わる。  
+どうなるかはそのときのウィンドウの大きさによるため、使いづらいレイアウトだろう。  
+
+以下、ボタンを縦1列に配置するプログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトFlowLayoutの縦1列 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトFlowLayoutの縦1列 layout = new レイアウトFlowLayoutの縦1列( "GUI レイアウトflowLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトFlowLayoutの縦1列(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
+		pane.setLayout( new FlowLayout() );	// ここでレイアウトを決めるようだ。
+
+		for( int ii = 0; ii < 16; ii++ ) {
+			JButton bt = new JButton( Integer.toString(ii));	// ボタン生成。
+			bt.setPreferredSize( new Dimension( 240, 25));	// ボタンサイズ変更(幅240ピクセル・高さ25ピクセル)。
+			pane.add( bt );	// ボタン配置。
+		}
+	}
+}
+```
+今回のボタンサイズ変更は、指定通りの大きさに変わる。
+
+
+<a name="practicaluseGUIJavaSwing1Chapter_layout_boxlayout"></a>
+###### [BoxLayout](https://docs.oracle.com/javase/jp/7/api/javax/swing/BoxLayout.html)について。  
+縦1列もしくは横1行に並べる(複数はできない)。  
+
+以下、縦1列配列プログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトBoxLayout基本の縦1列 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトBoxLayout基本の縦1列 layout = new レイアウトBoxLayout基本の縦1列( "GUI レイアウトboxLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトBoxLayout基本の縦1列(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
+		pane.setLayout( new BoxLayout( pane, BoxLayout.Y_AXIS));	// ここでレイアウトを決める(縦1列)。
+		for( int ii = 0; ii < 10; ii++ ) {
+			JButton bt = new JButton( Integer.toString(ii));	// ボタン生成。
+			// 縦ではsetPreferredSize指定が無視される。
+			pane.add( bt );	// ボタン配置。
+		}
+	}
+}
+```
+縦配置の場合は、コンポーネント(今回はボタン)が最小限の大きさにされる(大きさ指定が無視される)。  
+そのため、縦に並べる場合は、[GridLayout](#practicaluseGUIJavaSwing1Chapter_layout_gridlayout)を利用するのがいいかもしれない。  
+
+以下、横1行配列プログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトBoxLayout基本の横1行 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトBoxLayout基本の横1行 layout = new レイアウトBoxLayout基本の横1行( "GUI レイアウトboxLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトBoxLayout基本の横1行(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
+		pane.setLayout( new BoxLayout( pane, BoxLayout.X_AXIS));	// ここでレイアウトを決める(横1行)。
+		for( int ii = 0; ii < 10; ii++ ) {
+			JButton bt = new JButton( Integer.toString(ii));	// ボタン生成。
+			bt.setPreferredSize( new Dimension( 240, 25));	// ボタンの大きさ決めるが効果があるように見えない。
+			pane.add( bt );	// ボタン配置。
+		}
+	}
+}
+```
+横に並べる場合は、ウィンドウの真ん中に移動するため、上寄せしたい場合は、[FlowLayout](#practicaluseGUIJavaSwing1Chapter_layout_flowlayout)を使うのが吉？  
+横並びの場合は、ボタンの大きさを指定できるはずだが、変わっているように見えなかった。  
+
+
+<a name="practicaluseGUIJavaSwing1Chapter_layout_borderlayout"></a>
+###### [BorderLayout](https://docs.oracle.com/javase/jp/7/api/java/awt/BorderLayout.html)について。  
+ウィンドウへの配置を東西南北中の5つに分割して配置する。  
+
+以下、基本配置のプログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトborderLayout基本 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトborderLayout基本 layout = new レイアウトborderLayout基本( "GUI レイアウトborderLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトborderLayout基本(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		JButton centerButton = new JButton("Center");	// 中央配置のボタン。	←☆他のに比べて中央にあるコンポーネントが大きめに割り当てられる。
+		pane.add( centerButton, BorderLayout.CENTER );	// 実際の配置。
+
+		JButton northButton = new JButton("北(North)");	// 北配置のボタン。
+		pane.add( northButton, BorderLayout.NORTH );	// 実際の配置。
+
+		JButton eastButton = new JButton("東(East)");	// 東配置のボタン。
+		pane.add( eastButton, BorderLayout.EAST );	// 実際の配置。
+
+		JButton southButton = new JButton("南(South)");	// 南配置のボタン。
+		pane.add( southButton, BorderLayout.SOUTH );	// 実際の配置。
+
+		JButton westButton = new JButton("西(West)");	// 西配置のボタン。
+		pane.add( westButton, BorderLayout.WEST );	// 実際の配置。
+	}
+}
+```
+`add`メソッドの第2引数で配置場所を指定する。  
+
+<details><summary>縦1列に並べる場合の単純配置。</summary>
+
+以下、プログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトborderLayoutの縦1列 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトborderLayoutの縦1列 layout = new レイアウトborderLayoutの縦1列( "GUI レイアウトborderLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトborderLayoutの縦1列(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		// 以下が、今回の目的の処理確認のために、利用するオブジェクト。
+		JButton centerButton = new JButton("Center");	// 中央配置のボタン。
+		pane.add( centerButton, BorderLayout.CENTER );	// 実際の配置。
+
+		JButton northButton = new JButton("北(North)");	// 北配置のボタン。
+		pane.add( northButton, BorderLayout.NORTH );	// 実際の配置。
+
+		JButton southButton = new JButton("南(South)");	// 南配置のボタン。
+		pane.add( southButton, BorderLayout.SOUTH );	// 実際の配置。
+	}
+}
+```
+何も指定をせずに配置するだけの場合、中央のコンポーネントが他に比べて極端に大きくなる。  
+
+</details>
+
+以下、縦1列に並べる場合の大きさ均等配置プログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class レイアウトborderLayoutの均等縦1列 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトborderLayoutの均等縦1列 layout = new レイアウトborderLayoutの均等縦1列( "GUI レイアウトborderLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトborderLayoutの均等縦1列(String title) {
+		super(title);
+		JPanel pane = (JPanel)getContentPane();
+
+		JButton centerButton = new JButton("Center");	// 中央配置のボタン。
+		centerButton.setPreferredSize( new Dimension( 300, 50 ));	// ボタンサイズ変更(幅300ピクセル・高さ50ピクセル)。
+		pane.add( centerButton, BorderLayout.CENTER );	// 実際の配置。
+
+		JButton northButton = new JButton("北(North)");	// 北配置のボタン。
+		northButton.setPreferredSize( new Dimension( 300, 50 ));	// ボタンサイズ変更(幅300ピクセル・高さ50ピクセル)。
+		pane.add( northButton, BorderLayout.NORTH );	// 実際の配置。
+
+		JButton southButton = new JButton("南(South)");	// 南配置のボタン。
+		southButton.setPreferredSize( new Dimension( 300, 50 ));	// ボタンサイズ変更(幅300ピクセル・高さ50ピクセル)。
+		pane.add( southButton, BorderLayout.SOUTH );	// 実際の配置。
+	}
+}
+```
+`setPreferredSize`メソッドにより、レイアウトマネージャの指定表示サイズを変更することができる。  
+しかし、中央のコンポーネントが他に比べて極端に大きくなったままに見える。  
+
+
+<a name="practicaluseGUIJavaSwing1Chapter_layout_springlayout"></a>
+###### [SpringLayout](https://docs.oracle.com/javase/jp/7/api/javax/swing/SpringLayout.html)について。  
+コンポーネントにバネ(つっかえ棒)を付けて調整して配置する。  
+
+基準コンポーネントから相対配置すると思っていいのだろうか。  
+ただし、ウィンドウを基準に配置する場合だけは、直接距離を測ると考えた方がいいかな。  
+この2行だけで何を言っているのか分かるならば、ここの説明はそもそも見ていないだろう(それぐらいプログラムを動かさなければ、どのような動きをするか想像しにくい)。  
+
+以下、プログラム。
+```java
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+/*	インポートにより、記述量を減らした。 */
+import static javax.swing.SpringLayout.EAST;	// 東
+import static javax.swing.SpringLayout.WEST;	// 西
+import static javax.swing.SpringLayout.SOUTH;	// 南
+import static javax.swing.SpringLayout.NORTH;	// 北
+
+public class レイアウトspringLayout基本 extends JFrame {
+	private static final long serialVersionUID = 1L;	// 不要か？
+
+	public static void main(String[] args){
+		レイアウトspringLayout基本 layout = new レイアウトspringLayout基本( "GUI レイアウトspringLayout" );
+		layout.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		layout.setSize( 400, 300 );
+		layout.setVisible( true );
+	}
+
+	public レイアウトspringLayout基本(String title) {
+		super(title);
+
+		SpringLayout layout = new SpringLayout();	// 今回の目的の処理(宣言)。
+		Container con = getContentPane();	// なぜ他と宣言方法が異なる？
+
+		con.setLayout( layout );	// 利用レイアウト決め。
+
+		JButton bt1 = new JButton( "1つ目" );	// ボタン生成。
+		JButton bt2 = new JButton( "2つ目" );	// ボタン生成。
+		JButton bt3 = new JButton( "3つ目" );	// ボタン生成。
+		con.add( bt1 );	// ボタン配置。
+		con.add( bt2 );	// ボタン配置。
+		con.add( bt3 );	// ボタン配置。
+
+		// 以下が、今回の目的の処理確認のために、コンテナに配置するオブジェクト。
+		layout.putConstraint( NORTH, bt1, 50, NORTH, con );	// ここで配置を決める(ウィンドウから50ピクセル下)。
+		layout.putConstraint( WEST, bt1, 80, WEST, con );	// ここで配置を決める(ウィンドウから80ピクセル右)。
+
+		layout.putConstraint( NORTH, bt2, 20, NORTH, con );	// ここで配置を決める(ウィンドウから20ピクセル下)。
+		layout.putConstraint( WEST, bt2, 30, WEST, bt1 );	// ここで配置を決める(ボタン1の左辺から30ピクセル右)。
+
+		layout.putConstraint( NORTH, bt3, 70, SOUTH, bt2 );	// ここで配置を決める(ボタン2の下辺から70ピクセル下)。
+		layout.putConstraint( WEST, bt3, 0, WEST, bt2 );	// ここで配置を決める(ボタン2の左辺の位置と同じ)。
+	}
+}
+```
+配置方法がわかりにくい。  
+`putConstraint`メソッドの第1引数と第2引数が同じオブジェクトを指す。  
+`putConstraint`メソッドの第3引数と第4引数が同じオブジェクトを指す。  
+そのため、第4引数のコンポーネントの第3引数の辺を基準に、第2引数のコンポーネントの第1引数の辺を配置する。  
+そう思っているのだが、合っているだろうか。  
+紙に方角を書いて理解に努めているが、不安。  
+
+
+<a name="practicaluseGUIJavaSwing1Chapter_layout_grouplayout"></a>
+###### [GroupLayout](https://docs.oracle.com/javase/jp/7/api/javax/swing/GroupLayout.html)について。  
+JavaSE6に追加されたレイアウト。  
+NetBeans用のため、GUI上からフォーム操作により、利用するレイアウト。  
+ゆえにソースコードは自動生成されるのだが、手動開発でも問題なく利用できる。  
+
+しかし、理解するのはかなりしんどい。  
+そのため、BeansIDEを使ってみたが・・・グループレイアウトはどうすれば選べる？  
+
+オラクル解説の[クラスGroupLayout.Group](https://docs.oracle.com/javase/jp/8/docs/api/index.html?javax/swing/GroupLayout.ParallelGroup.html)  
+こっち？⇒[クラスGroupLayout](https://docs.oracle.com/javase/jp/8/docs/api/javax/swing/GroupLayout.html)  
+アパッチネットビンズの[GUIビルドの概要](https://netbeans.apache.org/kb/docs/java/gui-functionality_ja.html)  
+[NetBeans IDEでのSwing GUIのデザイン](https://netbeans.apache.org/kb/docs/java/quickstart-gui_ja.html)  
+
+IDEを使って作る方法が見つからない。  
+どういうこと？  
+
+
 <a name="practicaluseGUIJavaSwingBibliography"></a>
 <details><summary>参考文献</summary>
 
@@ -225,6 +1512,110 @@ CUIと違い、GUIはそれなりにインポート作業が必須になる。
     <https://www.cutt.co.jp/book/978-4-87783-490-6.html>  
 使う予定はないと思っている(内容はそこまで変わらないと思っているため)。  
 
+* 目次(JavaGUIプログラミング JavaSE6対応 Vol.1)  
+ * 第1章 ウィンドウ（JFrame）  
+    * 1-1 最も簡単なGUIアプリケーション  
+    * 1-2 [ウィンドウクローズの際の動作を指定する](#practicaluseGUIJavaSwing1Chapter_actionSpecification)  
+    * 1-3 [ウィンドウクローズ時のイベント](#practicaluseGUIJavaSwing1Chapter_onCloseEvent)  
+    * 1-4 [ウィンドウクローズ時の終了確認ダイアログボックス](#practicaluseGUIJavaSwing1Chapter_exitConfirmationDialogBox)  
+    * 1-5 [JFrameのアイコン化](#practicaluseGUIJavaSwing1Chapter_iconize)  
+    * 1-6 [JFrameの最大化](#practicaluseGUIJavaSwing1Chapter_maximize)  
+    * 1-7 [WindowEventとWindowListener](#practicaluseGUIJavaSwing1Chapter_eventandlistener)  
+    * 1-8 [シャットダウンフック](#practicaluseGUIJavaSwing1Chapter_shutdownhook)  
+    * 1-9 [コンポーネント位置の変更・サイズの変更・占有矩形の変更](#practicaluseGUIJavaSwing1Chapter_componentLocationSizeBound)  
+    * 1-10 [ComponentEventとComponentListener](#practicaluseGUIJavaSwing1Chapter_componenteventandcomponentlistener)  
+    * 1-11 [JMenuBar、ContentPane、ツールチップ](#practicaluseGUIJavaSwing1Chapter_jMenubarContentpaneTooltip)  
+           [**ContentPane**の自作](#practicaluseGUIJavaSwing1Chapter_MyContentPaneprogram)。  
+    * 1-12 [ルックアンドフィール](#practicaluseGUIJavaSwing1Chapter_lookandfeel)  
+    * 1-13 アプレット  
+    * 1-14 [レイアウト](#practicaluseGUIJavaSwing1Chapter_layout)  
+      * Nullレイアウト  
+        レイアウトを使わない(使わないことを明示する必要がある)。  
+      * [オーバーレイレイアウト](https://docs.oracle.com/javase/jp/7/api/javax/swing/OverlayLayout.html)  
+      * [カードレイアウト](https://docs.oracle.com/javase/jp/7/api/java/awt/CardLayout.html)  
+      * [グリッドバッグレイアウト](https://docs.oracle.com/javase/jp/7/api/java/awt/GridBagLayout.html)  
+      * [グリッドレイアウト(GridLayout)](#practicaluseGUIJavaSwing1Chapter_layout_gridlayout)  
+      * [フローレイアウト(FlowLayout)](#practicaluseGUIJavaSwing1Chapter_layout_flowlayout)  
+      * [ボックスレイアウト(BoxLayout)](#practicaluseGUIJavaSwing1Chapter_layout_boxlayout)  
+      * [境界線レイアウト(ボーダーレイアウト)](#practicaluseGUIJavaSwing1Chapter_layout_borderlayout)  
+      * 絶対レイアウト  
+        これは、Nullレイアウトのこと？  
+      * [スプリングレイアウト](#practicaluseGUIJavaSwing1Chapter_layout_springlayout)  
+      * GroupLayout  
+      * [スクロールパネレイアウト](https://docs.oracle.com/javase/jp/7/api/javax/swing/ScrollPaneLayout.html)  
+  * 第2章 ラベル・ボタン・メニュー・ツールバー  
+    * 2-1 Swingコンポーネントと画像（イメージ）  
+    * 2-2 ラベルでのテキストとアイコンの位置  
+    * 2-4 メニュー  
+    * 2-5 ボタンやメニュー項目におけるテキストとアイコンの位置関係  
+    * 2-6 チェック付きメニュー  
+    * 2-7 ポップアップメニュー  
+    * 2-8 ツールバー  
+    * 2-9 マウスカーソルの動きと連動して、表示を変化させる  
+  * 第3章 SwingコンポーネントでのHTMLサポート  
+    * 3-1 SwingにおけるHTMLの利用  
+    * 3-2 テキスト装飾機能  
+    * 3-3 色指定  
+    * 3-4 画像指定機能  
+    * 3-5 テーブル表示機能  
+    * 3-6 スタイル属性  
+    * 3-7 メニューとボタン  
+    * 3-8 Action  
+    * 3-9 ツールチップ  
+    * 3-10 リストボックス  
+    * 3-11 コンボボックス  
+    * 3-12 ツリー  
+    * 3-13 タブペイン  
+    * 3-14 テーブル（JTable）  
+    * 3-15 SwingのHTML解析部の内部テーブルに登録されている項目一覧  
+  * 第4章 Actionクラス・Actionイベント・InputMap・キーストローク  
+    * 4-1 ActionListenerとAbstractAction  
+    * 4-2 Actionクラスを生成し、コンポーネントにセットする  
+    * 4-3 Actionクラスをコンテナに追加する  
+    * 4-4 Actionクラスと従来の方法とを比較する  
+    * 4-5 ActionMapとInputMap  
+    * 4-6 キーストローク  
+    * 4-7 キーストローク定義文字列  
+    * 4-8 電卓プログラム  
+  * 第5章 KeyEvent・MouseEvent・MouseWheelEvent  
+    * 5-1 コンポーネント内部でキーイベントを監視する  
+    * 5-2 キーイベントを外部から監視する  
+    * 5-3 KeyEventから取得できる情報  
+    * 5-4 キーコード  
+    * 5-5 コンポーネント内部でマウスイベントを監視する  
+    * 5-6 マウスイベントを外部から監視する  
+    * 5-7 マウスイベントの発生位置  
+    * 5-8 MouseMotionイベント（マウス移動イベント）  
+    * 5-9 マウスクリック回数  
+    * 5-10 マウスイベントとモディファイヤ  
+    * 5-11 ホイールマウス対応  
+  * 第6章 ダイアログボックス・ファイルダイアログ  
+    * 6-1 単純なメッセージボックス  
+    * 6-2 メッセージボックス MessageDialog()  
+    * 6-3 ボタンで選択を促すメッセージボックス ConfirmDialog  
+    * 6-4 選択を促すメッセージボックス OptionDialog()  
+    * 6-5 ユーザーからの文字列入力を受け付けるダイアログボックス InputDialog  
+    * 6-6 コンボボックスを持つダイアログボックス〜オプション付きの InputDialog  
+    * 6-7 JOptionPaneの中にコンポーネントを置く  
+    * 6-8 内部（Internal）メッセージボックス  
+    * 6-9 ファイル選択はJFileChooser  
+    * 6-10 指定された種類のファイルだけを表示するFileFilter  
+  * 第7章 リストボックス(JList)  
+    * 7-1 リストボックスの基本  
+    * 7-2 JListの選択モード  
+    * 7-3 JListで選択された項目を調べる  
+    * 7-4 JList内での項目の検索とスクロール  
+    * 7-5 JListとマウスイベント349  
+    * 7-6 ListModelを使って選択リストを操作する  
+    * 7-7 変更・追加・削除ができるようにする  
+    * 7-8 独自の項目表示処理を定義する ListCellRenderer  
+    * 7-9 独自の項目選択ルールを定義する ListSelectionModel  
+  * 第8章 追加された新機能  
+    * 8-1 スプラッシュウインドウの表示  
+    * 8-2 プロセスの起動  
+    * 8-3 システムトレイの使用  
+    * 8-4 SwingWorkerを使った処理  
+
 </details>
 
 ### 将来的に
@@ -232,6 +1623,9 @@ CUIと違い、GUIはそれなりにインポート作業が必須になる。
 今のところVimエディタだけで十分だが、、、きっと・・・。  
 そう思ったのもつかの間で、[オブジェクト指向](#practicaluseObjectorientation)で速攻使うことになった。  
 そして、日本語化することはできないが、誰が作ったか分からないプラグイン導入で日本語化できた(それでも使い方が分からない)。  
+
+### 課題
+10個の入力ボックスから消費税を出すと思っていたが、それぞれ計算させる必要があった。  
 
 </details>
 
