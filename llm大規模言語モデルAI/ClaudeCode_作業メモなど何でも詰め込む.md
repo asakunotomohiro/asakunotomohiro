@@ -18,6 +18,24 @@
 ゆえに、[GUI](https://www.docker.com/products/docker-desktop/)インストールする。  
 
 
+<details><summary>Dockerコマンド見つけられず。</summary>
+
+```terminal
+$ ll
+total 16
+-rw-r--r--@ 1 asakunotomohiro  staff   1.0K 10月 11 22:39 Dockerfile
+-rw-r--r--@ 1 asakunotomohiro  staff   2.4K 10月 11 22:18 docker-compose.yml
+$ pwd
+/Users/asakunotomohiro/study勉強用Githubリポジトリ/llm大規模言語モデルAI/ClaudeCode
+$ docker compose build --no-cache
+zsh: command not found: docker
+$ docker compose run --rm claude claude --version
+zsh: command not found: docker
+$
+```
+
+</details>
+
 <details><summary>Claude Code利用作業。</summary>
 
 </details>
