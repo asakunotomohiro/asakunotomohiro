@@ -36,6 +36,38 @@ $
 
 </details>
 
+<details><summary>DockerコマンドをPathに通す。</summary>
+
+```terminal
+$ docker --version	←☆コマンド見つけられず。
+zsh: command not found: docker
+$ docker info	←☆コマンド見つけられず。
+zsh: command not found: docker
+$ ls -l "$HOME/.docker/bin/docker"	←☆とりあえず者はある。
+lrwxr-xr-x@ 1 asakunotomohiro  staff  54 10月 12 18:54 /Users/asakunotomohiro/.docker/bin/docker -> /Applications/Docker.app/Contents/Resources/bin/docker
+$ ls -l /Applications/Docker.app/Contents/Resources/bin/docker	←☆直接叩けばいいのだろう。
+-rwxr-xr-x@ 1 asakunotomohiro  admin  42998560 10月  3 02:14 /Applications/Docker.app/Contents/Resources/bin/docker
+$ echo "$PATH"
+/Users/asakunotomohiro/perl/bin:/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin:/opt/homebrew/opt/python/libexec/bin:/Users/asakunotomohiro/.local/bin:/nix/var/nix/profiles/default/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/bin:/usr/sbin:/bin:/sbin:/usr/local/bin:/Library/Apple/usr/bin:/run/current-system/sw/bin
+$ export PATH="$HOME/.docker/bin:$PATH"	←☆Pathを通す。
+$ docker --version	←☆コマンドあり。
+Docker version 29.8.2, build 7fc2dff
+$ docker info | head
+Client:
+ Version:    29.8.2
+ Context:    desktop-linux
+ Debug Mode: false
+ Plugins:
+  agent: Docker AI Agent Runner (Docker Inc.)
+    Version:  v1.144.0
+    Path:     /Users/asakunotomohiro/.docker/cli-plugins/docker-agent
+  ai: Docker AI Agent - Ask Gordon (Docker Inc.)
+    Version:  v1.31.0
+$
+```
+
+</details>
+
 <details><summary>Claude Code利用作業。</summary>
 
 </details>
