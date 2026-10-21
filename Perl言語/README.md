@@ -15087,7 +15087,7 @@ sub guiPlace() {
     todo: プログラムなし。  
   * [x] [バルーン](#practicaluseTkwidgetscompendiumnormalballoon)2022/02/14  
   * [x] [ブラウズエントリ](#practicaluseTkwidgetscompendiumnormalbrowseentry)2026/10/04  
-  * [ ] [カラーエディタ](#practicaluseTkwidgetscompendiumnormalcoloreditor)  
+  * [x] [カラーエディタ](#practicaluseTkwidgetscompendiumnormalcoloreditor)2026/10/18  
   * [x] [ファイルセレクト](#practicaluseTkwidgetscompendiumnormalfileselect)2022/02/16  
   * [ ] [階層構造ウィジェット](#practicaluseTkwidgetscompendiumnormalhierarchicalstructure)  
     * [x] 列リストツリー(作業途中)2026/10/12  
@@ -19897,7 +19897,59 @@ sub widget() {
 様式：
 `$mainWindow->ColorEditor(-title => タイトル, -cursor => カーソルリスト, オプションなど )->packなど;`  
 
-ウィジェットの説明。  
+* 色付けの対象となるTkウィジェットのリストを指定して、以下の設定及び変更などを行うことができます。  
+  * メニュー項目やセパレータの追加・削除による色属性メニューの変更  
+  * ステータスウィンドウの表示・非表示の切り替え  
+  * 色設定対象ウィジェットのリストの変更  
+  * さらには独自の色設定用コールバックの指定  
+
+※実際に使用する際には、Showメソッドを呼び出す。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::ColorEditor;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "カラーエディタウィジェット(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '空';
+
+	# 現在の色を表示するラベル(編集対象の1つ)。
+	my $output = decode('utf8', '空');
+	my $label = $mw->Label(
+				-textvariable => \$output,
+				-anchor => 'w',
+				-relief => 'groove',
+			)->pack(
+					-fill => 'x',
+					-padx => 5,
+					-pady => 5,
+				);
+
+	# 先に宣言だけ行い、その後で代入する。
+	my $button;
+
+	# 以下、ウィジェット生成。
+		# カラーエディタウィジェット。
+	$button = $mw->Button(
+				-text => decode('utf8', '色編集'),
+				-command => sub {
+					my $editor = $mw->ColorEditor(	←☆生成。
+								-widgets => [$mw, $label, $button,],
+							);
+					$editor->Show;	# 非モーダル表示。
+				},
+			)->pack();
+
+	MainLoop;
+	say "終了。";
+}
+&widget();
+```
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -19908,6 +19960,12 @@ sub widget() {
 * オプション一覧  
   ※以下、ハイフン記号省略。  
   * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * 以下利用可能か不明。  
+    * command  
+    * widgets  
+    * display_status  
+    * add_menu_item  
+    * delete_menu_item  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
