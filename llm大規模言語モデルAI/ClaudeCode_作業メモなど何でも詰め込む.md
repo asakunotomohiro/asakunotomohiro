@@ -43,7 +43,7 @@ $ docker --version	←☆コマンド見つけられず。
 zsh: command not found: docker
 $ docker info	←☆コマンド見つけられず。
 zsh: command not found: docker
-$ ls -l "$HOME/.docker/bin/docker"	←☆とりあえず者はある。
+$ ls -l "$HOME/.docker/bin/docker"	←☆とりあえず"もの"はある。
 lrwxr-xr-x@ 1 asakunotomohiro  staff  54 10月 12 18:54 /Users/asakunotomohiro/.docker/bin/docker -> /Applications/Docker.app/Contents/Resources/bin/docker
 $ ls -l /Applications/Docker.app/Contents/Resources/bin/docker	←☆直接叩けばいいのだろう。
 -rwxr-xr-x@ 1 asakunotomohiro  admin  42998560 10月  3 02:14 /Applications/Docker.app/Contents/Resources/bin/docker
@@ -63,6 +63,53 @@ Client:
     Path:     /Users/asakunotomohiro/.docker/cli-plugins/docker-agent
   ai: Docker AI Agent - Ask Gordon (Docker Inc.)
     Version:  v1.31.0
+$
+```
+
+</details>
+
+<details><summary>Dockerコンテナビルド実施。</summary>
+
+```terminal
+$ docker compose ps -a	←☆起動しなければ意味が無かった。
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+$ docker ps -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$
+$ docker compose build --no-cache
+[+] Building 58.1s (9/9) FINISHED
+ => [internal] load local bake definitions                                                                                                                  0.0s
+ => => reading from stdin 788B                                                                                                                              0.0s
+ => [internal] load build definition from Dockerfile                                                                                                        0.0s
+ => => transferring dockerfile: 1.09kB                                                                                                                      0.0s
+ => [internal] load metadata for docker.io/library/node:22-bookworm-slim                                                                                    3.8s
+ => [internal] load .dockerignore                                                                                                                           0.0s
+ => => transferring context: 156B                                                                                                                           0.0s
+ => [1/3] FROM docker.io/library/node:22-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d                             24.6s
+ => => resolve docker.io/library/node:22-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d                              0.0s
+ => => sha256:3d414f437f98e684911193d7be6d963eec339ef59c845c7676528385b8d82b6d 447B / 447B                                                                  0.6s
+ => => sha256:4dceb4523c022ddfcb19a6a0df4d7f341c21ab6af25a2a2d039c854237ce201a 1.71MB / 1.71MB                                                              1.4s
+ => => sha256:45f4d16cf8ff92019a313bb4f67c1b5b8f5861181a5972355c2d8a057224d23e 50.02MB / 50.02MB                                                           23.5s
+ => => sha256:10e48733c6ecb8ca0b186658d0e103d9ae7728ae2a10e79e4df4a760474ad5fe 3.31kB / 3.31kB                                                              1.5s
+ => => sha256:41b2195c355367079ebad200f9591fe3c2cb886c3b1e67abaaf2090dc11c04d9 28.14MB / 28.14MB                                                           22.7s
+ => => extracting sha256:41b2195c355367079ebad200f9591fe3c2cb886c3b1e67abaaf2090dc11c04d9                                                                   0.5s
+ => => extracting sha256:10e48733c6ecb8ca0b186658d0e103d9ae7728ae2a10e79e4df4a760474ad5fe                                                                   0.0s
+ => => extracting sha256:45f4d16cf8ff92019a313bb4f67c1b5b8f5861181a5972355c2d8a057224d23e                                                                   0.7s
+ => => extracting sha256:4dceb4523c022ddfcb19a6a0df4d7f341c21ab6af25a2a2d039c854237ce201a                                                                   0.0s
+ => => extracting sha256:3d414f437f98e684911193d7be6d963eec339ef59c845c7676528385b8d82b6d                                                                   0.0s
+ => [2/3] RUN apt-get update     && apt-get install -y --no-install-recommends        ca-certificates        git        ripgrep     && npm install -g @an  14.7s
+ => [3/3] WORKDIR /workspace                                                                                                                                0.0s
+ => exporting to image                                                                                                                                     14.6s
+ => => exporting layers                                                                                                                                    11.2s
+ => => exporting manifest sha256:3f05112265361d8a04cb30004922367463a1b03a44c32dc127d4c3fd08d50c71                                                           0.0s
+ => => exporting config sha256:9ae73ee42295d7df6e55bfa0eabb01d9576c4f39740e32fed817a5400383262e                                                             0.0s
+ => => exporting attestation manifest sha256:ef9791547aee793aa231ab55c4f6056fadc60ab05a87c3fb6b63d89b41352040                                               0.0s
+ => => exporting manifest list sha256:78a83dcae6a43f1d1f9fd0fbe92ca90662dbb33f9fd12ae236a9303053916695                                                      0.0s
+ => => naming to docker.io/library/claudecode-claude-code-ai:latest                                                                                         0.0s
+ => => unpacking to docker.io/library/claudecode-claude-code-ai:latest                                                                                      3.4s
+ => resolving provenance for metadata file                                                                                                                  0.0s
+[+] build 1/1
+ ✔ Image claudecode-claude-code-ai Built                                                                                                                    62.6s
 $
 ```
 
