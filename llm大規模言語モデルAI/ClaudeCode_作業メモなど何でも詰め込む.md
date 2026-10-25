@@ -70,11 +70,50 @@ $
 
 <details><summary>Dockerコンテナビルド実施。</summary>
 
+古い手順書<https://docs.docker.jp/compose/compose-file/compose-file-v2.html>  
+
 ```terminal
 $ docker compose ps -a	←☆起動しなければ意味が無かった。
 NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
 $ docker ps -a
 CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker compose config	←☆正常性確認。
+name: claudecode
+services:
+  claude-code-ai:
+    build:
+      context: /Users/asakunotomohiro/study勉強用Githubリポジトリ/llm大規模言語モデルAI/ClaudeCode
+      dockerfile: Dockerfile
+    cap_drop:
+      - ALL
+    init: true
+    mem_limit: "4294967296"
+    networks:
+      default: null
+    pids_limit: 256
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    stdin_open: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=256m
+    tty: true
+    volumes:
+      - type: bind
+        source: /Users/asakunotomohiro/study勉強用Githubリポジトリ/llm大規模言語モデルAI/ClaudeCode/workspace/my-project
+        target: /workspace
+        bind: {}
+      - type: volume
+        source: claude-home
+        target: /home/node
+        volume: {}
+    working_dir: /workspace
+networks:
+  default:
+    name: claudecode_default
+volumes:
+  claude-home:
+    name: claudecode_claude-home
 $
 $ docker compose build --no-cache
 [+] Building 58.1s (9/9) FINISHED
@@ -116,6 +155,19 @@ $
 </details>
 
 <details><summary>Claude Code利用作業。</summary>
+
+```terminal
+$ docker compose run --rm claude-code-ai claude --version
+[+] run 2/2
+ ✔ Volume claudecode_claude-home Created                                                                                                                     0.0s
+ ✔ Network claudecode_default    Created                                                                                                                     0.0s
+Container claudecode-claude-code-ai-run-31d3d3b8dd6d Creating
+Container claudecode-claude-code-ai-run-31d3d3b8dd6d Created
+2.1.310 (Claude Code)	←☆これがバージョン取得結果？
+$ echo $?
+0
+$
+```
 
 </details>
 
