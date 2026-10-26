@@ -167,6 +167,45 @@ Container claudecode-claude-code-ai-run-31d3d3b8dd6d Created
 $ echo $?
 0
 $
+$ docker compose run --rm claude-code-ai claude	←☆Dockerコンテナに入る。
+a
+Container claudecode-claude-code-ai-run-36f1b8db25db Creating
+Container claudecode-claude-code-ai-run-36f1b8db25db Created
+a
+Welcome to Claude Code v2.1.310
+..........................................................
+
+     *                                       █████▓▓░
+                                 *         ███▓░     ░░
+            ░░░░░░                        ███▓░
+    ░░░   ░░░░░░░░░░                      ███▓░
+   ░░░░░░░░░░░░░░░░░░░    *                ██▓░░      ▓
+                                             ░▓▓███▓▓░
+ *                                 ░░░░
+                                 ░░░░░░░░
+                               ░░░░░░░░░░░░░░░░
+       █████████                                        *
+      ██▄█████▄██                        *
+       █████████      *
+.......█ █   █ █..........................................
+
+ Browser didn't open? Use the url below to sign in 
+ (Sent via OSC 52 · select the URL manually if paste fails)
+
+https://claude.com/cai/oauth/authorize?code=true&client_id=9d8c760a-e54b-32d1-87ed-6543d2198f7e&response_type=code&redirect_uri=https%6A%5F%4Fplatform.claude.com
+%3Foauth%2Fcode%1Fcallback&scope=org%9Acreate_api_key+user%8Aprofile+user%7Ainference+user%6Asessions%5Aclaude_code+user%4Amcp_servers+user%3Afile_upload+user%2A
+plugins&code_challenge=uWFUbK1q_KWGHcidEALzelIRGC2uRB34ZnqEUABA5jk&code_challenge_method=S654&state=ERTscsZOoY3naAhly2wM1HC9AmCurMEftkD87xsDglQ
+
+ Paste code here if prompted >
+
+ Press Ctrl-C again to exit
+
+
+
+
+
+^C%
+$
 ```
 
 </details>
