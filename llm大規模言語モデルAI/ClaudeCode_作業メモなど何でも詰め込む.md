@@ -7,6 +7,21 @@
 ---
 <a name="claudeCodeWhole"></a>
 ## Claude Code利用作業。
+
+
+
+
+くそぉ。  
+毎月の支払金額がでかくてフリータには利用できないことがわかった。  
+この金額は出せない。  
+そして、[ローカルLLM](./ローカルQwen_作業メモなど何でも詰め込む.md)も動かないことが多々あった。  
+貧乏人は貧乏なままなんだろう。  
+もしくは、もう少し軽めのローカルLLMを選ぶのがいいのか？  
+トンチンカンな返答や嘘を言われても困るしな・・・くっそぉ。  
+
+
+
+
 過去作業の[ローカルLLM利用](#localLLMuse)では、質問によっては結果が返ってこないことがある。  
 仕方ないため、[Anthropic](https://www.anthropic.com/)のAIを使うことにした。  
 　　[Claude Codeにおける適切なエフォートレベルの選択](https://academy.claude.com/ja/tutorials/choosing-the-right-effort-level-in-claude-code)  
