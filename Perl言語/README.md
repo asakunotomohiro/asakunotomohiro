@@ -11747,32 +11747,13 @@ ptksh>
   * [ジオメトリ管理](#practicaluseTkgeometrymanagement)  
     かなり重要な存在。  
     現在pack・grid・placeを調べた。  
-  * 基本的なボタン  
-    下記に項目を出していないボタンのこと。  
-    (チェックボタン・ラジオボタン・メニューボタン)以外  
-  * テキスト  
-  * メニュー  
-  * フレーム  
-    目に見えないが、多数のウィジェットを区切るために用いる(配置に使う)。  
-  * ラベル  
-  * チェックボタン  
-  * ラジオボタン  
-  * エントリ  
-  * リストボックス  
-  * スクロールバー  
-  * 階層構造リスト  
-  * ダイアログ  
-  * キャンバス  
-  * スケール  
+  * [ウィジェット](#practicaluseTkwidgetscompendium)  
   * 特別なウィジェット  
     以下2種類は、他のウィジェットを内包する。  
     * メインウィンドウウィジェット  
       他のどのウィジェットよりも先に作られる。  
     * トップレベルウィジェット  
   * イベントのバインディング  
-  * 複合ウィジェット  
-  * 全てのウィジェットに共通するメソッド  
-
   * フォント関係  
 
 
@@ -11853,7 +11834,7 @@ $
 
 </details>
 
-<details><summary>手動のインストール。</summary>
+<details><summary>手動のインストール(少し古い)。</summary>
 
 以下、手動インストール。
 ```terminal
@@ -11893,6 +11874,9 @@ Manifying 2 pod documents
 　　　・
 $
 ```
+
+MacOS.Tahoe向けの手動のインストールでは、Perlのバージョンが古く、ヘッダファイルが用意されていないため、Tkモジュールを用意できない。  
+
 
 </details>
 
@@ -15793,56 +15777,100 @@ sub guiPlace() {
 
 <a name="practicaluseTkeventbind"></a>
 ### イベントのバインディング
+バインディングとは、イベントシーケンスとウィジェットとの対応関係を指す。  
+イベントシーケンスとは、ボタン押下・マウス操作・キーボード入力などを言う。  
+通常では、例えば、ボタンにマウスオーバしたときに色を変えるなどができる。  
+これは、デフォルトバインディングにあたる。  
+そして、任意のイベントシーケンスに関数ポインタ(コールバック)を結びつけることもできる。  
+その方法が以下になる。  
+
+様式：
+`$widget->bind(シーケンス, コールバック);`  
+
+
+<a name="practicaluseTkeventbindbindmethod"></a>
+#### イベントのバインディング
+
+
+<a name="practicaluseTkeventbindfuncargument"></a>
+#### コールバックへの引数
+
+
+<a name="practicaluseTkeventbindfuncescape"></a>
+#### コールバックからの脱出
+
+
+<a name="practicaluseTkeventbindDefinitioneventsequence"></a>
+#### イベントシーケンスの定義
+
+
+<a name="practicaluseTkeventbindeventinformation"></a>
+#### イベント情報
+
+
+<a name="practicaluseTkeventbindbindtagsmethod"></a>
+#### bindtagsメソッド
+
+
+<a name="practicaluseTkeventbindUse"></a>
+#### bindの用途
 
 
 <a name="practicaluseTkwidgetscompendium"></a>
 ### ウィジェット一覧
 
 * ウィジェット群  
-  * [基本ボタン](#practicaluseTkwidgetscompendiumnormalbutton)  
+  * [x] [基本ボタン](#practicaluseTkwidgetscompendiumnormalbutton)  
   * 基本ボタン以外。  
-    * チェックボタン  
-    * ラジオボタン  
-    * メニューボタン  
-  * ラベル  
-  * エントリ  
-  * スクロールバー  
-  * リストボックス  
-  * テキスト  
-  * キャンバス  
-  * スケール  
-  * トップレベル  
-
-  * 複合ウィジェット  
-
-  * 全てのウィジェット用共通メソッド  
-    * 階層構造  
-    * 色関連  
-    * オプションデータベース  
-    * アプリケーションの名前  
-    * ウィジェットの存在  
-    * ウィジェットのマップ確認  
-    * 画面上の距離の換算  
-    * ウィジェットの大きさ  
-    * ウィジェットの位置  
-    * スクリーン情報  
-    * アトム関連  
-    * ベル(鳴らす)  
-    * クリップボード  
-    * セレクション関連  
-    * ウィジェット削除  
-    * フォーカス関連  
-    * グラブ関連  
-    * アプリケーション間通信  
-    * イベント発生待ち  
-    * コマンド行オプション解析  
-    * 実行遅延  
+    * [x] [チェックボタン](#practicaluseTkwidgetscompendiumnormalcheckbutton)2022/02/08  
+    * [x] [ラジオボタン](#practicaluseTkwidgetscompendiumnormalradiobutton)2022/02/09  
+  * [x] [メニュー](#practicaluseTkwidgetscompendiumnormalmenu)2026/10/05  
+    * [ ] [メニューボタン](#practicaluseTkwidgetscompendiumnormalmenubutton)  
+    * [ ] [オプションメニュー](#practicaluseTkwidgetscompendiumnormalmenuwidgetoption)  
+  * [x] [ラベル](#practicaluseTkwidgetscompendiumnormallabel)2022/02/09  
+  * [x] [エントリ](#practicaluseTkwidgetscompendiumnormalentry)2022/02/10  
+  * [x] [スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)2023/03/28  
+  * [x] [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)2022/02/17  
+  * [x] [リストボックス](#practicaluseTkwidgetscompendiumnormallistbox)2026/10/03  
+  * [x] [テキスト](#practicaluseTkwidgetscompendiumnormaltext)2022/04/10  
+  * [x] [スケール](#practicaluseTkwidgetscompendiumnormalscale)2022/02/18  
+  * [ ] [フレーム](#practicaluseTkwidgetscompendiumnormalframe)  
+    目に見えないが、多数のウィジェットを区切るために用いる(配置に使う)。  
+  * [x] [メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)2022/02/11  
+  * [x] [メッセージボックス](#practicaluseTkwidgetscompendiumnormalmessagebox)2022/02/13  
+  * [x] [ダイアログ](#practicaluseTkwidgetscompendiumnormaldialog)2022/02/11  
+  * [x] [ダイアログボックス](#practicaluseTkwidgetscompendiumnormaldialogbox)2022/02/13  
+  * [x] [アジャスタ](#practicaluseTkwidgetscompendiumnormaladjuster)2022/02/18  
+    todo: プログラムなし。  
+  * [x] [バルーン](#practicaluseTkwidgetscompendiumnormalballoon)2022/02/14  
+  * [x] [ブラウズエントリ](#practicaluseTkwidgetscompendiumnormalbrowseentry)2026/10/04  
+  * [x] [カラーエディタ](#practicaluseTkwidgetscompendiumnormalcoloreditor)2026/10/18  
+  * [x] [ファイルセレクト](#practicaluseTkwidgetscompendiumnormalfileselect)2022/02/16  
+  * [ ] [階層構造ウィジェット](#practicaluseTkwidgetscompendiumnormalhierarchicalstructure)  
+    * [x] 列リストツリー(作業途中)2026/10/12  
+    * [ ] ツリー
+    * [ ] ディレクトリツリー
+  * [x] [枠フレーム](#practicaluseTkwidgetscompendiumnormallabframe)2022/02/14  
+  * [x] [ノートブック](#practicaluseTkwidgetscompendiumnormalnotebook)2022/02/15  
+  * [x] [読み専用テキスト](#practicaluseTkwidgetscompendiumnormalrotext)2022/02/17  
+  * [x] [テーブル](#practicaluseTkwidgetscompendiumnormaltable)2026/10/06  
+  * [x] [タイルフレームロール](#practicaluseTkwidgetscompendiumnormaltiler)  
+  * [x] [格子テーブル](#practicaluseTkwidgetscompendiumnormaltixgrid)2026/10/08  
+  * [x] [笊リスト](#practicaluseTkwidgetscompendiumnormaltlist)2022/02/21  
+  * その他  
+    * [ ] [複合ウィジェット](#practicaluseTkwidgetscompendiumnormalisaconstruct)  
+      既存のウィジェットを継承して、新しいウィジェットを作ることのようだ。  
+    * [ ] [ウィジェットの共通設定](#practicaluseTkwidgetscompendiumnormalcommonconfig)  
+      現在、説明が無いどころか、ボタンウィジェトに記載している。  
+    * [x] [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * [ ] [ウィジェットの共通メソッド](#practicaluseTkwidgetscompendiumnormalcommonmethod)  
 
 [目次に戻る。](#practicaluseGUIPerlTkcontents)  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalbutton"></a>
 #### 基本ボタンウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Button.pod>  
 ボタンに一言付いているボタンのことを基本ボタンと表現している。  
 例えば、Okボタン・終了ボタン・保存ボタンなど。  
 複雑な機能を持つボタンは、別途解説している。  
@@ -15856,16 +15884,8 @@ sub guiPlace() {
 `my $button = $mainWindow->Button( オプション=>'値', ・・・ )->pack;`  
 
 
-<a name="practicaluseTkwidgetscompendiumnormalbuttonconfiguration"></a>
-##### ボタン設定
-todo:
-ここに記載するのではなく、ウィジェット全般に関する設定として調査する。  
-
-設定情報の取得には、**configure**・**cget**の2種類がある。  
-
-
 <a name="practicaluseTkwidgetscompendiumnormalbuttonflickering"></a>
-##### ボタン明滅
+##### ボタン明滅(点滅)
 メソッド名：
 `$ボタン名->flash()`  
 
@@ -15908,60 +15928,7 @@ todo:
 
 * オプション一覧  
   ※以下、ハイフン記号省略。  
-  * テキスト表示設定。  
-    * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
-      ボタン表示の文字列フォント設定  
-    * [text](#practicaluseTkwidgetscompendiumnormalbuttonoptiontext)  
-      通常のテキスト表示設定  
-    * [textvariable](#practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable)  
-      再描画用テキスト表示設定  
-    * [justify](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)  
-      段落書式属性設定。  
-    * [wraplength](#practicaluseTkwidgetscompendiumnormalbuttonoptionwraplength)  
-      1行分の表示可能最大文字数の設定。  
-    * [anchor](#practicaluseTkwidgetscompendiumnormalbuttonoptionanchor)  
-      文字列の表示位置の指定設定。  
-    * [padx](#practicaluseTkwidgetscompendiumnormalbuttonoptionpadx)  
-      ボタン内の左右に余白を設ける設定  
-    * [pady](#practicaluseTkwidgetscompendiumnormalbuttonoptionpady)  
-      ボタン内の上下に余白を設ける設定  
-    * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
-      ショートカットキー設定(キーボードからの入力でボタン押下が可能)  
-  * 画像表示設定。  
-    * [image](#practicaluseTkwidgetscompendiumnormalbuttonoptionimage)  
-      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
-    * [bitmap](#practicaluseTkwidgetscompendiumnormalbuttonoptionbitmap)  
-      ビットマップ表示設定(文字列の代わりに画像を使う)。  
-  * ボタンの見映え設定。  
-    * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
-      ボタン周りの枠の種類設定  
-    * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
-      ボタン周りの枠の太さ設定  
-    * [highlightthickness](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightthickness)  
-      ボタン周りの強調表示枠の太さ設定。  
-    * [cursor](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
-      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
-      ボタンの見映えというのもどうかと思うが・・・。  
-  * ボタンの大きさ変更設定。  
-    * [height](#practicaluseTkwidgetscompendiumnormalbuttonoptionheight)  
-      文字列の場合は文字単位または画像の場合は画面上の距離単位での高さ設定  
-    * [width](#practicaluseTkwidgetscompendiumnormalbuttonoptionwidth)  
-      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
-  * 色設定。  
-    * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
-      表示テキストの色設定  
-    * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
-      ボタンの背景色設定  
-    * [activeforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground)  
-      マウスオーバー用文字色設定  
-    * [activebackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground)  
-      マウスオーバー用背景色設定  
-    * [disabledforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptiondisabledforeground)  
-      ボタン無効時の表示テキスト色設定  
-    * [highlightcolor](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor)  
-      強調表示用枠の背景となる領域の色設定(フォーカスを持たせる)  
-    * [highlightbackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightbackground)  
-      強調表示用枠の非フォーカス時の色設定(フォーカスが無いとき)  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
   * 関数呼び出し(コールバック)設定。  
     * [command](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommand)  
       左クリック時に呼び出す関数ポインタ設定。  
@@ -15970,11 +15937,6 @@ todo:
       * 無名リストからの呼び出し方法(引数あり)。  
     * [invokeメソッド](#practicaluseTkwidgetscompendiumnormalbuttoninvoke)  
       ボタンに紐付けた関数を任意に呼び出すメソッド(ボタンオプションではない)。  
-  * ボタンの反応切り替え設定。  
-    * [state](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)  
-      反応状態の設定(押下可能かどうかを決める)。  
-    * [takefocus](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)  
-      フォーカス所持可否設定。  
 
 
 <a name="practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground"></a>
@@ -16146,22 +16108,26 @@ sub generalButtonWidget() {
 ```perl
 use v5.24;
 use Tk;
+use Encode qw(decode);
 
-sub generalButtonWidget() {
+sub commonOptionWidget() {
 	my $mw = MainWindow->new;
-	$mw->title("Basis-Butto(usePack)");
+	$mw->title(decode('utf8', "共通ウィジェット(usePack)"));
 
 	# 以下、ウィジェット生成。
+	$mw->Label(
+			-text => decode('utf8', '赤色部分が今回の確認オプション'),	# フォーカスをもたせること。
+		)->pack;
 	$mw->Button(
 			-highlightcolor => 'red',	←☆強調表示用枠の背景となる領域の色設定
-			-highlightthickness => 10,
-			-text => "exit",
+			-highlightthickness => 10,	# 強調表示用枠の太さ設定
+			-text => decode('utf8', '終了ボタン'),
 			-takefocus => 1,	# フォーカス所持可否設定(今回意味が無い)
-			-command => sub { exit }
+			-command => sub { $mw->destroy },
 		)->pack();
 	MainLoop;
 }
-&generalButtonWidget();
+&commonOptionWidget();
 ```
 フォーカスを持たせることで、今回の設定が反映される。  
 要は、キーボードのTabキー押下でボタンにフォーカスを移動させる必要がある。  
@@ -16184,11 +16150,14 @@ use v5.24;
 use Tk;
 use Encode qw(decode);
 
-sub generalButtonWidget() {
+sub commonOptionWidget() {
 	my $mw = MainWindow->new;
-	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+	$mw->title(decode('utf8', "共通ウィジェット(usePack)"));
 
 	# 以下、ウィジェット生成。
+	$mw->Label(
+			-text => decode('utf8', '赤色部分が今回の確認オプション'),	# フォーカスを持たせないこと。
+		)->pack;
 	my $string = "終了";
 	my $text = decode('utf8', $string);
 	my $button = $mw->Button(
@@ -16199,7 +16168,7 @@ sub generalButtonWidget() {
 		)->pack();
 	MainLoop;
 }
-&generalButtonWidget();
+&commonOptionWidget();
 ```
 太くしていなければ気づかないだろう。  
 そもそも押す気も無いボタンの周りの色を付けておく必要は何だろうか。  
@@ -16218,22 +16187,33 @@ use v5.24;
 use Tk;
 use Encode qw(decode);
 
-sub generalButtonWidget() {
+sub commonOptionWidget() {
 	my $mw = MainWindow->new;
-	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+	$mw->title(decode('utf8', "共通ウィジェット(usePack)"));
 
 	# 以下、ウィジェット生成。
-	my $string = "終了";
-	my $text = decode('utf8', $string);
-	my $button = $mw->Button(
+	$mw->Label(
+			-text => decode('utf8', '色つきの部分が今回の確認オプション'),	# 色が付いていることではなく、幅のこと。
+		)->pack;
+	my @button;
+	my @focusColor = qw( red green blue );
+	my @backfColor = qw( yellow cyan magenta );
+	foreach my $num (1..3) {
+		my $string = "終了" . (10*$num);
+		my $text = decode('utf8', $string);
+		$text = decode('utf8', $string);
+		push @button, $mw->Button(
 			-textvariable => \$text,
-			-highlightthickness => 30,	←☆強調表示用枠の太さ設定
-			#-highlightcolor => 'blue',	# その部分に色を付ける。
+			-text => $text,
+			-highlightthickness => ($num * 10),	←☆強調表示用枠の太さ設定
+			-highlightbackground => $backfColor[$num-1],	# その部分に色を付ける(非フォーカス時に有効)。
+			-highlightcolor => $focusColor[$num-1],	# その部分に色を付ける(フォーカス時のみ有効)。
 			-command => sub { $mw->destroy },
 		)->pack();
+	}
 	MainLoop;
 }
-&generalButtonWidget();
+&commonOptionWidget();
 ```
 この太さ部分もボタンの一部のようで、ここをクリックするだけでもボタン押下になる。  
 また、[フォーカス設定(takefocus)](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)の設定値を0(フォーカス不可)にしていなければ、今回の太さを0にすべきではない。  
@@ -16704,7 +16684,7 @@ sub generalButtonWidget() {
 packジオメトリマネージャでの[**-anchor**](#practicaluseTkgeometrymanagementpackoptionanchor)に似ているが、今回は文章位置を設定する。  
 ※ちなみに、pack用はウィジェット位置を設定する。  
 
-以下、大まかな指定位置。
+以下、大まかな指定座標位置。
 ```text
 nw      n       ne
 
@@ -16811,22 +16791,16 @@ sub generalButtonWidget() {
 自作のビットマップを利用する場合は、Pathの先頭に@記号を付ける必要があり(`'@/usr/name/bitmap.bmp'`)、文字列をダブルクォートで囲む場合は@記号の先頭をバックスラッシュでエスケープする必要がある(`"\@/usr/name/bitmap.bmp"`)。  
 
 * 組み込みビットマップ一覧  
-  * error  
-    エラー。  
+  * error：エラー。  
   * gray12  
   * gray25  
   * gray50  
   * gray75  
-  * hourglass  
-    砂時計。  
-  * info  
-    **i**文字。  
-  * questhead  
-    頭部に？記号。  
-  * question  
-    疑問符(**?**記号)。
-  * warning  
-    感嘆符(**!**記号)。  
+  * hourglass：砂時計。  
+  * info：**i**文字。  
+  * questhead：頭部に？記号。  
+  * question：疑問符(**?** 記号)。  
+  * warning：感嘆符(**!** 記号)。  
 
 以下、プログラム。
 ```perl
@@ -17139,48 +17113,55 @@ sub generalButtonWidget() {
 use v5.24;
 use Tk;
 use Encode qw(decode);
+use Tk::Tiler;	# タイルフレームロール
 
 sub generalButtonWidget() {
 	my $mw = MainWindow->new;
 	$mw->title(decode('utf8', "基本ボタン(usePack)"));
 
+	# 以下、タイルフレームロールウィジェット生成。
+	my $tileFrame = $mw->Scrolled('Tiler', -columns => 5, -rows => 10)
+		->pack(
+				-expand => 1,	# 空き領域まで広げる。
+				-fill => 'both',	# x,y方向に広げる。
+			);
+
 	# 以下、ウィジェット生成。
 	my @list = qw( X_cursor arrow based_arrow_down based_arrow_up
-					boat bogosity
-					bottom_left_corner bottom_right_corner bottom_side bottom_tee
-					box_spiral center_ptr circle clock coffee_mug
-					cross cross_reverse crosshair diamond_cross
-					dot dotbox
-					double_arrow draft_large draft_small draped_box
-					exchange fleur gobbler gumby
-					hand1 hand2
-					heart icon iron_cross
-					left_ptr left_side left_tee leftbutton
-					ll_angle lr_angle man
-					middlebutton mouse pencil pirate plus
-					question_arrow
-					right_ptr right_side right_tee rightbutton
-					rtl_logo sailboat sb_down_arrow sb_h_double_arrow sb_left_arrow sb_right_arrow sb_up_arrow sb_v_double_arrow
-					shuttle sizing spider spraycan star target tcross
-					top_left_arrow top_left_corner top_right_corner top_side top_tee
-					trek ul_angle umbrella ur_angle watch xterm );
+			boat bogosity
+			bottom_left_corner bottom_right_corner bottom_side bottom_tee
+			box_spiral center_ptr circle clock coffee_mug
+			cross cross_reverse crosshair diamond_cross
+			dot dotbox
+			double_arrow draft_large draft_small draped_box
+			exchange fleur gobbler gumby
+			hand1 hand2
+			heart icon iron_cross
+			left_ptr left_side left_tee leftbutton
+			ll_angle lr_angle man
+			middlebutton mouse pencil pirate plus
+			question_arrow
+			right_ptr right_side right_tee rightbutton
+			rtl_logo sailboat sb_down_arrow sb_h_double_arrow sb_left_arrow sb_right_arrow sb_up_arrow sb_v_double_arrow
+			shuttle sizing spider spraycan star target tcross
+			top_left_arrow top_left_corner top_right_corner top_side top_tee
+			trek ul_angle umbrella ur_angle watch xterm );
+	my @buttonList; # ボタンを格納する。
 	while( my($index, $value) = each @list ){
-		$mw->Button(
+		push @buttonList, $tileFrame->Button(   # フレームにボタンを紐付けている。
 				-textvariable => \$value,
 				-cursor => $value,	←☆マウスオーバ時のマウスカーソル形状変更設定
 				-command => sub { $mw->destroy },
-			)->pack();
+			#)->pack(); # フレームに格納するため、ボタンにはジオメトリマネージャを付けない。
+			);
 	}
+	$tileFrame->Manage(@buttonList);	# フレームにボタンを表示させる。
 
 	MainLoop;
 }
 &generalButtonWidget();
 ```
-1列になっているため、全てを表示させることが出来なくなってしまった。  
-大変悲しい。  
-
-todo:
-プログラムを書き換え、縦と横で並べ、ディスプレイ内に収まるように頑張ること。  
+全てを表示させるために、[タイルフレームロールウィジェット](#practicaluseTkwidgetscompendiumnormaltiler)を利用している。  
 
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
@@ -17196,7 +17177,7 @@ todo:
 ```
 キーボードのTabキー押下時に、ボタンへのフォーカスを持たせるかどうかを決める設定。  
 フォーカスを持たせない場合は、0を設定する。  
-また、[state(押下可能可否設定)](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)にて、**disabled(ボタン無効化)**の場合は、フォーカスが移ることがない。  
+また、[state(押下可能可否設定)](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)にて、**disabled(ボタン無効化)** の場合は、フォーカスが移ることがない。  
 1を設定する場合は、常にフォーカスを持つことになる。  
 
 * 設定  
@@ -17243,34 +17224,4499 @@ sub generalButtonWidget() {
 [ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
+<a name="practicaluseTkwidgetscompendiumnormalcheckbutton"></a>
+#### チェックボタンウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Checkbutton.pod>  
+様式：
+`$mainWindow->Checkbutton( オプションなど )->packなど;`  
+
+インジケータへの項目にチェックを入れることで、On/Offを切り替える。  
+そこに紐付けている変数値が切り替わる。  
+複数の項目にチェックが可能。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "チェックボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	$mw->Checkbutton(
+		-text => decode('utf8', 'チェックボタン'),
+		-command => sub {
+				say '終了ボタン押下確認。';
+				$mw->destroy;
+			},
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+
+* メソッド一覧  
+  * select  
+  * deselect  
+  * toggle
+  * flash  
+  * invoke  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcheckbuttonoption"></a>
+##### チェックボタンウィジェット-オプション
+ここにも共通オプションを付けるのは重複にしかならず、利点はないように思う。  
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+      ウィジェットへの表示文字列フォント設定  
+    * wraplength
+      1行分の表示可能最大文字数の設定。  
+      ラジオボタンと同じ機能。  
+    * anchor
+      文字列の表示位置の指定設定。  
+      デフォルト値center。  
+    * justify
+      段落書式属性設定。  
+      デフォルト値center。  
+    * padx
+      テキストとインジケータの間、およびウィジェット枠の左右の余白を設ける設定。  
+    * pady
+      テキストとインジケータの間、およびウィジェット枠の上下の余白を設ける設定。  
+    * text
+      通常のテキスト表示設定  
+    * textvariable
+      再描画用テキスト表示設定  
+    * underline
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)  
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+      ラジオボタンと同じ機能。  
+    * bitmap
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+      ラジオボタンと同じ機能。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      ボタンの高さ設定。  
+    * width
+      ボタンの幅設定。  
+    * foreground
+      表示テキストの色設定  
+    * background
+      チェックボタンの色設定(テキストの背景色)  
+    * relief
+      ウィジェット枠の種類設定  
+      デフォルト値flat。  
+    * borderwidth
+      ウィジェット枠の太さ設定(インジケータの太さも連動)  
+      デフォルト値2。  
+    * highlightthickness
+      ウィジェット周りの強調表示枠の太さ設定。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカス有)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカス無)。  
+    * activeforeground
+      マウスオーバー用文字色設定  
+    * activebackground
+      マウスオーバー用背景色設定  
+    * disabledforeground
+      チェックボタン無効(disabled)時の表示テキスト色設定  
+    * state
+      チェックボタンウィジェット全般に影響する設定をする。  
+      ※disabledの場合は、入力受付不可。  
+      デフォルト値normal。  
+    * takefocus
+      フォーカス所持可否設定。  
+      デフォルト値undef。  
+  * command  
+    ボタンに関数を割り当てる。  
+    ラジオボタンと同じ機能。  
+  * selectimage  
+    ボタンオン時に、テキスト部分を画像に差し替える設定(imageオプション併用必須)。  
+    ※インジケータのみ対象。  
+    ラジオボタンと同じ機能。  
+  * selectcolor  
+    ボタンオン時のインジケータ色設定。  
+  * インジケータの状態管理  
+    * onvalue  
+      ボタンオン時の値設定(スカラー利用必須・デフォルト値は0)。  
+      デフォルト値0。  
+    * offvalue  
+      ボタンオフ時の値設定(スカラー利用必須・デフォルト値は0)。  
+      デフォルト値0。  
+    * indicatoron  
+      インジケータ表示有無設定。  
+      デフォルト値1。  
+      ラジオボタンと同じ機能。  
+    * variable  
+      インジケータのon/offを変数に紐付ける。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalradiobutton"></a>
+#### ラジオボタンウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Radiobutton.pod>  
+様式：
+`$mainWindow->Radiobutton( オプションなど )->packなど;`  
+
+チェックボタンのように、インジケータへの項目にチェックを入れる。  
+複数の中から1つの項目だけにチェックが可能。  
+そのためには、variableオプションに、同じ変数を割り当てる必要がある。  
+
+以下、プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+my $globalColor = 'green';
+sub radioButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "ラジオボタン(usePack)"));
+	my $textButton = decode('utf8', '終了');
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(	# 終了ボタン
+				-textvariable => \$textButton,
+				-command => sub { exit },
+			)->pack();
+
+	my @color = qw( yellow cyan magenta );
+	my @title = qw( 黄色 シアン マゼンタ );	# なぜにデコードが必要ない？
+	my @radio;
+	foreach my $num (1..3) {
+		push @radio, $mw->Radiobutton(
+				-text => decode('utf8', $color[$num-1]),	# チェック欄への文字列記載処理。
+				-value => $color[$num-1],	# このラジオボタンに保持する値の設定。
+				-variable => \$globalColor,	# このラジオボタンが選択された場合に、保持している値をこの変数に代入する。
+				-command => [\&colorChange, $mw, ],	# 左クリック時に呼び出す関数ポインタ設定(無名関数)
+			)->pack();
+	}
+	$radio[1]->invoke();	# シアンのラジオボタンの関数を実行しているため、色が変わる)。
+	MainLoop;
+}
+&radioButtonWidget();
+
+sub colorChange() {
+	my $mw = shift;
+	$mw->configure( -background => $globalColor );
+}
+```
+
+* メソッド一覧  
+  * select  
+  * deselect  
+  * flash  
+  * invoke  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalradiobuttonoption"></a>
+##### ラジオボタンウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+      ウィジェットへの表示文字列フォント設定。  
+    * wraplength
+      1行分の表示可能最大文字数の設定。  
+      チェックボタンと同じ機能。  
+    * anchor
+      文字列の表示位置の指定設定。  
+      デフォルト値center。  
+    * justify
+      段落書式属性設定。  
+      デフォルト値center。  
+    * padx
+      文字列・インジケータ・ウィジェットの左右に余白を設ける設定。  
+    * pady
+      文字列・インジケータ・ウィジェットの上下に余白を設ける設定。  
+    * text
+      通常のテキスト表示設定。  
+    * textvariable
+      再描画用テキスト表示設定。  
+    * underline
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+      チェックボタンと同じ機能。  
+    * bitmap
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+      チェックボタンと同じ機能。  
+    * relief
+      ウィジェット枠の種類設定。  
+      デフォルト値flat。  
+    * borderwidth
+      ウィジェット枠の太さ設定。  
+      デフォルト値2。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      画面上の距離単位での高さ設定  
+    * width
+      画面上の距離単位での幅設定  
+    * foreground
+      表示テキストの色設定。  
+    * background
+      ウィジェットの背景色設定。  
+    * highlightthickness
+      ウィジェット枠の強調表示用太さ設定。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
+    * activeforeground
+      マウスオーバー用文字色設定。  
+    * activebackground
+      マウスオーバー用背景色設定。  
+    * disabledforeground
+      ウィジェット無効(disabled)時の表示テキスト色設定。  
+    * state
+      反応状態の設定(押下可能かどうかを決める)。  
+      デフォルト値normal。  
+    * takefocus
+      フォーカス所持可否設定。  
+      デフォルト値undef。  
+  * command  
+    ボタンに関数を割り当てる。  
+    チェックボタンと同じ機能。  
+  * selectimage  
+    ボタンオン時に、テキスト部分を画像に差し替える設定(imageオプション併用必須)。  
+    ※インジケータのみ対象。  
+  * selectcolor  
+    インジケータオン時の色設定。  
+  * インジケータの状態管理  
+    * indicatoron  
+      インジケータ表示有無設定。  
+      デフォルト値1(0非表示)。  
+      チェックボタンと同じ機能。  
+    * value  
+      ラジオボタン選択時に、variableに紐付けた変数に代入する値の設定。  
+      デフォルト値1。  
+    * variable  
+      ラジオボタンが選択されたときに紐付ける変数の設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmenu"></a>
+#### メニューウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Menu.pod>  
+※勘違いしていたが、メニューウィジェットに、メニューボタンウィジェットがある。  
+様式：
+`$mainWindow->Menu( オプションなど )->packなど;`  
+
+項目を一覧にまとめたウィジェット群であり、1項目1行の間隔で積み上げる。  
+言語化するのは辛いが、プログラマーであり、パソコン使いであれば普通に理解している内容を作成できる。  
+また、作成できる種類は以下がある。  
+
+* 作成可能メニュー例）  
+  * アプリケーションの上段に、ファイル・編集・ヘルプなどの各メニュー作成が可能。  
+  * 右クリックからメニューを表示し、その中に利用可能な項目一覧を作成できる。  
+
+メニューに表示する各項目には、関数ポインタを紐付けられる。  
+
+今までジオメトリマネージャを使ってきたが、今回のメニューには付けられない。  
+その代わりに、postと呼ばれるメソッドを使う。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "メニューウィジェット(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '空';
+
+	# 以下、ウィジェット生成。
+		# メニュー。
+	my $menu = $mw->Menu();
+	$mw->configure(
+					-menu => $menu,
+				);
+		# メニューバの一覧。
+	$menu->add('cascade',
+				-label => decode('utf8', 'ファイル'),
+			);
+	$menu->add('cascade',
+				-label => decode('utf8', '編集'),
+			);
+		# 各メニューバ一覧の各項目に、さらに項目追加。
+	my $menuItem_File = $menu->Menu();
+	$menu->entryconfigure(decode('utf8', 'ファイル'),
+							-menu => $menuItem_File,
+						);
+	$menuItem_File->add('command',
+							-label => decode('utf8', '開く'),
+						);
+	$menuItem_File->add('separator');
+	$menuItem_File->add('cascade',
+							-label => decode('utf8', '印刷...'),
+						);
+	$menuItem_File->add('separator');
+	$menuItem_File->add('command',
+							-label => decode('utf8', '終了'),
+							-command => sub { exit; },
+						);
+
+	# カスケード
+	my $cas = $menuItem_File->Menu();
+	$menuItem_File->entryconfigure(decode('utf8', '印刷...'),
+									-menu => $cas,
+								);
+	$cas->add('command',
+						-label => decode('utf8', '設定'),
+				);
+	$cas->add('command',
+						-label => decode('utf8', '印刷'),
+				);
+
+		# 各メニューバ一覧の各項目に、さらに項目追加。
+	my $menuItem_Edit = $menu->Menu();
+	$menu->entryconfigure(decode('utf8', '編集'),
+							-menu => $menuItem_Edit,
+						);
+	$menuItem_Edit->add('command',
+							-label => decode('utf8', '戻る'),
+						);
+	$menuItem_Edit->add('command',
+							-label => decode('utf8', '進む'),
+						);
+	$menuItem_Edit->add('separator');
+	$menuItem_Edit->add('command',
+							-label => decode('utf8', '終了'),
+							-command => sub { exit; },
+						);
+
+	MainLoop;
+	say "終了。";
+}
+&widget();
+```
+
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmenuwidgetoption"></a>
+###### メニューウィジェット-オプション
+基本的には、[メニューボタンウィジェット](#practicaluseTkwidgetscompendiumnormalmenubutton)の[オプション](#practicaluseTkwidgetscompendiumnormalmenubuttonoption)と同じだが、違う箇所ももちろんある。  
+その相違をここでまとめる。  
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * postCommand  
+  * selectColor  
+  * tearOff  
+  * tearOffCommand  
+  * title  
+  * type  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmenubutton"></a>
+##### メニューボタンウィジェット
+様式：
+`$mainWindow->Menubutton( オプションなど )->packなど;`  
+
+メニューボタンには、  
+　チェックボタンを付けられる。  
+　ラジオボタンを付けられる。  
+　子メニューを付けられる。
+特徴がある(それぞれ関数ポインタを付けられる・・・はず)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmenubuttonoption"></a>
+###### メニューボタンウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmenubuttonoptionbutton"></a>
+###### メニューボタンウィジェットのボタン-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmenuoption"></a>
+##### オプションメニューウィジェット
+様式：
+`example`  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmenuoptionoption"></a>
+###### オプションメニューウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormallabel"></a>
+#### ラベルウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Label.pod>  
+様式：
+`$mainWindow->Label( オプションなど )->packなど;`  
+
+一般的には、他のウィジェトヘの説明促し用に使う。  
+そのため、見かけをフラットにしたボタンウィジェットに似てはいるが、フォーカスが移ることも無ければ、クリックしたところで動きがあるわけでもない。  
+何もせず、ただただ文字列もしくは画像を表示するだけに留めるウィジェットである。  
+
+さらに具体的な何も出来なさを説明する。  
+
+* できないこと一覧。  
+  * 強調表示枠なし(任意付け可)
+    highlightXXX
+  * フォーカス移動なし
+    takefocus
+  * 具体的なオプション無し一覧。  
+    * state
+      状態設定  
+      disabledforeground(状態無効時用設定)  
+    * command
+      関数ポインタ呼び出し。  
+    * マウスオーバ設定
+      activeforeground
+      activebackground  
+
+以下、プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "ラベルウィジェット(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $check = $mw->Label(
+			-text => decode('utf8', 'ラベルウィジェット'),
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+ラベルしか配置していないという・・・。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormallabeloption"></a>
+##### ラベルウィジェット-オプション
+ラベルウィジェットには独自のオプションがない。  
+むしろ、通常オプションすら一部ない。  
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+      ウィジェットへの表示文字列フォント設定。  
+    * wraplength
+      1行分の表示可能最大文字数の設定。  
+    * anchor
+      文字列の表示位置の指定設定。  
+      デフォルト値center。  
+    * justify
+      段落書式属性設定。  
+      デフォルト値center。  
+    * padx
+      ウィジェット内の左右に余白を設ける設定。  
+    * pady
+      ウィジェット内の上下に余白を設ける設定。  
+    * text
+      通常のテキスト表示設定。  
+    * textvariable
+      再描画用テキスト表示設定。  
+    * underline
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
+      デフォルト値-1(無効)。  
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * bitmap
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+    * relief
+      ウィジェット枠の種類設定。  
+      デフォルト値flat。  
+    * borderwidth
+      ウィジェット枠の太さ設定。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での高さ設定  
+    * width
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
+    * foreground
+      表示テキストの色設定。  
+    * background
+      ウィジェットの背景色設定。  
+    * highlightthickness
+      ウィジェット枠の強調表示用太さ設定。  
+      デフォルト値0(太さなし)。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカス有)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカス無)。  
+    * activeforeground
+      項目なし。  
+    * activebackground
+      項目なし。  
+    * disabledforeground
+      項目なし。  
+    * state
+      項目なし。  
+    * takefocus
+      フォーカス所持可否設定。  
+      デフォルト値0(フォーカスなし)。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalentry"></a>
+#### エントリウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Entry.pod>  
+様式：
+`$mainWindow->Entry( オプションなど )->packなど;`  
+
+キーボードから入力受け付け用ウィジェットのひとつ。  
+そして、入力後に、ボタン押下を起爆剤として入力後の文字列などを処理する。  
+入力できない文字が無いため、処理内容で文字列内容を捌く必要が出てくる。  
+入力中を検知して処理することもできるが、その対処は莫大な労力になるため、おすすめしない。  
+
+ボタンなどのクリックによって処理が走るウィジェットに比べれば複雑な処理が要求される。  
+しかし、テキストウィジェットやキャンバスウィジェットよりは単純でもある。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "エントリ(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '空';
+
+	# 以下、ウィジェット生成。
+		# エントリウィジェット。
+	my $entry = $mw->Entry(
+					-takefocus => 1,
+					-justify => 'right',	# 入力文字列を右揃え。
+			)->pack();
+
+		# ボタン。
+	my $button = $mw->Button(
+				-textvariable => \$textButton,
+				-command => sub {
+								my $string = $entry->get();
+								$output = $string;
+							},
+			)->pack();
+
+		# ラベル(エントリへの入力文字列をボタン押下によりここに表示する)。
+	$output = decode('utf8', $output);
+	my $label = $mw->Label(
+			-textvariable => \$output,
+		)->pack();
+
+	MainLoop;
+	say "終了。";
+}
+&widget();
+```
+残念なのは、日本語入力できないこと。  
+[Go言語](https://go.dev)の[fyne](https://github.com/fyne-io/fyne)と同等のゴミ・・・もとい、ゴミ・・・もとい・・・役立たず。  
+私が理解していないだけだろうけど。  
+
+* メソッド一覧。  
+  * get()  
+    textvariableオプションと同じだが、今回の場合は、必ず取得できる。  
+  * insert()  
+    文字列の挿入。  
+    以下、その添え字の指定(第1引数に指定)。  
+    * n(任意の整数)  
+    * insert  
+    * sel.first  
+    * sel.last  
+    * end  
+    * anchor  
+    * @x  
+  * delete  
+  * icursor  
+  * index  
+  * scanMark  
+  * scanDragto  
+  * selectionAdjust  
+  * selectionClear  
+  * selectionFrom  
+  * selectionPresent  
+  * selectionRange  
+  * selectionTo  
+  * xview  
+  * xviewMoveto  
+  * xviewScroll  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalentryoption"></a>
+##### エントリウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+      ウィジェットへの表示文字列フォント設定。  
+    * wraplength
+      項目なし。  
+    * anchor
+      項目なし。  
+    * justify
+      段落書式属性設定。  
+      デフォルト値left。  
+    * padx
+      項目なし。  
+    * pady
+      項目なし。  
+    * text
+      項目なし。  
+    * textvariable
+      再描画用テキスト表示設定。  
+    * underline
+      項目なし。  
+    * image
+      項目なし。  
+    * bitmap
+      項目なし。  
+    * relief
+      ウィジェット枠の種類設定。  
+      デフォルト値sunken。  
+    * borderwidth
+      ウィジェット枠の太さ設定。  
+      デフォルト値2。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      項目なし。  
+    * width
+      文字列の場合は文字単位での幅設定  
+    * foreground
+      表示テキストの色設定。  
+    * background
+      ウィジェットの背景色設定。  
+    * highlightthickness
+      ウィジェット枠の強調表示用太さ設定。  
+      デフォルト値2。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
+    * activeforeground
+      項目なし。  
+    * activebackground
+      項目なし。  
+    * disabledforeground
+      項目なし。  
+    * state
+      反応状態の設定(押下可能かどうかを決める)。  
+      デフォルト値normal。  
+    * takefocus
+      フォーカス所持可否設定。  
+      デフォルト値undef。  
+  * exportselection  
+    真の場合、選択文字列がウィンドウシステムのクリップボードに書き出す。  
+    デフォルト値1。  
+  * insertbackground  
+    入力カーソルの色設定。  
+  * insertborderwidth  
+    入力カーソル枠の太さ設定。  
+  * insertwidth  
+    入力カーソル幅の設定。  
+    デフォルト値2。  
+  * insertontime  
+    入力カーソル点滅時の点時間設定。  
+  * insertofftime  
+    入力カーソル点滅時の滅時間設定。  
+  * selectforeground  
+    選択テキストの色設定。  
+  * selectbackground  
+    選択テキストの背景色設定。  
+  * selectborderwidth  
+    強調表示枠の太さ設定。  
+  * show  
+    入力文字に置き換える文字設定。  
+  * xscrollcommand  
+    左右へのスクロール時に呼び出す関数ポインタ設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalscrolled"></a>
+#### スクロールバーウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Scrolled.pod>  
+<https://metacpan.org/dist/Tk/view/pod/Scrollbar.pod>  
+様式：
+`$mainWindow->Scrolled(ウィジェット, -scrollbars => 座標位置, オプションなど );`  
+※使う場合、最初に**pack**しておくこと(そうしなければ他のウィジェットに隠れてしまい、動かせなくなる)。  
+
+本ウィジェットは、ウィジェットの内容を一度に表示できない場合に用いられる。  
+水平方向もしくは垂直方向に動かしながら表示できる。  
+
+写真(スクリーンショット)を掲載することが出来ないため、図で示す。  
+```text
+←-----|-----→
+```
+
+* 図の説明(もどき)  
+  * 矢印(**←→**)になっている部分が矢印を表す。  
+  * 横棒線(**-**)がトラフ(trough)と言われる窪んだ部分を表す。  
+  * 縦棒線(**|**)がスライダを表し、これをトラフ部分内で移動させる。  
+
+矢印かスライダを用いてスクロールするのだが、移動距離はウィジェットに依存する。  
+
+* 設置可能なウィジェット。  
+  ※これ以外にもあることだろう。  
+  * [テキストウィジェット](#practicaluseTkwidgetscompendiumnormaltext)  
+  * [リストボックスウィジェット](#practicaluseTkwidgetscompendiumnormallistbox)  
+  * [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)  
+  * [エントリ](#practicaluseTkwidgetscompendiumnormalentry)  
+  * [タイルフレームロール](#practicaluseTkwidgetscompendiumnormaltiler)  
+  * [階層構造](#practicaluseTkwidgetscompendiumnormalhierarchicalstructure)の列リストツリー  
+  * ghostview  
+    これだけが唯一把握できていない。  
+
+* 設置可能な場所。  
+  ※組み合わせ可能(2種類のみ)。  
+  　また、上下のどちらかを指定する場合は、先に宣言すること(`se`・`nw`など)。逆は不可(~~`es`~~・~~`wn`~~)。  
+  ※スクロールが必要な時にスクロールバーを表示する場合は、先頭に`o`をつける(`os`・`oe`・`ose`・`soe`・`osoe`など)。  
+  　スクロールバーウィジェットの場合の表示有無切り替えは、方法不明。  
+  * 右辺  
+    一般的。  
+    Scrolledメソッド(`scrollbars`)：`e`  
+  * 下辺  
+    一般的。  
+    Scrolledメソッド(`scrollbars`)：`s`  
+  * 左辺  
+    Scrolledメソッド(`scrollbars`)：`w`  
+  * 上辺  
+    Scrolledメソッド(`scrollbars`)：`n`  
+
+
+プログラム例は、[キャンバスウィジェット(Scrolledメソッド)](#practicaluseTkwidgetscompendiumnormalcanvas)・[~~テキストウィジェット~~](#practicaluseTkwidgetscompendiumnormaltext)・[タイルフレームロールウィジェット(Scrolledメソッド)](#practicaluseTkwidgetscompendiumnormaltiler)・[笊リストウィジェット(Scrolledメソッド)](#practicaluseTkwidgetscompendiumnormaltlist)に今回のウィジェットを利用している。  
+
+以下、[読み専用テキストウィジェット](#practicaluseTkwidgetscompendiumnormalrotext)を土台とした簡易版(スクロールバーメソッド)プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::ROText;
+use Cwd;
+use utf8;	←☆扱いが難しい。
+
+sub widget() {
+	my $currentDir = getcwd();
+	my $mw = MainWindow->new();
+	$mw->title("読み取り専用テキストウィジェットにスクロールバーメソッド追加(usePack)");
+
+	# 以下、ウィジェット生成。
+	my @files = glob "$currentDir/*md";
+	my $scroll = $mw->Scrolled( 'ROText',	# スクロールバーに読み取り専用テキストウィジェットを採用。
+						-scrollbars => 'e',	# 右辺に垂直方向のスクロールバーをつける。
+					)->pack(
+						-fill => 'both',	←☆(ROTextウィジェットを外側のウィンドウに対して)x,y方向に広げる。
+						-expand => 1,	←☆(ROTextウィジェットを外側のウィンドウに対して)空き領域まで広げる。
+					);
+	$scroll->Subwidget('yscrollbar')->configure(	# 個別設定は、複合ウィジェットとして扱う。
+					-jump => 1,	# スクロールバー移動後に描写する(正確には、マウスでスライダ移動後にマウスを離した直後に描写する)
+								#	デフォルトは0で、移動中も常に描写する。
+					-relief => 'groove',	# ウィジェットの枠変更。
+					-troughcolor => 'green',	# トラフの色変更(片方だけの変更は無理なようだ)。
+					#-command => [\&commandFunc, ],
+					#失敗(エラー)-command => ['yview' => $commandFunc, ],	# スクロールバークリック時の動作設定。
+					-command => [\&commandFunc, 'hoge',],
+				);
+	open my $filefh, '<:utf8', $files[0] or die "$files[0]のファイルオープン失敗($!)";
+	while( <$filefh> ) {
+		chomp;
+		$scroll->insert('end', $_ . "\n");	←☆読み取り専用テキストウィジェットに文字列を末尾から押し込む。
+	}
+	close $filefh;
+
+	MainLoop;
+}
+&widget();
+
+sub commandFunc() {
+	# 関数内でスクロールさせる処理が必須になる(やり方が不明なため、スクロールと連動させることができない)。
+	#say "arg：@_";	# arg：test scroll 1 pages	←☆wideキャラクタは、カレントディレクトリに日本語名をつけているのが原因だ。
+	my ($onearg, $move, $tmp, ) = @_;
+	say "rotext：$onearg";	# hoge
+	say "textbox：$move";	# moveto
+	say "tmp：$tmp";	# 0.355872	←☆移動量？移動地点？
+}
+```
+スクロールバーメソッド利用は、簡単に実装できる(その分、複雑な挙動制御はできない)。  
+※コールバックの使い方が分からない。  
+
+以下、[読み専用テキストウィジェット](#practicaluseTkwidgetscompendiumnormalrotext)を土台とした複雑版(スクロールバーウィジェットの)プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::ROText;
+use Cwd;
+use utf8;	←☆扱いが難しい。
+
+sub widget() {
+	my $currentDir = getcwd();
+	my $mw = MainWindow->new();
+	$mw->title("読み取り専用テキストウィジェットにスクロールバーウィジェット追加(usePack)");
+
+	# 以下、ウィジェット生成。
+	my @files = glob "$currentDir/*md";
+	my $yscrollbar = $mw->Scrollbar(	# 垂直スクロールバーウィジェットの生成(スクロールバーのメソッドとは違う)。
+				)->pack(
+					-side => 'right',	# 右側に配置。
+					-fill => 'both',
+				);
+	my $readonlytext = $mw->ROText(
+				-yscrollcommand => ['set' => $yscrollbar],	# スクロールバーとの連動用オプション。
+			)->pack(
+					-fill => 'both',	←☆(ROTextウィジェットを外側のウィンドウに対して)x,y方向に広げる。
+					-expand => 1,	←☆(ROTextウィジェットを外側のウィンドウに対して)空き領域まで広げる。
+				);
+	$yscrollbar->configure(
+					-activebackground => 'red',	# トラフ・矢印のマウスオーバ時に色変更。
+					-activerelief => 'solid',	# マウスオーバ時にレリーフを変更。
+					-borderwidth => 10,	# 辺の太さ変更。
+					-command => ['yview' => $readonlytext],	# スクロールバークリック時の動作設定。
+				);
+	#$yscrollbar->pack(	←☆宣言時ではなく、後から設定することも可能(どちらも設定しない場合、有らぬところに作られる)。
+	#				-side => 'right',
+	#				-fill => 'both',
+	#			);
+
+	open my $filefh, '<:utf8', $files[0] or die "$files[0]のファイルオープン失敗($!)";
+	while( <$filefh> ) {
+		chomp;
+		$readonlytext->insert('end', $_ . "\n");	←☆読み取り専用テキストウィジェットに文字列を末尾から押し込む。
+	}
+	close $filefh;
+
+	MainLoop;
+}
+&widget();
+```
+※コールバックの使い方が分からない。  
+
+TODO: コールバックでのスクロールバー移動を調べる。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalscrolledoption"></a>
+##### スクロールバーウィジェット-オプション
+[Scrolled](https://metacpan.org/dist/Tk/view/pod/Scrolled.pod)メソッドは、[Scrollbar](https://metacpan.org/dist/Tk/view/pod/Scrollbar.pod)とオプションが異なるため、実装時には気をつけること。  
+[うぶんちゅ](https://manpages.ubuntu.com/manpages/trusty/man3/Tk::Scrollbar.3pm.html)も記載内容は同じようだ。  
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font  
+    * wraplength  
+    * anchor  
+    * justify  
+    * padx  
+    * pady  
+    * text  
+    * textvariable  
+    * underline  
+    * image  
+    * bitmap  
+    * relief  
+      ウィジェット枠の種類設定。  
+    * borderwidth  
+      ウィジェット枠の太さ設定。  
+    * highlightthickness  
+      ウィジェット枠の強調表示用太さ設定。  
+    * cursor  
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height  
+    * width  
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
+    * foreground  
+    * background  
+      ウィジェットの背景色設定。  
+    * highlightcolor  
+      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
+    * highlightbackground  
+      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
+    * activeforeground  
+    * activebackground  
+      マウスオーバー用背景色設定。  
+    * disabledforeground  
+    * state  
+    * takefocus  
+      フォーカス所持可否設定。  
+  * activerelief  
+  * command  
+  * elementborderwidth  
+  * jump  
+  * orient  
+  * repeatdelay  
+  * repeatinterval  
+  * troughcolor  
+
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvas"></a>
+#### キャンバスウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Canvas.pod>  
+様式：
+`$mainWindow->Canvas( オプションなど )->packなど;`  
+`$mainWindow->Scrolled('Canvas', オプションなど )->packなど;`  
+
+画家用に用意されたウィジェットのようだが、キャンバスの大きさは端末性能に依存する。  
+(画家では対応できない大きさ・・・画家に限らないだろうけど)。  
+そのため、理由がない場合は、[スクロールウィジェット](#practicaluseTkwidgetscompendiumnormalscrolled)からの生成をするのがいい。  
+そして、その場合は、[バインディング](#practicaluseTkwidgetscompendiumnormalcanvasbind)方法に一手間かかる。  
+他にもキャンバスの[拡大縮小](#practicaluseTkwidgetscompendiumnormalcanvasexpansionshrink)は気をつける必要がある。  
+
+キャンバス内部に作成する部品類には、円弧・ビットマップ・イメージ・線・矩形・楕円・多角形・文字列があり、これらを[図形](#practicaluseTkwidgetscompendiumnormalcanvasfigurecontent)と称する。  
+個々の図形のIDを用いて細かい指定をすることが可能になる(いわゆる、図形ID)。  
+そのIDを個別に取得するには、
+`my $id = $canvas->selectItem();`
+を使う(フォーカスを当てている必要がある？)。  
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurecontent"></a>
+* 図形一覧  
+  キャンバスに、以下の図形を利用(生成)する(生成名は、**createXXX**となる)。  
+  * [円弧(arc)](#practicaluseTkwidgetscompendiumnormalcanvasfigurearc)  
+  * [ビットマップ(bitmap)](#practicaluseTkwidgetscompendiumnormalcanvasfigurebitmap)  
+  * [イメージ(image)](#practicaluseTkwidgetscompendiumnormalcanvasfigureimage)  
+  * [線(line)](#practicaluseTkwidgetscompendiumnormalcanvasfigureline)  
+  * [矩形・長方形(rectangle)](#practicaluseTkwidgetscompendiumnormalcanvasfigurerectangle)  
+  * [楕円(oval)](#practicaluseTkwidgetscompendiumnormalcanvasfigureoval)  
+  * [多角形(polygon)](#practicaluseTkwidgetscompendiumnormalcanvasfigurepolygon)  
+  * [文字列(text)](#practicaluseTkwidgetscompendiumnormalcanvasfiguretext)  
+  * [ウィンドウ(window)](#practicaluseTkwidgetscompendiumnormalcanvasfigurewindow)  
+
+* キャンバスへの造詣(ゾウケイ)を深める。  
+  * [キャンバスへのウィジェット追加](#practicaluseTkwidgetscompendiumnormalcanvaswidgetinsert)  
+  * [キャンバスウィジェット設定](#practicaluseTkwidgetscompendiumnormalcanvaswidgetoption)  
+  * [キャンバスウィジェットの図形設定](#practicaluseTkwidgetscompendiumnormalcanvaswidgetitemoption)  
+  * [タグ](#practicaluseTkwidgetscompendiumnormalcanvastag)  
+  * [バウンディングボックスの座標取得](#practicaluseTkwidgetscompendiumnormalcanvasbboxget)  
+  * [座標変換](#practicaluseTkwidgetscompendiumnormalcanvascoordinatetrans)  
+  * [図形の型判定](#practicaluseTkwidgetscompendiumnormalcanvasitemtypejudgment)  
+  * [図形移動](#practicaluseTkwidgetscompendiumnormalcanvasitemmove)  
+  * [図形表示順序](#practicaluseTkwidgetscompendiumnormalcanvasitemorderdisplay)  
+  * [図形削除](#practicaluseTkwidgetscompendiumnormalcanvasitemdel)  
+  * [入力フォーカス設定](#practicaluseTkwidgetscompendiumnormalcanvasiteminputfocus)  
+  * [キャンバスのポストスクリプト出力](#practicaluseTkwidgetscompendiumnormalcanvaspostscript)  
+  * [キャンバスの拡大縮小](#practicaluseTkwidgetscompendiumnormalcanvasexpansionshrink)  
+  * [走査](#practicaluseTkwidgetscompendiumnormalcanvasscanning)  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	$canvas->createLine(
+			10, 20, 170, 190,
+			-arrow => 'last',	# 終点に矢印を付ける(今回の描写では、左上から右下に向かっているように見える)。
+		);
+	MainLoop;
+}
+&widget();
+```
+※今回の例は線図形のみ。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvascoordinate"></a>
+##### キャンバスウィジェット-座標
+キャンバスの座標は、左上が(0, 0)の起点になる。  
+x座標の場合は、右に大きくなる場合は正値を使い、左に大きくなる場合は負値を使う。  
+y座標の場合は、下に移動することになるため、負値を使うことになる。  
+
+また、座標の移動[単位](#practicaluseTksummarydenomination)を指定することもできる。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasscroll"></a>
+##### キャンバスウィジェット-スクロール可能領域
+スクロール可能領域とは、ユーザの可視化可能領域のこと・・・ってこと？  
+設定をしない場合、キャンバス外にも移動が可能になる・・・ということ？  
+キャンバスを無限の大きさで使えるほど移動できるというということであり、作成した図形などの場所を行方不明になるほどの移動も可能になると言うこと？  
+
+見えていない場所に図形も作成できる。  
+そして、その図形を見るために、スクロール可能領域を広げる必要があると・・・。  
+その広げる方法は、bboxメソッドを使う。  
+`$canvas->configure( -scrollregion => [ $canvas->bbox("all") ]);`  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasbind"></a>
+##### キャンバスウィジェット-バインディング
+通常のbindメソッドでは不具合が発生する可能性がある。  
+そのため、**Tk::bind**を明示的に呼び出し、使う必要がある(古い呼び出し方法)。  
+`$canvas->Tk::bind("<Button-1>", sub { print "bind\n"; });`  
+また、Tk::bindの代わりに、**SUPER::bind**を使うこともできる。  
+現在(Tk8.0)のバインディングでは、**canvasBind**を使う必要がある。  
+
+そして、キャンバスウィジェットからではなく、スクロールウィジェットからキャンバスを生成した場合は、**Subwidget**メソッドをかます必要がある。  
+```perl
+$canvas = $mainWindow->Scrolled("Canvas");
+$realCanvas = $canvas->Subwidget("canvas");
+$realCanvas->canvasBind("<Button-1>", sub { print "bind\n"; });
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasoption"></a>
+##### キャンバスウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+      項目なし。  
+    * wraplength
+      項目なし。  
+    * anchor
+      項目なし。  
+    * justify
+      項目なし。  
+    * padx
+      項目なし。  
+    * pady
+      項目なし。  
+    * text
+      項目なし。  
+    * textvariable
+      項目なし。  
+    * underline
+      項目なし。  
+    * image
+      項目なし。  
+    * bitmap
+      項目なし。  
+    * relief
+      ウィジェット枠の種類設定。  
+      デフォルト値flat。  
+    * borderwidth
+      ウィジェット枠の太さ設定。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      キャンバスの高さ設定  
+    * width
+      キャンバスの幅設定  
+    * foreground
+      項目なし。  
+    * background
+      ウィジェットの背景色設定。  
+    * highlightthickness
+      ウィジェット枠の強調表示用太さ設定。  
+      デフォルト値2。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカス有)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカス無)。  
+    * activeforeground
+      項目なし。  
+    * activebackground
+      項目なし。  
+    * disabledforeground
+      項目なし。  
+    * state
+      項目なし。  
+    * takefocus
+      フォーカス所持可否設定。  
+      デフォルト値undef。  
+  * closeenough  
+    カーソルが図形内部への干渉判定に対する最大距離設定。  
+  * confine  
+    設定値が1の場合、キャンバスの表示可能領域は**-scrollregion**指定の領域に制限される。  
+    デフォルト値1。  
+  * insertbackground  
+    文字列入力カーソルの背後領域の色設定。  
+  * insertborderwidth  
+    入力カーソル枠の太さ設定。  
+  * insertontime  
+    入力カーソル点滅時の点時間設定。  
+  * insertofftime  
+    入力カーソル点滅時の滅時間設定。  
+  * insertwidth  
+    入力カーソル幅の設定。  
+  * scrollregion  
+    ユーザによるスクロール可能領域設定。  
+  * selectborderwidth  
+    選択領域枠の太さ設定。  
+  * selectforeground  
+    選択文字列の色設定。  
+  * selectbackground  
+  * 選択文字列の背景色設定。  
+  * xscrollcommand  
+    水平方向へのスクロール時に呼ばれる関数ポインタ設定。  
+  * xscrollincrement  
+    水平方向の矢印クリック時のキャンバス移動距離設定。  
+  * yscrollcommand  
+    垂直方向へのスクロール時に呼ばれる関数ポインタ設定。  
+  * yscrollincrement
+    垂直方向の矢印クリック時のキャンバス移動距離設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurearc"></a>
+##### キャンバスウィジェット-図形-円弧
+図形生成様式：
+`$itemId = $canvas->createArc(x1, y1, x2, y2, オプション)`  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * extent  
+    円弧の長さを角度で指定する。  
+    デフォルト値90°。  
+  * fill  
+    指定色の塗りつぶし設定。  
+    デフォルト値塗りつぶし色無し。  
+  * outline  
+    円弧の輪郭線色変更設定。  
+    デフォルト値黒色。  
+  * outlinestipple  
+    輪郭線をビットマップにするための設定。  
+    デフォルト値実線。  
+  * start  
+    開始点の指定設定。  
+    デフォルト値3時の位置(0°)。  
+  * stipple  
+    指定ビットマップの塗りつぶし設定。  
+    fillオプションの指定必須。  
+  * style  
+    円弧の描画方式設定。  
+    デフォルト値pieslice。  
+  * tags  
+    タグ名の割り当て設定。  
+  * width  
+    輪郭線の太さ設定。  
+    デフォルト値1。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurebitmap"></a>
+##### キャンバスウィジェット-図形-ビットマップ
+図形生成様式：
+`$itemId = $canvas->createBitmap( x, y, -bitmap => ビットマップ画像 ,オプション, );`  
+
+ビットマップ表示用メソッド。  
+**-bitmap**オプションは任意だが、付けない場合何も表示されないため、何のために生成したのか分からなくなるだろう。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * anchor  
+    辺の中心もしくは中央を指定xy座標に配置する。  
+    デフォルト値center。  
+  * bitmap  
+    組み込みビットマップもしくは自前のビットマップを指定する。  
+  * foreground  
+    ピクセル値が1の場所で使用される前景色の設定。  
+    デフォルト値黒色。  
+  * background  
+    ピクセル値が0の場所で使用される背景色の設定。  
+    デフォルト値透明。  
+  * tags  
+    タグ名の割り当て設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigureimage"></a>
+##### キャンバスウィジェット-図形-イメージ
+図形生成様式：
+`$itemId = $canvas->createImage(x, y, -image => イメージ画像, オプション, );`  
+
+ビットマップと同じようにイメージ画像を利用することができる。  
+**-image**オプションを付けない場合も何も表示されない挙動は同じ。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * image  
+    イメージ画像のリファレンスを指定する([共通オプション参照](#practicaluseTkwidgetscompendiumnormalbuttonoptionimage))。  
+  * anchor  
+    辺の中心もしくは中央を指定xy座標に配置する。  
+    デフォルト値center。  
+  * tags  
+    タグ名の割り当て設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigureline"></a>
+##### キャンバスウィジェット-図形-線
+図形生成様式：
+`$itemId = $canvas->createLine(x1, y1, x2, y2, オプション, );`  
+
+1本の線ではなく、複数の線から成り立っているようだが、よく分からない。  
+todo:
+調べる。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * arrow  
+    線の片方もしくは両方を矢印にできる設定。  
+    デフォルト値none。  
+  * arrowshape  
+    **arrow**オプションで表示する矢印の大きさ設定。  
+  * capstyle  
+    線の両端の姿変更設定。  
+    デフォルト値butt。  
+  * joinstyle  
+    線分どうしの結合部分の形状設定。  
+    デフォルト値miter。  
+  * fill  
+    色設定。  
+    デフォルト値黒色。  
+  * smooth  
+    値が1の場合、ベジェスプラインを用いた指定線を曲線として描画する設定。  
+    デフォルト値0。  
+  * splinesteps  
+    **smooth**オプション利用時の曲線をなめらかにする設定。  
+  * stipple  
+    線にビットマップを用いる設定(線が太いほど視認性は上がる)。  
+  * width  
+    線を太くする設定。  
+    デフォルト値1ピクセル。  
+  * tags  
+    タグ名の割り当て設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurerectangle"></a>
+##### キャンバスウィジェット-図形-矩形(長方形)
+図形生成様式：
+`$itemId = $canvas->createRectangle(x1, y1, x2, y2, オプション, );`  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * fill  
+    指定色の塗りつぶし設定。  
+    デフォルト値塗りつぶし色無し。  
+  * outline  
+    円弧の輪郭線色変更設定。  
+    デフォルト値黒色。  
+  * stipple  
+    線にビットマップを用いる設定(線が太いほど視認性は上がる)。  
+  * width  
+    線を太くする設定。  
+    デフォルト値1ピクセル。  
+  * tags  
+    タグ名の割り当て設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigureoval"></a>
+##### キャンバスウィジェット-図形-楕円
+図形生成様式：
+`$itemId = $canvas->createOval(x1, y1, x2, y2, オプション, );`  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * fill  
+    指定色の塗りつぶし設定。  
+    デフォルト値塗りつぶし色無し。  
+  * outline  
+    円弧の輪郭線色変更設定。  
+    デフォルト値黒色。  
+  * stipple  
+    線にビットマップを用いる設定(線が太いほど視認性は上がる)。  
+  * width  
+    線を太くする設定。  
+    デフォルト値1ピクセル。  
+  * tags  
+    タグ名の割り当て設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurepolygon"></a>
+##### キャンバスウィジェット-図形-多角形
+図形生成様式：
+`$itemId = $canvas->createPolygon(x1, y1, x2, y2, x3, y3, オプション, );`  
+
+createLineと同じだが、最初と最後の点を結び、枠になっていることが必要条件になる。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * fill  
+    指定色の塗りつぶし設定。  
+    デフォルト値黒色。  
+  * outline  
+    円弧の輪郭線色変更設定。  
+    デフォルト値黒色。  
+  * smooth  
+    値が1の場合、ベジェスプラインを用いた指定線を曲線として描画する設定。  
+    デフォルト値0。  
+  * splinesteps  
+    **smooth**オプション利用時の曲線をなめらかにする設定。  
+  * stipple  
+    線にビットマップを用いる設定(線が太いほど視認性は上がる)。  
+  * width  
+    線を太くする設定。  
+    デフォルト値1ピクセル。  
+  * tags  
+    タグ名の割り当て設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfiguretext"></a>
+##### キャンバスウィジェット-図形-文字列
+図形生成様式：
+`$itemId = $canvas->createText(x, y, -text => 文字列, オプション, );`  
+
+文字列表示用のキャンバスメソッドになる。  
+**-text**オプションは任意だが、付けなければ何も表示されないため、必須として付ける(使う)必要がある。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * text  
+    通常のテキスト表示設定。  
+  * font  
+    ウィジェットへの表示文字列フォント設定。  
+  * fill  
+    文字色設定。  
+    デフォルト値黒色。  
+  * anchor  
+    辺の中心もしくは中央を指定xy座標に配置する。  
+    デフォルト値center。  
+  * justify
+    段落書式属性設定。  
+    デフォルト値left。  
+  * width  
+    個々の文字幅ではなく、1行に収める長さを設定する。  
+    デフォルト値0ピクセル。  
+  * stipple  
+    文字の代わりにビットマップを用いる設定(文字が隠れるだろう)。  
+  * tags  
+    タグ名の割り当て設定。  
+
+* 文字列の添え字  
+  * n(任意の整数)  
+  * insert  
+  * sel.first  
+  * sel.last  
+  * end  
+  * @x,y  
+
+* 文字の削除  
+  `$canvas->(tag/$itemId, 削除の開始位置, [削除の終了位置]);`  
+  終了位置を省略した場合、開始位置の文字だけを削除する。  
+
+* カーソル位置の設定。  
+  `$canvas->icursor(tag/$itemId, 位置 );`  
+
+* インデックス情報  
+  `$canvas->index(tag/$itemId, 添え字 );`  
+
+* 文字列の追加。  
+  `$canvas->insert(tag/$itemId, 添え字, 文字列 );`  
+
+* 文字列の選択。  
+  * 選択開始。  
+    `$canvas->selectFrom(tag/$itemId, 選択開始位置 );`  
+  * 選択終了。  
+    `$canvas->selectTo(tag/$itemId, 選択終了位置 );`  
+  * 選択範囲変更。  
+    `$canvas->selectAdjust(tag/$itemId, 添え字 );`  
+  * 選択解除。  
+    `$canvas->selectClear();`  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasiteminputfocus"></a>
+##### 入力フォーカス設定
+基本的に、入力フォーカスを持つことのできる図形に限り有効に働く。  
+そうでない場合、何も起こらない。  
+様式：
+`$canvas->focus( tag/$itemId );`  
+
+[文字列](#practicaluseTkwidgetscompendiumnormalcanvasfiguretext)図形以外は役に立たないはず。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurewindow"></a>
+##### キャンバスウィジェット-図形-ウィンドウ
+`$canvas->createWindow(〜);`  
+
+今回の説明は、[下記に譲る](#practicaluseTkwidgetscompendiumnormalcanvaswidgetinsert)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvaswidgetinsert"></a>
+##### キャンバスへのウィジェット追加
+キャンバスに、任意のウィジェットを追加できる。  
+そのためには、キャンバスにウィジェットを追加し、その追加結果を元にしてキャンバスに描く指示を出すことで、キャンバスへの描写が完成する。  
+
+以下、実際の手順例）
+```perl
+$button = $canvas->Button(
+			-text => "追加ボタン",
+			--command => sub { $mw->destroy },
+		-);	←☆ジオメトリマネージャへの追加はない。
+$itemId = $canvas->createWindow( x, y, -window => $button, );	←☆x,y座標を指定する。
+```
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * window  
+    キャンバスへの配置に必要なオプションになるため、必須。  
+  * anchor  
+    辺の中心もしくは中央を指定xy座標に配置する。  
+    デフォルト値center。  
+  * height
+    キャンバスの高さ設定  
+  * width
+    キャンバスの幅設定  
+  * tags  
+    タグ名の割り当て設定。  
+
+上記の作成を1行にまとめることもできる。  
+```perl
+$canvas->createWindow(
+			x,
+			y,
+			-window => $canvas->Button(
+					-text=>'ボタン',
+					-command=>sub{exit;}
+				)
+		);
+```
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvaswidgetoption"></a>
+##### キャンバスウィジェット設定
+[ウィジェットの共通設定](#practicaluseTkwidgetscompendiumnormalcommonconfig)にて、説明済み。  
+※実際は、説明していない(記述枠があるだけ)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvaswidgetitemoption"></a>
+##### キャンバスウィジェットの図形設定
+`my $itemOption = $canvas->itemcget(tag/$itemId, 取得したいオプション名);`  
+`$canvas->itemconfigure(tag/$itemId, 設定したいオプション名 => 設定値, );`  
+
+※オプション名を間違えないこと。  
+
+todo:
+プログラム例が必要。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastag"></a>
+##### タグ
+各図形アイテムにはタグを付けることができる。  
+そして、キャンバス自体も例外なく付けることができる。  
+なにより、キャンバスの場合は、特別に用意されたタグが存在する。  
+タグを付けることにより、複数の図形を一斉に設定変更可能になる。  
+
+* 特別なタグ名  
+  * current  
+    マウスオーバ時のもっとも上にある図形を指す。  
+    そのため、マウスポインタがキャンバス内の図形にない場合、もしくはキャンバスウィジェットから外れている場合は、このタグは存在しない。  
+  * all  
+    キャンバス内の全ての図形を指す。  
+
+* キャンバス用メソッド一覧。  
+  * [addtag](#practicaluseTkwidgetscompendiumnormalcanvastagadd)  
+    タグ追加。  
+  * [bind](#practicaluseTkwidgetscompendiumnormalcanvastagbind)  
+    タグを用いた各図形へのイベントシーケンスをバインドすることにより、コールバックを発生させる。  
+    今回のバインドは通常利用時と同じものを指している。  
+    本来のキャンバス用バインドは、[**canvasBind**](#practicaluseTkwidgetscompendiumnormalcanvasbind)を用いる。  
+  * [dtag](#practicaluseTkwidgetscompendiumnormalcanvastagdel)  
+    タグ削除。  
+  * [find](#practicaluseTkwidgetscompendiumnormalcanvastagfind)  
+    タグ検索。  
+  * [gettags](#practicaluseTkwidgetscompendiumnormalcanvastaggettags)  
+    特定図形のタグ取得。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastagadd"></a>
+###### タグの追加。
+図形へのタグ追加方法は複数存在する。  
+
+* addtagメソッドの引数。  
+  基本様式：(追加用タグ名, タグ付与条件, オプションなど, );  
+  * (追加用タグ名, 'all');  
+    キャンバス内にある全ての図形を対象とした特別なタグを用いて、タグを付与する。  
+    そして、このメソッド以降に追加される図形には、このタグは付かない(当たり前だが)。  
+  * (追加用タグ名, 'above', tag/$itemId);  
+    指定タグもしくは指定図形に新しいタグを付与する。  
+    指定タグに複数の図形が含まれる場合は、最後に見つかった(表示リストの先頭)図形に今回のタグを付ける。  
+    todo: よく分からないため、詳しく調べる必要がある(先頭？最後？)。  
+  * (追加用タグ名, 'below', tag/$itemId);  
+    指定タグもしくは指定図形に新しいタグを付与する。  
+    指定タグに複数の図形が含まれる場合は、最初に見つかった(表示リストの後尾)図形に今回のタグを付ける。  
+    todo: よく分からないため、詳しく調べる必要がある(最後？先頭？)。  
+  * (追加用タグ名, 'closest', x, y);  
+    指定座標に近い図形に新しいタグを付与する。  
+    複数ある場合は、最後に見つかった図形に今回のタグを付ける。  
+    todo: よく分からないため、詳しく調べる必要がある(最後？先頭？)。  
+  * (追加用タグ名, 'closest', x, y, 領域展開);  
+    上記の指定座標の範囲を広げる場合は、5番目の引数に半径(?)を指定する。  
+  * (追加用タグ名, 'closest', x, y, 領域展開, tag/$itemId);  
+    上記の指定座標の範囲を広げた状態及び図形指定には第6引数にタグか図形IDを指定する。  
+  * (追加用タグ名, 'enclosed', x1, y1, x2, y2);  
+    指定座標(x1<=x2 and y2<=y2)の範囲にきれいに収まっている図形に新しいタグを付与する(その範囲からはみ出していないこと)。  
+  * (追加用タグ名, 'overlapping', x1, y1, x2, y2);  
+    指定座標(x1<=x2 and y2<=y2)の範囲に掛かっている図形に新しいタグを付与する(その範囲に1ピクセルでも掛かっている図形が対象)。  
+  * (追加用タグ名, 'withtag', tag/$itemId);  
+    指定タグもしくは指定図形IDがある図形全てに新しいタグを付与する。  
+    この第2引数がよく使われる？  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $itemtype = $canvas->type( 'tagLine' );
+	say $itemtype;	# 空文字列(undef)	←☆タグが存在しないのが分かる。
+	my $arc = $canvas->createLine(
+			115, 125, 50, 30,
+			-tag => 'tagLine',	# タグ付け。
+		);
+	my $itemtype = $canvas->type( 'tagLine' );
+	say $itemtype;	# line	←☆タグ指定での型取得に成功した。
+	MainLoop;
+}
+&widget();
+```
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastagbind"></a>
+###### タグから図形へのバインド設定。
+様式：
+`$canvas->bind(tag/$itemId, シーケンス, コマンド);`  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createOval(	# 楕円
+			150, 150, 230, 80,
+			-tag => 'itemTag',	# このタグを今回使う。
+			-outline => 'red',	# 線の色を赤にする。
+			-width => 40,		# 線の太さを40ピクセルにする。
+		);
+	$canvas->bind(	←☆これ。
+			'itemTag',	←☆タグ指定。
+			'<Enter>',	# マウスオーバ時に動く。
+			sub {
+				$canvas->itemconfigure(
+						'itemTag',	# このタグが付いている図形に対して変更する。
+						#-width => 10,	# 線の太さを変更する。	←☆この設定を有効化した場合、XQuartzが固まる。
+						-outline => 'black',
+					),
+			},
+		);
+	$canvas->bind(	←☆これ。
+			'itemTag',	←☆タグ指定。
+			'<Leave>',	# マウスオーバから外れたときに動く。
+			sub {
+				$canvas->itemconfigure(
+						'itemTag',	# このタグが付いている図形に対して変更する。
+						-width => 25,	# 線の太さを変更する。
+						-outline => 'blue',
+					),
+			},
+		);
+	MainLoop;
+}
+&widget();
+```
+todo:
+異常挙動を調べる。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastagfind"></a>
+###### タグの検索。
+タグ追加した方法が複数あるように、検索方法も複数ある。  
+
+* findメソッドの引数。  
+  基本様式：(タグ検索条件, オプションなど, );  
+  * ('all');  
+    キャンバス内にある全ての図形を対象とした特別なタグを用いて、タグを検索する。  
+  * ('above', tag/$itemId);  
+    指定タグもしくは指定図形のタグを検索する。  
+    指定タグに複数の図形が含まれる場合は、最後に見つかった(表示リストの先頭)図形のタグを検索する。  
+    todo: よく分からないため、詳しく調べる必要がある(先頭？最後？)。  
+  * ('below', tag/$itemId);  
+    指定タグもしくは指定図形のタグを検索する。  
+    指定タグに複数の図形が含まれる場合は、最初に見つかった(表示リストの後尾)図形のタグを検索する。  
+    todo: よく分からないため、詳しく調べる必要がある(最後？先頭？)。  
+  * ('closest', x, y);  
+    指定座標に近い図形のタグを検索する。  
+    複数ある場合は、最後に見つかった図形のタグを検索する。  
+    todo: よく分からないため、詳しく調べる必要がある(最後？先頭？)。  
+  * ('closest', x, y, 領域展開);  
+    上記の指定座標の範囲を広げる場合は、5番目の引数に半径(?)を指定する。  
+  * ('closest', x, y, 領域展開, tag/$itemId);  
+    上記の指定座標の範囲を広げた状態及び図形指定には第6引数にタグか図形IDを指定する。  
+  * ('enclosed', x1, y1, x2, y2);  
+    指定座標(x1<=x2 and y2<=y2)の範囲にきれいに収まっている図形のタグを検索する(その範囲からはみ出していないこと)。  
+  * ('overlapping', x1, y1, x2, y2);  
+    指定座標(x1<=x2 and y2<=y2)の範囲に掛かっている図形のタグを検索する(その範囲に1ピクセルでも掛かっている図形が対象)。  
+  * ('withtag', tag/$itemId);  
+    指定タグもしくは指定図形IDがある図形全てに
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createPolygon(	# 多角形
+			130, 210, 70, 160, 240, 90,
+			-tag => 'itemTag',
+		);
+	my @tagfind = $canvas->find('all');
+	say "@tagfind";	# 1	←☆タグの検索結果が1って何？
+	MainLoop;
+}
+&widget();
+```
+todo:
+何を検索しているのかよく分からないため、再調査が必要。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastaggettags"></a>
+###### タグの取得。
+様式：
+`my @tags = $canvas->gettags( tag/$itemId );`  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(	# 矩形	←☆四角形のことだよね。
+			80, 110, 200, 30,
+			-tag => 'itemTag',
+		);
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# itemTag
+	MainLoop;
+}
+&widget();
+```
+よくよく考えたらタグの名前を知ったところでどうしようもないよね。  
+タグの名前を知ることができるのであれば、その図形を特定する方法を既に知っていると言うことに思うのだが？  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastagdel"></a>
+##### タグ削除
+タグの削除もしくは、一部のタグの削除を行う。  
+
+様式：
+`$canvas->dtag(タグ名);`  
+`$canvas->dtag(tag/$itemId, 削除したいタグ名);`  
+1つ目の削除方法は、タグそのものを削除する。  
+2つ目の削除方法は、図形に付いているタグの中から指定したタグだけを削除する。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(
+			80, 110, 200, 30,
+			-tag => 'itemTag',
+		);
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# itemTag	←☆これが消える。
+	$canvas->dtag($tags[0]);	←☆タグ削除実施。
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# 空文字列(undef)	←☆消えた。
+	MainLoop;
+}
+&widget();
+```
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasbboxget"></a>
+##### バウンディングボックスの座標取得
+[スクロール領域](#practicaluseTkwidgetscompendiumnormalcanvasscroll)の時と同じ。  
+今回は、引数にタグか図形IDを指定する(複数可)。  
+
+様式：
+`my ($x, $y, $width, $height) = $canvas->bbox( tag/$itemId );`  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(
+			80, 110, 200, 30,
+			-tag => 'itemTag',	# このタグを今回使う。
+		);
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# itemTag
+	my ($x, $y, $width, $height) = $canvas->bbox( $tags[0] );
+	say "x=>$x, y=>$y, width=>$width, height=>$height";	# x=>79, y=>29, width=>201, height=>111	←☆設定値と違うが？
+	MainLoop;
+}
+&widget();
+```
+todo:
+取得内容を調べる。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasitemtypejudgment"></a>
+##### 図形の型判定
+様式：
+`my $itemType = $canvas->type( tag/$itemId );`  
+
+型の判定には**type**メソッドを使う。  
+複数の図形を含む場合は、最初の図形の型のみが取得できる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $arc = $canvas->createArc(
+			# 円弧
+			30, 15, 130, 110,
+		);
+	my $itemtype = $canvas->type( $arc );	# 円弧の型取得により、円弧であることが分かる。
+	say $itemtype;	# arc
+	MainLoop;
+}
+&widget();
+```
+todo:
+使い道を調べたい。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvascoordinatetrans"></a>
+##### 座標変換
+todo:
+やり方を調べる。  
+オプションの意味も調べる。  
+
+`$x = $canvas->canvasx(座標x, オプション);`
+`$y = $canvas->canvasy(座標y, オプション);`
+
+ここで言う座標xyは、Ev('x')・Ev('y')らしい。  
+そして、これらは、関数の引数に指定する必要があるため、サブ関数で今回のメソッドを利用する必要があるだろう・・・きっと。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasitemmove"></a>
+##### 図形移動
+2種類の移動方法が存在する。  
+それぞれにメソッドが用意されている。  
+
+* 移動メソッド。  
+  * move(tag/$itemId, 座標x, 座標y )  
+    移動量を引数に指定する。  
+    座標x：指定量分xに向かって移動する。  
+    座標y：指定量分yに向かって移動する。  
+  * coords(tag/$itemId, 座標x1, 座標y1, [座標x2, 座標y2, ・・・] )  
+    移動先を引数に指定する(図形が複数の座標を持つ場合はそれに応じて引数が増えるようだ)。  
+    座標x：指定先xに向かって移動する。  
+    座標y：指定先yに向かって移動する。  
+    ※図形そのものの形・大きさ・場所を変更する。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(	# 四角形
+			80, 110, 200, 30,
+			-tag => 'itemTag',	# このタグを今回使う。
+		);
+	$canvas->bind(
+			'itemTag',
+			'<Enter>',	# マウスオーバ時に動く。
+			sub {
+				$canvas->move('itemTag', 3, 8);	# 現在地から右下方向に移動する。
+			},
+		);
+	MainLoop;
+}
+&widget();
+```
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasitemdel"></a>
+##### 図形削除
+様式：
+`$canvas->delete( tag/$itemId, ・・・, );`  
+
+図形アイテムの削除には、**delete**メソッドを用いる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $line = $canvas->createLine(
+			# 線
+			10, 20, 170, 190,
+			-arrow => 'last',
+		);
+	my $arc = $canvas->createArc(
+			# 円弧
+			30, 15, 130, 110,
+		);
+	$canvas->delete( $line );	# 線アイテムだけが消え、円弧アイテムは残った。
+	MainLoop;
+}
+&widget();
+```
+また、ここの引数には、複数指定が可能になっているため、削除対象外の図形を指定しないように気をつける必要がある。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasitemorderdisplay"></a>
+##### 図形表示順序の変更
+図形を追加するたびにリストに追加される。  
+作成順に追加されるため、見た目の図形は、上に重ねていくように見える。  
+その順序を変更するめそっどがある。  
+
+様式：
+`$canvas->raise( tag/$itemId, tag/$itemIdの直後に移動 );`
+`$canvas->lower( tag/$itemId, tag/$itemIdの直前に移動 );`
+
+検証方法を思いつかないため、作業後回し。  
+それとは別に、今回のメソッドは、個別にキャンバス追加した図形のみであり、[スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)ウィジェットから生成した場合は使えない。  
+※**subwidget**からキャンバスへのリファレンス生成することにより、使えるようにはなる。  
+
+todo:
+色々検証する。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvaspostscript"></a>
+##### キャンバスのポストスクリプト出力
+キャンバスのコピーを作成するのに使用するメソッドだが、ファイルに出力させることもできる。  
+
+様式：
+`my $postscript = $canvas->postscript( 設定したいオプション名 => 設定値, );`  
+
+ファイル出力する場合は、
+`$canvas->postscript( -file => 'canvas.prn' );`
+を行う。  
+
+todo:
+オプションなどを調べる。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasexpansionshrink"></a>
+##### キャンバスの拡大縮小
+キャンバスそのものを小さくしたり、大きくしたりできる。  
+
+様式：
+`$canvas->scale( tag/$itemId, 原点x座標, 原点y座標, 拡大率x, 拡大率y );`
+
+基本の原点xy座標は(0, 0)にしたままがいい。  
+要は、
+`$canvas->scale( tag/$itemId, 0, 0, 拡大率x, 拡大率y );`
+として、拡大率xyを変更した方が良い。  
+
+気をつけることは、キャンバスを小さくした状態を忘れ、図形を配置したとき、その図形が異様な大きさになっている可能性があること。  
+そのため、図形を配置するときは、拡大率を考慮した状態で配置した方が良いだろう。  
+
+todo:
+参考プログラムを作成すること。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasscanning"></a>
+##### 走査
+調べたが言葉の意味が分からない。  
+
+todo:
+実際にプログラムを作成して試した方が良いのだろう。  
+
+* 走査用メソッド  
+  * scanMark(x, y)  
+  * scanDragto(x, y)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormallistbox"></a>
+#### リストボックスウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Listbox.pod>  
+様式：
+`$mainWindow->Listbox( オプションなど )->packなど;`  
+
+多数の品目や項目などを一覧化した目録(1行に1品目(項目)を列挙)のこと。  
+1行もしくは複数を選択し、他の操作を行うことができる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "リストボックス(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '未選択';
+
+	# 以下、ウィジェット生成。
+		# リストボックス。
+	my $listbox = $mw->Listbox(
+				-height => 5,
+				-width => 10,
+				-background => 'white',
+			)->pack();
+	#
+	# 表示する項目定義。
+	my $strList = decode('utf8', '一覧化');
+	my @itemsList = ("リスト1", "List2", $strList, decode('utf8', "りすと三"), );
+	# リストボックスの項目を挿入。
+	foreach my $item (@itemsList) {
+		$listbox->insert('end', $item);
+	}
+
+	# ラベル(リストボックスへの入力文字列をボタン押下によりここに表示する)。
+	$output = decode('utf8', $output);
+	my $label = $mw->Label(
+			-textvariable => \$output,
+		)->pack();
+
+	# 選択イベントのバインド（単一選択）
+	my $fmt = decode('utf8', "選択項目: ");
+	$listbox->bind('<<ListboxSelect>>', sub {
+		# curselection()はインデックスの「リスト」として返る。
+		my ($index) = $listbox->curselection;
+		return unless defined $index;	# 未選択(解除)なら何もしない。
+		my $text = $listbox->get($index);
+		$output = $fmt . $text;	# 文字列追加。
+	});
+
+	MainLoop;
+	say "終了。";
+}
+&widget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormallistboxoption"></a>
+##### リストボックスウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * activeStyle  
+  * height  
+  * listVariable  
+  * selectMode  
+  * state  
+  * width  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltext"></a>
+#### テキストウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Text.pod>  
+様式：
+`$mainWindow->Text( オプションなど )->packなど;`  
+`my $text = $mainWindow->Scrolled('Text')->packなど;`  
+
+見映えの種類には、[ファイルセレクトウィジェット](#practicaluseTkwidgetscompendiumnormalfileselect)がある。  
+今回のウィジェットには、他のウィジェットを付けることもできる。  
+要は、テキスト表示のためのウィジェットだけに収まらず、予想以上に幅広い用途への応用力を持っている。  
+そして、[スクロールウィジェット](#practicaluseTkwidgetscompendiumnormalscrolled)との組み合わせにより、小さいウィンドウのまま大量の文字列を格納することができる(目的の場所に移動するにはスクロールが必要)。  
+スクロールウィジェットから生成したテキストウィジェットへの文字列挿入は、`$text->insert('end', '文字列');`などになる(**end**部分は任意の場所にできる)。  
+
+<a name="practicaluseTkwidgetscompendiumnormaltextsmallContents"></a>
+* 小さい目次。  
+  * [オプション](#practicaluseTkwidgetscompendiumnormaltextoption)  
+  * [インデックス](#practicaluseTkwidgetscompendiumnormaltextindex)  
+  * [テキストタグ](#practicaluseTkwidgetscompendiumnormaltexttag)  
+  * [テキストへの挿入](#practicaluseTkwidgetscompendiumnormaltextinsert)  
+  * [テキストからの削除](#practicaluseTkwidgetscompendiumnormaltextdelete)  
+  * [テキストからの取り出し](#practicaluseTkwidgetscompendiumnormaltextget)  
+  * [インデックス値の変換](#practicaluseTkwidgetscompendiumnormaltextindexconversion)  
+  * [インデックス値の比較](#practicaluseTkwidgetscompendiumnormaltextindexcomparison)  
+  * [インデックス値の比較](#practicaluseTkwidgetscompendiumnormaltextindexcomparison)  
+  * [インデックス箇所の表示](#practicaluseTkwidgetscompendiumnormaltextindexexpression)  
+  * [文字の大きさの取得](#practicaluseTkwidgetscompendiumnormaltextcharactersize)  
+  * [行情報の取得](#practicaluseTkwidgetscompendiumnormaltextrowinformation)  
+  * [テキストの検索](#practicaluseTkwidgetscompendiumnormaltextpatternsearch)  
+  * [スクロール](#practicaluseTkwidgetscompendiumnormaltextscroll)  
+  * [マーク](#practicaluseTkwidgetscompendiumnormaltextmarkseries)  
+  * [ウィジェットの埋め込み](#practicaluseTkwidgetscompendiumnormaltextembedded)  
+  * [内部デバッグフラグ](#practicaluseTkwidgetscompendiumnormaltextdebugflag)  
+
+* オプション一覧  
+  * 共通オプション一覧。  
+    * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
+      テキストへのフォント設定(テキストタグを用いない場合に適用される)。  
+    * wraplength
+      1行分の表示可能最大文字数の設定。  
+    * anchor
+      文字列の表示位置の指定設定。  
+    * justify
+      段落書式属性設定。  
+    * [padx](#practicaluseTkwidgetscompendiumnormalbuttonoptionpadx)  
+      テキストとウィジェット枠の左右に余白を設ける設定。  
+    * [pady](#practicaluseTkwidgetscompendiumnormalbuttonoptionpady)  
+      テキストとウィジェット枠の上下に余白を設ける設定。  
+    * text
+      通常のテキスト表示設定。  
+    * textvariable
+      再描画用テキスト表示設定。  
+    * underline
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * bitmap
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+    * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
+      ウィジェット枠の種類設定。  
+      デフォルト値sunken。  
+    * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
+      ウィジェット枠の太さ設定。  
+    * [cursor](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * [height](#practicaluseTkwidgetscompendiumnormalbuttonoptionheight)  
+      ウィジェットの高さ設定。  
+      デフォルト値24。  
+    * [width](#practicaluseTkwidgetscompendiumnormalbuttonoptionwidth)  
+      ウィジェットの幅設定(文字単位で決める)。  
+      デフォルト値80。  
+    * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
+      表示テキストの色設定。  
+    * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
+      テキストの背景色設定。  
+    * [highlightthickness](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightthickness)  
+      ウィジェット枠の強調表示用太さ設定。  
+      デフォルト値2。  
+    * [highlightcolor](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor)  
+      強調表示枠のフォーカス用色設定(フォーカス有り)。  
+    * [highlightbackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightbackground)  
+      強調表示枠の非フォーカス用色設定(フォーカス無し)。  
+    * activeforeground
+      マウスオーバー用文字色設定。  
+    * activebackground
+      マウスオーバー用背景色設定。  
+    * disabledforeground
+      ウィジェット無効時の表示テキスト色設定。  
+    * [state](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)  
+      反応状態の設定(操作可能かどうかを決める。不可の場合insertメソッドも利用不可)。  
+      デフォルト値normal。  
+    * [takefocus](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)  
+      フォーカス所持可否設定。  
+      デフォルト値undef。  
+  * exportselection  
+    選択文字列がウィンドウシステムのクリップボードに書き出す設定。  
+    デフォルト値1。  
+  * insertbackground  
+    入力カーソルの色設定。  
+  * insertborderwidth  
+    入力カーソル枠の太さ設定。  
+  * insertwidth  
+    入力カーソル幅の設定。  
+  * insertontime  
+    入力カーソル点滅時の点時間設定。  
+    デフォルト値600。  
+  * insertofftime  
+    入力カーソル点滅時の滅時間設定。  
+    デフォルト値300。  
+  * selectforeground  
+    選択テキストの色設定。  
+  * selectbackground  
+    選択テキストの背景色設定。  
+  * selectborderwidth  
+    選択テキスト枠の太さ設定。  
+  * setgrid  
+    テキストウィジェットのグリッド機能設定。  
+    デフォルト値0。  
+  * spacing1  
+    テキスト行の表示上の先頭行(折り返される前の部分)上部に追加する余白量設定。  
+    デフォルト値0。  
+    位置的に、spacing3と合わさった行間になる可能性が高く、その分、設定値より広がったように見えるだろう。  
+  * spacing2  
+    テキスト行の表示上の継続行(折り返された後の部分)上部に追加する余白量設定(行間)。  
+    デフォルト値0。  
+  * spacing3  
+    テキスト行の表示上の最終行(改行コードで終わっている行)上部に追加する余白量設定。  
+    デフォルト値0。  
+    位置的に、spacing1と合わさった行間になる可能性が高く、その分、設定値より広がったように見えるだろう。  
+  * tabs  
+    タブ位置のリスト設定。  
+    様式：`-tabs=>[2, "center"]`もしくは、`-tabs=>[qw(2, center)]`  
+    ※意味は、2ピクセルごとにタブを設定する。  
+    デフォルト値タブ位置は8文字だが、未定義とのこと・・・どういう意味？  
+    `$text->configure(-tabs=>[undef]);`にて、デフォルト値に戻せる。  
+  * wrap  
+    行の自動折り返し設定。  
+    デフォルト値char。  
+  * xscrollcommand  
+    水平方向(左右)のスクロール時に呼び出す関数ポインタ設定。  
+  * yscrollcommand  
+    垂直方向(上下)のスクロール時に呼び出す関数ポインタ設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextoption"></a>
+##### テキストウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindex"></a>
+##### テキストウィジェット-インデックス
+基本インデックスを元に、何文字分の前後・単語の先頭などを[修飾子](#practicaluseTkwidgetscompendiumnormaltextindexqualifier)の指定により、細かい位置取りができる。  
+基本インデックスとは、行数(**n**)と文字数(**m**)の2次元で指定する。  
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindexbaseindex"></a>
+* 基本インデックス値。  
+  * **n.m**
+    n行目のm番目の位置を示す。  
+    n：1始まり。  
+    m：0始まり。  
+  * **@x,y**
+    テキストウィジェット内のxy座標で示す位置にある文字を指す。  
+  * **end**
+    テキストの一番後の行の次の行の先頭を示すようだ。  
+  * **マーク名**
+    マーク名の次の位置を指す。  
+  * **タグ名.first**
+    タグ名の最初の文字の位置を指す。  
+  * **タグ名.last**
+    タグ名の最後の文字の次の位置を指す。  
+  * **$widget**
+    テキストウィジェットに埋め込まれた$widgetの位置を指す。  
+  * **$image**
+    テキストウィジェットに埋め込まれた$imageの位置を指す。  
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindexqualifier"></a>
+* 修飾子。  
+  todo: 実際に触ってみなければ理解できない。  
+  * **+|-**(オプション)
+    基本インデックスから行や文字の加減ができる。  
+  * linestart
+    当行の先頭文字を指し示す。  
+    例）`$text->insert('end linestart, 文字列);`
+    最終行の先頭に文字列を挿入する。  
+    例）`$text->insert('insert linestart, 文字列);`
+    先頭行の直前に文字列を挿入する。  
+  * lineend
+    当行の最後の文字を指す(通常は改行文字)。  
+    文字数が分からないときに便利に使える。  
+  * wordstart
+    基本インデックスが指す文字を含んでいる単語の先頭文字を指す。  
+  * wordend
+    基本インデックスが指す文字を含んでいる単語直後の文字を指す。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltexttag"></a>
+##### テキストウィジェット-テキストタグ
+タグの使い方は複数ある。  
+
+* タグ使用の用途
+  * テキストの特定部分に対して整形のための情報を与える。  
+  * ウィジェットのテキストに対してバインディングを与える。  
+  * テキストの選択部分を管理する。  
+
+その中でも**sel**と言う特別なタグが有り、これはユーザがテキスト部分を選択したときに、その部分に**sel**タグが付く。  
+
+* タグとともに使われるオプション一覧  
+  * ウィジェットへのテキスト表示設定。  
+    * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
+      テキストフォント設定。  
+    * [justify](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)  
+      テキスト位置設定。  
+      デフォルト値left。  
+    * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
+      テキストを下線にする設定。  
+  * ウィジェットの色設定。  
+    * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
+      テキストの色設定。  
+    * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
+      テキストの背景色設定。  
+  * ウィジェットの見映え設定。  
+    * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
+      ウィジェット枠の種類設定。  
+      デフォルト値flat。  
+    * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
+      テキスト枠の太さ設定。  
+      todo: 要検証(既存のとは違うだろう)。  
+  * 専用オプション？  
+    * fgstipple  
+      テキストのパターン設定。  
+      todo: 要調査。  
+    * bgstipple  
+      テキストの背景パターン設定(影など設定可能)。  
+      todo: 要調査。  
+    * lmargin1  
+      先頭段落行のウィンドウ左端からのインデント量の設定。  
+    * lmargin2  
+      2段落目以降のウィンドウ左端からのインデント量の設定(折り返し字下げのこと)。  
+    * rmargin  
+      テキストとウィジェット右端との間の余白量を設定。  
+    * wrap  
+      テキストの折り返し設定。  
+      デフォルト値char。  
+    * offset  
+      テキスト描画時のベースラインからの上下方向のオフセット設定。  
+    * overstrike  
+      値が真の場合に、テキストに横線が表示される(打ち消し線のこと？)。  
+      デフォルト値0。  
+    * spacing1  
+      テキスト行の表示上の先頭行(折り返される前の部分)上部に追加する余白量設定。  
+      デフォルト値0。  
+    * spacing2  
+      テキスト行の表示上の継続行(折り返された後の部分)上部に追加する余白量設定(行間)。  
+      デフォルト値0。  
+    * spacing3  
+      テキスト行の表示上の最終行(改行コードで終わっている行)上部に追加する余白量設定。  
+      デフォルト値0。  
+    * tabs  
+      タブ位置のリスト設定。  
+      ※同ウィジェット内で既出。  
+
+* メソッド一覧。  
+  * tagAdd  
+    テキストの選択用？  
+  * tagConfigure  
+    タグの生成。  
+  * tagCget  
+    特定オプション値の取得。  
+  * tagBind  
+    タグと組み合わせたバインディング用。  
+  * tagDelete  
+    タグ削除(紐付いた設定も全て消える)。  
+  * tagRemove  
+    特定のテキストからタグを外す(タグは消えない)。  
+  * tagRaise  
+    タグの優先度がもっとも高く扱われる。  
+  * tagLower  
+    タグの優先度がもっとも低く扱われる。  
+  * tagNames  
+    タグ名の取得。  
+  * tagRanges  
+    タグの適用箇所の特定。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextinsert"></a>
+##### テキストウィジェット-テキストへの挿入
+様式：
+`$text->insert(挿入場所, 挿入文字列, オプション, );`  
+
+* オプション一覧。  
+  * テキストに付加するタグ名。  
+  * もしくは、タグ名リスト。  
+  * など。  
+
+第2引数以降幾つでも追加可能だが、文字列とオプションを使う場合は常に対になっている必要がある。  
+
+存在しないタグを付けた場合、意味の無いことにはなるが、それでもタグ自体は付与されている。  
+有効にする場合は、tagConfigureで定義すること。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextdelete"></a>
+##### テキストウィジェット-テキストからの削除
+様式：
+`$text->delete( 削除開始場所, [削除終了場所], );`  
+
+削除場所の指定には、[インデックス](#practicaluseTkwidgetscompendiumnormaltextindex)を使う。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextget"></a>
+##### テキストウィジェット-テキストからの取り出し
+様式：
+`$string = $text->get( 取り出し開始位置, [取り出し終了位置], );`  
+
+※取り出し開始位置は、取り出し終了位置より小さい値を指定する必要がある。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindexconversion"></a>
+##### テキストウィジェット-インデックス値の変換
+様式：
+`$newvalue = $text->index( インデックス );`  
+戻り値：n行目のm番目の位置を戻す(n.m)。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindexcomparison"></a>
+##### テキストウィジェット-インデックス値の比較
+様式：
+`$text->compare( インデックス1, 演算子, インデックス2 );`  
+
+|演算子|意味|
+|------|----|
+|**<**|
+|**<=**|
+|**==**|
+|**>=**|
+|**!=**|
+
+条件が成立する場合は1を返す。  
+条件不成立の場合は0を返す。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindexexpression"></a>
+##### テキストウィジェット-インデックス箇所の表示
+様式：
+`$text->see( インデックス );`  
+
+インデックスを含むテキスト部分をテキストウィジェットに表示させることができる。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextcharactersize"></a>
+##### テキストウィジェット-文字の大きさの取得
+様式：
+`my ( $x, $y, $w, $h ) = $text->bbox( インデックス );`  
+
+インデックスの位置にある文字を囲むボックス(バウンディングボックス)を表す4つの要素からなるリストを取得する。  
+**$x**・**$y**は、左上隅のx座標とy座標であり、**$w**・**$h**はボックスの幅と高さである。  
+また、バウンディングボックスは、表示されている文字のみを表すため、戻り(リスト)値もそれが反映された値になっている。  
+一部が隠れている部分も取得する場合は、[lineinfo](#practicaluseTkwidgetscompendiumnormaltextrowinformation)を使うこと。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextrowinformation"></a>
+##### テキストウィジェット-行情報の取得
+様式：
+`my ( $x, $y, $w, $h, $base) = $text->lineinfo( インデックス );`  
+
+行の領域を取得する。  
+
+* 取得内容は5種類。  
+  * 左上隅のx座標  
+  * 左上隅のy座標  
+  * 領域の幅  
+  * 領域の高さ  
+  * 行のベースラインの位置(y座標`$y`からの距離)  
+
+[bbox](#practicaluseTkwidgetscompendiumnormaltextcharactersize)と異なり、一部が隠れている文字も隠れていないことを前提で取得する。  
+しかし、全て隠れている場合は、空のリストが取得される。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextpatternsearch"></a>
+##### テキストウィジェット-テキストの検索
+様式：
+`my $index = $text->search( [強制パターン], パターン, インデックス, [ストップインデックス] );`  
+
+* 引数  
+  * 強制パターン  
+    `--`を指定することで、これ以降をパターンとし認識する。  
+    ※通常は、**-** で始まる場合、スイッチ扱いになる。  
+  * -forwards  
+    指定インデックスから順方向に検索する。  
+    デフォルトの挙動。  
+  * -backwards  
+    指定インデックスから逆順方向に検索する。  
+  * -exact  
+    テキストとパターンが完全一致する。  
+    デフォルトの挙動。  
+  * -regexp  
+    パターンを正規表現とする。  
+  * -nocase  
+    パターンとテキストを大小文字区別せずに検索する。  
+  * -count => リファレンス変数  
+    マッチした文字数がこの変数に代入される。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextscroll"></a>
+##### テキストウィジェット-スクロール
+[スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)を付けることができる。  
+
+* スクロールバー  
+  * xview  
+    水平方向  
+  * yview  
+    垂直方向  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkseries"></a>
+##### テキストウィジェット-マーク
+テキストウィジェットの場所を参照する方法のひとつ。  
+
+* テキストの参照方法。  
+  * [インデックス](#practicaluseTkwidgetscompendiumnormaltextindex)※既出。  
+    文字を指す。  
+  * [テキストタグ](#practicaluseTkwidgetscompendiumnormaltexttag)※既出。  
+    特定の文字や文字列を指す。  
+    注：文字を削除した場合、それに紐付いたタグも消える。  
+  * マーク(今回の解説対象)。  
+
+マークを付けた後は、インデックスとして利用できる。  
+そして、文字の削除にかかわらず、場所に付けるのがマークになるため、そこに残る。  
+また、文字の左右のどちらを指し示すのかはグラビティによって決まる。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkgravity"></a>
+###### マーク-グラビティの設定と取得
+設定する場合は、左右のどちらかを指定する。  
+
+様式：
+`$text->markGravity( マーク名, 左右 );`  
+
+取得する場合は、左右の指定をしない。  
+
+* 左右名  
+  * 左  
+    left  
+  * 右  
+    right  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarknames"></a>
+###### マーク-マーク名の取得
+マーク一覧の取得には、**markNames**メソッドを使う。  
+
+様式：
+`my @names = $text->markNames();`  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkset"></a>
+###### マーク-生成
+マークの生成として、インデックスに紐付けるには、**markSet**メソッドを使う。  
+
+様式：
+`$text->markSet( マーク名, インデックス );`  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkunset"></a>
+###### マーク-削除
+マークを削除し、インデックスとの紐付けも外すには、**markUnset**メソッドを使う。  
+
+様式：
+`$text->markUnset( マーク名, [マーク名, マーク名, ・・・, ] );`  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextembedded"></a>
+##### テキストウィジェット-ウィジェットの埋め込み
+宣言様式：
+`$widget = $text->Widget();`  
+利用様式(ウィジェットの中にウィジェットを作る)：
+`$text->windowCreate( インデックス, -window => $widget, オプション );`  
+
+windowCreateメソッドで埋め込んだウィジェット型の確認様式：
+`@types = $text->windowNames();`  
+
+windowCreateメソッドで埋め込んだウィジェットの設定値取得様式：
+`$value = $text->windowCget( インデックス, オプション );`  
+※当たり前だが、インデックスを知っておく必要がある。  
+
+windowCreateメソッドで埋め込んだウィジェットの設定値変更様式：
+`$text->windowConfigure( インデックス, オプション => 値, ・・・, );`  
+※オプションは、以下に限定されている(ウィジェットを直接変更する場合は`$widget->configure()`)。  
+
+* オプション一覧。  
+  ※先頭のハイフン記号省略。  
+  * align => 場所  
+    * 場所  
+      * baseline  
+      * bottom  
+      * center  
+      * top  
+  * padx => 方向  
+    x方向に対してウィジェットの周囲に余白を追加する。  
+  * pady => 方向  
+    y方向に対してウィジェットの周囲に余白を追加する。  
+  * stretch => 0 | 1  
+    真の場合：ウィジェットは行の高さを一致するように上下方向に伸ばされる。  
+  * window => $widget  
+    ウィジェットのリファレンスを指定する。  
+
+todo:
+見やすくしたい。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextdebugflag"></a>
+##### テキストウィジェット-内部デバッグフラグ
+様式：
+`$text->debug( フラグ );`  
+
+* フラグ  
+  * 真の場合  
+    テキストウィジェットのB-treeコードに対して内部的な一貫性検査が行われる。  
+  * 偽の場合  
+    検査は実行されない。  
+  * フラグ無し。  
+    検査する場合の戻り値：**on**  
+    検査しない場合の戻り値：**off**  
+
+scanDragtoメソッドで利用するためのx座標とy座標の開始位置設定様式：
+`$text->scanMark( x, y );`  
+
+scanMarkメソッドでx座標とy座標の開始位置が設定されてからの終了位置取得様式：
+`$text->scanDragto( x, y );`  
+
+scanMarkメソッドからscanDragtoメソッドまでの座標間距離が10倍されてスクロールされる。  
+
+todo:
+全体的に意味が分からない。  
+調べ直すこと。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalscale"></a>
+#### スケールウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Scale.pod>  
+様式：
+`$mainWindow->Scale( オプションなど )->packなど;`  
+
+ユーザによるスライダ移動を行うことで任意の数字を設定することができる。  
+そして、この数字を元にウィジェットなどに反映する。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title("スケール(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $scale = 'スケール';
+	my $label = $mw->Label(	←☆スケールを動かすたびにここに値が表示される。
+			-textvariable => \$scale,
+		)->pack();
+	my $scale = $mw->Scale(
+			-variable => \$scale,
+		)->pack();
+
+	MainLoop;
+}
+&widget();
+```
+変更途中にも関係なく、値を取得する挙動になるため、扱いには気をつけること。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalscaleoption"></a>
+##### スケールウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width  
+      スライダ幅をスクリーンのピクセル数で指定する。  
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state  
+      反応設定。  
+      **'normal'**・**'active'**・**'disable'**のいずれかの状態に設定する。  
+    * takefocus
+  * label  
+    スケールラベルの文字列を指定する。  
+  * orient  
+    スケールの向きを指定する。  
+    **'horizontal'**(水平)・**'vertical'**(垂直)。  
+  * digits  
+    目盛りに表示される数字の有効桁数を指定する。  
+  * from  
+    スケールの始点を実数で指定する。  
+  * to  
+    スケールの終点を実数で指定する。  
+  * sliderlenght  
+    スライダの長さをスクリーンのピクセル数で指定する。  
+  * bigincrement  
+    大きくずらすときのズレ量をスケールの目盛り単位で指定する。  
+  * length  
+    スケールの長さをスクリーンのピクセル数で指定する。  
+  * resolution  
+    スケールをスライドするときのズレ精度を実数で指定する。  
+  * showvalue  
+    スケールの値を表示するか指定する。  
+  * tickinterval  
+    スケールの目盛り間隔を実数で指定する。  
+  * variable  
+    スケールの値を格納する変数を設定する。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalframe"></a>
+#### フレームウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Frame.pod>  
+様式：
+`$mainWindow->Frame( オプションなど )->packなど;`  
+
+ウィジェットの説明。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalframeoption"></a>
+##### フレームウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmessage"></a>
+#### メッセージウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Message.pod>  
+[様式](https://metacpan.org/dist/Tk/view/pod/Message.pod)：
+`$mainWindow->Message( オプションなど )->packなど;`  
+
+[ラベル](#practicaluseTkwidgetscompendiumnormallabel)は、1行表示に特化したウィジェットだった。  
+複数行に渡る場合を想定した作りになっていないため、改行には **\n** 記号を用いる必要があった。  
+
+今回のウィジェットでは、通常の文章をそのままウィジェットに表示させることができる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "メッセージ(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $message = $mw->Message(
+			-text => decode('utf8', 'テストメッセージ。'),
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmessageoption"></a>
+##### メッセージウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+      段落書式属性設定。  
+    * padx
+    * pady
+    * text
+      必須？  
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+      文字単位での幅設定  
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
+  * aspect  
+    文字列表示の高さに対する幅の比率を100倍した正整数で指定する。  
+
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmessagebox"></a>
+#### メッセージボックスウィジェット
+<https://metacpan.org/dist/Tk/view/pod/messageBox.pod>  
+様式：
+`$mainWindow->messageBox( オプションなど )->packなど;`  
+
+[メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)ウィジェットとは全く別ものと思えるほど価値観の異なったウィジェットになっている。  
+今回のは、複数のボタンからユーザに選ばせる、もしくは注意喚起に近しい促しのために用いる。  
+そのため、機能はだいぶ制限されており、ボタンに表示する文字列も選択肢が限られている。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "メッセージボックス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub {
+				my $box = $mw->messageBox(
+						-title => decode('utf8', '選択'),	# ダイアログのタイトル。
+						-type => 'OkCancel',	# 2種類のボタン(Ok・Cancel)。
+						-message => decode('utf8', 'ボタン押下でウィンドウ終了。'),
+						-icon => 'hourglass',
+						-default => 'cancel',	# 標準選択(先頭小文字で反応した)。
+					);
+				if('Ok' eq $box){
+					say "$box：終了";
+					exit;	# ウィンドウ終了。
+				} elsif( 'Cancel' eq $box ) {
+					say "$box：終わり";
+					$mw->destroy;	# ウィンドウ終了。
+				} else{	# その他のボタン押下。
+					say $box;
+				}
+			},
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmessageboxoption"></a>
+##### メッセージボックスウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    現時点では、使えないと思われるオプションも含んでいる。  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+      オプション名が変わり、**icon**になる(変更理由は、組み込みのみに限定されているため)。  
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
+  * title  
+    ダイアログのウィンドウタイトル設定。  
+  * type  
+    表示可能ボタンへの文字列指定設定。  
+  * message  
+    ダイアログのメッセージ部分のテキスト表示設定。  
+  * icon  
+    Tkへの[**組み込み**ビットマップ](#practicaluseTkwidgetscompendiumnormalbuttonoptionbitmap)表示設定。  
+  * default  
+    標準でフォーカスするボタンの設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaldialog"></a>
+#### ダイアログウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Dialog.pod>  
+様式：
+`$mainWindow->Dialog( オプションなど );`  
+
+メッセージボックスウィジェットに類似している。  
+そして、違いは、今回ボタンに表示する文字列やビットマップを任意に設定できるところ(今回、その例はない)。  
+
+ボタンへの表示文字列は無名配列を使う。  
+例）
+`-buttons => ['許諾', '拒絶', ],`  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::Dialog;	←☆今回これを呼び出す必要があるのは、なぜ？
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "ダイアログ(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub {
+				my $ret = $mw->Dialog(	←☆ダイアログウィジェット。
+						-title => decode('utf8', '選択'),	# ダイアログのタイトル。
+						-text => decode('utf8', 'どれを選ぶ？'),	# ダイアログのメッセージ部分。
+						-buttons => [qw(Y N M O end)],	# ボタン(今回5個分)
+					);
+				$ret = $ret->Show;
+				if('Y' eq $ret){	# Yボタン押下の処理。
+					say "$ret：終了";
+					exit;
+				} elsif( 'end' eq $ret ) {	# endボタン押下の処理。
+					say "$ret：終わり";
+					$mw->destroy;
+				} else{	# その他のボタン押下。
+					say $ret;
+				}
+			},
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaldialogoption"></a>
+##### ダイアログウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+      ダイアログのメッセージ部分のテキスト表示設定。  
+    * textvariable
+    * underline
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
+  * title  
+    ダイアログのウィンドウタイトル設定。  
+  * buttons  
+    ボタンに表示する文字列設定(無名配列リファレンスを用いること)。  
+  * default\_button  
+    標準でフォーカスするボタンの設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaldialogbox"></a>
+#### ダイアログボックス
+<https://metacpan.org/dist/Tk/view/pod/DialogBox.pod>  
+様式：
+`my $box = $mainWindow->DialogBox( ダイアログボックスのオプション );`  
+`my $widget = $box->add(ウィジェット, 第1引数に指定したウィジェットのオプション );`  
+`$box->Show();`  
+
+[ダイアログ](#practicaluseTkwidgetscompendiumnormaldialog)の上位版が今回のウィジェットになる。  
+今回のは、ダイアログウィジェットに比べ、メッセージ部分に任意のウィジェットを追加できるため、応用範囲が広く、複雑なことをしたいときに使うウィジェットになるだろう。  
+他にも[メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)・[メッセージボックス](#practicaluseTkwidgetscompendiumnormalmessagebox)に比べても自由度が高い。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::Dialog;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "ダイアログボックス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub {
+				my $box = $mw->DialogBox(
+						-title => decode('utf8', '選択'),	# ダイアログのタイトル。
+						-buttons => [qw(Y N M O end)],	# ボタン(今回5個分)
+						-default_button => 'O',	# デフォルトボタンの設定。
+					);
+				my $addbox = $box->add('Label',	←☆ここでウィジェット追加することにより、拡張性の高さを証明できる結果を出せる。
+						-text => decode('utf8', 'ダイアログボックスウィジェットにラベルを付けて、そこに表示している。'),
+						-foreground => 'blue',
+					)->pack();
+				my $ret = $box->Show;	←☆これがなければ、ダイアログボックスウィジェットを表示させることが出来ない。
+				if('Y' eq $ret){	# Yボタン押下の処理。
+					say "$ret：終了";
+					exit;	# ウィンドウ終了。
+				} elsif( 'end' eq $ret ) {	# endボタン押下の処理。
+					say "$ret：終わり";
+					$mw->destroy;	# ウィンドウ終了。
+				} else{	# その他のボタン押下。
+					say $ret;
+				}
+			},
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+ダイアログウィジェットとほぼ変わらない。  
+しかし、メッセージ部分がないため、今のままでは何もメッセージを出さずにボタンだけがある状態で、使い物にならない(ダイアログウィジェットより劣る)。  
+
+* メソッド  
+  * add  
+    ダイアログボックスに付与するウィジェットを第1引数に指定し、第2引数以降にそのウィジェットのオプションを付ける。  
+  * Show  
+    ダイアログボックスウィジェットを表示する(戻り値として選択したボタンの文字列が返る)。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaldialogboxoption"></a>
+##### ダイアログボックス-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+      項目なし。  
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
+  * title  
+    ダイアログのウィンドウタイトル設定。  
+  * buttons  
+    ボタンに表示する文字列設定(無名配列リファレンスを用いること)。  
+  * default\_button  
+    標準でフォーカスするボタンの設定。  
+  * cancel\_button  
+  * focus  
+  * showcommand  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaladjuster"></a>
+#### アジャスタウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Adjuster.pod>  
+前提：`use Tk::Adjuster;`  
+様式：
+`my $adjuster = $mainWindow->Adjuster( オプションなど );`  
+`$adjuster->packAfter(ウィジェット, オプションなど );`  
+※packジオメトリマネージャは使わず、**packAfter**を使う(Grid・Placeの場合はどうなるのだろう)。  
+
+packされたウィジェットの大きさをユーザが任意に変更可能にするためのウィジェットになる。  
+
+プログラム例を提示できない。  
+予想に反した挙動をしてしまう。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaladjusteroption"></a>
+##### アジャスタウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalballoon"></a>
+#### バルーンウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Balloon.pod>  
+様式：
+`$balloon = $mainWindow->Balloon( オプションなど );`  
+`$balloon->attach(ウィジェット, オプションなど );`  
+`$balloon->detach( ウィジェット );`  
+
+ウィジェットにマウスオーバした場合、文字列をポップアップさせるウィジェットになる。  
+また、ポップアップさせる先をラベルなどに変更も可能。  
+もしくは、今回のウィジェットを使わず、**$mainWindow**の**overrideredirect**と**after**メソッドの応用でも代用できる(そこまでする必要があるとは思えないが)。  
+
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::Balloon;	←☆ダイアログウィジェット同様に、今回のウィジェットでも個別呼び出しが必要。
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "ダイアログ(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub {
+					$mw->destroy;
+				},
+		)->pack();
+	my $balloon = $mw->Balloon();	←☆バルーン生成。
+	$balloon->attach( $button,	←☆終了ボタンに紐付けている。
+					-balloonmsg => decode('utf8', 'バルーン'),
+				);
+	MainLoop;
+}
+&widget();
+```
+
+* メソッド一覧。  
+  * attach  
+    バルーンウィジェットを利用するウィジェット指定。  
+    以下、オプション一覧。  
+    * statusmsg  
+      メッセージ表示文字列設定。  
+    * balloonmsg  
+      バルーン表示文字列設定。  
+    * msg  
+      メッセージ及びバルーンへの共通文字列設定。  
+  * detach  
+    バルーンウィジェットの適用解除。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalballoonoption"></a>
+##### バルーンウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
+  * initwait  
+    ポップアップ表示までの待機時間設定。  
+    デフォルト値350ミリ秒(1ミリ秒==1秒の1000分の1(0.001秒))。  
+  * state  
+    バルーンの表示方法設定。  
+    デフォルト値both。  
+  * statusbar  
+    メッセージの表示先ウィジェット設定。  
+  * balloonposition  
+    バルーンの表示位置設定。  
+    デフォルト値widget。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbrowseentry"></a>
+#### ブラウズエントリウィジェット
+<https://metacpan.org/dist/Tk/view/pod/BrowseEntry.pod>  
+様式：
+`$mainWindow->BrowseEntry(-label => ラベル内容, -variable => 変数ポインタ, オプションなど )->packなど;`  
+
+[エントリ](#practicaluseTkwidgetscompendiumnormalentry)ウィジェットの読み取り専用テキストボックス機能のように1行表示だが、矢印ボタンから一覧表示から選択できる。  
+※もしかしたらエントリウィジェットのように入力可能にできるのかもしれない。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::BrowseEntry;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "ブラウズエントリウィジェット(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '未選択';
+
+	# 端末利用可能なフォント群取得。
+	my @fontFamilies = sort($mw->fontFamilies);
+	my $fontName = $fontFamilies[0];
+
+	# 以下、ウィジェット生成。
+		# ブラウズエントリ。
+	my $browseEntry = $mw->BrowseEntry(
+				-label => "Font ",
+				-variable => \$fontName,
+				-choices => \@fontFamilies,
+				-browsecmd => \&PrintFont,
+			)->pack(
+					-side => 'top',
+					-fill => 'x',
+				);
+
+	# ラベル(リストボックスへの入力文字列をボタン押下によりここに表示する)。
+	$output = decode('utf8', $output);
+	my $label = $mw->Label(
+			-textvariable => \$output,
+		)->pack();
+
+	MainLoop;
+	say "終了。";
+
+	sub PrintFont {
+		print "${fontName}選択。";
+		$output = "${fontName}";
+	}
+}
+&widget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbrowseentryoption"></a>
+##### ブラウズエントリウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * arrowimage  
+  * autolimitheight  
+  * autolistwidth  
+  * browsecmd  
+  * browse2cmd  
+  * buttontakefocus  
+  * choices  
+  * colorstate  
+  * listcmd  
+  * listheight  
+  * listwidth  
+  * state  
+  * style  
+  * variable  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcoloreditor"></a>
+#### カラーエディタウィジェット
+<https://metacpan.org/dist/Tk/view/pod/ColorEditor.pod>  
+様式：
+`$mainWindow->ColorEditor(-title => タイトル, -cursor => カーソルリスト, オプションなど )->packなど;`  
+
+* 色付けの対象となるTkウィジェットのリストを指定して、以下の設定及び変更などを行うことができます。  
+  * メニュー項目やセパレータの追加・削除による色属性メニューの変更  
+  * ステータスウィンドウの表示・非表示の切り替え  
+  * 色設定対象ウィジェットのリストの変更  
+  * さらには独自の色設定用コールバックの指定  
+
+※実際に使用する際には、Showメソッドを呼び出す。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::ColorEditor;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "カラーエディタウィジェット(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '空';
+
+	# 現在の色を表示するラベル(編集対象の1つ)。
+	my $output = decode('utf8', '空');
+	my $label = $mw->Label(
+				-textvariable => \$output,
+				-anchor => 'w',
+				-relief => 'groove',
+			)->pack(
+					-fill => 'x',
+					-padx => 5,
+					-pady => 5,
+				);
+
+	# 先に宣言だけ行い、その後で代入する。
+	my $button;
+
+	# 以下、ウィジェット生成。
+		# カラーエディタウィジェット。
+	$button = $mw->Button(
+				-text => decode('utf8', '色編集'),
+				-command => sub {
+					my $editor = $mw->ColorEditor(	←☆生成。
+								-widgets => [$mw, $label, $button,],
+							);
+					$editor->Show;	# 非モーダル表示。
+				},
+			)->pack();
+
+	MainLoop;
+	say "終了。";
+}
+&widget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcoloreditoroption"></a>
+##### カラーエディタウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * 以下利用可能か不明。  
+    * command  
+    * widgets  
+    * display_status  
+    * add_menu_item  
+    * delete_menu_item  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalfileselect"></a>
+#### ファイルセレクトウィジェット
+<https://metacpan.org/dist/Tk/view/pod/FileSelect.pod>  
+前提：`use Tk::FileSelect;`  
+様式：
+`my $fileselect = $mainWindow->FileSelect( -directory => ディレクトリ );`  
+`$file = $fileselect->Show;`  
+
+[テキストウィジェット](#practicaluseTkwidgetscompendiumnormaltext)の**getOpenFile**・**getSaveFile**と同じ機能だが、見た目が異なる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+use Tk::FileSelect;
+use Cwd;
+
+sub widget() {
+	my $currentDir = getcwd();
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "ファイルセレクト(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $filename = decode('utf8', '選択ファイル名');
+	my $label = $mw->Label(
+			-textvariable => \$filename,
+		)->pack();
+	my $fileselect = $mw->FileSelect(
+			-directory => $currentDir,	# カレントディレクトリを指定。
+		);
+	$filename = $fileselect->Show();	# 選んだファイルのPathとファイル名を上記ラベルに表示する(今のままでは多バイト文字が文字化けする)。
+
+	MainLoop;
+}
+&widget();
+```
+
+* メソッド一覧。  
+  * Show  
+    選択したディレクトリを画面に出す。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalfileselectoption"></a>
+##### ファイルセレクトウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * directory  
+    開きたいディレクトリを指定する。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalhierarchicalstructure"></a>
+#### 階層構造ウィジェット
+ウィジェットの説明。  
+
+* 種類  
+  * [列リストツリー](#practicaluseTkwidgetscompendiumnormalhierarchicalstructure_HListpod)  
+    様式：`$mainWindow->HList( オプションなど )->packなど;`  
+    <https://metacpan.org/dist/Tk/view/pod/HList.pod>  
+  * ツリー  
+    様式：`$mainWindow->Tree( オプションなど )->packなど;`  
+    <https://metacpan.org/dist/Tk/view/pod/Tree.pod>  
+  * ディレクトリツリー  
+    様式：`$mainWindow->DirTree( オプションなど )->packなど;`  
+    <https://metacpan.org/dist/Tk/view/pod/DirTree.pod>  
+
+<a name="practicaluseTkwidgetscompendiumnormalhierarchicalstructure_HListpod"></a>
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::HList;	# 明示的にロードしておくのが無難。
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "HListウィジェット(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '空';
+
+	# 選択結果を表示するラベル。
+	my $output = decode('utf8', '空');
+	my $label = $mw->Label(
+				-textvariable => \$output,
+				-anchor => 'w',
+			)->pack(-fill => 'x');
+
+	# 以下、ウィジェット生成。
+		# HList(2列構成でヘッダー付き)。
+	my $hlist = $mw->HList(
+				-columns => 2,		# 列数。
+				-header => 1,		# ヘッダーを表示。
+				-width => 40,
+				-height => 8,
+				-background => 'white',
+				-selectmode => 'single',	# 単一選択。
+			)->pack(
+					-fill => 'both',
+					-expand => 1,
+				);
+
+	# ヘッダー部(行番号-1を指定する決まり。0行目ではなく「header」)。
+	$hlist->headerCreate(0,
+				-itemtype => 'text',
+				-text => decode('utf8', "名前"),
+			);
+	$hlist->headerCreate(1,
+				-itemtype => 'text',
+				-text => decode('utf8', "分類"),
+			);
+
+	# データ(項目定義)。
+	my @rows = (
+		[ 'item1', 'ラリー・ウォール', '人物' ],
+		[ 'item2', '東京',   '場所' ],
+		[ 'item3', 'Perl',   '言語' ],
+		[ 'item4', '猫',     '動物' ],
+	);
+	# 行の追加。第1引数の文字列が「エントリーパス」(行の識別名)になる。
+	foreach my $row (@rows) {
+		my ($path, $col0, $col1) = @$row;
+		$hlist->add($path);	# 行を追加してパスを登録。
+		$hlist->itemCreate($path, 0,
+				-itemtype => 'text',
+				-text => decode('utf8', $col0),
+			);
+		$hlist->itemCreate($path, 1,
+				-itemtype => 'text',
+				-text => decode('utf8', $col1),
+			);
+	}
+
+	# 選択イベント(リストボックスと同じく<<選択時の仮想イベント>>)。
+	#	HListの場合は<<selectYndlListboxSelect相当>>(正確にはbelowを参照)。
+	$hlist->bind('<Double-1>', sub {
+			# infoSelectionは選択中のパスのリストを返す。
+			my ($path) = $hlist->infoSelection;
+			return unless defined $path;
+			# 各セルの文字列はitemCgetで取り出す。
+			my $name = $hlist->itemCget($path, 0, '-text');
+			my $cat  = $hlist->itemCget($path, 1, '-text');
+			$output = decode('utf8', "選択: ") . $name . " / " . $cat;
+		});
+
+	# 削除ボタン(選択行を削除する例)。
+	my $delButton = $mw->Button(
+				-text => decode('utf8', '選択行を削除'),
+				-command => sub {
+					my ($path) = $hlist->infoSelection;
+					return unless defined $path;
+					$hlist->delete('entry', $path);	# パス指定で削除。
+					$output = decode('utf8', "削除: ") . $path;
+				},
+			)->pack();
+
+	MainLoop;
+	say "終了。";
+}
+&widget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalhierarchicalstructureoption"></a>
+##### 階層構造ウィジェット-オプション
+
+* 種類  
+  * [列リストツリー](#practicaluseTkwidgetscompendiumnormalhierarchicalstructureoption_HListpod)  
+  * ツリー  
+  * ディレクトリツリー  
+
+<a name="practicaluseTkwidgetscompendiumnormalhierarchicalstructureoption_HListpod"></a>
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * browsecmd  
+  * columns  
+  * command  
+  * drawBranch  
+  * foreground  
+  * gap  
+  * header  
+  * height  
+  * indent  
+  * indicator  
+  * indicatorCmd  
+  * itemType  
+  * padX  
+  * padY  
+  * selectBackground  
+  * selectBorderWidth  
+  * selectForeground  
+  * selectMode  
+  * sizeCmd  
+  * separator  
+  * width  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormallabframe"></a>
+#### 枠フレームウィジェット
+<https://metacpan.org/dist/Tk/view/pod/LabFrame.pod>  
+様式：
+`$mainWindow->LabFrame( オプションなど )->packなど;`  
+
+フレームウィジェットにラベルと枠を追加したウィジェットになる。  
+とりあえず、適切な名前が欲しい。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "ラベルフレーム(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $lf = $mw->LabFrame(
+			-label => decode('utf8', '枠フレーム。'),
+			-labelside => 'bottom',
+		)->pack();
+	$lf->Button(	←☆今回のウィジェットの中にボタンを配置している。
+			-textvariable => \$text,
+			-command => sub { $mw->destroy },
+		)->pack();
+
+	MainLoop;
+}
+&widget();
+```
+今回**use**で読み込むものは無かった。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormallabframeoption"></a>
+##### フレームラベル](https://metacpan.org/dist/Tk/view/pod/LabFrame.pod)ウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
+  * label  
+    フレームに表示する文字列設定。  
+  * labelside  
+    フレームに表示する文字列の配置設定。
+
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalnotebook"></a>
+#### ノートブックウィジェット
+<https://metacpan.org/dist/Tk/view/pod/NoteBook.pod>  
+前提：`use Tk::NoteBook`  
+様式：
+`$mainWindow->NoteBook( オプションなど )->packなど;`  
+
+タブ付きテキストエディタを構築できるウィジェットになる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+use Tk::NoteBook;
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "ノートブック(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub { $mw->destroy; },
+		)->pack();
+	my $note = $mw->NoteBook(
+		)->pack(
+				-expand => 1,		# 空き領域まで広げる。
+				-fill => 'both',	# x,y方向に広げる。
+			);
+	my $tab1 = $note->add(
+			'tabA',	# ここの名前がかぶることは許されない(タブ識別名)。
+			-label => decode('utf8', 'タブ1'),	# タブ名。
+		);
+	$tab1->Button(
+			-text => decode('utf8', 'ラベル表示A'),
+			-activeforeground => 'blue',
+			-command => sub { exit },
+		)->pack();
+	my $tab2 = $note->add(
+			'tabB',	# ここの名前がかぶることは許されない(タブ識別名)。
+			-label => decode('utf8', 'タブ2'),	# タブ名。
+		);
+	$tab2->Label(
+			-text => decode('utf8', 'ラベル表示B'),
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+
+* メソッド一覧。  
+  * add  
+    ノートブックにページ追加。  
+    戻り値：リファレンス。  
+    * オプション一覧。  
+      * anchor  
+      * bitmap  
+      * image  
+      * label  
+      * justify  
+      * createcmd  
+      * raisecmd  
+      * state  
+      * underline  
+      * wraplength  
+  * delete  
+    指定ページの削除。  
+  * pagecget  
+    指定ページのオプション設定取得。  
+  * pageconfigure  
+    指定ページのオプション設定。  
+  * raise  
+    指定ページの表示。  
+  * raised  
+    表示ページのリファレンスを取得。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalnotebookoption"></a>
+##### ノートブックウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font  
+      ウィジェットへの表示文字列フォント設定。  
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground  
+      ウィジェット無効時の表示テキスト色設定。  
+    * state
+    * takefocus
+  * dynamicgeometry  
+    false：ノートブックの大きさは一番大きいのに合わせて固定される。  
+    true：ウィジェットの大きさに合わせてノートブックの大きさが変化する。  
+  * ipadx  
+    ノートブックのページとウィジェットの間のx方向への余白を指定する。  
+  * ipady  
+    ノートブックのページとウィジェットの間のy方向への余白を指定する。  
+  * backpagecolor  
+  * focuscolor  
+  * inactivebackground  
+  * tabpadx  
+  * tabpady  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalrotext"></a>
+#### 読み専用テキストウィジェット
+<https://metacpan.org/dist/Tk/view/pod/ROText.pod>  
+前提：`use Tk::ROText;`  
+様式：
+`$mainWindow->ROText( オプションなど )->packなど;`  
+
+編集できない以外は、[テキスト](#practicaluseTkwidgetscompendiumnormaltext)ウィジェットと同じ。  
+悪く言えば、[メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)ウィジェットの上位版かな。  
+
+* オプション一覧  
+  * 共通オプション。  
+    * font
+      ウィジェットへの表示文字列フォント設定。  
+    * wraplength
+      1行分の表示可能最大文字数の設定。  
+    * anchor
+      文字列の表示位置の指定設定。  
+    * justify
+      段落書式属性設定。  
+    * padx
+      ウィジェット内の左右に余白を設ける設定。  
+    * pady
+      ウィジェット内の上下に余白を設ける設定。  
+    * text
+      通常のテキスト表示設定。  
+    * textvariable
+      再描画用テキスト表示設定。  
+    * underline
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * bitmap
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+    * relief
+      ウィジェット枠の種類設定。  
+    * borderwidth
+      ウィジェット枠の太さ設定。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での高さ設定  
+    * width
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
+    * foreground
+      表示テキストの色設定。  
+    * background
+      ウィジェットの背景色設定。  
+    * highlightthickness
+      ウィジェット枠の強調表示用太さ設定。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
+    * activeforeground
+      マウスオーバー用文字色設定。  
+    * activebackground
+      マウスオーバー用背景色設定。  
+    * disabledforeground
+      ウィジェット無効時の表示テキスト色設定。  
+    * state
+      反応状態の設定(押下可能かどうかを決める)。  
+    * takefocus
+      フォーカス所持可否設定。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::ROText;
+use Cwd;
+use utf8;	←☆扱いが難しい。
+
+sub widget() {
+	my $currentDir = getcwd();
+	my $mw = MainWindow->new();
+	$mw->title("読み取り専用テキスト(usePack)");
+
+	# 以下、ウィジェット生成。
+	my @files = glob "$currentDir/*md";
+	my $readonly = $mw->ROText(	←☆読み取り専用テキストウィジェット。
+		)->pack(
+				-fill => 'both', # x,y方向に広げる。
+				-expand => 1,    # 空き領域まで広げる。
+			);
+	open my $filefh, '<:utf8', $files[0] or die "$files[0]のファイルオープン失敗($!)";
+	while( <$filefh> ) {
+		chomp;
+		$readonly->insert('end', $_ . "\n");	←☆今回のウィジェットに文字列を末尾から押し込む。
+	}
+	close $filefh;
+
+	MainLoop;
+}
+&widget();
+```
+どうしても文字化けするのを何とかしたい。  
+そもそもawkやsedより優れたプログラム言語を目指しているはずなのに、多バイト文化圏への対応が後付けなのが困る。  
+todo:
+[utf8プラグマ](https://perldoc.jp/docs/perl/5.8.1/utf8.pod)を調べる。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalrotextoption"></a>
+##### 読み専用テキストウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltable"></a>
+#### テーブルウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Table.pod>  
+様式：
+`$mainWindow->Table( オプションなど )->packなど;`  
+
+2次元の表形式で文字列やウィジェットを表示できる。  
+状況に応じてスクロールバーを付けられる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::Table;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "テーブルウィジェット(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '空';
+
+	# 以下、ウィジェット生成。
+		# テーブルウィジェット。
+	my $table = $mw->Table(
+				-rows => 10,
+				-columns => 5,
+				-scrollbars => 'se',
+				-fixedrows => 1,
+				-fixedcolumns => 1,
+				-takefocus => 1,
+			)->pack(
+				-side => 'top',
+				-fill => 'both',
+				-expand => 'yes',
+				);
+	my $msg = "";
+	my $rel = "";
+	for my $yy ( 0 .. 19 ) {
+		for my $xx ( 0 .. 19 ) {
+			my $cells = "cell$xx$yy";
+			if($xx == 0) {
+				$msg = "R$yy";
+				$rel = "raised";
+			}
+			elsif(($yy == 0) and ($xx > 0)) {
+				$msg = "C$xx";
+				$rel = "raised";
+			}
+			else {
+				$msg = "($xx, $yy)";
+				$rel = "flat";
+			}
+			my $btn = $table->Button(
+				-text    => $msg,
+				-relief  => $rel,
+				-command => [ sub {
+									my ( $text ) = @_;	# Tkがクリック時に引数を渡す。
+									$output = $text;
+								},
+								$msg,
+							],
+			);
+			$table->put( $yy, $xx, $btn, );
+		}
+	}
+
+		# ラベル(エントリへの入力文字列をボタン押下によりここに表示する)。
+	$output = decode('utf8', $output);
+	my $label = $mw->Label(
+			-textvariable => \$output,
+		)->pack();
+
+	MainLoop;
+	say "終了。";
+}
+&widget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltableoption"></a>
+##### テーブルウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltiler"></a>
+#### タイルフレームロールウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Tiler.pod>  
+様式：
+`my $tiles = $mainWindow->Scrolled('Tiler', -columns => 列数, -rows => 行数 )->packなど;`  
+`$tiles->Manage(ウィジェットを多数備えた配列を指定する);`  
+
+基本的には、今回のウィジェットをウィンドウの大きさに合わせた方が使いやすいように思う。  
+その理由は、列と行を指定した場合、起動時にのみ適用するだけで、ウィンドウに大きさを合わせることにより、その列と行が都度変化する。  
+固定したい場合は、ウィンドウの大きさに追随しないため、列と行の指定が意味のある物になる。  
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * columns  
+    Manageメソッドに指定するウィジェットの配置列数を指定する。  
+  * rows  
+    Manageメソッドに指定するウィジェットの配置行数を指定する。  
+
+* メソッド名  
+  * Manage(引数1, 引数2, ・・・)  
+    引数に渡されたウィジェットを行の左から順に列配置し、表示可能限界に到達次第、次の行に移動する。  
+    表示順）**-columns => 3, -rows => 2**  
+    1. [1-1]  
+    1. [1-1][2-1]  
+    1. [1-1][2-1][3-1]  
+    1. [1-1][2-1][3-1]  
+       [1-2]  
+    1. [1-1][2-1][3-1]  
+       [1-2][2-2]  
+    1. [1-1][2-1][3-1]  
+       [1-2][2-2][3-2]  
+    * ウィンドウの自動リサイズにより、変化する。  
+      * [1-1][2-1][3-1][1-2][2-2][3-2]  
+      * [1-1][2-1]  
+        [3-1][1-2]  
+        [2-2][3-2]  
+
+具体的なプログラムは、[ボタン](#practicaluseTkwidgetscompendiumnormalbutton)のマウスカーソルに記載してる。  
+[マウスオーバ時のマウスカーソル形状変更設定(-cursor)](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
+※現在は、[共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)扱いの場所に移動済み。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltixgrid"></a>
+#### 格子テーブルウィジェット
+<https://metacpan.org/dist/Tk/view/pod/TixGrid.pod>  
+様式：
+`$mainWindow->TixGrid( オプションなど )->packなど;`  
+
+[テーブルウィジェット](#practicaluseTkwidgetscompendiumnormaltable)より機能が豊富にある。  
+しかし、
+> The port of Tix C code and some of the bindings to perl/Tk is done but still need further work. In several places the intent of the Tix code is not yet understood.
+
+とのことで、まだ十分に使えるとは思えず、使ったとしても仕様変更が入るかもしれない。  
+
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltixgridoption"></a>
+##### 格子テーブルウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * browseCmd  
+  * Command  
+  * editDoneCmd  
+  * editNotifyCmd  
+  * FloatingCols  
+  * FloatingRows  
+  * formatCmd  
+  * leftMargin  
+  * itemType  
+  * selectMode  
+  * selectUnit  
+  * sizeCmd  
+  * topMargin  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltlist"></a>
+#### 笊リストウィジェット
+<https://metacpan.org/dist/Tk/view/pod/TList.pod>  
+前提：`use Tk::TList`  
+様式：
+`$mainWindow->TList( オプションなど )->packなど;`  
+`my $tiles = $mainWindow->Scrolled('TList', オプションなど )->packなど;`  
+
+Listboxウィジェットの2次元配列版。  
+[タイルフレームロール](#practicaluseTkwidgetscompendiumnormaltiler)ウィジェットのように、ウィンドウの大きさに合わせてリストの並びが変化する。  
+逆に、[格子テーブル](#practicaluseTkwidgetscompendiumnormaltixgrid)ウィジェットのように、列と行で位置を管理するわけではない。  
+それらを踏まえれば笊(ザル・細かく裂いた竹で編んだ入れ物)は不適切な名前だったか？  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "笊リスト(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $Bamboo = 'Bamboo';
+	my $label = $mw->Label(
+			-textvariable => \$Bamboo,
+		)->pack(
+			);
+	my $tlist = $mw->TList(
+		)->pack(
+				-fill => 'both',	# x,y方向に広げる。
+				-expand => 1,		# 空き領域まで広げる。
+			);
+	while( <*> ) {	# ここでカレントディレクトリ配下のマークダウンファイルを表示する。
+		chomp;
+		if( -f $_ ) {
+			$tlist->insert(
+					'end',
+					-text => decode('utf8', "$_"),
+				);
+		}
+	}
+
+	MainLoop;
+}
+&widget();
+```
+todo:
+使い方が全く分からないため、調べる。  
+
+* リスト用添え字一覧。  
+  ※[リストボックス](#practicaluseTkwidgetscompendiumnormallistbox)ウィジェットと同様。  
+  * n(任意の整数)  
+    項目の位置を指す。  
+    ※項目の先頭(一番上)を0とした整数値を使う。  
+  * anchor  
+    錨を降ろす位置を指す。  
+  * end  
+    最後尾の次の位置を指す。  
+  * @x,y  
+    リストボックスのxy座標上にある項目を指す。  
+
+* メソッド一覧。  
+  * anchorSet  
+  * anchorClear  
+  * delete  
+  * entrycget  
+  * entryconfigure  
+  * insert  
+  * infoAnchor  
+  * infoSelection  
+  * nearest  
+  * selectionClear  
+  * selectionIncludes  
+  * selectionSet  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltlistoption"></a>
+##### 笊リストウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+      ウィジェットへの表示文字列フォント設定。  
+    * wraplength
+      1行分の表示可能最大文字数の設定。  
+    * anchor
+      文字列の表示位置の指定設定。  
+    * justify
+      段落書式属性設定。  
+    * padx
+      ウィジェット内の左右に余白を設ける設定。  
+    * pady
+      ウィジェット内の上下に余白を設ける設定。  
+    * text
+      通常のテキスト表示設定。  
+    * textvariable
+      再描画用テキスト表示設定。  
+    * underline
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * bitmap
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+    * relief
+      ウィジェット枠の種類設定。  
+    * borderwidth
+      ウィジェット枠の太さ設定。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での高さ設定  
+    * width
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
+    * foreground
+      表示テキストの色設定。  
+    * background
+      ウィジェットの背景色設定。  
+    * highlightthickness
+      ウィジェット枠の強調表示用太さ設定。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
+    * activeforeground
+      マウスオーバー用文字色設定。  
+    * activebackground
+      マウスオーバー用背景色設定。  
+    * disabledforeground
+      ウィジェット無効時の表示テキスト色設定。  
+    * state
+      反応状態の設定(押下可能かどうかを決める)。  
+    * takefocus
+      フォーカス所持可否設定。  
+  * browsecmd  
+    リスト項目から選んだときに実行する関数ポインタ設定。  
+  * command  
+    リスト項目をダブルクリックしたときに実行する関数ポインタ設定。  
+  * itemtype  
+    見映えの設定。  
+    **image**・**imagetext**・**text**・**window**  
+  * orient  
+    リスト項目の並ぶ方向設定。  
+    * vertical(垂直方向)  
+      上から下へ順番に並べる。  
+    * horizontal(水平方向)  
+      左から右へ順番に並べる。  
+  * selectmode  
+    マウス選択時の挙動設定。  
+    **single**(デフォルト値)・**browse**・**multiple**・**extended**  
+  * sizecmd  
+    ウィンドウの大きさ変更時に実行する関数ポインタ設定(ユーザによる変更時に呼び出される？)。  
+
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalisaconstruct"></a>
+### 複合ウィジェット
+既存のウィジェットを継承して、新しいウィジェットを作ることのようだ。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcommonconfig"></a>
+### ウィジェットの共通設定
+todo:
+ウィジェット全般に関する設定として調査する。  
+設定情報の取得には、**configure**・**cget**の2種類がある。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcommonoption"></a>
+### ウィジェットの共通オプション
+
+* 共通オプション一覧(説明は、ボタンウィジェットにある)  
+  * ウィジェットへのテキスト表示設定。  
+    * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
+      ウィジェットへの表示文字列フォント設定。  
+    * [wraplength](#practicaluseTkwidgetscompendiumnormalbuttonoptionwraplength)  
+      1行分の表示可能最大文字数の設定。  
+    * [anchor](#practicaluseTkwidgetscompendiumnormalbuttonoptionanchor)  
+      文字列の表示位置の指定設定。  
+    * [justify](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)  
+      段落書式属性設定。  
+    * [padx](#practicaluseTkwidgetscompendiumnormalbuttonoptionpadx)  
+      ウィジェット内の左右に余白を設ける設定。  
+    * [pady](#practicaluseTkwidgetscompendiumnormalbuttonoptionpady)  
+      ウィジェット内の上下に余白を設ける設定。  
+    * [text](#practicaluseTkwidgetscompendiumnormalbuttonoptiontext)  
+      通常のテキスト表示設定。  
+    * [textvariable](#practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable)  
+      再描画用テキスト表示設定。  
+    * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
+  * ウィジェットへの画像表示設定。  
+    * [image](#practicaluseTkwidgetscompendiumnormalbuttonoptionimage)  
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * [bitmap](#practicaluseTkwidgetscompendiumnormalbuttonoptionbitmap)  
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+  * ウィジェットの見映え設定。  
+    * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
+      ウィジェット枠の種類設定。  
+    * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
+      ウィジェット枠の太さ設定。  
+    * [highlightthickness](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightthickness)  
+      ウィジェット枠の強調表示用太さ設定。  
+    * [cursor](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+  * ウィジェットの大きさ変更設定。  
+    * [height](#practicaluseTkwidgetscompendiumnormalbuttonoptionheight)  
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での高さ設定  
+    * [width](#practicaluseTkwidgetscompendiumnormalbuttonoptionwidth)  
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
+  * ウィジェットの色設定。  
+    * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
+      表示テキストの色設定。  
+    * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
+      ウィジェットの背景色設定。  
+    * [highlightcolor](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor)  
+      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
+    * [highlightbackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightbackground)  
+      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
+    * [activeforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground)  
+      マウスオーバー用文字色設定。  
+    * [activebackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground)  
+      マウスオーバー用背景色設定。  
+    * [disabledforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptiondisabledforeground)  
+      ウィジェット無効時の表示テキスト色設定。  
+  * ボタンの反応切り替え設定。  
+    * [state](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)  
+      反応状態の設定(押下可能かどうかを決める)。  
+    * [takefocus](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)  
+      フォーカス所持可否設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcommonmethod"></a>
+### ウィジェットの共通メソッド
+
+* 共通メソッド一覧  
+  * 階層構造  
+  * 色関連  
+  * オプションデータベース  
+  * アプリケーションの名前  
+  * ウィジェットの存在  
+  * ウィジェットのマップ確認  
+  * 画面上の距離の換算  
+  * ウィジェットの大きさ  
+  * ウィジェットの位置  
+  * スクリーン情報  
+  * アトム関連  
+  * ベル(鳴らす)  
+  * クリップボード  
+  * セレクション関連  
+  * ウィジェット削除  
+  * フォーカス関連  
+  * グラブ関連  
+  * アプリケーション間通信  
+  * イベント発生待ち  
+  * コマンド行オプション解析  
+  * 実行遅延  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
 </details>
 
 <a name="practicaluseGUIPerlPrima"></a>
 <details><summary>応用知識-Perl/Prima(GUI)</summary>
 
-過去に、Tkモジュールを用いてGUI開発の勉強をしていた。  
-今の派遣先から生産性が低いということで、2年前の12月にクビになってしまったのだが、自社の社長が派遣先にお願いして延長してもらえた。  
-そのため、社長の期待に応えるためにも頑張って作業をこなしていこうと思い、JavaScript言語の勉強を(ちょろっと)していたため、Perl/Tkに関われなかった。  
-生産性を上げたはずなのに、派遣先から契約内容は変えてもらえず、逆に本当にクビになった。  
-目に見える結果を出しているのに、派遣先から裏切られて社会人生活が終わりを迎えるが、めげずに勉強を再開しようと思い、Perl/Tkに戻った・・・のだが、起動しない。  
-あぁ私の社会人生活が終わりを迎えたに同調しなくても・・・そもそも作業の前倒しが仕事って・・・とても知的産業とは思えない価値観を持つ会社だった。  
+過去に、Tkモジュールを用いてGUI開発の勉強をしていたが、期間が空いた。  
+そして、現在Perl/Tkに戻った・・・のだが、起動しない。  
 何をしても再開できないため、今回[Perl/Prima](https://metacpan.org/dist/Prima/)モジュールを導入することにした。  
-あぁ社会人生活もこの程度の小手先で復活できないかな・・・。  
 CPANでの[Perl/Tkx](https://metacpan.org/dist/Tkx)と言うのも存在する(Tkより新しいが、それでも古く、開発が止まっているようだ)。  
 
 今回のGUI開発はTk環境を取り戻すまでのその場しのぎであるため、上っ面のみ調べる。  
-
-それにしても社内で愚痴をこぼしたらクビになった。
-驚くことに、私が社外で愚痴るのは、派遣先の社長から許可をもらった。
-	www.scsk.jp
-派遣会社との契約に関して管原一厚が担っており、生産性が低いという理由でクビになるため、頑張って1人月分以上の稼働をして挽回していると思っていた。
-そして、クビになったよ。
-そもそも社内ルールを守ろうとしない理由は何だ？
-効率重視するくせして、プロジェクトリーダの篠田和彦は効率よりもゴミ作りを優先することを押し付けてきた。
-何のためのSEプラス(SmartEpisode Plus)を掲げているんだ？
-日本が決めた教育制度ですら否定するんだが、こんな国賊を野放しにする理由は何だ？
-社内ルールを無視して日本の決め事を無視して私との約束を反故にする。
-何なんだよ。
 
 ※残念ながら**日本語**を埋め込むことができない(文字化けする)。  
 
