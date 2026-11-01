@@ -8,17 +8,33 @@
 <a name="claudeCodeWhole"></a>
 ## Claude Code利用作業。
 
-
+概要<https://code.claude.com/docs/ja/overview>  
 
 
 くそぉ。  
 毎月の支払金額がでかくてフリータには利用できないことがわかった。  
+　　<https://claude.com/ja/pricing>  
+　　18ドル(1ドル==1576円)ほぼ3千円ほど。  
 この金額は出せない。  
 そして、[ローカルLLM](./ローカルQwen_作業メモなど何でも詰め込む.md)も動かないことが多々あった。  
 貧乏人は貧乏なままなんだろう。  
 もしくは、もう少し軽めのローカルLLMを選ぶのがいいのか？  
 トンチンカンな返答や嘘を言われても困るしな・・・くっそぉ。  
 
+APIでは、上記と異なる。  
+　　<https://claude.com/ja/pricing#api>  
+　　<https://platform.claude.com/docs/ja/about-claude/pricing>  
+
+コーディング用ではsonnetが一番安い？  
+　　<https://platform.claude.com/docs/ja/models/sonnet-5-5/overview>
+
+以下適切に使いこなす必要がある。  
+　　opusが最強のようだ(支払額も？)。  
+　　<https://platform.claude.com/docs/ja/models/opus-5-5/overview>  
+　　haikuが最安値のようだ(能力は？)。  
+　　<https://platform.claude.com/docs/ja/models/haiku-5-5/overview>  
+　　fableは？  
+　　<https://platform.claude.com/docs/ja/models/fable-5-1/overview>  
 
 
 
