@@ -10,6 +10,17 @@
 
 概要<https://code.claude.com/docs/ja/overview>  
 
+* Anthropic社上場  
+  [【「134兆円」国家予算超え“AI投資”の賭け】「人類はまだClaudeを使いこなせてない」アンソロピック／上場書類が示す滅亡リスク／Fable超えの「パワフルAI」とは／今井翔太【AI QUEST】](https://www.youtube.com/watch?v=y7NAjBZjm9k)  
+
+* Anthropic社のClaudeは半年で赤字12兆円。  
+  [【Anthropic上場】赤字12兆円の9割は“帳簿の上”？Claudeを作る会社の決算を読み解く【ずんだもん解説】](https://www.youtube.com/watch?v=yZ4ZX-dLhn8)  
+  [【速報】ClaudeのAnthropicが半年で赤字12兆円…上場目論見書でバレた「100兆円の鎖」と初日売り逃げの罠](https://www.youtube.com/watch?v=HxVvjJNiK1c)  
+  [【緊急】マズい…Claude Codeのアンソロピックが半年赤字12兆円でオワコンかもしれないので解説します。](https://www.youtube.com/watch?v=ZgvFk6fS8RM)  
+  [【Claude】アンソロピックがNASDAQ上場へ！売上14倍・807億ドル赤字？徹底解説](https://www.youtube.com/watch?v=fLdBtnkFX8g)  
+  [Claudeの会社「赤字807億ドル」の正体｜上場書類で開く、株を買っても動かせない会社](https://www.youtube.com/watch?v=4ExMhS8siIs)  
+  [AnthropicがIPO申請！売上2.6兆円、赤字12.7兆円の正体は？Claudeの会社を解説](https://www.youtube.com/watch?v=l4ApD8LzoGY)  
+
 
 くそぉ。  
 毎月の支払金額がでかくてフリータには利用できないことがわかった。  
