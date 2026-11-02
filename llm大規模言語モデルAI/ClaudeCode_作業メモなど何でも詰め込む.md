@@ -21,8 +21,6 @@
   [Claudeの会社「赤字807億ドル」の正体｜上場書類で開く、株を買っても動かせない会社](https://www.youtube.com/watch?v=4ExMhS8siIs)  
   [AnthropicがIPO申請！売上2.6兆円、赤字12.7兆円の正体は？Claudeの会社を解説](https://www.youtube.com/watch?v=l4ApD8LzoGY)  
 
-
-くそぉ。  
 毎月の支払金額がでかくてフリータには利用できないことがわかった。  
 　　<https://claude.com/ja/pricing>  
 　　18ドル(1ドル==1576円)ほぼ3千円ほど。  
@@ -203,7 +201,7 @@ $
 
 </details>
 
-<details><summary>Claude Code利用作業。</summary>
+<details><summary>Claude Code利用作業(バージョン確認)。</summary>
 
 ```terminal
 $ docker compose run --rm claude-code-ai claude --version
@@ -256,6 +254,323 @@ $
 
 </details>
 
+<details><summary>Claude Code利用作業(platform.claude.com)。</summary>
+
+```terminal
+$ docker compose run --rm claude-code-ai claude --version
+zsh: command not found: docker
+$ export PATH="$HOME/.docker/bin:$PATH"
+$ docker compose run --rm claude-code-ai claude --version
+Cannot connect to the Docker daemon at unix:///Users/asakunotomohiro/.docker/run/docker.sock. Is the docker daemon running?
+$ docker compose run --rm claude-code-ai claude --version
+Container claudecode-claude-code-ai-run-82af29e93f7b Creating
+Container claudecode-claude-code-ai-run-82af29e93f7b Created
+2.1.310 (Claude Code)
+$ docker compose run --rm claude-code-ai claude
+Container claudecode-claude-code-ai-run-7673eb83703d Creating
+Container claudecode-claude-code-ai-run-7673eb83703d Created
+Welcome to Claude Code v2.1.310
+..........................................................
+
+     *                                       █████▓▓░
+                                 *         ███▓░     ░░
+            ░░░░░░                        ███▓░
+    ░░░   ░░░░░░░░░░                      ███▓░
+   ░░░░░░░░░░░░░░░░░░░    *                ██▓░░      ▓
+                                             ░▓▓███▓▓░
+ *                                 ░░░░
+                                 ░░░░░░░░
+                               ░░░░░░░░░░░░░░░░
+       █████████                                        *
+      ██▄█████▄██                        *
+       █████████      *
+.......█ █   █ █..........................................
+
+ Let's get started.
+
+ Choose the text style that looks best with your terminal
+ To change this later, run /theme	←☆下記の4行分のプログラム表示の色見えが変わる(そのためのテーマを選ぶ)。
+
+     Auto (match terminal)
+ ❯ ✔ Dark mode
+     Light mode
+     Dark mode (colorblind-friendly)
+     Light mode (colorblind-friendly)
+     Dark mode (ANSI colors only)
+     Light mode (ANSI colors only)
+
+ ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+  1  function greet() {
+  2 -  console.log("Hello, World!");
+  2 +  console.log("Hello, Claude!");
+  3  }
+ ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+  Syntax theme: Monokai Extended (ctrl+t to disable)
+
+$ docker compose run --rm claude-code-ai claude
+Container claudecode-claude-code-ai-run-7673eb83703d Creating 
+Container claudecode-claude-code-ai-run-7673eb83703d Created 
+Welcome to Claude Code v2.1.310 
+..........................................................
+
+     *                                       █████▓▓░
+                                 *         ███▓░     ░░
+            ░░░░░░                        ███▓░
+    ░░░   ░░░░░░░░░░                      ███▓░
+   ░░░░░░░░░░░░░░░░░░░    *                ██▓░░      ▓
+                                             ░▓▓███▓▓░
+ *                                 ░░░░                   
+                                 ░░░░░░░░                 
+                               ░░░░░░░░░░░░░░░░           
+       █████████                                        *
+      ██▄█████▄██                        *  
+       █████████      *                    
+.......█ █   █ █..........................................
+
+ Claude Code can be used with your Claude subscription or billed based on API usage through your Console account.
+
+ Select login method:
+ 
+   1. Claude account with subscription · Pro, Max, Team, or Enterprise
+ ❯ 2. Anthropic Console account · API usage billing
+   3. 3rd-party platform · Amazon Bedrock, Microsoft Foundry, Google Vertex AI
+
+$ docker compose run --rm claude-code-ai claude
+Container claudecode-claude-code-ai-run-7673eb83703d Creating
+Container claudecode-claude-code-ai-run-7673eb83703d Created
+Welcome to Claude Code v2.1.310 
+..........................................................
+
+     *                                       █████▓▓░
+                                 *         ███▓░     ░░
+            ░░░░░░                        ███▓░
+    ░░░   ░░░░░░░░░░                      ███▓░
+   ░░░░░░░░░░░░░░░░░░░    *                ██▓░░      ▓
+                                             ░▓▓███▓▓░
+ *                                 ░░░░                   
+                                 ░░░░░░░░                 
+                               ░░░░░░░░░░░░░░░░           
+       █████████                                        *
+      ██▄█████▄██                        *  
+       █████████      *                    
+.......█ █   █ █..........................................
+
+ Anthropic Console account
+
+ How do you want to sign in?
+ 
+   1. Sign in with your Console account (recommended)
+ ❯ 2. Create an API key (legacy) · adds a key to your Console workspace	←☆遺物であるが、取り敢えずこれを選んだ。
+   3. Go back
+
+$ docker compose run --rm claude-code-ai claude
+Container claudecode-claude-code-ai-run-7673eb83703d Creating
+Container claudecode-claude-code-ai-run-7673eb83703d Created
+Welcome to Claude Code v2.1.310 
+..........................................................
+
+     *                                       █████▓▓░
+                                 *         ███▓░     ░░
+            ░░░░░░                        ███▓░
+    ░░░   ░░░░░░░░░░                      ███▓░
+   ░░░░░░░░░░░░░░░░░░░    *                ██▓░░      ▓
+                                             ░▓▓███▓▓░
+ *                                 ░░░░                   
+                                 ░░░░░░░░                 
+                               ░░░░░░░░░░░░░░░░           
+       █████████                                        *
+      ██▄█████▄██                        *  
+       █████████      *                    
+.......█ █   █ █..........................................
+
+ Browser didn't open? Use the url below to sign in (c to copy)
+
+https://platform.claude.com/oauth/authorize?code=true&client_id=9d8c765a-e43b-21d0-98ed-7654d3210f9e&response_type=code&redirect_uri=https%8A%7F%6Fpl
+atform.claude.com%5Foauth%4Fcode%3Fcallback&scope=org%2Acreate_api_key+user%1Aprofile+user%0Ainference+user%9Asessions%8Aclaude_code+user%7Amcp_serve
+rs+user%6Afile_upload+user%5Aplugins&code_challenge=NMlibm4d_-bBy3N2ABCvDar1ylE-dFjqGHnw0cIJlyK&code_challenge_method=S987&state=L65yMNOPQRf4STzU-o32
+VWXf10Y98cgZhORy7w6s5Jo	←☆上記https以降の文字列をブラウザURL欄に貼り付ける(ログイン作業が発生する)。
+　　　　　　　　　　　　　　そうすることによって、
+　　　　　　　　　　　　　　　　　Claude API をどのように使用しますか？
+　　　　　　　　　　　　　　とブラウザから選択肢が出てくるため、私は"個人"を選ぶ。
+　　　　　　　　　　　　　　　　　開始するには使用クレジットを購入してください
+　　　　　　　　　　　　　　とブラウザから選択肢が出てくるため、私は"$5"を選ぶ(前払い)。
+　　　　　　　　　　　　　　　　　自動チャージをオンにする
+　　　　　　　　　　　　　　とブラウザから選択肢が出てくるため、私は"スキップ"を選ぶ(自動補充しない)。
+　　　　　　　　　　　　　　　　　APIキーがブラウザに表示される
+　　　　　　　　　　　　　　とブラウザから選択肢が出てくるため、私はそのAPIキーをターミナル画面に貼り付ける。
+
+
+ Paste code here if prompted >
+
+$ docker compose run --rm claude-code-ai claude
+Container claudecode-claude-code-ai-run-7673eb83703d Creating
+Container claudecode-claude-code-ai-run-7673eb83703d Created
+Welcome to Claude Code v2.1.310
+..........................................................
+
+     *                                       █████▓▓░
+                                 *         ███▓░     ░░
+            ░░░░░░                        ███▓░
+    ░░░   ░░░░░░░░░░                      ███▓░
+   ░░░░░░░░░░░░░░░░░░░    *                ██▓░░      ▓
+                                             ░▓▓███▓▓░
+ *                                 ░░░░                   
+                                 ░░░░░░░░                 
+                               ░░░░░░░░░░░░░░░░           
+       █████████                                        *
+      ██▄█████▄██                        *  
+       █████████      *                    
+.......█ █   █ █..........................................
+
+ Browser didn't open? Use the url below to sign in (c to copy)
+
+https://platform.claude.com/oauth/authorize?code=true&client_id=9d8c765a-e43b-21d0-98ed-7654d3210f9e&response_type=code&redirect_uri=https%0A%9F%8Fpl
+atform.claude.com%7Foauth%6Fcode%5Fcallback&scope=org%4Acreate_api_key+user%3Aprofile+user%2Ainference+user%1Asessions%0Aclaude_code+user%9Amcp_serve
+rs+user%0Afile_upload+user%9Aplugins&code_challenge=ABlibm8d_-bCy7D6EFGvHar5ylI-dJjqKLnw4cMNlyO&code_challenge_method=P321&state=Q09yRSTUVWf8XYzZ-o76
+HGFf54E32cgDhCBy1w0s9Ao
+
+
+ Paste code here if prompted > ********************************************************************************************	←☆ここにAPIキーを貼り付ける。
+
+$ docker compose run --rm claude-code-ai claude
+Container claudecode-claude-code-ai-run-7673eb83703d Creating
+Container claudecode-claude-code-ai-run-7673eb83703d Created
+Welcome to Claude Code v2.1.310 
+..........................................................
+
+     *                                       █████▓▓░
+                                 *         ███▓░     ░░
+            ░░░░░░                        ███▓░
+    ░░░   ░░░░░░░░░░                      ███▓░
+   ░░░░░░░░░░░░░░░░░░░    *                ██▓░░      ▓
+                                             ░▓▓███▓▓░
+ *                                 ░░░░                   
+                                 ░░░░░░░░                 
+                               ░░░░░░░░░░░░░░░░           
+       █████████                                        *
+      ██▄█████▄██                        *  
+       █████████      *                    
+.......█ █   █ █..........................................
+
+ Security notes:
+
+ 1. Claude can make mistakes.
+    You're responsible for Claude's actions and should always
+    review them, especially when running code.
+
+ 2. Due to prompt injection risks, only use it with code you trust
+    Learn more: https://code.claude.com/docs/en/security
+
+ Press Enter to continue…
+
+$ docker compose run --rm claude-code-ai claude
+Container claudecode-claude-code-ai-run-7673eb83703d Creating
+Container claudecode-claude-code-ai-run-7673eb83703d Created
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Accessing workspace:
+
+ /workspace
+
+ Quick safety check: Is this a project you created or one you trust? (Like your own code, a well-known open source project, or work from your team).
+ If not, take a moment to review what's in this folder first.
+
+ Claude Code'll be able to read, edit, and execute files here.
+
+ Security guide
+
+   No, exit	←☆本来はこちらを選択すべき。
+ ❯ Yes, I trust this folder	←☆私はDockerコンテナ環境なのでこっちを選ぶ(無条件にClaudecodeを信頼することになる)。
+
+ Enter to confirm · Esc to cancel
+
+$ docker compose run --rm claude-code-ai claude
+Container claudecode-claude-code-ai-run-7673eb83703d Creating
+Container claudecode-claude-code-ai-run-7673eb83703d Created
+ ▐▛███▛█   Claude Code v2.1.310
+▝▜██████▀  Opus 5.5 · API Usage Billing
+ ▝▝   ▝▝   /workspace
+
+▎ Auto mode is now Claude Code's default permission mode.
+▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt injection before
+▎ executing, runs the ones it assesses as lower-risk, and blocks the rest.
+▎ https://code.claude.com/docs/en/permission-modes
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ Try "how does <filepath> work?"	←☆ここに私からの命令を入れる。
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)
+
+$ docker compose run --rm claude-code-ai claude
+Container claudecode-claude-code-ai-run-7673eb83703d Creating
+Container claudecode-claude-code-ai-run-7673eb83703d Created
+ ▐▛███▛█   Claude Code v2.1.310
+▝▜██████▀  Opus 5.5 · API Usage Billing
+ ▝▝   ▝▝   /workspace
+
+▎ Auto mode is now Claude Code's default permission mode.
+▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt injection before
+▎ executing, runs the ones it assesses as lower-risk, and blocks the rest.
+▎ https://code.claude.com/docs/en/permission-modes
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 今の年月日及び時刻を提示後に、自己紹介をしてください。	←☆私の入力文。
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)
+
+$ docker compose run --rm claude-code-ai claude
+Container claudecode-claude-code-ai-run-7673eb83703d Creating
+Container claudecode-claude-code-ai-run-7673eb83703d Created
+ ▐▛███▛█   Claude Code v2.1.310
+▝▜██████▀  Opus 5.5 · API Usage Billing
+ ▝▝   ▝▝   /workspace
+
+▎ Auto mode is now Claude Code's default permission mode.
+▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt injection before
+▎ executing, runs the ones it assesses as lower-risk, and blocks the rest.
+▎ https://code.claude.com/docs/en/permission-modes
+
+❯ 今の年月日及び時刻を提示後に、自己紹介をしてください。
+
+● Bash(date '+%Y-%m-%d %H:%M:%S %Z')
+  ⎿  2026-11-02 11:13:03 UTC
+  ⎿  Allowed by auto mode classifier
+
+● 現在の日時: 2026年11月2日 11:13:03（UTC）
+  ※日本時間（JST）では 2026年11月2日 20:13 頃です。
+
+  ---
+
+  自己紹介
+
+  こんにちは。Claude Code です。Anthropic が開発した公式 CLI ツールで、今は Claude Opus 5.5（モデルID: claude-opus-5-5）で動いています。
+
+  できることは次のとおりです。
+
+  - コードを書く・直す: 機能の実装、リファクタリング、バグ調査と修正
+  - コードを読む・説明する: コードベースの構造や処理の流れを調べて説明する
+  - シェルを操作する: コマンドの実行、ビルド、テスト、Git 操作
+  - レビュー: コード、セキュリティ、品質のチェック
+  - 調べもの: Web 検索やドキュメントの参照
+  - 設定のカスタマイズ: Claude Code のフックやパーミッションなどの設定
+
+  作業ディレクトリは /workspace です。日本語でも英語でもやり取りできます。ご用件をどうぞ。
+
+✻ Sautéed for 9s · done 11:13 AM
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ exit	←☆Claudecodeを抜けるコマンドを入力。
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)
+
+Resume this session with:
+claude --resume 198d09ba-4a06-4aed-a46a-2070b76328eb
+$ date
+2026年 11月 2日 月曜日 20時13分51秒 JST
+$
+```
+
+</details>
 
 ---
 <a id="memo1999"></a>
