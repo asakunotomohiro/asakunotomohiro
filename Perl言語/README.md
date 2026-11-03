@@ -256,6 +256,7 @@ $
   * [x] [パッケージ](#practicalusePackages)  
   * [ ] [SQL/DBI](#practicalusesqlDBI)  
   * [ ] [GUI/Tk](#practicaluseGUIPerlTk)  
+  * [ ] [GUI/Prima](#practicaluseGUIPerlPrima)  
   * [ ] [Microsoft Excel](#practicalusemsExcel)  
   * [x] [eval(例外処理)](#practicaluseevalexceptionhandling)  
 
@@ -378,7 +379,7 @@ Unix以外のシステムでは、`#!perl`と記述するそうだ(記述した�
 
 
 <a name="practicaluseTkHelloWorld"></a>
-#### ハローワールドプログラム
+#### Tkハローワールドプログラム
 定番だが、今回は[GUI画面](#practicaluseGUIPerlTk)だ。  
 
 以下、プログラム。
@@ -402,6 +403,40 @@ sub gui() {
 ウィンドウの大きさはボタンに合わせているのだろう。  
 
 当たり前だが、プログラムを動かす場合、XQuartzが起動する(そのため、実際にプログラムが動くまでに時間が掛かる)。  
+
+
+<a name="practicalusePrimaHelloWorld"></a>
+#### Primaハローワールドプログラム
+定番だが、今回は[GUI画面](#practicaluseGUIPerlPrima)だ。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Prima qw(Application Buttons MsgBox);
+
+sub gui() {
+	my $window = Prima::MainWindow-> new(
+		text     => 'Hello world!',	←☆タイトルバーに表示する文字列。
+		size     => [ 200, 200],	←☆ウィンドウの大きさ。
+	);
+
+	$window-> insert( Button =>
+		text     => 'Click me',	←☆ボタンに表示する文字列。
+		growMode => gm::Center,	←☆ボタンの配置場所。
+		onClick  => sub {	←☆ボタン押下後の挙動。
+			message("Hello!")
+		}
+	);
+
+	Prima->run;
+}
+&gui();
+```
+小さいウィンドウが開き、その中にボタンがある。  
+今回は、そのボタンをクリックすることでメッセージを出すようにしてある。
+
+当たり前だが、プログラムを動かす場合、XQuartzが起動する(そのため、実際にプログラムが動くまでに時間が掛かる)。  
+※もとはLinuxで動かす前提のモジュールなのだろう。XQuartz不要で動かすGUI環境が欲しい。
 
 
 <a name="algorithmNotes"></a>
@@ -15807,9 +15842,6 @@ canメソッドにより、親クラス以降に使いたいメソッドがあ�
 当たり前だが、isaメソッドと同じくリファレンス利用が必須になるため、その対処も必須になる。  
 VERSIONメソッドにより、クラス内の **$VERSION** 変数値を返す(使い方不明)。  
 
-todo:
-evalを調べる。  
-
 
 <a name="objectorientedPerl4894713004oneInheritanceExplicitdata"></a>
 ###### データの明示継承
@@ -20812,35 +20844,47 @@ CPANでの[Perl/Qt](https://metacpan.org/release/AWIN/PerlQt-1.05)と言うの�
 
 当たり前だが、GUI開発はちょっとした衝動に駆られただけなので、上っ面のみ調べる。  
 深掘りすることはない。  
+また、基本的なGUI開発にはPackジオメトリマネージャを主に使っていくため、何かあれば、そこに書き込んでいくことにする。  
 
+そして、簡易的な動作確認だけならば、事前準備はほぼ不要。  
+ターミナル上で、`ptksh`を打ち込むだけで完了する。  
+そうすることにより、XQuartzのコンソール画面が起動する。  
+そこに、ウィジェットなどを追加することで、画面が起動する。  
+※すでに、**MainWindow -> $mw**が定義済みであるため。  
+
+以下、ボタン追加例）
+```terminal
+ptksh V2.03 perl V5.034000 Tk V804.036  MainWindow -> $mw
+
+	@INC:
+	  perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level
+	  perl5/perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0
+	  perl5/perlbrew/perls/perl-5.34.0/lib/5.34.0/darwin-2level
+	  perl5/perlbrew/perls/perl-5.34.0/lib/5.34.0
+Type 'h<Return>' at the prompt for help
+Reading history ...
+ptksh> $mw->Button(-text=>'testButton',)->pack()	←☆今回、これを追加した。
+# Tk::Button=HASH(0x7fc925b95d68)
+ptksh>
+```
+上記で追加した1行入力後にEnterキー押下により、ボタン付きのウィンドウが起動する。  
+※終了は、コンソール画面で**exit**を打ち込む。  
+
+<a name="practicaluseGUIPerlTkcontents"></a>
 * 目次  
   * [Perl/Tkの概要](#practicaluseTksummary)  
   * [HelloWorld](#practicaluseTkHelloWorld)  
   * [ジオメトリ管理](#practicaluseTkgeometrymanagement)  
     かなり重要な存在。  
-    現在packのみ調べた。  
-    ゆくゆくは、gridとplaceも調べる。  
-  * 基本的なボタン  
-  * チェックボタン  
-  * ラジオボタン  
-  * ラベル  
-  * エントリ  
-  * スクロールバー  
-  * リストボックスウィジェット  
-  * テキストウィジェット  
-  * キャンバスウィジェット  
-  * スケールウィジェット  
-  * メニュー  
-  * フレームウィジェット  
-    目に見えないが、多数のウィジェットを区切るために用いる(配置に使う)。  
+    現在pack・grid・placeを調べた。  
+  * [ウィジェット](#practicaluseTkwidgetscompendium)  
   * 特別なウィジェット  
     以下2種類は、他のウィジェットを内包する。  
     * メインウィンドウウィジェット  
       他のどのウィジェットよりも先に作られる。  
     * トップレベルウィジェット  
   * イベントのバインディング  
-  * 複合ウィジェット  
-  * 全てのウィジェットに共通するメソッド  
+  * フォント関係  
 
 
 <a name="practicalTkuseprestageinstall"></a>
@@ -20852,12 +20896,13 @@ Perlを用いたTk開発のために、Tkをインストールするのは当然
 couldn't connect to display ":0" at MainWindow.pm line 53.
 MainWindow->new() at xxxx.pl line 12.
 ```
-そのため、まず初めに、Xサーバの準備をする。  
+そのため、Xサーバの準備をする。  
 
 一昔前は、[Macにも導入済み](https://support.apple.com/ja-jp/HT201341)だったようだが、今は個別に入れる必要がある。  
-そのため、MacのXサーバ(X11？)である[XQuartz](https://www.xquartz.org)を入手し、インストールする。  
-また、インストール後は、端末のログアウトが必要になるため、事前にありとあらゆるソフトウェアでの編集作業を保存しておいた方が良い。  
-現時点のバージョンは**2.8.1**のリリース日**2021-04-25**になっている。  
+今回は、MacのXサーバ(X11？)である[XQuartz](https://www.xquartz.org)を入手し、インストールする(GUI操作)。  
+また、インストール後は、**端末のログアウトが必要**になるため、事前にありとあらゆるソフトウェアでの編集作業を保存しておいた方が良い。  
+~~現時点の最新バージョンは**2.8.5**のリリース日**2023-01-26**が存在している~~。  
+現時点の最新バージョンは**2.8.6**のリリース日**2026-07-14**が存在している(`XQuartz-2.8.6.pkg`)。  
 
 
 <a name="practicaluseTkinstall"></a>
@@ -20865,7 +20910,7 @@ MainWindow->new() at xxxx.pl line 12.
 当たり前だが、Perlには、GUI開発するための道具がない。  
 そのため、外部から入手する必要がある。  
 そして、[Tcl/Tk](https://www.tcl.tk)から派生した[Perl/Tk](https://metacpan.org/dist/Tk/view/Tk.pod)を使うことにする。  
-※Tkのリンク先が合っているのか不明(数が多いが、とりあえず1つ選んだ)。  
+※Tkのリンク先が合っているのか不明(複数あり正解が分からない。[Pod版のTk？](https://metacpan.org/pod/Tk))。  
 
 以下、Tkモジュール導入済みか確認する。
 ```terminal
@@ -20875,15 +20920,15 @@ BEGIN failed--compilation aborted at -e line 1.
 $
 ```
 エラーが発生したため、インストールされていないと言うこと・・・。  
-数年前に、試しに入れたはずなのだが・・・他の端末だったかもな。  
-インストールされていない状況が記録に残せるので由としよう。  
 
-<details><summary>CPAN経由のインストール(古いやり方)。</summary>
+<details><summary>CPAN経由のインストール(古いやり方→最新方法cpanm)。</summary>
 
+[CPAN@wikipedia](https://ja.wikipedia.org/wiki/CPAN)：簡易的な説明があるため読んでおくこと。  
 せっかくcpanに入れるのに、なぜかインストールが行われない。  
+最新インストール方法：[cpanm](#practicaluseTkinstall_cpanm_install)  
 
-インストール方法はいくつかあるようだが、せっかくなので[CPANM](#practicalusecpanm)を利用したい。  
-以下、簡易[インストール記録](./環境構築(インストール).md)。
+インストール方法はいくつかあるようだが、~~せっかくなので[CPAN](#practicalusecpan)を利用したい~~ 今はcpanmだ。  
+以下、簡易[インストール記録](./環境構築(インストール).md#guiProgramPerltkuse)。
 ```terminal
 $ sudo perl -MCPAN -e shell	←☆sudo権限が必要なのか不明。
 cpan[1]> install Tk
@@ -20893,9 +20938,6 @@ Appending installation info to darwin-2level/perllocal.pod
 cpan[2]> q
 $
 ```
-指定した**Tk**は間違えた？  
-大量にインストールされてしまった。  
-関係ないのまで入ってしまったのだろうか？  
 
 以下、別のインストール方法。
 ```terminal
@@ -20976,7 +21018,9 @@ $
 
 </details>
 
-<details><summary>手動のインストール(cpan利用での導入に失敗したため手作業実施)。</summary>
+<details><summary>手動のインストール(少し古い)。</summary>
+
+cpan利用での導入に失敗したため手作業実施。  
 
 以下、手動インストール。
 ```terminal
@@ -21048,6 +21092,656 @@ Manifying 2 pod documents
 $
 ```
 
+MacOS.Tahoe向けの手動のインストールでは、Perlのバージョンが古く、ヘッダファイルが用意されていないため、Tkモジュールを用意できない。  
+
+
+</details>
+
+<a name="practicaluseTkinstall_cpanm_install"></a>
+<details><summary>CPANMのインストール(失敗・正確にはC言語周りが古いため、個別コンパイルが発生する)。</summary>
+
+[公式のインストール方法](https://github.com/miyagawa/cpanminus/tree/master)：`curl -L https://cpanmin.us | perl - App::cpanminus`  
+Perlドキュメント：[App::cpanminus](https://perldoc.jp/docs/modules/App-cpanminus-1.7001/lib/App/cpanminus.pod)  
+Perlドキュメント：[Tk](https://metacpan.org/pod/Tk)  
+
+　　※ローカルディレクトリへのインストール方法(管理者権限不要)。  
+→しかし、今回私は別の方法でインストールする。  
+
+以下、簡易[インストール記録](./環境構築(インストール).md)。
+```terminal
+$ mkdir cpanm	←☆このディレクトリにcpanmモジュールを作る。
+$ cd cpanm
+$ curl -LOk https://raw.githubusercontent.com/miyagawa/cpanminus/master/cpanm
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  295k  100  295k    0     0   626k      0 --:--:-- --:--:-- --:--:--  626k
+$ echo $?
+0
+$ ll
+total 592
+-rw-r--r--  1 asakunotomohiro  staff   296K  9月 29 17:32 cpanm	←☆これが今回欲しかったモジュール。
+$ chmod 744 cpanm	←☆実行権限変更。
+$ ll
+total 592
+-rwxr--r--  1 asakunotomohiro  staff   296K  9月 29 17:32 cpanm*	←☆実行可能にした。
+$
+$ echo $PERL_CPANM_OPT	←☆環境変数設定ない。
+
+$ echo $PERL5LIB	←☆環境変数設定ない。
+
+$ export PERL_CPANM_OPT="--local-lib=~/ cpanm/"	←☆環境変数設定実施。
+$ export PERL5LIB="$HOME/.:cpanm/lib/perl5:$PERL5LIB"	←☆環境変数設定実施。
+$
+$ echo $PERL_CPANM_OPT
+--local-lib=~/ cpanm/
+$ echo $PERL5LIB
+/Users/asakunotomohiro/.:cpanm/lib/perl5:
+$
+$ cpanm --self-upgrade	←☆コマンド実行失敗(何でだよ)。
+zsh: command not found: cpanm
+$ ./cpanm --self-upgrade
+Unknown option: 1ocal-1ib
+You are running cpanm from the path where your current perl won't install executables to.
+Because of that, cpanm --self-upgrade won't upgrade the version of cpanm you're running.
+
+  cpanm path   : ./cpanm
+  Install path : /usr/local/bin
+
+It means you either installed cpanm globally with system perl, or use distro packages such
+as rpm or apt-get, and you have to use them again to upgrade cpanm.
+$ cpanm -h	←☆コマンド実行失敗(何でだよ)。
+zsh: command not found: cpanm
+$ ./cpanm -h	←☆cpanmコマンドのヘルプ内容。
+Unknown option: 1ocal-1ib
+Usage: cpanm [options] Module [...]
+
+Options:
+  -v,--verbose              Turns on chatty output
+  -q,--quiet                Turns off the most output
+  --interactive             Turns on interactive configure (required for Task:: modules)
+  -f,--force                force install
+  -n,--notest               Do not run unit tests
+  --test-only               Run tests only, do not install
+  -S,--sudo                 sudo to run install commands
+  --installdeps             Only install dependencies
+  --showdeps                Only display direct dependencies
+  --reinstall               Reinstall the distribution even if you already have the latest version installed
+  --mirror                  Specify the base URL for the mirror (e.g. http://cpan.cpantesters.org/)
+  --mirror-only             Use the mirror's index file instead of the CPAN Meta DB
+  -M,--from                 Use only this mirror base URL and its index file
+  --prompt                  Prompt when configure/build/test fails
+  -l,--local-lib            Specify the install base to install modules
+  -L,--local-lib-contained  Specify the install base to install all non-core modules
+  --self-contained          Install all non-core modules, even if they're already installed.
+  --auto-cleanup            Number of days that cpanm's work directories expire in. Defaults to 7
+
+Commands:
+  --self-upgrade            upgrades itself
+  --info                    Displays distribution info on CPAN
+  --look                    Opens the distribution with your SHELL
+  -U,--uninstall            Uninstalls the modules (EXPERIMENTAL)
+  -V,--version              Displays software version
+
+Examples:
+
+  cpanm Test::More                                          # install Test::More
+  cpanm MIYAGAWA/Plack-0.99_05.tar.gz                       # full distribution path
+  cpanm http://example.org/LDS/CGI.pm-3.20.tar.gz           # install from URL
+  cpanm ~/dists/MyCompany-Enterprise-1.00.tar.gz            # install from a local file
+  cpanm --interactive Task::Kensho                          # Configure interactively
+  cpanm .                                                   # install from local directory
+  cpanm --installdeps .                                     # install all the deps for the current directory
+  cpanm -L extlib Plack                                     # install Plack and all non-core deps into extlib
+  cpanm --mirror http://cpan.cpantesters.org/ DBI           # use the fast-syncing mirror
+  cpanm -M https://cpan.metacpan.org App::perlbrew          # use only this secure mirror and its index
+
+You can also specify the default options in PERL_CPANM_OPT environment variable in the shell rc:
+
+  export PERL_CPANM_OPT="--prompt --reinstall -l ~/perl --mirror http://cpan.cpantesters.org"
+
+Type `man cpanm` or `perldoc cpanm` for the more detailed explanation of the options.
+
+$
+```
+
+以下、ローカルディレクトリにPerl環境を構築する準備。
+```terminal
+$ curl -L https://install.perlbrew.pl -o /tmp/install-perlbrew.sh	←☆ダウンロード。
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   170  100   170    0     0    241      0 --:--:-- --:--:-- --:--:--   241
+100  1689  100  1689    0     0   1577      0  0:00:01  0:00:01 --:--:--  1577
+$ echo $?
+0
+$
+$ head -n 30 /tmp/install-perlbrew.sh	←☆冒頭30行分の内容確認。
+#!/bin/sh
+
+
+if [ -z "${PERLBREWURL}" ]; then
+    PERLBREWURL=https://raw.githubusercontent.com/gugod/App-perlbrew/master/perlbrew
+fi
+
+clean_exit () {
+    [ ! -z "${LOCALINSTALLER:-}" -a -f "${LOCALINSTALLER:-}" ] && rm ${LOCALINSTALLER:-}
+    exit $1
+}
+
+if [ -z "${TMPDIR:-}" -o ! -d "${TMPDIR:-}" ]; then
+    if [ -d "/tmp" ]; then
+        TMPDIR="/tmp"
+    else
+        TMPDIR="."
+    fi
+fi
+
+# TMPDIR could have been exported as variable
+# so it is required to change to such directory always
+cd $TMPDIR || clean_exit 1
+LOCALINSTALLER=$(mktemp perlbrew.XXXXXX)
+
+echo
+if type curl >/dev/null 2>&1; then
+  PERLBREWDOWNLOAD="curl -f -sS -Lo $LOCALINSTALLER $PERLBREWURL"
+elif type fetch >/dev/null 2>&1; then
+  PERLBREWDOWNLOAD="fetch -o $LOCALINSTALLER $PERLBREWURL"
+$
+$ perlbrew version	←☆通常の状態で確認する(問題なくバージョンが出る)。
+/Users/asakunotomohiro/perl5/perlbrew/bin/perlbrew  - App::perlbrew/1.02
+$ echo "$PERLBREW_ROOT"
+/Users/asakunotomohiro/perl5/perlbrew
+$ export PERLBREW_ROOT="$HOME/perl"	←☆環境変数設定実施。
+$ echo "$PERLBREW_ROOT"	←☆ローカルディレクトリに変更した。
+/Users/asakunotomohiro/perl
+$ perlbrew init	←☆ローカルディレクトリを使う準備。
+
+perlbrew root (~/perl) is initialized.
+$ source "$HOME/perl/etc/bashrc"	←☆perlbrewをシェル関数として扱う準備。
+$ ll "$HOME/perl/etc/bashrc"
+-rw-r--r--  1 asakunotomohiro  staff   3.2K  9月 30 13:51 /Users/asakunotomohiro/perl/etc/bashrc
+$ perlbrew available
+perlbrew:45: command not found: perlbrew
+$ perlbrew version	←☆失敗している。
+perlbrew:45: command not found: perlbrew
+$ echo "$PERLBREW_ROOT"
+/Users/asakunotomohiro/perl
+$ /bin/bash /tmp/install-perlbrew.sh	←☆ローカルディレクトリにperlbrewをインストール実施。
+
+## Download the latest perlbrew
+
+## Installing perlbrew
+Using Perl </usr/bin/perl>
+perlbrew is installed: ~/perl/bin/perlbrew
+
+perlbrew root (~/perl) is initialized.
+## Installing patchperl
+
+## Done.
+$ ls -l "$HOME/perl/bin/perlbrew"
+-rwxr-xr-x  1 asakunotomohiro  staff  357117  9月 30 13:55 /Users/asakunotomohiro/perl/bin/perlbrew
+$ perlbrew version	←☆認識した。
+/Users/asakunotomohiro/perl/bin/perlbrew  - App::perlbrew/1.02
+$ ll "$HOME/perl/etc/bashrc"
+-rw-r--r--  1 asakunotomohiro  staff   3.2K  9月 30 13:55 /Users/asakunotomohiro/perl/etc/bashrc
+$ head "$HOME/perl/etc/bashrc"
+export PERLBREW_SHELLRC_VERSION=1.02
+export PERLBREW_ROOT=/Users/asakunotomohiro/perl
+
+
+__perlbrew_reinit() {
+    if [[ ! -d "$PERLBREW_HOME" ]]; then
+        mkdir -p "$PERLBREW_HOME"
+    fi
+
+    [ -f "$PERLBREW_HOME/init" ] && rm "$PERLBREW_HOME/init"
+$ source "$HOME/perl/etc/bashrc"	←☆ローカルディレクトリ内のPerlBrewシェル設定読み込み。
+$ which perlbrew	←☆bashrcが勝手に作った関数。
+perlbrew () {
+	local exit_status
+	local short_option
+	export SHELL
+	if [[ $1 == -* ]]
+	then
+		short_option=$1 
+		shift
+	else
+		short_option="" 
+	fi
+	case $1 in
+		(use) if [[ -z "$2" ]]
+			then
+				echo -n "Currently using ${PERLBREW_PERL:-system perl}"
+				[ -n "${PERLBREW_LIB:-}" ] && echo -n "@${PERLBREW_LIB:-}"
+				echo
+			else
+				__perlbrew_set_env "$2" && {
+					__perlbrew_set_path
+					true
+				}
+				exit_status="$?" 
+			fi ;;
+		(switch) if [[ -z "$2" ]]
+			then
+				command perlbrew switch
+			else
+				perlbrew use $2 && {
+					__perlbrew_reinit $2
+					true
+				}
+				exit_status=$? 
+			fi ;;
+		(off) __perlbrew_deactivate
+			echo "perlbrew is turned off." ;;
+		(switch-off) __perlbrew_deactivate
+			__perlbrew_reinit
+			echo "perlbrew is switched off." ;;
+		(*) command perlbrew $short_option "$@"
+			exit_status=$?  ;;
+	esac
+	hash -r
+	return ${exit_status:-0}
+}
+$
+$ type perlbrew
+perlbrew is a shell function from /Users/asakunotomohiro/perl/etc/bashrc
+$ command -v perlbrew	←☆実行ファイルperlbrewが実体として得られる。
+perlbrew
+$ ls -l "$HOME/perl/bin/perlbrew"
+-rwxr-xr-x  1 asakunotomohiro  staff  357117  9月 30 13:55 /Users/asakunotomohiro/perl/bin/perlbrew
+$ ls -l "$HOME/perl5/perlbrew/bin/perlbrew"
+-rwxr-xr-x  1 asakunotomohiro  staff  357117  9月 29 23:57 /Users/asakunotomohiro/perl5/perlbrew/bin/perlbrew
+$
+```
+当たり前だが、ターミナルを立ち上げ直したら上記設定は消えているため、シェルファイルに設定を書き込んでおくのが吉。  
+
+以下、ローカルディレクトリにPerl実行環境を一時的に構築する。
+```terminal
+$ perlbrew available	←☆インストール可能な一覧。
+# perl
+   perl-5.44.0
+   perl-5.42.3
+   perl-5.40.5
+   perl-5.38.5
+   perl-5.36.3
+   perl-5.34.3
+   perl-5.32.1
+   perl-5.30.3
+   perl-5.28.3
+   perl-5.26.3
+   perl-5.24.4
+   perl-5.22.4
+   perl-5.20.3
+   perl-5.18.4
+   perl-5.16.3
+   perl-5.14.4
+   perl-5.12.5
+   perl-5.10.1
+    perl-5.8.9
+    perl-5.6.2
+
+
+$ perlbrew install perl-5.38.5	←☆インストール実施。
+Fetching perl 5.38.5 as /Users/asakunotomohiro/perl/dists/perl-5.38.5.tar.gz
+Download https://cpan.metacpan.org/src/5.0/perl-5.38.5.tar.gz to /Users/asakunotomohiro/perl/dists/perl-5.38.5.tar.gz
+Installing /Users/asakunotomohiro/perl/build/perl-5.38.5/perl-5.38.5 into ~/perl/perls/perl-5.38.5
+
+This could take a while. You can run the following command on another shell to track the status:
+
+  tail -f ~/perl/build.perl-5.38.5.log
+
+perl-5.38.5 is successfully installed.
+$ echo $?
+0
+$ perlbrew list	←☆インストール済みのバージョン違い一覧。
+  perl-5.38.5
+$ perlbrew use perl-5.38.5	←☆今回指定したバージョンPerlに切り替え実施。
+$ which perl	←☆Perl実体モジュール確認。
+/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl
+$ perl -v	←☆バージョン確認。
+
+This is perl 5, version 38, subversion 5 (v5.38.5) built for darwin-2level
+
+Copyright 1987-2025, Larry Wall
+
+Perl may be copied only under the terms of either the Artistic License or the
+GNU General Public License, which may be found in the Perl 5 source kit.
+
+Complete documentation for Perl, including FAQ lists, should be found on
+this system using "man perl" or "perldoc perl".  If you have access to the
+Internet, point your browser at https://www.perl.org/, the Perl Home Page.
+
+$ /usr/bin/perl -v	←☆本来のPerlバージョン確認(こっちの方が古いぞ)。
+
+This is perl 5, version 34, subversion 1 (v5.34.1) built for darwin-thread-multi-2level
+(with 2 registered patches, see perl -V for more detail)
+
+Copyright 1987-2022, Larry Wall
+
+Perl may be copied only under the terms of either the Artistic License or the
+GNU General Public License, which may be found in the Perl 5 source kit.
+
+Complete documentation for Perl, including FAQ lists, should be found on
+this system using "man perl" or "perldoc perl".  If you have access to the
+Internet, point your browser at http://www.perl.org/, the Perl Home Page.
+
+$
+```
+
+以下、ローカルディレクトリにcpanm環境を構築する。
+```terminal
+$ which cpanm
+cpanm not found
+$ perlbrew install-cpanm	←☆cpanmインストール実施。
+
+cpanm is installed to
+
+    /Users/asakunotomohiro/perl/bin/cpanm
+
+$ which cpanm	←☆成功。
+/Users/asakunotomohiro/perl/bin/cpanm
+$ cpanm --version	←☆バージョン確認。
+cpanm (App::cpanminus) version 1.7049 (/Users/asakunotomohiro/perl/bin/cpanm)
+perl version 5.038005 (/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl)
+
+  %Config:
+    archname=darwin-2level
+    installsitelib=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5
+    installsitebin=/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin
+    sitearchexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5/darwin-2level
+    sitelibexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5
+    archlibexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level
+    privlibexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5
+  %ENV:
+    PERLBREW_HOME=/Users/asakunotomohiro/.perlbrew
+    PERLBREW_MANPATH=/Users/asakunotomohiro/perl/perls/perl-5.38.5/man
+    PERLBREW_PATH=/Users/asakunotomohiro/perl/bin:/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin
+    PERLBREW_PERL=perl-5.38.5
+    PERLBREW_ROOT=/Users/asakunotomohiro/perl
+    PERLBREW_SHELLRC_VERSION=1.02
+    PERLBREW_VERSION=1.02
+  @INC:
+    FatPacked::51887815416=HASH(0xc14c13af8)
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5/darwin-2level
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5
+$
+$ head -n 1 "$(which cpanm)"
+#!/usr/bin/env perl
+$ cpanm -V
+cpanm (App::cpanminus) version 1.7049 (/Users/asakunotomohiro/perl/bin/cpanm)
+perl version 5.038005 (/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl)
+
+  %Config:
+    archname=darwin-2level
+    installsitelib=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5
+    installsitebin=/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin
+    sitearchexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5/darwin-2level
+    sitelibexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5
+    archlibexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level
+    privlibexp=/Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5
+  %ENV:
+    PERLBREW_HOME=/Users/asakunotomohiro/.perlbrew
+    PERLBREW_MANPATH=/Users/asakunotomohiro/perl/perls/perl-5.38.5/man
+    PERLBREW_PATH=/Users/asakunotomohiro/perl/bin:/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin
+    PERLBREW_PERL=perl-5.38.5
+    PERLBREW_ROOT=/Users/asakunotomohiro/perl
+    PERLBREW_SHELLRC_VERSION=1.02
+    PERLBREW_VERSION=1.02
+  @INC:
+    FatPacked::47093889784=HASH(0xaf703baf8)
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5/darwin-2level
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level
+    /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5
+$
+```
+
+<a name="cpanm_tk_installFailure"></a>
+<details><summary>インストール失敗。</summary>
+
+以下、ローカルディレクトリにcpanmからTkモジュールをインストール(失敗)。
+```terminal
+$ perl -v
+
+This is perl 5, version 38, subversion 5 (v5.38.5) built for darwin-2level
+
+Copyright 1987-2025, Larry Wall
+
+Perl may be copied only under the terms of either the Artistic License or the
+GNU General Public License, which may be found in the Perl 5 source kit.
+
+Complete documentation for Perl, including FAQ lists, should be found on
+this system using "man perl" or "perldoc perl".  If you have access to the
+Internet, point your browser at https://www.perl.org/, the Perl Home Page.
+
+$
+$ cpanm Tk
+--> Working on Tk
+Fetching http://www.cpan.org/authors/id/S/SR/SREZIC/Tk-804.036.tar.gz ... OK
+Configuring Tk-804.036 ... N/A
+! Configure failed for Tk-804.036. See /Users/asakunotomohiro/.cpanm/work/1790827280.10703/build.log for details.
+$ echo $?
+1
+$ perl -MTk -e 'print "$Tk::VERSION\n"'
+Can't locate Tk.pm in @INC (you may need to install the Tk module) (@INC entries checked: /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5/darwin-2level /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/site_perl/5.38.5 /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5).
+BEGIN failed--compilation aborted.
+$
+$ sed -n '1,240p' /Users/asakunotomohiro/.cpanm/work/1790827280.10703/build.log
+cpanm (App::cpanminus) 1.7049 on perl 5.038005 built for darwin-2level
+Work directory is /Users/asakunotomohiro/.cpanm/work/1790827280.10703
+You have make /usr/bin/make
+You have /run/current-system/sw/bin/wget
+You have /usr/bin/tar: bsdtar 3.5.3 - libarchive 3.7.4 zlib/1.2.12 liblzma/5.4.3 bz2lib/1.0.8 
+You have /usr/bin/unzip
+Searching Tk () on cpanmetadb ...
+--> Working on Tk
+Fetching http://www.cpan.org/authors/id/S/SR/SREZIC/Tk-804.036.tar.gz
+-> OK
+Unpacking Tk-804.036.tar.gz
+Entering Tk-804.036
+　　　・
+　　　・
+　　　・
+Extracting tkUtil.c
+Extracting tkVisual.c
+Extracting tkWindow.c
+$ sed -n '240,480p' /Users/asakunotomohiro/.cpanm/work/1790827280.10703/build.log
+Extracting tkWindow.c
+Extracting xbytes.h
+Finding dependencies for ClientWin.c
+Finding dependencies for Lang_f.c
+Finding dependencies for Xlib_f.c
+　　　・
+　　　・
+　　　・
+checking for ANSI C header files... no
+checking for sys/types.h... yes
+checking for sys/stat.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+$
+$ cd /Users/asakunotomohiro/.cpanm/work/1790827280.10703	←☆移動。
+$ grep -n -i -E 'error|failed|cannot|not found|fatal|undefined|warning' build.log | tail -50	←☆ログファイル内容確認。
+build.log:85:Extracting tixError.c
+build.log:149:Extracting tkError.c
+build.log:279:Finding dependencies for tixError.c
+build.log:332:Finding dependencies for tkError.c
+build.log:414:Warning: LINKTYPE set to '', no longer necessary
+build.log:439:'pkg-config libpng' failed, continue with fallback values for cflags and libs...
+build.log:440:'pkg-config zlib' failed, continue with fallback values for cflags and libs...
+build.log:570:configure: WARNING: *** You have not enabled versioned symbols.
+build.log:600:configure: error: installation or configuration problem: C compiler cannot create executables.
+build.log:601:ERROR from evaluation of /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/JPEG/Makefile.PL: ERROR from evaluation of /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/JPEG/jpeg/Makefile.PL: Error opening Makefile: No such file or directory at ./Makefile.PL line 41.
+build.log:656:-> FAIL Configure failed for Tk-804.036. See /Users/asakunotomohiro/.cpanm/work/1790827280.10703/build.log for details.
+$ tail -100 build.log	←☆ログファイル内容確認。
+checking for strings.h... (cached) yes
+checking for an ANSI C-conforming const... yes
+checking for size_t... yes
+checking whether struct tm is in sys/time.h or time.h... time.h
+checking for stdlib.h... (cached) yes
+checking for GNU libc compatible malloc... yes
+checking for working strtod... no
+　　　・
+　　　・
+　　　・
+	Tk::MMutil::TkExtMakefile("VERSION", 804.036, "EXE_FILES", ARRAY(0x9681f3708), "NAME", "Tk", "DIR", ARRAY(0x968c13f30), ...) called at Makefile.PL line 80
+ at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 249.
+	ExtUtils::MakeMaker::eval_in_subdirs(PACK001=HASH(0x968e85438)) called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 823
+	ExtUtils::MakeMaker::new("MM", PACK001=HASH(0x968e85438)) called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 78
+	ExtUtils::MakeMaker::WriteMakefile("VERSION", 804.036, "XS_VERSION", 804.036, "DEFINE", "", "INC", "-I/usr/X11R6/include -I/opt/X11/include/freetype2", ...) called at /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/MMutil.pm line 588
+	Tk::MMutil::TkExtMakefile("VERSION", 804.036, "EXE_FILES", ARRAY(0x9681f3708), "NAME", "Tk", "DIR", ARRAY(0x968c13f30), ...) called at Makefile.PL line 80
+-> N/A
+-> FAIL Configure failed for Tk-804.036. See /Users/asakunotomohiro/.cpanm/work/1790827280.10703/build.log for details.
+$
+$ cd /Users/asakunotomohiro/.cpanm/work/1790827280.10703	←☆移動。
+$ grep -n -A20 -B10 'C compiler.*works' build.log	←☆ログファイル内容確認。
+build.log-443-checking for a BSD-compatible install... /usr/bin/install -c
+build.log-444-checking whether build environment is sane... yes
+build.log-445-checking for gawk... no
+build.log-446-checking for mawk... no
+build.log-447-checking for nawk... no
+build.log-448-checking for awk... awk
+　　　・
+　　　・
+　　　・
+build.log-614-	ExtUtils::MakeMaker::new("MM", PACK001=HASH(0x968e85438)) called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 78
+build.log-615-	ExtUtils::MakeMaker::WriteMakefile("VERSION", 804.036, "XS_VERSION", 804.036, "DEFINE", "", "INC", "-I/usr/X11R6/include -I/opt/X11/include/freetype2", ...) called at /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/Tk/MMutil.pm line 588
+build.log-616-	Tk::MMutil::TkExtMakefile("VERSION", 804.036, "EXE_FILES", ARRAY(0x9681f3708), "NAME", "Tk", "DIR", ARRAY(0x968c13f30), ...) called at Makefile.PL line 80
+build.log-617- at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 266.
+build.log-618-	ExtUtils::MakeMaker::eval_in_x(PACK021=HASH(0x967e0bdc8), "/Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.03"...) called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 245
+build.log-619-	eval {...} called at /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/ExtUtils/MakeMaker.pm line 245
+$
+$ cd /Users/asakunotomohiro/.cpanm/work/1790827280.10703	←☆移動。
+$ #grep -n -A30 -B10 -F 'checking whether the C compiler (cc -fno-common' build.log
+$ cd /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036/JPEG/jpeg	←☆移動。
+$ ls -l config.log
+-rw-r--r--  1 asakunotomohiro  staff  1173 10月  1 13:01 config.log
+$ grep -n -A10 -B10 -E 'error:|failed|cannot create' config.log | tail -80	←☆ログファイル内容確認。
+config.log-1-This file contains any messages produced by compilers while
+config.log-2-running configure, to aid debugging if configure makes a mistake.
+config.log-3-
+config.log-4-configure:538: checking for gcc
+　　　・
+　　　・
+　　　・
+config.log-8-  626 | main(){return(0);}
+config.log-9-      | ^
+config.log-10-      | int
+config.log-11-1 error generated.
+config.log:12:configure: failed program was:
+config.log-13-#line 625 "configure"
+config.log-14-#include "confdefs.h"
+config.log-15-main(){return(0);}
+$ grep -n -A10 -B10 -F 'error:' config.log | tail -80	←☆ログファイル内容確認。
+config.log-1-This file contains any messages produced by compilers while
+config.log-2-running configure, to aid debugging if configure makes a mistake.
+config.log-3-
+config.log-4-configure:538: checking for gcc
+config.log-5-configure:615: checking whether the C compiler (cc -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong   -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong  -mmacosx-version-min=26.6 -fstack-protector-strong) works
+config.log-6-configure:629: cc -o conftest -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong    -fno-common -DPERL_DARWIN -mmacosx-version-min=26.6 -DNO_POSIX_2008_LOCALE -fno-strict-aliasing -pipe -fstack-protector-strong  -mmacosx-version-min=26.6 -fstack-protector-strong conftest.c  1>&5
+config.log:7:configure:626:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+config.log-8-  626 | main(){return(0);}
+config.log-9-      | ^
+config.log-10-      | int
+config.log-11-1 error generated.
+config.log-12-configure: failed program was:
+config.log-13-#line 625 "configure"
+config.log-14-#include "confdefs.h"
+config.log-15-main(){return(0);}
+$
+```
+
+</details>
+
+以下、Tkモジュールインストール準備。
+```terminal
+$ cd /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036	←☆ディレクトリ移動。
+$ printf "#include <math.h>\n" | cat - PNG/libpng/pngrtran.c > PNG/libpng/pngrtran.c.tmp && mv PNG/libpng/pngrtran.c.tmp PNG/libpng/pngrtran.c	←☆ソースファイル書き換え。
+$ head -n 5 PNG/libpng/pngrtran.c
+#include <math.h>
+
+/* pngrtran.c - transforms the data in a row for PNG readers
+
+ *
+$ make	←☆準備作業。
+cd pTk && make DEFINE="" LIBPERL_A="libperl.a" LINKTYPE="dynamic" OPTIMIZE="-O3" PREFIX="/Users/asakunotomohiro/perl/perls/perl-5.38.5" PASTHRU_DEFINE=' ' PASTHRU_INC='-I/usr/X11R6/include -I/opt/X11/include/freetype2 '
+　　　・
+　　　・
+　　　・
+Reading pTk/mTk/unix/pTk.exc
+Reading pTk/mTk/win/pTk.exc
+Reading pTk/mTk/xlib/pTk.exc
+cp gedi blib/script/gedi
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/gedi
+cp ptked blib/script/ptked
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/ptked
+cp ptksh blib/script/ptksh
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/ptksh
+Sorry no HTML building yet
+$ echo $?
+0
+$
+```
+コンパイル作業完了。  
+
+<a name="cpanm_tk_ModuleTESTCompilationFailure"></a>
+<details><summary>Tkモジュールテストコンパイル失敗。</summary>
+
+以下、Tkモジュールテスト導入実施。
+```terminal
+$ export DISPLAY=:0
+$ make test
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- Tk.bs blib/arch/auto/Tk/Tk.bs 644
+cd pTk && make DEFINE="" LIBPERL_A="libperl.a" LINKTYPE="dynamic" OPTIMIZE="-O3" PREFIX="/Users/asakunotomohiro/perl/perls/perl-5.38.5" PASTHRU_DEFINE=' ' PASTHRU_INC='-I/usr/X11R6/include -I/opt/X11/include/freetype2 '
+　　　・
+　　　・
+　　　・
+cd zlib && make libz.a "CC=cc  " RANLIB="ranlib"
+make[2]: `libz.a' is up to date.
+/Library/Developer/CommandLineTools/usr/bin/make  all-am
+make[2]: Nothing to be done for `all'.
+make[2]: Nothing to be done for `test_dynamic'.
+make[2]: Nothing to be done for `test_dynamic'.
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" "-I../t" "-MTkTest" "-e" "checked_test_harness('../xt', 0, '../blib/lib', '../blib/arch')" t/*.t
+t/basic.t .. 1/5 ^C	←☆XQuartzが動くのを待っているのだが、起動しているのに動かないため、中断した。
+make[1]: *** [test_dynamic] Interrupt: 2
+make: *** [subdirs-test_dynamic] Interrupt: 2
+
+$
+```
+仕方ないため、テストせずにインストールしようと思う。  
+
+</details>
+
+以下、Tkモジュール導入実施。
+```terminal
+$ cd /Users/asakunotomohiro/.cpanm/work/1790827280.10703/Tk-804.036	←☆Tkモジュールディレクトリに移動。
+$ make install	←☆インストール実施。
+cd pTk && make DEFINE="" LIBPERL_A="libperl.a" LINKTYPE="dynamic" OPTIMIZE="-O3" PREFIX="/Users/asakunotomohiro/perl/perls/perl-5.38.5" PASTHRU_DEFINE=' ' PASTHRU_INC='-I/usr/X11R6/include -I/opt/X11/include/freetype2 '
+"/Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/perl" -MExtUtils::Command::MM -e 'cp_nonempty' -- X.bs ../../blib/arch/auto/Tk/X/X.bs 644
+　　　・
+　　　・
+　　　・
+Installing /Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/widget
+Installing /Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/ptked
+Installing /Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/tkjpeg
+Installing /Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/ptksh
+Installing /Users/asakunotomohiro/perl/perls/perl-5.38.5/bin/gedi
+Appending installation info to /Users/asakunotomohiro/perl/perls/perl-5.38.5/lib/5.38.5/darwin-2level/perllocal.pod
+$ echo $?
+0
+$
+```
+
+[Perl/附録](https://ja.wikibooks.org/wiki/Perl/%E9%99%84%E9%8C%B2#CPAN_Minus_(cpanm))  
+> CPANのフル機能を使う必要がない場合、軽量で素早いcpanmも便利です。以下の手順でインストールできます。  
+> curl -L https://cpanmin.us | perl - --sudo App::cpanminus  
+
+どういうこと？  
+CPANMはフル機能使えない？  
+TODO: 調べること。  
+
 </details>
 
 以下、Tkモジュール導入済みか確認する。
@@ -21059,6 +21753,54 @@ $
 ```
 エラーは発生せず(インストールされており、Pathも通っていると言うことだろう)。  
 
+<a name="perl_tk_PerformOperationalCheckAgain"></a>
+<details><summary>もう一度動作確認実施。</summary>
+
+以下、もう一度動作確認実施。
+```terminal
+$ cd /Users/asakunotomohiro/study勉強用Githubリポジトリ/Perl言語
+$ perl -v
+
+This is perl 5, version 34, subversion 1 (v5.34.1) built for darwin-thread-multi-2level
+(with 2 registered patches, see perl -V for more detail)
+
+Copyright 1987-2022, Larry Wall
+
+Perl may be copied only under the terms of either the Artistic License or the
+GNU General Public License, which may be found in the Perl 5 source kit.
+
+Complete documentation for Perl, including FAQ lists, should be found on
+this system using "man perl" or "perldoc perl".  If you have access to the
+Internet, point your browser at http://www.perl.org/, the Perl Home Page.
+
+$ perl ./gui_Helloworld.pl
+Can't locate Tk.pm in @INC (you may need to install the Tk module) (@INC contains: /Library/Perl/5.34/darwin-thread-multi-2level /Library/Perl/5.34 /Network/Library/Perl/5.34/darwin-thread-multi-2level /Network/Library/Perl/5.34 /Library/Perl/Updates/5.34.1 /System/Library/Perl/5.34/darwin-thread-multi-2level /System/Library/Perl/5.34 /System/Library/Perl/Extras/5.34/darwin-thread-multi-2level /System/Library/Perl/Extras/5.34) at ./gui_Helloworld.pl line 4.
+BEGIN failed--compilation aborted at ./gui_Helloworld.pl line 4.
+$ export PERLBREW_ROOT="$HOME/perl"	←☆環境変数設定実施。
+$ source "$HOME/perl/etc/bashrc"	←☆perlbrewをシェル関数として扱う準備。
+$ perlbrew use perl-5.38.5	←☆今回指定したバージョンPerlに切り替え実施。
+$ perl -v
+
+This is perl 5, version 38, subversion 5 (v5.38.5) built for darwin-2level
+
+Copyright 1987-2025, Larry Wall
+
+Perl may be copied only under the terms of either the Artistic License or the
+GNU General Public License, which may be found in the Perl 5 source kit.
+
+Complete documentation for Perl, including FAQ lists, should be found on
+this system using "man perl" or "perldoc perl".  If you have access to the
+Internet, point your browser at https://www.perl.org/, the Perl Home Page.
+
+$ perl ./gui_Helloworld.pl	←☆GUI画面起動確認。
+Perl/TK開発でのハローワールド
+say 'hello World.'
+$ echo $?
+0
+$
+```
+
+</details>
 
 <a name="practicaluseTksummary"></a>
 ### Perl/Tkの概要
@@ -21071,8 +21813,9 @@ $
     オプションはハイフン記号から始まり、その次から文字列が続く。  
     文字列はただの文字列であり、特別な意味は持たない。  
     そして、オプション文字列であることが判明しているため、ダブルクォーテーションで括る必要も無い(例外あり)。  
-    `$mw->Button( -text => "Done", -command => sub { exit })->pack;`  
-    **-** がオプション開始の合図であり、その次の**text**がオプションそのものになる。  
+    要は、[ハッシュ](#practicaluseHash)[リファレンス](#practicalusePointer)。  
+    例）`$mw->Button( -text => "Done", -command => sub { exit })->pack;`  
+    **-** がオプション開始の合図であり、その次の**text**がオプションそのもの(ハッシュで言うキー)になる。  
 
 <a name="practicaluseTksummaryWidgetdisplay"></a>
 * ウィジェット表示  
@@ -21081,7 +21824,7 @@ $
      例）`my $button = $mw->Button();`  
   1. ウィジェット表示。  
      例）`$button->pack;`  
-     ※**pack**は、ジオメトリマネージャのひとつであり、他にもある。  
+     ※**pack**は、[ジオメトリマネージャ](#practicaluseTkgeometrymanagement)のひとつであり、他にもある。  
 
   上記をひとつにまとめるのが一般的。  
   例）`$mw->Button()->pack;`  
@@ -21089,7 +21832,7 @@ $
 <a name="practicaluseTksummaryInfiniteeventexecution"></a>
 * イベントループ`MainLoop;`  
   キーボードだけでなく、マウス操作も検知する。  
-  そのため、ユーザがウィンドウを終了させない限り、起動していることになる。  
+  そして、ユーザがウィンドウを終了させない限り、起動が維持される。  
   また、この記述以前の処理は、ユーザインタフェイス(UI)の初期化処理である。  
   そして、この記述以降の処理は、[`$mw->destroy`](#practicaluseTksummaryWidgetexitdestroy)により、GUIが閉じられた後に実行される。  
   当然、この**MainLoop**を付け忘れた場合は、GUI画面が表示されずにプログラムが終了する(素通りする)。  
@@ -21101,10 +21844,9 @@ $
   * `sub { exit }`  
     Tk終了に必要な処理が走り、終了する。  
     ユーザ(開発者)はどうすることも出来ない。  
-    ※`use Tk;`宣言が必須。  
   <a name="practicaluseTksummaryWidgetexitdestroy"></a>
   * `$mw->destroy`  
-    上記**MainLoop**以降の終了説明通り、GUI終了後の処理をユーザが定義する。  
+    上記[**MainLoop**](#practicaluseTksummaryInfiniteeventexecution)以降の終了説明通り、GUI終了後の処理をユーザが定義する。  
     ユーザ側で制御可能ということ。  
 
 <a name="practicaluseTksummaryNamingconvention"></a>
@@ -21116,12 +21858,35 @@ $
   違うプログラムを作るにしても、開発者側で一貫した方が良い。  
   検索のしやすさなどを考えれば分かることだろう。  
 
-<a name="practicaluseTksummary"></a>
+<a name="practicaluseTksummarydebug"></a>
 * デバッグ  
   GUIによる実行時に**print**などによる出力をする場合、ターミナル側に出力される。  
   しかし、改行を含めない場合の出力は、GUI画面を終了するまでバッファにためられる。  
   そのため、実行都度出したい場合は、`\n`を**print**末尾に付けておくこと。  
   ※個人的に、どこの話をしているのか分からないが・・・。  
+
+<a name="practicaluseTksummarydenomination"></a>
+* 単位指定  
+  画面上の距離(スクリーンユニット)用の値は、指定することができる。  
+  ※指定無しは、ピクセル単位計算(通常はピクセルを使うこと)。  
+  例）`$button->pack(-ipadx => '1m'); # 1ミリ`  
+  * 無指定  
+    ピクセル(デフォルト)  
+    例）`20・30・"20"・"30"`  
+    基本は、ピクセルを使うのが望ましい(他のでは、ディスプレイによって見た目の大きさが変わる)。  
+  * `c`  
+    センチ  
+    例）`'3c'`・`'4c'`・`"3c"`  
+  * `i`  
+    インチ  
+    例）`'2i'`・`"3i"`  
+  * `m`  
+    ミリ  
+    例）`'4m'`・`"4m"`  
+  * `p`  
+    プリンタポイント(72分の1インチ)  
+    例）`'40p'`・`"72p"`  
+    ※pを付けた場合、ピクセルにならないため、気をつけること(説明通り)。  
 
 
 <a name="practicaluseTkgeometrymanagement"></a>
@@ -21135,7 +21900,7 @@ $
   * [`Tk::grid`](#practicaluseTkgeometrymanagementgrid)  
     表形式の配置が必要な場合に向いている。  
   * [`Tk::place`](#practicaluseTkgeometrymanagementplace)  
-    親ウィジェットから相対位置及び大きさを決める場合に向いている。  
+    親ウィジェットから相対的な位置及び大きさを決める場合に向いている。  
   * `Tk::Adjuster`  
   * `Tk::form`  
   * `Tk::Table`  
@@ -21147,7 +21912,7 @@ $
 しかし、入れ子にすることは問題ないようだ。  
 例えば、packで構築したウィジェットにフレームを配置し、そのフレーム内にplaceを使うなど。  
 
-ジオメトリマネージャのオプション名とウィジェットのオプション名が同じ場合がある。  
+各ジオメトリマネージャのオプション名とウィジェットのオプション名がそれぞれ同じ場合がある。  
 機能も似ているのだが、全く同じではなく、微妙に違う部分があるため、気をつけること。  
 
 
@@ -21181,18 +21946,18 @@ sub gui() {
 	$mw->title("pack Geometry Manager");
 
 	$mw->Label(
-				-text => "Label",
-			)->pack;	←☆ラベル。
+			-text => "Label",
+		)->pack;	←☆ラベル。
 	$mw->Checkbutton(
-				-text => "check1",
-			)->pack;	←☆チェックボタン1つ目。
+			-text => "check1",
+		)->pack;	←☆チェックボタン1つ目。
 	$mw->Checkbutton(
-				-text => "check2",
-			)->pack;	←☆チェックボタン2つ目。
+			-text => "check2",
+		)->pack;	←☆チェックボタン2つ目。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit },
-			)->pack;	←☆ボタン。
+			-text => "exit",
+			-command => sub { exit },
+		)->pack;	←☆ボタン。
 	MainLoop;
 }
 &gui();
@@ -21219,32 +21984,32 @@ sub guipack() {
 
 	# 以下、ウィジェット生成。
 	$mw->Label(
-				-text => "Label"
-			)->pack(
-					-side => 'bottom',
-					-expand => 1,
-					-fill => 'x'
-				);		# ラベル。
+			-text => "Label"
+		)->pack(
+				-side => 'bottom',
+				-expand => 1,
+				-fill => 'x'
+			);	# ラベル。
 	$mw->Checkbutton(
-				-text => "check 1",
-			)->pack(
-					-side => 'left',
-					-expand => 1,
-				);		# チェックボタン1つ目。
+			-text => "check 1",
+		)->pack(
+				-side => 'left',
+				-expand => 1,
+			);	# チェックボタン1つ目。
 	$mw->Checkbutton(
-				-text => "check 2",
-			)->pack(
-					-side => 'left',
-					-expand => 1,
-				);		# チェックボタン2つ目。
+			-text => "check 2",
+		)->pack(
+				-side => 'left',
+				-expand => 1,
+			);	# チェックボタン2つ目。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-side => 'top',
-					-expand => 1,
-					-fill => 'x'
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+				-side => 'top',
+				-expand => 1,
+				-fill => 'x'
+			);
 	MainLoop;
 }
 &guipack();
@@ -21277,8 +22042,10 @@ exitボタンが一番上に来ると思ったのに・・・そもそも引数�
     ウィジェット生成時の順序に割り込む(指定ウィジェットの前に配置)。  
   * [`-ipadx`・`-ipady`](#practicaluseTkgeometrymanagementpackoptionin)  
     ウィジェットの大きさを変更する(ウィジェット自体)。  
+    例えば、部品(ウィジェット)を風船に入れ、その風船を膨らませるような状態(実際は、部品そのものが膨らむ)。  
   * [`-padx`・`-pady`](#practicaluseTkgeometrymanagementpackoptionin)  
     ウィジェットの大きさを変更する(ウィジェットの周り)。  
+    例えば、部品(ウィジェット)の周りに梱包材を敷き詰めるような状態。  
   * [`-in`](#practicaluseTkgeometrymanagementpackprint)  
     指定ウィジェットに乗せることができる。  
   * [packジオメトリマネージャのメソッド](#practicaluseTkgeometrymanagementpackmethod)  
@@ -21309,32 +22076,32 @@ sub guipackSide() {
 
 	# 以下、ウィジェット生成。
 	$mw->Label(
-				-text => "Label"
-			)->pack(
-					-side => 'top',
-					-expand => 1,
-					-fill => 'x'
-				);		# ラベル。
+			-text => "Label"
+		)->pack(
+			-side => 'top',
+			-expand => 1,
+			-fill => 'x'
+		);	# ラベル。
 	$mw->Checkbutton(
-				-text => "check1",
-			)->pack(
-					-side => 'top',
-					-expand => 1,
-				);		# チェックボタン1つ目。
+			-text => "check1",
+		)->pack(
+			-side => 'top',
+			-expand => 1,
+		);	# チェックボタン1つ目。
 	$mw->Checkbutton(
-				-text => "check2",
-			)->pack(
-					-side => 'top',
-					-expand => 1,
-				);		# チェックボタン2つ目。
+			-text => "check2",
+		)->pack(
+			-side => 'top',
+			-expand => 1,
+		);	# チェックボタン2つ目。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-side => 'top',
-					-expand => 1,
-					-fill => 'x'
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-side => 'top',
+			-expand => 1,
+			-fill => 'x'
+		);
 	MainLoop;
 }
 &guipackSide();
@@ -21405,30 +22172,30 @@ sub guipackFillnone() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "first",
-			)->pack(
-					-side => 'bottom',
-					-fill => 'none',
-				);		# ラベル。
+			-text => "first",
+		)->pack(
+			-side => 'bottom',
+			-fill => 'none',
+		);	# ボタン。
 	$mw->Button(
-				-text => "second",
-			)->pack(
-					-side => 'left',
-					-fill => 'none',
-				);		# チェックボタン1つ目。
+			-text => "second",
+		)->pack(
+			-side => 'left',
+			-fill => 'none',
+		);	# チェックボタン1つ目。
 	$mw->Button(
-				-text => "third",
-			)->pack(
-					-side => 'top',
-					-fill => 'none',
-				);		# チェックボタン2つ目。
+			-text => "third",
+		)->pack(
+			-side => 'top',
+			-fill => 'none',
+		);	# チェックボタン2つ目。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-side => 'right',
-					-fill => 'none',
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-side => 'right',
+			-fill => 'none',
+		);
 	MainLoop;
 }
 &guipackFillnone();
@@ -21496,19 +22263,19 @@ sub expandzero() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack(
-					-fill => 'none',
-					-expand => 0,	←☆0指定あり。
-				);
+			-text => "none",
+			-command => sub { exit }
+		)->pack(
+			-fill => 'none',
+			-expand => 0,	←☆0指定あり。
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-fill => 'y',
-					-expand => 0,	←☆0指定あり。
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-fill => 'y',
+			-expand => 0,	←☆0指定あり。
+		);
 	MainLoop;
 }
 &expandzero();
@@ -21532,19 +22299,19 @@ sub expandone() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack(
-					-fill => 'none',
-					-expand => 1,	←☆1指定あり。
-				);
+			-text => "none",
+			-command => sub { exit }
+		)->pack(
+			-fill => 'none',
+			-expand => 1,	←☆1指定あり。
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-fill => 'y',
-					-expand => 1,	←☆1指定あり。
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-fill => 'y',
+			-expand => 1,	←☆1指定あり。
+		);
 	MainLoop;
 }
 &expandone();
@@ -21571,19 +22338,19 @@ sub expandone() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack(
-					-fill => 'none',	←☆none指定あり。
-					-expand => 1,	←☆1指定あり。
-				);
+			-text => "none",
+			-command => sub { exit }
+		)->pack(
+			-fill => 'none',	←☆none指定あり。
+			-expand => 1,	←☆1指定あり。
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-fill => 'both',	←☆both指定あり。
-					-expand => 1,	←☆1指定あり(広がる条件が揃った)。
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-fill => 'both',	←☆both指定あり。
+			-expand => 1,	←☆1指定あり(広がる条件が揃った)。
+		);
 	MainLoop;
 }
 &expandone();
@@ -21646,11 +22413,11 @@ sub guipackAnchor() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-anchor => 'e',
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-anchor => 'e',
+		);
 	MainLoop;
 }
 &guipackAnchor();
@@ -21691,12 +22458,12 @@ sub guipackAnchor() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-side => 'bottom',
-					-anchor => 'e',
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-side => 'bottom',
+			-anchor => 'e',
+		);
 	MainLoop;
 }
 &guipackAnchor();
@@ -21706,7 +22473,7 @@ sub guipackAnchor() {
 ```text
 --    --    --
 
---    --    --
+--    --    e
 
 --    --    se	←☆e指定だが、ここに表示される。
 ```
@@ -21725,19 +22492,19 @@ sub guipackAnchorTop() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack(
-					-side => 'top',
-					-anchor => 'se',
-				);
+			-text => "top",
+			-command => sub { exit }
+		)->pack(
+			-side => 'top',
+			-anchor => 'se',
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-side => 'top',
-					-anchor => 'se',
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-side => 'top',
+			-anchor => 'se',
+		);
 	MainLoop;
 }
 &guipackAnchorTop();
@@ -21792,17 +22559,17 @@ sub guiPure() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack();
+			-text => "none",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack();
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
 	MainLoop;
 }
 &guiPure();
@@ -21829,21 +22596,19 @@ sub guiAfter() {
 
 	# 以下、ウィジェット生成。
 	my $top = $mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack(
-				);
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack(
-				);
+			-text => "none",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-after => $top,
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-after => $top,
+		);
 	MainLoop;
 }
 &guiAfter();
@@ -21894,17 +22659,17 @@ sub guiPure() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack();
+			-text => "none",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack();
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
 	MainLoop;
 }
 &guiPure();
@@ -21931,19 +22696,19 @@ sub guiBefore() {
 
 	# 以下、ウィジェット生成。
 	my $top = $mw->Button(	←☆これの前に追加予定。
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack();
+			-text => "none",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-before => $top,	←☆先頭に追加予定。
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-before => $top,	←☆先頭に追加予定。
+		);
 	MainLoop;
 }
 &guiBefore();
@@ -21964,6 +22729,7 @@ none
 ウィジェット自体の大きさを変えることができる。  
 x方向・y方向に対して指定できる。  
 
+<a name="practicaluseTkgeometrymanagementpackoptionindirection"></a>
 * 方向指定  
   **i**付きが、ウィジェットそのもの(内部(**i**nside)にあるPadだからという意味)。  
   付いていないのが、ウィジェットの周りに枠を付ける。  
@@ -21976,29 +22742,6 @@ x方向・y方向に対して指定できる。
 
 ※基本は、`$widget`を`$otherwindow`の中にパックする。  
 そして、通常では、`$widget`の親ウィンドウの中にパックする。  
-
-* 単位指定  
-  画面上の距離(スクリーンユニット)用の値は、指定することができる。  
-  ※指定が無い場合、ピクセルを単位として計算される。  
-  例）`$button->pack(-ipadx => '1m'); # 1ミリ`  
-  * 無指定  
-    ピクセル(デフォルト)  
-    例）`20・30・"20"・"30"`  
-    基本は、ピクセルを使うのが望ましい(他のでは、ディスプレイによって見た目の大きさが変わる)。  
-  * `c`  
-    センチ  
-    例）`'3c'`・`'4c'`・`"3c"`  
-  * `i`  
-    インチ  
-    例）`'2i'`・`"3i"`  
-  * `m`  
-    ミリ  
-    例）`'4m'`・`"4m"`  
-  * `p`  
-    プリンタポイント(72分の1インチ)  
-    例）`'40p'`・`"72p"`  
-    ※pを付けた場合、ピクセルにならないため、気をつけること(説明通り)。  
-
 
 <a name="practicaluseTkgeometrymanagementpackoptionipadx"></a>
 * Packオプション-ウィジェットの幅を増やす。
@@ -22018,19 +22761,19 @@ sub guiipadx() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "sec",
-				-command => sub { exit }
-			)->pack();
+			-text => "sec",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-ipadx => 6,	←☆これ。
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-ipadx => 6,	←☆これ。
+		);
 	MainLoop;
 }
 &guiipadx();
@@ -22059,19 +22802,19 @@ sub guiipady() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "sec",
-				-command => sub { exit }
-			)->pack();
+			-text => "sec",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-ipady => 6,	←☆これ。
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-ipady => 6,	←☆これ。
+		);
 	MainLoop;
 }
 &guiipady();
@@ -22099,30 +22842,30 @@ sub guiipadx() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack(
-					-side => 'left',
-				);
+			-text => "top",
+			-command => sub { exit }
+		)->pack(
+			-side => 'left',
+		);
 	$mw->Button(
-				-text => "sec",
-				-command => sub { exit }
-			)->pack(
-					-side => 'left',
-					-padx => 10,	←☆見えない枠が作られるのが確認できる。
-				);
+			-text => "sec",
+			-command => sub { exit }
+		)->pack(
+			-side => 'left',
+			-padx => 10,	←☆見えない枠が作られるのが確認できる。
+		);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-					-side => 'left',
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack(
+			-side => 'left',
+		);
 	$mw->Button(
-				-text => "end",
-				-command => sub { exit }
-			)->pack(
-					-side => 'left',
-				);
+			-text => "end",
+			-command => sub { exit }
+		)->pack(
+			-side => 'left',
+		);
 	MainLoop;
 }
 &guiipadx();
@@ -22150,26 +22893,23 @@ sub guiipady() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack(
-				);
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "sec",
-				-command => sub { exit }
-			)->pack(
-					-pady => 6,	←☆見えない枠が作られるのが確認できる。
-				);
+			-text => "sec",
+			-command => sub { exit }
+		)->pack(
+				-pady => 6,	←☆見えない枠が作られるのが確認できる。
+			);
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack(
-				);
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "end",
-				-command => sub { exit }
-			)->pack(
-				);
+			-text => "end",
+			-command => sub { exit }
+		)->pack();
 	MainLoop;
 }
 &guiipady();
@@ -22210,17 +22950,17 @@ sub guiPure() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack();
+			-text => "none",
+			-command => sub { exit }
+		)->pack();
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack();
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
 	MainLoop;
 }
 &guiPure();
@@ -22250,25 +22990,25 @@ sub guiInwidget() {
 
 	# 以下、ウィジェット生成。
 	my $top = $mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	my $none = $mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack();
+			-text => "none",
+			-command => sub { exit }
+		)->pack();
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack();
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
 	my $bottom = $mw->Button(
-				-text => "bottom",
-				-command => sub { exit }
-			)->pack(
-					-in =>
-						#$mainwin,	←☆変化なし(このウィンドウに表示すると思っていた)。
-						$top,
-				);
+			-text => "bottom",
+			-command => sub { exit }
+		)->pack(
+			-in =>
+				#$mainwin,	←☆変化なし(このウィンドウに表示すると思っていた)。
+				$top,
+		);
 	MainLoop;
 }
 &guiInwidget();
@@ -22313,27 +23053,28 @@ sub method() {
 
 	# 以下、ウィジェット生成。
 	my $top = $mw->Button(
-				-text => "top",
-				-command => sub { exit }
-			)->pack();
+			-text => "top",
+			-command => sub { exit }
+		)->pack();
 	my $none = $mw->Button(
-				-text => "none",
-				-command => sub { exit }
-			)->pack();	# このボタンが非表示になる。
+			-text => "none",
+			-command => sub { exit }
+		)->pack();	←☆このボタンが非表示になる。
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->pack();
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
 	my $bottom = $mw->Button(
-				-text => "bottom",
-				-command => sub { exit }
-			)->pack();
+			-text => "bottom",
+			-command => sub { exit }
+		)->pack();
 
-	$none->packForget();	# アンパック(非表示)メソッド。
+	$none->packForget();	←☆非表示用メソッド。
 	MainLoop;
 }
 &method();
 ```
+ウィジェットをアンパックするのが**packForget**メソッドであって、アンパックメソッドとは言わないよね。  
 
 以下、表示姿。
 ```text
@@ -22365,18 +23106,18 @@ sub method() {
 
 	# 以下、ウィジェット生成。
 	my $top = $mw->Button(
-				-text => "top",
-				-command => \&buttoninfo,
-			)->pack();
+			-text => "top",
+			-command => \&buttoninfo,
+		)->pack();
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { $mw->destroy; &buttoninfo; },	←☆この関数の中に外で宣言した変数を持ち込めないようだ。
-			)->pack();
-	my %topButtonList = $top->packInfo();		# Topボタンに関する情報を取得する。
+			-text => "exit",
+			-command => sub { $mw->destroy; &buttoninfo; },	←☆この関数の中に外で宣言した変数を持ち込めないようだ。
+		)->pack();
+	my %topButtonList = $top->packInfo();	# Topボタンに関する情報を取得する。
 	my $buttoninfo = 'null';
 	my $text = $mw->Label(
-				-textvariable => \$buttoninfo,
-			)->pack();
+			-textvariable => \$buttoninfo,
+		)->pack();
 
 	sub buttoninfo() {
 		$buttoninfo = "Top Button Info\n" . "-" x 30 . "\n";
@@ -22437,26 +23178,26 @@ sub method() {
 
 	# 以下、ウィジェット生成。
 	my $top = $mw->Button(
-				-text => "top",
-				-command => sub { exit },
-			)->pack();
+			-text => "top",
+			-command => sub { exit },
+		)->pack();
 	my $none = $mw->Button(
-				-text => "none",
-				-command => sub { exit },
-			)->pack();
+			-text => "none",
+			-command => sub { exit },
+		)->pack();
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { $mw->destroy },
-			)->pack(
-					-ipadx => 60,
-					-ipady => 60,
-				);
+			-text => "exit",
+			-command => sub { $mw->destroy },
+		)->pack(
+			-ipadx => 60,
+			-ipady => 60,
+		);
 	#$exit->packPropagate(0);	# ウィンドウの自動リサイズ停止できず。	←☆こっちでできると思うのだが・・・。
-	$mw->packPropagate(0);		# ウィンドウの自動リサイズ停止。
+	$mw->packPropagate(0);	# ウィンドウの自動リサイズ停止。
 	my $bottom = $mw->Button(
-				-text => "bottom",
-				-command => sub { exit }
-			)->pack();
+			-text => "bottom",
+			-command => sub { exit }
+		)->pack();
 	MainLoop;
 }
 &method();
@@ -22486,22 +23227,22 @@ sub method() {
 
 	# 以下、ウィジェット生成。
 	my $exit = $mw->Button(
-				-text => "exit",
-				-command => sub { $mw->destroy }
-			)->pack(
-					-ipadx => 60,
-					-ipady => 60,
-				);
+			-text => "exit",
+			-command => sub { $mw->destroy }
+		)->pack(
+			-ipadx => 60,
+			-ipady => 60,
+		);
 	my $bottom = $mw->Button(
-				-text => "bottom",
-				-command => \&widgetinfo,
-			)->pack();
+			-text => "bottom",
+			-command => \&widgetinfo,
+		)->pack();
 	#my @slaveList = $bottom->packSlaves();	←☆これは取得できない(このウィジェットに属したウィジェットがないのだから当たり前)。
 	my @slaveList = $mw->packSlaves();
 	my $buttoninfo = 'null';
 	my $text = $mw->Label(
-				-textvariable => \$buttoninfo,
-			)->pack();
+			-textvariable => \$buttoninfo,
+		)->pack();
 
 	sub widgetinfo() {
 		$buttoninfo = "Buttonボタン情報\n" . "-" x 30 . "\n";
@@ -22545,31 +23286,38 @@ todo:
 ウィジェットは、**grid()** のオプション指定により、グリッドのセルに割り当てる。  
 **grid()** メソッドは、ウィジェットのリストを引数として受け取り、1度の実行でまとめて表示する。  
 
+<a name="practicaluseTkgeometrymanagementgridcontents"></a>
 * 目次。  
-  * [gridオプション](#practicaluseTkgeometrymanagementgridoption)  
-    * 特殊文字  
+  * [gridオプション](#practicaluseTkgeometrymanagementgriddetail)  
+    * 特殊文字(`-`・`x`・`^`)  
     * オプション  
-  * [行と列の連結](#practicaluseTkgeometrymanagementgridprocession)  
-  * [行と列の数](#practicaluseTkgeometrymanagementgridcountrocession)  
-  * [ウィジェットのフィル](#practicaluseTkgeometrymanagementgridWidgetfill)  
-  * [ウィジェットのパッド](#practicaluseTkgeometrymanagementgridWidgetpad)  
-  * [ウィジェットの親変更](#practicaluseTkgeometrymanagementgridWidgetin)  
-  * [ウィジェットの非表示](#practicaluseTkgeometrymanagementgridWidgetdel)  
-  * [ウィジェットの位置](#practicaluseTkgeometrymanagementgridWidgetposition)  
-  * [ウィジェットの伝播](#practicaluseTkgeometrymanagementgridMasterspread)  
-  * [スレーブ](#practicaluseTkgeometrymanagementgridservant)  
+  * [行と列の設定](#practicaluseTkgeometrymanagementgridmatrixestablishment)  
+    * gridColumnconfigure  
+    * gridRowconfigure  
+    * gridBbox  
+      todo: あり。  
+  * [ウィジェットの非表示(gridForget)](#practicaluseTkgeometrymanagementgridWidgetdel)  
+  * [ウィジェットの削除(gridRemove)](#practicaluseTkgeometrymanagementgridWidgetremove)  
+  * [ウィジェットの情報(gridInfo)](#practicaluseTkgeometrymanagementgridcatalog)  
+  * [ウィジェットの位置(gridLocation)](#practicaluseTkgeometrymanagementgridWidgetposition)  
+  * [ウィジェットの伝播(gridPropagate)](#practicaluseTkgeometrymanagementgridMasterspread)  
+    todo: あり。  
+  * [行と列の数(gridSize)](#practicaluseTkgeometrymanagementgridcountrocession)  
+  * [スレーブ(gridSlaves)](#practicaluseTkgeometrymanagementgridservant)  
 
 
+<a name="practicaluseTkgeometrymanagementgridsampleprogram"></a>
 <details><summary>プログラム例。</summary>
 
-以下、表示姿。
+以下、改造後の表示姿。
 ```text
-Button1 | Button1-Button1 | Button1-Button2 |
-Button2 |                 | Button2-Button2 |	←☆空きがある。
-Button3 | Button3-Button1 | Button3-Button2 |
-                   exit                     |	←☆端から端までexitボタンが締めている。
+| Button1-0 |       Button1-2       |
+|    空     | Button2-1 | Button2-2 |	←☆左端は空いているように見えるが、下記のプログラム上、ラベルがある。
+| Button3-0 | Button2-1 |    空     |	←☆右端は本当に空いている。
+|               exit                |	←☆端から端までexitボタンが占めている。
 ```
 gridは、packよりも奥が深く、プログラミング前の設計に頭を使う必要がある。  
+記号の使う場所で埋まり方が変わってくる。  
 
 
 以下、プログラム例。
@@ -22583,105 +23331,1142 @@ sub guiGrid() {
 
 	# 以下、ウィジェット生成。
 	$mw->Button(
-				-text => "Button1",
+			-text => "Button1-0",
+			-command => sub { exit },
+		)->grid(
+#			$mw->Button(
+#				-text => "Button1-1",
+#				-command => sub { exit },
+#			),
+#			"-",	←☆1-0ボタンで埋まってしまう。
+			$mw->Button(
+				-text => "Button1-2",
 				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-					-text => "Button1-Button1",
-					-command => sub { exit },
-				),
-				$mw->Button(
-					-text => "Button1-Button2",
-					-command => sub { exit },
-				),
-			);
+			),
+			"-",	# 1-2ボタンで埋まってくれる。
+			-sticky => "nsew",	# 余白を埋める。
+		);
+	$mw->Label(
+			#-text => "",
+		)->grid(
+			$mw->Button(
+				-text => "Button2-1",
+				-command => sub { exit },
+			),
+			$mw->Button(
+				-text => "Button2-2",
+				-command => sub { exit },
+			),
+			-sticky => "nsew",	# 余白を埋める。
+		);
 	$mw->Button(
-				-text => "Button2",
-				-command => sub { exit },
-			)->grid(
-				"x",	# グリッドのセルを空ける。
-				$mw->Button(
-					-text => "Button2-Button2",
-					-command => sub { exit },
-				),
-			);
+			-text => "Button3-0",
+			-command => sub { exit },
+		)->grid(
+#			$mw->Button(
+#				-text => "Button3-1",
+#				-command => sub { exit },
+#			),
+			"^",	# ボタンが上下(ここ)に埋まる。
+#			$mw->Button(
+#				-text => "Button3-2",
+#				-command => sub { exit },
+#			),
+			#"-",	←☆3-2ボタンが無いため、空指定をする必要が無い(むしろ、指定した場合エラーになる)。
+			-column => 0,
+			-row => 2,
+		);
 	$mw->Button(
-				-text => "Button3",
-				-command => sub { exit },
-			)->grid(
-				$mw->Button(
-					-text => "Button3-Button1",
-					-command => sub { exit },
-				),
-				$mw->Button(
-					-text => "Button3-Button2",
-					-command => sub { exit },
-				),
-			);
-	$mw->Button(
-				-text => "exit",
-				-command => sub { exit },
-			)->grid(
-				"-",
-				"-",
-				-sticky => "nsew",	# 余白をボタンで埋める。
-			);
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			"-",
+			"x",
+			-sticky => "nsew",	# 左の余白をボタンで埋める。
+		);
 	MainLoop;
 }
 &guiGrid();
 ```
-まだ、全く分かっていない状態。  
+まだ、分かっていない状態。  
+
+以下、改造前の表示姿。
+```text
+| Button1-0 | Button1-1 | Button1-2 |
+| Button2-0 | Button2-1 | Button2-2 |
+| Button3-0 | Button3-1 | Button3-2 |
+|               exit                |
+```
+
+<details><summary>改造前のプログラム原本。</summary>
+
+```perl
+use v5.24;
+use Tk;
+
+sub guiGrid() {
+	my $mw = MainWindow->new;
+	$mw->title("Grid Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "Button1-0",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+				-text => "Button1-1",
+				-command => sub { exit },
+			),
+			#"-",
+			$mw->Button(
+				-text => "Button1-2",
+				-command => sub { exit },
+			),
+			#"-",
+			-sticky => "nsew",	# 余白を埋める。
+		);
+	$mw->Button(
+			-text => "Button2-0",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+				-text => "Button2-1",
+				-command => sub { exit },
+			),
+			$mw->Button(
+				-text => "Button2-2",
+				-command => sub { exit },
+			),
+			-sticky => "nsew",	# 余白を埋める。
+		);
+	$mw->Button(
+			-text => "Button3-0",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+				-text => "Button3-1",
+				-command => sub { exit },
+			),
+			$mw->Button(
+				-text => "Button3-2",
+				-command => sub { exit },
+			),
+		);
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			"-",
+			"-",
+			-sticky => "nsew",	# 左の余白をボタンで埋める。
+		);
+	MainLoop;
+}
+&guiGrid();
+```
+
+</details>
 
 </details>
 
 
-<a name="practicaluseTkgeometrymanagementgridoption"></a>
-##### ジオメトリマネージャGridのオプション
+<a name="practicaluseTkgeometrymanagementgriddetail"></a>
+##### ジオメトリマネージャGridの詳細
+
+* オプション  
+  * [特殊文字](#practicaluseTkgeometrymanagementgriddetailspecialcharacter)([`-`](#practicaluseTkgeometrymanagementgridoptionspecialcharacterminus)・[`x`](#practicaluseTkgeometrymanagementgridoptionspecialcharacterx)・[`^`](#practicaluseTkgeometrymanagementgridoptionspecialcharactercaret))  
+  * [オプション](#practicaluseTkgeometrymanagementgriddetailoption)(
+  [`-column`](#practicaluseTkgeometrymanagementgriddetailoptioncolumn)・
+  [`-row`](#practicaluseTkgeometrymanagementgriddetailoptionrow)・[`-columnspan`](#practicaluseTkgeometrymanagementgriddetailoptioncolumnspan)・[`-rowspan`](#practicaluseTkgeometrymanagementgriddetailoptionrowspan)・[`-sticky`](#practicaluseTkgeometrymanagementgriddetailoptionsticky)・[`-in`](#practicaluseTkgeometrymanagementpackprint)・[`-ipadx`](#practicaluseTkgeometrymanagementpackoptionin)・[`-ipady`](#practicaluseTkgeometrymanagementpackoptionin)・[`-padx`](#practicaluseTkgeometrymanagementpackoptionin)・[`-pady`](#practicaluseTkgeometrymanagementpackoptionin))  
+
+[目次に戻る](#practicaluseTkgeometrymanagementgridcontents)  
 
 
-<a name="practicaluseTkgeometrymanagementgridoption"></a>
-###### Gridオプション-特殊文字
+<a name="practicaluseTkgeometrymanagementgriddetailspecialcharacter"></a>
+###### Grid-特殊文字
+上記の[プログラム例](#practicaluseTkgeometrymanagementgridsampleprogram)をもとに説明する。  
+
+* 特殊文字。  
+  * [**-**(負記号)](#practicaluseTkgeometrymanagementgridoptionspecialcharacterminus)  
+    ウィジェットをこの記号の左部分を埋める。  
+  * [**x**](#practicaluseTkgeometrymanagementgridoptionspecialcharacterx)  
+    この記号のセル部分を空にする。  
+  * [**^**](#practicaluseTkgeometrymanagementgridoptionspecialcharactercaret)  
+    ウィジェットをこの記号の上セルを埋める。  
+    **can't find slave to extend with "^". at Widget.pm line 1236.** のエラーが発生する。  
+    その理由は、利用場所の上のセルを空けておく必要がある。  
+
+<a name="practicaluseTkgeometrymanagementgridoptionspecialcharacterminus"></a>
+<details><summary>-記号使用例。</summary>
+
+以下、抜粋。
+```perl
+$mw->Button(
+		-text => "Button1-0",
+		-command => sub { exit },
+	)->grid(
+		$mw->Button(
+			-text => "Button1-2",
+			-command => sub { exit },
+		),
+		"-",	# 1-2ボタンで埋まってくれる。
+		-sticky => "nsew",	# 余白を埋める。
+	);
+```
+ここで使われている`"-"`は、負記号であり、この文字を使った部分を他のウィジェットで埋めることを意味する。  
+そのため、**Button2-2**ボタンは、左右に広がっていた。  
+ここで難しいのは、**Button2-2**を消した場合、**Button2-2**の右側が縮められてしまうと言うこと。  
+
+</details>
+
+<a name="practicaluseTkgeometrymanagementgridoptionspecialcharacterx"></a>
+<details><summary>x記号使用例。</summary>
+
+以下、抜粋。
+```perl
+$mw->Button(
+		-text => "exit",
+		-command => sub { exit },
+	)->grid(
+		"-",
+		"x",	←☆今回は、これのこと。
+		-sticky => "nsew",	# 左の余白をボタンで埋める。
+	);
+```
+ここで使われている`"x"`は、ウィジェットが配置されるべき場所を空けたままにしておくことを意味する。  
+そのため、**exit**ボタンの右側は開いている。  
+余談だが、全ての右側が空いているのではなく、本当に右端が空いているのは、"-"で中間部分を埋めているため、ボタン2個分の幅を取り、3個分目が空になっている。  
+ここの3個分目にも"-"を指定した場合、exitボタンで埋まってしまう。  
+
+</details>
+
+<a name="practicaluseTkgeometrymanagementgridoptionspecialcharactercaret"></a>
+<details><summary>^記号使用例。</summary>
+
+以下、抜粋。
+```perl
+$mw->Button(
+		-text => "Button3-0",
+		-command => sub { exit },
+	)->grid(
+		"^",	# ボタンが上下(ここ)に埋まる。
+		-column => 0,
+		-row => 2,
+	);
+```
+ここで使われている`"^"`は、ここにウィジェットが広がってくる。  
+今回は、上のセルから降りてきたが、指定方法を変えた場合、下のセルが迫ってくる。  
+
+ここで言う空けるというのは、[x](#practicaluseTkgeometrymanagementgridoptionspecialcharacterx)記号を使って空けるのではなく、何も指定しないこと。  
+もし、何かしらの指定がある場合は、**can't find slave to extend with "^". at perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/Tk/Widget.pm line 1236.** と言うエラーが発生する。  
+エラー内容が不適切だと思うのだが、どうだろう(空きがあるとか埋まっているとか、何かしらの表現があるだろうに・・・英語圏の人にはこれで十分か？それとも私の技術力不足か？)。  
 
 
-<a name="practicaluseTkgeometrymanagementgridoption"></a>
-###### Gridオプション-オプション
+</details>
 
 
-<a name="practicaluseTkgeometrymanagementgridprocession"></a>
-##### Gridの行と列の連結。
+<a name="practicaluseTkgeometrymanagementgriddetailoption"></a>
+###### Grid-オプション
+
+* オプション  
+  * [`-`](#practicaluseTkgeometrymanagementgriddetailspecialcharacter)  
+    上記で説明済み。  
+  * [`x`](#practicaluseTkgeometrymanagementgriddetailspecialcharacter)  
+    上記で説明済み。  
+  * [`^`](#practicaluseTkgeometrymanagementgriddetailspecialcharacter)  
+    上記で説明済み。  
+  * [`-column => n`](#practicaluseTkgeometrymanagementgriddetailoptioncolumn)  
+    ウィジェットを配置するセルの列を指定する(**n >= 0**)。  
+  * [`-row => m`](#practicaluseTkgeometrymanagementgriddetailoptionrow)  
+    ウィジェットを配置するセルの行を指定する(**m >= 0**)。  
+  * [`-columnspan => n`](#practicaluseTkgeometrymanagementgriddetailoptioncolumnspan)  
+    上記 **-column** で指定した**列**を先頭とし、複数**列**にまたがってウィジェットを配置する場合の**列**の数を指定する。  
+    要は、列の拡張。  
+  * [`-rowspan => m`](#practicaluseTkgeometrymanagementgriddetailoptionrowspan)  
+    上記 **-row** で指定した**行**を先頭とし、複数**行**にまたがってウィジェットを配置する場合の**行**の数を指定する。  
+    要は、行の拡張。  
+    todo: 使い方が分からない。  
+  * [`-sticky => 文字列`](#practicaluseTkgeometrymanagementgriddetailoptionsticky)  
+    **n**・**s**・**e**・**w**を含む文字列。  
+    指定した辺にウィジェットが接する。  
+  * [`-in => ウィジェット名`](#practicaluseTkgeometrymanagementpack)  
+    Packジオメトリマネージャと同じ。  
+    親ウィジェットを指定し、そこに配置する。  
+    `-in => $otherwindow`  
+  * [`-ipadx => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
+    Packジオメトリマネージャと基本は同じだが、微妙に異なる(ウィジェットへの大きさ指定ではなく、セルに対して指定する)。  
+    ウィジェット内部のx方向の余白を指定する。  
+  * [`-ipady => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
+    Packジオメトリマネージャと基本は同じだが、微妙に異なる(ウィジェットへの大きさ指定ではなく、セルに対して指定する)。  
+    ウィジェット内部のy方向の余白を指定する。  
+  * [`-padx => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
+    Packジオメトリマネージャと基本は同じだが、微妙に異なる(ウィジェットへの大きさ指定ではなく、セルに対して指定する)。  
+    ウィジェットとのx方向の余白を指定する。  
+  * [`-pady => 大きさ指定値`](#practicaluseTkgeometrymanagementpack)  
+    Packジオメトリマネージャと基本は同じだが、微妙に異なる(ウィジェットへの大きさ指定ではなく、セルに対して指定する)。  
+    ウィジェットとのy方向の余白を指定する。  
 
 
-<a name="practicaluseTkgeometrymanagementgridWidgetfill"></a>
-##### Gridのウィジェットのフィル
+<a name="practicaluseTkgeometrymanagementgriddetailoptioncolumn"></a>
+* Gridオプション-column  
+指定列にウィジェットを配置するためのオプション。  
+
+以下、6列目に配置するプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+		);
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			-column => 5,
+		);
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、表示姿。
+```text
+| ---- | ---- | ---- | ---- |      |
+|                             exit |	←☆左側が何も無い状態で、突然exitボタンが現れることになる。
+```
+間違いではない表示だが、0はじまりなので、もうひとつ右側にずれるだろう。  
+
+
+<a name="practicaluseTkgeometrymanagementgriddetailoptionrow"></a>
+* Gridオプション-row  
+指定行にウィジェットを配置するためのオプション。  
+
+以下、2行目に配置するプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "----",
+		)->grid();
+	$mw->Button(
+			-text => "----",
+		)->grid();
+	$mw->Button(
+			-text => "----",
+		)->grid();
+	$mw->Button(
+			-text => "----",
+		)->grid();
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			-column => 1,	←☆左から2番目の列指定。
+			-row => 2,	←☆上から3番目の行指定。
+		);
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、表示姿。
+```text
+| ---- |      |
+| ---- |      |
+| ---- | exit |	←☆上下側が何も無い状態で、突然exitボタンが現れることになる。
+| ---- |      |
+```
+
+
+<a name="practicaluseTkgeometrymanagementgriddetailoptioncolumnspan"></a>
+* Gridオプション-columnspan  
+複数の列に跨いだ配置をする。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+		);
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,	# ボタン2つ分の領域を使う。
+			#-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
+		);
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、表示姿。
+```text
+| ---- | ---- | ---- | ---- |
+|空| exit |  空  | EXIT | 空|	←☆ボタンがそれぞれ中央に寄っている。
+```
+
+
+<a name="practicaluseTkgeometrymanagementgriddetailoptionrowspan"></a>
+* Gridオプション-rowspan  
+複数の行に跨いだ配置をする。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+		);
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			-rowspan => 2,
+		);
+	$mw->Button(
+			-text => "----",
+		)->grid(
+			-column => 1,
+			-row => 3,
+		);
+	MainLoop;
+}
+&guiColumn();
+```
+上記のプログラムでは動いてくれない。  
+
+以下、表示姿。
+```text
+| ---- |      |
+| exit |      |
+|      | ---- |	←☆exitボタンが下段までくると思っていたのだが、微動だにしない。
+```
+
+todo:
+**rowspan**について調べる。  
+
+
+<a name="practicaluseTkgeometrymanagementgriddetailoptionsticky"></a>
+* Gridオプション-sticky  
 セルにおけるウィジェットのフィルについて。  
+Packジオメトリマネージャには、**fill**や**expand**を用いて、ウィジェットを広げたが、Gridジオメトリマネージャにはそれがない。  
+その代わりに、**sticky**がある。  
+これは、どの辺に対してウィジェットを広げるかを指示するためのオプションになる。  
 
 
-<a name="practicaluseTkgeometrymanagementgridWidgetpad"></a>
-##### Gridのウィジェットのパッド
+上辺に対して広げるには、**n**を指定する。  
+ウィジェットの高さをセルの高さに合わせ、幅は最小限にするには、**ns**を指定する。  
+
+以下、辺の位置。
+```text
+    n
+w       e
+    s
+```
 
 
-<a name="practicaluseTkgeometrymanagementgridWidgetin"></a>
-##### Gridの異なる親ウィジェット指定
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+		);
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,	# ボタン2つ分の領域を使う。
+			-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
+		);
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、表示姿。
+```text
+| ---- | ---- | ---- | ---- |
+|    exit     |    EXIT     |	←☆ボタンが左右に埋まっている。
+```
+
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishment"></a>
+##### Gridの行と列の設定
+メソッドを用いて、各ウィジェットの設定を変更することができる。  
+
+* [メソッド](#practicaluseTkgeometrymanagementgridmatrixestablishmentsample)  
+  オプション一覧：**-weight**・**-minsize**・**pad**  
+  * 列用メソッド名：**gridColumnconfigure**  
+  * 行用メソッド名：**gridRowconfigure**  
+
+* オプション  
+  設定値単位を指定せずに使う場合は、[ピクセル](#practicaluseTksummarydenomination)になる。  
+  * [重み変更](#practicaluseTkgeometrymanagementgridmatrixestablishmentweight)
+    **-weight**  
+  * [最小値設定](#practicaluseTkgeometrymanagementgridmatrixestablishmentminsize)
+    **-minsize**  
+  * [パッド](#practicaluseTkgeometrymanagementgridmatrixestablishmentpad)
+    **-pad**  
+  * -uniform  
+    これ何？  
+
+* バウンディングボックスメソッド  
+  [**gridBbox**](#practicaluseTkgeometrymanagementgridmatrixestablishmentgridbbox)  
+  todo: バウンディングボックスが何かを調べる。  
+
+[目次に戻る](#practicaluseTkgeometrymanagementgridcontents)  
+
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentsample"></a>
+以下、メソッド利用例プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
+	my @column = $mw->gridColumnconfigure(0);	# 現在のオプションとそれに対する値を取得する(列)。
+	my @row    = $mw->gridRowconfigure(0)   ;	# 現在のオプションとそれに対する値を取得する(行)。
+	say '@column：' . "@column";	# @column：-minsize 0 -pad 0 -uniform  -weight 0
+	say '@row：'    . "@row"   ;	# @row   ：-minsize 0 -pad 0 -uniform  -weight 0
+
+	my $column_pad = $mw->gridColumnconfigure(0, -pad);	# 第2引数にオプション名を付けた場合、その値を取得する。
+	say '$column_pad：' . "$column_pad";	# $column_pad：0
+
+    # 以下、起動時の最小ウィンドウ設定例）
+	$mw->gridColumnconfigure(0, -minsize => 500);	# 設定変更には、指定列・オプション名とその値を付ける。
+	$mw->gridRowconfigure(0, -minsize => 300);	# 設定変更には、指定行・オプション名とその値を付ける。
+	MainLoop;
+}
+&guiConfigure();
+```
+
+以下、表示姿。
+```text
+| ---------------- | ---- |
+|       exit       | EXIT |
+```
+大きさ比率が可笑しいぞ。  
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentweight"></a>
+**-weight**  
+ウィンドウ分割時の列と行に割り当てる領域を指定する。  
+
+**gridColumnconfigure**メソッドで使用した場合、指定**列**の相対的な**列**間の最小列幅が整数で設定される。  
+**gridRowconfigure**メソッドで使用した場合、指定**行**の相対的な**行**間の最小行幅が整数で設定される。  
+
+以下、重み付けを設定したプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "topLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "topRight",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
+	$mw->Button(
+			-text => "underLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "underRight",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
+
+	$mw->gridColumnconfigure(1, -weight => 5);	# 列への重み付け。	←☆Rightボタン(左から2番目の列)
+	$mw->gridRowconfigure(   0, -weight => 1);	# 行への重み付け。	←☆上段のボタン(Top行)
+	MainLoop;
+}
+&guiConfigure();
+```
+
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentminsize"></a>
+**-minsize**  
+列の最小幅・行の最小高さを設定する。  
+同時設定も可能。  
+
+**gridColumnconfigure**メソッドで使用した場合、指定**列**の最小列幅がピクセルで設定される。  
+**gridRowconfigure**メソッドで使用した場合、指定**行**の最小行幅がピクセルで設定される。  
+
+以下、最小値設定したプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "topLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "topRight",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
+	$mw->Button(
+			-text => "underLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "underRight",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
+
+	$mw->gridColumnconfigure(1, -minsize => 500);	# 列への最小幅設定。	←☆Rightボタン(左から2番目の列)
+	$mw->gridRowconfigure(   0, -minsize => 100);	# 行への最小高さ設定。	←☆上段のボタン(Top行)
+	MainLoop;
+}
+&guiConfigure();
+```
+
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentpad"></a>
+**-pad**  
+他のパッドと同じように、余白作成をする。  
+今回のパッドは、ウィジェットの外側に付ける。  
+
+**gridColumnconfigure**メソッドで使用した場合、もっとも**列**幅のあるウィジェットを基準に加えられる**横**方向の余白が設定される。  
+**gridRowconfigure**メソッドで使用した場合、もっとも**行**高のあるウィジェットを基準に加えられる**縦**方向の余白が設定される。  
+
+以下、最小値設定したプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "topLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "topRight",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
+	$mw->Button(
+			-text => "underLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "underRight",
+					-command => sub { exit },
+				),
+			#-sticky => "news",
+		);
+
+	$mw->gridColumnconfigure(1, -pad => 500);	# 列へのパッド設定。	←☆Rightボタン(左から2番目の列)
+	$mw->gridRowconfigure(   0, -pad => 100);	# 行へのパッド設定。	←☆上段のボタン(Top行)
+	MainLoop;
+}
+&guiConfigure();
+```
+
+
+<a name="practicaluseTkgeometrymanagementgridmatrixestablishmentgridbbox"></a>
+**gridBbox**  
+バウンディングボックスを得るためのメソッドなのだが、バウンディングボックスとはなんぞや。  
+
+以下、バウンディングボックス設定したプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiConfigure() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "topLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "topRight",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
+	$mw->Button(
+			-text => "underLeft",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "underRight",
+					-command => sub { exit },
+				),
+			#-sticky => "news",
+		);
+
+	my ($xoffset, $yoffset, $width, $height) = $mw->gridBbox(0, 2);	# 2行0列のセルからバウンディングボックスを求めている。
+	say "$xoffset";	# 0	x座標のオフセット
+	say "$yoffset";	# 0	y座標のオフセット
+	say "$width";	# 0	セルの幅
+	say "$height";	# 0	セルの高さ
+	MainLoop;
+}
+&guiConfigure();
+```
+何なのか全く分からない。  
+ウィンドウの大きさを変更した場合にバウンディングボックスの値も変わるはずなのだが、よく分かっていないのか、変わらない。  
 
 
 <a name="practicaluseTkgeometrymanagementgridWidgetdel"></a>
 ##### Gridのウィジェット非表示
+ウィジェットを非表示にするため、消えたように見えるが、実際は存在する。  
+**gridForget**メソッド。  
+※非表示にした場合、オプション設定は全て初期化される。  
+再表示方法が分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	my $deleteButton;
+	$mw->Button(
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+			$deleteButton = $mw->Button(
+					-text => "delete",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+		);
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,
+			-sticky => "news",
+		);
+	$deleteButton->gridForget();	←☆非表示メソッド。
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、表示姿。
+```text
+| ---- | ---- | | ---- |	←☆中途半端に消えている。
+|    exit     |  EXIT  |
+```
+
+
+<a name="practicaluseTkgeometrymanagementgridWidgetremove"></a>
+##### Gridのウィジェット削除(非表示)
+ウィジェットを削除するが、消えたように見えるだけであり、実際は存在する・・・ようだ。  
+**gridRemove**メソッド。  
+※非表示にした場合、オプション設定は全て初期化される。  
+再表示方法が分からない。  
+むしろ、[非表示メソッド](#practicaluseTkgeometrymanagementgridWidgetdel)との違いが分からない。  
+
+以下、削除前の姿。
+```text
+| ---- | ---- | delete | ---- |
+|    exit     |      EXIT     |
+```
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	my $deleteButton;
+	$mw->Button(
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+			$deleteButton = $mw->Button(
+					-text => "delete",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+		);
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,
+			-sticky => "news",
+		);
+	$deleteButton->gridRemove();	←☆削除メソッド。
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、削除後の姿。
+```text
+| ---- | ---- | | ---- |	←☆中途半端に消えているため、ボタンの配置位置が崩れている。
+|    exit     |  EXIT  |
+```
+
+
+<a name="practicaluseTkgeometrymanagementgridcatalog"></a>
+##### Gridのウィジェット情報
+指定ウィジェットのオプション情報を取得する。  
+**gridInfo**メソッドを用いる。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	my $infoButton;
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$infoButton = $mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,	# ボタン2つ分の領域を使う。
+			-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
+		);
+	my @info = $infoButton->gridInfo();	←☆メソッド利用。
+	say "@info";
+	MainLoop;
+}
+&guiColumn();
+```
+出力結果：
+**-in MainWindow=HASH(0x7f880225d3a8) -column 2 -row 0 -columnspan 2 -rowspan 1 -ipadx 0 -ipady 0 -padx 0 -pady 0 -sticky nesw**  
+
+todo:
+各ウィジェットの設定を変更できるようにすること。  
+ただ、これは、Packではできたというだけで、Gridでは出来ない可能性が高い。  
 
 
 <a name="practicaluseTkgeometrymanagementgridWidgetposition"></a>
 ##### Gridのウィジェットの位置
+指定する **(x, y)** の座標に最も近いウィジェットの列と行のインデックスを返す。  
+`$mw->gridLocation($x, $y);`  
+そもそも、そこに何を当てはめればいいのかわからい。  
+ウィンドウもしくはフレームから外れる場合は、-1が返ってくる。  
+
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	my $infoButton;
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$infoButton = $mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,	# ボタン2つ分の領域を使う。
+			-sticky => "news",	# 利用可能な領域いっぱいいっぱいまで広げる。
+		);
+	my ($column, $row) = $mw->gridLocation(0, 0);	# exitボタンだと思っていたが、違うようだ。
+	say '$column：' . $column;	# 0
+	say '$row：'    . $row   ;	# 0
+	my ($column, $row) = $mw->gridLocation(0, 1);	# EXITボタンだと思っていたが、違うようだ。
+	say '$column：' . $column;	# 0
+	say '$row：'    . $row   ;	# 0
+	my ($column, $row) = $mw->gridLocation(1, 0);
+	say '$column：' . $column;	# 0	←☆想定値ではあるが、設定が反映されていない。
+	say '$row：'    . $row   ;	# 0	←☆想定値ではあるが、設定が反映されていない。
+	my ($column, $row) = $mw->gridLocation(1, 1);
+	say '$column：' . $column;	# 0	←☆想定値ではあるが、設定が反映されていない。
+	say '$row：'    . $row   ;	# 0	←☆想定値ではあるが、設定が反映されていない。
+	MainLoop;
+}
+&guiColumn();
+```
+
+todo:
+無理。  
+何を当てはめても0が返ってくるのは先に進めない。  
 
 
 <a name="practicaluseTkgeometrymanagementgridMasterspread"></a>
 ##### Gridの伝播
+packPropagateと同様のメソッドに、**gridPropagate**メソッドがある。  
+これは、引数に偽を与えた場合、サイズに関する情報が親ウィジェットへの伝播が抑止される。  
+通常(何もしなければ)伝播する(1が設定されているため)。  
+
+これだけでは絶対に気づかない(影響するプログラムの記載が必要)。  
+`$メインウィンドウ->gridPropagate(-1);`  
+0を設定するのが言い？  
+それでも変わらず。  
+
+※高度な技術が必要なため、プログラム例はない。  
+todo:
+メインウィンドウのなかにメインウィンドウを配置して、子メインウィンドウに設定するのだと思っている。  
 
 
 <a name="practicaluseTkgeometrymanagementgridcountrocession"></a>
 ##### Gridの行と列の数。
+ウィジェットを配置しているグリッドの大きさは、**gridSize**メソッドを使う。  
+
+以下のプログラムは、[ウィジェットの非表示](#practicaluseTkgeometrymanagementgridWidgetdel)の使い回し。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	my $deleteButton;
+	$mw->Button(
+			-text => "----",
+		)->grid(
+			$mw->Button(
+					-text => "----",
+				),
+			$deleteButton = $mw->Button(
+					-text => "delete",
+				),
+			$mw->Button(
+					-text => "----",
+				),
+		);
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-columnspan => 2,
+			-sticky => "news",
+		);
+	my ($column, $row) = $mw->gridSize();	←☆ここでメソッド利用。
+    #     列      行
+
+	say '$column：' . "$column";	# 4
+	say '$row：'    . "$row"   ;	# 2
+	MainLoop;
+}
+&guiColumn();
+```
+
+以下、表示姿。
+```text
+| ---- | ---- |delete| ---- |
+|    exit     |    EXIT     |
+```
+4列・2行ということだろう。  
+
+グリッドの特徴として、この得られた場所内にウィジェットを配置する必要がないと言うこと。  
+範囲外にウィジェットを指定した場合、このサイズが大きくなるだけのこと。  
 
 
 <a name="practicaluseTkgeometrymanagementgridservant"></a>
 ##### Gridのスレーブ
+メインウィンドウもしくは、フレームに配置されているウィジェットを知る方法。  
+メソッド名：**gridSlaves**  
+
+* 調査方法。  
+  * `$mw->gridSlaves(空);`  
+    ウィジェットの一覧を取得する。  
+  * `$mw->gridSlaves( -row => ウィジェットの配置場所, -column => ウィジェットの配置場所 );`  
+    指定したウィジェットを取得する。  
+    **-row**だけの場合、指定**行**ウィジェット一覧を取得する。  
+    **-column**だけの場合、指定**列**ウィジェット一覧を取得する。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiColumn() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	# 以下、ウィジェット生成。
+	my $infoButton;
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit },
+		)->grid(
+			$infoButton = $mw->Button(
+					-text => "EXIT",
+					-command => sub { exit },
+				),
+			-sticky => "news",
+		);
+	my @slaves = $mw->gridSlaves();
+	foreach my $slave ( @slaves ) {
+		say $slave;	# ウィジェット一覧
+			# Tk::Button=HASH(0x7ffe6728b3e0)
+			# Tk::Button=HASH(0x7ffe6728b0f8)
+	}
+	say "-" x 30;
+	my @info = $mw->gridInfo();
+	foreach my $slave ( @info ) {
+		say $slave;	# ウィジェット一覧
+			# メインウィンドウ情報は取得できない。
+	}
+	my @infos = $infoButton->gridInfo();
+	foreach my $info ( @infos ) {
+		say $info;	# 個別ウィジェットの情報。
+			# 細かい個別ウィジェット情報が出てくる。
+	}
+	MainLoop;
+}
+&guiColumn();
+```
+[インフォメソッド](#practicaluseTkgeometrymanagementgridcatalog)との違いがあるのかと思ったら全く違った。  
+向こうは個別ウィジェットの情報であり、こちらは、ウィンドウ(もしくはフレーム)に付随するウィジェット情報だった。  
 
 
 <a name="practicaluseTkgeometrymanagementplace"></a>
@@ -22702,34 +24487,34 @@ sub guiPlace() {
 
 	# 以下、ウィジェット生成。
 	$mw->Label(
-				-text => "Label",
-			)->place(
-				-x => 25,
-				-y => 30,
-			);	# ラベル。
+			-text => "Label",
+		)->place(
+			-x => 25,
+			-y => 30,
+		);	# ラベル。
 	$mw->Checkbutton(
-				-text => "check1",
-			)->place(
-				-x => 45,
-				-y => 45,
-				-height => 30,
-				-width => 30,
-			);		# チェックボタン1つ目。
+			-text => "check1",
+		)->place(
+			-x => 45,
+			-y => 45,
+			-height => 30,
+			-width => 30,
+		);	# チェックボタン1つ目。
 	$mw->Checkbutton(
-				-text => "check2",
-			)->place(
-				-x => 65,
-				-y => 60,
-				-height => 30,
-				-width => 30,
-			);		# チェックボタン2つ目。
+			-text => "check2",
+		)->place(
+			-x => 65,
+			-y => 60,
+			-height => 30,
+			-width => 30,
+		);	# チェックボタン2つ目。
 	$mw->Button(
-				-text => "exit",
-				-command => sub { exit }
-			)->place(
-				-x => 85,
-				-y => 75,
-			);		# 終了ボタン。
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 85,
+			-y => 75,
+		);	# 終了ボタン。
 	MainLoop;
 }
 &guiPlace();
@@ -22739,47 +24524,6403 @@ sub guiPlace() {
 
 </details>
 
-* 目次。  
+* 大まかな目次。  
   * [placeオプション](#practicaluseTkgeometrymanagementplaceoption)  
-    以下のオプションは、Packのオプションとちょっとズレた意味合いがあるはず。  
-    * [アンカー](#practicaluseTkgeometrymanagementplaceoptionanchor)  
-    * [幅と高さ](#practicaluseTkgeometrymanagementplaceoptionpadxy)  
-    * [枠](#practicaluseTkgeometrymanagementplaceoptionipadxy)  
-  * [place絶対座標](#practicaluseTkgeometrymanagementplaceabsolutecoordinates)  
-  * [place相対座標](#practicaluseTkgeometrymanagementplacerelativecoordinates)  
+    * [ウィジェットの相対位置決め。](#practicaluseTkgeometrymanagementplaceoptionpadxy)  
+    * [ウィジェットの絶対位置決め。](#practicaluseTkgeometrymanagementplaceoptionxy)  
+    * [ウィジェットの(相対・絶対)大きさ決め。](#practicaluseTkgeometrymanagementplaceoptionpadxy)  
   * [placeメソッド](#practicaluseTkgeometrymanagementplacemethod)  
 
 
 <a name="practicaluseTkgeometrymanagementplaceoption"></a>
 ##### ジオメトリマネージャPlaceのオプション
 
+* オプション一覧  
+  * [`-anchor`](#practicaluseTkgeometrymanagementplaceoptionanchor)  
+    ウィジェットの仮止め位置に鋲を打ち込む(その仮止めを基準に、他のオプションで今回のウィジェットを動かす)。  
+  * [`-bordermode`](#practicaluseTkgeometrymanagementplaceoptionipadxy)  
+    ウィンドウの枠の部分を座標系の一部として含めるか決める。  
+  * [`-height`・`-width`・`-relheight`・`-relwidth`](#practicaluseTkgeometrymanagementplaceoptionpadxy)  
+    ウィジェットの幅と高さを変更する。  
+  * [`-x`・`-y`](#practicaluseTkgeometrymanagementplaceoptionxy)  
+    ウィジェット配置の座標を指定値のまま用いる。  
+  * [`-relx`・`-rely`](#practicaluseTkgeometrymanagementplaceoptionrelxrely)  
+    ウィジェット配置の座標を親ウィジェット全体に対する割合で指定する。  
+  * [`-in`](#practicaluseTkgeometrymanagementplaceoptionin)  
+    子ウィジェットを指定ウィジェットの中に配置する。  
+    しかし、相対的な座標・大きさは、親ウィジェットを元にする。  
+
 
 <a name="practicaluseTkgeometrymanagementplaceoptionanchor"></a>
 ###### Placeオプション-アンカー
+[Pack](#practicaluseTkgeometrymanagementpackoptionanchor)に似た挙動を取る。  
+今回は、指定座標点にウィジェットのアンカー位置を決める。  
+
+以下、座標点の大まかな位置。
+```text
+nw      n       ne
+
+w     center    e
+
+sw      s       se
+```
+
+以下、有効値。
+```perl
+-anchor =>
+        'n'|
+        's'|
+        'w'|
+        'e'|
+        'center'|	←☆デフォルト値。
+        'nw'|
+        'ne'|
+        'sw'|
+        'se'|
+```
+
+以下、プログラム例）
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+			-height => 50,
+			-width => 80,
+		);	# ボタン。
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+			-height => 50,
+			-width => 90,
+			-anchor => 'n',
+		);	# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+このオプションを使ったことで、先に宣言したウィジェットの位置に合うようになった(`'n'`指定)。  
+~~その位置というのが**w**の延長であり、指定した**n**ではない~~。  
+また、これもPackと同じように、このオプション単体では意味を成さないのだろう。  
+
+以下、表示姿。
+```text
+|                |
+|    |Button|    |
+|   |->exit<-|   |	←☆anchorオプションが無い場合、もっと右に寄っている。
+|                |
+|                |
+```
+
+
+<a name="practicaluseTkgeometrymanagementplaceoptionipadxy"></a>
+###### Placeオプション-枠(bordermode)
+基本的に、枠の内部が座標の位置になるが、枠そのものを座標位置にすることができる。  
+そのため、枠にかぶせる理由は分からないが、オプション値を変更することで、1〜2ピクセルほど枠を基準にすることで、本来の内部からずらすことができる(極端な表現をするならば、文字切れが発生する)。  
+
+以下、有効値。
+```perl
+-bordermode =>
+        'inside'|	←☆デフォルト値。
+        'outside'|
+        'ignore'|
+```
+
+* 機能  
+  * inside  
+    境界内部に配置する(?)。  
+  * outside  
+    枠の部分も含めて座標系の一部と見なす。  
+  * ignore  
+    枠の部分はウィンドウシステムが管理する領域として扱う。  
+
+ただ、極端な話が必要なほど無駄な配慮になる。  
+（目をこらさなければ気づかないどころか、見比べても気づかないほどだろう）。  
 
 
 <a name="practicaluseTkgeometrymanagementplaceoptionpadxy"></a>
 ###### Placeオプション-幅と高さ
+ウィジェットの幅と高さを決める方法は、3種類ある。  
+
+* 種類  
+  * ウィジェットに大きさを決めさせる。  
+    オプションを使わないことで、自動で決まる。  
+  * 幅または高さを[絶対座標系](#practicaluseTkgeometrymanagementplaceoptionheightwidth)の値で指定する。  
+    `-height`・`-width`を用いる。  
+  * 幅または高さを[相対座標系](#practicaluseTkgeometrymanagementplaceoptionrelheightrelwidth)の値で指定する。  
+    `-relheight`・`-relwidth`を用いる。  
+    1を指定することで、親と同じ大きさになる(ゆえに、通常は浮動小数点指定をする)。  
+
+<a name="practicaluseTkgeometrymanagementplaceoptionheightwidth"></a>
+以下、絶対座標系の値を用いたプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+			-height => 50,	# 絶対座標系の値
+			-width => 80,	# 絶対座標系の値
+		);	# ボタン。
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+			-height => 50,	# 絶対座標系の値
+			-width => 90,	# 絶対座標系の値
+		);	# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+
+<a name="practicaluseTkgeometrymanagementplaceoptionrelheightrelwidth"></a>
+以下、相対座標系の値を用いたプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+			-relheight => 0.5,	# 相対座標系の値
+			-relwidth => 0.2,	# 相対座標系の値
+		);	# ボタン。
+	$mw->Button(
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+			-relheight => 0.3,	# 相対座標系の値
+			-relwidth => 0.8,	# 相対座標系の値
+		);	# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+これを使いこなせれば、どのようなOSだろうが、どのようなディスプレイサイズだろうが、柔軟に対応できるだろう。  
+逆に言えば、使いこなすのはかなり難しい。  
 
 
-<a name="practicaluseTkgeometrymanagementplaceoptionipadxy"></a>
-###### Placeオプション-枠
+<a name="practicaluseTkgeometrymanagementplaceoptionin"></a>
+###### Placeオプション-ウィジェットを指定ウィンドウに表示。
+指定ウィジェットを親として配置し直す。  
+しかし、相対的な座標・大きさは、親ウィジェットを元にする。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+			-relheight => 0.5,
+			-relwidth => 0.4,
+		);	# ボタン。
+	my $exit = $mw->Button(
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+			-relheight => 0.4,
+			-relwidth => 0.3,
+			-in => $button,	 # 上記ボタンを親ウィジェットとする。
+		);	# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+違いは現れているのだが、なぜこのような配置になるのかが分からない。  
 
 
-<a name="practicaluseTkgeometrymanagementplaceabsolutecoordinates"></a>
-##### ジオメトリマネージャPlaceの絶対座標
+<a name="practicaluseTkgeometrymanagementplaceoptionxy"></a>
+###### Placeオプション-絶対座標(-x・-y)
+ウィジェット配置の座標を指定値に設定する。  
+
+* オプション  
+  * `-x => x値`  
+    ウィジェット配置用の指定x値をx座標として設定する。  
+    指定x値は、任意の画面上の距離である。  
+  * `-y => y値`  
+    ウィジェット配置用の指定y値をy座標として設定する。  
+    指定y値は、任意の画面上の距離である。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+		);	# ボタン。
+	my $exit = $mw->Button(
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+		);	# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
 
 
-<a name="practicaluseTkgeometrymanagementplaceabsolutecoordinates"></a>
-##### ジオメトリマネージャPlaceの絶対座標
+<a name="practicaluseTkgeometrymanagementplaceoptionrelxrely"></a>
+###### Placeオプション-相対座標(-relx・-rely)
+ウィジェット配置の座標を親ウィジェット全体に対する割合で指定する。  
 
+* オプション  
+  * `-relx => x値`  
+    配置するx座標を親ウィジェットの幅全体に対する割合(x値)で指定する。  
+  * `-rely => y値`  
+    配置するy座標を親ウィジェットの高さ全体に対する割合(y値)で指定する。  
 
-<a name="practicaluseTkgeometrymanagementplacerelativecoordinates"></a>
-##### ジオメトリマネージャPlaceの相対座標
+親ウィンドウの左上の角を(0, 0)とし、右下の角を(1.0, 1.0)とする。  
+ウィンドウ中心点を(0.5, 0.5)とする。  
+要は、浮動小数点を用いるのが一般的である(1以上でも構わないが、画面から見切れるだろう)。  
+
+以下、参考プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-relx => 0.1,
+			-rely => 0.2,
+		);	# ボタン。
+	my $exit = $mw->Button(
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-relx => 0.2,
+			-rely => 0.3,
+		);	# 終了ボタン。
+	MainLoop;
+}
+&guiPlace();
+```
+この相対指定での配置は、[`-anchor`](#practicaluseTkgeometrymanagementplaceoptionanchor)との併用によって見映えが変わってくる。  
 
 
 <a name="practicaluseTkgeometrymanagementplacemethod"></a>
 ##### ジオメトリマネージャPlaceのメソッド
+他のジオメトリマネージャと違い、Placeではウィジェットに対して複雑な操作はできない。  
+
+* 目次  
+  * [ウィジェットの削除](#practicaluseTkgeometrymanagementplacemethodforget)  
+  * [placeに関する情報](#practicaluseTkgeometrymanagementplacemethodinfo)  
+  * [placeにおけるスレーブ](#practicaluseTkgeometrymanagementplacemethodslave)  
+
+
+<a name="practicaluseTkgeometrymanagementplacemethodforget"></a>
+###### Placeメソッド-ウィジェットの削除
+ウィジェットを削除する。  
+**placeForget**メソッド。  
+※実際に消すため、再表示させることは出来ないようだ。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(	←☆このウィジェットを消す。
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+		);
+	my $exit = $mw->Button(
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+		);
+	$button->placeForget();	# ウィジェット削除。
+	MainLoop;
+}
+&guiPlace();
+```
+再表示方法が分からないため、本当に削除されているのか判断できないが、メインウィンドウから消えたのは確認できる。  
+
+
+<a name="practicaluseTkgeometrymanagementplacemethodinfo"></a>
+###### Placeメソッド-placeにおける情報
+指定ウィジェットのオプション情報を取得する。  
+**placeInfo**メソッドを用いる。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+		);
+	my $exit = $mw->Button(
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+		);
+	my @info = $button->placeInfo();	# ウィジェット情報取得。
+	say "@info";	# -in . -x 25 -relx 0 -y 30 -rely 0 -width  -relwidth  -height  -relheight  -anchor nw -bordermode inside
+	MainLoop;
+}
+&guiPlace();
+```
+このメソッドを使って設定変更出来ないように思うのだが・・・。  
+※設定値がない箇所は空文字列になっている。  
+
+
+<a name="practicaluseTkgeometrymanagementplacemethodslave"></a>
+###### Placeメソッド-placeにおけるスレーブ
+メインウィンドウもしくは、フレームに配置されているウィジェットを知る方法。  
+メソッド名：**placeSlaves**  
+※[**packSlaves**](#practicaluseTkgeometrymanagementpackmethodcatalog)・[**gridSlaves**](#practicaluseTkgeometrymanagementgridservant)と同じ。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub guiPlace() {
+	my $mw = MainWindow->new;
+	$mw->title("Place Geometry Manager");
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(
+			-text => "Button",
+			-command => sub { exit }
+		)->place(
+			-x => 25,
+			-y => 30,
+		);
+	my $exit = $mw->Button(
+			-text => "exit",
+			-command => sub { exit }
+		)->place(
+			-x => 65,
+			-y => 60,
+		);
+	my @slaves = $mw->placeSlaves();	# ウィジェット情報取得。
+	foreach my $slave ( @slaves ) {
+		say $slave;
+			# Tk::Button=HASH(0x7fb5ca21ad38)
+			# Tk::Button=HASH(0x7fb5ca205bd0)
+	}
+	MainLoop;
+}
+&guiPlace();
+```
+
+
+<a name="practicaluseTkeventbind"></a>
+### イベントのバインディング
+バインディングとは、イベントシーケンスとウィジェットとの対応関係を指す。  
+イベントシーケンスとは、ボタン押下・マウス操作・キーボード入力などを言う。  
+通常では、例えば、ボタンにマウスオーバしたときに色を変えるなどができる。  
+これは、デフォルトバインディングにあたる。  
+そして、任意のイベントシーケンスに関数ポインタ(コールバック)を結びつけることもできる。  
+その方法が以下になる。  
+
+様式：
+`$widget->bind(シーケンス, コールバック);`  
+
+
+<a name="practicaluseTkeventbindbindmethod"></a>
+#### イベントのバインディング
+
+
+<a name="practicaluseTkeventbindfuncargument"></a>
+#### コールバックへの引数
+
+
+<a name="practicaluseTkeventbindfuncescape"></a>
+#### コールバックからの脱出
+
+
+<a name="practicaluseTkeventbindDefinitioneventsequence"></a>
+#### イベントシーケンスの定義
+
+
+<a name="practicaluseTkeventbindeventinformation"></a>
+#### イベント情報
+
+
+<a name="practicaluseTkeventbindbindtagsmethod"></a>
+#### bindtagsメソッド
+
+
+<a name="practicaluseTkeventbindUse"></a>
+#### bindの用途
+
+
+<a name="practicaluseTkwidgetscompendium"></a>
+### ウィジェット一覧
+
+* ウィジェット群  
+  * [x] [基本ボタン](#practicaluseTkwidgetscompendiumnormalbutton)  
+  * 基本ボタン以外。  
+    * [x] [チェックボタン](#practicaluseTkwidgetscompendiumnormalcheckbutton)  
+    * [x] [ラジオボタン](#practicaluseTkwidgetscompendiumnormalradiobutton)  
+  * [x] [メニュー](#practicaluseTkwidgetscompendiumnormalmenu)  
+    * [ ] [メニューボタン](#practicaluseTkwidgetscompendiumnormalmenubutton)  
+    * [ ] [オプションメニュー](#practicaluseTkwidgetscompendiumnormalmenuwidgetoption)  
+  * [x] [ラベル](#practicaluseTkwidgetscompendiumnormallabel)  
+  * [x] [エントリ](#practicaluseTkwidgetscompendiumnormalentry)  
+  * [x] [スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)  
+  * [x] [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)  
+  * [x] [リストボックス](#practicaluseTkwidgetscompendiumnormallistbox)  
+  * [x] [テキスト](#practicaluseTkwidgetscompendiumnormaltext)  
+  * [x] [スケール](#practicaluseTkwidgetscompendiumnormalscale)  
+  * [ ] [フレーム](#practicaluseTkwidgetscompendiumnormalframe)  
+    目に見えないが、多数のウィジェットを区切るために用いる(配置に使う)。  
+  * [x] [メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)  
+  * [x] [メッセージボックス](#practicaluseTkwidgetscompendiumnormalmessagebox)  
+  * [x] [ダイアログ](#practicaluseTkwidgetscompendiumnormaldialog)  
+  * [x] [ダイアログボックス](#practicaluseTkwidgetscompendiumnormaldialogbox)  
+  * [x] [アジャスタ](#practicaluseTkwidgetscompendiumnormaladjuster)  
+    todo: プログラムなし。  
+  * [x] [バルーン](#practicaluseTkwidgetscompendiumnormalballoon)  
+  * [x] [ブラウズエントリ](#practicaluseTkwidgetscompendiumnormalbrowseentry)  
+  * [x] [カラーエディタ](#practicaluseTkwidgetscompendiumnormalcoloreditor)  
+  * [x] [ファイルセレクト](#practicaluseTkwidgetscompendiumnormalfileselect)  
+  * [ ] [階層構造ウィジェット](#practicaluseTkwidgetscompendiumnormalhierarchicalstructure)  
+    * [x] 列リストツリー(作業途中)  
+    * [ ] ツリー
+    * [ ] ディレクトリツリー
+  * [x] [枠フレーム](#practicaluseTkwidgetscompendiumnormallabframe)  
+  * [x] [ノートブック](#practicaluseTkwidgetscompendiumnormalnotebook)  
+  * [x] [読み専用テキスト](#practicaluseTkwidgetscompendiumnormalrotext)  
+  * [x] [テーブル](#practicaluseTkwidgetscompendiumnormaltable)  
+  * [x] [タイルフレームロール](#practicaluseTkwidgetscompendiumnormaltiler)  
+  * [x] [格子テーブル](#practicaluseTkwidgetscompendiumnormaltixgrid)  
+  * [x] [笊リスト](#practicaluseTkwidgetscompendiumnormaltlist)  
+  * その他  
+    * [ ] [複合ウィジェット](#practicaluseTkwidgetscompendiumnormalisaconstruct)  
+      既存のウィジェットを継承して、新しいウィジェットを作ることのようだ。  
+    * [ ] [ウィジェットの共通設定](#practicaluseTkwidgetscompendiumnormalcommonconfig)  
+      現在、説明が無いどころか、ボタンウィジェトに記載している。  
+    * [x] [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * [ ] [ウィジェットの共通メソッド](#practicaluseTkwidgetscompendiumnormalcommonmethod)  
+
+[目次に戻る。](#practicaluseGUIPerlTkcontents)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbutton"></a>
+#### 基本ボタンウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Button.pod>  
+ボタンに一言付いているボタンのことを基本ボタンと表現している。  
+例えば、Okボタン・終了ボタン・保存ボタンなど。  
+複雑な機能を持つボタンは、別途解説している。  
+例えば、チェックボタン・ラジオボタン・メニューボタンなど。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttongenerate"></a>
+##### ボタン生成方法
+例）
+`my $button = $mainWindow->Button( オプション=>'値', ・・・ ); $button->pack;`  
+`my $button = $mainWindow->Button( オプション=>'値', ・・・ )->pack;`  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonflickering"></a>
+##### ボタン明滅(点滅)
+メソッド名：
+`$ボタン名->flash()`  
+
+'normal'・'active'状態を切り替えるメソッドになる。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-activeforeground => 'red',	←☆マウスオーバー用文字色設定
+			-command => sub { $mw->destroy },
+		)->pack();
+	$button->flash();	←☆ボタンの明滅
+	MainLoop;
+}
+&generalButtonWidget();
+```
+私の環境では再現できなかった。  
+どういうこと？  
+何をフラッシュする？  
+どの部分をフラッシュする？  
+
+todo:
+後日、光らせること。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoption"></a>
+##### ボタンオプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * 関数呼び出し(コールバック)設定。  
+    * [command](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommand)  
+      左クリック時に呼び出す関数ポインタ設定。  
+      * 無名関数での呼び出し方法(即興用・簡便用)。  
+      * 関数ポインタからの呼び出し方法(引数なし)。  
+      * 無名リストからの呼び出し方法(引数あり)。  
+    * [invokeメソッド](#practicaluseTkwidgetscompendiumnormalbuttoninvoke)  
+      ボタンに紐付けた関数を任意に呼び出すメソッド(ボタンオプションではない)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground"></a>
+###### マウスオーバー用背景色設定(-activebackground)
+オプション：
+`-activebackground => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+この指定できる色がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-activebackground => 'red',	←☆マウスオーバ用背景色設定。
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground"></a>
+###### マウスオーバー用文字色設定(-activeforeground)
+オプション：
+`-activeforeground => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+この指定できる色がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-activeforeground => 'red',	←☆マウスオーバー用文字色設定
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionbackground"></a>
+###### ボタンの背景色設定(-background)
+オプション：
+`-background => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+この指定できる色がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-background => 'red',	←☆ボタンの背景色設定
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionforeground"></a>
+###### 表示テキストの色設定(-foreground)
+オプション：
+`-foreground => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+この指定できる色がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-foreground => 'red',	←☆表示テキストの色設定
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptiondisabledforeground"></a>
+###### ボタン無効時の表示テキスト色設定(-disabledforeground)
+オプション：
+`-disabledforeground => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+この指定できる色一覧がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	$mw->Button(
+			-disabledforeground => 'red',	←☆ボタン無効時の表示テキスト色設定
+			-state => 'disabled',	←☆これ(ボタン無効化)が必須になる。
+			-text => "exit",
+			-command => sub { exit }
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor"></a>
+###### 強調表示用枠の背景となる領域の色設定(-highlightcolor)
+オプション：
+`-highlightcolor => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+そして、ボタン周りにフォーカスが当てられたときに設定色が出てくる。  
+しかし、この指定できる色一覧がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub commonOptionWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "共通ウィジェット(usePack)"));
+
+	# 以下、ウィジェット生成。
+	$mw->Label(
+			-text => decode('utf8', '赤色部分が今回の確認オプション'),	# フォーカスをもたせること。
+		)->pack;
+	$mw->Button(
+			-highlightcolor => 'red',	←☆強調表示用枠の背景となる領域の色設定
+			-highlightthickness => 10,	# 強調表示用枠の太さ設定
+			-text => decode('utf8', '終了ボタン'),
+			-takefocus => 1,	# フォーカス所持可否設定(今回意味が無い)
+			-command => sub { $mw->destroy },
+		)->pack();
+	MainLoop;
+}
+&commonOptionWidget();
+```
+フォーカスを持たせることで、今回の設定が反映される。  
+要は、キーボードのTabキー押下でボタンにフォーカスを移動させる必要がある。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightbackground"></a>
+###### 強調表示用枠の非フォーカス時の色設定(-highlightbackground)
+オプション：
+`-highlightbackground => 色`  
+この色には、文字列を指定する。  
+例えば、**red**など。  
+ボタン周りにフォーカスが当てられていないときに設定色が出てくる。  
+そして、この指定できる色一覧がどこに格納されているのか分からない。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub commonOptionWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "共通ウィジェット(usePack)"));
+
+	# 以下、ウィジェット生成。
+	$mw->Label(
+			-text => decode('utf8', '赤色部分が今回の確認オプション'),	# フォーカスを持たせないこと。
+		)->pack;
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-highlightthickness => 30,	# 強調表示用枠の太さ設定
+			-highlightbackground => 'red',	←☆強調表示用枠の非フォーカス時の色設定
+			-command => sub { $mw->destroy },
+		)->pack();
+	MainLoop;
+}
+&commonOptionWidget();
+```
+太くしていなければ気づかないだろう。  
+そもそも押す気も無いボタンの周りの色を付けておく必要は何だろうか。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightthickness"></a>
+###### 強調表示用枠の太さ設定(-highlightthickness)
+オプション：
+`-highlightthickness => 強調表示枠の太さ`  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub commonOptionWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "共通ウィジェット(usePack)"));
+
+	# 以下、ウィジェット生成。
+	$mw->Label(
+			-text => decode('utf8', '色つきの部分が今回の確認オプション'),	# 色が付いていることではなく、幅のこと。
+		)->pack;
+	my @button;
+	my @focusColor = qw( red green blue );
+	my @backfColor = qw( yellow cyan magenta );
+	foreach my $num (1..3) {
+		my $string = "終了" . (10*$num);
+		my $text = decode('utf8', $string);
+		$text = decode('utf8', $string);
+		push @button, $mw->Button(
+			-textvariable => \$text,
+			-text => $text,
+			-highlightthickness => ($num * 10),	←☆強調表示用枠の太さ設定
+			-highlightbackground => $backfColor[$num-1],	# その部分に色を付ける(非フォーカス時に有効)。
+			-highlightcolor => $focusColor[$num-1],	# その部分に色を付ける(フォーカス時のみ有効)。
+			-command => sub { $mw->destroy },
+		)->pack();
+	}
+	MainLoop;
+}
+&commonOptionWidget();
+```
+この太さ部分もボタンの一部のようで、ここをクリックするだけでもボタン押下になる。  
+また、[フォーカス設定(takefocus)](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)の設定値を0(フォーカス不可)にしていなければ、今回の太さを0にすべきではない。  
+何より、フォーカスを当てなければ、気づかないだろう(色が付いていなければ、なおのこと分からない。)。  
+デフォルト色は黒？  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionheight"></a>
+###### 文字列(画像・ビットマップ)として文字単位(画面上での距離単位)の高さ設定(-height)
+オプション：
+`-height => ボタンの高さ`  
+文字列の場合は、文字単位でボタンの高さ設定を行う。  
+画像(もしくはビットマップ)の場合は、画面上の距離単位でボタンの高さ設定を行う。  
+デフォルト値は、0であり、この場合は、プログラムにより、動的に決められる。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-height => 20,	←☆文字列の場合は文字単位そして画像の場合は画面上の距離単位での高さ設定
+			-command => sub { $mw->destroy },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+当たり前だが、縦に長くなる。  
+それにしても20文字文の長さよりも長いように思うのだが・・・文字単位というのはどういう意味？  
+それとも渡しの見間違いというか勘違い？  
+正しく数えれば20文字文になる？  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionwidth"></a>
+###### 文字列(画像・ビットマップ)として文字単位(画面上での距離単位)の幅設定(-width)
+オプション：
+`-width => ボタンの幅`  
+文字列の場合は、文字単位でボタンの幅設定を行う。  
+画像(もしくはビットマップ)の場合は、画面上の距離単位でボタンの幅設定を行う。  
+デフォルト値は、0であり、この場合は、プログラムにより、動的に決められる。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-width => 20,	←☆文字列の場合は文字単位そして画像の場合は画面上の距離単位での幅設定
+			-command => sub { $mw->destroy },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+当たり前だが、横に長くなる。  
+高さ設定に比べて、こちらは正しく20文字文の横幅に見える。  
+ディスプレイによるのだろうか。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionpadx"></a>
+###### ボタン内の左右に余白を設ける設定(-padx)
+オプション：
+`-padx => 左右の余白の幅`  
+ボタンの枠内の左右余白部分を付与する。  
+ただし、画像(もしくはビットマップ)の場合は、この設定が無視される。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-padx => 30,	←☆ボタン内の左右に余白を設ける設定(ボタンを大きくする設定をしていた場合、区別が付かない)
+			-command => sub { $mw->destroy },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionpady"></a>
+###### ボタン内の上下に余白を設ける設定(-pady)
+オプション：
+`-pady => 上下の余白の幅`  
+ボタンの枠内の上下余白部分を付与する。  
+ただし、画像(もしくはビットマップ)の場合は、この設定が無視される。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-pady => 30,	←☆ボタン内の上下に余白を設ける設定(ボタンを大きくする設定をしていた場合、区別が付かない)
+			-command => sub { $mw->destroy },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptiontext"></a>
+###### 通常のテキスト表示設定(-text)
+オプション：
+`-text => 文字列`  
+ここでの文字列は、通常のPerlで利用する文字列と同じ扱いをする。  
+要は、シングルクォートで囲んだ場合は、リテラルとして扱う。  
+ダブルクォートで囲んだ場合は、変数値を置き換える(この置換は構文解析の1度目のみであり、後からの書き換えには対応しない)。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $text = 'exit';
+	$mw->Button(
+			-text => $text,	←☆通常のテキスト表示設定(再描画不可)
+			-command => sub { exit }
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+この形式では、変数内容が変わったことで、ボタン表示の文字列に反映されないままになる。  
+変化させる場合は、**configure**メソッドで対応する必要がある。  
+
+以下、configureメソッド利用プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $text = 'exit';
+	my $button = $mw->Button(
+			#-text => $text,	←☆ここでは文字列を設定しない。
+			-command => sub { exit },
+		)->pack();
+	$button->configure(-text => $text);	←☆通常のテキスト表示設定(再描画可能)
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable"></a>
+###### 再描画用テキスト表示設定(-textvariable)
+オプション：
+`-textvariable => 変数リファレンス`  
+上記[**-text**](#practicaluseTkwidgetscompendiumnormalbuttonoptiontext)と異なり、今回の場合は変数内容変化に伴い、ボタン表示の文字列も変化する。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $text = 'exit';
+	my $button = $mw->Button(
+			-textvariable => \$text,	←☆再描画用テキスト表示設定
+			-command => sub { exit },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionfont"></a>
+###### ボタン表示の文字列フォント設定(-font)
+オプション：
+`-font => フォント名`  
+
+以下、古い利用形式(Tk4)のプログラム。
+```perl
+use v5.24;
+use Tk;
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $text = 'exit';
+	my $button = $mw->Button(
+			-font => '',	←☆ボタン表示の文字列フォント設定(ここにフォント名を付ける)。
+			-text => $text,
+			-command => sub { exit },
+		)->pack();
+	my @font = $button->configure(-font);
+	say "@font";	# -font font Font Helvetica -12 bold Tk::Font=SCALAR(0x7fcf9a0b68d0)
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+以下、**-text**オプションの古い利用形式(Tk4)のプログラム(多バイト文字対応)。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);	←☆これが大事なようだ。
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $text = '終了';	←☆ボタンにこの文字列を表示させられた。
+	my $button = $mw->Button(
+			-text => decode('utf8', $text),	# フォントの文字コード設定
+			-command => sub { exit },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+以下、**-textvariable**オプションの古い利用形式(Tk4)のプログラム(多バイト文字対応)。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $string = '終了';
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,	# 再描画用テキスト表示設定
+			-command => sub { exit },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+どれもフォント指定することが出来ない。  
+
+以下、フォントメソッド利用形式(Tk8以降)のプログラム失敗。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title("Basis-Butto(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $string = '終了';
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,	# 再描画用テキスト表示設定
+			#-font => 'HKG',	←☆この指定意味が無い。
+			#-font => 'K-H',	←☆この指定意味が無い。
+			-font => '',	←☆空で動く(指定フォントを使っていないということだと思う)。
+			-command => sub { exit },
+		)->pack();
+	#$button->fontCreate('HKG', -family => 'ヒラギノ角ゴシック', -size => 36);	←☆指定せずに動く
+                                                                # $buttonではなく、$mwでも意味なし。
+	#$button->fontCreate('K-H', -family => '黒体-繁', -size => 36);	←☆このフォントも反映されず。
+	MainLoop;
+}
+&generalButtonWidget();
+```
+意図した動きをしていないように思うが、確証はない。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionunderline"></a>
+###### キーボードマップ(ショートカットキー)設定(-underline)
+オプション：
+`-underline => 添え字`  
+添え字部分に、テキストに表示させた文字数目を指定することで、キーボードからの入力でボタン押下が可能になる。  
+
+例えば、`-text => "exit",`の場合**e**が0番目であり、**t**が3番目になる。  
+`-underline => 1`を設定した場合、**x**が有効化され、ボタンにフォーカスがあたっている状態で、キーボードの**x**キー押下にて、アクティブボタンが押下される。  
+※指定文字に下線が付くことで判別できるようになっている(他バイト文字を指定した場合、押下手段がなくなるだろう)。  
+
+デフォルト値は、**-1**が設定されている(下線が付かない)。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = 'exit';
+	my $button = $mw->Button(
+			-textvariable => \$string,
+			-underline => 1,	←☆キーボードマップ設定
+			-command => sub { exit },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+悲しいことに、私の環境では動かなかった。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionjustify"></a>
+###### 複数行に渡る文字列の先頭揃え設定(-justify)
+オプション：
+```perl
+-justify =>
+        'left'  |
+        'center'|	←☆デフォルト値。
+        'right' |
+```
+ボタン内で複数行になっている文字列を整列させる方向の設定。  
+複数行になっていることで寄っている状態が判断できるため、1単語程度では設定する意味が無い。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "このボタンを押すことで、\nこ\nの\nボタン\nだ\nけ\nで\nな\nく\n、\nウィンドウごと終了する。";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-font => 'HKG',
+			-justify => 'right',	←☆文字列の複数行整列方向設定
+			-command => sub { exit },
+		)->pack();
+	$button->fontCreate('HKG', -family => 'ヒラギノ角ゴシック', -size => 36);
+	MainLoop;
+}
+&generalButtonWidget();
+```
+下記の[1文に収める画面距離指定設定](#practicaluseTkwidgetscompendiumnormalbuttonoptionwraplength)と組み合わせるのが良いかもしれない。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionwraplength"></a>
+###### 1行に表示可能な画面上の距離を設定(-wraplength)
+オプション：
+`-wraplength => `  
+デフォルトでは0に設定されている。  
+また、文字数を設定するのではなく、画面上での[距離](#practicaluseTksummarydenomination)を指定するため、文字数で考えるのは御法度。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "このボタンを押すことで、このボタンだけでなく、ウィンドウごと終了する。";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-font => 'HKG',
+			-wraplength => 50,	←☆1文に収める画面距離を設定
+			-command => sub { exit },
+		)->pack();
+	$button->fontCreate('HKG', -family => 'ヒラギノ角ゴシック', -size => 36);
+	MainLoop;
+}
+&generalButtonWidget();
+```
+上記の[複数行に渡る文字列の先頭揃え設定](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)と組み合わせるのが良いかもしれない。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionanchor"></a>
+###### 文字列の表示位置の指定設定(-anchor)
+オプション：
+```perl
+-anchor =>
+        'e'|
+        'w'|
+        's'|
+        'n'|
+        'center'|	←☆デフォルト値。
+        'nw'|
+        'ne'|
+        'sw'|
+        'se'|
+```
+packジオメトリマネージャでの[**-anchor**](#practicaluseTkgeometrymanagementpackoptionanchor)に似ているが、今回は文章位置を設定する。  
+※ちなみに、pack用はウィジェット位置を設定する。  
+
+以下、大まかな指定座標位置。
+```text
+nw      n       ne
+
+w     center    e
+
+sw      s       se
+```
+方位磁石の位置が基準になっている。  
+ちなみに、[北の方向は動く](https://www.gsi.go.jp/buturisokuchi/press_magnetic_charts2020.html)そうだ。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "このボタンを押すことで、このボタンだけでなく、ウィンドウごと終了する。";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-font => 'HKG',
+			-anchor => 'se',	←☆文章表示位置設定(今回右下)
+			-command => sub { exit },
+		)->pack();
+	$button->fontCreate('HKG', -family => 'ヒラギノ角ゴシック', -size => 36);
+	MainLoop;
+}
+&generalButtonWidget();
+```
+この程度の文章では違いが分からない。  
+見比べれば分かるが、その程度。  
+
+以下、日本語表記。
+```text
+北西   北   北東
+
+ 西   中央   東
+
+南西   南   南東
+```
+日本語表記にした意味は無い。  
+
+以下、英語表記。
+```text
+Northwest    North    Northeast
+
+   West      中央        East
+
+Southwest    South    Southeast
+```
+頭文字だけでは寂しいからな。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionimage"></a>
+###### GIF形式画像の表示設定(-image)
+オプション：
+`-image => $イメージオブジェクトポインタ変数`  
+文字列の代わりに、GIF画像またはPPM/PGM画像をボタンに表示する。  
+※Jpeg画像は利用不可(専用モジュールの導入が必須`Tk::JPEG`)。また、他の画像形式もモジュールがあるならば利用可能。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	my @image = glob '~/Desktop/*.gif';	# 画像ファイル一覧抜き出し。
+	my $image = $image[0];	# 画像ファイルを1枚だけ取り出す。
+	$image = $mw->Photo(-file => $image);	# ポインタ変数変換
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-image => $image,	←☆GIF形式画像の表示設定
+			-command => sub { exit },
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionbitmap"></a>
+###### ビットマップ表示設定(-bitmap)
+オプション：
+`-bitmap => ビットマップ名(もしくは、Path/ファイル名)`  
+文字列の代わりに、ビットマップをボタンに表示する。  
+組み込みで用意されているビットマップを用いる場合は、シングルクォートで囲む必要がある。  
+自作のビットマップを利用する場合は、Pathの先頭に@記号を付ける必要があり(`'@/usr/name/bitmap.bmp'`)、文字列をダブルクォートで囲む場合は@記号の先頭をバックスラッシュでエスケープする必要がある(`"\@/usr/name/bitmap.bmp"`)。  
+
+* 組み込みビットマップ一覧  
+  * error：エラー。  
+  * gray12  
+  * gray25  
+  * gray50  
+  * gray75  
+  * hourglass：砂時計。  
+  * info：**i**文字。  
+  * questhead：頭部に？記号。  
+  * question：疑問符(**?** 記号)。  
+  * warning：感嘆符(**!** 記号)。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my @list = qw( error gray12 gray25 gray50 gray75 hourglass info questhead question warning );
+	while( my($index, $bitmap) = each @list ){
+		$mw->Button(
+				-bitmap => $bitmap,	←☆ビットマップ表示設定
+				-command => sub { exit },
+			)->pack(
+				-side => 'left',	# 左辺に配置。
+				-fill => 'both',	# xy方向に広げる。
+				-expand => 1,		# 空き領域まで広げる。
+			);
+	}
+	MainLoop;
+}
+&generalButtonWidget();
+```
+**grayXX**は何？  
+何に使うのか全く分からない。  
+12と25は、見比べてもよく分からない。  
+
+自前でビットマップ画像を用意したが、フォーマット形式が違うらしく、エラーになってしまった。  
+**format error in bitmap dataerror reading bitmap file "~/Desktop/abc.bmp" at perlbrew/perls/perl-5.34.0/lib/site_perl/5.34.0/darwin-2level/Tk/Widget.pm line 205.**
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionrelief"></a>
+###### ボタン周りの枠の種類設定(-relief)
+オプション：
+```perl
+-relief =>
+        'flat'   |
+        'groove' |
+        'raised' |	←☆デフォルト値。
+        'ridge'  |
+        'sunken' |
+        'solid'  |
+```
+デフォルトではボタンの右下に影がついた3D効果を与える設定になっているため、少し浮き上がってみる。  
+
+* 意味  
+  * flat  
+    文字列だけが表示された状態。  
+    通常のラベルと同じように見え、ボタンだと気づかれないぐらい境目が分からない。  
+  * groove  
+    枠が少しくぼんでいるように見える状態。  
+    文字列の周りに溝ができる。  
+  * raised  
+    デフォルト値。  
+  * ridge  
+    畝(うね・少し盛り上がった土手であり、ここに苗や種を植える場所)ができる。
+  * sunken  
+    上記**raised**と逆で、少し沈み込んだ3D効果のある状態。  
+  * solid  
+    **ridge**とは少し違う(だいぶか？)が、太枠が付く。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my @list = qw( flat groove raised ridge sunken solid);	←☆each使うときは、一旦配列で用意しておく必要があるんだね。
+	while( my($index, $value) = each @list ){
+		my $string = "$value" . ($index + 1);
+		my $text = decode('utf8', $string);
+		$mw->Button(
+				-textvariable => \$value,
+				-relief => $value,	←☆ボタン周りの枠の種類設定
+				-command => sub { exit },
+			)->pack();
+	}
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth"></a>
+###### ボタン周りの枠の太さ設定(-borderwidth)
+オプション：
+`-borderwidth => 幅値`  
+上記の[枠の種類(relief)](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)と組み合わせるのが一般的だろう。  
+デフォルト値は、2に設定されている。  
+
+以下、設定値を10にしたプログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my @list = qw( flat groove raised ridge sunken solid);
+	while( my($index, $value) = each @list ){
+		my $string = "$value" . ($index + 1);
+		my $text = decode('utf8', $string);
+		$mw->Button(
+				-textvariable => \$value,
+				-relief => $value,	# ボタン周りの枠の種類設定
+				-borderwidth => 10,	←☆ボタン周りの枠の太さ設定
+				-command => sub { exit },
+			)->pack();
+	}
+	MainLoop;
+}
+&generalButtonWidget();
+```
+異なる種類を見比べた場合、太くなっていないような錯覚をするが、同じ種類で比べれば変わっている。  
+見映えは劇的に変わる。  
+しかし、変えるべきではない。  
+一時的に設定した箇所に気づくきっかけ用だけに留め、設置したウィジェットの場所を特定次第、設定を戻すべきである。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptioncommand"></a>
+###### 左クリック時に呼び出す関数ポインタ設定(-command)
+オプション：
+`-command => 関数名`  
+正確に言うならば、マウスクリック及びボタンが解放されたときにもマウスオーバしている場合に限り、関数を呼ぶ。  
+ボタン上でマウスクリック後、クリックしたままボタンから移動して解放した場合、関数呼び出しは発生しない。  
+
+* コールバック定義の種類。  
+  詳細は、[リファレンス](#practicalusePointer)の[無名関数(サブルーチン)](#practicalusePointerAnonymousfuncreference)参照。  
+  * 無名関数  
+    例）`sub{ 処理; }`  
+    既出(今までの終了ボタンに紐付けてきたexit処理が無名関数にあたる)。  
+    ※簡易的に作れるのは利点だが、関数が実際に呼ばれるまで処理の中身が解析されないため、関数外での宣言(`$_`)は引き継がれないことに注意すること。  
+  * [関数ポインタ](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommandnoarg)  
+    例）`\&tmpFunc`  
+  * [無名リスト](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommandargdo)(最初に関数ポインタ、2番目以降に引数)  
+    例）`[ \&tmpFunc, $arg0, \@arg1, ・・・ ]`  
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptioncommandnoarg"></a>
+以下、関数ポインタ(引数なし)利用プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub funcExit() {	←☆この関数を呼び出す。
+	say "関数ポインタ利用での関数呼び出し終了処理。";
+	exit;
+}
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			#-command => sub { exit },	←☆無名サブルーチン呼び出し。
+			-command => \&funcExit,	←☆左クリック時に呼び出す関数ポインタ設定(関数ポインタ)
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptioncommandargdo"></a>
+以下、関数ポインタ(引数あり)利用プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub funcExit() {	←☆この関数を呼び出す。
+	my $arg = shift;	←☆呼び出し元で$stringを渡していたのがここに来る。
+	say "関数ポインタ利用での関数呼び出し終了処理(引数：$arg)。";
+	# 関数ポインタ利用での関数呼び出し終了処理(引数：終了)。	←☆出力結果。
+	exit;
+}
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			#-command => sub { exit },	←☆無名サブルーチン呼び出し。
+			-command => [\&funcExit, $string],	# 左クリック時に呼び出す関数ポインタ設定(関数ポインタ, 無名リストの1つ目は関数ポインタであり、2番目以降に引数を渡す)。
+		)->pack();
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttoninvoke"></a>
+##### ボダン作動(ボタンに設定した関数を任意に呼び出す)。
+メソッド名：
+`$ボタン名->invoke()`  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $string = "終了";
+	my $text = decode('utf8', $string);
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub { $mw->destroy },
+		)->pack();
+	my $invokeButton = $mw->Button(
+			-text => decode('utf8', 'invokeメソッドによろしく'),
+			-command => sub { say "say hello to invoke." },	←☆何もせずともターミナル上に、このメッセージが出てきた。
+		)->pack();
+	$invokeButton->invoke();	←☆画面起動直後に、上記の関数を呼び出す。
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptionstate"></a>
+###### ボタン押下可能可否状態の設定(-state)
+オプション：
+```perl
+-state =>
+        'normal'   |	←☆デフォルト値。
+        'disabled' |
+        'active'   |
+```
+デフォルトでは、マウスオーバ時に[ボタンの色](#practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground)が変わったり、クリック時に[コールバック](#practicaluseTkwidgetscompendiumnormalbuttonoptioncommand)が行われる。  
+
+* その他の設定値  
+  * 'disabled'  
+    ボタンが灰色になり、押せない(クリックできない)状態になる。  
+  * 'active'  
+    マウスオーバされた状態が維持されている(他はデフォルト値と一緒)。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my @list = qw( normal disabled active );
+	while( my($index, $value) = each @list ){
+		$mw->Button(
+				-textvariable => \$value,
+				-state => $value,	←☆ボタン押下可能可否状態の設定
+				-activeforeground => 'blue',	# マウスオーバー用文字色設定
+				-command => sub { $mw->destroy },
+			)->pack();
+	}
+	MainLoop;
+}
+&generalButtonWidget();
+```
+今回、**active**の確認をするために、マウスオーバ用文字色設定をした。  
+意図した通りに、マウスオーバせずとも文字色が設定色になっていた。  
+しかし、一度マウスオーバさせた後、フォーカスを移動させたときには文字色がデフォルト値に戻っている(再びマウスオーバすれば色は変わるが、そういうことではない)。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptioncursor"></a>
+###### マウスオーバ時のマウスカーソル形状変更設定(-cursor)
+オプション：
+`-cursor => カーソル名`  
+マウスがボタンの上に来たときに、マウスカーソルの形状を変更する。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+use Tk::Tiler;	# タイルフレームロール
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、タイルフレームロールウィジェット生成。
+	my $tileFrame = $mw->Scrolled('Tiler', -columns => 5, -rows => 10)
+		->pack(
+				-expand => 1,	# 空き領域まで広げる。
+				-fill => 'both',	# x,y方向に広げる。
+			);
+
+	# 以下、ウィジェット生成。
+	my @list = qw( X_cursor arrow based_arrow_down based_arrow_up
+			boat bogosity
+			bottom_left_corner bottom_right_corner bottom_side bottom_tee
+			box_spiral center_ptr circle clock coffee_mug
+			cross cross_reverse crosshair diamond_cross
+			dot dotbox
+			double_arrow draft_large draft_small draped_box
+			exchange fleur gobbler gumby
+			hand1 hand2
+			heart icon iron_cross
+			left_ptr left_side left_tee leftbutton
+			ll_angle lr_angle man
+			middlebutton mouse pencil pirate plus
+			question_arrow
+			right_ptr right_side right_tee rightbutton
+			rtl_logo sailboat sb_down_arrow sb_h_double_arrow sb_left_arrow sb_right_arrow sb_up_arrow sb_v_double_arrow
+			shuttle sizing spider spraycan star target tcross
+			top_left_arrow top_left_corner top_right_corner top_side top_tee
+			trek ul_angle umbrella ur_angle watch xterm );
+	my @buttonList; # ボタンを格納する。
+	while( my($index, $value) = each @list ){
+		push @buttonList, $tileFrame->Button(   # フレームにボタンを紐付けている。
+				-textvariable => \$value,
+				-cursor => $value,	←☆マウスオーバ時のマウスカーソル形状変更設定
+				-command => sub { $mw->destroy },
+			#)->pack(); # フレームに格納するため、ボタンにはジオメトリマネージャを付けない。
+			);
+	}
+	$tileFrame->Manage(@buttonList);	# フレームにボタンを表示させる。
+
+	MainLoop;
+}
+&generalButtonWidget();
+```
+全てを表示させるために、[タイルフレームロールウィジェット](#practicaluseTkwidgetscompendiumnormaltiler)を利用している。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus"></a>
+###### フォーカス所持可否設定(-takefocus)
+オプション：
+```perl
+-takefocus =>
+        0     |
+        1     |
+        undef |	←☆デフォルト値。
+```
+キーボードのTabキー押下時に、ボタンへのフォーカスを持たせるかどうかを決める設定。  
+フォーカスを持たせない場合は、0を設定する。  
+また、[state(押下可能可否設定)](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)にて、**disabled(ボタン無効化)** の場合は、フォーカスが移ることがない。  
+1を設定する場合は、常にフォーカスを持つことになる。  
+
+* 設定  
+  * 0  
+    決してフォーカスを持つことはない。  
+  * 1  
+    常にフォーカスを持つ。  
+  * undef  
+    アプリケーションが決める。  
+
+以下、プログラム。
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub generalButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "基本ボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my @list = qw( 0 1 undef );
+	while( my($index, $value) = each @list ){
+		if( $value eq 'undef') {
+		$mw->Button(
+				-textvariable => \$value,
+				#-takefocus => $value,	←☆フォーカス所持可否設定として、今回undefにしている(Tabによるフォーカス移動あり)。
+				-command => sub { $mw->destroy },
+			)->pack();
+		}
+		else{
+		$mw->Button(
+				-textvariable => \$value,
+				-takefocus => $value,	←☆フォーカス所持可否設定
+				-command => sub { $mw->destroy },
+			)->pack();
+		}
+	}
+	MainLoop;
+}
+&generalButtonWidget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcheckbutton"></a>
+#### チェックボタンウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Checkbutton.pod>  
+様式：
+`$mainWindow->Checkbutton( オプションなど )->packなど;`  
+
+インジケータへの項目にチェックを入れることで、On/Offを切り替える。  
+そこに紐付けている変数値が切り替わる。  
+複数の項目にチェックが可能。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "チェックボタン(usePack)"));
+
+	# 以下、ウィジェット生成。
+	$mw->Checkbutton(
+		-text => decode('utf8', 'チェックボタン'),
+		-command => sub {
+				say '終了ボタン押下確認。';
+				$mw->destroy;
+			},
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+
+* メソッド一覧  
+  * select  
+  * deselect  
+  * toggle
+  * flash  
+  * invoke  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcheckbuttonoption"></a>
+##### チェックボタンウィジェット-オプション
+ここにも共通オプションを付けるのは重複にしかならず、利点はないように思う。  
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+      ウィジェットへの表示文字列フォント設定  
+    * wraplength
+      1行分の表示可能最大文字数の設定。  
+      ラジオボタンと同じ機能。  
+    * anchor
+      文字列の表示位置の指定設定。  
+      デフォルト値center。  
+    * justify
+      段落書式属性設定。  
+      デフォルト値center。  
+    * padx
+      テキストとインジケータの間、およびウィジェット枠の左右の余白を設ける設定。  
+    * pady
+      テキストとインジケータの間、およびウィジェット枠の上下の余白を設ける設定。  
+    * text
+      通常のテキスト表示設定  
+    * textvariable
+      再描画用テキスト表示設定  
+    * underline
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)  
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+      ラジオボタンと同じ機能。  
+    * bitmap
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+      ラジオボタンと同じ機能。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      ボタンの高さ設定。  
+    * width
+      ボタンの幅設定。  
+    * foreground
+      表示テキストの色設定  
+    * background
+      チェックボタンの色設定(テキストの背景色)  
+    * relief
+      ウィジェット枠の種類設定  
+      デフォルト値flat。  
+    * borderwidth
+      ウィジェット枠の太さ設定(インジケータの太さも連動)  
+      デフォルト値2。  
+    * highlightthickness
+      ウィジェット周りの強調表示枠の太さ設定。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカス有)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカス無)。  
+    * activeforeground
+      マウスオーバー用文字色設定  
+    * activebackground
+      マウスオーバー用背景色設定  
+    * disabledforeground
+      チェックボタン無効(disabled)時の表示テキスト色設定  
+    * state
+      チェックボタンウィジェット全般に影響する設定をする。  
+      ※disabledの場合は、入力受付不可。  
+      デフォルト値normal。  
+    * takefocus
+      フォーカス所持可否設定。  
+      デフォルト値undef。  
+  * command  
+    ボタンに関数を割り当てる。  
+    ラジオボタンと同じ機能。  
+  * selectimage  
+    ボタンオン時に、テキスト部分を画像に差し替える設定(imageオプション併用必須)。  
+    ※インジケータのみ対象。  
+    ラジオボタンと同じ機能。  
+  * selectcolor  
+    ボタンオン時のインジケータ色設定。  
+  * インジケータの状態管理  
+    * onvalue  
+      ボタンオン時の値設定(スカラー利用必須・デフォルト値は0)。  
+      デフォルト値0。  
+    * offvalue  
+      ボタンオフ時の値設定(スカラー利用必須・デフォルト値は0)。  
+      デフォルト値0。  
+    * indicatoron  
+      インジケータ表示有無設定。  
+      デフォルト値1。  
+      ラジオボタンと同じ機能。  
+    * variable  
+      インジケータのon/offを変数に紐付ける。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalradiobutton"></a>
+#### ラジオボタンウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Radiobutton.pod>  
+様式：
+`$mainWindow->Radiobutton( オプションなど )->packなど;`  
+
+チェックボタンのように、インジケータへの項目にチェックを入れる。  
+複数の中から1つの項目だけにチェックが可能。  
+そのためには、variableオプションに、同じ変数を割り当てる必要がある。  
+
+以下、プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+my $globalColor = 'green';
+sub radioButtonWidget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "ラジオボタン(usePack)"));
+	my $textButton = decode('utf8', '終了');
+
+	# 以下、ウィジェット生成。
+	my $button = $mw->Button(	# 終了ボタン
+				-textvariable => \$textButton,
+				-command => sub { exit },
+			)->pack();
+
+	my @color = qw( yellow cyan magenta );
+	my @title = qw( 黄色 シアン マゼンタ );	# なぜにデコードが必要ない？
+	my @radio;
+	foreach my $num (1..3) {
+		push @radio, $mw->Radiobutton(
+				-text => decode('utf8', $color[$num-1]),	# チェック欄への文字列記載処理。
+				-value => $color[$num-1],	# このラジオボタンに保持する値の設定。
+				-variable => \$globalColor,	# このラジオボタンが選択された場合に、保持している値をこの変数に代入する。
+				-command => [\&colorChange, $mw, ],	# 左クリック時に呼び出す関数ポインタ設定(無名関数)
+			)->pack();
+	}
+	$radio[1]->invoke();	# シアンのラジオボタンの関数を実行しているため、色が変わる)。
+	MainLoop;
+}
+&radioButtonWidget();
+
+sub colorChange() {
+	my $mw = shift;
+	$mw->configure( -background => $globalColor );
+}
+```
+
+* メソッド一覧  
+  * select  
+  * deselect  
+  * flash  
+  * invoke  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalradiobuttonoption"></a>
+##### ラジオボタンウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+      ウィジェットへの表示文字列フォント設定。  
+    * wraplength
+      1行分の表示可能最大文字数の設定。  
+      チェックボタンと同じ機能。  
+    * anchor
+      文字列の表示位置の指定設定。  
+      デフォルト値center。  
+    * justify
+      段落書式属性設定。  
+      デフォルト値center。  
+    * padx
+      文字列・インジケータ・ウィジェットの左右に余白を設ける設定。  
+    * pady
+      文字列・インジケータ・ウィジェットの上下に余白を設ける設定。  
+    * text
+      通常のテキスト表示設定。  
+    * textvariable
+      再描画用テキスト表示設定。  
+    * underline
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+      チェックボタンと同じ機能。  
+    * bitmap
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+      チェックボタンと同じ機能。  
+    * relief
+      ウィジェット枠の種類設定。  
+      デフォルト値flat。  
+    * borderwidth
+      ウィジェット枠の太さ設定。  
+      デフォルト値2。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      画面上の距離単位での高さ設定  
+    * width
+      画面上の距離単位での幅設定  
+    * foreground
+      表示テキストの色設定。  
+    * background
+      ウィジェットの背景色設定。  
+    * highlightthickness
+      ウィジェット枠の強調表示用太さ設定。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
+    * activeforeground
+      マウスオーバー用文字色設定。  
+    * activebackground
+      マウスオーバー用背景色設定。  
+    * disabledforeground
+      ウィジェット無効(disabled)時の表示テキスト色設定。  
+    * state
+      反応状態の設定(押下可能かどうかを決める)。  
+      デフォルト値normal。  
+    * takefocus
+      フォーカス所持可否設定。  
+      デフォルト値undef。  
+  * command  
+    ボタンに関数を割り当てる。  
+    チェックボタンと同じ機能。  
+  * selectimage  
+    ボタンオン時に、テキスト部分を画像に差し替える設定(imageオプション併用必須)。  
+    ※インジケータのみ対象。  
+  * selectcolor  
+    インジケータオン時の色設定。  
+  * インジケータの状態管理  
+    * indicatoron  
+      インジケータ表示有無設定。  
+      デフォルト値1(0非表示)。  
+      チェックボタンと同じ機能。  
+    * value  
+      ラジオボタン選択時に、variableに紐付けた変数に代入する値の設定。  
+      デフォルト値1。  
+    * variable  
+      ラジオボタンが選択されたときに紐付ける変数の設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmenu"></a>
+#### メニューウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Menu.pod>  
+※勘違いしていたが、メニューウィジェットに、メニューボタンウィジェットがある。  
+様式：
+`$mainWindow->Menu( オプションなど )->packなど;`  
+
+項目を一覧にまとめたウィジェット群であり、1項目1行の間隔で積み上げる。  
+言語化するのは辛いが、プログラマーであり、パソコン使いであれば普通に理解している内容を作成できる。  
+また、作成できる種類は以下がある。  
+
+* 作成可能メニュー例）  
+  * アプリケーションの上段に、ファイル・編集・ヘルプなどの各メニュー作成が可能。  
+  * 右クリックからメニューを表示し、その中に利用可能な項目一覧を作成できる。  
+
+メニューに表示する各項目には、関数ポインタを紐付けられる。  
+
+今までジオメトリマネージャを使ってきたが、今回のメニューには付けられない。  
+その代わりに、postと呼ばれるメソッドを使う。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "メニューウィジェット(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '空';
+
+	# 以下、ウィジェット生成。
+		# メニュー。
+	my $menu = $mw->Menu();
+	$mw->configure(
+					-menu => $menu,
+				);
+		# メニューバの一覧。
+	$menu->add('cascade',
+				-label => decode('utf8', 'ファイル'),
+			);
+	$menu->add('cascade',
+				-label => decode('utf8', '編集'),
+			);
+		# 各メニューバ一覧の各項目に、さらに項目追加。
+	my $menuItem_File = $menu->Menu();
+	$menu->entryconfigure(decode('utf8', 'ファイル'),
+							-menu => $menuItem_File,
+						);
+	$menuItem_File->add('command',
+							-label => decode('utf8', '開く'),
+						);
+	$menuItem_File->add('separator');
+	$menuItem_File->add('cascade',
+							-label => decode('utf8', '印刷...'),
+						);
+	$menuItem_File->add('separator');
+	$menuItem_File->add('command',
+							-label => decode('utf8', '終了'),
+							-command => sub { exit; },
+						);
+
+	# カスケード
+	my $cas = $menuItem_File->Menu();
+	$menuItem_File->entryconfigure(decode('utf8', '印刷...'),
+									-menu => $cas,
+								);
+	$cas->add('command',
+						-label => decode('utf8', '設定'),
+				);
+	$cas->add('command',
+						-label => decode('utf8', '印刷'),
+				);
+
+		# 各メニューバ一覧の各項目に、さらに項目追加。
+	my $menuItem_Edit = $menu->Menu();
+	$menu->entryconfigure(decode('utf8', '編集'),
+							-menu => $menuItem_Edit,
+						);
+	$menuItem_Edit->add('command',
+							-label => decode('utf8', '戻る'),
+						);
+	$menuItem_Edit->add('command',
+							-label => decode('utf8', '進む'),
+						);
+	$menuItem_Edit->add('separator');
+	$menuItem_Edit->add('command',
+							-label => decode('utf8', '終了'),
+							-command => sub { exit; },
+						);
+
+	MainLoop;
+	say "終了。";
+}
+&widget();
+```
+
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmenuwidgetoption"></a>
+###### メニューウィジェット-オプション
+基本的には、[メニューボタンウィジェット](#practicaluseTkwidgetscompendiumnormalmenubutton)の[オプション](#practicaluseTkwidgetscompendiumnormalmenubuttonoption)と同じだが、違う箇所ももちろんある。  
+その相違をここでまとめる。  
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * postCommand  
+  * selectColor  
+  * tearOff  
+  * tearOffCommand  
+  * title  
+  * type  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmenubutton"></a>
+##### メニューボタンウィジェット
+様式：
+`$mainWindow->Menubutton( オプションなど )->packなど;`  
+
+メニューボタンには、  
+　チェックボタンを付けられる。  
+　ラジオボタンを付けられる。  
+　子メニューを付けられる。
+特徴がある(それぞれ関数ポインタを付けられる・・・はず)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmenubuttonoption"></a>
+###### メニューボタンウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmenubuttonoptionbutton"></a>
+###### メニューボタンウィジェットのボタン-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmenuoption"></a>
+##### オプションメニューウィジェット
+様式：
+`example`  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmenuoptionoption"></a>
+###### オプションメニューウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormallabel"></a>
+#### ラベルウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Label.pod>  
+様式：
+`$mainWindow->Label( オプションなど )->packなど;`  
+
+一般的には、他のウィジェトヘの説明促し用に使う。  
+そのため、見かけをフラットにしたボタンウィジェットに似てはいるが、フォーカスが移ることも無ければ、クリックしたところで動きがあるわけでもない。  
+何もせず、ただただ文字列もしくは画像を表示するだけに留めるウィジェットである。  
+
+さらに具体的な何も出来なさを説明する。  
+
+* できないこと一覧。  
+  * 強調表示枠なし(任意付け可)
+    highlightXXX
+  * フォーカス移動なし
+    takefocus
+  * 具体的なオプション無し一覧。  
+    * state
+      状態設定  
+      disabledforeground(状態無効時用設定)  
+    * command
+      関数ポインタ呼び出し。  
+    * マウスオーバ設定
+      activeforeground
+      activebackground  
+
+以下、プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "ラベルウィジェット(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $check = $mw->Label(
+			-text => decode('utf8', 'ラベルウィジェット'),
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+ラベルしか配置していないという・・・。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormallabeloption"></a>
+##### ラベルウィジェット-オプション
+ラベルウィジェットには独自のオプションがない。  
+むしろ、通常オプションすら一部ない。  
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+      ウィジェットへの表示文字列フォント設定。  
+    * wraplength
+      1行分の表示可能最大文字数の設定。  
+    * anchor
+      文字列の表示位置の指定設定。  
+      デフォルト値center。  
+    * justify
+      段落書式属性設定。  
+      デフォルト値center。  
+    * padx
+      ウィジェット内の左右に余白を設ける設定。  
+    * pady
+      ウィジェット内の上下に余白を設ける設定。  
+    * text
+      通常のテキスト表示設定。  
+    * textvariable
+      再描画用テキスト表示設定。  
+    * underline
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
+      デフォルト値-1(無効)。  
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * bitmap
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+    * relief
+      ウィジェット枠の種類設定。  
+      デフォルト値flat。  
+    * borderwidth
+      ウィジェット枠の太さ設定。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での高さ設定  
+    * width
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
+    * foreground
+      表示テキストの色設定。  
+    * background
+      ウィジェットの背景色設定。  
+    * highlightthickness
+      ウィジェット枠の強調表示用太さ設定。  
+      デフォルト値0(太さなし)。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカス有)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカス無)。  
+    * activeforeground
+      項目なし。  
+    * activebackground
+      項目なし。  
+    * disabledforeground
+      項目なし。  
+    * state
+      項目なし。  
+    * takefocus
+      フォーカス所持可否設定。  
+      デフォルト値0(フォーカスなし)。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalentry"></a>
+#### エントリウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Entry.pod>  
+様式：
+`$mainWindow->Entry( オプションなど )->packなど;`  
+
+キーボードから入力受け付け用ウィジェットのひとつ。  
+そして、入力後に、ボタン押下を起爆剤として入力後の文字列などを処理する。  
+入力できない文字が無いため、処理内容で文字列内容を捌く必要が出てくる。  
+入力中を検知して処理することもできるが、その対処は莫大な労力になるため、おすすめしない。  
+
+ボタンなどのクリックによって処理が走るウィジェットに比べれば複雑な処理が要求される。  
+しかし、テキストウィジェットやキャンバスウィジェットよりは単純でもある。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "エントリ(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '空';
+
+	# 以下、ウィジェット生成。
+		# エントリウィジェット。
+	my $entry = $mw->Entry(
+					-takefocus => 1,
+					-justify => 'right',	# 入力文字列を右揃え。
+			)->pack();
+
+		# ボタン。
+	my $button = $mw->Button(
+				-textvariable => \$textButton,
+				-command => sub {
+								my $string = $entry->get();
+								$output = $string;
+							},
+			)->pack();
+
+		# ラベル(エントリへの入力文字列をボタン押下によりここに表示する)。
+	$output = decode('utf8', $output);
+	my $label = $mw->Label(
+			-textvariable => \$output,
+		)->pack();
+
+	MainLoop;
+	say "終了。";
+}
+&widget();
+```
+残念なのは、日本語入力できないこと。  
+[Go言語](https://go.dev)の[fyne](https://github.com/fyne-io/fyne)と同等のゴミ・・・もとい、ゴミ・・・もとい・・・役立たず。  
+私が理解していないだけだろうけど。  
+
+* メソッド一覧。  
+  * get()  
+    textvariableオプションと同じだが、今回の場合は、必ず取得できる。  
+  * insert()  
+    文字列の挿入。  
+    以下、その添え字の指定(第1引数に指定)。  
+    * n(任意の整数)  
+    * insert  
+    * sel.first  
+    * sel.last  
+    * end  
+    * anchor  
+    * @x  
+  * delete  
+  * icursor  
+  * index  
+  * scanMark  
+  * scanDragto  
+  * selectionAdjust  
+  * selectionClear  
+  * selectionFrom  
+  * selectionPresent  
+  * selectionRange  
+  * selectionTo  
+  * xview  
+  * xviewMoveto  
+  * xviewScroll  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalentryoption"></a>
+##### エントリウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+      ウィジェットへの表示文字列フォント設定。  
+    * wraplength
+      項目なし。  
+    * anchor
+      項目なし。  
+    * justify
+      段落書式属性設定。  
+      デフォルト値left。  
+    * padx
+      項目なし。  
+    * pady
+      項目なし。  
+    * text
+      項目なし。  
+    * textvariable
+      再描画用テキスト表示設定。  
+    * underline
+      項目なし。  
+    * image
+      項目なし。  
+    * bitmap
+      項目なし。  
+    * relief
+      ウィジェット枠の種類設定。  
+      デフォルト値sunken。  
+    * borderwidth
+      ウィジェット枠の太さ設定。  
+      デフォルト値2。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      項目なし。  
+    * width
+      文字列の場合は文字単位での幅設定  
+    * foreground
+      表示テキストの色設定。  
+    * background
+      ウィジェットの背景色設定。  
+    * highlightthickness
+      ウィジェット枠の強調表示用太さ設定。  
+      デフォルト値2。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
+    * activeforeground
+      項目なし。  
+    * activebackground
+      項目なし。  
+    * disabledforeground
+      項目なし。  
+    * state
+      反応状態の設定(押下可能かどうかを決める)。  
+      デフォルト値normal。  
+    * takefocus
+      フォーカス所持可否設定。  
+      デフォルト値undef。  
+  * exportselection  
+    真の場合、選択文字列がウィンドウシステムのクリップボードに書き出す。  
+    デフォルト値1。  
+  * insertbackground  
+    入力カーソルの色設定。  
+  * insertborderwidth  
+    入力カーソル枠の太さ設定。  
+  * insertwidth  
+    入力カーソル幅の設定。  
+    デフォルト値2。  
+  * insertontime  
+    入力カーソル点滅時の点時間設定。  
+  * insertofftime  
+    入力カーソル点滅時の滅時間設定。  
+  * selectforeground  
+    選択テキストの色設定。  
+  * selectbackground  
+    選択テキストの背景色設定。  
+  * selectborderwidth  
+    強調表示枠の太さ設定。  
+  * show  
+    入力文字に置き換える文字設定。  
+  * xscrollcommand  
+    左右へのスクロール時に呼び出す関数ポインタ設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalscrolled"></a>
+#### スクロールバーウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Scrolled.pod>  
+<https://metacpan.org/dist/Tk/view/pod/Scrollbar.pod>  
+様式：
+`$mainWindow->Scrolled(ウィジェット, -scrollbars => 座標位置, オプションなど );`  
+※使う場合、最初に**pack**しておくこと(そうしなければ他のウィジェットに隠れてしまい、動かせなくなる)。  
+
+本ウィジェットは、ウィジェットの内容を一度に表示できない場合に用いられる。  
+水平方向もしくは垂直方向に動かしながら表示できる。  
+
+写真(スクリーンショット)を掲載することが出来ないため、図で示す。  
+```text
+←-----|-----→
+```
+
+* 図の説明(もどき)  
+  * 矢印(**←→**)になっている部分が矢印を表す。  
+  * 横棒線(**-**)がトラフ(trough)と言われる窪んだ部分を表す。  
+  * 縦棒線(**|**)がスライダを表し、これをトラフ部分内で移動させる。  
+
+矢印かスライダを用いてスクロールするのだが、移動距離はウィジェットに依存する。  
+
+* 設置可能なウィジェット。  
+  ※これ以外にもあることだろう。  
+  * [テキストウィジェット](#practicaluseTkwidgetscompendiumnormaltext)  
+  * [リストボックスウィジェット](#practicaluseTkwidgetscompendiumnormallistbox)  
+  * [キャンバス](#practicaluseTkwidgetscompendiumnormalcanvas)  
+  * [エントリ](#practicaluseTkwidgetscompendiumnormalentry)  
+  * [タイルフレームロール](#practicaluseTkwidgetscompendiumnormaltiler)  
+  * [階層構造](#practicaluseTkwidgetscompendiumnormalhierarchicalstructure)の列リストツリー  
+  * ghostview  
+    これだけが唯一把握できていない。  
+
+* 設置可能な場所。  
+  ※組み合わせ可能(2種類のみ)。  
+  　また、上下のどちらかを指定する場合は、先に宣言すること(`se`・`nw`など)。逆は不可(~~`es`~~・~~`wn`~~)。  
+  ※スクロールが必要な時にスクロールバーを表示する場合は、先頭に`o`をつける(`os`・`oe`・`ose`・`soe`・`osoe`など)。  
+  　スクロールバーウィジェットの場合の表示有無切り替えは、方法不明。  
+  * 右辺  
+    一般的。  
+    Scrolledメソッド(`scrollbars`)：`e`  
+  * 下辺  
+    一般的。  
+    Scrolledメソッド(`scrollbars`)：`s`  
+  * 左辺  
+    Scrolledメソッド(`scrollbars`)：`w`  
+  * 上辺  
+    Scrolledメソッド(`scrollbars`)：`n`  
+
+
+プログラム例は、[キャンバスウィジェット(Scrolledメソッド)](#practicaluseTkwidgetscompendiumnormalcanvas)・[~~テキストウィジェット~~](#practicaluseTkwidgetscompendiumnormaltext)・[タイルフレームロールウィジェット(Scrolledメソッド)](#practicaluseTkwidgetscompendiumnormaltiler)・[笊リストウィジェット(Scrolledメソッド)](#practicaluseTkwidgetscompendiumnormaltlist)に今回のウィジェットを利用している。  
+
+以下、[読み専用テキストウィジェット](#practicaluseTkwidgetscompendiumnormalrotext)を土台とした簡易版(スクロールバーメソッド)プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::ROText;
+use Cwd;
+use utf8;	←☆扱いが難しい。
+
+sub widget() {
+	my $currentDir = getcwd();
+	my $mw = MainWindow->new();
+	$mw->title("読み取り専用テキストウィジェットにスクロールバーメソッド追加(usePack)");
+
+	# 以下、ウィジェット生成。
+	my @files = glob "$currentDir/*md";
+	my $scroll = $mw->Scrolled( 'ROText',	# スクロールバーに読み取り専用テキストウィジェットを採用。
+						-scrollbars => 'e',	# 右辺に垂直方向のスクロールバーをつける。
+					)->pack(
+						-fill => 'both',	←☆(ROTextウィジェットを外側のウィンドウに対して)x,y方向に広げる。
+						-expand => 1,	←☆(ROTextウィジェットを外側のウィンドウに対して)空き領域まで広げる。
+					);
+	$scroll->Subwidget('yscrollbar')->configure(	# 個別設定は、複合ウィジェットとして扱う。
+					-jump => 1,	# スクロールバー移動後に描写する(正確には、マウスでスライダ移動後にマウスを離した直後に描写する)
+								#	デフォルトは0で、移動中も常に描写する。
+					-relief => 'groove',	# ウィジェットの枠変更。
+					-troughcolor => 'green',	# トラフの色変更(片方だけの変更は無理なようだ)。
+					#-command => [\&commandFunc, ],
+					#失敗(エラー)-command => ['yview' => $commandFunc, ],	# スクロールバークリック時の動作設定。
+					-command => [\&commandFunc, 'hoge',],
+				);
+	open my $filefh, '<:utf8', $files[0] or die "$files[0]のファイルオープン失敗($!)";
+	while( <$filefh> ) {
+		chomp;
+		$scroll->insert('end', $_ . "\n");	←☆読み取り専用テキストウィジェットに文字列を末尾から押し込む。
+	}
+	close $filefh;
+
+	MainLoop;
+}
+&widget();
+
+sub commandFunc() {
+	# 関数内でスクロールさせる処理が必須になる(やり方が不明なため、スクロールと連動させることができない)。
+	#say "arg：@_";	# arg：test scroll 1 pages	←☆wideキャラクタは、カレントディレクトリに日本語名をつけているのが原因だ。
+	my ($onearg, $move, $tmp, ) = @_;
+	say "rotext：$onearg";	# hoge
+	say "textbox：$move";	# moveto
+	say "tmp：$tmp";	# 0.355872	←☆移動量？移動地点？
+}
+```
+スクロールバーメソッド利用は、簡単に実装できる(その分、複雑な挙動制御はできない)。  
+※コールバックの使い方が分からない。  
+
+以下、[読み専用テキストウィジェット](#practicaluseTkwidgetscompendiumnormalrotext)を土台とした複雑版(スクロールバーウィジェットの)プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::ROText;
+use Cwd;
+use utf8;	←☆扱いが難しい。
+
+sub widget() {
+	my $currentDir = getcwd();
+	my $mw = MainWindow->new();
+	$mw->title("読み取り専用テキストウィジェットにスクロールバーウィジェット追加(usePack)");
+
+	# 以下、ウィジェット生成。
+	my @files = glob "$currentDir/*md";
+	my $yscrollbar = $mw->Scrollbar(	# 垂直スクロールバーウィジェットの生成(スクロールバーのメソッドとは違う)。
+				)->pack(
+					-side => 'right',	# 右側に配置。
+					-fill => 'both',
+				);
+	my $readonlytext = $mw->ROText(
+				-yscrollcommand => ['set' => $yscrollbar],	# スクロールバーとの連動用オプション。
+			)->pack(
+					-fill => 'both',	←☆(ROTextウィジェットを外側のウィンドウに対して)x,y方向に広げる。
+					-expand => 1,	←☆(ROTextウィジェットを外側のウィンドウに対して)空き領域まで広げる。
+				);
+	$yscrollbar->configure(
+					-activebackground => 'red',	# トラフ・矢印のマウスオーバ時に色変更。
+					-activerelief => 'solid',	# マウスオーバ時にレリーフを変更。
+					-borderwidth => 10,	# 辺の太さ変更。
+					-command => ['yview' => $readonlytext],	# スクロールバークリック時の動作設定。
+				);
+	#$yscrollbar->pack(	←☆宣言時ではなく、後から設定することも可能(どちらも設定しない場合、有らぬところに作られる)。
+	#				-side => 'right',
+	#				-fill => 'both',
+	#			);
+
+	open my $filefh, '<:utf8', $files[0] or die "$files[0]のファイルオープン失敗($!)";
+	while( <$filefh> ) {
+		chomp;
+		$readonlytext->insert('end', $_ . "\n");	←☆読み取り専用テキストウィジェットに文字列を末尾から押し込む。
+	}
+	close $filefh;
+
+	MainLoop;
+}
+&widget();
+```
+※コールバックの使い方が分からない。  
+
+TODO: コールバックでのスクロールバー移動を調べる。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalscrolledoption"></a>
+##### スクロールバーウィジェット-オプション
+[Scrolled](https://metacpan.org/dist/Tk/view/pod/Scrolled.pod)メソッドは、[Scrollbar](https://metacpan.org/dist/Tk/view/pod/Scrollbar.pod)とオプションが異なるため、実装時には気をつけること。  
+[うぶんちゅ](https://manpages.ubuntu.com/manpages/trusty/man3/Tk::Scrollbar.3pm.html)も記載内容は同じようだ。  
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font  
+    * wraplength  
+    * anchor  
+    * justify  
+    * padx  
+    * pady  
+    * text  
+    * textvariable  
+    * underline  
+    * image  
+    * bitmap  
+    * relief  
+      ウィジェット枠の種類設定。  
+    * borderwidth  
+      ウィジェット枠の太さ設定。  
+    * highlightthickness  
+      ウィジェット枠の強調表示用太さ設定。  
+    * cursor  
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height  
+    * width  
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
+    * foreground  
+    * background  
+      ウィジェットの背景色設定。  
+    * highlightcolor  
+      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
+    * highlightbackground  
+      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
+    * activeforeground  
+    * activebackground  
+      マウスオーバー用背景色設定。  
+    * disabledforeground  
+    * state  
+    * takefocus  
+      フォーカス所持可否設定。  
+  * activerelief  
+  * command  
+  * elementborderwidth  
+  * jump  
+  * orient  
+  * repeatdelay  
+  * repeatinterval  
+  * troughcolor  
+
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvas"></a>
+#### キャンバスウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Canvas.pod>  
+様式：
+`$mainWindow->Canvas( オプションなど )->packなど;`  
+`$mainWindow->Scrolled('Canvas', オプションなど )->packなど;`  
+
+画家用に用意されたウィジェットのようだが、キャンバスの大きさは端末性能に依存する。  
+(画家では対応できない大きさ・・・画家に限らないだろうけど)。  
+そのため、理由がない場合は、[スクロールウィジェット](#practicaluseTkwidgetscompendiumnormalscrolled)からの生成をするのがいい。  
+そして、その場合は、[バインディング](#practicaluseTkwidgetscompendiumnormalcanvasbind)方法に一手間かかる。  
+他にもキャンバスの[拡大縮小](#practicaluseTkwidgetscompendiumnormalcanvasexpansionshrink)は気をつける必要がある。  
+
+キャンバス内部に作成する部品類には、円弧・ビットマップ・イメージ・線・矩形・楕円・多角形・文字列があり、これらを[図形](#practicaluseTkwidgetscompendiumnormalcanvasfigurecontent)と称する。  
+個々の図形のIDを用いて細かい指定をすることが可能になる(いわゆる、図形ID)。  
+そのIDを個別に取得するには、
+`my $id = $canvas->selectItem();`
+を使う(フォーカスを当てている必要がある？)。  
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurecontent"></a>
+* 図形一覧  
+  キャンバスに、以下の図形を利用(生成)する(生成名は、**createXXX**となる)。  
+  * [円弧(arc)](#practicaluseTkwidgetscompendiumnormalcanvasfigurearc)  
+  * [ビットマップ(bitmap)](#practicaluseTkwidgetscompendiumnormalcanvasfigurebitmap)  
+  * [イメージ(image)](#practicaluseTkwidgetscompendiumnormalcanvasfigureimage)  
+  * [線(line)](#practicaluseTkwidgetscompendiumnormalcanvasfigureline)  
+  * [矩形・長方形(rectangle)](#practicaluseTkwidgetscompendiumnormalcanvasfigurerectangle)  
+  * [楕円(oval)](#practicaluseTkwidgetscompendiumnormalcanvasfigureoval)  
+  * [多角形(polygon)](#practicaluseTkwidgetscompendiumnormalcanvasfigurepolygon)  
+  * [文字列(text)](#practicaluseTkwidgetscompendiumnormalcanvasfiguretext)  
+  * [ウィンドウ(window)](#practicaluseTkwidgetscompendiumnormalcanvasfigurewindow)  
+
+* キャンバスへの造詣(ゾウケイ)を深める。  
+  * [キャンバスへのウィジェット追加](#practicaluseTkwidgetscompendiumnormalcanvaswidgetinsert)  
+  * [キャンバスウィジェット設定](#practicaluseTkwidgetscompendiumnormalcanvaswidgetoption)  
+  * [キャンバスウィジェットの図形設定](#practicaluseTkwidgetscompendiumnormalcanvaswidgetitemoption)  
+  * [タグ](#practicaluseTkwidgetscompendiumnormalcanvastag)  
+  * [バウンディングボックスの座標取得](#practicaluseTkwidgetscompendiumnormalcanvasbboxget)  
+  * [座標変換](#practicaluseTkwidgetscompendiumnormalcanvascoordinatetrans)  
+  * [図形の型判定](#practicaluseTkwidgetscompendiumnormalcanvasitemtypejudgment)  
+  * [図形移動](#practicaluseTkwidgetscompendiumnormalcanvasitemmove)  
+  * [図形表示順序](#practicaluseTkwidgetscompendiumnormalcanvasitemorderdisplay)  
+  * [図形削除](#practicaluseTkwidgetscompendiumnormalcanvasitemdel)  
+  * [入力フォーカス設定](#practicaluseTkwidgetscompendiumnormalcanvasiteminputfocus)  
+  * [キャンバスのポストスクリプト出力](#practicaluseTkwidgetscompendiumnormalcanvaspostscript)  
+  * [キャンバスの拡大縮小](#practicaluseTkwidgetscompendiumnormalcanvasexpansionshrink)  
+  * [走査](#practicaluseTkwidgetscompendiumnormalcanvasscanning)  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	$canvas->createLine(
+			10, 20, 170, 190,
+			-arrow => 'last',	# 終点に矢印を付ける(今回の描写では、左上から右下に向かっているように見える)。
+		);
+	MainLoop;
+}
+&widget();
+```
+※今回の例は線図形のみ。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvascoordinate"></a>
+##### キャンバスウィジェット-座標
+キャンバスの座標は、左上が(0, 0)の起点になる。  
+x座標の場合は、右に大きくなる場合は正値を使い、左に大きくなる場合は負値を使う。  
+y座標の場合は、下に移動することになるため、負値を使うことになる。  
+
+また、座標の移動[単位](#practicaluseTksummarydenomination)を指定することもできる。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasscroll"></a>
+##### キャンバスウィジェット-スクロール可能領域
+スクロール可能領域とは、ユーザの可視化可能領域のこと・・・ってこと？  
+設定をしない場合、キャンバス外にも移動が可能になる・・・ということ？  
+キャンバスを無限の大きさで使えるほど移動できるというということであり、作成した図形などの場所を行方不明になるほどの移動も可能になると言うこと？  
+
+見えていない場所に図形も作成できる。  
+そして、その図形を見るために、スクロール可能領域を広げる必要があると・・・。  
+その広げる方法は、bboxメソッドを使う。  
+`$canvas->configure( -scrollregion => [ $canvas->bbox("all") ]);`  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasbind"></a>
+##### キャンバスウィジェット-バインディング
+通常のbindメソッドでは不具合が発生する可能性がある。  
+そのため、**Tk::bind**を明示的に呼び出し、使う必要がある(古い呼び出し方法)。  
+`$canvas->Tk::bind("<Button-1>", sub { print "bind\n"; });`  
+また、Tk::bindの代わりに、**SUPER::bind**を使うこともできる。  
+現在(Tk8.0)のバインディングでは、**canvasBind**を使う必要がある。  
+
+そして、キャンバスウィジェットからではなく、スクロールウィジェットからキャンバスを生成した場合は、**Subwidget**メソッドをかます必要がある。  
+```perl
+$canvas = $mainWindow->Scrolled("Canvas");
+$realCanvas = $canvas->Subwidget("canvas");
+$realCanvas->canvasBind("<Button-1>", sub { print "bind\n"; });
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasoption"></a>
+##### キャンバスウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+      項目なし。  
+    * wraplength
+      項目なし。  
+    * anchor
+      項目なし。  
+    * justify
+      項目なし。  
+    * padx
+      項目なし。  
+    * pady
+      項目なし。  
+    * text
+      項目なし。  
+    * textvariable
+      項目なし。  
+    * underline
+      項目なし。  
+    * image
+      項目なし。  
+    * bitmap
+      項目なし。  
+    * relief
+      ウィジェット枠の種類設定。  
+      デフォルト値flat。  
+    * borderwidth
+      ウィジェット枠の太さ設定。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      キャンバスの高さ設定  
+    * width
+      キャンバスの幅設定  
+    * foreground
+      項目なし。  
+    * background
+      ウィジェットの背景色設定。  
+    * highlightthickness
+      ウィジェット枠の強調表示用太さ設定。  
+      デフォルト値2。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカス有)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカス無)。  
+    * activeforeground
+      項目なし。  
+    * activebackground
+      項目なし。  
+    * disabledforeground
+      項目なし。  
+    * state
+      項目なし。  
+    * takefocus
+      フォーカス所持可否設定。  
+      デフォルト値undef。  
+  * closeenough  
+    カーソルが図形内部への干渉判定に対する最大距離設定。  
+  * confine  
+    設定値が1の場合、キャンバスの表示可能領域は**-scrollregion**指定の領域に制限される。  
+    デフォルト値1。  
+  * insertbackground  
+    文字列入力カーソルの背後領域の色設定。  
+  * insertborderwidth  
+    入力カーソル枠の太さ設定。  
+  * insertontime  
+    入力カーソル点滅時の点時間設定。  
+  * insertofftime  
+    入力カーソル点滅時の滅時間設定。  
+  * insertwidth  
+    入力カーソル幅の設定。  
+  * scrollregion  
+    ユーザによるスクロール可能領域設定。  
+  * selectborderwidth  
+    選択領域枠の太さ設定。  
+  * selectforeground  
+    選択文字列の色設定。  
+  * selectbackground  
+  * 選択文字列の背景色設定。  
+  * xscrollcommand  
+    水平方向へのスクロール時に呼ばれる関数ポインタ設定。  
+  * xscrollincrement  
+    水平方向の矢印クリック時のキャンバス移動距離設定。  
+  * yscrollcommand  
+    垂直方向へのスクロール時に呼ばれる関数ポインタ設定。  
+  * yscrollincrement
+    垂直方向の矢印クリック時のキャンバス移動距離設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurearc"></a>
+##### キャンバスウィジェット-図形-円弧
+図形生成様式：
+`$itemId = $canvas->createArc(x1, y1, x2, y2, オプション)`  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * extent  
+    円弧の長さを角度で指定する。  
+    デフォルト値90°。  
+  * fill  
+    指定色の塗りつぶし設定。  
+    デフォルト値塗りつぶし色無し。  
+  * outline  
+    円弧の輪郭線色変更設定。  
+    デフォルト値黒色。  
+  * outlinestipple  
+    輪郭線をビットマップにするための設定。  
+    デフォルト値実線。  
+  * start  
+    開始点の指定設定。  
+    デフォルト値3時の位置(0°)。  
+  * stipple  
+    指定ビットマップの塗りつぶし設定。  
+    fillオプションの指定必須。  
+  * style  
+    円弧の描画方式設定。  
+    デフォルト値pieslice。  
+  * tags  
+    タグ名の割り当て設定。  
+  * width  
+    輪郭線の太さ設定。  
+    デフォルト値1。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurebitmap"></a>
+##### キャンバスウィジェット-図形-ビットマップ
+図形生成様式：
+`$itemId = $canvas->createBitmap( x, y, -bitmap => ビットマップ画像 ,オプション, );`  
+
+ビットマップ表示用メソッド。  
+**-bitmap**オプションは任意だが、付けない場合何も表示されないため、何のために生成したのか分からなくなるだろう。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * anchor  
+    辺の中心もしくは中央を指定xy座標に配置する。  
+    デフォルト値center。  
+  * bitmap  
+    組み込みビットマップもしくは自前のビットマップを指定する。  
+  * foreground  
+    ピクセル値が1の場所で使用される前景色の設定。  
+    デフォルト値黒色。  
+  * background  
+    ピクセル値が0の場所で使用される背景色の設定。  
+    デフォルト値透明。  
+  * tags  
+    タグ名の割り当て設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigureimage"></a>
+##### キャンバスウィジェット-図形-イメージ
+図形生成様式：
+`$itemId = $canvas->createImage(x, y, -image => イメージ画像, オプション, );`  
+
+ビットマップと同じようにイメージ画像を利用することができる。  
+**-image**オプションを付けない場合も何も表示されない挙動は同じ。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * image  
+    イメージ画像のリファレンスを指定する([共通オプション参照](#practicaluseTkwidgetscompendiumnormalbuttonoptionimage))。  
+  * anchor  
+    辺の中心もしくは中央を指定xy座標に配置する。  
+    デフォルト値center。  
+  * tags  
+    タグ名の割り当て設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigureline"></a>
+##### キャンバスウィジェット-図形-線
+図形生成様式：
+`$itemId = $canvas->createLine(x1, y1, x2, y2, オプション, );`  
+
+1本の線ではなく、複数の線から成り立っているようだが、よく分からない。  
+todo:
+調べる。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * arrow  
+    線の片方もしくは両方を矢印にできる設定。  
+    デフォルト値none。  
+  * arrowshape  
+    **arrow**オプションで表示する矢印の大きさ設定。  
+  * capstyle  
+    線の両端の姿変更設定。  
+    デフォルト値butt。  
+  * joinstyle  
+    線分どうしの結合部分の形状設定。  
+    デフォルト値miter。  
+  * fill  
+    色設定。  
+    デフォルト値黒色。  
+  * smooth  
+    値が1の場合、ベジェスプラインを用いた指定線を曲線として描画する設定。  
+    デフォルト値0。  
+  * splinesteps  
+    **smooth**オプション利用時の曲線をなめらかにする設定。  
+  * stipple  
+    線にビットマップを用いる設定(線が太いほど視認性は上がる)。  
+  * width  
+    線を太くする設定。  
+    デフォルト値1ピクセル。  
+  * tags  
+    タグ名の割り当て設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurerectangle"></a>
+##### キャンバスウィジェット-図形-矩形(長方形)
+図形生成様式：
+`$itemId = $canvas->createRectangle(x1, y1, x2, y2, オプション, );`  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * fill  
+    指定色の塗りつぶし設定。  
+    デフォルト値塗りつぶし色無し。  
+  * outline  
+    円弧の輪郭線色変更設定。  
+    デフォルト値黒色。  
+  * stipple  
+    線にビットマップを用いる設定(線が太いほど視認性は上がる)。  
+  * width  
+    線を太くする設定。  
+    デフォルト値1ピクセル。  
+  * tags  
+    タグ名の割り当て設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigureoval"></a>
+##### キャンバスウィジェット-図形-楕円
+図形生成様式：
+`$itemId = $canvas->createOval(x1, y1, x2, y2, オプション, );`  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * fill  
+    指定色の塗りつぶし設定。  
+    デフォルト値塗りつぶし色無し。  
+  * outline  
+    円弧の輪郭線色変更設定。  
+    デフォルト値黒色。  
+  * stipple  
+    線にビットマップを用いる設定(線が太いほど視認性は上がる)。  
+  * width  
+    線を太くする設定。  
+    デフォルト値1ピクセル。  
+  * tags  
+    タグ名の割り当て設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurepolygon"></a>
+##### キャンバスウィジェット-図形-多角形
+図形生成様式：
+`$itemId = $canvas->createPolygon(x1, y1, x2, y2, x3, y3, オプション, );`  
+
+createLineと同じだが、最初と最後の点を結び、枠になっていることが必要条件になる。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * fill  
+    指定色の塗りつぶし設定。  
+    デフォルト値黒色。  
+  * outline  
+    円弧の輪郭線色変更設定。  
+    デフォルト値黒色。  
+  * smooth  
+    値が1の場合、ベジェスプラインを用いた指定線を曲線として描画する設定。  
+    デフォルト値0。  
+  * splinesteps  
+    **smooth**オプション利用時の曲線をなめらかにする設定。  
+  * stipple  
+    線にビットマップを用いる設定(線が太いほど視認性は上がる)。  
+  * width  
+    線を太くする設定。  
+    デフォルト値1ピクセル。  
+  * tags  
+    タグ名の割り当て設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfiguretext"></a>
+##### キャンバスウィジェット-図形-文字列
+図形生成様式：
+`$itemId = $canvas->createText(x, y, -text => 文字列, オプション, );`  
+
+文字列表示用のキャンバスメソッドになる。  
+**-text**オプションは任意だが、付けなければ何も表示されないため、必須として付ける(使う)必要がある。  
+
+* オプション一覧(省略可能)  
+  ※以下、ハイフン記号省略。  
+  * text  
+    通常のテキスト表示設定。  
+  * font  
+    ウィジェットへの表示文字列フォント設定。  
+  * fill  
+    文字色設定。  
+    デフォルト値黒色。  
+  * anchor  
+    辺の中心もしくは中央を指定xy座標に配置する。  
+    デフォルト値center。  
+  * justify
+    段落書式属性設定。  
+    デフォルト値left。  
+  * width  
+    個々の文字幅ではなく、1行に収める長さを設定する。  
+    デフォルト値0ピクセル。  
+  * stipple  
+    文字の代わりにビットマップを用いる設定(文字が隠れるだろう)。  
+  * tags  
+    タグ名の割り当て設定。  
+
+* 文字列の添え字  
+  * n(任意の整数)  
+  * insert  
+  * sel.first  
+  * sel.last  
+  * end  
+  * @x,y  
+
+* 文字の削除  
+  `$canvas->(tag/$itemId, 削除の開始位置, [削除の終了位置]);`  
+  終了位置を省略した場合、開始位置の文字だけを削除する。  
+
+* カーソル位置の設定。  
+  `$canvas->icursor(tag/$itemId, 位置 );`  
+
+* インデックス情報  
+  `$canvas->index(tag/$itemId, 添え字 );`  
+
+* 文字列の追加。  
+  `$canvas->insert(tag/$itemId, 添え字, 文字列 );`  
+
+* 文字列の選択。  
+  * 選択開始。  
+    `$canvas->selectFrom(tag/$itemId, 選択開始位置 );`  
+  * 選択終了。  
+    `$canvas->selectTo(tag/$itemId, 選択終了位置 );`  
+  * 選択範囲変更。  
+    `$canvas->selectAdjust(tag/$itemId, 添え字 );`  
+  * 選択解除。  
+    `$canvas->selectClear();`  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasiteminputfocus"></a>
+##### 入力フォーカス設定
+基本的に、入力フォーカスを持つことのできる図形に限り有効に働く。  
+そうでない場合、何も起こらない。  
+様式：
+`$canvas->focus( tag/$itemId );`  
+
+[文字列](#practicaluseTkwidgetscompendiumnormalcanvasfiguretext)図形以外は役に立たないはず。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasfigurewindow"></a>
+##### キャンバスウィジェット-図形-ウィンドウ
+`$canvas->createWindow(〜);`  
+
+今回の説明は、[下記に譲る](#practicaluseTkwidgetscompendiumnormalcanvaswidgetinsert)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvaswidgetinsert"></a>
+##### キャンバスへのウィジェット追加
+キャンバスに、任意のウィジェットを追加できる。  
+そのためには、キャンバスにウィジェットを追加し、その追加結果を元にしてキャンバスに描く指示を出すことで、キャンバスへの描写が完成する。  
+
+以下、実際の手順例）
+```perl
+$button = $canvas->Button(
+			-text => "追加ボタン",
+			--command => sub { $mw->destroy },
+		-);	←☆ジオメトリマネージャへの追加はない。
+$itemId = $canvas->createWindow( x, y, -window => $button, );	←☆x,y座標を指定する。
+```
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * window  
+    キャンバスへの配置に必要なオプションになるため、必須。  
+  * anchor  
+    辺の中心もしくは中央を指定xy座標に配置する。  
+    デフォルト値center。  
+  * height
+    キャンバスの高さ設定  
+  * width
+    キャンバスの幅設定  
+  * tags  
+    タグ名の割り当て設定。  
+
+上記の作成を1行にまとめることもできる。  
+```perl
+$canvas->createWindow(
+			x,
+			y,
+			-window => $canvas->Button(
+					-text=>'ボタン',
+					-command=>sub{exit;}
+				)
+		);
+```
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvaswidgetoption"></a>
+##### キャンバスウィジェット設定
+[ウィジェットの共通設定](#practicaluseTkwidgetscompendiumnormalcommonconfig)にて、説明済み。  
+※実際は、説明していない(記述枠があるだけ)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvaswidgetitemoption"></a>
+##### キャンバスウィジェットの図形設定
+`my $itemOption = $canvas->itemcget(tag/$itemId, 取得したいオプション名);`  
+`$canvas->itemconfigure(tag/$itemId, 設定したいオプション名 => 設定値, );`  
+
+※オプション名を間違えないこと。  
+
+todo:
+プログラム例が必要。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastag"></a>
+##### タグ
+各図形アイテムにはタグを付けることができる。  
+そして、キャンバス自体も例外なく付けることができる。  
+なにより、キャンバスの場合は、特別に用意されたタグが存在する。  
+タグを付けることにより、複数の図形を一斉に設定変更可能になる。  
+
+* 特別なタグ名  
+  * current  
+    マウスオーバ時のもっとも上にある図形を指す。  
+    そのため、マウスポインタがキャンバス内の図形にない場合、もしくはキャンバスウィジェットから外れている場合は、このタグは存在しない。  
+  * all  
+    キャンバス内の全ての図形を指す。  
+
+* キャンバス用メソッド一覧。  
+  * [addtag](#practicaluseTkwidgetscompendiumnormalcanvastagadd)  
+    タグ追加。  
+  * [bind](#practicaluseTkwidgetscompendiumnormalcanvastagbind)  
+    タグを用いた各図形へのイベントシーケンスをバインドすることにより、コールバックを発生させる。  
+    今回のバインドは通常利用時と同じものを指している。  
+    本来のキャンバス用バインドは、[**canvasBind**](#practicaluseTkwidgetscompendiumnormalcanvasbind)を用いる。  
+  * [dtag](#practicaluseTkwidgetscompendiumnormalcanvastagdel)  
+    タグ削除。  
+  * [find](#practicaluseTkwidgetscompendiumnormalcanvastagfind)  
+    タグ検索。  
+  * [gettags](#practicaluseTkwidgetscompendiumnormalcanvastaggettags)  
+    特定図形のタグ取得。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastagadd"></a>
+###### タグの追加。
+図形へのタグ追加方法は複数存在する。  
+
+* addtagメソッドの引数。  
+  基本様式：(追加用タグ名, タグ付与条件, オプションなど, );  
+  * (追加用タグ名, 'all');  
+    キャンバス内にある全ての図形を対象とした特別なタグを用いて、タグを付与する。  
+    そして、このメソッド以降に追加される図形には、このタグは付かない(当たり前だが)。  
+  * (追加用タグ名, 'above', tag/$itemId);  
+    指定タグもしくは指定図形に新しいタグを付与する。  
+    指定タグに複数の図形が含まれる場合は、最後に見つかった(表示リストの先頭)図形に今回のタグを付ける。  
+    todo: よく分からないため、詳しく調べる必要がある(先頭？最後？)。  
+  * (追加用タグ名, 'below', tag/$itemId);  
+    指定タグもしくは指定図形に新しいタグを付与する。  
+    指定タグに複数の図形が含まれる場合は、最初に見つかった(表示リストの後尾)図形に今回のタグを付ける。  
+    todo: よく分からないため、詳しく調べる必要がある(最後？先頭？)。  
+  * (追加用タグ名, 'closest', x, y);  
+    指定座標に近い図形に新しいタグを付与する。  
+    複数ある場合は、最後に見つかった図形に今回のタグを付ける。  
+    todo: よく分からないため、詳しく調べる必要がある(最後？先頭？)。  
+  * (追加用タグ名, 'closest', x, y, 領域展開);  
+    上記の指定座標の範囲を広げる場合は、5番目の引数に半径(?)を指定する。  
+  * (追加用タグ名, 'closest', x, y, 領域展開, tag/$itemId);  
+    上記の指定座標の範囲を広げた状態及び図形指定には第6引数にタグか図形IDを指定する。  
+  * (追加用タグ名, 'enclosed', x1, y1, x2, y2);  
+    指定座標(x1<=x2 and y2<=y2)の範囲にきれいに収まっている図形に新しいタグを付与する(その範囲からはみ出していないこと)。  
+  * (追加用タグ名, 'overlapping', x1, y1, x2, y2);  
+    指定座標(x1<=x2 and y2<=y2)の範囲に掛かっている図形に新しいタグを付与する(その範囲に1ピクセルでも掛かっている図形が対象)。  
+  * (追加用タグ名, 'withtag', tag/$itemId);  
+    指定タグもしくは指定図形IDがある図形全てに新しいタグを付与する。  
+    この第2引数がよく使われる？  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $itemtype = $canvas->type( 'tagLine' );
+	say $itemtype;	# 空文字列(undef)	←☆タグが存在しないのが分かる。
+	my $arc = $canvas->createLine(
+			115, 125, 50, 30,
+			-tag => 'tagLine',	# タグ付け。
+		);
+	my $itemtype = $canvas->type( 'tagLine' );
+	say $itemtype;	# line	←☆タグ指定での型取得に成功した。
+	MainLoop;
+}
+&widget();
+```
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastagbind"></a>
+###### タグから図形へのバインド設定。
+様式：
+`$canvas->bind(tag/$itemId, シーケンス, コマンド);`  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createOval(	# 楕円
+			150, 150, 230, 80,
+			-tag => 'itemTag',	# このタグを今回使う。
+			-outline => 'red',	# 線の色を赤にする。
+			-width => 40,		# 線の太さを40ピクセルにする。
+		);
+	$canvas->bind(	←☆これ。
+			'itemTag',	←☆タグ指定。
+			'<Enter>',	# マウスオーバ時に動く。
+			sub {
+				$canvas->itemconfigure(
+						'itemTag',	# このタグが付いている図形に対して変更する。
+						#-width => 10,	# 線の太さを変更する。	←☆この設定を有効化した場合、XQuartzが固まる。
+						-outline => 'black',
+					),
+			},
+		);
+	$canvas->bind(	←☆これ。
+			'itemTag',	←☆タグ指定。
+			'<Leave>',	# マウスオーバから外れたときに動く。
+			sub {
+				$canvas->itemconfigure(
+						'itemTag',	# このタグが付いている図形に対して変更する。
+						-width => 25,	# 線の太さを変更する。
+						-outline => 'blue',
+					),
+			},
+		);
+	MainLoop;
+}
+&widget();
+```
+todo:
+異常挙動を調べる。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastagfind"></a>
+###### タグの検索。
+タグ追加した方法が複数あるように、検索方法も複数ある。  
+
+* findメソッドの引数。  
+  基本様式：(タグ検索条件, オプションなど, );  
+  * ('all');  
+    キャンバス内にある全ての図形を対象とした特別なタグを用いて、タグを検索する。  
+  * ('above', tag/$itemId);  
+    指定タグもしくは指定図形のタグを検索する。  
+    指定タグに複数の図形が含まれる場合は、最後に見つかった(表示リストの先頭)図形のタグを検索する。  
+    todo: よく分からないため、詳しく調べる必要がある(先頭？最後？)。  
+  * ('below', tag/$itemId);  
+    指定タグもしくは指定図形のタグを検索する。  
+    指定タグに複数の図形が含まれる場合は、最初に見つかった(表示リストの後尾)図形のタグを検索する。  
+    todo: よく分からないため、詳しく調べる必要がある(最後？先頭？)。  
+  * ('closest', x, y);  
+    指定座標に近い図形のタグを検索する。  
+    複数ある場合は、最後に見つかった図形のタグを検索する。  
+    todo: よく分からないため、詳しく調べる必要がある(最後？先頭？)。  
+  * ('closest', x, y, 領域展開);  
+    上記の指定座標の範囲を広げる場合は、5番目の引数に半径(?)を指定する。  
+  * ('closest', x, y, 領域展開, tag/$itemId);  
+    上記の指定座標の範囲を広げた状態及び図形指定には第6引数にタグか図形IDを指定する。  
+  * ('enclosed', x1, y1, x2, y2);  
+    指定座標(x1<=x2 and y2<=y2)の範囲にきれいに収まっている図形のタグを検索する(その範囲からはみ出していないこと)。  
+  * ('overlapping', x1, y1, x2, y2);  
+    指定座標(x1<=x2 and y2<=y2)の範囲に掛かっている図形のタグを検索する(その範囲に1ピクセルでも掛かっている図形が対象)。  
+  * ('withtag', tag/$itemId);  
+    指定タグもしくは指定図形IDがある図形全てに
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createPolygon(	# 多角形
+			130, 210, 70, 160, 240, 90,
+			-tag => 'itemTag',
+		);
+	my @tagfind = $canvas->find('all');
+	say "@tagfind";	# 1	←☆タグの検索結果が1って何？
+	MainLoop;
+}
+&widget();
+```
+todo:
+何を検索しているのかよく分からないため、再調査が必要。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastaggettags"></a>
+###### タグの取得。
+様式：
+`my @tags = $canvas->gettags( tag/$itemId );`  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(	# 矩形	←☆四角形のことだよね。
+			80, 110, 200, 30,
+			-tag => 'itemTag',
+		);
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# itemTag
+	MainLoop;
+}
+&widget();
+```
+よくよく考えたらタグの名前を知ったところでどうしようもないよね。  
+タグの名前を知ることができるのであれば、その図形を特定する方法を既に知っていると言うことに思うのだが？  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvastagdel"></a>
+##### タグ削除
+タグの削除もしくは、一部のタグの削除を行う。  
+
+様式：
+`$canvas->dtag(タグ名);`  
+`$canvas->dtag(tag/$itemId, 削除したいタグ名);`  
+1つ目の削除方法は、タグそのものを削除する。  
+2つ目の削除方法は、図形に付いているタグの中から指定したタグだけを削除する。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(
+			80, 110, 200, 30,
+			-tag => 'itemTag',
+		);
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# itemTag	←☆これが消える。
+	$canvas->dtag($tags[0]);	←☆タグ削除実施。
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# 空文字列(undef)	←☆消えた。
+	MainLoop;
+}
+&widget();
+```
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasbboxget"></a>
+##### バウンディングボックスの座標取得
+[スクロール領域](#practicaluseTkwidgetscompendiumnormalcanvasscroll)の時と同じ。  
+今回は、引数にタグか図形IDを指定する(複数可)。  
+
+様式：
+`my ($x, $y, $width, $height) = $canvas->bbox( tag/$itemId );`  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(
+			80, 110, 200, 30,
+			-tag => 'itemTag',	# このタグを今回使う。
+		);
+	my @tags = $canvas->gettags($item);
+	say "@tags";	# itemTag
+	my ($x, $y, $width, $height) = $canvas->bbox( $tags[0] );
+	say "x=>$x, y=>$y, width=>$width, height=>$height";	# x=>79, y=>29, width=>201, height=>111	←☆設定値と違うが？
+	MainLoop;
+}
+&widget();
+```
+todo:
+取得内容を調べる。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasitemtypejudgment"></a>
+##### 図形の型判定
+様式：
+`my $itemType = $canvas->type( tag/$itemId );`  
+
+型の判定には**type**メソッドを使う。  
+複数の図形を含む場合は、最初の図形の型のみが取得できる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $arc = $canvas->createArc(
+			# 円弧
+			30, 15, 130, 110,
+		);
+	my $itemtype = $canvas->type( $arc );	# 円弧の型取得により、円弧であることが分かる。
+	say $itemtype;	# arc
+	MainLoop;
+}
+&widget();
+```
+todo:
+使い道を調べたい。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvascoordinatetrans"></a>
+##### 座標変換
+todo:
+やり方を調べる。  
+オプションの意味も調べる。  
+
+`$x = $canvas->canvasx(座標x, オプション);`
+`$y = $canvas->canvasy(座標y, オプション);`
+
+ここで言う座標xyは、Ev('x')・Ev('y')らしい。  
+そして、これらは、関数の引数に指定する必要があるため、サブ関数で今回のメソッドを利用する必要があるだろう・・・きっと。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasitemmove"></a>
+##### 図形移動
+2種類の移動方法が存在する。  
+それぞれにメソッドが用意されている。  
+
+* 移動メソッド。  
+  * move(tag/$itemId, 座標x, 座標y )  
+    移動量を引数に指定する。  
+    座標x：指定量分xに向かって移動する。  
+    座標y：指定量分yに向かって移動する。  
+  * coords(tag/$itemId, 座標x1, 座標y1, [座標x2, 座標y2, ・・・] )  
+    移動先を引数に指定する(図形が複数の座標を持つ場合はそれに応じて引数が増えるようだ)。  
+    座標x：指定先xに向かって移動する。  
+    座標y：指定先yに向かって移動する。  
+    ※図形そのものの形・大きさ・場所を変更する。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $item = $canvas->createRectangle(	# 四角形
+			80, 110, 200, 30,
+			-tag => 'itemTag',	# このタグを今回使う。
+		);
+	$canvas->bind(
+			'itemTag',
+			'<Enter>',	# マウスオーバ時に動く。
+			sub {
+				$canvas->move('itemTag', 3, 8);	# 現在地から右下方向に移動する。
+			},
+		);
+	MainLoop;
+}
+&widget();
+```
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasitemdel"></a>
+##### 図形削除
+様式：
+`$canvas->delete( tag/$itemId, ・・・, );`  
+
+図形アイテムの削除には、**delete**メソッドを用いる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "キャンバス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $canvas = $mw->Canvas()->pack();
+	my $line = $canvas->createLine(
+			# 線
+			10, 20, 170, 190,
+			-arrow => 'last',
+		);
+	my $arc = $canvas->createArc(
+			# 円弧
+			30, 15, 130, 110,
+		);
+	$canvas->delete( $line );	# 線アイテムだけが消え、円弧アイテムは残った。
+	MainLoop;
+}
+&widget();
+```
+また、ここの引数には、複数指定が可能になっているため、削除対象外の図形を指定しないように気をつける必要がある。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasitemorderdisplay"></a>
+##### 図形表示順序の変更
+図形を追加するたびにリストに追加される。  
+作成順に追加されるため、見た目の図形は、上に重ねていくように見える。  
+その順序を変更するめそっどがある。  
+
+様式：
+`$canvas->raise( tag/$itemId, tag/$itemIdの直後に移動 );`
+`$canvas->lower( tag/$itemId, tag/$itemIdの直前に移動 );`
+
+検証方法を思いつかないため、作業後回し。  
+それとは別に、今回のメソッドは、個別にキャンバス追加した図形のみであり、[スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)ウィジェットから生成した場合は使えない。  
+※**subwidget**からキャンバスへのリファレンス生成することにより、使えるようにはなる。  
+
+todo:
+色々検証する。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvaspostscript"></a>
+##### キャンバスのポストスクリプト出力
+キャンバスのコピーを作成するのに使用するメソッドだが、ファイルに出力させることもできる。  
+
+様式：
+`my $postscript = $canvas->postscript( 設定したいオプション名 => 設定値, );`  
+
+ファイル出力する場合は、
+`$canvas->postscript( -file => 'canvas.prn' );`
+を行う。  
+
+todo:
+オプションなどを調べる。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasexpansionshrink"></a>
+##### キャンバスの拡大縮小
+キャンバスそのものを小さくしたり、大きくしたりできる。  
+
+様式：
+`$canvas->scale( tag/$itemId, 原点x座標, 原点y座標, 拡大率x, 拡大率y );`
+
+基本の原点xy座標は(0, 0)にしたままがいい。  
+要は、
+`$canvas->scale( tag/$itemId, 0, 0, 拡大率x, 拡大率y );`
+として、拡大率xyを変更した方が良い。  
+
+気をつけることは、キャンバスを小さくした状態を忘れ、図形を配置したとき、その図形が異様な大きさになっている可能性があること。  
+そのため、図形を配置するときは、拡大率を考慮した状態で配置した方が良いだろう。  
+
+todo:
+参考プログラムを作成すること。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcanvasscanning"></a>
+##### 走査
+調べたが言葉の意味が分からない。  
+
+todo:
+実際にプログラムを作成して試した方が良いのだろう。  
+
+* 走査用メソッド  
+  * scanMark(x, y)  
+  * scanDragto(x, y)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormallistbox"></a>
+#### リストボックスウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Listbox.pod>  
+様式：
+`$mainWindow->Listbox( オプションなど )->packなど;`  
+
+多数の品目や項目などを一覧化した目録(1行に1品目(項目)を列挙)のこと。  
+1行もしくは複数を選択し、他の操作を行うことができる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "リストボックス(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '未選択';
+
+	# 以下、ウィジェット生成。
+		# リストボックス。
+	my $listbox = $mw->Listbox(
+				-height => 5,
+				-width => 10,
+				-background => 'white',
+			)->pack();
+	#
+	# 表示する項目定義。
+	my $strList = decode('utf8', '一覧化');
+	my @itemsList = ("リスト1", "List2", $strList, decode('utf8', "りすと三"), );
+	# リストボックスの項目を挿入。
+	foreach my $item (@itemsList) {
+		$listbox->insert('end', $item);
+	}
+
+	# ラベル(リストボックスへの入力文字列をボタン押下によりここに表示する)。
+	$output = decode('utf8', $output);
+	my $label = $mw->Label(
+			-textvariable => \$output,
+		)->pack();
+
+	# 選択イベントのバインド（単一選択）
+	my $fmt = decode('utf8', "選択項目: ");
+	$listbox->bind('<<ListboxSelect>>', sub {
+		# curselection()はインデックスの「リスト」として返る。
+		my ($index) = $listbox->curselection;
+		return unless defined $index;	# 未選択(解除)なら何もしない。
+		my $text = $listbox->get($index);
+		$output = $fmt . $text;	# 文字列追加。
+	});
+
+	MainLoop;
+	say "終了。";
+}
+&widget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormallistboxoption"></a>
+##### リストボックスウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * activeStyle  
+  * height  
+  * listVariable  
+  * selectMode  
+  * state  
+  * width  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltext"></a>
+#### テキストウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Text.pod>  
+様式：
+`$mainWindow->Text( オプションなど )->packなど;`  
+`my $text = $mainWindow->Scrolled('Text')->packなど;`  
+
+見映えの種類には、[ファイルセレクトウィジェット](#practicaluseTkwidgetscompendiumnormalfileselect)がある。  
+今回のウィジェットには、他のウィジェットを付けることもできる。  
+要は、テキスト表示のためのウィジェットだけに収まらず、予想以上に幅広い用途への応用力を持っている。  
+そして、[スクロールウィジェット](#practicaluseTkwidgetscompendiumnormalscrolled)との組み合わせにより、小さいウィンドウのまま大量の文字列を格納することができる(目的の場所に移動するにはスクロールが必要)。  
+スクロールウィジェットから生成したテキストウィジェットへの文字列挿入は、`$text->insert('end', '文字列');`などになる(**end**部分は任意の場所にできる)。  
+
+<a name="practicaluseTkwidgetscompendiumnormaltextsmallContents"></a>
+* 小さい目次。  
+  * [オプション](#practicaluseTkwidgetscompendiumnormaltextoption)  
+  * [インデックス](#practicaluseTkwidgetscompendiumnormaltextindex)  
+  * [テキストタグ](#practicaluseTkwidgetscompendiumnormaltexttag)  
+  * [テキストへの挿入](#practicaluseTkwidgetscompendiumnormaltextinsert)  
+  * [テキストからの削除](#practicaluseTkwidgetscompendiumnormaltextdelete)  
+  * [テキストからの取り出し](#practicaluseTkwidgetscompendiumnormaltextget)  
+  * [インデックス値の変換](#practicaluseTkwidgetscompendiumnormaltextindexconversion)  
+  * [インデックス値の比較](#practicaluseTkwidgetscompendiumnormaltextindexcomparison)  
+  * [インデックス値の比較](#practicaluseTkwidgetscompendiumnormaltextindexcomparison)  
+  * [インデックス箇所の表示](#practicaluseTkwidgetscompendiumnormaltextindexexpression)  
+  * [文字の大きさの取得](#practicaluseTkwidgetscompendiumnormaltextcharactersize)  
+  * [行情報の取得](#practicaluseTkwidgetscompendiumnormaltextrowinformation)  
+  * [テキストの検索](#practicaluseTkwidgetscompendiumnormaltextpatternsearch)  
+  * [スクロール](#practicaluseTkwidgetscompendiumnormaltextscroll)  
+  * [マーク](#practicaluseTkwidgetscompendiumnormaltextmarkseries)  
+  * [ウィジェットの埋め込み](#practicaluseTkwidgetscompendiumnormaltextembedded)  
+  * [内部デバッグフラグ](#practicaluseTkwidgetscompendiumnormaltextdebugflag)  
+
+* オプション一覧  
+  * 共通オプション一覧。  
+    * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
+      テキストへのフォント設定(テキストタグを用いない場合に適用される)。  
+    * wraplength
+      1行分の表示可能最大文字数の設定。  
+    * anchor
+      文字列の表示位置の指定設定。  
+    * justify
+      段落書式属性設定。  
+    * [padx](#practicaluseTkwidgetscompendiumnormalbuttonoptionpadx)  
+      テキストとウィジェット枠の左右に余白を設ける設定。  
+    * [pady](#practicaluseTkwidgetscompendiumnormalbuttonoptionpady)  
+      テキストとウィジェット枠の上下に余白を設ける設定。  
+    * text
+      通常のテキスト表示設定。  
+    * textvariable
+      再描画用テキスト表示設定。  
+    * underline
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * bitmap
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+    * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
+      ウィジェット枠の種類設定。  
+      デフォルト値sunken。  
+    * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
+      ウィジェット枠の太さ設定。  
+    * [cursor](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * [height](#practicaluseTkwidgetscompendiumnormalbuttonoptionheight)  
+      ウィジェットの高さ設定。  
+      デフォルト値24。  
+    * [width](#practicaluseTkwidgetscompendiumnormalbuttonoptionwidth)  
+      ウィジェットの幅設定(文字単位で決める)。  
+      デフォルト値80。  
+    * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
+      表示テキストの色設定。  
+    * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
+      テキストの背景色設定。  
+    * [highlightthickness](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightthickness)  
+      ウィジェット枠の強調表示用太さ設定。  
+      デフォルト値2。  
+    * [highlightcolor](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor)  
+      強調表示枠のフォーカス用色設定(フォーカス有り)。  
+    * [highlightbackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightbackground)  
+      強調表示枠の非フォーカス用色設定(フォーカス無し)。  
+    * activeforeground
+      マウスオーバー用文字色設定。  
+    * activebackground
+      マウスオーバー用背景色設定。  
+    * disabledforeground
+      ウィジェット無効時の表示テキスト色設定。  
+    * [state](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)  
+      反応状態の設定(操作可能かどうかを決める。不可の場合insertメソッドも利用不可)。  
+      デフォルト値normal。  
+    * [takefocus](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)  
+      フォーカス所持可否設定。  
+      デフォルト値undef。  
+  * exportselection  
+    選択文字列がウィンドウシステムのクリップボードに書き出す設定。  
+    デフォルト値1。  
+  * insertbackground  
+    入力カーソルの色設定。  
+  * insertborderwidth  
+    入力カーソル枠の太さ設定。  
+  * insertwidth  
+    入力カーソル幅の設定。  
+  * insertontime  
+    入力カーソル点滅時の点時間設定。  
+    デフォルト値600。  
+  * insertofftime  
+    入力カーソル点滅時の滅時間設定。  
+    デフォルト値300。  
+  * selectforeground  
+    選択テキストの色設定。  
+  * selectbackground  
+    選択テキストの背景色設定。  
+  * selectborderwidth  
+    選択テキスト枠の太さ設定。  
+  * setgrid  
+    テキストウィジェットのグリッド機能設定。  
+    デフォルト値0。  
+  * spacing1  
+    テキスト行の表示上の先頭行(折り返される前の部分)上部に追加する余白量設定。  
+    デフォルト値0。  
+    位置的に、spacing3と合わさった行間になる可能性が高く、その分、設定値より広がったように見えるだろう。  
+  * spacing2  
+    テキスト行の表示上の継続行(折り返された後の部分)上部に追加する余白量設定(行間)。  
+    デフォルト値0。  
+  * spacing3  
+    テキスト行の表示上の最終行(改行コードで終わっている行)上部に追加する余白量設定。  
+    デフォルト値0。  
+    位置的に、spacing1と合わさった行間になる可能性が高く、その分、設定値より広がったように見えるだろう。  
+  * tabs  
+    タブ位置のリスト設定。  
+    様式：`-tabs=>[2, "center"]`もしくは、`-tabs=>[qw(2, center)]`  
+    ※意味は、2ピクセルごとにタブを設定する。  
+    デフォルト値タブ位置は8文字だが、未定義とのこと・・・どういう意味？  
+    `$text->configure(-tabs=>[undef]);`にて、デフォルト値に戻せる。  
+  * wrap  
+    行の自動折り返し設定。  
+    デフォルト値char。  
+  * xscrollcommand  
+    水平方向(左右)のスクロール時に呼び出す関数ポインタ設定。  
+  * yscrollcommand  
+    垂直方向(上下)のスクロール時に呼び出す関数ポインタ設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextoption"></a>
+##### テキストウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindex"></a>
+##### テキストウィジェット-インデックス
+基本インデックスを元に、何文字分の前後・単語の先頭などを[修飾子](#practicaluseTkwidgetscompendiumnormaltextindexqualifier)の指定により、細かい位置取りができる。  
+基本インデックスとは、行数(**n**)と文字数(**m**)の2次元で指定する。  
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindexbaseindex"></a>
+* 基本インデックス値。  
+  * **n.m**
+    n行目のm番目の位置を示す。  
+    n：1始まり。  
+    m：0始まり。  
+  * **@x,y**
+    テキストウィジェット内のxy座標で示す位置にある文字を指す。  
+  * **end**
+    テキストの一番後の行の次の行の先頭を示すようだ。  
+  * **マーク名**
+    マーク名の次の位置を指す。  
+  * **タグ名.first**
+    タグ名の最初の文字の位置を指す。  
+  * **タグ名.last**
+    タグ名の最後の文字の次の位置を指す。  
+  * **$widget**
+    テキストウィジェットに埋め込まれた$widgetの位置を指す。  
+  * **$image**
+    テキストウィジェットに埋め込まれた$imageの位置を指す。  
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindexqualifier"></a>
+* 修飾子。  
+  todo: 実際に触ってみなければ理解できない。  
+  * **+|-**(オプション)
+    基本インデックスから行や文字の加減ができる。  
+  * linestart
+    当行の先頭文字を指し示す。  
+    例）`$text->insert('end linestart, 文字列);`
+    最終行の先頭に文字列を挿入する。  
+    例）`$text->insert('insert linestart, 文字列);`
+    先頭行の直前に文字列を挿入する。  
+  * lineend
+    当行の最後の文字を指す(通常は改行文字)。  
+    文字数が分からないときに便利に使える。  
+  * wordstart
+    基本インデックスが指す文字を含んでいる単語の先頭文字を指す。  
+  * wordend
+    基本インデックスが指す文字を含んでいる単語直後の文字を指す。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltexttag"></a>
+##### テキストウィジェット-テキストタグ
+タグの使い方は複数ある。  
+
+* タグ使用の用途
+  * テキストの特定部分に対して整形のための情報を与える。  
+  * ウィジェットのテキストに対してバインディングを与える。  
+  * テキストの選択部分を管理する。  
+
+その中でも**sel**と言う特別なタグが有り、これはユーザがテキスト部分を選択したときに、その部分に**sel**タグが付く。  
+
+* タグとともに使われるオプション一覧  
+  * ウィジェットへのテキスト表示設定。  
+    * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
+      テキストフォント設定。  
+    * [justify](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)  
+      テキスト位置設定。  
+      デフォルト値left。  
+    * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
+      テキストを下線にする設定。  
+  * ウィジェットの色設定。  
+    * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
+      テキストの色設定。  
+    * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
+      テキストの背景色設定。  
+  * ウィジェットの見映え設定。  
+    * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
+      ウィジェット枠の種類設定。  
+      デフォルト値flat。  
+    * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
+      テキスト枠の太さ設定。  
+      todo: 要検証(既存のとは違うだろう)。  
+  * 専用オプション？  
+    * fgstipple  
+      テキストのパターン設定。  
+      todo: 要調査。  
+    * bgstipple  
+      テキストの背景パターン設定(影など設定可能)。  
+      todo: 要調査。  
+    * lmargin1  
+      先頭段落行のウィンドウ左端からのインデント量の設定。  
+    * lmargin2  
+      2段落目以降のウィンドウ左端からのインデント量の設定(折り返し字下げのこと)。  
+    * rmargin  
+      テキストとウィジェット右端との間の余白量を設定。  
+    * wrap  
+      テキストの折り返し設定。  
+      デフォルト値char。  
+    * offset  
+      テキスト描画時のベースラインからの上下方向のオフセット設定。  
+    * overstrike  
+      値が真の場合に、テキストに横線が表示される(打ち消し線のこと？)。  
+      デフォルト値0。  
+    * spacing1  
+      テキスト行の表示上の先頭行(折り返される前の部分)上部に追加する余白量設定。  
+      デフォルト値0。  
+    * spacing2  
+      テキスト行の表示上の継続行(折り返された後の部分)上部に追加する余白量設定(行間)。  
+      デフォルト値0。  
+    * spacing3  
+      テキスト行の表示上の最終行(改行コードで終わっている行)上部に追加する余白量設定。  
+      デフォルト値0。  
+    * tabs  
+      タブ位置のリスト設定。  
+      ※同ウィジェット内で既出。  
+
+* メソッド一覧。  
+  * tagAdd  
+    テキストの選択用？  
+  * tagConfigure  
+    タグの生成。  
+  * tagCget  
+    特定オプション値の取得。  
+  * tagBind  
+    タグと組み合わせたバインディング用。  
+  * tagDelete  
+    タグ削除(紐付いた設定も全て消える)。  
+  * tagRemove  
+    特定のテキストからタグを外す(タグは消えない)。  
+  * tagRaise  
+    タグの優先度がもっとも高く扱われる。  
+  * tagLower  
+    タグの優先度がもっとも低く扱われる。  
+  * tagNames  
+    タグ名の取得。  
+  * tagRanges  
+    タグの適用箇所の特定。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextinsert"></a>
+##### テキストウィジェット-テキストへの挿入
+様式：
+`$text->insert(挿入場所, 挿入文字列, オプション, );`  
+
+* オプション一覧。  
+  * テキストに付加するタグ名。  
+  * もしくは、タグ名リスト。  
+  * など。  
+
+第2引数以降幾つでも追加可能だが、文字列とオプションを使う場合は常に対になっている必要がある。  
+
+存在しないタグを付けた場合、意味の無いことにはなるが、それでもタグ自体は付与されている。  
+有効にする場合は、tagConfigureで定義すること。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextdelete"></a>
+##### テキストウィジェット-テキストからの削除
+様式：
+`$text->delete( 削除開始場所, [削除終了場所], );`  
+
+削除場所の指定には、[インデックス](#practicaluseTkwidgetscompendiumnormaltextindex)を使う。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextget"></a>
+##### テキストウィジェット-テキストからの取り出し
+様式：
+`$string = $text->get( 取り出し開始位置, [取り出し終了位置], );`  
+
+※取り出し開始位置は、取り出し終了位置より小さい値を指定する必要がある。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindexconversion"></a>
+##### テキストウィジェット-インデックス値の変換
+様式：
+`$newvalue = $text->index( インデックス );`  
+戻り値：n行目のm番目の位置を戻す(n.m)。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindexcomparison"></a>
+##### テキストウィジェット-インデックス値の比較
+様式：
+`$text->compare( インデックス1, 演算子, インデックス2 );`  
+
+|演算子|意味|
+|------|----|
+|**<**|
+|**<=**|
+|**==**|
+|**>=**|
+|**!=**|
+
+条件が成立する場合は1を返す。  
+条件不成立の場合は0を返す。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextindexexpression"></a>
+##### テキストウィジェット-インデックス箇所の表示
+様式：
+`$text->see( インデックス );`  
+
+インデックスを含むテキスト部分をテキストウィジェットに表示させることができる。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextcharactersize"></a>
+##### テキストウィジェット-文字の大きさの取得
+様式：
+`my ( $x, $y, $w, $h ) = $text->bbox( インデックス );`  
+
+インデックスの位置にある文字を囲むボックス(バウンディングボックス)を表す4つの要素からなるリストを取得する。  
+**$x**・**$y**は、左上隅のx座標とy座標であり、**$w**・**$h**はボックスの幅と高さである。  
+また、バウンディングボックスは、表示されている文字のみを表すため、戻り(リスト)値もそれが反映された値になっている。  
+一部が隠れている部分も取得する場合は、[lineinfo](#practicaluseTkwidgetscompendiumnormaltextrowinformation)を使うこと。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextrowinformation"></a>
+##### テキストウィジェット-行情報の取得
+様式：
+`my ( $x, $y, $w, $h, $base) = $text->lineinfo( インデックス );`  
+
+行の領域を取得する。  
+
+* 取得内容は5種類。  
+  * 左上隅のx座標  
+  * 左上隅のy座標  
+  * 領域の幅  
+  * 領域の高さ  
+  * 行のベースラインの位置(y座標`$y`からの距離)  
+
+[bbox](#practicaluseTkwidgetscompendiumnormaltextcharactersize)と異なり、一部が隠れている文字も隠れていないことを前提で取得する。  
+しかし、全て隠れている場合は、空のリストが取得される。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextpatternsearch"></a>
+##### テキストウィジェット-テキストの検索
+様式：
+`my $index = $text->search( [強制パターン], パターン, インデックス, [ストップインデックス] );`  
+
+* 引数  
+  * 強制パターン  
+    `--`を指定することで、これ以降をパターンとし認識する。  
+    ※通常は、**-** で始まる場合、スイッチ扱いになる。  
+  * -forwards  
+    指定インデックスから順方向に検索する。  
+    デフォルトの挙動。  
+  * -backwards  
+    指定インデックスから逆順方向に検索する。  
+  * -exact  
+    テキストとパターンが完全一致する。  
+    デフォルトの挙動。  
+  * -regexp  
+    パターンを正規表現とする。  
+  * -nocase  
+    パターンとテキストを大小文字区別せずに検索する。  
+  * -count => リファレンス変数  
+    マッチした文字数がこの変数に代入される。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextscroll"></a>
+##### テキストウィジェット-スクロール
+[スクロールバー](#practicaluseTkwidgetscompendiumnormalscrolled)を付けることができる。  
+
+* スクロールバー  
+  * xview  
+    水平方向  
+  * yview  
+    垂直方向  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkseries"></a>
+##### テキストウィジェット-マーク
+テキストウィジェットの場所を参照する方法のひとつ。  
+
+* テキストの参照方法。  
+  * [インデックス](#practicaluseTkwidgetscompendiumnormaltextindex)※既出。  
+    文字を指す。  
+  * [テキストタグ](#practicaluseTkwidgetscompendiumnormaltexttag)※既出。  
+    特定の文字や文字列を指す。  
+    注：文字を削除した場合、それに紐付いたタグも消える。  
+  * マーク(今回の解説対象)。  
+
+マークを付けた後は、インデックスとして利用できる。  
+そして、文字の削除にかかわらず、場所に付けるのがマークになるため、そこに残る。  
+また、文字の左右のどちらを指し示すのかはグラビティによって決まる。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkgravity"></a>
+###### マーク-グラビティの設定と取得
+設定する場合は、左右のどちらかを指定する。  
+
+様式：
+`$text->markGravity( マーク名, 左右 );`  
+
+取得する場合は、左右の指定をしない。  
+
+* 左右名  
+  * 左  
+    left  
+  * 右  
+    right  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarknames"></a>
+###### マーク-マーク名の取得
+マーク一覧の取得には、**markNames**メソッドを使う。  
+
+様式：
+`my @names = $text->markNames();`  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkset"></a>
+###### マーク-生成
+マークの生成として、インデックスに紐付けるには、**markSet**メソッドを使う。  
+
+様式：
+`$text->markSet( マーク名, インデックス );`  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextmarkunset"></a>
+###### マーク-削除
+マークを削除し、インデックスとの紐付けも外すには、**markUnset**メソッドを使う。  
+
+様式：
+`$text->markUnset( マーク名, [マーク名, マーク名, ・・・, ] );`  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextembedded"></a>
+##### テキストウィジェット-ウィジェットの埋め込み
+宣言様式：
+`$widget = $text->Widget();`  
+利用様式(ウィジェットの中にウィジェットを作る)：
+`$text->windowCreate( インデックス, -window => $widget, オプション );`  
+
+windowCreateメソッドで埋め込んだウィジェット型の確認様式：
+`@types = $text->windowNames();`  
+
+windowCreateメソッドで埋め込んだウィジェットの設定値取得様式：
+`$value = $text->windowCget( インデックス, オプション );`  
+※当たり前だが、インデックスを知っておく必要がある。  
+
+windowCreateメソッドで埋め込んだウィジェットの設定値変更様式：
+`$text->windowConfigure( インデックス, オプション => 値, ・・・, );`  
+※オプションは、以下に限定されている(ウィジェットを直接変更する場合は`$widget->configure()`)。  
+
+* オプション一覧。  
+  ※先頭のハイフン記号省略。  
+  * align => 場所  
+    * 場所  
+      * baseline  
+      * bottom  
+      * center  
+      * top  
+  * padx => 方向  
+    x方向に対してウィジェットの周囲に余白を追加する。  
+  * pady => 方向  
+    y方向に対してウィジェットの周囲に余白を追加する。  
+  * stretch => 0 | 1  
+    真の場合：ウィジェットは行の高さを一致するように上下方向に伸ばされる。  
+  * window => $widget  
+    ウィジェットのリファレンスを指定する。  
+
+todo:
+見やすくしたい。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltextdebugflag"></a>
+##### テキストウィジェット-内部デバッグフラグ
+様式：
+`$text->debug( フラグ );`  
+
+* フラグ  
+  * 真の場合  
+    テキストウィジェットのB-treeコードに対して内部的な一貫性検査が行われる。  
+  * 偽の場合  
+    検査は実行されない。  
+  * フラグ無し。  
+    検査する場合の戻り値：**on**  
+    検査しない場合の戻り値：**off**  
+
+scanDragtoメソッドで利用するためのx座標とy座標の開始位置設定様式：
+`$text->scanMark( x, y );`  
+
+scanMarkメソッドでx座標とy座標の開始位置が設定されてからの終了位置取得様式：
+`$text->scanDragto( x, y );`  
+
+scanMarkメソッドからscanDragtoメソッドまでの座標間距離が10倍されてスクロールされる。  
+
+todo:
+全体的に意味が分からない。  
+調べ直すこと。  
+
+[小目次に戻る](#practicaluseTkwidgetscompendiumnormaltextsmallContents)。  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalscale"></a>
+#### スケールウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Scale.pod>  
+様式：
+`$mainWindow->Scale( オプションなど )->packなど;`  
+
+ユーザによるスライダ移動を行うことで任意の数字を設定することができる。  
+そして、この数字を元にウィジェットなどに反映する。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title("スケール(usePack)");
+
+	# 以下、ウィジェット生成。
+	my $scale = 'スケール';
+	my $label = $mw->Label(	←☆スケールを動かすたびにここに値が表示される。
+			-textvariable => \$scale,
+		)->pack();
+	my $scale = $mw->Scale(
+			-variable => \$scale,
+		)->pack();
+
+	MainLoop;
+}
+&widget();
+```
+変更途中にも関係なく、値を取得する挙動になるため、扱いには気をつけること。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalscaleoption"></a>
+##### スケールウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width  
+      スライダ幅をスクリーンのピクセル数で指定する。  
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state  
+      反応設定。  
+      **'normal'**・**'active'**・**'disable'**のいずれかの状態に設定する。  
+    * takefocus
+  * label  
+    スケールラベルの文字列を指定する。  
+  * orient  
+    スケールの向きを指定する。  
+    **'horizontal'**(水平)・**'vertical'**(垂直)。  
+  * digits  
+    目盛りに表示される数字の有効桁数を指定する。  
+  * from  
+    スケールの始点を実数で指定する。  
+  * to  
+    スケールの終点を実数で指定する。  
+  * sliderlenght  
+    スライダの長さをスクリーンのピクセル数で指定する。  
+  * bigincrement  
+    大きくずらすときのズレ量をスケールの目盛り単位で指定する。  
+  * length  
+    スケールの長さをスクリーンのピクセル数で指定する。  
+  * resolution  
+    スケールをスライドするときのズレ精度を実数で指定する。  
+  * showvalue  
+    スケールの値を表示するか指定する。  
+  * tickinterval  
+    スケールの目盛り間隔を実数で指定する。  
+  * variable  
+    スケールの値を格納する変数を設定する。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalframe"></a>
+#### フレームウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Frame.pod>  
+様式：
+`$mainWindow->Frame( オプションなど )->packなど;`  
+
+ウィジェットの説明。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalframeoption"></a>
+##### フレームウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmessage"></a>
+#### メッセージウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Message.pod>  
+[様式](https://metacpan.org/dist/Tk/view/pod/Message.pod)：
+`$mainWindow->Message( オプションなど )->packなど;`  
+
+[ラベル](#practicaluseTkwidgetscompendiumnormallabel)は、1行表示に特化したウィジェットだった。  
+複数行に渡る場合を想定した作りになっていないため、改行には **\n** 記号を用いる必要があった。  
+
+今回のウィジェットでは、通常の文章をそのままウィジェットに表示させることができる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "メッセージ(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $message = $mw->Message(
+			-text => decode('utf8', 'テストメッセージ。'),
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmessageoption"></a>
+##### メッセージウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+      段落書式属性設定。  
+    * padx
+    * pady
+    * text
+      必須？  
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+      文字単位での幅設定  
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
+  * aspect  
+    文字列表示の高さに対する幅の比率を100倍した正整数で指定する。  
+
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmessagebox"></a>
+#### メッセージボックスウィジェット
+<https://metacpan.org/dist/Tk/view/pod/messageBox.pod>  
+様式：
+`$mainWindow->messageBox( オプションなど )->packなど;`  
+
+[メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)ウィジェットとは全く別ものと思えるほど価値観の異なったウィジェットになっている。  
+今回のは、複数のボタンからユーザに選ばせる、もしくは注意喚起に近しい促しのために用いる。  
+そのため、機能はだいぶ制限されており、ボタンに表示する文字列も選択肢が限られている。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "メッセージボックス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub {
+				my $box = $mw->messageBox(
+						-title => decode('utf8', '選択'),	# ダイアログのタイトル。
+						-type => 'OkCancel',	# 2種類のボタン(Ok・Cancel)。
+						-message => decode('utf8', 'ボタン押下でウィンドウ終了。'),
+						-icon => 'hourglass',
+						-default => 'cancel',	# 標準選択(先頭小文字で反応した)。
+					);
+				if('Ok' eq $box){
+					say "$box：終了";
+					exit;	# ウィンドウ終了。
+				} elsif( 'Cancel' eq $box ) {
+					say "$box：終わり";
+					$mw->destroy;	# ウィンドウ終了。
+				} else{	# その他のボタン押下。
+					say $box;
+				}
+			},
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalmessageboxoption"></a>
+##### メッセージボックスウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    現時点では、使えないと思われるオプションも含んでいる。  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+      オプション名が変わり、**icon**になる(変更理由は、組み込みのみに限定されているため)。  
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
+  * title  
+    ダイアログのウィンドウタイトル設定。  
+  * type  
+    表示可能ボタンへの文字列指定設定。  
+  * message  
+    ダイアログのメッセージ部分のテキスト表示設定。  
+  * icon  
+    Tkへの[**組み込み**ビットマップ](#practicaluseTkwidgetscompendiumnormalbuttonoptionbitmap)表示設定。  
+  * default  
+    標準でフォーカスするボタンの設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaldialog"></a>
+#### ダイアログウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Dialog.pod>  
+様式：
+`$mainWindow->Dialog( オプションなど );`  
+
+メッセージボックスウィジェットに類似している。  
+そして、違いは、今回ボタンに表示する文字列やビットマップを任意に設定できるところ(今回、その例はない)。  
+
+ボタンへの表示文字列は無名配列を使う。  
+例）
+`-buttons => ['許諾', '拒絶', ],`  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::Dialog;	←☆今回これを呼び出す必要があるのは、なぜ？
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "ダイアログ(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub {
+				my $ret = $mw->Dialog(	←☆ダイアログウィジェット。
+						-title => decode('utf8', '選択'),	# ダイアログのタイトル。
+						-text => decode('utf8', 'どれを選ぶ？'),	# ダイアログのメッセージ部分。
+						-buttons => [qw(Y N M O end)],	# ボタン(今回5個分)
+					);
+				$ret = $ret->Show;
+				if('Y' eq $ret){	# Yボタン押下の処理。
+					say "$ret：終了";
+					exit;
+				} elsif( 'end' eq $ret ) {	# endボタン押下の処理。
+					say "$ret：終わり";
+					$mw->destroy;
+				} else{	# その他のボタン押下。
+					say $ret;
+				}
+			},
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaldialogoption"></a>
+##### ダイアログウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+      ダイアログのメッセージ部分のテキスト表示設定。  
+    * textvariable
+    * underline
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
+  * title  
+    ダイアログのウィンドウタイトル設定。  
+  * buttons  
+    ボタンに表示する文字列設定(無名配列リファレンスを用いること)。  
+  * default\_button  
+    標準でフォーカスするボタンの設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaldialogbox"></a>
+#### ダイアログボックス
+<https://metacpan.org/dist/Tk/view/pod/DialogBox.pod>  
+様式：
+`my $box = $mainWindow->DialogBox( ダイアログボックスのオプション );`  
+`my $widget = $box->add(ウィジェット, 第1引数に指定したウィジェットのオプション );`  
+`$box->Show();`  
+
+[ダイアログ](#practicaluseTkwidgetscompendiumnormaldialog)の上位版が今回のウィジェットになる。  
+今回のは、ダイアログウィジェットに比べ、メッセージ部分に任意のウィジェットを追加できるため、応用範囲が広く、複雑なことをしたいときに使うウィジェットになるだろう。  
+他にも[メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)・[メッセージボックス](#practicaluseTkwidgetscompendiumnormalmessagebox)に比べても自由度が高い。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::Dialog;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "ダイアログボックス(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub {
+				my $box = $mw->DialogBox(
+						-title => decode('utf8', '選択'),	# ダイアログのタイトル。
+						-buttons => [qw(Y N M O end)],	# ボタン(今回5個分)
+						-default_button => 'O',	# デフォルトボタンの設定。
+					);
+				my $addbox = $box->add('Label',	←☆ここでウィジェット追加することにより、拡張性の高さを証明できる結果を出せる。
+						-text => decode('utf8', 'ダイアログボックスウィジェットにラベルを付けて、そこに表示している。'),
+						-foreground => 'blue',
+					)->pack();
+				my $ret = $box->Show;	←☆これがなければ、ダイアログボックスウィジェットを表示させることが出来ない。
+				if('Y' eq $ret){	# Yボタン押下の処理。
+					say "$ret：終了";
+					exit;	# ウィンドウ終了。
+				} elsif( 'end' eq $ret ) {	# endボタン押下の処理。
+					say "$ret：終わり";
+					$mw->destroy;	# ウィンドウ終了。
+				} else{	# その他のボタン押下。
+					say $ret;
+				}
+			},
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+ダイアログウィジェットとほぼ変わらない。  
+しかし、メッセージ部分がないため、今のままでは何もメッセージを出さずにボタンだけがある状態で、使い物にならない(ダイアログウィジェットより劣る)。  
+
+* メソッド  
+  * add  
+    ダイアログボックスに付与するウィジェットを第1引数に指定し、第2引数以降にそのウィジェットのオプションを付ける。  
+  * Show  
+    ダイアログボックスウィジェットを表示する(戻り値として選択したボタンの文字列が返る)。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaldialogboxoption"></a>
+##### ダイアログボックス-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+      項目なし。  
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
+  * title  
+    ダイアログのウィンドウタイトル設定。  
+  * buttons  
+    ボタンに表示する文字列設定(無名配列リファレンスを用いること)。  
+  * default\_button  
+    標準でフォーカスするボタンの設定。  
+  * cancel\_button  
+  * focus  
+  * showcommand  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaladjuster"></a>
+#### アジャスタウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Adjuster.pod>  
+前提：`use Tk::Adjuster;`  
+様式：
+`my $adjuster = $mainWindow->Adjuster( オプションなど );`  
+`$adjuster->packAfter(ウィジェット, オプションなど );`  
+※packジオメトリマネージャは使わず、**packAfter**を使う(Grid・Placeの場合はどうなるのだろう)。  
+
+packされたウィジェットの大きさをユーザが任意に変更可能にするためのウィジェットになる。  
+
+プログラム例を提示できない。  
+予想に反した挙動をしてしまう。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaladjusteroption"></a>
+##### アジャスタウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalballoon"></a>
+#### バルーンウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Balloon.pod>  
+様式：
+`$balloon = $mainWindow->Balloon( オプションなど );`  
+`$balloon->attach(ウィジェット, オプションなど );`  
+`$balloon->detach( ウィジェット );`  
+
+ウィジェットにマウスオーバした場合、文字列をポップアップさせるウィジェットになる。  
+また、ポップアップさせる先をラベルなどに変更も可能。  
+もしくは、今回のウィジェットを使わず、**$mainWindow**の**overrideredirect**と**after**メソッドの応用でも代用できる(そこまでする必要があるとは思えないが)。  
+
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::Balloon;	←☆ダイアログウィジェット同様に、今回のウィジェットでも個別呼び出しが必要。
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "ダイアログ(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub {
+					$mw->destroy;
+				},
+		)->pack();
+	my $balloon = $mw->Balloon();	←☆バルーン生成。
+	$balloon->attach( $button,	←☆終了ボタンに紐付けている。
+					-balloonmsg => decode('utf8', 'バルーン'),
+				);
+	MainLoop;
+}
+&widget();
+```
+
+* メソッド一覧。  
+  * attach  
+    バルーンウィジェットを利用するウィジェット指定。  
+    以下、オプション一覧。  
+    * statusmsg  
+      メッセージ表示文字列設定。  
+    * balloonmsg  
+      バルーン表示文字列設定。  
+    * msg  
+      メッセージ及びバルーンへの共通文字列設定。  
+  * detach  
+    バルーンウィジェットの適用解除。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalballoonoption"></a>
+##### バルーンウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
+  * initwait  
+    ポップアップ表示までの待機時間設定。  
+    デフォルト値350ミリ秒(1ミリ秒==1秒の1000分の1(0.001秒))。  
+  * state  
+    バルーンの表示方法設定。  
+    デフォルト値both。  
+  * statusbar  
+    メッセージの表示先ウィジェット設定。  
+  * balloonposition  
+    バルーンの表示位置設定。  
+    デフォルト値widget。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbrowseentry"></a>
+#### ブラウズエントリウィジェット
+<https://metacpan.org/dist/Tk/view/pod/BrowseEntry.pod>  
+様式：
+`$mainWindow->BrowseEntry(-label => ラベル内容, -variable => 変数ポインタ, オプションなど )->packなど;`  
+
+[エントリ](#practicaluseTkwidgetscompendiumnormalentry)ウィジェットの読み取り専用テキストボックス機能のように1行表示だが、矢印ボタンから一覧表示から選択できる。  
+※もしかしたらエントリウィジェットのように入力可能にできるのかもしれない。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::BrowseEntry;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "ブラウズエントリウィジェット(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '未選択';
+
+	# 端末利用可能なフォント群取得。
+	my @fontFamilies = sort($mw->fontFamilies);
+	my $fontName = $fontFamilies[0];
+
+	# 以下、ウィジェット生成。
+		# ブラウズエントリ。
+	my $browseEntry = $mw->BrowseEntry(
+				-label => "Font ",
+				-variable => \$fontName,
+				-choices => \@fontFamilies,
+				-browsecmd => \&PrintFont,
+			)->pack(
+					-side => 'top',
+					-fill => 'x',
+				);
+
+	# ラベル(リストボックスへの入力文字列をボタン押下によりここに表示する)。
+	$output = decode('utf8', $output);
+	my $label = $mw->Label(
+			-textvariable => \$output,
+		)->pack();
+
+	MainLoop;
+	say "終了。";
+
+	sub PrintFont {
+		print "${fontName}選択。";
+		$output = "${fontName}";
+	}
+}
+&widget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalbrowseentryoption"></a>
+##### ブラウズエントリウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * arrowimage  
+  * autolimitheight  
+  * autolistwidth  
+  * browsecmd  
+  * browse2cmd  
+  * buttontakefocus  
+  * choices  
+  * colorstate  
+  * listcmd  
+  * listheight  
+  * listwidth  
+  * state  
+  * style  
+  * variable  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcoloreditor"></a>
+#### カラーエディタウィジェット
+<https://metacpan.org/dist/Tk/view/pod/ColorEditor.pod>  
+様式：
+`$mainWindow->ColorEditor(-title => タイトル, -cursor => カーソルリスト, オプションなど )->packなど;`  
+
+* 色付けの対象となるTkウィジェットのリストを指定して、以下の設定及び変更などを行うことができます。  
+  * メニュー項目やセパレータの追加・削除による色属性メニューの変更  
+  * ステータスウィンドウの表示・非表示の切り替え  
+  * 色設定対象ウィジェットのリストの変更  
+  * さらには独自の色設定用コールバックの指定  
+
+※実際に使用する際には、Showメソッドを呼び出す。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::ColorEditor;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "カラーエディタウィジェット(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '空';
+
+	# 現在の色を表示するラベル(編集対象の1つ)。
+	my $output = decode('utf8', '空');
+	my $label = $mw->Label(
+				-textvariable => \$output,
+				-anchor => 'w',
+				-relief => 'groove',
+			)->pack(
+					-fill => 'x',
+					-padx => 5,
+					-pady => 5,
+				);
+
+	# 先に宣言だけ行い、その後で代入する。
+	my $button;
+
+	# 以下、ウィジェット生成。
+		# カラーエディタウィジェット。
+	$button = $mw->Button(
+				-text => decode('utf8', '色編集'),
+				-command => sub {
+					my $editor = $mw->ColorEditor(	←☆生成。
+								-widgets => [$mw, $label, $button,],
+							);
+					$editor->Show;	# 非モーダル表示。
+				},
+			)->pack();
+
+	MainLoop;
+	say "終了。";
+}
+&widget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcoloreditoroption"></a>
+##### カラーエディタウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * 以下利用可能か不明。  
+    * command  
+    * widgets  
+    * display_status  
+    * add_menu_item  
+    * delete_menu_item  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalfileselect"></a>
+#### ファイルセレクトウィジェット
+<https://metacpan.org/dist/Tk/view/pod/FileSelect.pod>  
+前提：`use Tk::FileSelect;`  
+様式：
+`my $fileselect = $mainWindow->FileSelect( -directory => ディレクトリ );`  
+`$file = $fileselect->Show;`  
+
+[テキストウィジェット](#practicaluseTkwidgetscompendiumnormaltext)の**getOpenFile**・**getSaveFile**と同じ機能だが、見た目が異なる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+use Tk::FileSelect;
+use Cwd;
+
+sub widget() {
+	my $currentDir = getcwd();
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "ファイルセレクト(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $filename = decode('utf8', '選択ファイル名');
+	my $label = $mw->Label(
+			-textvariable => \$filename,
+		)->pack();
+	my $fileselect = $mw->FileSelect(
+			-directory => $currentDir,	# カレントディレクトリを指定。
+		);
+	$filename = $fileselect->Show();	# 選んだファイルのPathとファイル名を上記ラベルに表示する(今のままでは多バイト文字が文字化けする)。
+
+	MainLoop;
+}
+&widget();
+```
+
+* メソッド一覧。  
+  * Show  
+    選択したディレクトリを画面に出す。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalfileselectoption"></a>
+##### ファイルセレクトウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * directory  
+    開きたいディレクトリを指定する。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalhierarchicalstructure"></a>
+#### 階層構造ウィジェット
+ウィジェットの説明。  
+
+* 種類  
+  * [列リストツリー](#practicaluseTkwidgetscompendiumnormalhierarchicalstructure_HListpod)  
+    様式：`$mainWindow->HList( オプションなど )->packなど;`  
+    <https://metacpan.org/dist/Tk/view/pod/HList.pod>  
+  * ツリー  
+    様式：`$mainWindow->Tree( オプションなど )->packなど;`  
+    <https://metacpan.org/dist/Tk/view/pod/Tree.pod>  
+  * ディレクトリツリー  
+    様式：`$mainWindow->DirTree( オプションなど )->packなど;`  
+    <https://metacpan.org/dist/Tk/view/pod/DirTree.pod>  
+
+<a name="practicaluseTkwidgetscompendiumnormalhierarchicalstructure_HListpod"></a>
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::HList;	# 明示的にロードしておくのが無難。
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "HListウィジェット(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '空';
+
+	# 選択結果を表示するラベル。
+	my $output = decode('utf8', '空');
+	my $label = $mw->Label(
+				-textvariable => \$output,
+				-anchor => 'w',
+			)->pack(-fill => 'x');
+
+	# 以下、ウィジェット生成。
+		# HList(2列構成でヘッダー付き)。
+	my $hlist = $mw->HList(
+				-columns => 2,		# 列数。
+				-header => 1,		# ヘッダーを表示。
+				-width => 40,
+				-height => 8,
+				-background => 'white',
+				-selectmode => 'single',	# 単一選択。
+			)->pack(
+					-fill => 'both',
+					-expand => 1,
+				);
+
+	# ヘッダー部(行番号-1を指定する決まり。0行目ではなく「header」)。
+	$hlist->headerCreate(0,
+				-itemtype => 'text',
+				-text => decode('utf8', "名前"),
+			);
+	$hlist->headerCreate(1,
+				-itemtype => 'text',
+				-text => decode('utf8', "分類"),
+			);
+
+	# データ(項目定義)。
+	my @rows = (
+		[ 'item1', 'ラリー・ウォール', '人物' ],
+		[ 'item2', '東京',   '場所' ],
+		[ 'item3', 'Perl',   '言語' ],
+		[ 'item4', '猫',     '動物' ],
+	);
+	# 行の追加。第1引数の文字列が「エントリーパス」(行の識別名)になる。
+	foreach my $row (@rows) {
+		my ($path, $col0, $col1) = @$row;
+		$hlist->add($path);	# 行を追加してパスを登録。
+		$hlist->itemCreate($path, 0,
+				-itemtype => 'text',
+				-text => decode('utf8', $col0),
+			);
+		$hlist->itemCreate($path, 1,
+				-itemtype => 'text',
+				-text => decode('utf8', $col1),
+			);
+	}
+
+	# 選択イベント(リストボックスと同じく<<選択時の仮想イベント>>)。
+	#	HListの場合は<<selectYndlListboxSelect相当>>(正確にはbelowを参照)。
+	$hlist->bind('<Double-1>', sub {
+			# infoSelectionは選択中のパスのリストを返す。
+			my ($path) = $hlist->infoSelection;
+			return unless defined $path;
+			# 各セルの文字列はitemCgetで取り出す。
+			my $name = $hlist->itemCget($path, 0, '-text');
+			my $cat  = $hlist->itemCget($path, 1, '-text');
+			$output = decode('utf8', "選択: ") . $name . " / " . $cat;
+		});
+
+	# 削除ボタン(選択行を削除する例)。
+	my $delButton = $mw->Button(
+				-text => decode('utf8', '選択行を削除'),
+				-command => sub {
+					my ($path) = $hlist->infoSelection;
+					return unless defined $path;
+					$hlist->delete('entry', $path);	# パス指定で削除。
+					$output = decode('utf8', "削除: ") . $path;
+				},
+			)->pack();
+
+	MainLoop;
+	say "終了。";
+}
+&widget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalhierarchicalstructureoption"></a>
+##### 階層構造ウィジェット-オプション
+
+* 種類  
+  * [列リストツリー](#practicaluseTkwidgetscompendiumnormalhierarchicalstructureoption_HListpod)  
+  * ツリー  
+  * ディレクトリツリー  
+
+<a name="practicaluseTkwidgetscompendiumnormalhierarchicalstructureoption_HListpod"></a>
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * browsecmd  
+  * columns  
+  * command  
+  * drawBranch  
+  * foreground  
+  * gap  
+  * header  
+  * height  
+  * indent  
+  * indicator  
+  * indicatorCmd  
+  * itemType  
+  * padX  
+  * padY  
+  * selectBackground  
+  * selectBorderWidth  
+  * selectForeground  
+  * selectMode  
+  * sizeCmd  
+  * separator  
+  * width  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormallabframe"></a>
+#### 枠フレームウィジェット
+<https://metacpan.org/dist/Tk/view/pod/LabFrame.pod>  
+様式：
+`$mainWindow->LabFrame( オプションなど )->packなど;`  
+
+フレームウィジェットにラベルと枠を追加したウィジェットになる。  
+とりあえず、適切な名前が欲しい。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "ラベルフレーム(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $lf = $mw->LabFrame(
+			-label => decode('utf8', '枠フレーム。'),
+			-labelside => 'bottom',
+		)->pack();
+	$lf->Button(	←☆今回のウィジェットの中にボタンを配置している。
+			-textvariable => \$text,
+			-command => sub { $mw->destroy },
+		)->pack();
+
+	MainLoop;
+}
+&widget();
+```
+今回**use**で読み込むものは無かった。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormallabframeoption"></a>
+##### フレームラベル](https://metacpan.org/dist/Tk/view/pod/LabFrame.pod)ウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground
+    * state
+    * takefocus
+  * label  
+    フレームに表示する文字列設定。  
+  * labelside  
+    フレームに表示する文字列の配置設定。
+
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalnotebook"></a>
+#### ノートブックウィジェット
+<https://metacpan.org/dist/Tk/view/pod/NoteBook.pod>  
+前提：`use Tk::NoteBook`  
+様式：
+`$mainWindow->NoteBook( オプションなど )->packなど;`  
+
+タブ付きテキストエディタを構築できるウィジェットになる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+use Tk::NoteBook;
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "ノートブック(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $text = decode('utf8', '終了');
+	my $button = $mw->Button(
+			-textvariable => \$text,
+			-command => sub { $mw->destroy; },
+		)->pack();
+	my $note = $mw->NoteBook(
+		)->pack(
+				-expand => 1,		# 空き領域まで広げる。
+				-fill => 'both',	# x,y方向に広げる。
+			);
+	my $tab1 = $note->add(
+			'tabA',	# ここの名前がかぶることは許されない(タブ識別名)。
+			-label => decode('utf8', 'タブ1'),	# タブ名。
+		);
+	$tab1->Button(
+			-text => decode('utf8', 'ラベル表示A'),
+			-activeforeground => 'blue',
+			-command => sub { exit },
+		)->pack();
+	my $tab2 = $note->add(
+			'tabB',	# ここの名前がかぶることは許されない(タブ識別名)。
+			-label => decode('utf8', 'タブ2'),	# タブ名。
+		);
+	$tab2->Label(
+			-text => decode('utf8', 'ラベル表示B'),
+		)->pack();
+	MainLoop;
+}
+&widget();
+```
+
+* メソッド一覧。  
+  * add  
+    ノートブックにページ追加。  
+    戻り値：リファレンス。  
+    * オプション一覧。  
+      * anchor  
+      * bitmap  
+      * image  
+      * label  
+      * justify  
+      * createcmd  
+      * raisecmd  
+      * state  
+      * underline  
+      * wraplength  
+  * delete  
+    指定ページの削除。  
+  * pagecget  
+    指定ページのオプション設定取得。  
+  * pageconfigure  
+    指定ページのオプション設定。  
+  * raise  
+    指定ページの表示。  
+  * raised  
+    表示ページのリファレンスを取得。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalnotebookoption"></a>
+##### ノートブックウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font  
+      ウィジェットへの表示文字列フォント設定。  
+    * wraplength
+    * anchor
+    * justify
+    * padx
+    * pady
+    * text
+    * textvariable
+    * underline
+    * image
+    * bitmap
+    * relief
+    * borderwidth
+    * cursor
+    * height
+    * width
+    * foreground
+    * background
+    * highlightthickness
+    * highlightcolor
+    * highlightbackground
+    * activeforeground
+    * activebackground
+    * disabledforeground  
+      ウィジェット無効時の表示テキスト色設定。  
+    * state
+    * takefocus
+  * dynamicgeometry  
+    false：ノートブックの大きさは一番大きいのに合わせて固定される。  
+    true：ウィジェットの大きさに合わせてノートブックの大きさが変化する。  
+  * ipadx  
+    ノートブックのページとウィジェットの間のx方向への余白を指定する。  
+  * ipady  
+    ノートブックのページとウィジェットの間のy方向への余白を指定する。  
+  * backpagecolor  
+  * focuscolor  
+  * inactivebackground  
+  * tabpadx  
+  * tabpady  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalrotext"></a>
+#### 読み専用テキストウィジェット
+<https://metacpan.org/dist/Tk/view/pod/ROText.pod>  
+前提：`use Tk::ROText;`  
+様式：
+`$mainWindow->ROText( オプションなど )->packなど;`  
+
+編集できない以外は、[テキスト](#practicaluseTkwidgetscompendiumnormaltext)ウィジェットと同じ。  
+悪く言えば、[メッセージ](#practicaluseTkwidgetscompendiumnormalmessage)ウィジェットの上位版かな。  
+
+* オプション一覧  
+  * 共通オプション。  
+    * font
+      ウィジェットへの表示文字列フォント設定。  
+    * wraplength
+      1行分の表示可能最大文字数の設定。  
+    * anchor
+      文字列の表示位置の指定設定。  
+    * justify
+      段落書式属性設定。  
+    * padx
+      ウィジェット内の左右に余白を設ける設定。  
+    * pady
+      ウィジェット内の上下に余白を設ける設定。  
+    * text
+      通常のテキスト表示設定。  
+    * textvariable
+      再描画用テキスト表示設定。  
+    * underline
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * bitmap
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+    * relief
+      ウィジェット枠の種類設定。  
+    * borderwidth
+      ウィジェット枠の太さ設定。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での高さ設定  
+    * width
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
+    * foreground
+      表示テキストの色設定。  
+    * background
+      ウィジェットの背景色設定。  
+    * highlightthickness
+      ウィジェット枠の強調表示用太さ設定。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
+    * activeforeground
+      マウスオーバー用文字色設定。  
+    * activebackground
+      マウスオーバー用背景色設定。  
+    * disabledforeground
+      ウィジェット無効時の表示テキスト色設定。  
+    * state
+      反応状態の設定(押下可能かどうかを決める)。  
+    * takefocus
+      フォーカス所持可否設定。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::ROText;
+use Cwd;
+use utf8;	←☆扱いが難しい。
+
+sub widget() {
+	my $currentDir = getcwd();
+	my $mw = MainWindow->new();
+	$mw->title("読み取り専用テキスト(usePack)");
+
+	# 以下、ウィジェット生成。
+	my @files = glob "$currentDir/*md";
+	my $readonly = $mw->ROText(	←☆読み取り専用テキストウィジェット。
+		)->pack(
+				-fill => 'both', # x,y方向に広げる。
+				-expand => 1,    # 空き領域まで広げる。
+			);
+	open my $filefh, '<:utf8', $files[0] or die "$files[0]のファイルオープン失敗($!)";
+	while( <$filefh> ) {
+		chomp;
+		$readonly->insert('end', $_ . "\n");	←☆今回のウィジェットに文字列を末尾から押し込む。
+	}
+	close $filefh;
+
+	MainLoop;
+}
+&widget();
+```
+どうしても文字化けするのを何とかしたい。  
+そもそもawkやsedより優れたプログラム言語を目指しているはずなのに、多バイト文化圏への対応が後付けなのが困る。  
+todo:
+[utf8プラグマ](https://perldoc.jp/docs/perl/5.8.1/utf8.pod)を調べる。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalrotextoption"></a>
+##### 読み専用テキストウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltable"></a>
+#### テーブルウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Table.pod>  
+様式：
+`$mainWindow->Table( オプションなど )->packなど;`  
+
+2次元の表形式で文字列やウィジェットを表示できる。  
+状況に応じてスクロールバーを付けられる。  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Tk::Table;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new;
+	$mw->title(decode('utf8', "テーブルウィジェット(usePack)"));
+	my $textButton = decode('utf8', '抜き出し');
+	my $output = '空';
+
+	# 以下、ウィジェット生成。
+		# テーブルウィジェット。
+	my $table = $mw->Table(
+				-rows => 10,
+				-columns => 5,
+				-scrollbars => 'se',
+				-fixedrows => 1,
+				-fixedcolumns => 1,
+				-takefocus => 1,
+			)->pack(
+				-side => 'top',
+				-fill => 'both',
+				-expand => 'yes',
+				);
+	my $msg = "";
+	my $rel = "";
+	for my $yy ( 0 .. 19 ) {
+		for my $xx ( 0 .. 19 ) {
+			my $cells = "cell$xx$yy";
+			if($xx == 0) {
+				$msg = "R$yy";
+				$rel = "raised";
+			}
+			elsif(($yy == 0) and ($xx > 0)) {
+				$msg = "C$xx";
+				$rel = "raised";
+			}
+			else {
+				$msg = "($xx, $yy)";
+				$rel = "flat";
+			}
+			my $btn = $table->Button(
+				-text    => $msg,
+				-relief  => $rel,
+				-command => [ sub {
+									my ( $text ) = @_;	# Tkがクリック時に引数を渡す。
+									$output = $text;
+								},
+								$msg,
+							],
+			);
+			$table->put( $yy, $xx, $btn, );
+		}
+	}
+
+		# ラベル(エントリへの入力文字列をボタン押下によりここに表示する)。
+	$output = decode('utf8', $output);
+	my $label = $mw->Label(
+			-textvariable => \$output,
+		)->pack();
+
+	MainLoop;
+	say "終了。";
+}
+&widget();
+```
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltableoption"></a>
+##### テーブルウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltiler"></a>
+#### タイルフレームロールウィジェット
+<https://metacpan.org/dist/Tk/view/pod/Tiler.pod>  
+様式：
+`my $tiles = $mainWindow->Scrolled('Tiler', -columns => 列数, -rows => 行数 )->packなど;`  
+`$tiles->Manage(ウィジェットを多数備えた配列を指定する);`  
+
+基本的には、今回のウィジェットをウィンドウの大きさに合わせた方が使いやすいように思う。  
+その理由は、列と行を指定した場合、起動時にのみ適用するだけで、ウィンドウに大きさを合わせることにより、その列と行が都度変化する。  
+固定したい場合は、ウィンドウの大きさに追随しないため、列と行の指定が意味のある物になる。  
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * columns  
+    Manageメソッドに指定するウィジェットの配置列数を指定する。  
+  * rows  
+    Manageメソッドに指定するウィジェットの配置行数を指定する。  
+
+* メソッド名  
+  * Manage(引数1, 引数2, ・・・)  
+    引数に渡されたウィジェットを行の左から順に列配置し、表示可能限界に到達次第、次の行に移動する。  
+    表示順）**-columns => 3, -rows => 2**  
+    1. [1-1]  
+    1. [1-1][2-1]  
+    1. [1-1][2-1][3-1]  
+    1. [1-1][2-1][3-1]  
+       [1-2]  
+    1. [1-1][2-1][3-1]  
+       [1-2][2-2]  
+    1. [1-1][2-1][3-1]  
+       [1-2][2-2][3-2]  
+    * ウィンドウの自動リサイズにより、変化する。  
+      * [1-1][2-1][3-1][1-2][2-2][3-2]  
+      * [1-1][2-1]  
+        [3-1][1-2]  
+        [2-2][3-2]  
+
+具体的なプログラムは、[ボタン](#practicaluseTkwidgetscompendiumnormalbutton)のマウスカーソルに記載してる。  
+[マウスオーバ時のマウスカーソル形状変更設定(-cursor)](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
+※現在は、[共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)扱いの場所に移動済み。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltixgrid"></a>
+#### 格子テーブルウィジェット
+<https://metacpan.org/dist/Tk/view/pod/TixGrid.pod>  
+様式：
+`$mainWindow->TixGrid( オプションなど )->packなど;`  
+
+[テーブルウィジェット](#practicaluseTkwidgetscompendiumnormaltable)より機能が豊富にある。  
+しかし、
+> The port of Tix C code and some of the bindings to perl/Tk is done but still need further work. In several places the intent of the Tix code is not yet understood.
+
+とのことで、まだ十分に使えるとは思えず、使ったとしても仕様変更が入るかもしれない。  
+
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltixgridoption"></a>
+##### 格子テーブルウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+  * browseCmd  
+  * Command  
+  * editDoneCmd  
+  * editNotifyCmd  
+  * FloatingCols  
+  * FloatingRows  
+  * formatCmd  
+  * leftMargin  
+  * itemType  
+  * selectMode  
+  * selectUnit  
+  * sizeCmd  
+  * topMargin  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltlist"></a>
+#### 笊リストウィジェット
+<https://metacpan.org/dist/Tk/view/pod/TList.pod>  
+前提：`use Tk::TList`  
+様式：
+`$mainWindow->TList( オプションなど )->packなど;`  
+`my $tiles = $mainWindow->Scrolled('TList', オプションなど )->packなど;`  
+
+Listboxウィジェットの2次元配列版。  
+[タイルフレームロール](#practicaluseTkwidgetscompendiumnormaltiler)ウィジェットのように、ウィンドウの大きさに合わせてリストの並びが変化する。  
+逆に、[格子テーブル](#practicaluseTkwidgetscompendiumnormaltixgrid)ウィジェットのように、列と行で位置を管理するわけではない。  
+それらを踏まえれば笊(ザル・細かく裂いた竹で編んだ入れ物)は不適切な名前だったか？  
+
+以下プログラム例）
+```perl
+use v5.24;
+use Tk;
+use Encode qw(decode);
+
+sub widget() {
+	my $mw = MainWindow->new();
+	$mw->title(decode('utf8', "笊リスト(usePack)"));
+
+	# 以下、ウィジェット生成。
+	my $Bamboo = 'Bamboo';
+	my $label = $mw->Label(
+			-textvariable => \$Bamboo,
+		)->pack(
+			);
+	my $tlist = $mw->TList(
+		)->pack(
+				-fill => 'both',	# x,y方向に広げる。
+				-expand => 1,		# 空き領域まで広げる。
+			);
+	while( <*> ) {	# ここでカレントディレクトリ配下のマークダウンファイルを表示する。
+		chomp;
+		if( -f $_ ) {
+			$tlist->insert(
+					'end',
+					-text => decode('utf8', "$_"),
+				);
+		}
+	}
+
+	MainLoop;
+}
+&widget();
+```
+todo:
+使い方が全く分からないため、調べる。  
+
+* リスト用添え字一覧。  
+  ※[リストボックス](#practicaluseTkwidgetscompendiumnormallistbox)ウィジェットと同様。  
+  * n(任意の整数)  
+    項目の位置を指す。  
+    ※項目の先頭(一番上)を0とした整数値を使う。  
+  * anchor  
+    錨を降ろす位置を指す。  
+  * end  
+    最後尾の次の位置を指す。  
+  * @x,y  
+    リストボックスのxy座標上にある項目を指す。  
+
+* メソッド一覧。  
+  * anchorSet  
+  * anchorClear  
+  * delete  
+  * entrycget  
+  * entryconfigure  
+  * insert  
+  * infoAnchor  
+  * infoSelection  
+  * nearest  
+  * selectionClear  
+  * selectionIncludes  
+  * selectionSet  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormaltlistoption"></a>
+##### 笊リストウィジェット-オプション
+
+* オプション一覧  
+  ※以下、ハイフン記号省略。  
+  * [ウィジェットの共通オプション](#practicaluseTkwidgetscompendiumnormalcommonoption)  
+    * font
+      ウィジェットへの表示文字列フォント設定。  
+    * wraplength
+      1行分の表示可能最大文字数の設定。  
+    * anchor
+      文字列の表示位置の指定設定。  
+    * justify
+      段落書式属性設定。  
+    * padx
+      ウィジェット内の左右に余白を設ける設定。  
+    * pady
+      ウィジェット内の上下に余白を設ける設定。  
+    * text
+      通常のテキスト表示設定。  
+    * textvariable
+      再描画用テキスト表示設定。  
+    * underline
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
+    * image
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * bitmap
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+    * relief
+      ウィジェット枠の種類設定。  
+    * borderwidth
+      ウィジェット枠の太さ設定。  
+    * cursor
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+    * height
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での高さ設定  
+    * width
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
+    * foreground
+      表示テキストの色設定。  
+    * background
+      ウィジェットの背景色設定。  
+    * highlightthickness
+      ウィジェット枠の強調表示用太さ設定。  
+    * highlightcolor
+      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
+    * highlightbackground
+      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
+    * activeforeground
+      マウスオーバー用文字色設定。  
+    * activebackground
+      マウスオーバー用背景色設定。  
+    * disabledforeground
+      ウィジェット無効時の表示テキスト色設定。  
+    * state
+      反応状態の設定(押下可能かどうかを決める)。  
+    * takefocus
+      フォーカス所持可否設定。  
+  * browsecmd  
+    リスト項目から選んだときに実行する関数ポインタ設定。  
+  * command  
+    リスト項目をダブルクリックしたときに実行する関数ポインタ設定。  
+  * itemtype  
+    見映えの設定。  
+    **image**・**imagetext**・**text**・**window**  
+  * orient  
+    リスト項目の並ぶ方向設定。  
+    * vertical(垂直方向)  
+      上から下へ順番に並べる。  
+    * horizontal(水平方向)  
+      左から右へ順番に並べる。  
+  * selectmode  
+    マウス選択時の挙動設定。  
+    **single**(デフォルト値)・**browse**・**multiple**・**extended**  
+  * sizecmd  
+    ウィンドウの大きさ変更時に実行する関数ポインタ設定(ユーザによる変更時に呼び出される？)。  
+
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalisaconstruct"></a>
+### 複合ウィジェット
+既存のウィジェットを継承して、新しいウィジェットを作ることのようだ。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcommonconfig"></a>
+### ウィジェットの共通設定
+todo:
+ウィジェット全般に関する設定として調査する。  
+設定情報の取得には、**configure**・**cget**の2種類がある。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcommonoption"></a>
+### ウィジェットの共通オプション
+
+* 共通オプション一覧(説明は、ボタンウィジェットにある)  
+  * ウィジェットへのテキスト表示設定。  
+    * [font](#practicaluseTkwidgetscompendiumnormalbuttonoptionfont)  
+      ウィジェットへの表示文字列フォント設定。  
+    * [wraplength](#practicaluseTkwidgetscompendiumnormalbuttonoptionwraplength)  
+      1行分の表示可能最大文字数の設定。  
+    * [anchor](#practicaluseTkwidgetscompendiumnormalbuttonoptionanchor)  
+      文字列の表示位置の指定設定。  
+    * [justify](#practicaluseTkwidgetscompendiumnormalbuttonoptionjustify)  
+      段落書式属性設定。  
+    * [padx](#practicaluseTkwidgetscompendiumnormalbuttonoptionpadx)  
+      ウィジェット内の左右に余白を設ける設定。  
+    * [pady](#practicaluseTkwidgetscompendiumnormalbuttonoptionpady)  
+      ウィジェット内の上下に余白を設ける設定。  
+    * [text](#practicaluseTkwidgetscompendiumnormalbuttonoptiontext)  
+      通常のテキスト表示設定。  
+    * [textvariable](#practicaluseTkwidgetscompendiumnormalbuttonoptiontextvariable)  
+      再描画用テキスト表示設定。  
+    * [underline](#practicaluseTkwidgetscompendiumnormalbuttonoptionunderline)  
+      ショートカットキー設定(キーボードからの入力でボタン押下が可能)。  
+  * ウィジェットへの画像表示設定。  
+    * [image](#practicaluseTkwidgetscompendiumnormalbuttonoptionimage)  
+      GIF形式画像の表示設定(文字列の代わりに画像を使う)。  
+    * [bitmap](#practicaluseTkwidgetscompendiumnormalbuttonoptionbitmap)  
+      ビットマップ表示設定(文字列の代わりに画像を使う)。  
+  * ウィジェットの見映え設定。  
+    * [relief](#practicaluseTkwidgetscompendiumnormalbuttonoptionrelief)  
+      ウィジェット枠の種類設定。  
+    * [borderwidth](#practicaluseTkwidgetscompendiumnormalbuttonoptionborderwidth)  
+      ウィジェット枠の太さ設定。  
+    * [highlightthickness](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightthickness)  
+      ウィジェット枠の強調表示用太さ設定。  
+    * [cursor](#practicaluseTkwidgetscompendiumnormalbuttonoptioncursor)  
+      マウスオーバ時に、マウスカーソルの形状を変更する設定。  
+  * ウィジェットの大きさ変更設定。  
+    * [height](#practicaluseTkwidgetscompendiumnormalbuttonoptionheight)  
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での高さ設定  
+    * [width](#practicaluseTkwidgetscompendiumnormalbuttonoptionwidth)  
+      文字列の場合は文字単位または画像の場合は画面上の距離単位での幅設定  
+  * ウィジェットの色設定。  
+    * [foreground](#practicaluseTkwidgetscompendiumnormalbuttonoptionforeground)  
+      表示テキストの色設定。  
+    * [background](#practicaluseTkwidgetscompendiumnormalbuttonoptionbackground)  
+      ウィジェットの背景色設定。  
+    * [highlightcolor](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightcolor)  
+      強調表示枠のフォーカス用色設定(フォーカスを持たせる)。  
+    * [highlightbackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionhighlightbackground)  
+      強調表示枠の非フォーカス用色設定(フォーカスが無いとき)。  
+    * [activeforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactiveforeground)  
+      マウスオーバー用文字色設定。  
+    * [activebackground](#practicaluseTkwidgetscompendiumnormalbuttonoptionactivebackground)  
+      マウスオーバー用背景色設定。  
+    * [disabledforeground](#practicaluseTkwidgetscompendiumnormalbuttonoptiondisabledforeground)  
+      ウィジェット無効時の表示テキスト色設定。  
+  * ボタンの反応切り替え設定。  
+    * [state](#practicaluseTkwidgetscompendiumnormalbuttonoptionstate)  
+      反応状態の設定(押下可能かどうかを決める)。  
+    * [takefocus](#practicaluseTkwidgetscompendiumnormalbuttonoptiontakefocus)  
+      フォーカス所持可否設定。  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
+
+
+<a name="practicaluseTkwidgetscompendiumnormalcommonmethod"></a>
+### ウィジェットの共通メソッド
+
+* 共通メソッド一覧  
+  * 階層構造  
+  * 色関連  
+  * オプションデータベース  
+  * アプリケーションの名前  
+  * ウィジェットの存在  
+  * ウィジェットのマップ確認  
+  * 画面上の距離の換算  
+  * ウィジェットの大きさ  
+  * ウィジェットの位置  
+  * スクリーン情報  
+  * アトム関連  
+  * ベル(鳴らす)  
+  * クリップボード  
+  * セレクション関連  
+  * ウィジェット削除  
+  * フォーカス関連  
+  * グラブ関連  
+  * アプリケーション間通信  
+  * イベント発生待ち  
+  * コマンド行オプション解析  
+  * 実行遅延  
+
+[ウィジェット一覧に戻る。](#practicaluseTkwidgetscompendium)  
 
 
 [応用知識の目次に戻る](#appliedknowledgeContents)  
@@ -22877,6 +31018,870 @@ sub funcEval() {
 
 </details>
 
+<a name="practicaluseGUIPerlPrima"></a>
+<details><summary>応用知識-Perl/Prima(GUI)</summary>
+
+過去に、Tkモジュールを用いてGUI開発の勉強をしていたが、期間が空いた。  
+そして、現在Perl/Tkに戻った・・・のだが、起動しない。  
+何をしても再開できないため、今回[Perl/Prima](https://metacpan.org/dist/Prima/)モジュールを導入することにした。  
+CPANでの[Perl/Tkx](https://metacpan.org/dist/Tkx)と言うのも存在する(Tkより新しいが、それでも古く、開発が止まっているようだ)。  
+
+今回のGUI開発はTk環境を取り戻すまでのその場しのぎであるため、上っ面のみ調べる。  
+
+※残念ながら**日本語**を埋め込むことができない(文字化けする)。  
+
+<a name="practicaluseGUIPerlPrimacontents"></a>
+* 目次  
+  * [menuItems](#practicalusePrimaMenuItems) - メニューバー
+  * [Prima::Buttons](#practicalusePrimaButtons) - ボタンとボタンのグループ化ウィジェット
+  * [Prima::Calendar](#practicalusePrimaCalendar) - カレンダーウィジェット
+  * [Prima::ComboBox](#practicalusePrimaComboBox) - コンボボックスウィジェット
+  * [Prima::DetailedList](#practicalusePrimaDetailedList) - 制御ヘッダーウィジェットを備えた複数列リストビューア
+  * [Prima::DetailedOutline](#practicalusePrimaDetailedOutline) - ヘッダーウィジェットを制御するマルチカラムアウトラインビューア
+  * [Prima::Docks](#practicalusePrimaDocks) - ドッキング可能なウィジェット
+  * [Prima::DockManager](#practicalusePrimaDockManager) - 高度なドッキング可能なウィジェット
+  * [Prima::Edit](#practicalusePrimaEdit) - テキストエディターウィジェット
+  * [Prima::ExtLists](#practicalusePrimaExtLists) - チェックボックス付きリストボックス
+  * [Prima::FrameSet](#practicalusePrimaFrameSet) - フレームセットウィジェットクラス
+  * [Prima::Grids](#practicalusePrimaGrids) - グリッドウィジェット
+  * [Prima::Widget::Header](#practicalusePrimaWidgetHeader) - マルチカラムヘッダーウィジェット
+  * [Prima::ImageViewer](#practicalusePrimaImageViewer) - ビットマップビューア
+  * [Prima::InputLine](#practicalusePrimaInputLine) - 入力行ウィジェット
+  * [Prima::Label](#practicalusePrimaLabel) - 静的テキストウィジェット(ラベルのこと)。
+  * [Prima::Lists](#practicalusePrimaLists) - ユーザーが選択可能なアイテムリストウィジェット
+  * [Prima::MDI](#practicalusePrimaMDI) - 非トップレベルのウィンドウエミュレーションクラス
+  * [Prima::Notebooks](#practicalusePrimaNotebooks) - マルチページウィジェット
+  * [Prima::Outlines](#practicalusePrimaOutlines) - ツリービューウィジェット
+  * [Prima::PodView](#practicalusePrimaPodView) - PODブラウザウィジェット
+  * [Prima::ScrollBar](#practicalusePrimaScrollBar) - スクロールバー
+  * [Prima::Sliders](#practicalusePrimaSliders) - スライディングバー、スピンボタン、ダイヤルウィジェットなど
+  * [Prima::TextView](#practicalusePrimaTextView) - リッチテキストブラウザウィジェット
+
+
+<a name="practicalusePrimaMenuItems"></a>
+### Perl/Primaのメニューウィジェット
+ツリー形式のメニューバーを付けることができる。  
+https://metacpan.org/dist/Prima/view/pod/Prima/Menu.pod
+
+以下プログラム例）
+```perl
+use Prima qw(Application MsgBox);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(	←☆ウィンドウ生成。
+		text => 'Hello world!',
+	);
+
+	my $menu = Prima::Menu->new(	←☆メニューバーの生成。
+		owner => $window,
+	);
+
+	$menu->items([	←☆メニューバーにアイテムを追加。
+		[ '~File' => [
+			['~Open', 'Ctrl+O', '^O', sub { message('open!') }],
+			['~Save as...', sub { message('save as!') }],
+			[],
+			['~Exit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+		]],
+		[ '~Two' => [
+			[ '~subTwo' => [
+				['~TwoOpen', 'Ctrl+O', '^O', sub { message('open!') }],
+				['~TwoSave as...', sub { message('save as!') }],
+				[],
+				['~TwoExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+			]],
+			[ '~notSubTwo', sub { message('notSubTwo!') }],
+		]],
+		[ '~ThreeFile' => [
+			[],
+			['~ThreeOpen', 'Ctrl+O', '^O', sub { message('open!') }],
+			[],
+			['~ThreeSave as...', sub { message('save as!') }],
+			[],
+			['~ThreeExit', 'Alt+X', km::Alt | ord('x'), sub { shift-> close } ],
+			[],
+		]],
+	]);
+
+	Prima->run;	←☆ウィンドウ実行。
+}
+&widget();
+```
+できることが多いため、個別に調べる必要がある。  
+
+
+
+<a name="practicalusePrimaButtons"></a>
+### Perl/Primaのボタンウィジェット
+<https://metacpan.org/pod/Prima::Buttons>  
+
+基本は、通常のボタン及びチェックボックスとラジオボタンの合計3種類が標準ボタンになる。  
+SpeedButton及びPopupButtonは、通常ボタンからの派生ボタン扱い。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application Buttons);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(
+		text => 'タイトル',
+	);
+
+	my $button = $window->insert( 'Prima::Button',
+		text => 'Push button',
+		pack => {expand => 1,},
+		onClick => sub { print "hey!\n" },
+	);
+	$button-> flat(1);
+	my $group = $window->insert( 'Prima::GroupBox',
+		bottom  => 180,
+		pack => {expand => 1,},
+		onRadioClick => sub { print $_[1]-> text, "\n"; }
+	);
+	$group-> insert( 'Prima::Radio',
+				text => 'Selection 1',
+				pack => {anchor => 'n', expand => 1, fill => 'x'},
+			);
+	$group-> insert( 'Prima::Radio',
+				text => 'Selection 2',
+				pressed => 1,	←☆選択しているはずだが、何をしても'Selection 1'が選ばれる。
+				pack => {anchor => 'n', expand => 1, fill => 'x'},
+			);
+	$group-> insert( 'Prima::SpeedButton',
+				text => 'SpeedButton',
+				pack => {anchor => 'n', expand => 1, fill => 'x'},
+			);
+	$group-> index(0);
+	my $popupButton = $window->insert( 'Prima::PopupButton',
+		# プルダウンメニュー？
+		text => 'popup button',
+		pack => {expand => 1,},
+		#プルダウンメニューに表示する中身を実装しなければ、強制終了する。
+		#onClick => sub { print "hey!\n" },
+	);
+	$popupButton-> flat(1);
+
+
+	Prima->run;
+}
+&widget();
+```
+グループ内にラジオボタンを2種類詰め込んだが、なぜか2つ目のラジオボタンを初期値にしても1つ目が選択されたままになっている。  
+    <https://metacpan.org/pod/Prima::Buttons#Prima::Radio>  
+なぜだ!?  
+
+
+<a name="practicalusePrimaCalendar"></a>
+### Perl/Primaのカレンダーウィジェット
+<https://metacpan.org/pod/Prima::Calendar>
+
+標準のカレンダウィジェットとのことで、1900年から2099までの日付を選択できるようだ。  
+
+以下プログラム例）
+```perl
+use Prima qw(Calendar Application);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(
+		text => 'タイトル',
+	);
+
+	my $cal = Prima::Calendar-> new(
+#			useLocale => 1,	←☆日本語表記が原因と思われる文字化けが発生している(1を与えることで利用者ロケールになる)。
+			useLocale => 0,	←☆英語表記になる。
+			size      => [ 150, 150 ],	←☆カレンダウィンドウを動かせない。
+			onChange  => sub {
+					print $_[0]-> date_as_string, "\n";	←☆ワイド文字として警告が出る。
+				},
+		);
+	$cal->set( font => { name => 'Fixed', size => 12 } );	←☆フォント指定することで文字化け回避？
+	$cal-> date_from_time( localtime );
+	$cal-> month(5);	←☆0始まり。
+
+	Prima->run;
+}
+&widget();
+```
+このままでは使い物にならないほど文字化け解消法が ~~わからない~~ とりあえず、端末に日本語表記可能なフォントを入れておけばいいようだ。  
+曜日や月表記は確認出来た。
+
+
+<a name="practicalusePrimaComboBox"></a>
+### Perl/Primaのコンボボックスウィジェット
+<https://metacpan.org/pod/Prima::ComboBox>
+
+コンボボックスは、表示と非表示を切り替えられるドロップダウンリスト形式、または選択リストが常に表示される形式のいずれか。  
+個人的には、コンボボックスとドロップダウンリストの違いがわからないという・・・。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application ComboBox);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => 'タイトル',
+	#);
+
+	my $combo = Prima::ComboBox-> new(
+									style => cs::DropDown,
+									items => [ 1 .. 10 ],
+									font => { name => 'Fixed', size => 12 },
+									);
+	$combo-> style( cs::DropDownList );
+	print $combo-> text;
+
+	Prima->run;
+}
+&widget();
+```
+フォント指定しているが、以下のエラーが発生する。  
+`X Error: BadValue (integer parameter out of range for operation), request: 45(X_OpenFont), after unix/corefont.c:914`  
+しかし、実際は表示されているため、警告なのかもしれないし、無理矢理表示させているのかもしれない。  
+どちらにしてもコンボボックス単体での起動は止めた方がいいと言うことだろう。  
+
+
+<a name="practicalusePrimaDetailedList"></a>
+### Perl/Primaの複数列リストビューア
+※制御ヘッダーウィジェットを備え済み。  
+<https://metacpan.org/pod/Prima::DetailedList>  
+
+Prima::ListViewerの派生ウィジェット。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application DetailedList);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(
+		text => decode('utf8', 'タイトル'),
+	);
+
+	#my $l = Prima::DetailedList->new(
+	my $l = $window->insert( DetailedList =>
+			columns => 2,
+			headers => [ 'Column 1', 'Column 2', ],
+			items => [
+					['Row 1, Col 1', 'Row 1, Col 2',],
+					['Row 2, Col 1', 'Row 2, Col 2',],
+				],
+		);
+	$l -> sort(1);
+
+	Prima->run;
+}
+&widget();
+```
+
+<a name="practicalusePrimaDetailedOutline"></a>
+### Perl/Primaのマルチカラムアウトラインビューア
+※ヘッダーウィジェット制御を含む。
+
+ヘッダーウィジェットを制御する複数列表示のアウトラインビューア。  
+
+以下プログラム例）
+```perl
+use Prima qw(DetailedOutline Application);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => 'タイトル',
+	#);
+
+	my $l = Prima::DetailedOutline->new(
+		columns => 2,
+		headers => [ 'Column 1', 'Column 2', ],
+		size => [400, 250,],
+		items => [
+			[ ['Item 1, Col 1', 'Item 1, Col 2',], [
+				[ ['Item 1-1, Col 1', 'Item 1-1, Col 2',], ],
+				[ ['Item 1-2, Col 1', 'Item 1-2, Col 2',], [
+					[ ['Item 1-2-1, Col 1', 'Item 1-2-1, Col 2',], ],
+				], ],
+			], ],
+			[ ['Item 2, Col 1', 'Item 2, Col 2',], [
+				[ ['Item 2-1, Col 1', 'Item 2-1, Col 2',], ],
+			], ],
+		],
+	);
+	$l -> sort(1);
+
+	Prima->run;
+}
+&widget();
+```
+
+日本語表記がないのに、以下のエラーが発生した。
+```text
+X Error: BadValue (integer parameter out of range for operation), request: 45(X_OpenFont), after unix/corefont.c:914
+Failed to load standard bitmap '/usr/local/lib/perl5/site_perl/5.36.3/aarch64-linux-gnu/Prima/sysimage.gif':No appropriate codec found. Did you compile Prima with GIF support?
+```
+何でなんだ!?  
+
+<a name="practicalusePrimaDocks"></a>
+### Perl/Primaの標準的なドッキング可能ウィジェット
+<https://metacpan.org/pod/Prima::Docks>  
+
+標準連結ウィジェット。  
+
+以下プログラム例）
+```perl
+my $dock = $self-> dockingRoot;
+my $session_id = $dock-> open_session({ self => $self });
+return unless $session_id;
+my @result = $dock-> query( $session_id, $self-> rect );
+if ( 4 == scalar @result) {	# new rectangle is returned
+	if ( ..... is new rectangle acceptable ? ... ) {
+		$dock-> close_session( $session_id);
+		$dock-> dock( $self);
+		return;
+	}
+} elsif ( 1 == scalar @result) {	# another dock returned
+	my $next = $result[0];
+	while ( $next) {
+		if ( ... is new docker acceptable? ....) {
+			$dock-> close_session( $session_id);
+			$next-> dock( $self);
+			return;
+		}
+		$next = $dock-> next_docker( $session_id, $self-> origin );
+	}
+}
+$dock-> close_session( $session_id);
+```
+※公式プログラムをコピペ。  
+TODO: いずれ理解する。  
+
+<a name="practicalusePrimaDockManager"></a>
+### Perl/Primaの高度なドッキング可能なウィジェット
+<https://metacpan.org/pod/Prima::DockManager>  
+
+高度連結ウィジェット。  
+
+以下プログラム例）
+```perl
+```
+TODO: いずれ理解する。  
+
+<a name="practicalusePrimaEdit"></a>
+### Perl/Primaのテキストエディターウィジェット
+<https://metacpan.org/pod/Prima::Edit>  
+
+標準テキストエディタ。  
+
+以下プログラム例）
+```perl
+use Prima qw(Edit Application);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => decode('utf8', 'タイトル'),
+	#);
+
+	my $e = Prima::Edit->new(
+			# 通常のアルファベット入力するらできない。
+			size         => [400, 250,],	# 横, 縦
+			text         => 'Hello $world',
+			syntaxHilite => 1,
+		);
+
+	Prima->run;
+}
+&widget();
+```
+
+<a name="practicalusePrimaExtLists"></a>
+### Perl/Primaのチェックボックス付きリストボックス
+<https://metacpan.org/pod/Prima::ExtLists>  
+
+複数のチェックボタンということだと思う。  
+
+`vector => $vec`について、
+<https://metacpan.org/pod/perlfunc#vec>を参照すること。  
+
+以下プログラム例）
+```perl
+use Prima qw(ExtLists Application);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => decode('utf8', 'タイトル'),
+	#);
+
+	my $vec = '';
+	vec( $vec, 0, 8) = 0x55;
+	Prima::CheckList-> new(
+			items  => [1..10],
+			vector => $vec,	# 奇数にチェックあり。
+		);
+
+	Prima->run;
+}
+&widget();
+```
+
+
+<a name="practicalusePrimaFrameSet"></a>
+### Perl/Primaのフレームセットウィジェットクラス
+<https://metacpan.org/pod/Prima::FrameSet>  
+
+HTMLでいうフレームのことだと思う。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application);
+use Prima qw(Buttons FrameSet);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(
+		text => 'タイトル',
+		#text => decode('utf8', 'タイトル'),
+		#font => {	# 効果をなさず、日本語が文字化けする。
+		#	name => 'fonts-vlgothic',
+		#	size => 14,
+		#},
+		size => [550, 250,],	# 横, 縦
+	);
+
+	my $frame = $window -> insert('FrameSet' =>
+			pack          => {fill => 'both', expand => 1,},
+			frameSizes    => [qw(60% *)],
+			frameProfiles => [0, 0, { minFrameWidth => 123 },],
+		);
+
+	$frame -> insert_to_frame(0, Button =>
+			bottom    => 50,
+			text      => '~Ok',
+		);
+
+
+	Prima->run;
+}
+&widget();
+```
+
+
+<a name="practicalusePrimaGrids"></a>
+### Perl/Primaのグリッドウィジェット
+<https://metacpan.org/pod/Prima::Grids>  
+
+グリッドウィジェットを表現するための複数の抽象化レイヤーに対応するクラス。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application Grids);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => 'タイトル',
+	#	size => [550, 250,],	# 横, 縦
+	#);
+
+	my $grid = Prima::Grid-> new(
+			cells	=> [
+					[qw(1.First 1.Second 1.Third)],
+					[qw(2.First 2.Second 2.Third)],
+					[qw(3.First 3.Second 3.Third)],
+			],
+			onClick	=> sub {
+					print $_[0]-> get_cell_text( $_[0]-> focusedCell), " is selected\n";
+			},
+			size => [250, 100,],	# 横, 縦
+		);
+
+
+	Prima->run;
+}
+&widget();
+```
+**onClick**の効果は、ダブルクリックに限るようだが、クリックだけで反応する方法がわからない。  
+画面に表示されたグリッドの幅を縦及び横を変更できるのだが、小さくしすぎた場合、どうすれば戻せるのかわからない。  
+
+
+<a name="practicalusePrimaWidgetHeader"></a>
+### Perl/Primaのマルチカラムヘッダーウィジェット
+<https://metacpan.org/pod/Prima::Widget::Header>  
+
+このウィジェットクラスは、ユーザーが移動やサイズ変更が可能な、ボタンのようなキャプションタブを複数提供する機能を備えています。  
+このクラスは、リストウィジェットやグリッドウィジェットのテーブルヘッダーとして機能するように実装されました。  
+
+以下プログラム例）
+```perl
+sub widget() {
+	my $widget = Prima::Widget-> new(
+		size    => [ 200, 200],
+		color   => cl::Green,
+		visible => 0,
+		onPaint => sub {
+			my ($self,$canvas) = @_;
+			$canvas-> clear;
+			$canvas-> text_out( "Hello world!", 10, 10);
+		},
+	);
+
+# manipulate the widget
+	$widget-> origin( 10, 10);
+	$widget-> show;
+}
+&widget();
+```
+サンプル品がないため、[他のウィジェット](https://metacpan.org/dist/Prima/view/pod/Prima/Widget.pod)を使ったが、どういうこと？  
+動かない。  
+
+
+<a name="practicalusePrimaImageViewer"></a>
+### Perl/Primaのビットマップビューア
+<https://metacpan.org/pod/Prima::ImageViewer>  
+
+**Prima::Widget::ScrollWidget** の派生モジュール。  
+
+以下プログラム例）
+```perl
+use Prima qw(ImageViewer StdBitmap Application);
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => 'タイトル',
+	#);
+
+	Prima::ImageViewer-> new(
+			image => Prima::StdBitmap::image(0),
+			zoom  => 2.718,
+		);
+
+	Prima->run;
+}
+&widget();
+```
+※画像を取り扱うライブラリのインストールが必須になる。  
+
+TODO: [ ] 画像表示プログラムを完成させる。  
+      何をしても画像が真っ黒になって表示される。  
+
+
+<a name="practicalusePrimaInputLine"></a>
+### Perl/Primaの入力行ウィジェット
+<https://metacpan.org/pod/Prima::InputLine>  
+
+テキストデータ用のウィジェット。  
+※当然のように多バイト文字は化ける。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application InputLine);
+    # use Encode qw(decode);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => decode('utf8', 'タイトル'),
+	#);
+
+	Prima::InputLine-> new( text => 'Hello world!');	←☆文字が詰めて表示されるため、文字化けしたかのように見える。
+	#Prima::InputLine-> new( text => decode('utf8', 'ハロー'));	←☆四角表示される。
+	#Prima::InputLine-> new( text => 'ハロー');	←☆完全に文字化け表示される。
+
+	Prima->run;
+}
+&widget();
+```
+
+
+<a name="practicalusePrimaLabel"></a>
+### Perl/Primaの静的テキストウィジェット
+<https://metacpan.org/pod/Prima::Label>  
+
+テキスト表示専用であり、テキストの折り返し・水平方向および垂直方向の配置・テキストの拡張子に合わせたウィジェットの自動サイズ変更などは[テキスト入力](#practicalusePrimaInputLine)と同じだが、読み取り専用なのが違うところ。  
+要するにラベルのこと。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application Label);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#	text => 'タイトル',
+	#);
+
+	my $label = Prima::Label -> new(
+					text      => 'label Text(Read only)',
+					focusLink => 'InputLine1',
+					alignment => ta::Center,
+					#pack => { fill => 'x', side => 'top', pad => 10, },
+					size => [250, 100,],	# 横, 縦
+				);
+
+	Prima->run;
+}
+&widget();
+```
+なぜか通常の英字ですら文字化け表示する。  
+なぜだ？  
+
+
+<a name="practicalusePrimaLists"></a>
+### Perl/Primaのアイテムリストウィジェット
+<https://metacpan.org/pod/Prima::Lists>  
+
+テキストのみのアイテムリストの最もシンプルな構成は、Prima::ListBoxによって実現できる。  
+それ以外の複雑なものは別の派生形(*1)を使う必要がある。  
+今回はシンプル構成を採用する。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application Lists);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $listBox = Prima::ListBox-> new(
+			items       => [qw(First Second Third)],
+			focusedItem => 2,
+			onClick     => sub {
+					print $_[0]-> get_items( $_[0]-> focusedItem), " is selected\n";
+				},
+		);
+
+	Prima->run;
+}
+&widget();
+```
+
+*1 <https://metacpan.org/pod/Prima::Dialog::FileDialog>  
+
+
+<a name="practicalusePrimaMDI"></a>
+### Perl/Primaの非トップレベルのウィンドウエミュレーションクラス
+<https://metacpan.org/pod/Prima::MDI>  
+
+子ウィンドウのことだろう。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application MDI Buttons);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $window = Prima::MainWindow->new;
+	#my $window = Prima::MDIWindowOwner -> new;
+	my $mdi   = $window -> insert( 'Prima::MDI');
+	$mdi -> client -> insert( 'Prima::Button' =>
+					text => 'Push button',
+					centered => 1,
+					onClick => sub { print "hey!\n" },
+				);
+
+	Prima->run;
+}
+&widget();
+```
+
+
+<a name="practicalusePrimaNotebooks"></a>
+### Perl/Primaのマルチページウィジェット
+<https://metacpan.org/pod/Prima::Notebooks>  
+
+複数ページコンテナやノートブックを整理するのに便利なウィジェットがいくつか含まれているとのこと。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application Notebooks Buttons);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $tabbedNotebook = Prima::TabbedNotebook-> new(
+			tabs => [ 'First page', 'Second page', 'Second page', ],
+			size => [ 300, 200 ],
+		);
+	$tabbedNotebook -> insert_to_page( 1, 'Prima::Button', );
+	$tabbedNotebook -> insert_to_page( 2,
+			[ 'Prima::Button', bottom => 10  ],
+			[ 'Prima::Button', bottom => 150 ],
+		);
+	$tabbedNotebook -> Notebook -> backColor( cl::Green );
+
+	Prima->run;
+}
+&widget();
+```
+ウィジェットをウィンドウに合わせる必要がある。  
+<https://metacpan.org/dist/Prima/view/pod/Prima/Widget/pack.pod>  
+
+
+<a name="practicalusePrimaOutlines"></a>
+### Perl/Primaのツリービューウィジェット
+<https://metacpan.org/pod/Prima::Outlines>  
+
+ツリー表示するウィジェット。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application Outlines);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $stringOutline = Prima::StringOutline -> new(
+			items => [
+					[ 'Simple item' ],
+					[ 'Embedded items', [['#1'], ['#2']]],
+				],
+		);
+	$stringOutline -> expand_all;
+
+	Prima->run;
+}
+&widget();
+```
+TODO: [ ] "Prima::DirectoryOutline"について調べる。  
+
+
+<a name="practicalusePrimaPodView"></a>
+### Perl/PrimaのPODブラウザウィジェット
+<https://metacpan.org/pod/Prima::PodView>  
+
+[perlpod](https://metacpan.org/pod/perlpod)コンテンツビューアウィジェット。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application PodView);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $window = Prima::MainWindow-> new;
+	my $podview = $window-> insert( 'Prima::PodView',
+			pack => {
+					fill => 'both',
+					expand => 1,
+				}
+		);
+	$podview-> open_read;
+	$podview-> read("=head1 NAME\n\nI'm also a pod!\n\n");
+	$podview-> close_read;
+
+	Prima->run;
+}
+&widget();
+```
+日本語表示するのはしんどいと思う。  
+
+
+<a name="practicalusePrimaScrollBar"></a>
+### Perl/Primaのスクロールバー
+<https://metacpan.org/pod/Prima::ScrollBar>  
+<https://metacpan.org/pod/Prima::Widget::ScrollWidget>  
+
+標準的な垂直スクロールバーと水平スクロールバーを実装します。
+
+以下プログラム例）
+```perl
+use Prima qw(Application ScrollBar);
+
+sub widget() {
+	my $window = Prima::MainWindow->new(
+			text => decode('utf8', 'タイトル'),
+		);
+
+	my $ScrollBar = $window -> insert( ScrollBar =>
+			width => 280,
+			left => 10,
+			bottom => 50,
+			onChange => sub {
+					$window -> text( $_[0] -> value);	←☆タイトルバーにスクロール位置を表示する。
+				},
+		);
+
+	Prima->run;
+}
+&widget();
+```
+スクロールバーより、スクロールウィジェットを使うことが効率的にはいいだろう。  
+
+**スクロールバー**：独立しているため、他のウィジェットと連携するにはすべてコーディングする必要がある。  
+**スクロールウィジェット**：他のウィジェットを乗せることで連動する。  
+
+TODO: [ ] 小さいプログラム作成として、スクロールバー及びスクロールウィジェットの使い分けを調べる。  
+TODO: [ ] 小さいプログラム作成のスクロールウィジェットのスクロール範囲について調べる(カレンダの年月が表示されない)。  
+TODO: [ ] 小さいプログラム作成のスクロールウィジェットのスクロール挙動について調べる(スクロール挙動がメインウィンドウに反映されない)。  
+
+
+<a name="practicalusePrimaSliders"></a>
+### Perl/Primaのスライディングバー・スピンボタン・ダイヤルウィジェットなど
+<https://metacpan.org/pod/Prima::Sliders>  
+
+整数値を入力または出力する、互いに関連性のないウィジェットクラスのセットが含まれているようだが、どういうこと？  
+
+以下クラス群）
+```perl
+Prima::AbstractSpinButton
+        Prima::SpinButton
+        Prima::AltSpinButton
+Prima::SpinEdit
+Prima::Gauge
+Prima::PrigressBar
+Prima::AbstractSlider
+        Prima::Slider
+        Prima::CircularSlider
+```
+TODO: [ ] 上記のクラスを使ったプログラム例を作成する。  
+
+
+<a name="practicalusePrimaTextView"></a>
+### Perl/Primaのリッチテキストブラウザウィジェット
+<https://metacpan.org/pod/Prima::TextView>  
+
+書式設定されたテキスト・テキストのスクロール・文字列選択などを提供する読み取り専用テキストビューア。  
+
+以下プログラム例）
+```perl
+use Prima qw(Application TextView);
+
+sub widget() {
+	#my $window = Prima::MainWindow->new(
+	#		text => 'タイトル',
+	#	);
+
+	my $textView = Prima::TextView -> new(
+			text    => 'Hello from TextView!',
+			size    => [ 300, 200 ],
+		);
+
+	my $tb = tb::block_create();
+	my $text_width_px = $textView -> get_text_width($textView -> text);
+	my $font_height_px = $textView -> font -> height;
+	$tb -> [tb::BLK_WIDTH]  = $text_width_px;
+	$tb -> [tb::BLK_HEIGHT] = $font_height_px;
+	$tb -> [tb::BLK_BACKCOLOR] = cl::Back;
+	$tb -> [tb::BLK_FONT_SIZE] = int($font_height_px) + tb::F_HEIGHT;
+	push @$tb, tb::text(0, length($textView -> text), $text_width_px);
+
+	$textView -> {blocks} = [$tb];
+	$textView -> recalc_ymap;
+
+	#$textView -> paneSize($text_width_px, $font_height_px);
+
+	Prima->run;
+}
+&widget();
+```
+失敗内容は、~~文字入力を受け付けてくれない~~。  
+読み取り専用のはず。  
+~~失敗理由は、リッチテキストブラウザウィジェットをメインウィンドウ扱いしたことだろう~~。  
+~~しかし、[テキストデータ入力ウィジェット](#practicalusePrimaInputLine)では大丈夫だったため、別の原因があるのかもしれない~~。  
+かなり煩わしい手間を掛けなければ文字列を表示させられないため、使う機会はないと思う。  
+
+
+</details>
 
 <a name="gitflow"></a>
 ## ※Gitのマージルール

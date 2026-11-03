@@ -50,8 +50,56 @@ sub asakunoGUIGrid() {
 	MainLoop;
 	say "終了。";	# 出力されない(exit終了のため)。
 }
-&asakunoGUIGrid(@ARGV);
+#&asakunoGUIGrid(@ARGV);
 
+sub guiGridAsakuno() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	my @tomohiro;
+	# 以下、ウィジェット生成。
+	for( my $ii = 0; $ii < 9; $ii++ ) {
+		$tomohiro[$ii] = $mw->Button(
+								-text => "Button$ii",
+								-command => sub { exit },
+							);
+	}
+
+	# 以下、配置。
+	$tomohiro[0]->grid($tomohiro[1], $tomohiro[2]);
+	$tomohiro[3]->grid($tomohiro[4], $tomohiro[5]);
+	$tomohiro[6]->grid($tomohiro[7], $tomohiro[8]);
+
+	MainLoop;	# 実行。
+}
+#&guiGridAsakuno(@ARGV);
+
+sub guiGridTomohiro() {
+	my $mw = MainWindow->new;
+	$mw->title("gridジオメトリマネージャ");
+
+	my @tomohiro;
+	# 以下、ウィジェット生成。
+	for( my $ii = 0; $ii < 9; $ii++ ) {
+		$tomohiro[$ii] = $mw->Button(
+								-text => "Button$ii",
+								-command => sub { exit },
+							);
+
+		# 行列計算
+		my $row = int $ii / 3;
+		my $column = $ii % 3;
+
+		# 以下、配置。
+		$tomohiro[$ii]->grid(
+							-row    => $row,
+							-column => $column,
+						);
+	}
+
+	MainLoop;	# 実行。
+}
+&guiGridTomohiro(@ARGV);
 
 say "以上。"
 # vim: set ts=4 sts=4 sw=4 tw=0 ff=unix fenc=utf-8 ft=perl noexpandtab:
