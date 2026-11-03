@@ -10,6 +10,8 @@
 
 概要<https://code.claude.com/docs/ja/overview>  
 
+<details><summary>Anthropic社について。</summary>
+
 * Anthropic社上場  
   [【「134兆円」国家予算超え“AI投資”の賭け】「人類はまだClaudeを使いこなせてない」アンソロピック／上場書類が示す滅亡リスク／Fable超えの「パワフルAI」とは／今井翔太【AI QUEST】](https://www.youtube.com/watch?v=y7NAjBZjm9k)  
 
@@ -21,9 +23,9 @@
   [Claudeの会社「赤字807億ドル」の正体｜上場書類で開く、株を買っても動かせない会社](https://www.youtube.com/watch?v=4ExMhS8siIs)  
   [AnthropicがIPO申請！売上2.6兆円、赤字12.7兆円の正体は？Claudeの会社を解説](https://www.youtube.com/watch?v=l4ApD8LzoGY)  
 
-毎月の支払金額がでかくてフリータには利用できないことがわかった。  
+~~毎月の支払金額がでかくてフリータには利用できないことがわかった~~。  
 　　<https://claude.com/ja/pricing>  
-　　18ドル(1ドル==1576円)ほぼ3千円ほど。  
+　　18ドル(1ドル==1576円)ほぼ3千円ほど。	←☆Webサイトでユーザが手作業入力可能な操作を含む金額。  
 この金額は出せない。  
 そして、[ローカルLLM](./ローカルQwen_作業メモなど何でも詰め込む.md)も動かないことが多々あった。  
 貧乏人は貧乏なままなんだろう。  
@@ -45,9 +47,9 @@ APIでは、上記と異なる。
 　　fableは？  
 　　<https://platform.claude.com/docs/ja/models/fable-5-1/overview>  
 
+</details>
 
-
-過去作業の[ローカルLLM利用](#localLLMuse)では、質問によっては結果が返ってこないことがある。  
+過去作業の[ローカルLLM利用](./ローカルQwen_作業メモなど何でも詰め込む.md#localLLMuse)では、質問によっては結果が返ってこないことがある。  
 仕方ないため、[Anthropic](https://www.anthropic.com/)のAIを使うことにした。  
 　　[Claude Codeにおける適切なエフォートレベルの選択](https://academy.claude.com/ja/tutorials/choosing-the-right-effort-level-in-claude-code)  
 とりあえず、ざっと確認する。  
@@ -254,6 +256,7 @@ $
 
 </details>
 
+<a name="claudeCodeWhole_NewContractWithClaudeCode"></a>
 <details><summary>Claude Code利用作業(platform.claude.com契約実施)。</summary>
 
 ```terminal
@@ -431,7 +434,7 @@ VWXf10Y98cgZhORy7w6s5Jo	←☆上記https以降の文字列をブラウザURL欄
  Security guide
 
    No, exit	←☆本来はこちらを選択すべき。
- ❯ Yes, I trust this folder	←☆私はDockerコンテナ環境なのでこっちを選ぶ(無条件にClaudecodeを信頼することになる)。
+ ❯ Yes, I trust this folder	←☆私はDockerコンテナ環境なのでこっちを選ぶ(こっちは無条件にClaudecodeを信頼することになって危険)。
 
  Enter to confirm · Esc to cancel
 
@@ -597,10 +600,9 @@ API Usage Billing
 
 </details>
 
-<details><summary>Claude Code利用作業(現時点での最新版ログイン)。</summary>
+Claude Code利用作業(現時点での最新版ログイン)。
 
-今までのAPIキーを削除後に、もう一度実行する。
-
+以下、今までのAPIキーを削除後に、もう一度実行する(一応契約を見たければ[上記](#claudeCodeWhole_NewContractWithClaudeCode)にある)。
 ```terminal
 $ docker compose run --rm claude-code-ai claude
 Container claudecode-claude-code-ai-run-bde84270dce9 Creating
@@ -614,7 +616,7 @@ Container claudecode-claude-code-ai-run-bde84270dce9 Created
 ⚠ Remote managed settings failed to load (authentication rejected (401)) · no remote policy applied · /status for details
 
 ❯ 動くか？
-  ⎿  Not logged in · Please run /login
+  ⎿  Not logged in · Please run /login	←☆ログインしていないため、動かず、ログインが必要だ。
 
 ✻ Sautéed for 0s · done 4:16 AM
 
@@ -627,9 +629,9 @@ Container claudecode-claude-code-ai-run-bde84270dce9 Created
 
    Select login method:
 
-     1. Claude account with subscription · Pro, Max, Team, or Enterprise
-   ❯ 2. Anthropic Console account · API usage billing
-     3. 3rd-party platform · Amazon Bedrock, Microsoft Foundry, Google Vertex AI
+     1. Claude account with subscription · Pro, Max, Team, or Enterprise	←☆これはバカ高い。
+   ❯ 2. Anthropic Console account · API usage billing	←☆APIキーのみの利用なので、最低5ドルから利用可能。
+     3. 3rd-party platform · Amazon Bedrock, Microsoft Foundry, Google Vertex AI	←☆他社製品経由。
 
    Esc to cancel
 
@@ -642,8 +644,8 @@ Container claudecode-claude-code-ai-run-bde84270dce9 Created
 
    How do you want to sign in?
 
-   ❯ 1. Sign in with your Console account (recommended)
-     2. Create an API key (legacy) · adds a key to your Console workspace
+   ❯ 1. Sign in with your Console account (recommended)	←☆これがいいと思う(APIキーの利用期限を設定できるため、セキュリティ的に安全かな)。
+     2. Create an API key (legacy) · adds a key to your Console workspace	←☆古い形式。
      3. Go back
 
    Esc to cancel
@@ -657,7 +659,7 @@ Container claudecode-claude-code-ai-run-bde84270dce9 Created
 
 https://platform.claude.com/oauth/authorize?code=true&client_id=9d8c765a-e43b-21d0-98ed-7654d3210f9e&response_type=code&redirect_uri=https%8A%7F%6Fpl
 atform.claude.com%5Foauth%4Fcode%3Fcallback&scope=user%2Aprofile+user%1Ainference&code_challenge=S0G9_mLvooKOfuPpz8r7kAp-yzuBCDq6EFyyduvlbuM&code_cha
-llenge_method=S654&state=UToSRzQ3pevPOv2NMtLn71KJkIH0vGF9E8Dfn7kClBA	←☆上記https以降の文字列をブラウザURL欄に貼り付ける(ログイン作業が発生する)。
+llenge_method=S654&state=UToSRzQ3pevPOv2NMtLn71KJkIH0vGF9E8Dfn7kClBA	←☆上記https以降からここまでの文字列をブラウザURL欄に貼り付ける(ログイン作業が発生する)。
 　　　　　　　　　　　　　　そうすることによって、
 　　　　　　　　　　　　　　　　　ワークスペースを選択
 　　　　　　　　　　　　　　とブラウザから選択肢が出てくるため、私は"Default"を選ぶ。
@@ -672,22 +674,11 @@ llenge_method=S654&state=UToSRzQ3pevPOv2NMtLn71KJkIH0vGF9E8Dfn7kClBA	←☆上�
    Hold Shift while selecting to use your terminal's native copy
 
 
-   Paste code here if prompted >
+   Paste code here if prompted >	←☆ブラウザに表示されたAPIキーをここに貼り付ける。
 
    Esc to cancel
 
 　　　・・・省略・・・
-
-▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   Login
-
-   Browser didn't open? Use the url below to sign in (c to copy)
-
-https://platform.claude.com/oauth/authorize?code=true&client_id=9d8c765a-e43b-21d0-98ed-7654d3210f9e&response_type=code&redirect_uri=https%8A%7F%6Fpl
-atform.claude.com%5Foauth%4Fcode%3Fcallback&scope=user%2Aprofile+user%1Ainference&code_challenge=S0G9_mLvooKOfuPpz8r7kAp-yzuBCDq6EFyyduvlbuM&code_cha
-llenge_method=S654&state=UToSRzQ3pevPOv2NMtLn71KJkIH0vGF9E8Dfn7kClBA
-
-   Hold Shift while selecting to use your terminal's native copy
 
 
    Paste code here if prompted > ********************************************************************************************	←☆APIキーを貼り付ける(Enterキー押下)。
@@ -695,8 +686,7 @@ llenge_method=S654&state=UToSRzQ3pevPOv2NMtLn71KJkIH0vGF9E8Dfn7kClBA
    Esc to cancel
 
 ```
-
-</details>
+ログイン状態から抜け出すには**exit**コマンドを使う。  
 
 <details><summary>Claude Codeの利用モデル変更。</summary>
 
@@ -775,6 +765,7 @@ Container claudecode-claude-code-ai-run-bde84270dce9 Created
 ```
 
 </details>
+
 
 ---
 <a id="memo1999"></a>
