@@ -393,64 +393,17 @@ VWXf10Y98cgZhORy7w6s5Jo	←☆上記https以降の文字列をブラウザURL欄
 　　　　　　　　　　　　　　　　　Claude API をどのように使用しますか？
 　　　　　　　　　　　　　　とブラウザから選択肢が出てくるため、私は"個人"を選ぶ。
 　　　　　　　　　　　　　　　　　開始するには使用クレジットを購入してください
-　　　　　　　　　　　　　　とブラウザから選択肢が出てくるため、私は"$5"を選ぶ(前払い)。
+　　　　　　　　　　　　　　とブラウザから選択肢が出てくるため、私は"$5(税抜き)"を選ぶ(前払い)。	←☆現在価格908円(5.5ドル)。
 　　　　　　　　　　　　　　　　　自動チャージをオンにする
 　　　　　　　　　　　　　　とブラウザから選択肢が出てくるため、私は"スキップ"を選ぶ(自動補充しない)。
 　　　　　　　　　　　　　　　　　APIキーがブラウザに表示される
 　　　　　　　　　　　　　　とブラウザから選択肢が出てくるため、私はそのAPIキーをターミナル画面に貼り付ける。
 
-
- Paste code here if prompted >
-
-$ docker compose run --rm claude-code-ai claude
-Container claudecode-claude-code-ai-run-7673eb83703d Creating
-Container claudecode-claude-code-ai-run-7673eb83703d Created
-Welcome to Claude Code v2.1.310
-..........................................................
-
-     *                                       █████▓▓░
-                                 *         ███▓░     ░░
-            ░░░░░░                        ███▓░
-    ░░░   ░░░░░░░░░░                      ███▓░
-   ░░░░░░░░░░░░░░░░░░░    *                ██▓░░      ▓
-                                             ░▓▓███▓▓░
- *                                 ░░░░                   
-                                 ░░░░░░░░                 
-                               ░░░░░░░░░░░░░░░░           
-       █████████                                        *
-      ██▄█████▄██                        *  
-       █████████      *                    
-.......█ █   █ █..........................................
-
- Browser didn't open? Use the url below to sign in (c to copy)
-
-https://platform.claude.com/oauth/authorize?code=true&client_id=9d8c765a-e43b-21d0-98ed-7654d3210f9e&response_type=code&redirect_uri=https%0A%9F%8Fpl
-atform.claude.com%7Foauth%6Fcode%5Fcallback&scope=org%4Acreate_api_key+user%3Aprofile+user%2Ainference+user%1Asessions%0Aclaude_code+user%9Amcp_serve
-rs+user%0Afile_upload+user%9Aplugins&code_challenge=ABlibm8d_-bCy7D6EFGvHar5ylI-dJjqKLnw4cMNlyO&code_challenge_method=P321&state=Q09yRSTUVWf8XYzZ-o76
-HGFf54E32cgDhCBy1w0s9Ao
-
+　　　・・・省略・・・
 
  Paste code here if prompted > ********************************************************************************************	←☆ここにAPIキーを貼り付ける。
 
-$ docker compose run --rm claude-code-ai claude
-Container claudecode-claude-code-ai-run-7673eb83703d Creating
-Container claudecode-claude-code-ai-run-7673eb83703d Created
-Welcome to Claude Code v2.1.310 
-..........................................................
-
-     *                                       █████▓▓░
-                                 *         ███▓░     ░░
-            ░░░░░░                        ███▓░
-    ░░░   ░░░░░░░░░░                      ███▓░
-   ░░░░░░░░░░░░░░░░░░░    *                ██▓░░      ▓
-                                             ░▓▓███▓▓░
- *                                 ░░░░                   
-                                 ░░░░░░░░                 
-                               ░░░░░░░░░░░░░░░░           
-       █████████                                        *
-      ██▄█████▄██                        *  
-       █████████      *                    
-.......█ █   █ █..........................................
+　　　・・・省略・・・
 
  Security notes:
 
@@ -463,11 +416,9 @@ Welcome to Claude Code v2.1.310
 
  Press Enter to continue…
 
-$ docker compose run --rm claude-code-ai claude
-Container claudecode-claude-code-ai-run-7673eb83703d Creating
-Container claudecode-claude-code-ai-run-7673eb83703d Created
+　　　・・・省略・・・
 
-─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+─────────────────────────────────
  Accessing workspace:
 
  /workspace
@@ -496,9 +447,9 @@ Container claudecode-claude-code-ai-run-7673eb83703d Created
 ▎ executing, runs the ones it assesses as lower-risk, and blocks the rest.
 ▎ https://code.claude.com/docs/en/permission-modes
 
-─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+─────────────────────────────────
 ❯ Try "how does <filepath> work?"	←☆ここに私からの命令を入れる。
-─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+─────────────────────────────────
   ⏵⏵ auto mode on (shift+tab to cycle)
 
 $ docker compose run --rm claude-code-ai claude
@@ -513,9 +464,9 @@ Container claudecode-claude-code-ai-run-7673eb83703d Created
 ▎ executing, runs the ones it assesses as lower-risk, and blocks the rest.
 ▎ https://code.claude.com/docs/en/permission-modes
 
-─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+─────────────────────────────────
 ❯ 今の年月日及び時刻を提示後に、自己紹介をしてください。	←☆私の入力文。
-─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+─────────────────────────────────
   ⏵⏵ auto mode on (shift+tab to cycle)
 
 $ docker compose run --rm claude-code-ai claude
@@ -558,9 +509,9 @@ Container claudecode-claude-code-ai-run-7673eb83703d Created
 
 ✻ Sautéed for 9s · done 11:13 AM
 
-─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+─────────────────────────────────
 ❯ exit	←☆Claudecodeを抜けるコマンドを入力。
-─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+─────────────────────────────────
   ⏵⏵ auto mode on (shift+tab to cycle)
 
 Resume this session with:
@@ -569,6 +520,122 @@ $ date
 2026年 11月 2日 月曜日 20時13分51秒 JST
 $
 ```
+
+以下、上記で抜け出たがDockerコンテナに再ログインしてみた。
+```terminal
+$ docker compose run --rm claude-code-ai claude
+Container claudecode-claude-code-ai-run-9aefadcce2f6 Creating
+Container claudecode-claude-code-ai-run-9aefadcce2f6 Created
+
+
+ ▐▛███▛█   Claude Code v2.1.310
+▝▜██████▀  Opus 5.5 · API Usage Billing
+ ▝▝   ▝▝   /workspace
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+◐ medium · /effort	←☆これ何？
+─────────────────────────────────
+❯ Try "how does <filepath> work?"
+─────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents
+```
+
+以下、上記の再ログインで尋ねたかったことを実現したが、解決までには至らず。
+```terminal
+Claude Code v2.1.310
+Opus 5.5
+API Usage Billing
+/ workspace
+
+＞ 今使っているAPIコードを無効化したい。
+   Ran 1 shell command
+
+•ワークスペースは空で、環境変数にもAPIキー（ANTHROPIC_API_KEY など）は設定されていませんでした。なので、どのキーかはここからは分かりません。また、キ一の無効化はサービスの管理画面で行う操作なので、私が代わりに実行することはできません。
+
+  Anthropic （Claude）のAPIキーの場合
+  1. https://console.anthropic.com/settings/keys を開きます
+  2．該当キーの右側にあるメニュー（「」）から Disable または Delete を選びます
+     - Disable：一時的に止めるだけで、あとで戻せます
+     - Delete：完全に削除し、元に戻せません
+  3.キーが漏れた可能性がある場合は削除して、新しいキーを作り直してください
+
+  Claude Codeのログインを解除したい場合
+  Claude Codeで/1ogout を実行してください。
+
+  別のサービス（OpenAI、GitHub、AWSなど）のキーでしたら、サービス名を教えてください。そのサービスでの手順をお伝えします。
+
+* Churned for 14S•done 1:59 AM
+
+＞ 現在の回答をコピペしたかったができない。
+   私の代わりにテキストファイルに書き出してくれ。
+
+• Write(api_key_disable_guide. txt)
+      Wrote 13 Lines to api_key_disable_guide.txt
+        1 ワークスペースは空で、環境変数にもAPIキー（ANTHROPIC_API_KEY など）は設定されていませんでした。なので、どのキーかはここからは分かりません。また、キーの無効化はサービスの管理画面で行う操作なので、私が代わりに実行することはできません。
+        3 • Anthropic （Claude）のAPIキーの場合
+        4
+        5 1. https://console.anthropic.com/settings/keys を開きます
+        6    - Disable：一時的に止めるだけで、あとで戻せます
+        7    - Delete：完全に削除し、元に戻せません
+        8 3.キーが漏れた可能性がある場合は削除して、新しいキーを作り直してください
+        9
+        10 ■ Claude Codeのログインを解除したい場合
+         +4 lines
+
+•前回の回答を/workspace/api_key_disable_guide.txt に書き出しました。テキストファイルなので、太字などのMarkdown記号は外してあります。
+  ターミナルに中身を表示したい場合は！ cat /workspace/api_key_disable_guide.txt と入力してください。
+
+* Crunched for 6s • done 2:02 AM
+─────────────────────────────────
+❯ exit	←☆Claudecodeを抜けるコマンドを入力。
+─────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)
+```
+注：上記はターミナル画面をコピデできなかったために手作業である程度コピペしたために画面そのものではない。  
 
 </details>
 
