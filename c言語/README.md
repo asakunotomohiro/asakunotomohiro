@@ -824,6 +824,7 @@ int main(void)
     C言語にはない。  
 
 * 構造体  
+  ※この項目は[ポインタ](#practicalusePointer)で使うことにした。  
   * [ ] 構造体の複製  
   * [ ] 構造体からのスライス作成  
   * [ ] 共用体  
@@ -2457,7 +2458,7 @@ TCP/IPで接続する場合のgetpeername・getsocknameは、IPアドレスと�
 </details>
 
 <a name="practicalusePointer"></a>
-<details><summary>応用知識-ポインタ・リファレンス・多次元配列</summary>
+<details><summary>応用知識-ポインタ・リファレンス・多次元配列・構造体</summary>
 
 ポインタに特化した解説をするが、C言語では配列・関数・文字列なども含んでしまうため、厳密な切り分けが出来ない。  
 
@@ -2465,6 +2466,7 @@ TCP/IPで接続する場合のgetpeername・getsocknameは、IPアドレスと�
   * [多次元配列](#practicalusePointerMultidimensionalarray)  
     * 2次元配列までは[基礎知識5種類](#arrangement配列)にある。  
     * [文字列](#practicalusePointerMultidimensionalarraystring)  
+  * [構造体](#practicalusePointerstructure)  
   * [ポインタ](#practicalusePointerlikelywinner)  
 
 
@@ -2593,6 +2595,16 @@ int main() {
 	return 0;
 }
 ```
+
+
+<a name="practicalusePointerstructure"></a>
+### 構造体
+新しい型の作成だと思えば良いだろう。  
+そのため、型を作成後、その型を使うための宣言も必要になる。  
+C言語にオブジェクト指向はないが、構造体の活用がオブジェクト指向プログラミングと言えなくもない(どっち？)。  
+型の作成がオブジェクトの作成にあたり、使うための宣言がインスタンス生成にあたると言えるのでは？  
+
+※構造体の説明を分けるのがめんどくさいため、ここでまとめて説明することにする。  
 
 
 <a name="practicalusePointerlikelywinner"></a>
