@@ -533,7 +533,7 @@ Container claudecode-claude-code-ai-run-9aefadcce2f6 Created
  ▝▝   ▝▝   /workspace
 
 
-◐ medium · /effort	←☆これ何？
+   ◐ medium · /effort	←☆これ何？
 ─────────────────────────────────
 ❯ Try "how does <filepath> work?"
 ─────────────────────────────────
@@ -693,6 +693,84 @@ llenge_method=S654&state=UToSRzQ3pevPOv2NMtLn71KJkIH0vGF9E8Dfn7kClBA
    Paste code here if prompted > ********************************************************************************************	←☆APIキーを貼り付ける(Enterキー押下)。
 
    Esc to cancel
+
+```
+
+</details>
+
+<details><summary>Claude Codeの利用モデル変更。</summary>
+
+```terminal
+$ docker compose run --rm claude-code-ai claude
+Container claudecode-claude-code-ai-run-bde84270dce9 Creating
+Container claudecode-claude-code-ai-run-bde84270dce9 Created
+
+
+ ▐▛███▛█   Claude Code v2.1.310
+▝▜██████▀  Opus 5.5 · API Usage Billing
+ ▝▝   ▝▝   /workspace
+
+
+❯ 動くか？
+  ⎿  Not logged in · Please run /login
+
+✻ Sautéed for 0s · done 4:16 AM
+
+❯ /login
+  ⎿  Login successful
+
+❯ ログイン方法を変更した。お前のモデルは何か？
+
+● はい、動いています。ログインも成功しています。
+
+  現在のモデルは Claude Opus 5.5（モデルID: claude-opus-5-5）です。
+
+  モデルを切り替える場合は /model を使ってください。
+
+✻ Churned for 1s · done 4:22 AM
+
+
+
+　　　・・・省略・・・
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   Select model
+   Switch between Claude models. Your pick becomes the default for new sessions. For other/previous model names, specify with --model.
+
+     1. Default (recommended) ✔  Use the default model (currently Opus 5.5) · $4/$20 per Mtok	←☆現在。
+     2. Opus                     Opus 5.5 · Best for everyday, complex tasks · $4/$20 per Mtok
+     3. Fable                    Fable 5.1 · Most capable for your hardest and longest-running tasks · $10/$50 per Mtok
+   ❯ 4. Sonnet                   Sonnet 5.5 · Efficient for routine tasks · $2/$10 per Mtok	←☆これを選ぶ。
+     5. Haiku                    Haiku 5.5 · Fastest for quick answers · $0.10/$0.50 per Mtok ($0.50/$2.50 for prompts over 100k)
+
+   ◐ Medium effort (default) ←/→ to adjust
+
+   Use /fast to turn on Fast mode (Opus 5.5).
+
+   Enter to set as default · s to use this session only · Esc to cancel
+
+　　　・・・省略・・・
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   Switch model?
+   Your next response will be slower and use more tokens
+
+   This conversation is cached for the current model. Switching to Sonnet 5.5 means the full history gets re-read on your next message.
+
+   ❯ 1. Yes, switch to Sonnet 5.5
+     2. No, go back
+
+　　　・・・省略・・・
+
+❯ /model	←☆私の指示結果。
+  ⎿  Set model to Sonnet 5.5 and saved as your default for new sessions
+
+
+   ◐ medium · /effort
+─────────────────────────────────
+❯  exit
+─────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)
 
 ```
 
