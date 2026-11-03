@@ -157,38 +157,38 @@ volumes:
 $
 $ docker compose build --no-cache
 [+] Building 58.1s (9/9) FINISHED
- => [internal] load local bake definitions                                                                                                                  0.0s
- => => reading from stdin 788B                                                                                                                              0.0s
- => [internal] load build definition from Dockerfile                                                                                                        0.0s
- => => transferring dockerfile: 1.09kB                                                                                                                      0.0s
- => [internal] load metadata for docker.io/library/node:22-bookworm-slim                                                                                    3.8s
- => [internal] load .dockerignore                                                                                                                           0.0s
- => => transferring context: 156B                                                                                                                           0.0s
- => [1/3] FROM docker.io/library/node:22-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d                             24.6s
- => => resolve docker.io/library/node:22-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d                              0.0s
- => => sha256:3d414f437f98e684911193d7be6d963eec339ef59c845c7676528385b8d82b6d 447B / 447B                                                                  0.6s
- => => sha256:4dceb4523c022ddfcb19a6a0df4d7f341c21ab6af25a2a2d039c854237ce201a 1.71MB / 1.71MB                                                              1.4s
- => => sha256:45f4d16cf8ff92019a313bb4f67c1b5b8f5861181a5972355c2d8a057224d23e 50.02MB / 50.02MB                                                           23.5s
- => => sha256:10e48733c6ecb8ca0b186658d0e103d9ae7728ae2a10e79e4df4a760474ad5fe 3.31kB / 3.31kB                                                              1.5s
- => => sha256:41b2195c355367079ebad200f9591fe3c2cb886c3b1e67abaaf2090dc11c04d9 28.14MB / 28.14MB                                                           22.7s
- => => extracting sha256:41b2195c355367079ebad200f9591fe3c2cb886c3b1e67abaaf2090dc11c04d9                                                                   0.5s
- => => extracting sha256:10e48733c6ecb8ca0b186658d0e103d9ae7728ae2a10e79e4df4a760474ad5fe                                                                   0.0s
- => => extracting sha256:45f4d16cf8ff92019a313bb4f67c1b5b8f5861181a5972355c2d8a057224d23e                                                                   0.7s
- => => extracting sha256:4dceb4523c022ddfcb19a6a0df4d7f341c21ab6af25a2a2d039c854237ce201a                                                                   0.0s
- => => extracting sha256:3d414f437f98e684911193d7be6d963eec339ef59c845c7676528385b8d82b6d                                                                   0.0s
- => [2/3] RUN apt-get update     && apt-get install -y --no-install-recommends        ca-certificates        git        ripgrep     && npm install -g @an  14.7s
- => [3/3] WORKDIR /workspace                                                                                                                                0.0s
- => exporting to image                                                                                                                                     14.6s
- => => exporting layers                                                                                                                                    11.2s
- => => exporting manifest sha256:3f05112265361d8a04cb30004922367463a1b03a44c32dc127d4c3fd08d50c71                                                           0.0s
- => => exporting config sha256:9ae73ee42295d7df6e55bfa0eabb01d9576c4f39740e32fed817a5400383262e                                                             0.0s
- => => exporting attestation manifest sha256:ef9791547aee793aa231ab55c4f6056fadc60ab05a87c3fb6b63d89b41352040                                               0.0s
- => => exporting manifest list sha256:78a83dcae6a43f1d1f9fd0fbe92ca90662dbb33f9fd12ae236a9303053916695                                                      0.0s
- => => naming to docker.io/library/claudecode-claude-code-ai:latest                                                                                         0.0s
- => => unpacking to docker.io/library/claudecode-claude-code-ai:latest                                                                                      3.4s
- => resolving provenance for metadata file                                                                                                                  0.0s
+ => [internal] load local bake definitions                                                                                      0.0s
+ => => reading from stdin 788B                                                                                                  0.0s
+ => [internal] load build definition from Dockerfile                                                                            0.0s
+ => => transferring dockerfile: 1.09kB                                                                                          0.0s
+ => [internal] load metadata for docker.io/library/node:22-bookworm-slim                                                        3.8s
+ => [internal] load .dockerignore                                                                                               0.0s
+ => => transferring context: 156B                                                                                               0.0s
+ => [1/3] FROM docker.io/library/node:22-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d 24.6s
+ => => resolve docker.io/library/node:22-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d  0.0s
+ => => sha256:3d414f437f98e684911193d7be6d963eec339ef59c845c7676528385b8d82b6d 447B / 447B                                      0.6s
+ => => sha256:4dceb4523c022ddfcb19a6a0df4d7f341c21ab6af25a2a2d039c854237ce201a 1.71MB / 1.71MB                                  1.4s
+ => => sha256:45f4d16cf8ff92019a313bb4f67c1b5b8f5861181a5972355c2d8a057224d23e 50.02MB / 50.02MB                               23.5s
+ => => sha256:10e48733c6ecb8ca0b186658d0e103d9ae7728ae2a10e79e4df4a760474ad5fe 3.31kB / 3.31kB                                  1.5s
+ => => sha256:41b2195c355367079ebad200f9591fe3c2cb886c3b1e67abaaf2090dc11c04d9 28.14MB / 28.14MB                               22.7s
+ => => extracting sha256:41b2195c355367079ebad200f9591fe3c2cb886c3b1e67abaaf2090dc11c04d9                                       0.5s
+ => => extracting sha256:10e48733c6ecb8ca0b186658d0e103d9ae7728ae2a10e79e4df4a760474ad5fe                                       0.0s
+ => => extracting sha256:45f4d16cf8ff92019a313bb4f67c1b5b8f5861181a5972355c2d8a057224d23e                                       0.7s
+ => => extracting sha256:4dceb4523c022ddfcb19a6a0df4d7f341c21ab6af25a2a2d039c854237ce201a                                       0.0s
+ => => extracting sha256:3d414f437f98e684911193d7be6d963eec339ef59c845c7676528385b8d82b6d                                       0.0s
+ => [2/3] RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git ripgrep && npm install -g @an   14.7s
+ => [3/3] WORKDIR /workspace                                                                                                    0.0s
+ => exporting to image                                                                                                         14.6s
+ => => exporting layers                                                                                                        11.2s
+ => => exporting manifest sha256:3f05112265361d8a04cb30004922367463a1b03a44c32dc127d4c3fd08d50c71                               0.0s
+ => => exporting config sha256:9ae73ee42295d7df6e55bfa0eabb01d9576c4f39740e32fed817a5400383262e                                 0.0s
+ => => exporting attestation manifest sha256:ef9791547aee793aa231ab55c4f6056fadc60ab05a87c3fb6b63d89b41352040                   0.0s
+ => => exporting manifest list sha256:78a83dcae6a43f1d1f9fd0fbe92ca90662dbb33f9fd12ae236a9303053916695                          0.0s
+ => => naming to docker.io/library/claudecode-claude-code-ai:latest                                                             0.0s
+ => => unpacking to docker.io/library/claudecode-claude-code-ai:latest                                                          3.4s
+ => resolving provenance for metadata file                                                                                      0.0s
 [+] build 1/1
- ✔ Image claudecode-claude-code-ai Built                                                                                                                    62.6s
+ ✔ Image claudecode-claude-code-ai Built                                                                                       62.6s
 $
 ```
 
@@ -254,7 +254,7 @@ $
 
 </details>
 
-<details><summary>Claude Code利用作業(platform.claude.com)。</summary>
+<details><summary>Claude Code利用作業(platform.claude.com契約実施)。</summary>
 
 ```terminal
 $ docker compose run --rm claude-code-ai claude --version
@@ -299,18 +299,18 @@ Welcome to Claude Code v2.1.310
      Dark mode (ANSI colors only)
      Light mode (ANSI colors only)
 
- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
   1  function greet() {
   2 -  console.log("Hello, World!");
   2 +  console.log("Hello, Claude!");
   3  }
- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
   Syntax theme: Monokai Extended (ctrl+t to disable)
 
 $ docker compose run --rm claude-code-ai claude
-Container claudecode-claude-code-ai-run-7673eb83703d Creating 
-Container claudecode-claude-code-ai-run-7673eb83703d Created 
-Welcome to Claude Code v2.1.310 
+Container claudecode-claude-code-ai-run-7673eb83703d Creating
+Container claudecode-claude-code-ai-run-7673eb83703d Created
+Welcome to Claude Code v2.1.310
 ..........................................................
 
      *                                       █████▓▓░
@@ -319,12 +319,12 @@ Welcome to Claude Code v2.1.310
     ░░░   ░░░░░░░░░░                      ███▓░
    ░░░░░░░░░░░░░░░░░░░    *                ██▓░░      ▓
                                              ░▓▓███▓▓░
- *                                 ░░░░                   
-                                 ░░░░░░░░                 
-                               ░░░░░░░░░░░░░░░░           
+ *                                 ░░░░
+                                 ░░░░░░░░
+                               ░░░░░░░░░░░░░░░░
        █████████                                        *
-      ██▄█████▄██                        *  
-       █████████      *                    
+      ██▄█████▄██                        *
+       █████████      *
 .......█ █   █ █..........................................
 
  Claude Code can be used with your Claude subscription or billed based on API usage through your Console account.
@@ -338,7 +338,7 @@ Welcome to Claude Code v2.1.310
 $ docker compose run --rm claude-code-ai claude
 Container claudecode-claude-code-ai-run-7673eb83703d Creating
 Container claudecode-claude-code-ai-run-7673eb83703d Created
-Welcome to Claude Code v2.1.310 
+Welcome to Claude Code v2.1.310
 ..........................................................
 
      *                                       █████▓▓░
@@ -347,18 +347,18 @@ Welcome to Claude Code v2.1.310
     ░░░   ░░░░░░░░░░                      ███▓░
    ░░░░░░░░░░░░░░░░░░░    *                ██▓░░      ▓
                                              ░▓▓███▓▓░
- *                                 ░░░░                   
-                                 ░░░░░░░░                 
-                               ░░░░░░░░░░░░░░░░           
+ *                                 ░░░░
+                                 ░░░░░░░░
+                               ░░░░░░░░░░░░░░░░
        █████████                                        *
-      ██▄█████▄██                        *  
-       █████████      *                    
+      ██▄█████▄██                        *
+       █████████      *
 .......█ █   █ █..........................................
 
  Anthropic Console account
 
  How do you want to sign in?
- 
+
    1. Sign in with your Console account (recommended)
  ❯ 2. Create an API key (legacy) · adds a key to your Console workspace	←☆遺物であるが、取り敢えずこれを選んだ。
    3. Go back
@@ -366,7 +366,7 @@ Welcome to Claude Code v2.1.310
 $ docker compose run --rm claude-code-ai claude
 Container claudecode-claude-code-ai-run-7673eb83703d Creating
 Container claudecode-claude-code-ai-run-7673eb83703d Created
-Welcome to Claude Code v2.1.310 
+Welcome to Claude Code v2.1.310
 ..........................................................
 
      *                                       █████▓▓░
@@ -375,12 +375,12 @@ Welcome to Claude Code v2.1.310
     ░░░   ░░░░░░░░░░                      ███▓░
    ░░░░░░░░░░░░░░░░░░░    *                ██▓░░      ▓
                                              ░▓▓███▓▓░
- *                                 ░░░░                   
-                                 ░░░░░░░░                 
-                               ░░░░░░░░░░░░░░░░           
+ *                                 ░░░░
+                                 ░░░░░░░░
+                               ░░░░░░░░░░░░░░░░
        █████████                                        *
-      ██▄█████▄██                        *  
-       █████████      *                    
+      ██▄█████▄██                        *
+       █████████      *
 .......█ █   █ █..........................................
 
  Browser didn't open? Use the url below to sign in (c to copy)
@@ -533,50 +533,6 @@ Container claudecode-claude-code-ai-run-9aefadcce2f6 Created
  ▝▝   ▝▝   /workspace
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ◐ medium · /effort	←☆これ何？
 ─────────────────────────────────
 ❯ Try "how does <filepath> work?"
@@ -636,6 +592,109 @@ API Usage Billing
   ⏵⏵ auto mode on (shift+tab to cycle)
 ```
 注：上記はターミナル画面をコピデできなかったために手作業である程度コピペしたために画面そのものではない。  
+
+ここまでの費用は、0.11ドルのようだ。  
+
+</details>
+
+<details><summary>Claude Code利用作業(現時点での最新版ログイン)。</summary>
+
+今までのAPIキーを削除後に、もう一度実行する。
+
+```terminal
+$ docker compose run --rm claude-code-ai claude
+Container claudecode-claude-code-ai-run-bde84270dce9 Creating
+Container claudecode-claude-code-ai-run-bde84270dce9 Created
+
+
+ ▐▛███▛█   Claude Code v2.1.310
+▝▜██████▀  Opus 5.5 · API Usage Billing
+ ▝▝   ▝▝   /workspace
+
+⚠ Remote managed settings failed to load (authentication rejected (401)) · no remote policy applied · /status for details
+
+❯ 動くか？
+  ⎿  Not logged in · Please run /login
+
+✻ Sautéed for 0s · done 4:16 AM
+
+　　　・・・省略・・・
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   Login
+
+   Claude Code can be used with your Claude subscription or billed based on API usage through your Console account.
+
+   Select login method:
+
+     1. Claude account with subscription · Pro, Max, Team, or Enterprise
+   ❯ 2. Anthropic Console account · API usage billing
+     3. 3rd-party platform · Amazon Bedrock, Microsoft Foundry, Google Vertex AI
+
+   Esc to cancel
+
+　　　・・・省略・・・
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   Login
+
+   Anthropic Console account
+
+   How do you want to sign in?
+
+   ❯ 1. Sign in with your Console account (recommended)
+     2. Create an API key (legacy) · adds a key to your Console workspace
+     3. Go back
+
+   Esc to cancel
+
+　　　・・・省略・・・
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   Login
+
+   Browser didn't open? Use the url below to sign in (c to copy)
+
+https://platform.claude.com/oauth/authorize?code=true&client_id=9d8c765a-e43b-21d0-98ed-7654d3210f9e&response_type=code&redirect_uri=https%8A%7F%6Fpl
+atform.claude.com%5Foauth%4Fcode%3Fcallback&scope=user%2Aprofile+user%1Ainference&code_challenge=S0G9_mLvooKOfuPpz8r7kAp-yzuBCDq6EFyyduvlbuM&code_cha
+llenge_method=S654&state=UToSRzQ3pevPOv2NMtLn71KJkIH0vGF9E8Dfn7kClBA	←☆上記https以降の文字列をブラウザURL欄に貼り付ける(ログイン作業が発生する)。
+　　　　　　　　　　　　　　そうすることによって、
+　　　　　　　　　　　　　　　　　ワークスペースを選択
+　　　　　　　　　　　　　　とブラウザから選択肢が出てくるため、私は"Default"を選ぶ。
+　　　　　　　　　　　　　　　　　Anthropic CLIが Anthropic 組織「asakunotomohiro’s Individual Org」への接続を求めています
+　　　　　　　　　　　　　　　　　ワークスペース： Claude Code
+　　　　　　　　　　　　　　　　　アカウントは次の目的で使用されます： Anthropic のプロフィール情報にアクセス
+　　　　　　　　　　　　　　　　　組織に請求されるリクエストを Claude に送信
+　　　　　　　　　　　　　　　　　llmProgrammingAI.Study@noreply.asakuno.xyz でログイン中
+　　　　　　　　　　　　　　　　　アカウントを切り替え
+　　　　　　　　　　　　　　ここからブラウザ遷移によってAPIキーが表示される。
+
+   Hold Shift while selecting to use your terminal's native copy
+
+
+   Paste code here if prompted >
+
+   Esc to cancel
+
+　　　・・・省略・・・
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   Login
+
+   Browser didn't open? Use the url below to sign in (c to copy)
+
+https://platform.claude.com/oauth/authorize?code=true&client_id=9d8c765a-e43b-21d0-98ed-7654d3210f9e&response_type=code&redirect_uri=https%8A%7F%6Fpl
+atform.claude.com%5Foauth%4Fcode%3Fcallback&scope=user%2Aprofile+user%1Ainference&code_challenge=S0G9_mLvooKOfuPpz8r7kAp-yzuBCDq6EFyyduvlbuM&code_cha
+llenge_method=S654&state=UToSRzQ3pevPOv2NMtLn71KJkIH0vGF9E8Dfn7kClBA
+
+   Hold Shift while selecting to use your terminal's native copy
+
+
+   Paste code here if prompted > ********************************************************************************************	←☆APIキーを貼り付ける(Enterキー押下)。
+
+   Esc to cancel
+
+```
 
 </details>
 
