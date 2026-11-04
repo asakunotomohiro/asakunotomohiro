@@ -3,6 +3,16 @@
 <a name="llmReferenceURL"></a>
 ## 参考URL
 
+ローカルLLMのQwenを使うつもりだったが、私の端末では動かないことが多々発生した。  
+そんなことより、通信無しのローカルLLMのQwenが外部通信しようと試みたとのこと・・・。  
+　　<https://www.youtube.com/watch?v=TfXLa5T5gJQ>by.[朝ドパITエンジニア](https://www.youtube.com/@朝ドパITエンジニア/videos)  
+　　<https://www.youtube.com/watch?v=V94Mdd8NWI8>by.[ふじもったチャンネル](https://www.youtube.com/@fujimotta/videos)  
+　　<https://www.youtube.com/watch?v=xwUzKCPLokA>By.[茶々丸のIT教室](https://www.youtube.com/@茶々丸のIT教室/videos)  
+　　[ノートPCでQwen 3.8を動かしてみたら衝撃を受けた](https://www.youtube.com/watch?v=HsFAGEY0_jY)  
+しかし、外部通信がないと説明している動画もある。  
+どういうことだってばよ。  
+そして、動画で中国製だと気づいた・・・何とも間抜け・・・何のために巨大企業から逃げだそうとしているのか、何のために中国製品を避けようとしているのか・・・思いつきの行動がやめられない止まらない。  
+
 * 目次  
   * [ローカルLLM構築](#localLLMconstruction)  
   * [ローカルLLM利用](#localLLMuse)  
