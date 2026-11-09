@@ -790,6 +790,23 @@ $
 
 </details>
 
+<details><summary>現在までの費用確認方法(/cost)。</summary>
+
+今までのコスト確認方法：`/cost`
+
+以下、コストの確認結果。
+```text
+Total cost:             $0.0118
+Total duration (API):   53s
+Total duration (wall):  8m 48s
+Total code changes:     96 lines added, 0 lines removed
+Usage by model:
+    claude-haiku-5-5:   4.2k input, 8.5k output, 497.9k cache read, 16.9k cache write ($0.0118)
+Prompt cache (main):    13 requests 96% of input tokens from cache . no misses • warm (5m TTL, last activity 50s ago)
+```
+
+</details>
+
 ---
 <a id="memo1999"></a>
 ## 個人メモ
