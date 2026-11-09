@@ -766,6 +766,29 @@ Container claudecode-claude-code-ai-run-bde84270dce9 Created
 
 </details>
 
+<details><summary>過去の会話をAIが自動見返しする方法。</summary>
+
+```terminal
+$ export PATH="$HOME/.docker/bin:$PATH"	←☆環境変数設定。
+$ docker compose run --rm claude-code-ai claude	←☆Dockerコンテナ起動するが、そもそもDockerソフトウェアを起動していないため、失敗した。
+Cannot connect to the Docker daemon at unix:///Users/asakunotomohiro/.docker/run/docker.sock. Is the docker daemon running?
+$ docker compose run --rm claude-code-ai claude	←☆Dockerコンテナ起動成功。
+Container claudecode-claude-code-ai-run-cbb468c17839 Creating
+Container claudecode-claude-code-ai-run-cbb468c17839 Created
+
+Resume this session with:
+claude --resume edec0299-d270-4884-9008-876eac015dc2
+$
+```
+
+今回指示を出すことで過去の会話を見返すと思っていたのだが、違った。  
+参照するのは現在のコンテキストのみとのこと。  
+もし、過去の会話をAIが見返すには、`claude`コマンドで起動するときに`--continue`オプションを付ける。  
+もしくは、`CLAUDE.md`及び`メモリディレクトリ`内容に記載しておくことにより、過去の会話を自動で見返すようになる。  
+
+もしかしたら**conversation-log-index.md**ファイルは自動見返しではなく、いちいち指示を出す必要があるかもしれない。  
+
+</details>
 
 ---
 <a id="memo1999"></a>
