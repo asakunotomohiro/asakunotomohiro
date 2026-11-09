@@ -31,6 +31,7 @@ services:
 #         - ./workspace/my-project:/workspace:rw,nosuid,nodev,size=256m  # Mac端末側のPath：Dockerコンテナ側のPath(読み書き可能)。
           - ./workspace/my-project:/workspace  # Mac端末側のPath：Dockerコンテナ側のPath(読み書き可能)。
           - claude-home:/home/node    # "claude-home"という名前付きボリュームを、コンテナ内の"/home/node"に接続する。
+#セキュリティ違反          - ./workspace/claude-home:/home/node    # "claude-home"という名前付きボリュームを、コンテナ内の"/home/node"に接続する。
 
         pids_limit: 256             # コンテナ内で作成できるプロセス数などの上限を256に設定する。
         mem_limit: 4g               # コンテナが使用できるメモリの上限を4GBに設定する。
