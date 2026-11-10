@@ -804,6 +804,33 @@ Usage by model:
     claude-haiku-5-5:   4.2k input, 8.5k output, 497.9k cache read, 16.9k cache write ($0.0118)
 Prompt cache (main):    13 requests 96% of input tokens from cache . no misses • warm (5m TTL, last activity 50s ago)
 ```
+結構な量を使ったつもりだったが、0.1ドルすら到達していないのには驚いた。  
+
+</details>
+
+<details><summary>ユーザによる指示内容履歴の確認(Ctrl+r)。</summary>
+
+以下、履歴の確認結果。
+```text
+──────────────────────────────────────────────────
+  Search prompts · everywhere
+  ↑17h ago  会話をするとき、指示があれば過去の会話を見返すと思っている。    ╭──────────╮
+    17h ago  再開不要の引き継ぎファイル2種類を作ってくれ。                   │ /permissions       │
+    17h ago  作成場所は、ワークスペースディレクトリにしてくれ。              │                    │
+    17h ago  CLAUDE.mdファイルを削除しただけで新たに作らなかった理由は何か… │                    │
+    17h ago  間違えた。                                                      │                    │
+    17h ago  /cost                                                           │                    │
+    17h ago  exit                                                            │                    │
+  ❯ 28s ago  /permissions                                                    ╰──────────╯
+  ╭────────────────────────────────────────────────╮
+  │ ⌕ Filter history…                                                                             │
+  ╰────────────────────────────────────────────────╯
+  ↑/↓ to navigate · Enter to use · Esc to cancel · ctrl+s to scope
+
+```
+矢印キーで選ぶ。  
+左側の履歴は1行目のみ表示される。  
+右側のペインに全行表示される(全行とは言え、本当に全行なのかはわからない)。  
 
 </details>
 
