@@ -834,6 +834,42 @@ Prompt cache (main):    13 requests 96% of input tokens from cache . no misses �
 
 </details>
 
+<details><summary>Claude Codeのアップデート(update)。</summary>
+
+Claude Code自体は仮想ではないため、手動で更新する必要がある。  
+
+以下、作業記録。
+```text
+$ docker compose run --rm claude-code-ai claude
+Container claudecode-claude-code-ai-run-1676223e661e Creating
+Container claudecode-claude-code-ai-run-1676223e661e Created
+
+
+ ▐▛███▛█   Claude Code v2.1.319
+▝▜██████▀  Haiku 5.5 · API Usage Billing
+ ▝▝   ▝▝   /workspace
+
+
+❯ claude update	←☆更新コマンド。
+
+  Ran 1 shell command
+
+● claude update didn't update anything. The output says updates are disabled by your administrator, so you'll need to ask your IT team for the latest
+  version. I didn't try to work around the restriction.
+
+✻ Brewed for 4s · done 7:06 AM
+
+
+
+──────────────────────────────────────────────────
+❯ 
+──────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)
+
+```
+
+</details>
+
 ---
 <a id="memo1999"></a>
 ## 個人メモ
