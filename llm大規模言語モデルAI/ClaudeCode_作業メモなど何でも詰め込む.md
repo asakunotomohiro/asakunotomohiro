@@ -979,7 +979,7 @@ Dockerfileによって、更新を禁止していた。
 
 </details>
 
-<details><summary>コンテキストの確認方法(update)。</summary>
+<details><summary>コンテキストの確認方法(context)。</summary>
 
 コンテキストとは、ユーザとAIのやりとした蓄積のことだと思う。  
 そして、その蓄積コンテキスへの取り扱いを手動で変更できる。  
@@ -1028,6 +1028,54 @@ Container claudecode-claude-code-ai-run-04e2a36ed2e1 Created
   ⏵⏵ auto mode on (shift+tab to cycle)
 ```
 現在の私の状況。  
+
+以下、蓄積コンテキスの削除後のコンテキスト作業。
+```terminal
+$ docker compose run --rm claude-code-ai claude
+Container claudecode-claude-code-ai-run-2f9f3be10dc0 Creating
+Container claudecode-claude-code-ai-run-2f9f3be10dc0 Created
+
+
+ ▐▛███▛█   Claude Code v2.1.319
+▝▜██████▀  Haiku 5.5 · API Usage Billing
+ ▝▝   ▝▝   /workspace
+
+
+❯ /clear	←☆コンテキストのリセット。
+
+❯ /context
+  ⎿  Context Usage
+     ⛀ ⛁ ⛁ ⛀ ⛀ ⛀ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   Haiku 5.5
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   claude-haiku-5-5
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   17.5k/1m tokens (2%)
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   Estimated usage by category
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   ⛁ System prompt: 3k tokens (0.3%)
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   ⛁ System tools: 12.3k tokens (1.2%)
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   ⛁ Memory files: 59 tokens (0.0%)
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   ⛁ Skills: 2k tokens (0.2%)
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝   ⛁ Messages: 130 tokens (0.0%)
+                                               ⛶ Free space: 949.5k (94.9%)	←☆むしろ空きが減っている。
+                                               ⛝ Autocompact buffer: 33k tokens (3.3%)
+
+     Auto-compact window: 1m tokens
+
+     Memory files · /memory
+     └ 1 file · 59 tokens
+
+     Skills · /skills
+     └ 13 skills · 2k tokens
+
+     /context all to expand
+
+
+──────────────────────────────────────────────────
+❯ 
+──────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)
+```
+リセットされてないように見えるが？  
+蓄積数が小さい場合、リセットされないのか？  
 
 </details>
 
