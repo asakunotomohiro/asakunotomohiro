@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+**/.env
+**/.env.*
+**/.ssh
+**/id_rsa
+**/id_ed25519
+**/*.pem
+**/*.key
+**/credentials.json
+workspace/

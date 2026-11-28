@@ -27,7 +27,7 @@ Githubページ：<https://github.com/AlexsJones/llmfit>
 
 
 <a name="llmfitinstall"></a>
-## llmfitのインストール
+### llmfitのインストール
 **ターミナル**からインストールする。  
 コマンド：`brew install llmfit`  
 
@@ -240,7 +240,7 @@ $
 
 
 <a name="llmfitcmdcli"></a>
-## llmfitからLLMの取得？
+### llmfitからLLMの取得？
 コマンド：`llmfit --cli`  
 大量に画面出力する。  
 これが何かわからない。  
@@ -261,7 +261,7 @@ $
 
 
 <a name="llmfitcmdsystem"></a>
-## llmfitから自端末の性能取得。
+### llmfitから自端末の性能取得。
 コマンド：`llmfit system --json`  
 自端末の性能が取得できる。  
 
@@ -287,7 +287,7 @@ $
 
 
 <a name="llmfitcmdfit_n10"></a>
-## llmfitからLLM一覧取得。
+### llmfitからLLM一覧取得。
 コマンド：`llmfit fit`  
 自端末の性能にあった上位10位のLLMが提示される？  
 
@@ -333,7 +333,7 @@ $
 
 
 <a name="llmfitcmdsearch"></a>
-## llmfitからLLMを探す。
+### llmfitからLLMを探す。
 コマンド：`llmfit search "Qwen/Qwen3.5-35B-A3B"`  
 自端末の性能でギリギリまで粘れば動くだろうLLMを含んだ検索コマンド。  
 
@@ -361,6 +361,7 @@ $
 </details>
 
 
+---
 <a name="localLLMconstruction"></a>
 ## ローカルLLM構築
 **ターミナル**からPythonを使ってインストールする。  
@@ -534,7 +535,7 @@ $
 
 
 <a name="localLLMuse"></a>
-## ローカルLLM利用
+### ローカルLLM利用
 
 <a name="llm_cmd_local_server"></a>
 <details><summary>ローカルLLMのサーバ利用作業。</summary>
@@ -713,8 +714,9 @@ $
 </details>
 
 
+---
 <a id="memo1999"></a>
-### 個人メモ
+## 個人メモ
 
 
 

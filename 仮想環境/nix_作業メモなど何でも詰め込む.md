@@ -23,6 +23,8 @@
 仮想環境だというのはわかっているが、具体に理解していない。
 
 
+※理解していないことを自覚するのは、私のターミナル設定が反映されないときだ。  
+  ターミナルのタブを作成したとき、既存ターミナル設定を引き継がずに、Mac端末の初期ターミナル設定が反映される(何を言っているのかわからないかもしれないが私の言いたいことを理解してくれ)。
 
 <a name="nixinstall"></a>
 ## Nixの[インストール](https://nix.dev/install-nix)(※Mac端末に対して)。
@@ -1766,7 +1768,7 @@ $ ll /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 -r--r--r--  1 asakunotomohiro  staff   3.2K  1月  1  1970 /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 $ . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 $ echo $PS1
-$vcs_info_msg_0_%1~%f] $
+[$vcs_info_msg_0_%1~%f] $ 
 $ nix-shell -p nix-info --run "nix-info -m"
 zsh: command not found: nix-shell
 $ nix --version

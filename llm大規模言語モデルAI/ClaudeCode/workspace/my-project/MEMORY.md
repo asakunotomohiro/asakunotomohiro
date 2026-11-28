@@ -1,0 +1,2 @@
+- [セッション要約 2026-11-09](handoff-session-summary-2026-11-09.md) — 過去会話の確認、claude --continue の説明、引き継ぎファイル作成
+- [過去会話ログの一覧](conversation-log-index.md) — /home/node/conversation-log の各セッションと形式
