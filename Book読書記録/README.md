@@ -22,6 +22,8 @@
   * [官能小説](#seriesEroticnovelNovel)  
     * [貞操逆転運動会](./官能小説_貞操逆転運動会.md)  
   * [Webシリーズ](#onlineExclusiveSeries)  
+
+    * 異世界美女ハーレムを楽しんでいただけの僕がこの世界を救う！？  
   * [その他：シリーズ](#seriesOthers)  
 
 ※将棋などは、別途ブランチを設けようと思っている。  
