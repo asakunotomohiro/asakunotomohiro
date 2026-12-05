@@ -3455,7 +3455,7 @@ total 128
 -rw-r--r--  1 asakunotomohiro  staff   1209  8  9 21:21 Makefile
 $ pwd
 /Users/asakunotomohiro/study勉強用Githubリポジトリ/kaleidoscope/plugins/Kaleidoscope-Hardware-Keyboardio-Preonic/examples/Devices/Keyboardio/Preonic
-$ make compile
+$ make compile 2>&1 | cat -n | head -20	←☆コンパイル(環境変数KALEIDOSCOPE_DIR設定済みであること)。
 Using Kaleidoscope from /Users/asakunotomohiro/study勉強用Githubリポジトリ/kaleidoscope/
 Building in quiet mode. For a lot more information, add 'VERBOSE=1' to the beginning of your call to /Library/Developer/CommandLineTools/usr/bin/make
 /Users/asakunotomohiro/study勉強用Githubリポジトリ/kaleidoscope/.arduino/data/packages/keyboardio/hardware/nrf52/2025.8.7232800/tools/uf2conv/uf2conv.py:177: SyntaxWarning: invalid escape sequence '\s'
